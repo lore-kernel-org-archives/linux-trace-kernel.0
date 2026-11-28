@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795906978;
-	b=g+GLYIAVUX9NfNgNtqKQYzYA5p2CjzegfxCWIgW1zf2c/5xQ3plhCJu5A40U7VPai/ew
-	 yOtKTXP90uxsZ//XtnmL3Uk5F6dTTH/KKP1DxGvL4KdiKX6Ml6OREU1YYpB/LihHWj8RS
-	 jVFvNR7TKJo+XuwlP5GB4vpbUr0XrTtcdug/Iyi3vEAUVF6M5ho4SfOXEzthyEH3EP1CP
-	 rZEvMkSRxwFKsaNlSPPs8zqMxCAWA2Ty8V/ncLmzM+BTFZKl+hwJvnN/uTBlQxeozLVUc
-	 aEYO53NF8KdsxKTi4Z3R+o5bag56ZXNXiNBcLQTcOz3KCqE7sZYqzLUaSiXaCZ/dURQ==
+	t=1795909241;
+	b=0ef0FaCs5eM1FAUQ0P6gGik7CPr06YcTLyXWMstvaRhvuiiEScsLgI3Kf4zve/tfLYRx
+	 kTZP9D9b1KGOqMNnQExCZS3GX4I+W3cv7zbqQ9AaM7rtWaUfOHWPW/SkHkdjzS2dsqbAt
+	 SNcFdQOKVaUl38aJQ/0rT9mZb5DUyG1oXliXr5jgYGiHFeGWBiWyk/0uMFd9tmBOX00RK
+	 9smT8eN3HRNDW1ANqkK5iAXTaAmy1KhyI2LLY4OW0j2qtWyYNFb8Zd+W7VqIYlBQtoYqw
+	 /fILKrkOGUsoATVGZk7Cdv+aVv2qHZZJEY9IRJxBpOC0IIqVEMNlvqk8LWd9rcGTlcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795906978;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TRAVfOYu3EbEU3rN4GtFMEZg2AgnLOrfcQMMQijGdSw=;
-	b=1nI5D+t+YSkF15V4u9qYMztUirfdLnZlYG2ZwXpv3BgXk5CmMp65Hs4w1t6EuQex18Ej
-	 oKLKH5cv3UGrX27lOUzjR09GbavLBp9hriuqo//5z5bIOeB0EBhEJpTygJqOIyX+eyeYW
-	 xcdv86w2/ScXR1B9CemD7e27Lz9ut197fCAagwkDngWA/YCiOfVA5c3L7smCdCk8e3pUq
-	 /g1q4xOE8syuyvFk+WTOA8/FMRAT1Kde3GUi4h2hy3i35qn0qLkoNwNQSeau7rSGVUl4E
-	 S0ZU0VX9e0ssnMZxOXc/8ul7yYTx/K0RcpH6dIXrsz+G+//KPiu/KDfMNWwQUSPmC/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795909241;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8PmnhVIuIKY8G0g86sviJVK9YUTagNxD01L8f+dCJ2U=;
+	b=EsIitPSiV9m8YmEfaESaFc1PWixew4Lbn7Mn2uQ/taVTno0ZTzw+v7qRfu8zVhWZds2s
+	 oOaLnxK076+dG3/AR/kLEj0aMcnvtqlYgdzSYgQHguOorrrnt+0n1JxY5/pWemdIdZ8SY
+	 4/AnyT4H2NJtqOvu7txWG+Y3fBspfcLsXkMEOG5wL1rw6LcT14+2brC20GSpTOiie6vLY
+	 3/HDEpPOarmWvXatxFE0QCwLf6RcNAl/QLAaBgXveHtKYyqfemqzoScrTO+yyPjALAuPp
+	 Kj1eEtv6JCsl7zIeTTW2Xf8cyMsY4/EZcBihtTND5NWGwsx7cDy1mvlzD+JYy4CUERg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdQx4eDJ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3Lrp9CK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94894606A31C
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 28 Nov 2026 23:02:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E4F606A339;
+	Sat, 28 Nov 2026 23:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdQx4eDJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F6C1F00893;
-	Sat, 28 Nov 2026 23:02:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795906978;
-	bh=TRAVfOYu3EbEU3rN4GtFMEZg2AgnLOrfcQMMQijGdSw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MdQx4eDJKyDlVE48C8kXvZiC4FzVGVUtXZxc/GOhKKjTpos84SSzYhPequXZ0PFNT
-	 qigIGILI8d6vdc30WeanECW1lFMmzaKrp3Z79u4w+x+WokMra5V88gWa1tQVtpbdjo
-	 jAA0UvOjTJMPw7yxRcDClLMRF/QPk3GlqIdPk4lmaKExK+leWGPiqlFFxJxwZ/I1Lr
-	 pZHu70nsG82Gvaxmg7qJzL1+WXZMKc/+u/r1DUPfrhpEn2Yr5aDtnllf0RKgtBk3uP
-	 UdI5DR3VbJCRCNQheB4U2nwc8ZbID74ALWNc1pi6/o43zWODx7kCCvR3JoDDjRzQOF
-	 lSXvuDILdAWww==
-Message-ID: <sashiko-outbox-239132@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/11] sched/numa: bound cpuset trace masks by
- nr_node_ids
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yury Norov" <ynorov@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org, "Rasmus
- Villemoes" <linux@rasmusvillemoes.dk>, "David Hildenbrand" <david@kernel.org>, "Gregory
- Price" <gourry@gourry.net>, "Zi Yan" <ziy@nvidia.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Rakie
- Kim" <rakie.kim@sk.com>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Muchun
- Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Kairui Song" <kasong@tencent.com>, "Thomas
- Bogendoerfer" <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
- Brown" <lenb@kernel.org>, "Jens Axboe" <axboe@kernel.dk>, "Peter Zijlstra" <peterz@infradead.org>, "Mel
- Gorman" <mgorman@suse.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Baoquan He" <baoquan.he@linux.dev>, "Barry
- Song" <baohua@kernel.org>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Mike Rapoport" <rppt@kernel.org>, "Qi
- Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Suren
- Baghdasaryan" <surenb@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Wei
- Xu" <weixugc@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Yury Norov" <yury.norov@gmail.com>
-In-Reply-To: <20261127230128.111933-11-ynorov@nvidia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3Lrp9CK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2D91F00893;
+	Sat, 28 Nov 2026 23:40:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1795909240;
+	bh=8PmnhVIuIKY8G0g86sviJVK9YUTagNxD01L8f+dCJ2U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=i3Lrp9CKALiBSz+qf46ep3ACeZGa+4Mrol5JQKStAvsRUZANY1VmDU+vRu2tl5UpU
+	 1gQUoV0lu2bIzUWx1RprAnRfFdnXvUzJNpLHp/GpvpglY7EYp664QtE973Q04vxSV/
+	 5YuJGyTnMRw6CnezmD7poHjsgsh60WcwemfsIDwg=
+Date: Sat, 28 Nov 2026 15:40:39 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, Rasmus Villemoes
+ <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, Gregory
+ Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn
+ <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, Oscar
+ Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, Kairui
+ Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens
+ Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, Mel Gorman
+ <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ "Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen
+ <axelrasmussen@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, Linus
+ Torvalds <torvalds@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Suren
+ Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei
+ Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, Yury Norov
+ <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-Id: <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
+In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-11-ynorov@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 23:02:56 +0000
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -75,64 +75,57 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched/numa: unresolvable nr_node_ids in
-  sched_skip_cpuset_numa TP_printk()
---
+On Fri, 27 Nov 2026 18:01:17 -0500 Yury Norov <ynorov@nvidia.com> wrote:
 
-commit 9899bfb4a5bbc8bb11767c04c29e4c3bd6fcb50c
-Author: Yury Norov <ynorov@nvidia.com>
+> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> nr_node_ids describes the runtime node ID usage.
+> 
+> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> actual number of nodes is typically smaller. All nodemask functions
+> currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> on every traversing operation.
+> 
 
-sched/numa: bound cpuset trace masks by nr_node_ids
+Thanks Yury, this is a worthy effort!
 
-This commit updates the sched_skip_cpuset_numa trace event to copy
-mem_allowed using nodes_copy_and_extend() and pass nr_node_ids instead of
-MAX_NUMNODES to TP_printk().
 
-> diff --git a/include/trace/events/sched.h b/include/trace/events/sched.h
-> index 535860581f159..38a2a10cba429 100644
-> --- a/include/trace/events/sched.h
-> +++ b/include/trace/events/sched.h
-> @@ -793,8 +793,9 @@ TRACE_EVENT(sched_skip_cpuset_numa,
->  		__entry->ngid		 =3D task_numa_group_id(tsk);
->  		BUILD_BUG_ON(sizeof(nodemask_t) !=3D \
->  			     BITS_TO_LONGS(MAX_NUMNODES) * sizeof(long));
-> -		memcpy(__entry->mem_allowed, mem_allowed_ptr->bits,
-> -		       sizeof(__entry->mem_allowed));
-> +		/* Clear unused bits in the fixed-size trace field. */
-> +		nodes_copy_and_extend(*(nodemask_t *)__entry->mem_allowed,
-> +				      *mem_allowed_ptr);
->  	),
-> =20
->  	TP_printk("comm=3D%s pid=3D%d tgid=3D%d ngid=3D%d mem_nodes_allowed=3D%=
-*pbl",
-> @@ -802,7 +803,7 @@ TRACE_EVENT(sched_skip_cpuset_numa,
->  		  __entry->pid,
->  		  __entry->tgid,
->  		  __entry->ngid,
-> -		  MAX_NUMNODES, __entry->mem_allowed)
-> +		  nr_node_ids, __entry->mem_allowed)
+First thought: mainline Linux defaults x86_64 MAX_NUMNODES to 64.  But
+99.9% of our users say "well that's crap, let's use X instead".
 
-[Severity: Medium]
-Does passing nr_node_ids to TP_printk() break userspace trace parsers readi=
-ng
-the sched_skip_cpuset_numa format file?
+The below is unreliable and very approximate, but my LLM's scouring
+turned up the following guesstimates:
 
-When MAX_NUMNODES > 1, nr_node_ids is a runtime C variable rather than a
-preprocessor constant.  Stage 7 stringifies TP_printk() arguments directly =
-into
-the tracefs format file, emitting the literal identifier nr_node_ids into
-print fmt where tools like libtraceevent, perf, and trace-cmd cannot resolve
-it when decoding raw trace records.
+Who                    MAX_NUMNODES
+RHEL                   1024
+SUSE                   1024
+Oracle                 1024
+Ubuntu                 1024
+Debian                 1024
+Fedora                 1024
+AWS                    ~1024
+Google                 ~64
+Microsoft              ~1024
+Meta                   ~64-1024
+Tencent                ~1024
 
-Since nodes_copy_and_extend() already zeroes all bits from nr_node_ids up to
-MAX_NUMNODES in __entry->mem_allowed, keeping MAX_NUMNODES in TP_printk() w=
-ill
-still format only the active runtime bit range via %*pbl while keeping the
-tracefs format file valid.
+I suggest that we change mainline's default so what-we're-testing
+better represents what-they're-using.  This somewhat offtopic, but
+wdyt?  Would such a change affect this patchset?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261127230128.1119=
-33-1-ynorov@nvidia.com?part=3D10
+> This series switches the kernel to runtime length of nodemasks, which
+> also saves up to 8K of .text for minimal config, and accelerates basic
+> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+
+I'm saddened by how many instances of MAX_NUMNODES remain in the tree! 
+I'd love to see that become zero.  But that would involve using
+alloca() or its equivalents.  I think alloc() is neat but I've always
+lost that fight (LT), never really understood why.
+
+Series looks nice, applies cleanly for me.  Sashiko said a thing
+(https://sashiko.dev/#/patchset/20261127230128.111933-1-ynorov@nvidia.com).
+I'll continue to monitor, see what reviewers have to say (please).
+
