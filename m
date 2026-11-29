@@ -1,87 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.36.163.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795965428;
-	b=BnUnxk+kI7hQuJ9wB7uS9UMLZTelbxzaijiDWK5cKERQnnYn97rtmDLxQy5mBMCznxLv
-	 82k5mCWQ/LNZh3HcqOj1VcpBL3xMcMGsX3aKvlx78iosC9BkPTF5QBnYOSjh1dd+NVw65
-	 kWYeLa07WZ6kLTA/0z1uA6HIvtr2c2xfJ12/GohgYVbtA0Dq3CKC5m/PBSjH3UrdOgeA+
-	 +VtUY5f6ADstxLbM3akRYsBYmXyhZSlpp3dbd6kMVZjezWh2SfT3/Mx+jnjjPgshHNE/K
-	 J5aBAcyUqlc4QEbpJaoB0SJB13D0ZuL1VKGtrqMHb+ypzD5MUjo3HLpbuJA1hWLH6Kg==
+	t=1795982100;
+	b=efHnqQbGZLkbOVMLwQ7lknPf4+IVKl6Uhg+fhX7oJ9jbOAHejDC+QZ6NNSjdXR3cZns3
+	 y9+I46tAlczELHDzUHev+utW6xfcubKQN0puVTiR0IZnHPQJ1V0LGFXdJpkFE5z+3u+eB
+	 6/fUYmbedKPFbGVsGgkgXlAxc+ivHf3b9BwaV9qOl5jpsj3d1G7w1fr90AxkO1F8onFDr
+	 XaQUUYC7dv0rEfyUsNkzZwFmWc8hlQ4P2oKpbtSIY19R40YhYW/rjYYuDnbpGPUhau8WO
+	 AgJstatAQ3bbWPcLSL1t+O1Z4U35k/mpMn33xpYR0DNM2rkEXZf5kHYqFFxwPH51kOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795965428;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/NwIHh/0rZrCm6Yb3uNPngpPCWfVOV40uAilEo8b6mg=;
-	b=jR6BqknSDaGaKxs5g454i+dsOZSpNOB9pbQq9vcspwu061Hl78I7aZNuclUt8QjJZ7Pv
-	 Z3yj/SsrBC8Yp3y2z53Vld6xEEZeyUm0TidzgtYjD/46xqKPmuSPRA11qTcOMmbd7X8TA
-	 BsiFJFVLqmbYH5Y24uKM6UhewJDg6DPZwLVjZiLt/rzyYcwLaVzsL4JReqEqCr3bTiFMS
-	 WXwoDnelAAE7Uk7pIy+m9cH4T5Q7OsWIXqLNYSXxMeOS5kPCbzCyKtvuSXIYhZxdEV8t0
-	 qFhD2aQAXSJ04wnRnpwRfI+LFehhdCx0VhUPjpmG4rYBuscg27OMFnmgzB3lX0mpqug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982100;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-originating-ip:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-SEG-SpamProfiler-Analysis:
+	 X-SEG-SpamProfiler-Score;
+	bh=XyxU8rnsRTziLXeqmndNaFLkvFp9fECpX3JgjxUrIWM=;
+	b=xqwiuP0zGkj8y2B5GjbfCfKD+AOl9bVh+wMB2NqB06pTQrqgsbEycPKg9KwIjJkfJJa0
+	 TXt4ME/4xWzVDBJ07xlH4k7ZHQzpTw6G8ZCCgxC65BqgpWKMTv0j+VPeZ9Te4pZreXj5c
+	 nnyh6qN+cYo83FFJTpfslJ7qIDP+daTYbIZx55EJZ+NR6AVfSVo5YxkCTRNBj0x8ge44A
+	 BOVEC9Ky65PysptOrqiaUW51EsLQOYEaFb8wp2sYcLs6lN4kwpEEfp/3vagstRcnR5Kbr
+	 O5ZYKlyQuSzSIeTPDRW22nbaRoFKMRPFdI3B9opPqL8c0ZQM2+OICPGKqcQPRdUbOjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=alliedtelesis.co.nz;
+	spf=pass smtp.mailfrom=alliedtelesis.co.nz;
+	dkim=pass header.d=alliedtelesis.co.nz header.i=@alliedtelesis.co.nz header.a=rsa-sha256 header.s=mail181024 header.b=o8dEP0kp;
+	arc=none smtp.remote-ip=202.36.163.20
+Received: from gate2.alliedtelesis.co.nz (gate2.alliedtelesis.co.nz [202.36.163.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFCE606A33E;
-	Sun, 29 Nov 2026 15:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CFCE606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 084AF606A323
+	for <linux-trace-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 084AF606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=alliedtelesis.co.nz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alliedtelesis.co.nz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795965427; x=1827501427;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mNz/8UzKSN5cgwp7OJ21Hu2dU0S03CDF7y7Fpx6dCJk=;
-  b=GEWeMjD2qW5fSi/nryzmqma6x/Ky4juldbOftTH7iEZmGh0L4AaipioW
-   yj7Z/HBIlcFoRuaEeCoGJyX6zsc5vLLIL/3noukruSBtaS/ZNQpaLk0uo
-   TvAYyPz/h6NZvKV9hsjhMssYr5WACwUDzJXxD71GL1pldWi55mwBW4/XU
-   G+AsGnLuBrJT3GibW2ZTbZ7tbqeAzFmMNBzBTDZYkGpt5/OEcs1qqtJkN
-   vZBhnBjLa0CVcFVHe+sl5+s15iMEJ46E9KY6rLFi+DhxB9C+0GcuGtkea
-   NORjdbKICcvnzG1mzkq5jt/8U1ysVpr6B5jj9uXAMR3INV7icydhTr7HP
-   A==;
-X-CSE-ConnectionGUID: 8D0J4G59S2u7TOV5iPReeA==
-X-CSE-MsgGUID: y/dzB5RwSDmp7uBEgKfEGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709893"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4709893"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 07:15:49 -0800
-X-CSE-ConnectionGUID: nwz7+GVmRaaIIuCScthLiQ==
-X-CSE-MsgGUID: 5qQqdSYIS5G/s3LKmNyTQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13113427"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 29 Nov 2026 07:15:45 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXgcw-00000001Z6f-0JTN;
-	Sun, 29 Nov 2026 15:15:42 +0000
-Date: Sun, 29 Nov 2026 23:15:09 +0800
-From: kernel test robot <lkp@intel.com>
-To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
-	Tobias Schaffner <tobias.schaffner@siemens.com>,
-	Viktor Malik <vmalik@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-Message-ID: <20261129230741.qz8O6JBC-lkp@intel.com>
-References: <20261126130004.127155-6-gmonaco@redhat.com>
+	dkim=pass (2048-bit key) header.d=alliedtelesis.co.nz header.i=@alliedtelesis.co.nz header.a=rsa-sha256 header.s=mail181024 header.b=o8dEP0kp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alliedtelesis.co.nz;
+	s=mail181024; t=1795982091;
+	bh=XyxU8rnsRTziLXeqmndNaFLkvFp9fECpX3JgjxUrIWM=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
+	b=o8dEP0kpD/DQ1FxNSJA+mvnVZWWHYm8sVGQXVPhsBJBgO1c9+jwFllIymrg03pxX2
+	 8M/qrKM91pNHScKWdfVdDdSOWU3aQPyRWsO/1ez3q2us/0D7CVdAFnI2GgTG36Rsdb
+	 qlBjHxma4h0ljQfzLruGFOiZCA+aVthNnDYXk5zoQ5jeZZuYbMHiOUARLsWP3lEaoI
+	 pTir583xCTPP+sXp4bH9ijG4KAOFn4CurP+srf2rYqRPzGe2k5228XgaPC1RnwRjY4
+	 H9FFkh6AiyVEG0IHt8psShjgGCtrziGroTUNicEtl/u8Q1fRaxoegFFCc97vu79f0Y
+	 RidKdtMQbnKmw==
+Received: from svr-chch-seg1.atlnz.lc (mmarshal3.atlnz.lc [10.32.18.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by gate2.alliedtelesis.co.nz (Postfix) with ESMTPS id 21B062C01B0;
+	Mon, 30 Nov 2026 08:54:51 +1300 (NZDT)
+Received: from svr-chch-ex2.atlnz.lc (Not Verified[2001:df5:b000:bc8::76]) by svr-chch-seg1.atlnz.lc with Trustwave SEG (v8,2,6,11305)
+	id <B6b0c830b0000>; Mon, 30 Nov 2026 08:54:51 +1300
+Received: from svr-chch-ex2.atlnz.lc (2001:df5:b000:bc8::76) by
+ svr-chch-ex2.atlnz.lc (2001:df5:b000:bc8::76) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 08:54:50 +1300
+Received: from svr-chch-ex2.atlnz.lc ([fe80::a9eb:c9b7:8b52:9567]) by
+ svr-chch-ex2.atlnz.lc ([fe80::a9eb:c9b7:8b52:9567%15]) with mapi id
+ 15.02.2562.057; Mon, 30 Nov 2026 08:54:50 +1300
+From: Chris Packham <Chris.Packham@alliedtelesis.co.nz>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, Mark Brown
+	<broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>, Feng Chen
+	<feng.chen@amlogic.com>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu
+	<han.xu@nxp.com>, Conor Dooley <conor.dooley@microchip.com>, "Valentina
+ Fernandez" <valentina.fernandezalanis@microchip.com>, Daire McNamara
+	<daire.mcnamara@microchip.com>, Haibo Chen <haibo.chen@nxp.com>, Jyan Chou
+	<jyanchou@realtek.com>, Yu-Chun Lin <eleanor.lin@realtek.com>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Pratyush Yadav <pratyush@kernel.org>,
+	"Michael Walle" <mwalle@kernel.org>, Takahiro Kuwano
+	<takahiro.kuwano@infineon.com>, Richard Weinberger <richard@nod.at>, Vignesh
+ Raghavendra <vigneshr@ti.com>, Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, Nicolas Ferre
+	<nicolas.ferre@microchip.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Yogesh Gaur
+	<yogeshgaur.83@gmail.com>, =?utf-8?B?Sm9uYXRoYW4gTmV1c2Now6RmZXI=?=
+	<j.neuschaefer@gmx.net>, Michal Simek <michal.simek@amd.com>
+CC: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Alvin Zhou
+	<alvinzhou@mxic.com.tw>, Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	"linux-spi@vger.kernel.org" <linux-spi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
+	"linux-stm32@st-md-mailman.stormreply.com"
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mtd@lists.infradead.org"
+	<linux-mtd@lists.infradead.org>, "linux-trace-kernel@vger.kernel.org"
+	<linux-trace-kernel@vger.kernel.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "openbmc@lists.ozlabs.org"
+	<openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 23/35] spi: realtek-rtl-snand: Drop redundant check
+Thread-Topic: [PATCH RFC v2 23/35] spi: realtek-rtl-snand: Drop redundant
+ check
+Thread-Index: AQHdfntO5zWrX1uk50u48O4I3Qyo+bdEoBcA
+Date: Sun, 29 Nov 2026 19:54:50 +0000
+Message-ID: <63409a27-5ee9-4fe4-8ce1-8c46cc62e23b@alliedtelesis.co.nz>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-23-5c93f5e5d630@bootlin.com>
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-23-5c93f5e5d630@bootlin.com>
+Accept-Language: en-NZ, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <ED466D67A0E5DF43B5D0EB3793C5CA8E@alliedtelesis.co.nz>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -91,53 +122,22 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
+X-SEG-SpamProfiler-Analysis: v=2.4 cv=Hs/VGFTS c=1 sm=1 tr=0 ts=6b0c830b a=Xf/6aR1Nyvzi7BryhOrcLQ==:117 a=xqWC_Br6kY4A:10 a=drD7vYo3kbIA:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=P-IC7800AAAA:8 a=TN3tQTKVxuuONqAUpoAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=d3PnA9EDa4IxuAV0gXij:22
+X-SEG-SpamProfiler-Score: 0
 
-Hi Gabriele,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
-patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
-config: i386-randconfig-r123-20250410 (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129230741.qz8O6JBC-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
->> kernel/trace/rv/rv_trace.h:324:(.text+0x2d): undefined reference to `__tracepoint_event_monitor'
->> ld: kernel/trace/rv/rv_trace.h:324:(.text+0x41): undefined reference to `__SCT__tp_func_event_monitor'
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
->> kernel/trace/rv/rv_trace.h:328:(.text+0x135): undefined reference to `__tracepoint_error_monitor'
->> ld: kernel/trace/rv/rv_trace.h:328:(.text+0x149): undefined reference to `__SCT__tp_func_error_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x14): undefined reference to `__tracepoint_error_monitor'
-
-
-vim +324 kernel/trace/rv/rv_trace.h
-
-   323	
- > 324	DEFINE_EVENT(event_template_monitor, event_monitor,
-   325		TP_PROTO(const char *mon, const int *id, const char *msg),
-   326		TP_ARGS(mon, id, msg));
-   327	
- > 328	DEFINE_EVENT(event_template_monitor, error_monitor,
-   329		TP_PROTO(const char *mon, const int *id, const char *msg),
-   330		TP_ARGS(mon, id, msg));
-   331	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+SGkgTWlxdWVsLA0KDQpPbiAyOC8xMS8yMDI2IDAzOjIyLCBNaXF1ZWwgUmF5bmFsIHdyb3RlOg0K
+PiBUaGUgY29yZSBhbHJlYWR5IHNhbml0aXplcyB0aGUgc3BpLW1lbSBvcGVyYXRpb25zLCB0aGlz
+IGNoZWNrIGlzDQo+IHJlZHVuZGFudCBzbyBsZXQncyBkcm9wIGl0Lg0KPg0KPiBTaWduZWQtb2Zm
+LWJ5OiBNaXF1ZWwgUmF5bmFsIDxtaXF1ZWwucmF5bmFsQGJvb3RsaW4uY29tPg0KUmV2aWV3ZWQt
+Ynk6IENocmlzIFBhY2toYW0gPGNocmlzLnBhY2toYW1AYWxsaWVkdGVsZXNpcy5jby5uej4NCj4g
+LS0tDQo+ICAgZHJpdmVycy9zcGkvc3BpLXJlYWx0ZWstcnRsLXNuYW5kLmMgfCAyICstDQo+ICAg
+MSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pDQo+DQo+IGRpZmYg
+LS1naXQgYS9kcml2ZXJzL3NwaS9zcGktcmVhbHRlay1ydGwtc25hbmQuYyBiL2RyaXZlcnMvc3Bp
+L3NwaS1yZWFsdGVrLXJ0bC1zbmFuZC5jDQo+IGluZGV4IDYxZmU1NGQ4MTY3YS4uZTIzOTQ4NDI4
+MDBiIDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL3NwaS9zcGktcmVhbHRlay1ydGwtc25hbmQuYw0K
+PiArKysgYi9kcml2ZXJzL3NwaS9zcGktcmVhbHRlay1ydGwtc25hbmQuYw0KPiBAQCAtNTQsNyAr
+NTQsNyBAQCBzdGF0aWMgYm9vbCBydGxfc25hbmRfc3VwcG9ydHNfb3Aoc3RydWN0IHNwaV9tZW0g
+Km1lbSwNCj4gICB7DQo+ICAgCWlmICghc3BpX21lbV9kZWZhdWx0X3N1cHBvcnRzX29wKG1lbSwg
+b3ApKQ0KPiAgIAkJcmV0dXJuIGZhbHNlOw0KPiAtCWlmIChvcC0+Y21kLm5ieXRlcyAhPSAxIHx8
+IG9wLT5jbWQuYnVzd2lkdGggIT0gMSkNCj4gKwlpZiAob3AtPmNtZC5idXN3aWR0aCAhPSAxKQ0K
+PiAgIAkJcmV0dXJuIGZhbHNlOw0KPiAgIAlyZXR1cm4gdHJ1ZTsNCj4gICB9DQo+
