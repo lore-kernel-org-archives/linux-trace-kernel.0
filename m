@@ -1,72 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909241;
-	b=0ef0FaCs5eM1FAUQ0P6gGik7CPr06YcTLyXWMstvaRhvuiiEScsLgI3Kf4zve/tfLYRx
-	 kTZP9D9b1KGOqMNnQExCZS3GX4I+W3cv7zbqQ9AaM7rtWaUfOHWPW/SkHkdjzS2dsqbAt
-	 SNcFdQOKVaUl38aJQ/0rT9mZb5DUyG1oXliXr5jgYGiHFeGWBiWyk/0uMFd9tmBOX00RK
-	 9smT8eN3HRNDW1ANqkK5iAXTaAmy1KhyI2LLY4OW0j2qtWyYNFb8Zd+W7VqIYlBQtoYqw
-	 /fILKrkOGUsoATVGZk7Cdv+aVv2qHZZJEY9IRJxBpOC0IIqVEMNlvqk8LWd9rcGTlcw==
+	t=1795910783;
+	b=MnkOR81AGfuiGoR7m89+y9Mw0zDW5tJwWA32NzO9SK5osQ+YjpQpQ4BNJoxsPg+lZBoc
+	 m9cT+NufVti0MtYnPoSQy2EJbD8+G4u+SeEzDFpauPaQyZ78g/Xa/kN5rVI16d3iUkGrH
+	 lfXnSyIs452u0RJsvZRWrNKMYk07kDKEYKl+DayATMrih+7TGS5/OAtimdKXPsAdbRuS2
+	 8bIO2d7ciThmJNC7605W4HeaNf/V7JZbpfIP0G2lDuyXahFl/6Bx9D1Pz/WFab42oD9Lh
+	 27VJmBTQoJg71f6SBXunttSxGPy+0zg+RvsL2OWBbG+RAupVHlGHfl66z7kCYtpxlAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909241;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910783;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8PmnhVIuIKY8G0g86sviJVK9YUTagNxD01L8f+dCJ2U=;
-	b=EsIitPSiV9m8YmEfaESaFc1PWixew4Lbn7Mn2uQ/taVTno0ZTzw+v7qRfu8zVhWZds2s
-	 oOaLnxK076+dG3/AR/kLEj0aMcnvtqlYgdzSYgQHguOorrrnt+0n1JxY5/pWemdIdZ8SY
-	 4/AnyT4H2NJtqOvu7txWG+Y3fBspfcLsXkMEOG5wL1rw6LcT14+2brC20GSpTOiie6vLY
-	 3/HDEpPOarmWvXatxFE0QCwLf6RcNAl/QLAaBgXveHtKYyqfemqzoScrTO+yyPjALAuPp
-	 Kj1eEtv6JCsl7zIeTTW2Xf8cyMsY4/EZcBihtTND5NWGwsx7cDy1mvlzD+JYy4CUERg==
+	bh=RuODpf4l0ngjWYrvnc+pZJE0fvCLwD8Tta3ddrlh/Fo=;
+	b=mBR0CVv8oaSQFxPMQ6YXeiemIYRipCJxmiOf8o6HrEXCeXEvc40ISNchi1jn2bTmUkDH
+	 QRNzvS7EPEW00CSCGfyJXXDaymIwN3uGvP3Ppi03XseNql2O5i6WlhoddHUIc8zv1w+A+
+	 cca/fAYMkP5fGhDA/WLqcKHClqwV1AnI2uRaiH8XtbMTN4n2CJLuWDvu+RDA54QiD9zYp
+	 sZ/0Loc2pwNgYxLzL95sPn+0hPZWpbVNBFCKoIBhi8lGnKOSENTOT01+cECRGHmNOOZPm
+	 t0mATpj4vP9ViILmZhW4pKjh7u+ivp54qV+6DdA2HYb0uf/u1/tJn9bfm+7HeOxx5oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3Lrp9CK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDdPs0IL;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E4F606A339;
-	Sat, 28 Nov 2026 23:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA005606A31C
+	for <linux-trace-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA005606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3Lrp9CK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2D91F00893;
-	Sat, 28 Nov 2026 23:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDdPs0IL
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so54153775e9.1
+        for <linux-trace-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:06:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795909240;
-	bh=8PmnhVIuIKY8G0g86sviJVK9YUTagNxD01L8f+dCJ2U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=i3Lrp9CKALiBSz+qf46ep3ACeZGa+4Mrol5JQKStAvsRUZANY1VmDU+vRu2tl5UpU
-	 1gQUoV0lu2bIzUWx1RprAnRfFdnXvUzJNpLHp/GpvpglY7EYp664QtE973Q04vxSV/
-	 5YuJGyTnMRw6CnezmD7poHjsgsh60WcwemfsIDwg=
-Date: Sat, 28 Nov 2026 15:40:39 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, Rasmus Villemoes
- <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, Gregory
- Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn
- <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, Ying Huang
- <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, Oscar
- Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, Kairui
- Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens
- Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, Mel Gorman
- <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- "Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen
- <axelrasmussen@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, Linus
- Torvalds <torvalds@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Suren
- Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei
- Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, Yury Norov
- <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-Id: <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
-In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1795910781; x=1796515581; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RuODpf4l0ngjWYrvnc+pZJE0fvCLwD8Tta3ddrlh/Fo=;
+        b=LDdPs0ILvfXuMt/mUrTILEX+ZYF8yP7SxJBNlL08fLNYU4TOoVI093tKGYlZrqNe0x
+         pR9IGM8gzdwJMdeFGMX4MfPyrTvtt1FVv/3jnhx7JAH1E8+uIToFjI4Em9UAEQkuca1D
+         ZUUYyD564B75vQ0RCLfRt7WbUZ4Ox6VrGpHqIhBCVLdNxriPOgqoIdz8Jc/m0xvr7IjG
+         z21H4ALBiXhFGYJSUOKGoMZdxOqWNqTZ75QmQLEpNUDylfIzMo6Vfz4udXBV9Kjsfhz1
+         M/UghvEc9AxqHgc/qlqDpLS+9TeEWMJaWZXmkVKqbPO0obhxp7Jk+wLCx4PAkQfhXVit
+         jNXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795910781; x=1796515581;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RuODpf4l0ngjWYrvnc+pZJE0fvCLwD8Tta3ddrlh/Fo=;
+        b=qFHpixPVbzAO2aJRcodFT01jLaZsJcLqx5VXFzqvCrUzHHO8zfDc0+LT0vcmP1BL4g
+         RlefigHbj81u5E6IEkz6TlUVceqQ34YBWtTCW/fbL38z6FZBWeQpFuqzUGPt/RPuotxT
+         FHCkYKgs5nt5z+mrPqgrf2iIpkeVGxeT2WRcVhjVoKQ1uZSZOjAD+H4oCqzT3OItnLiR
+         eFEJVHluOFCxe2f+ij0SJlQndEkSSYHotgmQPpyuaPiAB6VbgMRusQTHZehDYKdVwBDG
+         u91qyVzlhjLNWNXmKZHbNIweqYpKNsMAZaOlOxUPzONBf2U13Hk9n8lT0nKoCPE3PbnC
+         U1HA==
+X-Forwarded-Encrypted: i=1; AL+hErF4sXCWQKFPhI+7tvXN4cWT1NkfvB66GtTQuSvxp+/ZUOo3GXMpLwGSzrUfcJqTZ1a2REWvHWoxecWcMaCbil+bNNE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MWBF/4CpTmzhtUUIwTlwPeKC6ax36ldN8b/Vw1gk/rnHg4MU0
+	NrfAFleYZFLbGaQ50yFAfA74HrMTuAThEanTpxFa6ZpnRlP7v01m8xN5
+X-Gm-Gg: AZFdTZczT1RW/0iw5rlvxIKIek/Ou+U0LrIh53ODip4JSyNPf5WNpIGkeSnsBaVpnNP
+	41w20W8bXfqakNivnGEgafSvZYcOlBLRA1UJQ1s2eo7iZXEiQ/MPbbGGvjXcWfWdbapl7hb5shO
+	/DlJEYxjqYzOzxGFFHFzEgQ74hk5NV2C7Tfx5ZjnBTfNTtCh/LJplx9tdtiFUaSHFYFdANN7HYH
+	DXdj7+qkeJshUomYhgCTJsnlmuiYRRduFCKXmG5XWVmYOBbAoVS38WcPb9XLHN/pWIvzN7uJJCT
+	tm8g/ms3y4HtipdfdSfvkVRSkgQlzkPCGlmlWzJM2He7oIrHL+T9Sl08RV6Bv4AdnGSp9TyXyRw
+	xFAhRVcz7O9uQMpqx4Yhn8nZtYDZEusend812idsYUuCP4a5OK9srI+64Aqy0wfRrbJHbVKRUFp
+	7myJSIMMM2gCGxZsaViWs8155TPoxJiMRTLXBmXjA6MzPYJo9ByQ8uf6PHeTMPftVS/52qZPESA
+	CB3uvHTUaE0i9pl3TsvyzFYU4FYp/XH/c+aeV1Anz5ul1J5q06GzvwPfMrXS+djTRmcAnVrCezc
+	VLqwqSGaIc1UItR+4fsT5aLV2SitHLP82pHhouNF50CmfbuYfqdxXndQAZAgpBTjpla1k3b7qws
+	P0NQPm0oPum4pY9QSFctPYllrmwieVv8GflHhz08B31sjmkFPYNMl4NdV2pKWhdKqRLMmW223Li
+	xq2nBqu6naO2gOpFlW6I90Cmfm7r8I2D9o
+X-Received: by 2002:a05:600c:1d0a:b0:4bb:840c:72f2 with SMTP id 5b1f17b1804b1-4bb889323a1mr569152625e9.25.1795910780783;
+        Sat, 28 Nov 2026 16:06:20 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a02-3100-a9a0-e301-d19e-76f1-f69d-bf77.310.pool.telefonica.de. [2a02:3100:a9a0:e301:d19e:76f1:f69d:bf77])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm543547495e9.0.2026.11.28.16.06.18
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 16:06:19 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing: Don't use TRACE_BRANCH_BIT as a mask
+Date: Sun, 29 Nov 2026 01:06:09 +0100
+Message-Id: <20261129000609.45955-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -75,57 +98,84 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 27 Nov 2026 18:01:17 -0500 Yury Norov <ynorov@nvidia.com> wrote:
+TRACE_BRANCH_BIT is a bit number, but the branch tracer uses it as a
+mask on current->trace_recursion. Instead of its own bit, the branch
+tracer tests, sets and clears bits that function tracing uses for its
+own recursion protection.
 
-> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> nr_node_ids describes the runtime node ID usage.
-> 
-> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> actual number of nodes is typically smaller. All nodemask functions
-> currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> on every traversing operation.
-> 
+While a function tracing callback holds one of these bits, the current
+task's branch events are lost. This includes events in an interrupt that
+arrives during the callback.
 
-Thanks Yury, this is a worthy effort!
+Use the trace_recursion_*() helpers, which take a bit number.
 
+Fixes: 6224beb12e19 ("tracing: Have branch tracer use recursive field of task struct")
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+---
+Assisted by an LLM.
 
-First thought: mainline Linux defaults x86_64 MAX_NUMNODES to 64.  But
-99.9% of our users say "well that's crap, let's use X instead".
+In mainline, the mask only covered unused bits until v5.7, when commit
+5412e0b763e0 ("tracing: Remove unused TRACE_BUFFER bits") moved the
+function tracing bits to 0-3. TRACE_BRANCH_BIT is now 15 (bits 0-3) in
+mainline and 6.1.y to 7.3.y, and 10 (bits 1 and 3) in 5.10.y and 5.15.y.
 
-The below is unreliable and very approximate, but my LLM's scouring
-turned up the following guesstimates:
+Tested on v7.4-rc2 with PREEMPT and PROVE_LOCKING in an arm64 KVM guest
+on a Raspberry Pi 500+. I ran function and function_graph with the
+branch option set while forking processes. Test-only counters recorded
+skips that were not due to recursion.
 
-Who                    MAX_NUMNODES
-RHEL                   1024
-SUSE                   1024
-Oracle                 1024
-Ubuntu                 1024
-Debian                 1024
-Fedora                 1024
-AWS                    ~1024
-Google                 ~64
-Microsoft              ~1024
-Meta                   ~64-1024
-Tencent                ~1024
+Share of non-recursive branch events skipped, three boots each:
 
-I suggest that we change mainline's default so what-we're-testing
-better represents what-they're-using.  This somewhat offtopic, but
-wdyt?  Would such a change affect this patchset?
+                      v7.4-rc2                + this patch
+             function     function_graph     (both tracers)
+  hardirq    7.5-18.8%    10.6-11.0%         0
+  softirq    4.0-5.4%     6.3-7.3%           0
+  task       0.1%         0.4%               0
 
-> This series switches the kernel to runtime length of nodemasks, which
-> also saves up to 8K of .text for minimal config, and accelerates basic
-> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+The branch tracer alone shows 0 on both kernels. Recursion is still
+caught with the patch. These are debug kernels with test counters, so
+other setups will show different rates. NMIs and other architectures are
+untested.
 
-I'm saddened by how many instances of MAX_NUMNODES remain in the tree! 
-I'd love to see that become zero.  But that would involve using
-alloca() or its equivalents.  I think alloc() is neat but I've always
-lost that fight (LT), never really understood why.
+ kernel/trace/trace_branch.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Series looks nice, applies cleanly for me.  Sashiko said a thing
-(https://sashiko.dev/#/patchset/20261127230128.111933-1-ynorov@nvidia.com).
-I'll continue to monitor, see what reviewers have to say (please).
+diff --git a/kernel/trace/trace_branch.c b/kernel/trace/trace_branch.c
+index d8e97ad798f0..ed19e69f9294 100644
+--- a/kernel/trace/trace_branch.c
++++ b/kernel/trace/trace_branch.c
+@@ -38,7 +38,7 @@ probe_likely_condition(struct ftrace_likely_data *f, int val, int expect)
+ 	unsigned int trace_ctx;
+ 	const char *p;
+ 
+-	if (current->trace_recursion & TRACE_BRANCH_BIT)
++	if (trace_recursion_test(TRACE_BRANCH_BIT))
+ 		return;
+ 
+ 	/*
+@@ -52,7 +52,7 @@ probe_likely_condition(struct ftrace_likely_data *f, int val, int expect)
+ 		return;
+ 
+ 	raw_local_irq_save(flags);
+-	current->trace_recursion |= TRACE_BRANCH_BIT;
++	trace_recursion_set(TRACE_BRANCH_BIT);
+ 	if (!tracer_tracing_is_on_cpu(tr, raw_smp_processor_id()))
+ 		goto out;
+ 
+@@ -80,7 +80,7 @@ probe_likely_condition(struct ftrace_likely_data *f, int val, int expect)
+ 	trace_buffer_unlock_commit_nostack(buffer, event);
+ 
+  out:
+-	current->trace_recursion &= ~TRACE_BRANCH_BIT;
++	trace_recursion_clear(TRACE_BRANCH_BIT);
+ 	raw_local_irq_restore(flags);
+ }
+ 
+
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+-- 
+2.39.5
 
