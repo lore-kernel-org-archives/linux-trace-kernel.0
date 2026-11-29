@@ -1,90 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795926548;
-	b=ITY9x4LrqEwH93ZDxGyKhtx6/iYljmB156BuXgGCv1MlLemQu5RAJ7+ST+7gsot5xy7/
-	 1CbO7j+5XGZoTfrNkFhnCtZAAFmiD7fyeDHzzipZTt1BCEwPXinenYeySPvGATQuXShIm
-	 qWzyVMeDaM3iXkBQfO62E4IQQhw7XqfLOuo+GqwpKkZ3fSd+Ilk+KDJxEzWUpKP8UpBTi
-	 YfmVUDLeRRFGIivWsqrKf27kK7jIyTiCKvpFP/E4JrttAiCYbbeB2MUQYQH23mJjvJaRZ
-	 BUdnENTvVoq4G6oCxMaxY8lfDOSAmdbF2eBVULlpP6pQqQoElwkf4+pm6k64ti7j+Rw==
+	t=1795946936;
+	b=2hEfdZWcsYQMenL/M1sEIfBKpvlkh4hDzJdl2DpPS0ITdR9bw9UT9If8kesuYP0QrBXM
+	 3FMPLGqLQS19h919sCopnCUPvb4gfrPq6nqML5Kqta8p+LbeFCis4ztHYBiCkdYZSR//S
+	 yt4sqi3WO0hvHmUOowYM5Zyv1xMYUxO2GpqXX1wZ5nLt0oViyRWG1IhGR6QabijBMx5Zu
+	 nHY+nq46DNvzrb5WRXaXipON/5XQd+Kx5cvdHLVb4JTzUhDhKp/P84KQ3KattjsB3X8PK
+	 c0jSqIEOiTOg4r+NupwIW3bA785QK7XKK4eizM2n+jBTx1Ran/RUsloo9hIdq5xngMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795926548;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=vwc9ylwkU+jYXo4AIKK4eBXUYl3jI/byQQbzMCUxBwI=;
-	b=hjVrRL+8rdFadEvgRmVrXFqkCQItnacD9ftPsItq05yh8li43GZZJRapGfJqHgO3Qst7
-	 4YRaktVlWTBRFk1Wwz7ZCKeLFkLF2bMIcgIt1Vu4AyBeQgNmo4laTz0b+SZ4HM8BxrACO
-	 IWvaoPLDusl2epKkV68/gzLmB56zQUis41ZwWg+4sfCh4SEyoAMh/2v/EYnZ9hXVWlBQp
-	 J52dwTG4OyV3nH7gxNbxjGg7eOO61EwUKU9O538D6OZxRHn8Lz7m0LHzD2pXIeKKorxUc
-	 iVVXYcUUbVt9SMYNgcm88wFEwWDIaKocAXxUzLM03k2ghLCV/1IdP1NP1a1mXZsYs+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946936;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bgOyslr1RF4eCQYjdzV3ZCuOmoCd4JO9nJIYfimxhcw=;
+	b=5nVhICoF3jk30TBznrKPv+MoQeVXZX567Mq8CSlirB69bfgxJ34cHrDUbZWPWtzqbyJx
+	 K+evx9HnOxvrLD0prAcKtAc7stPi9xIk94GXBY+41n8nknxZS4lbLRebGtI6U9uF9Ao3d
+	 52nbOrIo7vRxUq/nZUZUeJTAeTay7NwikSbWjpWb/5MFiN8biRiAKf1i/g6BkRG9yB0ev
+	 GH2QAko/rNgCNNU1bf4nJPzRyOjzlGpjxa6iNu3OQvSdrLYliZ7Z83kOu/oHKsBezJTP1
+	 bRZBSmXtXl/EytrPRVCJJLO3aPGcU4Wi9d4eULgZeGozlqaAHDyE2bbjpGLY1FXBL3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b="Bp591w/I";
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoEYd7Pb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90E8606A324
-	for <linux-trace-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90E8606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3B7606A327;
+	Sun, 29 Nov 2026 10:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Bp591w/I
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c51d016c75dso343031766b.1
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:29:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1795926546; x=1796531346; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vwc9ylwkU+jYXo4AIKK4eBXUYl3jI/byQQbzMCUxBwI=;
-        b=Bp591w/Ivqj81DKR4isc1ngY5sy7urDklQLLVT7ICF9hKorP7DKaHVvJlFEgBdqTA+
-         Z6wf6VKAaAivigxee4lgA2CuGJgsRTCv/DzjXklW0HunUMTuFOMKQKTSLA90zqFQ2adb
-         Q1VqK9TiymPe/yaAK7NzF+8FY6Nd293W5Slg8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795926546; x=1796531346;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vwc9ylwkU+jYXo4AIKK4eBXUYl3jI/byQQbzMCUxBwI=;
-        b=pFkhLs8lEFSDZOIb7QthE72TB70R7g54KUU9k3axgP7dCuJhsRgGfkyPGyl3QXJS37
-         UR9SjDIlbBz3GNO+YQE75E9JbXpWNJH8yzRQDg9IPsS1hJ2W+gAOCGEGWvosQXqzBgoW
-         e5R5f2RRXysdVBLaEFcKS+qlvBWhic0bR6WYow/VhfPyYgIhe+M8S8WWYqlRujJ4BtEs
-         sgGIRg1oka6eNzSUzsik+00PgKQoI5phHl3q5+l77RNys5fnwx7Xmn+/CrgNMUUKCGDn
-         8qn8shNccFY3ImWYVIDEhqB0NGX6ILSfV1DIlFurHnVKEtg8Mp7GZ07dnCKSco8p3lBC
-         r0SQ==
-X-Forwarded-Encrypted: i=1; AL+hErF8jF68EjDj7RQrC2loy/VD0kfNfpn/DxheFEgLekQOJB6jtvROLapo98O4abv836t4jpHU0NjrcIO75mFg8AMuF+A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XLN7MatePhLG4r+9CFIGWm7j8V5w+6R2T3uqcAjlUlzDAjqNE
-	Fjg04bDf0gyaUcejP4Gg0YFz2r0SctaDSV77lB5yT4DOmSK5S6D6zwvyQckMm00REILZ0+/l0EY
-	F87cgFgk=
-X-Gm-Gg: AZFdTZeOww6+RJaA+HIgsD2ntgHykeb0MwYohqnOXuxk0Y/UXD+LWL0y/7R/5ylTs9P
-	W45r2EsYcyqw5oAn6qPxxT7QxzMbNJF4+Oo5ijzsecIvMBIKlgeACqMQkL0POfotVUOZI5VjhCp
-	iZTXaG8mxJesCrb3YEQnJ48m2zuqAUgQH0E7n4nuDD5+cfmE3t2IJA+lSOWZrDLhg4Gwki2fg2b
-	3MS//YlyPNG2VOhMjFdxLRIW7ra9p0kVlw9N5rocNvkkgvp4t6kE2G8ay1e9BM/4kGPqPBg1eSW
-	tP7wkRsKtcr6og6WE1eojWWGJ9dVlHxgYq0tsCcnk+9zThbWcyX/wGKvSlmBK9F973YRogxd4cY
-	yk36iryMRBk9+v6Cu3bJhsMhKZuv0xMWkVwAh+bBWqcw20687IbLtUCFj5v2h1Lzos9cNF3TOPk
-	+3xxJESv/07++cUStsovxOHjSXAzB3yRg24d2I/GSYcqH10qsxXTTr5KDHcRLTCm6+p9+Enem8y
-	HdG9iwglN1gs1aE9hFzBO108k8c53WNMSJHLwam1U/PmH1n7kTc4yKm6iLB2SEDhaA20z4S7ONH
-	vcVdRuLJYuO6iEvhei9OmBNcbfPRJrMf+Ek3cMjAjqDjRu3qdMQC36eA+tfN1q7C066RRSG/6vl
-	2sC8=
-X-Received: by 2002:a17:906:4750:b0:c3f:dce3:20d5 with SMTP id a640c23a62f3a-c513a88a462mr1882670366b.22.1795926546270;
-        Sat, 28 Nov 2026 20:29:06 -0800 (PST)
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com. [209.85.218.43])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae9f705sm1027518566b.42.2026.11.28.20.29.06
-        for <linux-trace-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 20:29:06 -0800 (PST)
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c51d016c75dso343031266b.1
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:29:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEZunDlT9R/nVj6plvMzdxUAan65MxiKIxbjLzaBdMsAno5mxrJmi4Qc2chvqv0v6SqoH2kUY4GLPFiXSIDLune/Ao=@vger.kernel.org
-X-Received: by 2002:a05:6402:ea9:b0:6bb:57f0:6912 with SMTP id
- 4fb4d7f45d1cf-6bb57f06ee9mr7437147a12.41.1795926133205; Sat, 28 Nov 2026
- 20:22:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoEYd7Pb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41C81F00939;
+	Sun, 29 Nov 2026 10:08:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795946936;
+	bh=bgOyslr1RF4eCQYjdzV3ZCuOmoCd4JO9nJIYfimxhcw=;
+	h=From:To:Cc:Subject:Date;
+	b=FoEYd7Pb146V0voJlw8OuLVM41tefuqrwziS6gSlIYohmuncxHL1ulRe2ySr5m4Hi
+	 Bcar0vQ2cFf8XKQPhlytmR6he+2wjxoPaEDX8pm386MnOeWwYJIP0tc0VndAn+l317
+	 Ifzz5n9hKpPYc2fpC53OmDFY8u/NeGVUD2YTSMiMGXRcJIzbn+7wtGc5Ib5Gk6w2NA
+	 CfaapiICu/2T0relOtAxuUXkiWb/IIKq03RBNrHluqkeBRuyEW1YzhfT2EZbWgI9ky
+	 UjSu+6g+qkaxSN8gsCQomrt37ZHrkRdfkJS0hZlDTY9aH0aCzBk0bEy9cmLgZELdFZ
+	 mHwBXsPB5CNTA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: snambakam@microsoft.com, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Andrew Morton <akpm@linux-foundation.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: [RFC PATCH v2 0/5] bootconfig: Support multiple named bootconfigs in initrd
+Date: Sun, 29 Nov 2026 18:50:47 +0900
+Message-ID: <20261128011620.54399-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -94,45 +55,142 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127230128.111933-1-ynorov@nvidia.com> <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
- <awuVms9ASXmn3Get@yury> <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
-In-Reply-To: <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Sat, 28 Nov 2026 20:21:56 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg-yRn_ZYHMnG1FrWKfoD5_W7v52Nz2jdAUUxxPgdvF7Q@mail.gmail.com>
-X-Gm-Features: Aa3M54pM1vyMhwS-Ru4hoStPt4tsT8sVqtyni4KzyDf6TMpNajHzoL8nMtDqZ44
-Message-ID: <CAHk-=wg-yRn_ZYHMnG1FrWKfoD5_W7v52Nz2jdAUUxxPgdvF7Q@mail.gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
-	Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 at 20:20, Andrew Morton <akpm@linux-foundation.org> wrote:
->
-> otoh, I'm sure our downstream have considered all this and have good
-> reasons for these configurations
+Hi,
 
-LOL. No, I think you're giving them much too much credit.
+This RFC v2 series proposes support for bundling multiple named
+bootconfig files in a single initrd image and selecting which subset to
+load at boot time via the kernel command line.
 
-Their configurations and complete random noise. Some of them used to
-just set CONFIG_MAXSMP or something like that.
+This work is based on our discussion at LPC 2026 on supporting multiple
+bootconfigs in single-image / signed Unified Kernel Image (UKI) setups.
+I would appreciate your feedback on the overall design, on-disk format,
+command-line semantics, and user-space CLI before finalizing this
+series.
 
-             Linus
+Changes in v2:
+ - [1/5] Track each open brace's source position in open_brace_pos[]
+   so an unclosed brace on a reopened key reports the offending config
+   and offset instead of blaming the earlier config that defined the
+   key.
+ - [2/5] Fall back to index 0 in setup_boot_config() under
+   CONFIG_BOOT_CONFIG_FORCE=y even when bootconfig=<sel> matches no
+   entry, and document why bootconfig_cmdline_requested() forces early
+   prepending only when no active selection is present.
+   (This can be a discussion point. I think falling back to the default
+    one is still safe enough.)
+ - [3/5] Add a test case in test-bootconfig.sh for unclosed-brace
+   error reporting on a reopened key.
+ - [4/5] Preserve the guest SKIP reason string in host KTAP output
+   in run_boottime_test.sh.
+
+Motivation
+----------
+Bootconfig currently allows only a single bootconfig block appended to
+an initrd. In single-image or signed UKI environments, it is often
+useful to ship a default production bootconfig alongside optional
+debug, tracing, or scenario-specific overlays in the same initrd image,
+and enable or combine them at boot without rebuilding or re-signing the
+image.
+
+Proposed Specification (Feedback Welcome)
+-----------------------------------------
+1. In-band naming ("#BOOTCONFIG-ID: <id>"):
+   Each named bootconfig carries an optional first-line comment
+   "#BOOTCONFIG-ID: <id>" (1..31 bytes matching [A-Za-z_][A-Za-z0-9_.-]*),
+   keeping the existing 20-byte "#BOOTCONFIG" trailer format, size, and
+   checksum framing unchanged for backward compatibility.
+2. Stacked trailers & index 0 as default:
+   Up to XBC_CONFIG_MAX (32) stacked bootconfig trailers can be attached
+   to an initrd. Block 0 (the first block immediately after initramfs)
+   is defined as the default bootconfig rather than the outermost
+   trailer, so appending optional overlays never alters what bare
+   "bootconfig" loads and places the default first in stack-order
+   merging so overlays can override keys via ":=" or "+=". All valid
+   trailers are always stripped from initrd_end so initramfs unpacking
+   is unaffected.
+3. Command-line selection ("bootconfig=[+][<sel>,...]"):
+   Each <sel> may be a bootconfig ID, a 0-based index, or empty (index
+   0, e.g. "bootconfig=,debug"). A leading "+" appends to a prior
+   selection (or to index 0 if none preceded it). Empty "bootconfig="
+   clears any prior selection (for example, to override a UKI .cmdline),
+   unless CONFIG_BOOT_CONFIG_FORCE=y is set, which continues to force
+   index 0 when no config ends up selected. Note that previously empty
+   "bootconfig=" was equivalent to bare "bootconfig".
+   CONFIG_CMDLINE_FROM_BOOTCONFIG on x86 is updated to follow the same
+   selection rule.
+4. User-space CLI ("tools/bootconfig -i <id[,...]>"):
+   Extends tools/bootconfig with "-i" across apply, delete, show, list,
+   and cmdline rendering, with rollback safety on write failure and
+   merge-conflict warnings against block 0. Five new QEMU boottime
+   selftests are included to exercise the selection modes.
+
+Does this specification and command-line/tool interface look reasonable
+for your use cases? Any comments or suggestions are very welcome.
+
+Patch Overview
+--------------
+1. bootconfig: Add multi-config ID helpers and xbc_init_configs() support
+2. bootconfig: Support stacked initrd bootconfigs and bootconfig= selection
+3. tools/bootconfig: Support multiple named bootconfigs with -i option
+4. selftests/ftrace: Add boottime tests for multiple bootconfig selection
+5. Documentation: bootconfig: Document multiple bootconfigs and selection
+
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+  bootconfig: Add multi-config ID helpers and xbc_init_configs() support
+  bootconfig: Support stacked initrd bootconfigs and bootconfig=
+    selection
+  tools/bootconfig: Support multiple named bootconfigs with -i option
+  selftests/ftrace: Add boottime tests for multiple bootconfig selection
+  Documentation: bootconfig: Document multiple bootconfigs and selection
+
+ Documentation/admin-guide/bootconfig.rst      |  82 +-
+ .../admin-guide/kernel-parameters.txt         |  10 +
+ arch/x86/kernel/setup.c                       |   7 +-
+ include/linux/bootconfig.h                    |  32 +
+ init/main.c                                   | 261 ++++--
+ lib/bootconfig.c                              | 490 +++++++++--
+ tools/bootconfig/include/linux/bootconfig.h   |   4 +
+ tools/bootconfig/main.c                       | 779 ++++++++++++++----
+ tools/bootconfig/test-bootconfig.sh           | 128 +++
+ .../testing/selftests/ftrace/boottime/README  |   4 +-
+ .../bootconfigs/bconf-multi-01-default.bconf  |   5 +
+ .../bconf-multi-01-default.debug.bconf        |   5 +
+ .../bconf-multi-02-select.alt.bconf           |   5 +
+ .../bconf-multi-02-select.base.bconf          |   7 +
+ .../bconf-multi-02-select.dbg.bconf           |   7 +
+ .../bootconfigs/bconf-multi-03-append.bconf   |   6 +
+ .../bconf-multi-03-append.dbg.bconf           |   6 +
+ .../bootconfigs/bconf-multi-04-clear.bconf    |   5 +
+ .../bootconfigs/bconf-multi-05-conflict.bconf |   6 +
+ .../ftrace/boottime/run_boottime_test.sh      | 105 ++-
+ .../boottime/tests/bconf-multi-01-default.sh  |  23 +
+ .../boottime/tests/bconf-multi-02-select.sh   |  53 ++
+ .../boottime/tests/bconf-multi-03-append.sh   |  26 +
+ .../boottime/tests/bconf-multi-04-clear.sh    |  26 +
+ .../boottime/tests/bconf-multi-05-conflict.sh |  22 +
+ 25 files changed, 1791 insertions(+), 313 deletions(-)
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-01-default.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-01-default.debug.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-02-select.alt.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-02-select.base.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-02-select.dbg.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-03-append.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-03-append.dbg.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-04-clear.bconf
+ create mode 100644 tools/testing/selftests/ftrace/boottime/bootconfigs/bconf-multi-05-conflict.bconf
+ create mode 100755 tools/testing/selftests/ftrace/boottime/tests/bconf-multi-01-default.sh
+ create mode 100755 tools/testing/selftests/ftrace/boottime/tests/bconf-multi-02-select.sh
+ create mode 100755 tools/testing/selftests/ftrace/boottime/tests/bconf-multi-03-append.sh
+ create mode 100755 tools/testing/selftests/ftrace/boottime/tests/bconf-multi-04-clear.sh
+ create mode 100755 tools/testing/selftests/ftrace/boottime/tests/bconf-multi-05-conflict.sh
+
+
+base-commit: 56bb11fe6aacc7666938e8e6765b44aa0cf1fcdd
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
