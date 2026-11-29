@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.77.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946975;
-	b=iK0Q+QxtlJIcq6nf0RaJdk3PjO+FkrgZkFcN7dxEzZUJuFAx1Xqu+kYgWQ0KkAxaPfZT
-	 QQiD0nXDyVTSxEUlCddrM4FVPReB7s6RENgJFcRyyPt9D7yGDfjYuXManRGQwMEiVU9T5
-	 lS+ZQscX0rnyF/Z0bu+ooOFTWdPUPBbutyDtGTxF1LwcjvlkflEwhn+c0cGwbWM2chdru
-	 WtR8OQh9LwTlpYPBTyxAR3YcxsgER7WIF+9l0DK6kY+CQj6uyaGbPAMpJAHFLw4AMEAPk
-	 ijx3lBDryKTiyA4TZOCBNWu2UAZDgVIxSPaCmzzVvGiOWx/4Rdx3MSSH9Qzxs8lclSA==
+	t=1795950572;
+	b=E1pErd7bpGaB/Np0dOEMW7O+8BuO/G0Iu6gwUuytsWdh7I+UrKHd+cPwgZq0h3ybnjc6
+	 o+PfcVx/TMDlfKoZeei6RlcwOgcNp/xf8/ciFBeNVSa2nvRxZXer5/SIfx6C1pntrQMOP
+	 e67Ium/cHRNI9ySbzCzGWZaK9fgVwPNT7YiTWNpyswNRwWs4lHH2WGCj2ntoQTwjzNO56
+	 Tslszfy1G3Vlp0ey7E1JVdMoX1eZUuLVek4ixCAAl2Rp7wMFmHGU8rasvIeYgjjYU9GZi
+	 LD7DCQUJ3EI0WN63KfYkS6wHZmlERMjLzBGn8uAx1i9De4+3ZBT4RtFCJrK947M7Jgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946975;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Bh3RZXcb3uYbEKnqZcXYEq+hkSmhNaRpNyZW4NzrGuc=;
-	b=Epjo42g7w6PdBLewyhFPrclsm0wRom4qm3qFXRQY9X9FsRmI5S6IQxkkLCS/m83SLGS4
-	 vA8FV9vfMaMrKsRQgF5nyHqu9eE0Gj7H5Kj+ltEqFrGKbxfv52lARqDfnfToBFz4O6TEc
-	 laL5Qgc/swdbjIQtWhl6r523hOF5jAJScF6KiN3LDa5I7L8wLAJt+B1REwosRdjMqh+3A
-	 685qj7kfIfGAQ68SE73ASkZkHUku5ZmPPG7Xzxmb0azvdSSzPMNCVwyqAC0dwskDTvubR
-	 rvFHco7fgOmjaY9kK25sLUS4a5PXxcEtegtBqWeyFMVRoLoywn3YpS7jcxWwCA8OlhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950572;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-Amp-Result:X-Amp-File-Uploaded:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=lXcLvcZh82Oa9oy+vfvyQaefh0x7VRVjV9vHRGXSjsU=;
+	b=FITZzbiBr9i2DVqlsnHLNmRo8/6Hj7FXNziM1rr/diITKnc3aJuBz9hjXwEVtxPPgYY4
+	 sv6APbOI0RbtIK11A5HlXrmewo8gT0ixBiHXjEjlVVcqCtEEgeOt4kMgrlBe4AB+RTjN+
+	 Tu7+qRptDlYqn+0iiY9LIigdQ/BShAp2oJZQ1yDTZKIwdrJxYfRIRH3r8kOzpwfb6OldX
+	 BSh2bNbLXYkgKXcGwZhcdR9OPrFQTxReyaWNhF0pNvFf+c4t2WzycGlFoGMHw5RGDF2kY
+	 n7a43eyavW2GJsOyQuJhJEeD5E1HMXAjWlUj0Pw/ocG2mt0STIZX4xQvNICDZkb5r0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1KaPxAt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA90606A32A;
-	Sun, 29 Nov 2026 10:09:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1KaPxAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA6C1F0089A;
-	Sun, 29 Nov 2026 10:09:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946974;
-	bh=Bh3RZXcb3uYbEKnqZcXYEq+hkSmhNaRpNyZW4NzrGuc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E1KaPxAtSMIcPZT9biRDTxnFHY6kHxbmtbqkW7Qnp7ePOawK8DRzcNV+xzlLE5er2
-	 F4ljNGZ3aO5DNjoviylc7QRZhhQuPSSAuKo/ILDlQwxM4mdgWnE6DoA57HlJGNScx1
-	 BPiyDu9W+9d0MJ70QQCSbo+CIy/Ja1DcMrQyjib9O45jzYOsUaGRyQ8bDBxOwZPSdD
-	 BzcHQlIrDL++s+QWQdvcKqvrhcaIH/MjJi8nE9NcSpGHk7J4P8g5MbDvshThTWaivz
-	 0RexDd1shKD++ESrJILyfuXgjY5oFzBWiHtERHNq0QWsvEkCCKo/jrEN3qyfMFO4DJ
-	 voHwUZA4BMZNw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: snambakam@microsoft.com, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Andrew Morton <akpm@linux-foundation.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v2 5/5] Documentation: bootconfig: Document multiple bootconfigs and selection
-Date: Sat, 28 Nov 2026 01:16:25 +0000
-Message-ID: <20261128011620.54399-6-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261128011620.54399-1-mhiramat@kernel.org>
-References: <20261128011620.54399-1-mhiramat@kernel.org>
+	dmarc=pass header.from=mobileye.com;
+	spf=pass smtp.mailfrom=mobileye.com;
+	arc=none smtp.remote-ip=207.54.77.171
+Received: from esa4.hc555-34.eu.iphmx.com (esa4.hc555-34.eu.iphmx.com [207.54.77.171])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EA53606A31C;
+	Sun, 29 Nov 2026 11:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA53606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
+  t=1795950569; x=1827486569;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=AMHpZgJXU9tsJQKxRzcY36RdLYjKUaoyhFbMXI6w/9c=;
+  b=BHk83mC1MDzCDWR/lv9g8HbEd06EfSzVzAOR+9eD37jzQc1JXUnS5Of1
+   ksMZb4dN9+igye0FB8O5UXi3uQ3eg/t70GBK/w/LjwSPhmL0I915PLnm1
+   Xtz85FHHi8sRb22xU8Fx/UPtUbZAzoUxUifMOaRnFIghi0Pr8lvVj1BIH
+   cknIg+HeTfL01tng2tGzkLSMYa+oYdv2MZIxPgfaicbxQ32hkEx+2dxCP
+   k/6FaAMcoAmB4zemf3SM5VH5QPYtIcn5IAxfz0vHi9FLUI1d4QxYj9zi3
+   pr712BkswJs+IRuO3iFu08hQ+7wcCx60LP/CKRqlLBoYjpAYB9ZWx4cuj
+   w==;
+X-CSE-ConnectionGUID: rziKRHgcRsutRRU+tDmn2A==
+X-CSE-MsgGUID: qTSNEVMaSoed2uIezn3I6Q==
+X-Amp-Result: SKIPPED(no attachment in message)
+X-Amp-File-Uploaded: False
+Received: from unknown (HELO ces01_data.me-corp.lan) ([146.255.191.134])
+  by esa4.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 13:09:22 +0200
+X-CSE-ConnectionGUID: 63x3JaLbTIu5E+HlaTT/MQ==
+X-CSE-MsgGUID: Pi1ZPbt1SD6DTSfuDxYbZQ==
+Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.2])
+  by ces01_data.me-corp.lan with SMTP; 29 Nov 2026 13:17:54 +0200
+Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Sun, 29 Nov 2026 13:09:20 +0200
+From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Subject: [PATCH v6 0/3] riscv: probes: check for LR/SC sequence
+Date: Sun, 29 Nov 2026 13:09:14 +0200
+Message-Id: <20261129-probes-in-lrsc-v6-0-f97e90cf07cf@mobileye.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,138 +66,148 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIANoHDGsC/33Ny27CMBAF0F9BXtcoHj+wWfEfqAs/xsUVxMimU
+ RHKv9eBTdSknd2V7j3zIBVLwkr2mwcpOKSact+CetsQf7L9B9IUWibQgWLt6LVkh5Wmnp5L9VR
+ 4H1B5FwVXpI2uBWP6foLH91euX+4T/W1SpsYp1Vsu9+fHgU29P/GBUUZFNCYEtDIqfbhkl854x
+ 63PFzL5A/wvAO2oAwnS7ZChxhWBzwVYCLwJ1shOGy3Bst2KIOaCXAiiCUI74zquXGBhRZAzAZa
+ CbALXlgNKHr2HX8I4jj/SEyTtyQEAAA==
+X-Change-ID: 20261111-probes-in-lrsc-4ccde6cbf436
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Guo Ren <guoren@kernel.org>, 
+ Pekka Enberg <penberg@kernel.org>, 
+ =?utf-8?q?Patrick_St=C3=A4hlin?= <me@packi.ch>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, 
+ Palmer Dabbelt <palmerdabbelt@google.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ Sashiko <sashiko-bot@kernel.org>, 
+ Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
+X-Mailer: b4 0.16.0
 
-Document stacked initrd bootconfigs, #BOOTCONFIG-ID naming rules,
-index 0 default semantics, XBC_CONFIG_MAX (32) limits, backward
-compatibility and single-image requirements, bootconfig= command-line
-selection syntax, updated CONFIG_CMDLINE_FROM_BOOTCONFIG selection
-rules, and tools/bootconfig -i usage in
-Documentation/admin-guide/bootconfig.rst.
+Patch 1 fixes page fault reported by sashiko-bot@kernel.org that
+existed before this patch series
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Patch 2 rejects probes inside the LR/SC sequence. This commit was
+initially submitted as patch 1 of the series [1].
+Detaching it from that series because it is not depending on other stuff.
+Do a Call Flow Graph analysis to correctly detect reachable SC
+instructions
+
+Patch 3 adds KUnit test, suggested by
+Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com> in [2]
+
+[1] https://patch.msgid.link/20261110-lrsc-only-v6-0-bafc3cc0fcae@mobileye.com
+[2] https://lore.kernel.org/linux-riscv/20261019134121.1763-3-yuanxiaofeng@eswincomputing.com/
+
 ---
- Documentation/admin-guide/bootconfig.rst | 82 ++++++++++++++++++++++--
- 1 file changed, 76 insertions(+), 6 deletions(-)
+Changes in v6:
+- fix logic detecting scan buffer size. if execution continues beyond
+  the current symbol, look if there's adjacent symbol and keep looking
+  within that symbol. this fixes potential access out of code segment
+  following unreachable execution path. Consider
 
-diff --git a/Documentation/admin-guide/bootconfig.rst b/Documentation/admin-guide/bootconfig.rst
-index 3d6412458c8b..72be0df4cb3d 100644
---- a/Documentation/admin-guide/bootconfig.rst
-+++ b/Documentation/admin-guide/bootconfig.rst
-@@ -199,11 +199,11 @@ to/from initrd image. You can build it by the following command::
-  # make -C tools/bootconfig
- 
- To add your boot config file to initrd image, run bootconfig as below
--(Old data is removed automatically if exists)::
-+(Old default data is replaced if it exists)::
- 
-  # tools/bootconfig/bootconfig -a your-config /boot/initrd.img-X.Y.Z
- 
--To remove the config from the image, you can use -d option as below::
-+To remove all boot config files from the image, use the -d option as below::
- 
-  # tools/bootconfig/bootconfig -d /boot/initrd.img-X.Y.Z
- 
-@@ -212,6 +212,69 @@ kernel to look for the bootconfig at the end of the initrd file.
- Alternatively, build your kernel with the ``CONFIG_BOOT_CONFIG_FORCE``
- Kconfig option selected.
- 
-+Attaching Multiple Boot Configs to Initrd
-+-----------------------------------------
-+
-+Multiple bootconfig files (up to 32) can be stacked at the end of an initrd
-+image, which is useful for Unified Kernel Images (UKIs) that bundle a base
-+configuration alongside scenario-specific or debug overlays::
-+
-+ [initrd][block 0 (default)][block 1 (id1)][block 2 (id2)]...
-+
-+Each block has its own ``#BOOTCONFIG\n`` footer. Named blocks carry an
-+in-band comment header on their first line (``#BOOTCONFIG-ID: <id>\n``).
-+Identifiers must be 1 to 31 characters long, start with an ASCII letter or
-+underscore (``[A-Za-z_]`` -- leading digits are reserved for 0-based indices),
-+and contain only ASCII letters, digits, ``_``, ``-``, or ``.``.
-+
-+To attach or replace a named bootconfig, pass ``-i <id>`` to ``bootconfig``::
-+
-+ # tools/bootconfig/bootconfig -a base.bconf /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -i debug -a debug.bconf /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -i trace -a trace.bconf /boot/initrd.img-X.Y.Z
-+
-+To inspect or preview the merged result on the host, or selectively delete
-+configs::
-+
-+ # tools/bootconfig/bootconfig /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -l -i ,debug /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -d -i debug /boot/initrd.img-X.Y.Z
-+
-+The block at index ``0`` is the default bootconfig. ``bootconfig -a`` without
-+``-i`` always places the unnamed block at index ``0``; deleting index ``0``
-+(``bootconfig -d -i 0``) promotes the next block to index ``0`` (making it the
-+new default). At boot time, ``bootconfig`` parameters before ``--`` are
-+evaluated left-to-right:
-+
-+- ``bootconfig`` (bare): selects only the default config (index ``0``).
-+- ``bootconfig=id1,id2`` (or ``bootconfig=0,2``): selects and merges the
-+  listed IDs or 0-based indices in initrd stack order. An empty entry such as
-+  ``bootconfig=,debug`` is shorthand for ``0,debug``.
-+- ``bootconfig=+debug``: appends ``debug`` onto an earlier ``bootconfig=...``
-+  selection on the command line (or onto index ``0`` if no prior
-+  ``bootconfig`` parameter appeared).
-+- ``bootconfig=`` (empty value): clears earlier selections and loads no
-+  bootconfig (unless ``CONFIG_BOOT_CONFIG_FORCE=y`` is set, which forces
-+  index ``0`` when no config is selected).
-+
-+Selected configs are merged in stack order (index ``0`` first, later overlays
-+after), so overlays can use ``:=`` and ``+=`` to override or extend base keys.
-+
-+.. warning::
-+
-+   - **Older kernels**: A kernel without multi-bootconfig support strips and
-+     loads only the outermost trailer (the last overlay) as the sole
-+     bootconfig, leaving earlier trailers inside the initrd where
-+     ``unpack_to_rootfs()`` will fail with ``Initramfs unpacking failed`` (or
-+     fall back to ``CONFIG_BLK_DEV_RAM``).
-+   - **Older tools**: An older ``tools/bootconfig -a/-d`` operates only on the
-+     outermost trailer and leaves earlier stacked blocks behind.
-+   - **Single contiguous trailer stack**: Inner trailers must end at the exact
-+     start of the next trailer with no inter-image padding. All stacked
-+     bootconfig blocks must therefore be attached at the tail of a single
-+     initrd image via ``tools/bootconfig -i`` rather than split across
-+     separately padded initrd images or UKI initrd addons.
-+
- Embedding a Boot Config into Kernel
- -----------------------------------
- 
-@@ -254,10 +317,12 @@ an architecture that selects ``CONFIG_ARCH_SUPPORTS_CMDLINE_FROM_BOOTCONFIG``.
- Currently only x86 selects it; on other architectures the embedded
- bootconfig still works, but only through the late runtime parser.
- 
--The same ``bootconfig`` opt-in applies as elsewhere: the rendered keys
--are prepended only when ``bootconfig`` (in any form) appears on the
--kernel command line, or when ``CONFIG_BOOT_CONFIG_FORCE`` is set, which
--defaults to ``y`` when ``CONFIG_BOOT_CONFIG_EMBED`` is set.
-+The same ``bootconfig`` selection rules apply as elsewhere: the rendered
-+keys are prepended only when index 0 (or the embedded bootconfig's ID) is
-+selected via ``bootconfig`` on the kernel command line, or when
-+``CONFIG_BOOT_CONFIG_FORCE`` is set (which defaults to ``y`` when
-+``CONFIG_BOOT_CONFIG_EMBED`` is set) and no active ``bootconfig=...``
-+selection overrides it.
- 
- For example, given::
- 
-@@ -367,6 +432,11 @@ the padding null characters.)
- Anyway, since bootconfig command verifies it when appending a boot config
- to initrd image, user can notice it before boot.
- 
-+When stacking multiple bootconfig files in an initrd, up to 32 files can be
-+attached. Each individual file must fit within 32KB, while the combined size
-+of all stacked files in the initrd may exceed 32KB as long as the subset
-+selected at boot fits within 32KB and the node limit.
-+
- 
- Bootconfig APIs
- ===============
--- 
-2.43.0
+	li a0, 0
+	bnez a0, 1f
+	ret
+1:
+[end of mapped segment]
+
+  Location 1: is not reachable due to obvious data constrain but CFG
+  tracing v5 was not detecting it. Using symbol size fixes this
+
+- fix detection of the LR/SC loop with arbitrary instructions in path
+  that not taken (patch 2) and add test for it (patch 3). Consider
+
+0:
+	lr.w a0,(a1)		/* [X] kprobe should be rejected */
+	beq a0, a2, 1f		/* [X] kprobe should be rejected */
+	lw a0, (a1)		/* kprobe allowed */
+	ret			/* kprobe allowed */
+1:
+	nop			/* kprobe should be rejected */
+	sc.w a3, a4, (a1)	/* kprobe should be rejected */
+	bnez a3, 0b		/* kprobe allowed */
+
+kprobe at locations marked [X] was mistakenly allowed
+
+- Link to v5: https://patch.msgid.link/20261125-probes-in-lrsc-v5-0-38a32e53fcc2@mobileye.com
+
+Changes in v5:
+- add KUnit tests for text literals inside code and exit branches in the
+  LR/SC loop, both forward and backward (patch 3)
+- Do a Control Flow Graph analysis to correctly detect reachable SC
+  (patch 2)
+- allow backward branch inside LR/SC sequence, it can be on exit
+  path of the valid LR/SC sequence
+- fix LR/SC loop maximum size (patches 2 and 3), reported by
+  Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
+- Link to v4: https://patch.msgid.link/20261115-probes-in-lrsc-v4-0-48b9b036bd1d@mobileye.com
+
+Changes in v4:
+- Add KUnit test as suggested by Guo Ren <guoren@kernel.org>, based on
+  work by Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
+- Scan for SC up to maximum possible sequence length. CPU does not know
+  about symbols, it is not correct to stop scanning at the end of
+  symbol. Globally visible symbol placed within LR/SC sequence should
+  not turn probe within the sequence into acceptable.
+- Link to v3: https://patch.msgid.link/20261112-probes-in-lrsc-v3-0-a95089852a17@mobileye.com
+
+Changes in v3:
+- Fix lr/sc loop detection logic for lr at probe position
+- Add "Fixes" trailers as suggested by sashiko-bot@kernel.org
+- Link to v2: https://patch.msgid.link/20261111-probes-in-lrsc-v2-0-b2525b7e1e8e@mobileye.com
+
+Changes in v2:
+- Allow kprobe on the LR itself unless it is part of the LR/SC loop.
+- Fix error (reported by sashiko-bot@kernel.org) where
+  arch_prepare_kprobe() returns -EILSEQ for LR/SC probes.
+  Make codes returned by arch_check_kprobe to indicate -EINVAL
+  if probe falls within the LR/SC loop, consistent with the case when
+  INSN_REJECTED returned by riscv_probe_decode_insn
+- add patch fixing out-of-bounds read in riscv_probe_decode_insn()
+  reported by sashiko-bot@kernel.org (as patch 1)
+- Link to v1: https://patch.msgid.link/20261111-probes-in-lrsc-v1-1-4f99ddea5f68@mobileye.com
+
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Oleg Nesterov <oleg@redhat.com>
+To: Peter Zijlstra <peterz@infradead.org>
+To: Guo Ren <guoren@kernel.org>
+To: Pekka Enberg <penberg@kernel.org>
+To: Patrick Stählin <me@packi.ch>
+Cc: linux-riscv@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Cc: Palmer Dabbelt <palmerdabbelt@google.com>
+Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+
+---
+Vladimir Kondratiev (3):
+      riscv: kprobes: fix out-of-bounds read in riscv_probe_decode_insn
+      riscv: probes: reject probes inside an LR/SC sequence
+      riscv: kprobes: add KUnit test for LR/SC sequence rejection
+
+ arch/riscv/include/asm/insn.h                      |  29 ++++
+ arch/riscv/kernel/probes/decode-insn.c             | 171 +++++++++++++++++++++
+ arch/riscv/kernel/probes/decode-insn.h             |   7 +
+ arch/riscv/kernel/probes/kprobes.c                 |  55 +++++--
+ arch/riscv/kernel/probes/uprobes.c                 |  31 ++++
+ arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S | 171 +++++++++++++++++++++
+ arch/riscv/kernel/tests/kprobes/test-kprobes.c     |  32 ++++
+ arch/riscv/kernel/tests/kprobes/test-kprobes.h     |   6 +
+ 8 files changed, 490 insertions(+), 12 deletions(-)
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261111-probes-in-lrsc-4ccde6cbf436
+
+Best regards,
+--  
+Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 
