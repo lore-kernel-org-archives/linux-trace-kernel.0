@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.90.104.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.77.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795950574;
-	b=BuGMuI7lyDN43k/J31nsYKoombYoDcVuL+hhj/7QVqVlirqMIPe7af/IP3VpDdE0RC2m
-	 tz+g3QN1w28jB3Jhs88rEtbHgDNKo11RuNzRLAv6l45r74EVCWJ9iJnbfW2kBR6Z0bQ2p
-	 5qveO2+h7UBoDWy/cgUQ9zBmxBihEQ0WEIelPFOsM/C7LCMz/WU6X/pPE+jL10mbuMf1Z
-	 V3sCIjlY6+ERSVMc8hF1wb+W25HQQPMqNccAIqwLgUrEY6kZVe+LVEW9ZT8Xd4Bpn5YcP
-	 S+lnnF98mfgp0QBk0kbQ7MXfij79RznuKuvg0BnIwDgRZDwHcYW3FlnpFfa5OY+h17g==
+	b=0NIAHvKBwTuMpN2m/jonBcK2rL0NRemxG2YV0Sa6BQif85UpEDdHGcbp+xHV+vM0yHLk
+	 OBC2AFmhrXVCztxkqvU3uI8GfLu+oF/P8MvslSXto8vH6qXUtWPTeP3vltcLqO/4kT/9O
+	 9lH3HMjtvaBRQf0zT6sPYdWjQQbig3WIEKAQHDnhd6qJ5fcAuIj8Hy2MJgTvLUVJdGR/9
+	 /wgssblU2bFfObjH8l4W/vMIuYf840Xtt8KMRNgfCW3ZdzNLC92Q/0t7cWIdFGCEopSEL
+	 5xm42YFZA4X2fa8+9Qw76GkQm+sJQhVAVdgke+ymXFmA3OfqMSnawwEmRQcQfXwMLzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795950574;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,50 +13,50 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=QTrV3NNnaQdYHGEJh7iMMNtspaB/x4b3d/9ZldBOrvk=;
-	b=YHsznjQLpvRzrl4W97xeIJQQPC2c37XvtWJFS3LcW0DK0fm5I962WPFrGIbQzZly0OVt
-	 S+82Ehqhfchd01YKwxaNgaotLbR/WPv2owDitx+WqVs5JLj/5un8VgqKZW1qBW1GT985F
-	 lZhC83mSErggEcstKz7p1AlLEFi9NUJmNU8FfkTUxkTxAuZyK2fYvrks+bFKBldhbwe9t
-	 vk4kbkLGFss6eCcvZUfg7CeOsEneo6koV15jk6gKbRV/q8R/62GUTM2/de2khYn/feLdH
-	 4jCLYSLjOmuxltl0sM6ux6et1o9cIN+IuzmECgOs2rWTcLY0oRTNPS4rbRSceMcuq9Q==
+	bh=W2Q+sNxcXJxUUYt9CEhK0T0q/P0IbG6XhPYV4IS0i7Q=;
+	b=22WWQM6tuZm7b1mM9pzqL7CVh3fza813q+bQ2qGErp/niSxIJgZy9vlp+I0y2loJd51X
+	 nwlKnLls9ZBEouDA0IqQkeT8XSc4xYCSX4HgXda5TVQEVSavaFOLgNluqBKN301UvlRL2
+	 sky+q79yL9BCyynxxbPYzSuoPkMtDubtlvuZfeOkjNtej9f4KKFpI+/nC3XXK8LVn8+en
+	 RZSkLG1VQTxKi0AGZlZ1UR8anW1fM2aRw2mcyYv7AcWis/AiI4DAaTfsS1GrgI6tr1xNW
+	 5z67Qec/QZ3cCkol0FQOeXiBGuj+tC0/bhyt4so4oflUC2WKauW+ZJmcrjBbh8oTryw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mobileye.com;
 	spf=pass smtp.mailfrom=mobileye.com;
-	arc=none smtp.remote-ip=23.90.104.144
-Received: from esa1.hc555-34.eu.iphmx.com (esa1.hc555-34.eu.iphmx.com [23.90.104.144])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 558DA606A331;
+	arc=none smtp.remote-ip=207.54.77.171
+Received: from esa4.hc555-34.eu.iphmx.com (esa4.hc555-34.eu.iphmx.com [207.54.77.171])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48960606A330;
 	Sun, 29 Nov 2026 11:09:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558DA606A331
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48960606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
-  t=1795950574; x=1827486574;
+  t=1795950573; x=1827486573;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=S/h2yY1NM06EHwrC0govMQyUOaLUd67xZK9IuVM4/2I=;
-  b=bjGUCWE7tT+Mw6lI6VOxbGiEbIcWAje91k6tTQfO6dGtFu3gCjC19YzL
-   kRb53tBR3Y3Cx2vIHXmAUmtWO9WMLUFH30YX09Rpt+HG6u7P1/Or99y8v
-   j+HymsECcbYF0x5PJKPVWQACy+gmH0A4ulLC0fWVLiy/ZL9DOHwHHifa5
-   /Tm2x4I5k2LezCKXYJNUCBKp1Z2vcCaw73XMgY6CexufhFwtFYNzoQcmK
-   gmVb1xaogm6pyUesB7WO49cm8ft3c14Ar+hUqynNPUtLlOi3O+MyBSblv
-   7Q0Zd4cAIOyJNNbEoG4paKfxPGZAoKHxVjblZy1WAhWVa3snAO16An8l9
-   w==;
-X-CSE-ConnectionGUID: TknJdLAwS8aG/uEDnM39lA==
-X-CSE-MsgGUID: vP1v7EW1TWK1qPsXyCD0Gg==
+  bh=yV25rudsBUSu+7bePR8Axwa/nvboby09rNp1lLfB8qM=;
+  b=g7Ao/v/gwxaWzFwYVVmQDdTCtdB92ku6m4wt37AwApoz3jzFfQLtLVOe
+   YgFzNO/sfxLMH6gQ092L8kC/1lhFmKqZCLB70QTi6I2lp96nbU0KskdTF
+   NdiaXEFyDUGB/clWEY7eWnHwn5DNAfd5LcTkWJKdcfOy0sEFgJxkzmc+d
+   7f3La3xXTQaqGdl38uk0kpEwRUNmVLMrmraVmYiT1/Gwvv6/9YIxHzdWx
+   ATcVQWINbjXiOAutQNWki+k4HYK5mE584rrR+LXhcvwWqUhUKX+uYGb4+
+   Gtt9UcRNX9V5P8Bhxfg+p7Nkka/DDoBKDZVFyjxE7xLCW7Gr8Ii6dXmgu
+   g==;
+X-CSE-ConnectionGUID: rziKRHgcRsutRRU+tDmn2A==
+X-CSE-MsgGUID: Aq8z1VNlSCKGQ62f8CC7WQ==
 X-Amp-Result: SKIPPED(no attachment in message)
 X-Amp-File-Uploaded: False
-Received: from unknown (HELO ces03_data.me-corp.lan) ([146.255.191.134])
-  by esa1.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 13:09:25 +0200
-X-CSE-ConnectionGUID: 2hIOtHluSHinJDhVVoRxuw==
-X-CSE-MsgGUID: ZVkuNORORr6vF2zeBcOypg==
+Received: from unknown (HELO ces01_data.me-corp.lan) ([146.255.191.134])
+  by esa4.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 13:09:23 +0200
+X-CSE-ConnectionGUID: zzTao/ymSSOk3W18vQ4oqA==
+X-CSE-MsgGUID: 6eRJMIstQc2NHg4pZhuaAA==
 Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.3])
-  by ces03_data.me-corp.lan with SMTP; 29 Nov 2026 13:17:43 +0200
-Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Sun, 29 Nov 2026 13:09:23 +0200
+  by ces01_data.me-corp.lan with SMTP; 29 Nov 2026 13:17:56 +0200
+Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Sun, 29 Nov 2026 13:09:22 +0200
 From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Date: Sun, 29 Nov 2026 13:09:17 +0200
-Subject: [PATCH v6 3/3] riscv: kprobes: add KUnit test for LR/SC sequence
- rejection
+Date: Sun, 29 Nov 2026 13:09:16 +0200
+Subject: [PATCH v6 2/3] riscv: probes: reject probes inside an LR/SC
+ sequence
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -68,7 +68,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-probes-in-lrsc-v6-3-f97e90cf07cf@mobileye.com>
+Message-Id: <20261129-probes-in-lrsc-v6-2-f97e90cf07cf@mobileye.com>
 References: <20261129-probes-in-lrsc-v6-0-f97e90cf07cf@mobileye.com>
 In-Reply-To: <20261129-probes-in-lrsc-v6-0-f97e90cf07cf@mobileye.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -80,281 +80,502 @@ To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
 Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  linux-trace-kernel@vger.kernel.org, 
  Palmer Dabbelt <palmerdabbelt@google.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 X-Mailer: b4 0.16.0
 
-Extend the kprobes KUnit test with a function containing an LR/SC
-sequence and assert that register_kprobe() accepts a probe placed
-right before or right after the sequence, and rejects a probe
-placed on the LR, on an instruction inside the sequence, or on
-the SC.
+A kprobe or uprobe replaces an instruction with a breakpoint. The trap
+clears the hart's reservation, so if the breakpoint sits on the LR, on
+the SC, or on any instruction between them, the SC fails, the loop
+branches back to the LR and the probe fires again. The sequence never
+completes.
 
-Add never-executed functions that imitates:
-- valid short LR/SC loop
-- valid maximum size LR/SC loop
-- CAS like valid LR/SC with fail and success exit paths
-  before, after or within the LR/SC loop
-- LR without SC mimicking __cmpwait where LR is followed by
-  the conditional branch
-- literals inside code, with value interpreted as SC
+This has always been possible on RISC-V, because cmpxchg and the
+conditional atomics are LR/SC loops. arm64 has the same problem and
+rejects probes inside an exclusive-load/store-exclusive region.
 
-Suggested-by: Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
+On the other hand, if LR is not paired with SC, breakpoit at LR or
+after it is OK. LR/WRS sequence is an example - breakpoint can be set
+anywhere.
+
+For the instructions between LR and SC, use the rules for a constrained
+LR/SC loop. According to the spec [1], valid constrained LR/SC loop
+shall spat at most 16 instructions placed sequentially in memory,
+including
+
+- LR instruction that begins the LR/SC sequence
+- dynamic code between LR and SC
+- SC instruction that ends the LR/SC sequence
+- code to retry
+
+The dynamic code executed between the LR and SC instructions can only
+contain instructions from the base ''I'' instruction set, excluding
+loads, stores, backward jumps, taken backward branches, JALR, FENCE,
+and SYSTEM instructions. Compressed forms of the aforementioned ''I''
+instructions in the C (hence Zca) and Zcb extensions are also permitted.
+
+Scan forward from the probed instruction. Perform CFG (call flow graph)
+analysis to unambiguate constructs like literals inside the code.
+Simple linear scan does not work here. Consider
+
+	j 1f
+	.word 0x18c7b62f /* sc.d    a2,a2,(a5) */
+1:
+
+Linear scan will mis-interpret literal as instruction.
+
+No reasonable code uses SC instruction that is not part of the
+constrained LR/SC loop, thus reaching an SC through permitted
+instructions only means the probe sits inside a sequence; any other
+instruction, an LR, the end of the window or the end of the readable
+text means it does not. Only a sequence that follows these rules is
+guaranteed to make progress, so a probe inside any other one is already
+on unsupported ground.
+Scanning forward rather than tracking state from the start of the
+function also keeps an LR that has no SC, such as the one in
+__cmpwait() where LR followed by WRS.NTO, from affecting probes later
+in the same function.
+
+kprobes scan the kernel text up to the end of the reachable text
+within the maximum possible buffer for the LR/SC sequence. Due to CFG
+analysis only reachable instructions read, meaning no out of code
+segment access performed.
+
+uprobes have only the probed instruction copied, so they read the
+text that follows it from the task, which the caller's mmap_lock
+allows.
+
+[1] https://docs.riscv.org/reference/isa/v20260120/unpriv/a-st-ext.html#sec:lrscseq
+
+Fixes: c22b0bcb1dd0 ("riscv: Add kprobes supported")
+Fixes: 74784081aac8 ("riscv: Add uprobes supported")
 Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 ---
- arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S | 171 +++++++++++++++++++++
- arch/riscv/kernel/tests/kprobes/test-kprobes.c     |  32 ++++
- arch/riscv/kernel/tests/kprobes/test-kprobes.h     |   6 +
- 3 files changed, 209 insertions(+)
+ arch/riscv/include/asm/insn.h          |  29 ++++++
+ arch/riscv/kernel/probes/decode-insn.c | 171 +++++++++++++++++++++++++++++++++
+ arch/riscv/kernel/probes/decode-insn.h |   7 ++
+ arch/riscv/kernel/probes/kprobes.c     |  53 +++++++---
+ arch/riscv/kernel/probes/uprobes.c     |  31 ++++++
+ 5 files changed, 280 insertions(+), 11 deletions(-)
 
-diff --git a/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S b/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S
-index 15e50934bbd7..51821a777c3f 100644
---- a/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S
-+++ b/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S
-@@ -198,6 +198,135 @@ SYM_FUNC_END(test_kprobes_c_jal)
+diff --git a/arch/riscv/include/asm/insn.h b/arch/riscv/include/asm/insn.h
+index c3005573e8c9..15ea119a537e 100644
+--- a/arch/riscv/include/asm/insn.h
++++ b/arch/riscv/include/asm/insn.h
+@@ -10,11 +10,16 @@
  
- #endif /* CONFIG_RISCV_ISA_C */
+ #define RV_INSN_FUNCT3_MASK	GENMASK(14, 12)
+ #define RV_INSN_FUNCT3_OPOFF	12
++#define RV_INSN_FUNCT5_MASK	GENMASK(31, 27)
++#define RV_INSN_FUNCT5_OPOFF	27
++#define RV_INSN_FUNCT7_MASK	GENMASK(31, 25)
++#define RV_INSN_FUNCT7_OPOFF	25
+ #define RV_INSN_OPCODE_MASK	GENMASK(6, 0)
+ #define RV_INSN_OPCODE_OPOFF	0
+ #define RV_INSN_FUNCT12_OPOFF	20
  
-+SYM_FUNC_START(test_kprobes_lrsc)
-+test_kprobes_lrsc_addr0:
-+	nop
-+	/* valid short LR/SC loop */
-+1:
-+test_kprobes_lrsc_addr1: /* expect: rejected */
-+	lr.w t0, 0(a0)
-+test_kprobes_lrsc_addr2: /* expect: rejected */
-+	addi t0, t0, 1
-+test_kprobes_lrsc_addr3: /* expect: rejected */
-+	sc.w t0, t0, 0(a0)
-+test_kprobes_lrsc_addr4:
-+	bnez t0, 1b
-+
-+	/* part of __cmpwait - not a valid LR/SC sequence - no SC */
-+test_kprobes_lrsc_addr5:
-+	lr.w	t0, 0(a0)
-+test_kprobes_lrsc_addr6:
-+	and	t0, t0, a1
-+	xor	t0, t0, a2
-+	bnez	t0, 1f
-+test_kprobes_lrsc_addr7:
-+	nop /* shoult be wrs.nto on platforms with zawrs */
-+1:
-+	nop
-+	ret
-+
-+	/* valid LR/SC loop with maximum number of instructions */
-+1:
-+test_kprobes_lrsc_addr8: /* expect: rejected */
-+	lr.w t0, 0(a0)
-+test_kprobes_lrsc_addr9: /* expect: rejected */
-+	.rept 13
-+	nop
-+	.endr
-+	sc.w t0, t0, 0(a0)
-+	bnez t0, 1b
-+	ret
-+SYM_FUNC_END(test_kprobes_lrsc)
+ #define RV_ENCODE_FUNCT3(f_)	(RVG_FUNCT3_##f_ << RV_INSN_FUNCT3_OPOFF)
++#define RV_ENCODE_FUNCT5(f_)	(RVG_FUNCT5_##f_ << RV_INSN_FUNCT5_OPOFF)
+ #define RV_ENCODE_FUNCT12(f_)	(RVG_FUNCT12_##f_ << RV_INSN_FUNCT12_OPOFF)
+ 
+ /* The bit field of immediate value in I-type instruction */
+@@ -136,7 +141,13 @@
+ 
+ /* parts of opcode for RVG*/
+ #define RVG_OPCODE_FENCE	0x0f
++#define RVG_OPCODE_OP_IMM	0x13
+ #define RVG_OPCODE_AUIPC	0x17
++#define RVG_OPCODE_OP_IMM_32	0x1b
++#define RVG_OPCODE_AMO		0x2f
++#define RVG_OPCODE_OP		0x33
++#define RVG_OPCODE_LUI		0x37
++#define RVG_OPCODE_OP_32	0x3b
+ #define RVG_OPCODE_BRANCH	0x63
+ #define RVG_OPCODE_JALR		0x67
+ #define RVG_OPCODE_JAL		0x6f
+@@ -188,6 +199,17 @@
+ #define RVG_FUNCT12_EBREAK	0x1
+ #define RVG_FUNCT12_SRET	0x102
+ 
++/* parts of funct5 code for A extension */
++#define RVG_FUNCT5_LR		0x02
++#define RVG_FUNCT5_SC		0x03
 +
 +/*
-+ * CAS with both success and fail exit paths using
-+ * instructions not acceptable inside LR/SC loop. Probe
-+ * rejected for "cas*" labels inside LR/SC and accepted for
-+ * "after_cas*" locations
++ * The AMO funct3 field holds the access width: 010 for .w, 011 for .d.
++ * Matching bits 14:13 alone accepts both and nothing else.
 + */
-+SYM_FUNC_START(test_kprobes_cas)
-+1:
-+cas0: /* expect: rejected */
-+	lr.w   t0, (a0)
-+cas1: /* expect: rejected */
-+	bne    t0, a1, 2f
-+cas2: /* expect: rejected */
-+	sc.w   t0, a2, (a0)
-+after_cas0:
-+	bnez   t0, 1b
-+	li     a0, 0
-+	ret
-+2:
-+after_cas1:
-+	lw     a0, (a0)
-+	ret
-+SYM_FUNC_END(test_kprobes_cas)
++#define RVG_AMO_WIDTH_MASK	GENMASK(14, 13)
++#define RVG_AMO_WIDTH_WD	BIT(13)
 +
-+/*
-+ * valid constrained LR/SC sequence can contain a backward branch on a failure path.
-+ *
-+ * Consider this CAS example, where the failure path placed before the LR/SC sequence
-+ */
-+
-+SYM_FUNC_START(test_kprobes_inv_cas)
-+before_invcas0:
-+	j 1f
-+2:
-+	li a0, -1
-+before_invcas1:
-+	ret
-+1:
-+invcas0: /* expect: rejected */
-+	lr.w   t0, (a0)
-+invcas1: /* expect: rejected */
-+	bne    t0, a1, 2b
-+invcas2: /* expect: rejected */
-+	sc.w   t0, a2, (a0)
-+after_invcas0:
-+	bnez   t0, 1b
-+	li     a0, 0
-+after_invcas1:
-+	ret
-+SYM_FUNC_END(test_kprobes_inv_cas)
-+
-+SYM_FUNC_START(test_kprobes_lrsc_cas_branch)
-+0:
-+cas_branch0: /* expect: rejected */
-+	lr.w a0,(a1)
-+cas_branch1: /* expect: rejected */
-+	beq a0, a2, 1f
-+cas_branch_exit0:
-+	lw a0, (a1)
-+cas_branch_exit1:
-+	ret
-+1:
-+cas_branch2: /* expect: rejected */
-+	nop
-+cas_branch3: /* expect: rejected */
-+	sc.w a3, a4, (a1)
-+	bnez a3, 0b
-+SYM_FUNC_END(test_kprobes_lrsc_cas_branch)
-+
-+/*
-+ * Literals inside code, with value interpreted as CS
-+ * shall not confuse the parser
-+ * All locations acceptable
-+ */
-+SYM_FUNC_START(test_kprobes_literal)
-+lit0:
-+	nop
-+lit1:
-+	j 1f
-+	.word 0x18c7b62f /* sc.d    a2,a2,(a5) */
-+1:
-+lit2:
-+	jal x0, 1f /* force 32-bit jump instruction */
-+	.word 0x18c7b62f /* sc.d    a2,a2,(a5) */
-+1:
-+lit3:
-+	ret;
-+SYM_FUNC_END(test_kprobes_literal)
-+
- .section .rodata
- SYM_DATA_START(test_kprobes_addresses)
- 	RISCV_PTR test_kprobes_add_addr1
-@@ -253,3 +382,45 @@ SYM_DATA_START(test_kprobes_functions)
- #endif /* CONFIG_RISCV_ISA_C */
- 	RISCV_PTR 0
- SYM_DATA_END(test_kprobes_functions)
-+
-+.section .rodata
-+SYM_DATA_START(test_kprobes_lrsc_allowed_addresses)
-+	RISCV_PTR test_kprobes_lrsc_addr0
-+	RISCV_PTR test_kprobes_lrsc_addr4
-+	RISCV_PTR test_kprobes_lrsc_addr5
-+	RISCV_PTR test_kprobes_lrsc_addr6
-+	RISCV_PTR test_kprobes_lrsc_addr7
-+	RISCV_PTR after_cas0
-+	RISCV_PTR after_cas1
-+	RISCV_PTR lit0
-+	RISCV_PTR lit1
-+	RISCV_PTR lit2
-+	RISCV_PTR lit3
-+	RISCV_PTR before_invcas0
-+	RISCV_PTR before_invcas1
-+	RISCV_PTR after_invcas0
-+	RISCV_PTR after_invcas1
-+	RISCV_PTR cas_branch_exit0
-+	RISCV_PTR cas_branch_exit1
-+	RISCV_PTR 0
-+SYM_DATA_END(test_kprobes_lrsc_allowed_addresses)
-+
-+.section .rodata
-+SYM_DATA_START(test_kprobes_lrsc_rejected_addresses)
-+	RISCV_PTR test_kprobes_lrsc_addr1
-+	RISCV_PTR test_kprobes_lrsc_addr2
-+	RISCV_PTR test_kprobes_lrsc_addr3
-+	RISCV_PTR test_kprobes_lrsc_addr8
-+	RISCV_PTR test_kprobes_lrsc_addr9
-+	RISCV_PTR cas0
-+	RISCV_PTR cas1
-+	RISCV_PTR cas2
-+	RISCV_PTR invcas0
-+	RISCV_PTR invcas1
-+	RISCV_PTR invcas2
-+	RISCV_PTR cas_branch0
-+	RISCV_PTR cas_branch1
-+	RISCV_PTR cas_branch2
-+	RISCV_PTR cas_branch3
-+	RISCV_PTR 0
-+SYM_DATA_END(test_kprobes_lrsc_rejected_addresses)
-diff --git a/arch/riscv/kernel/tests/kprobes/test-kprobes.c b/arch/riscv/kernel/tests/kprobes/test-kprobes.c
-index 027424a3ff7b..ff9d5bb2b998 100644
---- a/arch/riscv/kernel/tests/kprobes/test-kprobes.c
-+++ b/arch/riscv/kernel/tests/kprobes/test-kprobes.c
-@@ -43,8 +43,40 @@ static void test_kprobe_riscv(struct kunit *test)
- 	kfree(kp);
- }
+ #define RVG_MATCH_AUIPC		(RVG_OPCODE_AUIPC)
+ #define RVG_MATCH_JALR		(RV_ENCODE_FUNCT3(JALR) | RVG_OPCODE_JALR)
+ #define RVG_MATCH_JAL		(RVG_OPCODE_JAL)
+@@ -200,6 +222,8 @@
+ #define RVG_MATCH_BGEU		(RV_ENCODE_FUNCT3(BGEU) | RVG_OPCODE_BRANCH)
+ #define RVG_MATCH_EBREAK	(RV_ENCODE_FUNCT12(EBREAK) | RVG_OPCODE_SYSTEM)
+ #define RVG_MATCH_SRET		(RV_ENCODE_FUNCT12(SRET) | RVG_OPCODE_SYSTEM)
++#define RVG_MATCH_LR		(RV_ENCODE_FUNCT5(LR) | RVG_AMO_WIDTH_WD | RVG_OPCODE_AMO)
++#define RVG_MATCH_SC		(RV_ENCODE_FUNCT5(SC) | RVG_AMO_WIDTH_WD | RVG_OPCODE_AMO)
+ #define RVC_MATCH_C_BEQZ	(RVC_ENCODE_FUNCT3(C_BEQZ) | RVC_OPCODE_C1)
+ #define RVC_MATCH_C_BNEZ	(RVC_ENCODE_FUNCT3(C_BNEZ) | RVC_OPCODE_C1)
+ #define RVC_MATCH_C_J		(RVC_ENCODE_FUNCT3(C_J) | RVC_OPCODE_C1)
+@@ -227,6 +251,8 @@
+ #define RVC_MASK_C_EBREAK	0xffff
+ #define RVG_MASK_EBREAK		0xffffffff
+ #define RVG_MASK_SRET		0xffffffff
++#define RVG_MASK_LR		(RV_INSN_FUNCT5_MASK | RVG_AMO_WIDTH_MASK | RV_INSN_OPCODE_MASK)
++#define RVG_MASK_SC		(RV_INSN_FUNCT5_MASK | RVG_AMO_WIDTH_MASK | RV_INSN_OPCODE_MASK)
  
-+static void test_kprobe_riscv_lrsc(struct kunit *test)
+ #define __INSN_LENGTH_MASK	_UL(0x3)
+ #define __INSN_LENGTH_GE_32	_UL(0x3)
+@@ -258,10 +284,13 @@ __RISCV_INSN_FUNCS(bltu, RVG_MASK_BLTU, RVG_MATCH_BLTU)
+ __RISCV_INSN_FUNCS(bgeu, RVG_MASK_BGEU, RVG_MATCH_BGEU)
+ __RISCV_INSN_FUNCS(c_beqz, RVC_MASK_C_BEQZ, RVC_MATCH_C_BEQZ)
+ __RISCV_INSN_FUNCS(c_bnez, RVC_MASK_C_BNEZ, RVC_MATCH_C_BNEZ)
++__RISCV_INSN_FUNCS(c_branch, RVC_MASK_C_BNEZ & ~BIT(13), RVC_MATCH_C_BEQZ)
+ __RISCV_INSN_FUNCS(c_ebreak, RVC_MASK_C_EBREAK, RVC_MATCH_C_EBREAK)
+ __RISCV_INSN_FUNCS(ebreak, RVG_MASK_EBREAK, RVG_MATCH_EBREAK)
+ __RISCV_INSN_FUNCS(sret, RVG_MASK_SRET, RVG_MATCH_SRET)
+ __RISCV_INSN_FUNCS(fence, RVG_MASK_FENCE, RVG_MATCH_FENCE);
++__RISCV_INSN_FUNCS(lr, RVG_MASK_LR, RVG_MATCH_LR)
++__RISCV_INSN_FUNCS(sc, RVG_MASK_SC, RVG_MATCH_SC)
+ 
+ /* special case to catch _any_ system instruction */
+ static __always_inline bool riscv_insn_is_system(u32 code)
+diff --git a/arch/riscv/kernel/probes/decode-insn.c b/arch/riscv/kernel/probes/decode-insn.c
+index 433d9035b888..b097dace41ed 100644
+--- a/arch/riscv/kernel/probes/decode-insn.c
++++ b/arch/riscv/kernel/probes/decode-insn.c
+@@ -4,11 +4,182 @@
+ #include <linux/kprobes.h>
+ #include <linux/module.h>
+ #include <linux/kallsyms.h>
++#include <linux/bug.h>
+ #include <asm/sections.h>
+ 
+ #include "decode-insn.h"
+ #include "simulate-insn.h"
+ 
++/*
++ * Can insn sit between the lr and the sc of a constrained LR/SC sequence?
++ * The ISA allows base integer instructions there, except loads, stores,
++ * JALR, FENCE, SYSTEM, backward jumps and taken backward branches, plus
++ * their compressed forms. Backward branches are allowed on the exit path.
++ */
++static bool __kprobes riscv_insn_is_lrsc_body(u32 insn)
 +{
-+	/* probes outside the LR/SC sequence must be accepted */
-+	for (int i = 0; test_kprobes_lrsc_allowed_addresses[i]; i++) {
-+		struct kprobe kp = {};
-+		int ret;
++	u32 funct3;
 +
-+		kp.pre_handler = kprobe_dummy_handler;
-+		kp.addr = test_kprobes_lrsc_allowed_addresses[i];
-+
-+		ret = register_kprobe(&kp);
-+		KUNIT_EXPECT_EQ_MSG(test, ret, 0, "location %pS rejected", kp.addr);
-+		if (!ret)
-+			unregister_kprobe(&kp);
++	if (GET_INSN_LENGTH(insn) == 2) {
++		switch (insn & RVC_INSN_OPCODE_MASK) {
++		case RVC_OPCODE_C0:
++			/* c.addi4spn; the rest of the quadrant is loads and stores */
++			/*
++			 * 0x0000 is illegal instruction, shouldn't encounter it in the
++			 * reachable code but worth to check to be on the safe side
++			 */
++			return (insn & RVC_INSN_FUNCT3_MASK) == 0 && insn != 0;
++		case RVC_OPCODE_C1:
++			/* Arithmetic, c.j, c.jal and branches, bit 12 is the offset sign */
++			if (riscv_insn_is_c_j(insn) || riscv_insn_is_c_jal(insn))
++				return !(insn & BIT(12));
++			return true;
++		case RVC_OPCODE_C2:
++			funct3 = (insn & RVC_INSN_FUNCT3_MASK) >> RVC_INSN_FUNCT3_OPOFF;
++			if (funct3 == 0)	/* c.slli */
++				return true;
++			if (funct3 == 4)	/* c.mv, c.add, but not c.jr, c.jalr, c.ebreak */
++				return !riscv_insn_is_c_jr(insn) &&
++				       !riscv_insn_is_c_jalr(insn) &&
++				       !riscv_insn_is_c_ebreak(insn);
++			return false;	/* stack loads and stores */
++		}
++		return false;
 +	}
 +
-+	/* probes on or inside the LR/SC sequence must be rejected */
-+	for (int i = 0; test_kprobes_lrsc_rejected_addresses[i]; i++) {
-+		struct kprobe kp = {};
-+		int ret;
-+
-+		kp.pre_handler = kprobe_dummy_handler;
-+		kp.addr = test_kprobes_lrsc_rejected_addresses[i];
-+
-+		ret = register_kprobe(&kp);
-+		KUNIT_EXPECT_LT_MSG(test, ret, 0, "location %pS accepted", kp.addr);
-+		if (!ret)
-+			unregister_kprobe(&kp);
++	switch (insn & RV_INSN_OPCODE_MASK) {
++	case RVG_OPCODE_OP_IMM:
++	case RVG_OPCODE_OP_IMM_32:
++	case RVG_OPCODE_LUI:
++	case RVG_OPCODE_AUIPC:
++	case RVG_OPCODE_BRANCH:
++		return true;
++	case RVG_OPCODE_OP:
++	case RVG_OPCODE_OP_32:
++		/* funct7 0 or 0x20 is base I; anything else is M, B or another extension */
++		return !((insn & RV_INSN_FUNCT7_MASK) & ~(0x20U << RV_INSN_FUNCT7_OPOFF));
++	case RVG_OPCODE_JAL:
++		/* forward only, bit 31 is the offset sign */
++		return !(insn & BIT(31));
 +	}
++	return false;
 +}
 +
- static struct kunit_case kprobes_testcases[] = {
- 	KUNIT_CASE(test_kprobe_riscv),
-+	KUNIT_CASE(test_kprobe_riscv_lrsc),
- 	{}
- };
- 
-diff --git a/arch/riscv/kernel/tests/kprobes/test-kprobes.h b/arch/riscv/kernel/tests/kprobes/test-kprobes.h
-index 537f44aa9d3f..93393e77a2cf 100644
---- a/arch/riscv/kernel/tests/kprobes/test-kprobes.h
-+++ b/arch/riscv/kernel/tests/kprobes/test-kprobes.h
-@@ -19,6 +19,12 @@ extern void *test_kprobes_addresses[];
- /* array of functions that return KPROBE_TEST_MAGIC */
- extern long (*test_kprobes_functions[])(void);
- 
-+/* probe points that must be accepted, terminated by NULL */
-+extern void *test_kprobes_lrsc_allowed_addresses[];
++/* 32-bit Branch Offset (B-Type Format) */
++static inline s32 riscv_get_branch_offset(u32 insn)
++{
++	return RV_EXTRACT_BTYPE_IMM(insn);
++}
 +
-+/* probe points that must be rejected, terminated by NULL */
-+extern void *test_kprobes_lrsc_rejected_addresses[];
++/* 32-bit Jump and Link Offset (J-Type Format) */
++static inline s32 riscv_get_jal_offset(u32 insn)
++{
++	return RV_EXTRACT_JTYPE_IMM(insn);
++}
 +
- #endif /* __ASSEMBLER__ */
++/* Compressed Branch Offset (CB-Type Format) */
++static inline s32 riscv_get_c_branch_offset(u16 insn)
++{
++	return RVC_EXTRACT_BTYPE_IMM(insn);
++}
++
++/* Compressed Jump Offset (CJ-Type Format) */
++static inline s32 riscv_get_c_jal_offset(u16 insn)
++{
++	return RVC_EXTRACT_JTYPE_IMM(insn);
++}
++
++/*
++ * Does the instruction at the start of buf lie inside a constrained LR/SC
++ * sequence? Such a sequence holds at most RISCV_LRSC_MAX_BODY instructions
++ * including the lr and the sc, all from the set above, see comment for the
++ * riscv_insn_is_lrsc_body. Walk forward from the
++ * probed instruction: reaching an sc through permitted instructions only
++ * means the probe sits in the body; anything else, including an lr that
++ * opens a new sequence, means it does not. The walk stops at the end of
++ * buf, so a short buffer only makes the answer more permissive.
++ * Backward branch targets ignored - if it is before LR, this branch is legal;
++ * if it is not, following SC would be in unconstrained LR/SC loop and this is
++ * unsupported.
++ * Only reachable instructions read, all these addresses should be accessible
++ */
++bool __kprobes riscv_probe_in_lrsc_body(const u16 *buf, size_t len)
++{
++	bool reachable_idx[RISCV_LRSC_SCAN_BYTES / 2] = { false };
++	int idx = -1;
++
++	reachable_idx[0] = true; /* instruction at idx 0 is reachable */
++	len = min(len, RISCV_LRSC_SCAN_BYTES);
++
++	if (len < 4) /* SC is 32 bit instruction */
++		return false;
++
++	for (;;) {
++		s32 imm;
++
++		/* find next nearest reachable idx */
++		while (++idx < ARRAY_SIZE(reachable_idx) && !reachable_idx[idx])
++			;
++		if (idx >= ARRAY_SIZE(reachable_idx))
++			return false;
++
++		/* fetch full instruction, 16 or 32 bit */
++		size_t off = idx * 2; /* buffer offset in bytes */
++		u32 insn = buf[idx];
++		size_t insn_len = GET_INSN_LENGTH(insn);
++
++		if (insn_len == 4) {
++			if (off + 4 > len)
++				return false;
++			insn |= (u32)buf[idx + 1] << 16;
++		}
++
++		/* Validate current instruction */
++		/* If we hit an SC, the forward path successfully completes the atomic block */
++		if (riscv_insn_is_sc(insn))
++			return true;
++
++		if (idx == 0) {
++			if (!riscv_insn_is_lr(insn) && !riscv_insn_is_lrsc_body(insn))
++				continue;
++		} else {
++			if (!riscv_insn_is_lrsc_body(insn))
++				continue;
++		}
++
++		/* Control Flow Graph Tracking: mark next reachable positions */
++		if (riscv_insn_is_c_branch(insn) || riscv_insn_is_branch(insn)) {
++			if (insn_len == 2)
++				imm = riscv_get_c_branch_offset(insn);
++			else
++				imm = riscv_get_branch_offset(insn);
++
++			size_t target_off = off + imm;
++
++			if (imm > 0 && target_off < len)
++				reachable_idx[target_off / 2] = true;
++			if (off + insn_len < len)
++				reachable_idx[(off + insn_len) / 2] = true;
++		} else if (riscv_insn_is_c_jal(insn) || riscv_insn_is_c_j(insn) ||
++			   riscv_insn_is_jal(insn)) {
++			if (insn_len == 2)
++				imm = riscv_get_c_jal_offset(insn);
++			else
++				imm = riscv_get_jal_offset(insn);
++
++			size_t target_off = off + imm;
++
++			if (imm > 0 && target_off < len)
++				reachable_idx[target_off / 2] = true;
++		} else {
++			if (off + insn_len < len)
++				reachable_idx[(off + insn_len) / 2] = true;
++		}
++	}
++
++	unreachable();
++}
++
+ /* Return:
+  *   INSN_REJECTED     If instruction is one not allowed to kprobe,
+  *   INSN_GOOD_NO_SLOT If instruction is supported but doesn't use its slot.
+diff --git a/arch/riscv/kernel/probes/decode-insn.h b/arch/riscv/kernel/probes/decode-insn.h
+index 42269a7d676d..996eb4256e0f 100644
+--- a/arch/riscv/kernel/probes/decode-insn.h
++++ b/arch/riscv/kernel/probes/decode-insn.h
+@@ -15,4 +15,11 @@ enum probe_insn {
+ enum probe_insn __kprobes
+ riscv_probe_decode_insn(probe_opcode_t *addr, struct arch_probe_insn *asi);
  
- #endif /* TEST_KPROBES_H */
++/* A constrained LR/SC sequence has at most this many instructions including lr and sc */
++#define RISCV_LRSC_MAX_BODY	16
++/* Bytes from the probed instruction (can be lr) through the farthest possible sc */
++#define RISCV_LRSC_SCAN_BYTES	(RISCV_LRSC_MAX_BODY * 4)
++
++bool __kprobes riscv_probe_in_lrsc_body(const u16 *buf, size_t len);
++
+ #endif /* _RISCV_KERNEL_KPROBES_DECODE_INSN_H */
+diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
+index 63ee5066def5..95899bbaf5cc 100644
+--- a/arch/riscv/kernel/probes/kprobes.c
++++ b/arch/riscv/kernel/probes/kprobes.c
+@@ -49,35 +49,66 @@ static void __kprobes arch_simulate_insn(struct kprobe *p, struct pt_regs *regs)
+ 	post_kprobe_handler(p, kcb, regs);
+ }
+ 
+-static bool __kprobes arch_check_kprobe(unsigned long addr)
++/*
++ * Walk the instructions from the enclosing symbol up to addr to check that
++ * addr is an instruction boundary. Then reject a probe inside an LR/SC
++ * sequence: the breakpoint trap drops the reservation, so the SC would fail
++ * and the loop would hit the probe again on every retry. The sequence is
++ * recognised by a forward scan with the constrained-sequence rules, as for
++ * uprobes, so an lr that is not followed by an sc (as in __cmpwait()) does
++ * not taint the rest of the function.
++ */
++static int __kprobes arch_check_kprobe(unsigned long addr)
+ {
+-	unsigned long tmp, offset;
++	unsigned long tmp, offset, size;
++
++	/*
++	 * start iterating at the closest preceding symbol
++	 * The symbol size does not help here, plain named label within
++	 * the function get listed in the kallsyms_offsets[] and
++	 * symbol size will be mis-reported
++	 */
++	if (!kallsyms_lookup_size_offset(addr, &size, &offset))
++		return -EILSEQ;
++
++	size -= offset;
+ 
+-	/* start iterating at the closest preceding symbol */
+-	if (!kallsyms_lookup_size_offset(addr, NULL, &offset))
+-		return false;
++	/* can it be label inside function? make sure continuation still readable */
++	while ((size < RISCV_LRSC_SCAN_BYTES)) {
++		if (!kallsyms_lookup_size_offset(addr + size, &tmp, NULL))
++			break;
++		if (!tmp)
++			break;
++		size += tmp;
++	}
+ 
++	/* are we at the instruction boundary? */
+ 	tmp = addr - offset;
+ 
+ 	while (tmp <= addr) {
+-		if (tmp == addr)
+-			return true;
+-
++		if (tmp == addr) {
++			if (riscv_probe_in_lrsc_body((u16 *)addr, min(size, RISCV_LRSC_SCAN_BYTES)))
++				return -EINVAL;
++			else
++				return 0;
++		}
+ 		tmp += GET_INSN_LENGTH(*(u16 *)tmp);
+ 	}
+ 
+-	return false;
++	return -EILSEQ;
+ }
+ 
+ int __kprobes arch_prepare_kprobe(struct kprobe *p)
+ {
+ 	u16 *insn = (u16 *)p->addr;
++	int ret;
+ 
+ 	if ((unsigned long)insn & 0x1)
+ 		return -EILSEQ;
+ 
+-	if (!arch_check_kprobe((unsigned long)p->addr))
+-		return -EILSEQ;
++	ret = arch_check_kprobe((unsigned long)p->addr);
++	if (ret)
++		return ret;
+ 
+ 	/* copy instruction */
+ 	p->opcode = (kprobe_opcode_t)(*insn++);
+diff --git a/arch/riscv/kernel/probes/uprobes.c b/arch/riscv/kernel/probes/uprobes.c
+index eb177d0ce8ab..d97a10262166 100644
+--- a/arch/riscv/kernel/probes/uprobes.c
++++ b/arch/riscv/kernel/probes/uprobes.c
+@@ -28,6 +28,34 @@ unsigned long uprobe_get_swbp_addr(struct pt_regs *regs)
+ 	return instruction_pointer(regs);
+ }
+ 
++/*
++ * Is the instruction at addr inside a constrained LR/SC sequence? Only the
++ * probed instruction was copied, so read the text that follows it from the
++ * task. The caller holds mmap_lock, as uprobe_write_opcode() requires too.
++ * Text that cannot be read ends the scan early, which accepts the probe.
++ */
++static bool uprobe_in_lrsc_body(struct mm_struct *mm, unsigned long addr)
++{
++	u16 buf[RISCV_LRSC_SCAN_BYTES / sizeof(u16)];
++	struct vm_area_struct *vma;
++	struct page *page;
++	size_t got = 0;
++	int len;
++
++	while (got < sizeof(buf)) {
++		len = min_t(size_t, sizeof(buf) - got,
++			    PAGE_SIZE - offset_in_page(addr + got));
++		page = get_user_page_vma_remote(mm, addr + got, FOLL_FORCE, &vma);
++		if (IS_ERR(page))
++			break;
++		uprobe_copy_from_page(page, addr + got, (void *)buf + got, len);
++		put_page(page);
++		got += len;
++	}
++
++	return riscv_probe_in_lrsc_body(buf, got);
++}
++
+ int arch_uprobe_analyze_insn(struct arch_uprobe *auprobe, struct mm_struct *mm,
+ 			     unsigned long addr)
+ {
+@@ -53,6 +81,9 @@ int arch_uprobe_analyze_insn(struct arch_uprobe *auprobe, struct mm_struct *mm,
+ 		return -EINVAL;
+ 	}
+ 
++	if (uprobe_in_lrsc_body(mm, addr))
++		return -EINVAL;
++
+ 	return 0;
+ }
+ 
 
 -- 
 2.43.0
