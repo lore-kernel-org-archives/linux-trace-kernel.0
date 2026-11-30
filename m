@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071323;
-	b=QceOnR41CMV6vvsd4HJv7wB9+RhwLm+uJCbAHGAbxcuxtTi73zwcNkdtr+QOjmq16vSQ
-	 4uc/ThWK/1n+uiTU8Mf6tlzP5cNYqUSrt1rDM80UnH8ej3n5ggafutduT70OWBsOddriI
-	 JB/8HkolZ8v2/E2Pf46HTSkF7fYu9rgT6mHyjokSVE94RZfL64lb1hePv72somnduqZjG
-	 WywgIp8i34hC9O33RViK5gVZ7xmxeD5JkagPnTkUGi27Iq6IZRPpY6maSKLm+2Na52UTC
-	 j/sUaqy2ARW5Hd6y2/TgikvvAK6tG0Zo8x6juPq5o/fDN9hgHwBly48oyPHqoC7TTVg==
+	t=1796071354;
+	b=uiDYmxYJdOTmRpyEcNNOebya8v4Wf9a74WS3e4yxLqY5Do3vdZjPIc2cUJy3pkr+RzTj
+	 FtVZFm7sLxS7yWpc28r2uiAlI/Zb8Btat/ZpNd4Bq0idM+xO0jowMmQwzso3jqwCZvuUv
+	 BoCBMt2idUBUZs1jwRzS/wUXutNAqBlX7VeEPypABKi0/QTAaYoqeressfsFK6nizrSPe
+	 fbVrlYAmGbkRwaTQcyPV6EpiW/7ATZlbu3h7dj/RRWYyNxzl8GY8lyCoLVzUm/e2sTEJl
+	 B9Ub1k6v3orpYQUkHMSutu1E3Z+1lLJmdSJLWATX/I0hibzFGN1CEvrSEUSzdF0ZHUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071323;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:X-Rspamd-Server:
-	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=iTY6nnEuqtzO3wdvVg9mVyLo2PBq4NmaJco0gdcRlq0=;
-	b=Sgvi+NhpT1J2gW4RjFvH+V/2oX1Mh4tTSyUQHtA2TfkmBbHpMxR9h9hbDSy7MVfSsZms
-	 ZAbsjy+pelSPlOH/UPqQ68eYA6fIgL4jkdfqPmBUSXEru6MQLX0m4dT6n3VvvghdaZAbo
-	 MGVfzjH0xJ2HRpUqeu+pKQhgH8iycpFYZgOAQ94VsuKeR2isTZQPGDQSVI5EamqbWwIuZ
-	 VhB0wQCi3yGWXPwMMQgK4mo6E5mmrSri+43s0Mu6TuwFuMCkEoWJG/v/6qBe7I8MNU7qQ
-	 bKYQ2wE84q8H6fvkWFKsUOPqww+UFhmmW7clk1qvCxu6li88mwwUQIhZ87ymxYFfT/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071354;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xux74CyM3y3zYuU2YjW5urcYoHPapUzwIONMi7Koimw=;
+	b=J4Sstld0bk/+9gigPA9o031pRvLE5KvmHpW727NTjbG+hiTMwhYEk7/++vzsYyS62RYV
+	 0o3jH/P5gwlWyAyJvP/j8ZSn7scuLkkItOHTBeOrLRmw7yVkkdFjWOqIA+A0GnjyDSeC8
+	 IV7JTk/Au4ao2OaneYfoSNXR0vt62vnZgQ5Nyxr5e6Wvx5P6MrWkDkYIBuzox95X0SZ3f
+	 UbZFIAhtuMPBzwNBfuByMXqGbA+DFFJEoXOGO8lQdIK4N8Y967QBfGkc5d2IGWlG6AyJP
+	 l0jN+6PKvY54YLUtpxabtamCeOUfYKSwz+QdaUB0ebFHjSWa3tYEPK8kHN/PlBn44BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6rjs39Ei;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+0rbCRX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B03606A320;
-	Mon, 30 Nov 2026 20:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B03606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC75D606A31A;
+	Mon, 30 Nov 2026 20:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6rjs39Ei
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9969C1C4665;
-	Mon, 30 Nov 2026 20:42:01 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id EB6092000F;
-	Mon, 30 Nov 2026 20:41:59 +0000 (UTC)
-Date: Mon, 30 Nov 2026 15:41:58 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: LKML <linux-kernel@vger.kernel.org>, Linux Trace Kernel
- <linux-trace-kernel@vger.kernel.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Manuel Ebner <manuelebnerli@mailbox.org>
-Subject: [PATCH] eventfs: Add kernel doc to eventfs_root_lookup_ro()
-Message-ID: <20261130154158.30cfa3d5@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+0rbCRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AD1F1F00896;
+	Mon, 30 Nov 2026 20:42:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796071354;
+	bh=xux74CyM3y3zYuU2YjW5urcYoHPapUzwIONMi7Koimw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=a+0rbCRXv1e6ZrK/LXXgXWWfkwwB79YzuuAVKvbwcgjg3/LlENrwLeQ6wh73lIXLE
+	 Z7wwT+NMGvsve/RmHXU+riM9xYHWa8WA/Qyp4xkDKgJ/9qsxVmIb1Mndb8BIprKtMl
+	 hF6HJ0pQZ5UR7Ags36rKFmbji6/A6K1dLplk4qOajttNPIFceWyaGs6Z9kpRUUjySY
+	 UIkwzGiNaTG7902vOo0ppLXLVp9Ik0/idBW4/0XKKUnyOkdrxFgIxT3tG6fbGl06CJ
+	 rTIEpZcLGoDUIU1UI0/E16VdR8IJIGQYSIiVZBOSoAnbi3F631tFc3o8f5ju9lRc1T
+	 urdd+BHJvfjfw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v20 01/11] x86/hw_breakpoints: Add arch_modify_local_hw_breakpoint_addr() API
+Date: Tue, 01 Dec 2026 05:42:31 +0900
+Message-ID: <undine-1796071351397466384-d5ed14c0923bd96e@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-216226@kernel.org>
+References: <179480675130.38065.3086970856119381693.stgit@devnote2> <179480676405.38065.17662254533654266956.stgit@devnote2> <sashiko-outbox-216226@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -57,93 +58,32 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: EB6092000F
-X-Stat-Signature: 5mzegkhcci7h1xpyz1kozbu15jxrk7oy
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/NF0P1diulL7v3WFqAIZsntsyZNvBwvq0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=iTY6nnEuqtzO3wdvVg9mVyLo2PBq4NmaJco0gdcRlq0=; b=6rjs39EiTUIO6ppwDHuA3O8KAdx+fTxuWYasOHfQ6qPnIi+FBPjnu4qdZQV+nO/tr5Sg6Ycj5mtZKlkTju3/x6g9NXlnjiSgqzOcQMObiA5s8ul0eqSjBACKUu2W2AscsPAMCcxX06eJKu8i+Iwky3l3nu6/R/yUqXxPvUGAOdk=
-X-HE-Tag: 1796071319-762784
-X-HE-Meta: U2FsdGVkX19pBoQCd2awrkefXSCSpYel56SHpZU3XkgGnD5rDmDxi83pCoqB9+DEtMO2+dD8kSzsCdIGb6GMZfqoBFBCFEHgwlOQx9NxalPK6M3X19up1YNqrDmdrHEOoTY4sNmo+Rg4OZefjfCZ3ErqsHL9O9Fa4ykzWztp10YUDhG5/DB02uVJ9+Zn0OXDCdxa8O53K40EKFFj+pWlfiF+WZcyQ82f3+xWYDSJXOp6SMk3xm2NIHbz86Mq9n4dnfjI888s7fFaPdDeH2GzHVPHYfBcTeJNBf5j5KFh6pUHdnvDPgBmLw5fLz2mPOOy6U3oU0SUzF4kJh+dfY1cKJQvdkcv2kDzxxbQC1YBouGde5ogJhmYp6ejmLWC0dZjYoEmIXau856tO3/m6UKrW2N4TyY/1Hyk4s+kQVJwoxJCArbxEUbCrlmI1apoWkYBaWEY59tZNCNHuQ6FTrbsow==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Steven Rostedt <rostedt@goodmis.org>
+Hi,
 
-When eventfs_root_lookup() was split to have a read-only version, the
-kerneldoc stayed with the helper function and just added the @ro
-parameter. But what really should have been done was add a kerneldoc to
-the new eventfs_root_lookup_ro() function.
+Thanks for the review!
 
-Also fix up the description to mention the creation of inodes and
-dentries.
+> [Severity: High]
+> Can arch_modify_local_hw_breakpoint_addr() corrupt hardware debug
+> registers or prematurely re-enable hardware DR7 when host breakpoints are
+> temporarily disabled or switched to KVM guest state?
 
-Reported-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Link: https://lore.kernel.org/all/20261130195627.1893730-1-manuelebnerli@mailbox.org/
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
----
- fs/tracefs/event_inode.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+Good catch! Even though vcpu_enter_guest() runs with IRQs disabled
+and wprobe_trigger() skips NMI context, synchronous tracepoints
+(trace_kvm_entry/trace_kvm_exit) or fprobes inside the DR-disabled
+window can still invoke arch_modify_local_hw_breakpoint_addr() on the
+same CPU (and similarly inside use_temporary_mm() or local_db_save()).
 
-diff --git a/fs/tracefs/event_inode.c b/fs/tracefs/event_inode.c
-index e57c962ca441..8f5e714f267e 100644
---- a/fs/tracefs/event_inode.c
-+++ b/fs/tracefs/event_inode.c
-@@ -650,17 +650,6 @@ lookup_file_dentry(struct dentry *dentry,
- 	return lookup_file(ei, dentry, mode, attr, data, fops, ro);
- }
- 
--/**
-- * eventfs_root_lookup - lookup routine to create file/dir
-- * @dir: in which a lookup is being done
-- * @dentry: file/dir dentry
-- * @flags: Just passed to simple_lookup()
-- * @ro: Denote if this is from a read-only eventfs
-- *
-- * Used to create dynamic file/dir with-in @dir, search with-in @ei
-- * list, if @dentry found go ahead and create the file/dir
-- */
--
- static struct dentry *__eventfs_root_lookup(struct inode *dir,
- 					    struct dentry *dentry,
- 					    unsigned int flags,
-@@ -712,6 +701,16 @@ static struct dentry *__eventfs_root_lookup(struct inode *dir,
- 	return NULL;
- }
- 
-+/**
-+ * eventfs_root_lookup - lookup routine to create file/dir
-+ * @dir: in which a lookup is being done
-+ * @dentry: file/dir dentry
-+ * @flags: Just passed to simple_lookup()
-+ *
-+ * Used to create dynamic file/dir with-in @dir, search with-in @ei
-+ * list, if @dentry found go ahead and create the file/dir inode and
-+ * dentries.
-+ */
- static struct dentry *eventfs_root_lookup(struct inode *dir,
- 					  struct dentry *dentry,
- 					  unsigned int flags)
-@@ -719,6 +718,19 @@ static struct dentry *eventfs_root_lookup(struct inode *dir,
- 	return __eventfs_root_lookup(dir, dentry, flags, false);
- }
- 
-+/**
-+ * eventfs_root_lookup_ro - lookup routine to create read only file/dir
-+ * @dir: in which a lookup is being done
-+ * @dentry: file/dir dentry
-+ * @flags: Just passed to simple_lookup()
-+ *
-+ * Used to create dynamic file/dir with-in @dir, search with-in @ei
-+ * list, if @dentry found go ahead and create the file/dir inode and
-+ * dentries.
-+ *
-+ * This is used only for read only eventfs file system that displays
-+ * only inframtion files for trace events.
-+ */
- static struct dentry *eventfs_root_lookup_ro(struct inode *dir,
- 					     struct dentry *dentry,
- 					     unsigned int flags)
--- 
-2.53.0
+I'll update arch_modify_local_hw_breakpoint_addr() to read hardware DR7
+via get_debugreg() and verify that its enable bits match cpu_dr7
+before touching DR[i] or DR7. If it does not match, it returns -EBUSY.
+
+The core wrapper rolls back bp->attr.bp_addr and
+counter_arch_bp(bp)->address on error, and wprobe_trigger() records the
+missed update safely.
+
+Thank you,
+
 
