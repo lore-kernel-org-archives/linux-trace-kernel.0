@@ -1,97 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053775;
-	b=BxxktQFXIQJKcvVI00AkZ1vnHC6tvhr4KpAnUf0wBxnV1BiIW0Lz/t/5yy3LuE4Z5Uqj
-	 NklkjPBgTnEDz51C8VRTPgV4feI7n+2Nxk5gTZJa0RQq/o6VAO3lRzmLTQx/4+VUsHwn9
-	 RRk5y4pFTk3QeDULf5a3YepHOOxziy07MHdTR3pSP9GKTm22FbCKyNLC75YXKypjUyiQG
-	 zifoLQLo9yztygPwoUKjo0c8biDDea8fnlyOdKci3tibY5KXI4wlZFscOzIXGf8f02M7v
-	 IPzdU0mj+502/ai2JY8S0xxnSFVa5L2vzL7/Ht1e0vZAxR7dujcpAENqbS++eteSHdQ==
+	t=1796054657;
+	b=eFWpYvx34sGV/IRC4jgBYX8SvuHWBAKmFg7SoEKVAGkRqEA15VEACETv4COc5D9C+mOC
+	 eN8kzHDdYU9FDkCi944Glu54B2TvDxhErY8iuvyGo+OkPA2PVc4ibd7gQIyJCBI1/bgnp
+	 XdlK24n09Dt2ir9gJaoJh6nnJExGfNArrp615kc0dPZ8Y4jnIbPvc0Div4t/gELorFNaB
+	 hr1ekIVoVWVltkjbY/112k6cI+oo5WgcYnkoiMrVLmLX4GT8tYjH4si3veOdlcRTSgEsV
+	 VzpiIvZsa3eCEVtzsWplVW+ElBvle/LlOeM3AKohRWZi36bxMXe13ohqvdO9Ie5xkUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yOQ+Vq8qq4XaYw+BSQ2DLVpCp3Epv9YY1Fw1ZQRjFGE=;
-	b=seVbKgYEjAl7G6yrZGnhbjsKBMrAqsASghfUqvLyWfzngMc/ZTIYZcXMOsravynAypmi
-	 +h0wQtrvWiiPVpERNgpRtK0II5SSDvQGt796Rg8uvwnF30DF51Z00AAPBgU9SYISEPyN/
-	 hKDD2dM+zOILk+pfkUkEa86OkWPrcNhPfH5xw9DftYpz6XhryOcOFcfchMuH2XWUTp6yB
-	 VunBw6RnPe+U78NDamBOtIlE6lmipPdzpSJio5ZuH3acvFp0KelhUs1yxMxPzJzR5mSFH
-	 f4JWL6DPc5Jyd8Rkg+4BrfB6gNMP14UbSuXzSsw/JxjrOnZ05rCByUDxaKMb2EpIzYg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=KhR3y1SN1E/+bSKESRO/GAzp6p/IlAHQhAVI1+ZMYvk=;
+	b=AW6XHUsdqI9H54M0Y8873y+9NcmSLyc1VXDd2UJJC/o3XV+EecLllq//wzWIIiOdVz3q
+	 v2t1e+ivSt4FpTpgERGB2MVz7/FsQ/UyKrGvpaZ1/4fix+Ihg/NhM/YUYX0ogFsBzd4E5
+	 xrX/g319UQDIU8ChUs9mcghX39nXobPa8TznILG3wQAgf30pfQwJOerw0hUPbMe7zEjEw
+	 ViSf2uoHzFvDLfsTo9DPi7sKzzEcq7vK6jzHgt6kKnqmKuXvmERxWHVishqv1Jx90v3H1
+	 vR7NDUxDYC0L2fQxJ0xRPVu4A10W4k4QlZdcNQEVNpjAMgQVEP0D5IlEhvsV9JPLIaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o3DVqvRC;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=deu7BUYv;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 212AC606A325
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 212AC606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C43F606A31C
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C43F606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o3DVqvRC
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso972825f8f.0
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:49:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=deu7BUYv
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4915ba023d4so6900057f8f.0
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:04:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796053773; x=1796658573; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yOQ+Vq8qq4XaYw+BSQ2DLVpCp3Epv9YY1Fw1ZQRjFGE=;
-        b=o3DVqvRCUJZeuY2SYmrf/tep2xDvmhwZdW066Rb/Hi8zU/PD1uvsftBcJ0yIApV+iS
-         ArbWbb/fJu9HciMglFZga6OGkQnDOsgUnotXFviJnY/6r8PrrlbUO98Uxurva+/0BTm4
-         MyJ3Up8utiI4ssIBTSFGm2dKlJcli2ZD9IIYkLf2XP8U4b2aobvzsFEuvZoHzB7zqEno
-         7ioX754cczR2vi7ZwjMsTXN6InJ6+FD+jdWMOyyJ4Z0oFUMv3V0A92aPMPehKhUuOHBu
-         /4XXliaBGLclyjXUkMzZGrJLbeyfOEOZtAgmEzMPHLcjS9wgmSQz5dKKsZzuG04QbpHq
-         08Ug==
+        d=google.com; s=20260707; t=1796054655; x=1796659455; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KhR3y1SN1E/+bSKESRO/GAzp6p/IlAHQhAVI1+ZMYvk=;
+        b=deu7BUYvm8CAeJEr4yA22DiYj5YpxV/hequOqZ4oSR3RR6Wr7Wz0+EwB0qg5WttFIE
+         5Z1lu5Y11IcTmka6V+Lkn1oCxfS4i8vSD/VsQHQlLDO2lnY4cR/54Pxaty+UJkLWr3/O
+         DHT74fjZg86VbiTvRHP7BKzEN0NAH8XH1HBUCxMGBJfMYkVZ9QI11PNIuS6McZDet2cJ
+         9YiDWlj+EFPA8vWOt8cyo0g0Q+/78eCyoqunvq4XDHU3w3uN0F+4spMS3HlWTLhiiN0+
+         2wZWydxhVRfgkLgKPgxPGfidFF53oGVoaE+e+0lp3SUpDKIOTzdjDvhDHHcqERzEfl7f
+         QSDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053773; x=1796658573;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796054655; x=1796659455;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yOQ+Vq8qq4XaYw+BSQ2DLVpCp3Epv9YY1Fw1ZQRjFGE=;
-        b=Ht1wppXQFgviz37HfpgN3ZppBYuKo/SqKX2TqaPsSDQtcykB9qS5SozsfqwbgFBk67
-         2bsY0OZAeOfMOUG/IcyhMM0Swj/S5SYol9CcOkiD23jIjK0piL28zZ9zEoMrDC8uo8Zp
-         MYeT8BolApRLrlIoZSDMqpw34RECv2YT2ThfEcz8AIZ8oPzdsM6xGk7WNYZQQptPXnks
-         u69iYOtL7zLzqjx0TLLblFyzkxoE3dfE+4OqMtJTs9q6fIvM4Do1GZdl53HLd95DZw+v
-         n6z0x+GP6oPjlM3/8Hy0bNlDPGnhNBHfsC4/1dWtcRwBcjveqxJZ1K4r29l+5VhvZcFC
-         8Nrw==
-X-Forwarded-Encrypted: i=1; AL+hErG1HXBJRyoENzaytSmFqPDNQn9/Ql4x0q43Cb35x9uVzuJWuBiaqtu0RD/REWnJlSdroRUqK8N3FknObb5Dh18uUkA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cbIe/tGDOMpWT2/XaTR8hIU0RU+acBeA4vyP6Kup/+gRfMccV
-	zJDb4vtvpcLCwFr8hedxTBT+t+ScUBXBt7/HM3RuPPd7y7jcE9vxEK7VntCeiGBq5g==
-X-Gm-Gg: AZFdTZdMDchAX2sBpW6Rv5pNxaGGiQvHhtov1qwP09yBwFEV8irbrvqI6RQ2mJdwrk8
-	ylLrx0n85Z/37oVWCjqbqNtSKW45p81pZW7Ec9aEL6+Mp2jZ8ZDjluztUpahF2ZaxyvfI6gcAOh
-	flrS0iqOTVNpg5X2GPZIzzeZ9U4V7Pbo8Ug9ul+dRtG5aFHl30+ktW7Plsy3LMfCKtC0Y1fyzOj
-	IUwO/z1OvaO51c1OCN7B8F/UJG4Ugp6ULgZb2DGD72zdmFQYcgyQAWCBbLAtcXL7Jp9XHW56bio
-	DkI2CG9OfFcETxARG2VXynyBj+5hXOqa9T7P1vRREX63S6Iw0h5uakfePHkWk/hNIWGBI2kcIqf
-	6/1Jdw6i84wqx9Jva/pfBDmqRuRC5El5wvjFaLB6n6zVc9NoP3ugnt61suGbLqu5RLziAH5VAgD
-	b++aEj0bDwehsYhO9K9JgmDV1UjYccM+iTE0D8j+VxvKVrsxxyOkDiXzRe1n71819boy+ZI7pDw
-	M4WmDxta62ddte1eyd52JzdZbX44xZC1NAjxPHWteuNdPm95+ljdgD4sk2BnB+z+xXDwnMWLU9u
-	tU2TG8CPYIOsW+4utHT8n/Ma/V1toc5F429c6GzACrjltNkMh8FmZRSIFywFJ4ie24QngFaALtO
-	yzZCz+KfCN8TqHeEPWjCCbA==
-X-Received: by 2002:a05:6000:26d0:b0:4a6:8012:197 with SMTP id ffacd0b85a97d-4ad5d5f9320mr68304118f8f.2.1796053772925;
-        Mon, 30 Nov 2026 07:49:32 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110ba3sm54262445f8f.35.2026.11.30.07.49.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:49:32 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:49:28 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Shuai Liu <847807867@qq.com>
-Cc: rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+008851bf625629489e75@syzkaller.appspotmail.com,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ring-buffer: Reset per-CPU buffer state in
- ring_buffer_subbuf_order_set()
-Message-ID: <aw2bCCgXptaVW-fi@google.com>
-References: <tencent_CEA7FC52933C6E9D98CB44A9FBB9F40D0B06@qq.com>
+        bh=KhR3y1SN1E/+bSKESRO/GAzp6p/IlAHQhAVI1+ZMYvk=;
+        b=meEXMgKr/ybZf33W7xLbOWYUFL/tPf/f/9b6bZNTEwlBN4cl8DkZtGV4wu+r+N86rQ
+         zLkQb6m9jNmGPsy281hK/1Fo6u6HxLAswNbzblmR1ZNa63xANXGYDy+yMD4i8Gbn1Jj0
+         HjEGto8mtn8I28zfWpINcUal4P17akpbTX0J/XJVYrXp+2/84yKlcHSKXM71fcde5K9r
+         VzXIihIW79gV9zpo4Uk+SvljKDK+lkEHqNcd9jqTkSVNP78WmwVY5I6LU2iyhk+RNZMc
+         vA/oSHcxzWeWDNQKBddon4ImRlk+BVujOQJWB8qv5j2moUTuLkGkedGobgXHBDEaDf9U
+         Tnfg==
+X-Forwarded-Encrypted: i=1; AL+hErHKa8pdqU1xodMIACqt6QRpyy+tNp0doXU9aPAfxj0vgiZFBPsA6qfXU0l5oCso4NqcbAGQjcWmn7TKBbxoR1CdGTI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z89WbHcKv5U2N/8k5ZWhiiWlsqR1s8I0sIlU8WjQph4jVhDgFpx
+	kMs5Q+4erTUBVJ8yNEVC/p9l5n5nKM1kEhcueFfbAhYyGRnnlcWYAnCP8skzvvhjE4/z/DbOhg=
+	=
+X-Received: from wrme1.prod.google.com ([2002:adf:e381:0:b0:48e:5d2f:1d09])
+ (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6000:1841:b0:48e:6f76:de9d
+ with SMTP id ffacd0b85a97d-4abb4c7ac1dmr78214960f8f.46.1796054654250; Mon, 30
+ Nov 2026 08:04:14 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:04:12 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -100,82 +75,322 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_CEA7FC52933C6E9D98CB44A9FBB9F40D0B06@qq.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261130160412.2637358-1-dmnk@google.com>
+Subject: [PATCH v2] tracing/synthetic: bound dynamic string and stack stores
+ to reserved size
+From: Dominik Maier <dmnk@google.com>
+To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Tom Zanussi <zanussi@kernel.org>, linux-trace-kernel@vger.kernel.org, 
+	dmnk+artist@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 09, 2026 at 05:12:22PM +0800, Shuai Liu wrote:
-> ring_buffer_subbuf_order_set() replaces every page of a ring buffer
-> with newly allocated empty pages when the sub-buffer order changes.
-> However, it does not reset the per-CPU accounting of the discarded
-> pages. The stale counters (pages_read, pages_touched, pages_lost,
-> entries, ...) continue to describe pages that no longer exist.
-> 
-> A full waiter (e.g. poll on per_cpu/*/trace_pipe_raw with
-> buffer_percent set) then causes ring_buffer_nr_dirty_pages() to read
-> the stale accounting, and the invariant pages_read <= pages_touched -
-> pages_lost + 1 can be violated, which trips the WARN_ON_ONCE() there:
-> 
->   WARNING: kernel/trace/ring_buffer.c:866 at ring_buffer_nr_dirty_pages
-> 
-> Since the old pages are gone, the buffer state after swapping in the
-> new pages is equivalent to a freshly allocated buffer. Replace the
-> manual head/tail/commit page assignment and the rb_head_page_activate()
-> call with rb_reset_cpu(), which performs the same page setup and also
-> resets all per-CPU accounting.
-> 
-> Verified on QEMU (x86_64, v7.4-rc2): enable sched_switch events,
-> partially consume trace_pipe, set buffer_subbuf_size_kb to 32, then
-> poll trace_pipe_raw with buffer_percent=50 while writing events. The
-> unpatched kernel triggers the WARN above, while the patched kernel
-> does not, and the per-CPU stats report a clean buffer after the order
-> change.
-> 
-> Fixes: 8e7b58c27b3c ("ring-buffer: Just update the subbuffers when changing their allocation order")
-> Reported-by: syzbot+008851bf625629489e75@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=008851bf625629489e75
-> Link: https://lore.kernel.org/linux-trace-kernel/6af009ed.4dd4714a.f8d02.000d.GAE@google.com/
-> Signed-off-by: Shuai Liu <847807867@qq.com>
+Synthetic events can write past their reserved ring buffer space when a
+dynamic string or stack trace grows between sizing and copying.
 
-Reviewed-by: Vincent Donnefort
+Histogram string and stack variables are updated across CPUs without
+per-element locking, so re-measuring the source while writing the entry
+can copy more bytes than were reserved. Downstream histograms on the
+event can also dereference zero-length dynamic fields or read past the
+maximum stack depth.
 
-> ---
-> Changes in v2:
->   - Fix the Fixes tag: the stale per-CPU accounting was introduced by
->     8e7b58c27b3c, not 2808e31ec12e5 which only added the interface stub
->     (Sashiko)
-> 
-> Changes in v3:
->   - Drop unnecessary comment above rb_reset_cpu() (Vincent Donnefort)
-> 
->  kernel/trace/ring_buffer.c | 6 +-----
->  1 file changed, 1 insertion(+), 5 deletions(-)
-> 
-> diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-> index 75cd8df23c1b9..4437b8b926c11 100644
-> --- a/kernel/trace/ring_buffer.c
-> +++ b/kernel/trace/ring_buffer.c
-> @@ -7548,10 +7548,6 @@ int ring_buffer_subbuf_order_set(struct trace_buffer *buffer, int order)
->  		list_del_init(&cpu_buffer->new_pages);
->  		cpu_buffer->cnt++;
->  
-> -		cpu_buffer->head_page
-> -			= list_entry(cpu_buffer->pages, struct buffer_page, list);
-> -		cpu_buffer->tail_page = cpu_buffer->commit_page = cpu_buffer->head_page;
-> -
->  		cpu_buffer->nr_pages = cpu_buffer->nr_pages_to_update;
->  		cpu_buffer->nr_pages_to_update = 0;
->  
-> @@ -7560,7 +7556,7 @@ int ring_buffer_subbuf_order_set(struct trace_buffer *buffer, int order)
->  		cpu_buffer->free_page.data = NULL;
->  		arch_spin_unlock(&cpu_buffer->lock);
->  
-> -		rb_head_page_activate(cpu_buffer);
-> +		rb_reset_cpu(cpu_buffer);
->  
->  		raw_spin_unlock_irqrestore(&cpu_buffer->reader_lock, flags);
->  
-> -- 
-> 2.43.0
-> 
+Pass the remaining reserved byte budget into the string and stack copy
+helpers so writes never exceed the entry, store the copied frame count,
+and guard empty dynamic fields and stack depth in histogram readers.
+
+Fixes: bd82631d7ccd ("tracing: Add support for dynamic strings to synthetic events")
+Fixes: 00cf3d672a9d ("tracing: Allow synthetic events to pass around stacktraces")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dominik Maier <dmnk@google.com>
+---
+v2:
+- Store copied frame count at data_loc[0] in trace_stack(), return empty
+  fallbacks for 0-length dynamic fields in hist_field_dynstring() and
+  hist_field_stack(), and clamp n_entries in event_hist_trigger() (Sashiko).
+- Base directly on v7.4-rc5 without external patch prerequisites and drop
+  unrelated goto churn in synth_event_trace{,_array}().
+- v1: https://lore.kernel.org/linux-trace-kernel/20261126035553.406453-1-dmnk@google.com/
+
+Found with an AI-assisted code review tool (ARTIST) and verified in
+QEMU/KVM with KASAN, lockdep, and synth_event_gen_test.
+ kernel/trace/trace_events_hist.c  | 10 +++-
+ kernel/trace/trace_events_synth.c | 81 +++++++++++++++++++++----------
+ 2 files changed, 64 insertions(+), 27 deletions(-)
+
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..a3a093d36f85 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -251,6 +251,9 @@ static u64 hist_field_dynstring(struct hist_field *hist_field,
+ 	int str_loc = str_item & 0xffff;
+ 	char *addr = (char *)(event + str_loc);
+ 
++	if (!(str_item >> 16))
++		return (u64)(unsigned long)"";
++
+ 	return (u64)(unsigned long)addr;
+ }
+ 
+@@ -4384,10 +4387,14 @@ static u64 hist_field_stack(struct hist_field *hist_field,
+ 			    struct ring_buffer_event *rbe,
+ 			    void *event)
+ {
++	static const unsigned long empty_stack;
+ 	u32 str_item = *(u32 *)(event + hist_field->field->offset);
+ 	int str_loc = str_item & 0xffff;
+ 	char *addr = (char *)(event + str_loc);
+ 
++	if ((str_item >> 16) < sizeof(unsigned long))
++		return (u64)(unsigned long)&empty_stack;
++
+ 	return (u64)(unsigned long)addr;
+ }
+ 
+@@ -5451,7 +5458,8 @@ static void event_hist_trigger(struct event_trigger_data *data,
+ 
+ 				field_contents = hist_fn_call(key_field, elt, buffer, rbe, rec);
+ 				stack = (unsigned long *)(long)field_contents;
+-				n_entries = *stack;
++				n_entries = min_t(unsigned long, *stack,
++						  HIST_STACKTRACE_DEPTH);
+ 				memcpy(entries, ++stack, n_entries * sizeof(unsigned long));
+ 			} else {
+ 				stack_trace_save(entries, HIST_STACKTRACE_DEPTH,
+diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
+index e2870212e58d..4989b5947366 100644
+--- a/kernel/trace/trace_events_synth.c
++++ b/kernel/trace/trace_events_synth.c
+@@ -424,11 +424,25 @@ static struct trace_event_functions synth_event_funcs = {
+ 	.trace		= print_synth_event
+ };
+ 
++static __always_inline unsigned int synth_stack_size(const long *stack)
++{
++	unsigned long n_entries;
++
++	if (!stack)
++		return 0;
++
++	n_entries = min_t(unsigned long,
++			  READ_ONCE(*(const unsigned long *)stack),
++			  HIST_STACKTRACE_DEPTH);
++	return (n_entries + 1) * sizeof(unsigned long);
++}
++
+ static unsigned int trace_string(struct synth_trace_event *entry,
+ 				 struct synth_event *event,
+ 				 char *str_val,
+ 				 bool is_dynamic,
+ 				 unsigned int data_size,
++				 unsigned int maxlen,
+ 				 unsigned int *n_u64)
+ {
+ 	unsigned int len = 0;
+@@ -438,11 +452,12 @@ static unsigned int trace_string(struct synth_trace_event *entry,
+ 	if (is_dynamic) {
+ 		union trace_synth_field *data = &entry->fields[*n_u64];
+ 
+-		len = fetch_store_strlen((unsigned long)str_val);
+ 		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
+-		data->as_dynamic.len = len;
++		data->as_dynamic.len = min_t(unsigned int, maxlen, MAX_STRING_SIZE);
+ 
+ 		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
++		if (ret > 0)
++			len = ret;
+ 
+ 		(*n_u64)++;
+ 	} else {
+@@ -468,6 +483,7 @@ static unsigned int trace_stack(struct synth_trace_event *entry,
+ 				 struct synth_event *event,
+ 				 long *stack,
+ 				 unsigned int data_size,
++				 unsigned int maxlen,
+ 				 unsigned int *n_u64)
+ {
+ 	union trace_synth_field *data = &entry->fields[*n_u64];
+@@ -478,16 +494,15 @@ static unsigned int trace_stack(struct synth_trace_event *entry,
+ 	data_offset = struct_size(entry, fields, event->n_u64);
+ 	data_offset += data_size;
+ 
+-	for (len = 0; len < HIST_STACKTRACE_DEPTH; len++) {
+-		if (!stack[len])
+-			break;
+-	}
+-
+-	len *= sizeof(long);
++	len = min_t(unsigned int, synth_stack_size(stack),
++		    rounddown(maxlen, sizeof(long)));
+ 
+ 	/* Find the dynamic section to copy the stack into. */
+ 	data_loc = (void *)entry + data_offset;
+-	memcpy(data_loc, stack, len);
++	if (len) {
++		memcpy(data_loc, stack, len);
++		*(unsigned long *)data_loc = len / sizeof(long) - 1;
++	}
+ 
+ 	/* Fill in the field that holds the offset/len combo */
+ 
+@@ -518,10 +533,11 @@ static __always_inline int get_field_size(struct synth_event *event,
+ 
+ 		if (event->dynamic_fields[i]->is_stack) {
+ 			/* reserve one extra element for size */
+-			len = *((unsigned long *)str_val) + 1;
+-			len *= sizeof(unsigned long);
++			len = synth_stack_size((const long *)str_val);
+ 		} else {
+ 			len = fetch_store_strlen((unsigned long)str_val);
++			if (len < 0)
++				len = 0;
+ 		}
+ 
+ 		fields_size += len;
+@@ -532,12 +548,15 @@ static __always_inline int get_field_size(struct synth_event *event,
+ static __always_inline void write_synth_entry(struct synth_event *event,
+ 					      struct synth_trace_event *entry,
+ 					      u64 *var_ref_vals,
+-					      unsigned int *var_ref_idx)
++					      unsigned int *var_ref_idx,
++					      unsigned int fields_size)
+ {
+-	int data_size = 0;
++	unsigned int fixed_size = event->n_u64 * sizeof(u64);
++	unsigned int maxlen = fields_size > fixed_size ? fields_size - fixed_size : 0;
++	unsigned int data_size = 0;
++	unsigned int len;
+ 	int i, n_u64;
+ 	int val_idx;
+-	int len;
+ 
+ 	for (i = 0, n_u64 = 0; i < event->n_fields; i++) {
+ 		val_idx = var_ref_idx[i];
+@@ -546,14 +565,16 @@ static __always_inline void write_synth_entry(struct synth_event *event,
+ 
+ 			len = trace_string(entry, event, str_val,
+ 					   event->fields[i]->is_dynamic,
+-					   data_size, &n_u64);
++					   data_size, maxlen, &n_u64);
+ 			data_size += len; /* only dynamic string increments */
++			maxlen -= len;
+ 		} else if (event->fields[i]->is_stack) {
+ 			long *stack = (long *)(long)var_ref_vals[val_idx];
+ 
+ 			len = trace_stack(entry, event, stack,
+-					   data_size, &n_u64);
++					  data_size, maxlen, &n_u64);
+ 			data_size += len;
++			maxlen -= len;
+ 		} else {
+ 			struct synth_field *field = event->fields[i];
+ 			u64 val = var_ref_vals[val_idx];
+@@ -610,7 +631,7 @@ static void trace_event_raw_event_synth(void *__data,
+ 	if (!entry)
+ 		return;
+ 
+-	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
++	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, fields_size);
+ 
+ 	trace_event_buffer_commit(&fbuffer);
+ }
+@@ -645,7 +666,7 @@ static void perf_event_raw_event_synth(void *__data,
+ 	if (unlikely(!entry))
+ 		return;
+ 
+-	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
++	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, fields_size);
+ 
+ 	perf_fetch_caller_regs(regs);
+ 
+@@ -1820,7 +1841,7 @@ __synth_event_trace_end(struct synth_event_trace_state *trace_state)
+  */
+ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+ {
+-	unsigned int i, n_u64, len, data_size = 0;
++	unsigned int i, n_u64, len, maxlen, data_size = 0;
+ 	struct synth_event_trace_state state;
+ 	va_list args;
+ 	int ret;
+@@ -1840,9 +1861,10 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+ 
+ 			if (state.event->fields[i]->is_string &&
+ 			    state.event->fields[i]->is_dynamic) {
+-				char *str_val = (char *)(long)val;
++				int slen = fetch_store_strlen((unsigned long)val);
+ 
+-				data_size += strlen(str_val) + 1;
++				if (slen > 0)
++					data_size += slen;
+ 			}
+ 		}
+ 
+@@ -1858,6 +1880,7 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+ 		goto out;
+ 	}
+ 
++	maxlen = data_size;
+ 	data_size = 0;
+ 
+ 	va_start(args, n_vals);
+@@ -1871,8 +1894,9 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+ 
+ 			len = trace_string(state.entry, state.event, str_val,
+ 					   state.event->fields[i]->is_dynamic,
+-					   data_size, &n_u64);
++					   data_size, maxlen, &n_u64);
+ 			data_size += len; /* only dynamic string increments */
++			maxlen -= len;
+ 		} else {
+ 			struct synth_field *field = state.event->fields[i];
+ 
+@@ -1925,7 +1949,7 @@ EXPORT_SYMBOL_GPL(synth_event_trace);
+ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+ 			    unsigned int n_vals)
+ {
+-	unsigned int i, n_u64, field_pos, len, data_size = 0;
++	unsigned int i, n_u64, field_pos, len, maxlen, data_size = 0;
+ 	struct synth_event_trace_state state;
+ 	char *str_val;
+ 	int ret;
+@@ -1939,10 +1963,13 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+ 
+ 	if (state.event->n_dynamic_fields) {
+ 		for (i = 0; i < state.event->n_dynamic_fields; i++) {
++			int slen;
++
+ 			field_pos = state.event->dynamic_fields[i]->field_pos;
+ 			str_val = (char *)(long)vals[field_pos];
+-			len = strlen(str_val) + 1;
+-			data_size += len;
++			slen = fetch_store_strlen((unsigned long)str_val);
++			if (slen > 0)
++				data_size += slen;
+ 		}
+ 	}
+ 
+@@ -1955,6 +1982,7 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+ 		goto out;
+ 	}
+ 
++	maxlen = data_size;
+ 	data_size = 0;
+ 
+ 	for (i = 0, n_u64 = 0; i < state.event->n_fields; i++) {
+@@ -1963,8 +1991,9 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+ 
+ 			len = trace_string(state.entry, state.event, str_val,
+ 					   state.event->fields[i]->is_dynamic,
+-					   data_size, &n_u64);
++					   data_size, maxlen, &n_u64);
+ 			data_size += len; /* only dynamic string increments */
++			maxlen -= len;
+ 		} else {
+ 			struct synth_field *field = state.event->fields[i];
+ 			u64 val = vals[i];
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.911.g883d8bcb20-goog
+
