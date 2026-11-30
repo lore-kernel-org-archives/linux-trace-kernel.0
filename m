@@ -1,57 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065412;
-	b=j1lvibGvGVYQVIYzwEn8Xp7NdA9cTpBYsTcpyq8M3NX3vqkWLlRHN+AyDyOhYm8y6BSy
-	 JPld3lp0aOoMeOeyAe8Zg9Ewz0wEWxBXUptI07HiNNl/AYlDujMXy3GXSzRAzlmm+bWM3
-	 xjOSXvq6iuhaE2JonVy99Aq8O7KGkBR8RTgT6hw3p7fNPZ1RgLze8qaW4ujqNnKeeh90I
-	 /hR/GItXs0OO0r06IKzB5gCqphct37ctjEeJ80NdOGayXNgkbt3m6MIYU9hAlPTRfPPF7
-	 BGLm+p6x8t2uyJayB62WnXv+pKTt0mI3c8aGhixAkjiTR1hHzKu6jZuD28sQFg0hR7Q==
+	t=1796066293;
+	b=sV7NLupa3GuhBMdvIfWywE+YQ7TamIlcG4naTgMBJfi/C6eXOBWLUm8bnMymyL9xKGXo
+	 OpdamOEhDCs3MrNCXChK1yt3q1zBLoEB/ej28v/s1Qs0XE9KBvN8U9Vc7EMD2HwEmGp0H
+	 ZAK+a3NjRV8LSEkCljFKZFNH+uBhw/A+wbZAam2yNHP9Cq1gOdgYEHhc+Kn4qrPd7TKBq
+	 M1wz/thd35We1OpbAtrWYpKZaX18qhdb77dAfk6CwO8fqCh1sqYhEoEtho8qoaRpwuWkB
+	 3fB2C58gvYCR+4KhCRRkKUJ+QwrHFc32PONA7D3o/FbTknUKKZs6y8y6Q/sBrqNKaiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065412;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Status:
-	 X-Rspamd-Server:X-Stat-Signature:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=2hg2ptcKxP6eUOCFlKZ+QnzpjduKMq4SeN0XSOSgJP4=;
-	b=4+75DPMpf+J+aavRk7S09UqSfqYYe9HckyIOVIrAIyNPLh8NsXc3D3iDzlP/9aDc56kl
-	 CSBX83R/lsvXNfNXKMiIpfDauXcHauO0ql6cg9Qh3wfQc3uA8OZ+fhjqdCqyqoUL1lhLN
-	 SqdSLYJtjQQ+MtcUblV2cZ8zWEwd/xAQ3ABvVypmB39jzO4bCGp8qQ05Wj8uJ6yWxMM8W
-	 BfCESPkGe+80UzCVM9fxU8cJ0Hj4YMi1J+v3qPM6YQb0H9/z3v4Ye/Ut5oQuvT1YeXMJ1
-	 vDarQcvKCR8hR33RI6pmWX6xZ+iscjPetCeGIeWe+/FhYIwbos/yqr/OeWafNQ0N3Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
+	b=JAx0IsJQIJgJjukk8Auv9vduhPum7tdRj2/OGxMt8lOyxMT/4fIMtQrM5+WbFvZYLUwU
+	 0I+q71CbFKtohz2EbKurXRkO6+P2BlMLtYIibtV1XUg030xgAWP+aQKCujSek5Xb60UFZ
+	 mu3hAuLF5cvrqjRIfbxUzoPk9h5SjDwP6IYyt2khcIilNcEAHBSU+1J1MXbr9JC8qXYsv
+	 PxYuZjiJO5k8PmVIuQ5uJjmSvahqT0uwgdzw/NZTAy8hinCLucEHGHwseuV51ht6hc2kW
+	 Om93JYWrsvJazwwkWTcPXaYfDaOoFssY8LBZj7urLyv4qUItn7nq9eVtCpuftAAKUpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wPVbNsaW;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urQoJ4gq;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6376E606A31C
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6376E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B33606A68E
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B33606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wPVbNsaW
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0B524A89DD;
-	Mon, 30 Nov 2026 19:03:28 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 3A31233;
-	Mon, 30 Nov 2026 19:03:27 +0000 (UTC)
-Date: Mon, 30 Nov 2026 14:03:25 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Dominik Maier" <dmnk@google.com>,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/synthetic: bound dynamic string and stack
- stores to reserved size
-Message-ID: <20261130140325.30a7b6e0@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-241572@kernel.org>
-References: <20261130160412.2637358-1-dmnk@google.com>
-	<sashiko-outbox-241572@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urQoJ4gq
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-847ac7ccd85so6049430a34.3
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:18:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796066292; x=1796671092; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
+        b=urQoJ4gqhD63nOmumzC/OciKJSOynvG3kPFnEPWsJaBBm2vTwN92Qu3SQzpCSMGeAj
+         LWPS4FkF7I1wIazKdejwj6cCFffSIaxe3Q9IcKq5rWezPKu1xULesjAZdFywTnQx9s+f
+         LQeyUmYVH28GkmbogKkuu7dSXOLPUQbxc+O8PYoplt3Iuy7BqnwOyL51+I1xdCxs6sDZ
+         06ikKDp4TvBVY2HxAjc+Q/0bq2WU9XHXFVD7+czsGjkGBNJpMvtFaswjCNbpvbsah+bv
+         GffedDXG/fKK+2jM5bGhnYPEw7yIXTO+GFYX9Yy4JWG45d7+CnFTMe3wJN9z8awo5Hsc
+         PKHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796066292; x=1796671092;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
+        b=lzHXhJpYsf6f1KC7AKGDSnyzoaWTd2TrDXurkVqH75fDtCw1njlL1a0etdRn9qmR7C
+         eTgBzqqi+0cQbw0/fXIVZa6kN0DKThasrw8MMk7z0eqGl1pBl+OckqqU5S35kSP6OL2h
+         qrTbSzXNsNeIRgPttny/vIWRSFEMlSkXaOt/fSRsA+7t0+KzeJvWdVyCMJ6eV6lCcIi5
+         WfUjUkwpz3L96VSt/xLxkL3Q6ptBO4aX/aKOOA8HpS26q7iQSsec4UOQ2iEHZOF8XvZ/
+         zHOb3KPGvMa1Jg7jax2nWL83erX2Vr+MWX3wVFK3tO5NoX4pwwWSGGtuyYYgQ6rntAEh
+         pZCw==
+X-Forwarded-Encrypted: i=1; AL+hErHfQd4y6kmd4AKvrYr4v2UoMotindwOBOVeuU77UUesGaAqmmik6rwDN2W+8Wv0O9U2f72QP1vHFNI4IZMO+9VAsu8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Dq0xim8m53c/fEjiOHPDOM/ix/vmpZY6AoVw20XVgD47AnxcQ
+	ASYUvR00LyzcMvFbLD+2p3rh5CjrdWLmMGIT/Yt8xrZUIUBpUp/vOP6g
+X-Gm-Gg: AZFdTZdw0FKCdvzKy1p4bIHS4fg9trI8ZvU23PalG+js3D6i1/4lPetD1woE2TEpcan
+	n4UGU77u2ujA59J7aiTkeXtDTPW7jjEkbr+30W/Pr+K7SiH2UjJoQosUb1DDThQUX4C1gjMqnjY
+	bMVqo2W8nDdGaYUAZ/qXyTZcRpc4ig5NGSciAuPDHwtfFawQBBu4RECnvw28q3hTHCr0KalkTLk
+	a5HyIviaGwr+74JFR5Zbtv2FVD6V7i018r8wd7GjUTOSgeOLc6JqtbyqISLAhbjZkMYVEaPMzX5
+	qI8AE8dtcByVNBDAYmPmk7UXgYLQdOBzgE8Fk3sDDqnD2wQJWkmMkHsLgG7ZITVgQYMiZEt8rV2
+	xI+CZyubEXtsE+tDlMWG0/xHsyZ3uqqJuUKiv1FIj5V5ieEZ+7P4fcYE+Bp/cL0z7dC9Z3iDdsu
+	CiRwWhJF3QNVXxbTxQXi7FnNgG4445V30JgUrXNSyoZU08wDUhRDu0Xei/bQssrxV7V9vD3R9n8
+	VuhXVzaiV5tg0gEYc1/uWrb+0a9n5iTvC+++gEogteRjC3T/2+6GEtRoivnupzPot2uzAlBCCg/
+	g/dPLV6IDsn8HRbYIms2i49+3c9h/wKrgNR2kWZXYULTibqBIi416t9VlkTslABIBd7g0chJHld
+	QQA7d
+X-Received: by 2002:a05:6830:82f6:b0:862:bc33:da95 with SMTP id 46e09a7af769-86315995c28mr35880490a34.20.1796066292301;
+        Mon, 30 Nov 2026 11:18:12 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:a::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316910337sm23287210a34.23.2026.11.30.11.18.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 11:18:11 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:18:11 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
+Mail-Followup-To: Yury Norov <ynorov@nvidia.com>, 
+	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, 
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,121 +133,87 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 3A31233
-X-Rspamd-Server: rspamout08
-X-Stat-Signature: mcr1epe7q54s1qp3jrdwgphzm75r9qwe
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+mQbY8+GnoB987iVDxKUanAZI+5fOv2Vo=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=2hg2ptcKxP6eUOCFlKZ+QnzpjduKMq4SeN0XSOSgJP4=; b=wPVbNsaW6Yy+V97gMrDfG7v/v+NNBpZiqmrSD2YoObwRiB/eSpyNgtWGwaFE/cLeWn+IxQb1A1nTXCrqq4S/VpsTYK6NBLtgi39+/fhA9EcAkuVvwvJqdTnMRJEcc8Unwx9vufNKRu/xsLtfcXTEPNmTlxbXftRd1GdH+yHHfj8=
-X-HE-Tag: 1796065407-824323
-X-HE-Meta: U2FsdGVkX1+/4+vaCtQ72lpTzcx/VP1r38C6sURdVTCYXGLiI9oPwoDJGDjk2qM2qmF8QUWKItwLubSkvnswpO8dVWzlHY1BJLcBS9zRj+WNeH/zw5/70nsBjWQw3pH35uHm8w3QAUnf8Z4KhC4OTsNDgf+8kr3ocjiR2WpJvLQAx3dm6R3r6ZwfyPALhKAjCIVnbqaxB2dQmiHDRhOxt5WNAkRck8ckpLYuHTtKungNfOmJiHNHZtaPwJxyfIMi5jgnXATn4ZHPlwvCx1Q53tOpyTnRZwXYIE9URJWHrIP3HBEruhpLHkf0ApHlMT8xVQK9fOsxuBT31skrKr+dqGToFj3A72Ru+JWa4QV/5GGPR+0gpDEYkQ==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
 
-On Mon, 30 Nov 2026 16:22:30 +0000
-sashiko-bot@kernel.org wrote:
+On Mon, Nov 30, 2026 at 08:48:24AM -0800, Joshua Hahn wrote:
+> On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> > nr_node_ids describes the runtime node ID usage.
+> > 
+> > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> > actual number of nodes is typically smaller. All nodemask functions
+> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> > on every traversing operation.
+> > 
+> > This series switches the kernel to runtime length of nodemasks, which
+> > also saves up to 8K of .text for minimal config, and accelerates basic
+> > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+> 
+> Hi Yury,
+> 
+> Thanks for the series. I think it looks good and a 4x speedup on the
+> nodemask operations is pretty awesome. I had a question that was a bit
+> orthogonal to this series, I wanted your opinion on right-sizing
+> MAX_NUMNODES.
+> 
+> Something that's been bugging me is how much memory is wasted by
+> statically allocating MAX_NUMNODES sized arrays, e.g:
+> 
+> - mm/page_alloc.c: node_load[MAX_NUMNODES]
+> - mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
+> - mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
+>                     hugetlb_cma_size_in_node[MAX_NUMNODES]
+> 		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
+> ... etc ...
+> 
+> In addition to the script to build the configs to match the local
+> configs... I was wondering if you've thought about this side of the
+> problem too. To be honest I'm not sure if there is much we can do, but
+> I thought I would just bring it up : -)
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] tracing/synthetic: out-of-bounds read on empty dynstring in
->   print_synth_event()
-> --
-> 
-> commit fd194d819ad6073b2273ec9552d1b33827c2073f
-> Author: Dominik Maier <dmnk@google.com>
-> 
-> tracing/synthetic: bound dynamic string and stack stores to reserved size
+On reflecting on this over lunch...
 
-FYI, the tracing subsystem has the subject start with a capital letter, and
-also doesn't split up sub-subsystems like synthetic:
+I did a quick check and it turns out that the static overhead associated
+with wastage coming from MAX_NUMNODES >> nr_node_ids isn't really that
+big. I do believe the real cost comes in the nodemask iterations, which
+you handle here.
 
-  tracing: Bound synthetic event dynamic string and stack stores to reserved size
+Sorry for the noise, I should have checked before commenting!
 
-
+> Thanks, Yury. As for the series I agree with Lorenzo, I think some
+> additional context for the cover letter would help me think about these
+> changes.
 > 
-> This commit bounds synthetic event dynamic string and stack trace stores
-> to the remaining reserved ring buffer budget and adds length and depth
-> guards to downstream histogram readers.
+> Have a great day!
+> Joshua
 > 
-> > diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
-> > index e2870212e58d4..4989b59473667 100644
-> > --- a/kernel/trace/trace_events_synth.c
-> > +++ b/kernel/trace/trace_events_synth.c
-> > @@ -424,11 +424,25 @@ static struct trace_event_functions synth_event_funcs = {
-> >  	.trace		= print_synth_event
-> >  };
-> >  
-> > +static __always_inline unsigned int synth_stack_size(const long *stack)
-> > +{
-> > +	unsigned long n_entries;
-> > +
-> > +	if (!stack)
-> > +		return 0;
-> > +
-> > +	n_entries = min_t(unsigned long,
-> > +			  READ_ONCE(*(const unsigned long *)stack),
-> > +			  HIST_STACKTRACE_DEPTH);
-> > +	return (n_entries + 1) * sizeof(unsigned long);
-> > +}
-> > +
-> >  static unsigned int trace_string(struct synth_trace_event *entry,
-> >  				 struct synth_event *event,
-> >  				 char *str_val,
-> >  				 bool is_dynamic,
-> >  				 unsigned int data_size,
-> > +				 unsigned int maxlen,
-> >  				 unsigned int *n_u64)
-> >  {
-> >  	unsigned int len = 0;
-> > @@ -438,11 +452,12 @@ static unsigned int trace_string(struct synth_trace_event *entry,
-> >  	if (is_dynamic) {
-> >  		union trace_synth_field *data = &entry->fields[*n_u64];
-> >  
-> > -		len = fetch_store_strlen((unsigned long)str_val);
-> >  		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
-> > -		data->as_dynamic.len = len;
-> > +		data->as_dynamic.len = min_t(unsigned int, maxlen, MAX_STRING_SIZE);
-> >  
-> >  		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
-> > +		if (ret > 0)
-> > +			len = ret;
-> >  
-> >  		(*n_u64)++;
-> >  	} else {  
-> 
-> [Severity: Medium]
-> Can print_synth_event() read out of bounds when formatting a dynamic
-> string with data->as_dynamic.len == 0?
-> 
-> If an earlier dynamic field grows between sizing and copying and consumes
-> the reserved budget, maxlen becomes 0 for a subsequent dynamic string.
-> trace_string() then sets data->as_dynamic.offset to the end of the
-> reserved entry and data->as_dynamic.len to 0, and fetch_store_string()
-> returns -ENOMEM without writing a NUL terminator.  Unlike
-> hist_field_dynstring(), print_synth_event() passes
-> (char *)entry + data->as_dynamic.offset directly to trace_seq_printf()
-> without checking data->as_dynamic.len:
-> 
-> kernel/trace/trace_events_synth.c:print_synth_event() {
->     ...
-> 		if (se->fields[i]->is_string) {
-> 			if (se->fields[i]->is_dynamic) {
-> 				union trace_synth_field *data = &entry->fields[n_u64];
-> 
-> 				trace_seq_printf(s, print_fmt, se->fields[i]->name,
-> 						 (char *)entry + data->as_dynamic.offset,
-> 						 i == se->n_fields - 1 ? "" : " ");
->     ...
-> }
-> 
-> Reading the trace output (or formatting via tracepoint_printk) will then
-> read past the end of the reserved ring buffer entry.  Checking
-> data->as_dynamic.len in print_synth_event() and falling back to "" when it
-> is 0 (matching hist_field_dynstring()) would avoid this.
-> 
-
-Yes, the string added must always be NULL terminated.
-
--- Steve
-
-
+> > Yury Norov (11):
+> >   nodemask: add 'small' and 'large' compile-time sizes
+> >   nodemask: pass nodemask length to node search functions
+> >   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
+> >   mm/mempolicy: preserve full-width userspace nodemasks
+> >   mm: switch to runtime nodemask length
+> >   MIPS: IP27: switch nmi_dump to runtime nodemask length
+> >   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
+> >   mtip32xx: switch next_online_node() to runtime nodemask length
+> >   nodemask: add nodes_copy_and_extend()
+> >   sched/numa: bound cpuset trace masks by nr_node_ids
+> >   nodemask: add cpumask-style operation size bounds
+> > 
+> >  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
+> >  drivers/acpi/numa/srat.c          |   2 +-
+> >  drivers/block/mtip32xx/mtip32xx.c |   2 +-
+> >  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
+> >  include/trace/events/sched.h      |   7 +-
+> >  mm/hugetlb_internal.h             |   2 +-
+> >  mm/mempolicy.c                    |  55 +++++++++-----
+> >  mm/mmzone.c                       |   2 +-
+> >  mm/vmscan.c                       |   2 +-
+> >  9 files changed, 123 insertions(+), 73 deletions(-)
+> > 
+> > -- 
+> > 2.53.0
+> > 
+> > 
