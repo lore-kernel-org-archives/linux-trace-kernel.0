@@ -1,87 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049006;
-	b=v/WGaRPBjA09ugw/+8JeqR223DbgRE5k7Ujbnf+SJlZ24Up7QoN+hk7WRsBu9zmfA+In
-	 HTMCw3MVFB08PPEmRAre4/CvSSGmfe52sdTFbnuV8e0r1kepL9i0YUOFFNBDU0ZTHKDhg
-	 i/79ICi3gZSVIcYqHPI0d/do/pw3x3Pa2vd4mAAA0bKe2K/D+2JjYgEXEvnnISMpcSIKf
-	 FYx3wB/IyzkfDm71wGP5iisWsUlqUP5+xm44CyocqSI9n8Hc8/yVzfBHOwmqhWgGEJscd
-	 TcLh/ahEnKBMyWEB/lt9xU6on2hKyNBk6C48rZ4hN6/sibptq09a4uBh47iIa8QhyfQ==
+	t=1796051885;
+	b=THxKYKN3tcITRErM4O9cLBpMfJ5BdzcqAn9h4+TPitlCLhwOlCqXKdG7KNRAiOTq4KHt
+	 vS2B8K0GLGst9CzhT9fkegXFqo0Yy9aZOZMpLs8G6qcgCe+jWPDJU1tkQT20szTqb6+F3
+	 RogvBOg+isRT/dAt7GRB5xFJdrGdb1509rv5u+pv2BWyC/2fdopdMqipNHsvvCcZBuEjm
+	 lvsx6KpH8b6gd1crCoK5lwXRQidv1fZ97k/4AeeeZedGGo3SpFHjo7ES6RakbXHXHx6Ot
+	 3FCwqt6Jf3k3NiCC3OZn+K6w+W10n+DrS3NDryTjoVpx/IVT+dFaxZhFyq7/yXvb4mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049006;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051885;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-	b=Kw40ZRW3It4XawNm3FgITuTvTpl9/kxbW9T3FFDYu56FlN3KnoKUBfwJKSizxeIaifPV
-	 1WqcvVOCMs2HPcoSZaufawPvcn9psDo3cc7gj7oAXYeCZUNjF3gnrHzY5UBEiLt3NnrVv
-	 BRejbITJRLOpduWB31cxQeEIuCKiRb58PeN4Wld7Ph2wK6oVAAy7PrhJN6ec7YLj+Vw6K
-	 v+mnRLNHOw/689LDIkAndMrsvMlB70CVxoveYGxj+s1FJI/Rvs6wzOK3PHlS+jRTLxzCE
-	 eHEHYQRJuw/DD+GLi34UOxRZo1UnOTykxvxscsIdM2ZPDbVw7E0QAaaNz9Wj4d1PSqw==
+	bh=jNRSU8BiDhRkwuvQ3l0f6kQvcnRhRohJUxaP79bao2I=;
+	b=nMOgn8GvY+BSLdCjVqi7FDifMf7PkYuOuq1LHtXjQFDmj3/jVzl1SrKgRp6p8ruKetbP
+	 kLEvGRzipmtxjLNAn63MGRzokPLaqHei4z+fwge4Ak/1d1bB5zvIatG2mwIrW54+wNVu+
+	 2lijcWKYaupjZTyqfYQPosaFn4eYwprLPrbm9RBPIezK/CqdIjlSYwjB3e7QjoB6SMlW0
+	 R59VfhlvW2xKY84ZiTLBp3qeOTfjJv2byU+4Wz3IhJgf0qDn7UuLQhx3Nny/iDyr0roWQ
+	 HIbqrUnaWDpYA1F9z9FINAwitfAVFPCR4B/iqAwXIh47soLQtLEhOO92SY32jhgr5qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V0GQss4l;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOIVXlmD;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC5C606A68A
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEC5C606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B56606A31C
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B56606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V0GQss4l
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796049004;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-	b=V0GQss4l6yltCa10ByaVxNX+g6ODzFrk3V8wNRwH3r8f6tLKmJV+psPvGKaXuUzfROMDtB
-	NB4Ht7N6+QJI4+b3PD3iYC45WjI8mmYNyGoQHx6FY/43nUqGtIxeoML8ui0MSSg12skNe/
-	elufF35YpfFRdFvUFQ2yc+QUs0Z4N3E=
-X-MC-Rep: binary re single
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
- [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-29-uP1NoWeuMqGj0TCXelGGSg-1; Mon, 30 Nov 2026 14:30:03 +0000
-X-MC-Unique: uP1NoWeuMqGj0TCXelGGSg-1
-X-Mimecast-MFC-AGG-ID: uP1NoWeuMqGj0TCXelGGSg_1796049002
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8bfe396acb4so6759714b3a.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:30:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOIVXlmD
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso4134506a12.3
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:18:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796051884; x=1796656684; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jNRSU8BiDhRkwuvQ3l0f6kQvcnRhRohJUxaP79bao2I=;
+        b=xOIVXlmDtu7tKxyGCFJEdUTG29zDPRUQtnn0TxLDbQweReNS+dhVknciuA167+y9mI
+         OjsrtyzTUBBherBEYLREYdILbUxh4m6UUSy7E+/8pFzPIgCtEZoeouTvKZhV6Qz2Fnbx
+         /X/ncHs6iVkra6yOr+QrAwSZcjBeeEjGfrmwwxiViEL2GmqjkvYeXkzw7pUqPm3F2rES
+         sz6CyKAW9bH7s1l7SmDU3LNQQaSb9xP6F73I9E0RHPxkZswov9q/FN+ieEyhzyeL5Rpa
+         O0hJOM4K95DGmwPmIjHoGVv3oUFPfqlnFLzhJy2KyAbLAVYLz1xN5Q42b9yIYlq0TdW5
+         o0RA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049002; x=1796653802;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-        b=s3cVAfntzXG6JS+d3980pHuxns0m1LolnkJvM7I/d5dj/wIiXM8FqLnPCVyS5e/jJv
-         nySfE78Q+R1Ha9EX3j93MzhZ6Gg99NQw0SD7MSsyy+MGYrO6BfLZ4XqlP4iHxq1WqQN7
-         mdLG8P5vSZ22bxzyXabF3LuimO8S3ofSgh4oTlqFb9Qt/LAgPPHeIT63zLuQtKGAc2/D
-         osWh3Zee0avJJGPfAuI66qBPSJ3Pr53hhge4KLmN5PUdjxYjkqJo6nuM6z7SS6x+N97h
-         NOtyIqcAvqu8Uf6+tPjxz+snVJarAR6he7Ma/WjNkUxE+PgP2JcRd431H3ry6tzfotcN
-         rp3A==
-X-Forwarded-Encrypted: i=1; AL+hErHMS05x2LR9n27mW/JtNiwN7n/juRiUaRZtIqYsZrpU1cy8WsRBK9f8Ai+2cOHaGQR6SMT/DYT6WtNjZy/mEwnGVAY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+g2QeiZEaodEle7LXKrlPCFxKgLxA+jczrhycerIoLvQXaaUP6
-	HGwhN2ZEuI7kq8P+lO677kFroCw/yoqJyNWETE40LVHWbWN2yiDIhCdv3o/9ttMB2QSxdvYEOet
-	MYLNo6j37nhHToMLNF5ZNsmTvUob1J6SwPQQXZDoV1Yu2C8oR5lkOyTwNkA60pzI2CUiQwmqF/Q
-	IIeMRh/m7N+6+TD0KHUZt7dBlcx3/tBHlfrHClGs+D1X2zOLx+JyH09hqjfU4=
-X-Gm-Gg: AZFdTZea4/kZLOKyeB7DruZrWggGVyGTw06qtybhCOgKe5h7hRT0EDh2hVH2ozjPXum
-	ipQGY54sex7V9x3wWEtBYJLAhoL7JgUWmUOb8sm/8vS70iLJqrsHvB1/1/iJ7bvDfFlCtZSrDj2
-	aKpVpZmt9jEfNgQbMWssMGGy8zG59CBkboxjiYK3EekUpdx8fBblwLXWL2
-X-Received: by 2002:a05:6a20:6a06:b0:3f8:443c:4ce1 with SMTP id adf61e73a8af0-4014db57950mr39594541637.29.1796049001750;
-        Mon, 30 Nov 2026 06:30:01 -0800 (PST)
-X-Received: by 2002:a05:6a20:6a06:b0:3f8:443c:4ce1 with SMTP id
- adf61e73a8af0-4014db57950mr39594492637.29.1796049001255; Mon, 30 Nov 2026
- 06:30:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796051884; x=1796656684;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jNRSU8BiDhRkwuvQ3l0f6kQvcnRhRohJUxaP79bao2I=;
+        b=bUtqfjJRvPg6ialWZtcVFRiWEYu4grtY3Mlx7O1C+hFmgMJmiwCvnwg5Dk0FWEFM+R
+         5amzlCFvjeWngw+n/wgjMA090xs0pvigkFytIp88IRmDWpDF33Ke0NMm3/lHaz6Chq1a
+         OLBJVdzmEAQMF/m1p1awptdATFQpgEErpgQFmIyJeuF23WwYGoXFqkPaLTuc8rX12M9p
+         S9NfMRUpsyoU9PM4f+TVpYIfA5wn54/hdxEP1Z8LsO9GLywpSGDjUq05Cgs47R5vvIgL
+         /7D9Hj3WaPRhhHgM8l+jA+6vRCLKSMnEolCga54AlOwjSGxU0OmS86vkNHEAywxXA1HB
+         sSlA==
+X-Forwarded-Encrypted: i=1; AL+hErGoNMJgt2fCpO9asHmxr6l80OjYQd0dJ5eEVUpUnCx4O884FAIrysz3Y6fFKs9NdC1UTl3/vHODhXYqLz/FbZXmwiQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0Brotl3aVhe+RJFhTNTmIF00mHtftIrQblk+b0oDUwePbL67a
+	eY2pFZVRhzzjr/LxQL1Qx9AMdOmLvypI31wR+mZwGw5PFh+RRxSPm11F
+X-Gm-Gg: AZFdTZdSoOGusohO5TWtUGlVOnDkSRq1AKfa3JpRy8JM24fnve0QWZQRioQFTbhkj00
+	bhFGOTQNmjyFbwhreHN6M2D5hpfLG0hu0Y/DV6/G2rv+ynkcUYigkoFOw32vIglNDRQG3fyPRBn
+	f/eU/wJ7FwlXlV17COYuPtukefYV25Wgqnj+Pb/cfwq0ZzPnkNthGVfUhwD4M7MQDHHqkY/pFqY
+	jVBpPwZaVJyWqDOr9zHKCZj4ztlCoZP6f83UitFJzIL6luYGrfLQ9gfMfyFkyLTFMVZQBN8JpEi
+	6+SbphKjrEXrWclt7WG/cMG6n9CpNhwfkwa5B+p/TKSpQs8ImHUoUbJNzVpA4T2yIKNZviwgCaE
+	1iOfKXFhyhoeJRUSIxbgam9jGJtny2B9uRxQ/Nw6c57qSM8CSIXL35nklk6fHBVXCCe61Zu1KUy
+	f7uCK3Odbqvi/C1LLapzxjLVqqP6bmVWiWUlSYE13U6cI6ecMHl1Q9sHXpynSWCGCAPVYlteBpB
+	vRJzqgIgYqav0Fsch8TMXuZhcPIoL08C/UPUdEeyTPiIUEK7e7yw49ruwtfF74vdld9UwzxTKK5
+	BZaB8JkudXO/xJRsOvMw6GOiE4k3CRI4JppwLhNv+svZ+ckA8OX6GWaGLPDzH5+m
+X-Received: by 2002:a05:6a21:170f:b0:3e2:7643:3098 with SMTP id adf61e73a8af0-4014c34e75amr38237433637.67.1796051883589;
+        Mon, 30 Nov 2026 07:18:03 -0800 (PST)
+Received: from cps-manycore-1 ([147.46.174.222])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm17888499b3a.44.2026.11.30.07.17.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:18:03 -0800 (PST)
+From: Sechang Lim <rhkrqnwk98@gmail.com>
+To: bpf@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	martin.lau@linux.dev,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	kpsingh@kernel.org,
+	matt@bobrowski.net,
+	ihor.solodrai@linux.dev,
+	emil@etsalapatis.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH bpf] bpf: Take the RCU lock inside the raw_tp recursion guard
+Date: Mon, 30 Nov 2026 15:17:50 +0000
+Message-ID: <20261130151752.1529419-1-rhkrqnwk98@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -91,70 +110,70 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795262546.git.chaosheng.qu.linux@gmail.com>
- <328ecfadb98649f317985124b6b49bae2d356bcf.1795262546.git.chaosheng.qu.linux@gmail.com>
- <CAP4=nvSFE95SAvysnn2ay880DgFUrqQgUY1A3pTcSTXagdiDNg@mail.gmail.com> <1795844918.22303.278378463762271@163.com>
-In-Reply-To: <1795844918.22303.278378463762271@163.com>
-From: Tomas Glozar <tglozar@redhat.com>
-Date: Mon, 30 Nov 2026 15:29:41 +0100
-X-Gm-Features: Aa3M54rNnDLEDkPC4Qhe2Wi0Uy0g-cPphWi9u7H6eenxGJDZHAVxEzQ0C7Y7tMk
-Message-ID: <CAP4=nvRGiK1Riz3uhcROOrnnkfqqdqzsTsVBbi_2gQ5oPicmRw@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] rtla: handle SIGTERM during a run
-To: Chaosheng Qu <quchaosheng000406@163.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: cqUxKQ4Ihw7JriMCNJpWR2aU0LXoL9-eWcT4VvkJs3M_1796049002
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 6:49=E2=80=AFAM Chaosheng Qu <quchaosheng000406@163=
-.com> wrote:
->
-> That matches what the tree does now.  osnoise_enable() starts the trace
-> instances first and calls osn_set_stop() afterwards (osnoise.c; timerlat.=
-c
-> does the same before its own osn_set_stop()), so a stop_tracing_us left
-> behind by an earlier run is already in effect when tracing starts.  The n=
-ew
-> value is written too late to protect the run, which is the reset-on-start
-> regression you described.
->
-> So I agree on both counts: the SIGTERM part is not the fix for that, and =
-the
-> Fixes: tag goes.  I would rather not send a v5 for a tag alone -- drop it
-> when you apply the patch, or say the word and I will send v5 with the tag
-> removed and the changelog pointing at c219d4ee1d6.
->
+__bpf_trace_run() takes the RCU read lock before
+bpf_prog_get_recursion_context() and drops it after
+bpf_prog_put_recursion_context(). With lockdep, rcu_read_unlock() hits
+the lock_release tracepoint, so a raw_tp program attached there runs
+again from its own unlock until the stack overflows, even when the
+program is empty. lock_acquire recurses the same way.
 
-No problem, I will pick your patch just with the tag dropped :)
+Disable migration first, check the recursion guard, and take the RCU
+read lock inside it.
 
-Note: for future patches, rtla should also use the tracing subsystem
-convention of starting with an uppercase letter in the commit ("rtla:
-Handle SIGTERM during a run"). I'll correct that for the current
-patches as well.
+Fixes: f7d327654b88 ("bpf: Have __bpf_trace_run() use rcu_read_lock_dont_migrate()")
+Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
+---
+ kernel/trace/bpf_trace.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-> 2/2 is independent of that and can land on its own.  If you want, I can a=
-dd
-> a case to it later that presets stop_tracing_us before the run and checks
-> that rtla overrides it -- but that test only makes sense once your reset =
-fix
-> is in, so it would come after it.
->
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 19e6b51bb2f0..69cc4d23ff3d 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2134,33 +2134,31 @@ void __bpf_trace_run(struct bpf_raw_tp_link *link, u64 *args)
+ 	struct bpf_run_ctx *old_run_ctx;
+ 	struct bpf_trace_run_ctx run_ctx;
+ 
+-	if (sleepable) {
++	if (sleepable)
+ 		scp = rcu_read_lock_tasks_trace();
+-		migrate_disable();
+-	} else {
+-		rcu_read_lock_dont_migrate();
+-	}
++	migrate_disable();
+ 
+ 	if (unlikely(!bpf_prog_get_recursion_context(prog))) {
+ 		bpf_prog_inc_misses_counter(prog);
+ 		goto out;
+ 	}
+ 
++	if (!sleepable)
++		rcu_read_lock();
+ 	run_ctx.bpf_cookie = link->cookie;
+ 	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
+ 
+ 	(void)bpf_prog_run(prog, args);
+ 
+ 	bpf_reset_run_ctx(old_run_ctx);
++	if (!sleepable)
++		rcu_read_unlock();
+ out:
+ 	bpf_prog_put_recursion_context(prog);
+ 
+-	if (sleepable) {
+-		migrate_enable();
++	migrate_enable();
++	if (sleepable)
+ 		rcu_read_unlock_tasks_trace(scp);
+-	} else {
+-		rcu_read_unlock_migrate();
+-	}
+ }
+ 
+ #define UNPACK(...)			__VA_ARGS__
+-- 
+2.56.1
 
-I think it makes sense for me to include testing the stop_tracing_us
-reset in the same patchset as the fix.
-
-Regarding 2/2, I still need to review that properly. I'm thinking
-about how to simplify the patch. I have in mind two things: for the
-option cleanup, the existing helper reset_osnoise() might be reusable.
-For the SIGTERM sending, the existing check() function might be
-usable, with no duration and a timeout of e.g. 5 seconds, then
-re-check (for dangling instances and restored options) afterward.
-
-> Thanks,
-> Chaosheng
->
-
-Tomas
