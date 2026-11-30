@@ -1,97 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052319;
-	b=3ZjSwhxLi8msFH6Kf7zrDxhLov0zuzEirMyOh8ZxgTFztcRxvZ0OnB1NBdLy+uko8HjQ
-	 bfwjYGh34AVawyhPhGDTLRUYK/GVQSyE6Nhk4LlzPt5RQdQVGsuyzyKuhOsm4UaxFak0E
-	 z3ZPCpc6Ve5JH88Oi3nRtzE9l8yf+Ful5xfNrdQ2Av2HKvepNZj21Pxvf24XGDwBRVXL8
-	 d3NuML5E7Le3Oua8t7ltLEzKbebLn5lF+5YV387pteLxjmnzcYRkXXLjshFKly+dZqSyA
-	 inDJvsTTTBE0WT1wEXRAyI1e5BWrPSXzJBz1OpU1CBucMmnIvb3fTxIY7kjSQs15EQg==
+	t=1796052329;
+	b=TCjM1WlMQIEX+spQpYN5VBhc54YKlyKZJdloDUfjpEGouvCSylkbIIKWZsaheHsqtKEN
+	 uGxtWPtzJ1/k8/Zyucjt+kPhpyuWYEFSuG4xbS16/h1soEHfW+baH/b1Rc0Axu7fQuZSz
+	 d5rJfK6ISBaIw+PCfE5v+pmkQBJVizyid6dRnObAnPNHye711cww+0oovjuuzweyWwhiE
+	 yzZKwEZUAZgebhrrA0+PKSwq8NsC+3NMC513gTRIg6xhwa8vIuAYC4HGKwhpctRZyXe61
+	 NTWyOYuMGz7qGPTLuIGMPaz1laVHz8adZ4dOpfyomJtkffIal78mRmAPWAP8YxXc3nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052319;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=08d1B28kVb1nbD35/J4NwkYDiDItX8IhibUf/ztMo2g=;
-	b=zJ0HfPAZ7Oe0juF/GNZp1+Bh/vWbQjkloNi35PLObiJaymOq3jAS5qE05Wn8wZyjQTYZ
-	 0z0MFrJaY+Xb3bKs9hhVSTTTlxNBoaWQtjPLz43Apn0lLL2+rGrGrx9EtPb2MndwBJmjb
-	 en7alA2mHr00SiIYM4aNRgJnQXWjCFjIOt6lIQEnlBAPAXkUmVNPpxRZ8/jC06OayPCkf
-	 7Ha7ksodmeiUbVOHUl9GtTthVbKEPvU36kRB8ZJqSa9VsLIT/vXdrEP2oopgAsr52EWuG
-	 TmjEP+2YQ1C5JaUBOToA6gQ0ApWnJnTpuuMVfNrZiwiB/itW+/qpNPHCkQSG6g+tnFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052329;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OksL5O1AJAmxbyDT6+eMMwiH7Zig6hEnz7TFuGJiEaI=;
+	b=oz5Y/2k5qNOHxUaRV5g0+829TkDKz4WJx7HaXPnWryhNCQIIhnf3Ua6A+Ytz8dc+gtRk
+	 px6aSsJvBEfMWGoKcc+FQ+snFm3iBsdy+LuCqy0g+uIVLRUC787haPSNoSC3+sF4UFEuV
+	 Pv3Fyy9isV8y320ppNObDza43NFeTyYNCJkgAoUXrtcUdpX1KSw4x+UOzXF6EVOHmIO2x
+	 O8/Yf0SsPTaAsOc21UdHM1lUwRljR4wq41R4bdvYaRsAOPDZXKn2qThrkvcdBEMdLDFa6
+	 x+smnXmL45IcM+hlbUIaYYoJi0qxRL93h3YYGEciCmBd1jvtWJU9VO+47OoAX5CUqtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nJ1xDjmA;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FU3nlO3C;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0B1606A325
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:25:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0B1606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED52606A336
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:25:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED52606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nJ1xDjmA
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6245580f8f.2
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:25:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796052318; x=1796657118; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=08d1B28kVb1nbD35/J4NwkYDiDItX8IhibUf/ztMo2g=;
-        b=nJ1xDjmAu3CqNpdHC6Gr03dzOuWqDqYq8r1Zl+1PKx0W1p0S6JLrIUXAJHEJWU0hRF
-         Q0hwcTHqgjW4PdQLa7421J97cPNXvfKLSqu3vpsfMn0ov3sgvhEtdV9HgSpm9vNm/xEZ
-         GRzfbxjPpxBBhCbk7jKAUN7jY++qnJ5/ejKaBOtXCAjVBJ//aT2+edSaiLyxnguODRGA
-         5CeJa3KqsopDrwpxVtk7NwzpJCofplB7S0U4Y/3mzSr5Cs1YiToOi4FgXkdDZDhpeQ1W
-         K3yB8fjmUB5a9m3RWsK3TmIKXQ7AetXQ5qptx72rF4LCspNTL28MpNMWBPjYimFwmAm/
-         dpeg==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FU3nlO3C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796052327;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=OksL5O1AJAmxbyDT6+eMMwiH7Zig6hEnz7TFuGJiEaI=;
+	b=FU3nlO3CUAnT6hZmjtvpmpCRlU0gx6rZwa9S5u5RLirLMhnUj5o5Z0qLmtzXsSCJ+Y44UA
+	CvvQglnN8iC4RY1v+UBD+3oj2+T2QsBGOrtGi5TtaTvSqmaV3Ip08CjClupa5C1yhOH+VA
+	S755V226BPZQgoYTTMaG1ZDqPnOZIWg=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-440-zBA3QRR_M7qI-xkwHdcJcw-1; Mon, 30 Nov 2026 15:25:22 +0000
+X-MC-Unique: zBA3QRR_M7qI-xkwHdcJcw-1
+X-Mimecast-MFC-AGG-ID: zBA3QRR_M7qI-xkwHdcJcw_1796052322
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e1d839ddaso5994614f8f.3
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:25:22 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052318; x=1796657118;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=08d1B28kVb1nbD35/J4NwkYDiDItX8IhibUf/ztMo2g=;
-        b=TTa9pmJuGDKlQx4DG6gSJQiMcFJ5gC7yIItb+W52O5ntI/ZoX1XhvVeh0KsRuuvsHr
-         GL25oWJT5q1dSBqbQKs46tZpMN9zr4ifmTcgl1Gh+4esgQbNaYrxGgLsPsDzQ2zWo1ND
-         jPln4OUJTAUGAtCIYU5qcRRwEbyobNWEAEjjVncI4eP9wNxj7o7b7ImcxLEgQgo7F5XA
-         W1X7q5wviQG7viy9GP7Em0ykmlF2F4B8t9r1Wdvajf7TXzbfObLboKTnEGYRpirwKIbO
-         oJHsj0dhpfKYgVPtq55km8Ww2D5ZyQ9mm25o0M8LnJqjraljvS3qqveFTBWWXAGAAFHh
-         zPRA==
-X-Forwarded-Encrypted: i=1; AL+hErF+SwZKnWluZKxarRU32bcMXmsitDuhL8GolWGYrCX0InvE87qiVHxua+ObQ5pK1Sodrjd7xgIIQholuYvT1F5t2TE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dpkdpyyKxgwgPEz3x/p04mCVfRQ4kK1hEXPR3MacPi7UxwUNV
-	QsXiA0oWXjr1QeXYPoE+icwSWL/Q4Pv99zdu5HSDMq9tSXmNZnrDhbW1GjtqTnmM4Q==
-X-Gm-Gg: AZFdTZdFTzM3Gcab0ISvkeONesqhApiZC1kE7bwlurShMtOfvy8IKAbKszCAbamV+/j
-	Kv7wj3IaylbKIxcax3uJMpf5elkSaAG5HSv2R4kSyGNFow/+gwNtH64FNDNsu8QI3DHNs7CmCM/
-	Eyw6yP33LuqhX5PGJEyRlbzQrXhy2AVoCJQxEaxsaWtqafqqRX7Vtqk4dm/cHvRhvecsbN1W/r8
-	yYBrqjxC+rXKsVf8+AW7mVjCCq1haMnGmibqeCQizCbki6QnmYyKKm7XSU/meDQrQq2PQOvfLVN
-	VilirDdhAcrS1FCBIjSw0jKWvhLrAOQworNHihhxeyIuWwBm6iWCUZ58twTtiLkuV/XLLTeyTqk
-	mePmp/D7TzCJFlWuSDsrsCQv2GunAwTRkHAjtH3vAdPOIn9xSThj3pMtOP9KgNOE4n6KGxbYPsp
-	m1am6PQAnFKSgNyD1RHrxQafMoXFU/caz1MK0VAamhiPazhPnQuILzyYWBL0G8s/8/w4ClwP1Bj
-	CboIUlu4WhFJwt+RkN5znlGgHaN9Z5prfneKnEbd2yBaBOGOl3AKjBc2z0LHMNvobuSWl9BDtXU
-	LSkXzGpIcgnRSb04tT3u7ROHevDMVJLiV7kBB+OocowSPE8LdzAwFXYvqUH3WZQHVWRnV1Mf3aq
-	JLAy+B3UO9Usalz9oEVO6kg==
-X-Received: by 2002:a05:6000:47d4:b0:4aa:5396:a7bc with SMTP id ffacd0b85a97d-4abb4b849fbmr46450385f8f.40.1796052317135;
-        Mon, 30 Nov 2026 07:25:17 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f281sm62328777f8f.22.2026.11.30.07.25.16
+        d=1e100.net; s=20260707; t=1796052321; x=1796657121;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OksL5O1AJAmxbyDT6+eMMwiH7Zig6hEnz7TFuGJiEaI=;
+        b=f9buHdlB5lTGfwbvUVGoYi2m3D135KHkgCiy5E/80XeES4Wlq/qPrte1OgWDUqlANc
+         132Nq6E69/Oj1PxBtq1e0o+BORzi+9shyyOKtDNyLpl20JCGW68Tsoqzh6RCYjG6/45a
+         sM6T8kgXtrF/7/Tg+mM/xzk1St4CxYr+WbF21rzV1hCbJo6Vyp+MviK69kmnXG6vCPnT
+         AxnE6QjnXefjbCd3WbI4wkCAN0Xf7JHsTD7KcTsRzK+BAKDWWR35KwtL9M43BiXIibi4
+         gwPCJm3Trddb8/pbPRxw8tZxbOiyUDw2xTqRJYZgpPPkmYwnB7Dcp5+qlMs5iLs4YgGf
+         DILw==
+X-Forwarded-Encrypted: i=1; AL+hErEJNt09Roz/3NJNKf09oipsM0BXT2Je9UmbnnaiGkmC3Nt5LjdDDk+iPQqZrw6cRWgIQcNcZxATalEY4WP8T/dQKHo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vecNhPVMh6Z5pYzM36b+u4NktHl0pCvjDINKhF6Uex2s6ZCRR
+	4tP011cuo0wZMcQTx1Mn1hdkSytKhGC1s8PZFmD/qwsX2pbd+54Q3eFhn0VWwVIiv1WEWvwOFdQ
+	LzINE+NlsQb6pIRO405S0am4ecqH1pj/+E2ZiM7Qz04tgnQyz/ThblEQYAboGypzkHuyUq6kiVg
+	==
+X-Gm-Gg: AZFdTZeqwJ0rfiJrNLuYh2ep+lr4nvdj4vMKEGzfkGWHxyXSCAj6paaJNzIv9tJailA
+	CdAygGoDNpAGO6ecLu1IsV7bw//cjHoAQHDPrKsq7UMEfDIMZUMXrxD1ph8pRvyXKlGyc3DAZUI
+	CamHEphVfgjwSgHeQViufM8ONNjAmJA/LIUPAgAji/Z+AyVDxgzMRd3UA9A3Ge1EVglsz0B32nb
+	hA+hvj6vko1zDS9rD/ZIO1e+rhBOsy+k8wvv8/02/pw0ebJH23uPViBkBsNqyHRTvzFfYLpNK0y
+	iykfJwm/2jQFSLXpWmO0xQ6OqQKG4ZNdng7+QmSPGPlthLn6AIE4IPoqmb0gLOS3+djSLWMXtpH
+	SyxyABChVuR/bQ/4dDmmfLZtPNXiKutttbDPTZJjECZUrji/UD2K/m5amtj8BjpZitr+6i1hmyI
+	iqsQ==
+X-Received: by 2002:a05:6000:2990:20b0:48c:4f6f:62e3 with SMTP id ffacd0b85a97d-4abb0e46a25mr49255097f8f.18.1796052321668;
+        Mon, 30 Nov 2026 07:25:21 -0800 (PST)
+X-Received: by 2002:a05:6000:2990:20b0:48c:4f6f:62e3 with SMTP id ffacd0b85a97d-4abb0e46a25mr49255060f8f.18.1796052321232;
+        Mon, 30 Nov 2026 07:25:21 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm64603890f8f.4.2026.11.30.07.25.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:25:16 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:25:12 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
-	mathieu.desnoyers@efficios.com, kernel-team@android.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 00/21] tracing/remotes: Add printk, dump_on_panic and
- boot parameters
-Message-ID: <aw2VWByW1hJel7MC@google.com>
-References: <20261124152845.2233401-1-vdonnefort@google.com>
- <20261125160106.01c468e2@gandalf.local.home>
- <awiSEPZdfQog3o-k@google.com>
+        Mon, 30 Nov 2026 07:25:20 -0800 (PST)
+Message-ID: <02eb54b404e381c19e28f09f977e6c70a4935944.camel@redhat.com>
+Subject: Re: [PATCH] rv: sts, nrp: Fix UP build with CONFIG_X86_LOCAL_APIC
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Karl Mehltretter <kmehltretter@gmail.com>, Steven Rostedt
+	 <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+	 <mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>, 
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 16:25:18 +0100
+In-Reply-To: <20261128200157.6496-1-kmehltretter@gmail.com>
+References: <20261128200157.6496-1-kmehltretter@gmail.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -101,75 +118,177 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awiSEPZdfQog3o-k@google.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: eLOqQ7apqOFepOWjy2mXNNOFO330BAfhSvAaR_pCeRw_1796052322
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 08:09:52PM +0000, Vincent Donnefort wrote:
-> On Wed, Nov 25, 2026 at 04:01:06PM -0500, Steven Rostedt wrote:
-> > On Tue, 24 Nov 2026 15:28:24 +0000
-> > Vincent Donnefort <vdonnefort@google.com> wrote:
-> > 
-> > > Vincent Donnefort (21):
-> > >   tracing/remotes: Gate tracefs files opening on trace remote
-> > >     registration
-> > >   tracing/remotes: Release tracefs,eventfs on registration failure
-> > >   tracing/remotes: Use kstrtobool for boolean tracefs files
-> > >   tracing/remotes: Initialise pos in trace_start()
-> > >   tracing/remotes: Annotate remote shared fields with
-> > >     READ_ONCE/WRITE_ONCE
-> > >   tracing/remotes: Use a single per-remote polling work
-> > >   tracing/simple_ring_buffer: Add support for compressed length
-> > >   tracing/remotes: Add dmesg tracefs file
-> > >   tracing/remotes: selftests: Add a test for the dmesg tracefs file
-> > >   tracing/remotes: selftests: Prefix hypervisor folder
-> > 
-> > 
-> > >   ring-buffer: Use irqsave for the reader lock in
-> > >     ring_buffer_poll_remote
-> > >   ring-buffer: Avoid reader_lock deadlock during panic
-> > >   ring-buffer: Use panic-friendly locking in ring_buffer_iter interface
-> > >   ring-buffer: Add kerneldoc for ring_buffer_poll_remote
-> > 
-> > Do the ring-buffer specific changes need to be part of this remote patch series?
-> > 
-> > They probably should be separate.
-> > 
-> > -- Steve
-> 
-> I could separate
-> 
->    ring-buffer: Use irqsave for the reader lock in ring_buffer_poll_remote
->    ring-buffer: Avoid reader_lock deadlock during panic
->    ring-buffer: Add kerneldoc for ring_buffer_poll_remote
-> 
-> They are into this series because those issues came out while working on this
-> series and I thought they weren't important enough to be on their own, but I can
-> surely send them separately.
-> 
->    ring-buffer: Use panic-friendly locking in ring_buffer_iter interface
-> 
-> This one however is only useful with that series.
-> 
-> -- 
-> Vincent
+On Sat, 2026-11-28 at 21:01 +0100, Karl Mehltretter wrote:
+> Building sts.c or nrp.c on x86 with CONFIG_SMP=3Dn and
+> CONFIG_X86_LOCAL_APIC=3Dy fails:
+>=20
+> =C2=A0 include/rv/instrumentation.h:18:17: error: implicit declaration of=
+ function
+> 'check_trace_callback_type_reschedule_entry'
+> =C2=A0 include/rv/instrumentation.h:19:27: error: implicit declaration of=
+ function
+> 'register_trace_reschedule_entry'
+>=20
+> arch/x86/include/asm/trace/irq_vectors.h only declares reschedule_entry,
+> call_function_entry, and call_function_single_entry when CONFIG_SMP is
+> enabled (and irq_work_entry when CONFIG_IRQ_WORK is enabled), so
+> if (IS_ENABLED(...)) still references undeclared helpers when disabled.
+>=20
+> Guard these probes with preprocessor conditionals in attach_vector_irq()
+> and detach_vector_irq() to match the header.
+>=20
+> Fixes: d0096c2f9cfc ("rv: Replace tss and sncid monitors with more comple=
+te
+> sts")
+> Fixes: e8440a88e56b ("rv: Add nrp and sssw per-task monitors")
+> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+> ---
 
-I have sent the fixes separately [1]
+Makes sense, thanks.
 
-[1] lore.kernel.org/all/20261130152335.2304881-1-vdonnefort@google.com/
+Acked-by: Gabriele Monaco <gmonaco@redhat.com>
 
--- 
-Vincent
-
-> 
-> > 
-> > 
-> > >   tracing/remotes: Use ring_buffer_capacity() in trace_remote_has_cpu()
-> > >   tracing/remotes: Add dump_on_panic tracefs file
-> > >   tracing/remotes: selftests: Add a test for the dump_on_panic tracefs
-> > >     file
-> > >   tracing/remotes: Add poll_ms tracefs file
-> > >   tracing/remotes: Add trace_remote cmdline options
-> > >   Documentation: tracing/remotes: Add detailed tracefs layout
-> > >   Documentation/kernel-parameters: Add trace_remote
-> > 
+> =C2=A0kernel/trace/rv/monitors/nrp/nrp.c | 30 ++++++++++++++++-----------=
+---
+> =C2=A0kernel/trace/rv/monitors/sts/sts.c | 30 ++++++++++++++++-----------=
+---
+> =C2=A02 files changed, 32 insertions(+), 28 deletions(-)
+>=20
+> diff --git a/kernel/trace/rv/monitors/nrp/nrp.c
+> b/kernel/trace/rv/monitors/nrp/nrp.c
+> index 4b5646a..48a268b 100644
+> --- a/kernel/trace/rv/monitors/nrp/nrp.c
+> +++ b/kernel/trace/rv/monitors/nrp/nrp.c
+> @@ -29,25 +29,27 @@ static void handle_vector_irq_entry(void *data, int
+> vector)
+> =C2=A0static void attach_vector_irq(void)
+> =C2=A0{
+> =C2=A0=09rv_attach_trace_probe("nrp", local_timer_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_IRQ_WORK))
+> -=09=09rv_attach_trace_probe("nrp", irq_work_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_SMP)) {
+> -=09=09rv_attach_trace_probe("nrp", reschedule_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_attach_trace_probe("nrp", call_function_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_attach_trace_probe("nrp", call_function_single_entry,
+> handle_vector_irq_entry);
+> -=09}
+> +#ifdef CONFIG_IRQ_WORK
+> +=09rv_attach_trace_probe("nrp", irq_work_entry,
+> handle_vector_irq_entry);
+> +#endif
+> +#ifdef CONFIG_SMP
+> +=09rv_attach_trace_probe("nrp", reschedule_entry,
+> handle_vector_irq_entry);
+> +=09rv_attach_trace_probe("nrp", call_function_entry,
+> handle_vector_irq_entry);
+> +=09rv_attach_trace_probe("nrp", call_function_single_entry,
+> handle_vector_irq_entry);
+> +#endif
+> =C2=A0}
+> =C2=A0
+> =C2=A0static void detach_vector_irq(void)
+> =C2=A0{
+> =C2=A0=09rv_detach_trace_probe("nrp", local_timer_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_IRQ_WORK))
+> -=09=09rv_detach_trace_probe("nrp", irq_work_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_SMP)) {
+> -=09=09rv_detach_trace_probe("nrp", reschedule_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_detach_trace_probe("nrp", call_function_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_detach_trace_probe("nrp", call_function_single_entry,
+> handle_vector_irq_entry);
+> -=09}
+> +#ifdef CONFIG_IRQ_WORK
+> +=09rv_detach_trace_probe("nrp", irq_work_entry,
+> handle_vector_irq_entry);
+> +#endif
+> +#ifdef CONFIG_SMP
+> +=09rv_detach_trace_probe("nrp", reschedule_entry,
+> handle_vector_irq_entry);
+> +=09rv_detach_trace_probe("nrp", call_function_entry,
+> handle_vector_irq_entry);
+> +=09rv_detach_trace_probe("nrp", call_function_single_entry,
+> handle_vector_irq_entry);
+> +#endif
+> =C2=A0}
+> =C2=A0
+> =C2=A0#else
+> diff --git a/kernel/trace/rv/monitors/sts/sts.c
+> b/kernel/trace/rv/monitors/sts/sts.c
+> index 2a044cf..b5ff582 100644
+> --- a/kernel/trace/rv/monitors/sts/sts.c
+> +++ b/kernel/trace/rv/monitors/sts/sts.c
+> @@ -30,25 +30,27 @@ static void handle_vector_irq_entry(void *data, int
+> vector)
+> =C2=A0static void attach_vector_irq(void)
+> =C2=A0{
+> =C2=A0=09rv_attach_trace_probe("sts", local_timer_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_IRQ_WORK))
+> -=09=09rv_attach_trace_probe("sts", irq_work_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_SMP)) {
+> -=09=09rv_attach_trace_probe("sts", reschedule_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_attach_trace_probe("sts", call_function_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_attach_trace_probe("sts", call_function_single_entry,
+> handle_vector_irq_entry);
+> -=09}
+> +#ifdef CONFIG_IRQ_WORK
+> +=09rv_attach_trace_probe("sts", irq_work_entry,
+> handle_vector_irq_entry);
+> +#endif
+> +#ifdef CONFIG_SMP
+> +=09rv_attach_trace_probe("sts", reschedule_entry,
+> handle_vector_irq_entry);
+> +=09rv_attach_trace_probe("sts", call_function_entry,
+> handle_vector_irq_entry);
+> +=09rv_attach_trace_probe("sts", call_function_single_entry,
+> handle_vector_irq_entry);
+> +#endif
+> =C2=A0}
+> =C2=A0
+> =C2=A0static void detach_vector_irq(void)
+> =C2=A0{
+> =C2=A0=09rv_detach_trace_probe("sts", local_timer_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_IRQ_WORK))
+> -=09=09rv_detach_trace_probe("sts", irq_work_entry,
+> handle_vector_irq_entry);
+> -=09if (IS_ENABLED(CONFIG_SMP)) {
+> -=09=09rv_detach_trace_probe("sts", reschedule_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_detach_trace_probe("sts", call_function_entry,
+> handle_vector_irq_entry);
+> -=09=09rv_detach_trace_probe("sts", call_function_single_entry,
+> handle_vector_irq_entry);
+> -=09}
+> +#ifdef CONFIG_IRQ_WORK
+> +=09rv_detach_trace_probe("sts", irq_work_entry,
+> handle_vector_irq_entry);
+> +#endif
+> +#ifdef CONFIG_SMP
+> +=09rv_detach_trace_probe("sts", reschedule_entry,
+> handle_vector_irq_entry);
+> +=09rv_detach_trace_probe("sts", call_function_entry,
+> handle_vector_irq_entry);
+> +=09rv_detach_trace_probe("sts", call_function_single_entry,
+> handle_vector_irq_entry);
+> +#endif
+> =C2=A0}
+> =C2=A0
+> =C2=A0#else
