@@ -1,110 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046168;
-	b=JIAcmNGOef/SatnykFoQYV+7yWlbKUI5MbqLxgllO+xi47AUM5BaDfxn9GpA51HYtkVC
-	 AeI4qAo6myIULDRiIebtjCyRjqiWD7jIY++RmGHSU0BIMeObC8XwM5fYsdMSSUYQu/ndc
-	 1iWUrdcOSvPVusluBuVubIgM/jeVhgDwEDsdj0+2KAgMQvXt6kLC/kG7TEwc93TOuGvkf
-	 2LVm2fuubJPJMSTOYfljbv11VEctImxPVcO0kCGzWjw+9PVY/4OhWshSyeCWTRNqo/z1J
-	 /vv3lMVYDjJ0HvawMvTm5jWnf+bWuw21Kd6fCVHEiotw8rNPVIaar7Z9B/+DQcryerg==
+	t=1796047952;
+	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
+	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
+	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
+	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
+	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046168;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
-	b=kS+CWqWjn5PAbTSrJSyYK93KkJBfj6gDWF0kseL73oif9vYG4xpZpDsGCm6bR0kZFk8v
-	 G5mS0h32ZvWdBda/fOno9ME8EPoaC2ZgBEgZNelchxPFuNB8e+HCajARK3qvunHYw/fL6
-	 sBLN3XeGeyN9gabSLZFblm0ZULHNqbPHJ24rT4GkWhfBqg0wsoLDUbWQ9TS14d/OPV70D
-	 aViEbooy47z3UtAFinP6eYqcu1AW3ShgZH/Gd4pl0gKGv0RiKlyGXkm4peIyVApHtQKuh
-	 v3GLkvW+YO7/MrFwN0q3oShNTh58s7zogK03nVdLH98t2f5TRxbKzbQxwcdvhpOrDRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
+	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
+	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
+	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
+	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OKBHzW9v;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UGXosl4J;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Dm2lZ/uz";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6bNM1WBI;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85733606A33A
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:42:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85733606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
+	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OKBHzW9v;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UGXosl4J;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Dm2lZ/uz;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6bNM1WBI
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 3ABB11F458;
-	Mon, 30 Nov 2026 13:42:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046158; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
-	b=OKBHzW9vK+8h5d3gq2ydDvfZ/4RxRKr2LCSQiqSIE2+gCQEOdvPrhJ919lAE/S3t3zxyIE
-	I64s/99i7orjxPQIaQAdEXYXJ9e0WaKYS1cTeewDMJ7pBok56s0gTeCv5HP5UYsKlQVaxd
-	2hwscE83FZ7lgnZcAQD+b0D2BcO7xeg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046158;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
-	b=UGXosl4JH+7L4xQhapNXZ6xAP5SIcy2FmQIJJyCoAf3WK4FTTJhMy+dgHtAcqNBsPr1HDs
-	/SfIB6FcGFDK3/CQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046157; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
-	b=Dm2lZ/uzAls7YAiYjyccdaconO+tRCeWHUg/4kZavb3JSjMvhJNEFpTOCTI0BnpH8eqMVB
-	FaUxkPYRo0yBadi7iKtQ1PHht/kNqH4jPBVLn5Xe+xR8VwT2YHLOUzpzDQJ7kPhqvz8OOj
-	VtARGk0V1Y0j8GtdK5T4JMhovhsQ+VI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046157;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
-	b=6bNM1WBIuGj8ZI+XfyrXLqoa9YEfFO098G01ShTF3PtH76Gy9oTbCJ+x5H+X454n8gy+rI
-	WIS7csyI10ZzC/AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 97A8B13408;
-	Mon, 30 Nov 2026 13:42:36 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id u+NPGUx9DWv0YAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:42:36 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 57C5251383; Mon, 30 Nov 2026 14:42:34 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:42:34 +0100
-From: Jan Kara <jack@suse.cz>
-To: Wesley Atwell <atwellwea@gmail.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jan Kara <jack@suse.cz>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] ext4: force a full commit when quota data is modified
-Message-ID: <pfsq7staajdpgqgrta4dfbaw6qfqetzyoxhrq2gtmv7zd7xeey@ljmnolscjklw>
-References: <kernel-7f509bcdfe16388c-v1.atwellwea@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
+	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047951;
+	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
+	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
+	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
+	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
+	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
+	 WRqtpf8Cy0MBA==
+Date: Mon, 30 Nov 2026 15:12:24 +0100
+From: Benjamin Tissoires <bentiss@kernel.org>
+To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jingyuan Liang <jingyliang@chromium.org>
+Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
+	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
+	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
+Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
+Message-ID: <aw2D9rP-d63n4PcK@beelink>
+References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
+ <179603667800.328104.9375209355503748002.b4-ty@b4>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -116,222 +67,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <kernel-7f509bcdfe16388c-v1.atwellwea@gmail.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[15];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.ibm.com,huawei.com,suse.cz,gmail.com,goodmis.org,linux.alibaba.com,efficios.com,kernel.org,vger.kernel.org];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
+In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
 
-On Sat 28-11-26 14:19:25, Wesley Atwell wrote:
-> Fast commits record regular inode and extent changes, but not the
-> contents of ext4's internal quota file. With journalled user quotas
-> and fast commits, an fsynced file can survive a crash while its quota
-> charge does not. Recovery can then let the user exceed a hard limit.
+On Nov 30 2026, Benjamin Tissoires wrote:
+> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
+> > Add spi-hid transport driver
+> > 
+> > This series picks up the spi-hid driver work originally started by
+> > Microsoft. The patch breakdown has been modified and the implementation
+> > has been refactored to address upstream feedback and testing issues. We
+> > are submitting this as a new series while keeping the original sign-off
+> > chain to reflect the history.
+> > 
+> > [...]
 > 
-> On the unmodified ext4 dev tree, a QEMU guest wrote and fsynced an 8 MiB
-> file as UID 1000 under a 16 MiB hard limit. After an abrupt stop,
-> recovery kept the file and its hash but reported zero quota usage; the
-> user then wrote another 10 MiB successfully. Full-commit controls kept
-> the charge and stopped that write at the limit.
+> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
 
-I agree there's a bug but your fix isn't really acceptable as it will
-effectively disable fastcommit with quotas enabled. A proper fix is to make
-ext4_mb_new_blocks_simple() account allocated blocks to the inode's owner
-as ext4_mb_new_blocks() does it. We might only need to mark the filesystem
-as fast-commit ineligible when allocating space for new quota structure in
-ext4_acquire_dquot().
+I've temporarily dropped the series from for-next. We are missing SoB
+from Jarrett in patches 1, 2, and 9.
 
-								Honza
+Cheers,
+Benjamin
 
 > 
-> Mark the current transaction fast-commit-ineligible when
-> ext4_quota_write() modifies a quota buffer. The first eligibility check
-> alone is insufficient: an active handle can write quota after that
-> check but before jbd2_journal_lock_updates() drains handles. Recheck
-> under the update barrier before writing the fast-commit log. Another
-> quota-changing handle can join after the barrier and share the running
-> transaction. If its fsync waits behind a fast commit, an advanced
-> fast-commit sub-TID does not make its quota update durable. Snapshot
-> ineligibility before reading the sub-TID and wait for a full JBD2 commit
-> when that fsync receives -EALREADY and its TID is still uncommitted.
-> Name the new QUOTA reason in the ext4 trace output as well.
+> [01/11] Documentation: Correction in HID output_report callback description.
+>         https://git.kernel.org/hid/hid/c/13e66e46f131
+> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
+>         https://git.kernel.org/hid/hid/c/5650fa1193f2
+> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
+>         https://git.kernel.org/hid/hid/c/228adae75caa
+> [04/11] HID: spi-hid: add spi-hid driver HID layer
+>         https://git.kernel.org/hid/hid/c/198270c33dc0
+> [05/11] HID: spi-hid: add HID SPI protocol implementation
+>         https://git.kernel.org/hid/hid/c/bfa737d083ac
+> [06/11] HID: spi-hid: add spi_hid traces
+>         https://git.kernel.org/hid/hid/c/10e0ca21496a
+> [07/11] HID: spi-hid: add ACPI support for HID over SPI
+>         https://git.kernel.org/hid/hid/c/53a73eb282b9
+> [08/11] dt-bindings: input: Document hid-over-spi DT schema
+>         https://git.kernel.org/hid/hid/c/373cb0928cbe
+> [09/11] HID: spi-hid: add device tree support for HID over SPI
+>         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
+> [10/11] HID: spi-hid: add power management implementation
+>         https://git.kernel.org/hid/hid/c/547efcd26b57
+> [11/11] HID: spi-hid: add panel follower support
+>         https://git.kernel.org/hid/hid/c/b0515d0016cb
 > 
-> With the fix, the crash/recovery workload retained 8,392,704 quota
-> bytes and two inodes, and the 10 MiB follow-up stopped with EDQUOT.
-> Test-only timing pauses also exercised normal UID 1000 fallocate and
-> fsync operations before and after the update barrier. The changed
-> kernel preserved a 12 MiB file with 12,587,008 charged bytes in the first
-> case; in the second, fsync waited for the full commit and recovery kept
-> the extended file and matching quota charge. The pauses only scheduled
-> those operations; they did not create quota writes. Quota-changing
-> transactions pay the full-commit cost. No latency benchmark was run.
+> Cheers,
+> -- 
+> Benjamin Tissoires <bentiss@kernel.org>
 > 
-> OpenAI Codex identified the quota durability gap, drafted the fix and
-> changelog, and prepared the QEMU crash recovery and concurrency tests.
-> The changed kernel retained the quota charge after recovery, returned
-> EDQUOT on the over-limit write, and preserved quota accounting in both
-> controlled overlaps.
 > 
-> Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
-> ---
->  fs/ext4/fast_commit.c       | 28 +++++++++++++++++++++++++++-
->  fs/ext4/fast_commit.h       |  1 +
->  fs/ext4/super.c             |  2 ++
->  include/trace/events/ext4.h |  4 +++-
->  4 files changed, 33 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index 9beb423b208f..5e7c9b4b0c2b 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -1414,6 +1414,16 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
->  	 * doing logical-to-physical mapping.
->  	 */
->  	alloc_ctx = ext4_fc_lock(sb);
-> +	/*
-> +	 * An active handle may have marked this transaction ineligible
-> +	 * since the first check in ext4_fc_commit(). Recheck after draining
-> +	 * those handles and before writing a fast commit.
-> +	 */
-> +	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
-> +		ext4_fc_unlock(sb, alloc_ctx);
-> +		ret = -EAGAIN;
-> +		goto out_unlock_updates;
-> +	}
->  	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
->  		ext4_set_inode_state(&iter->vfs_inode,
->  				     EXT4_STATE_FC_COMMITTING);
-> @@ -1422,6 +1432,7 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
->  
->  	ret = ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
->  				      &snap_inodes, &snap_ranges, &snap_err);
-> +out_unlock_updates:
->  	jbd2_journal_unlock_updates(journal);
->  	locked_ns = ktime_to_ns(ktime_sub(ktime_get(), lock_start));
->  	atomic64_add(locked_ns, &snap_stats->lock_updates_ns_total);
-> @@ -1588,10 +1599,11 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
->  	struct super_block *sb = journal->j_private;
->  	struct ext4_sb_info *sbi = EXT4_SB(sb);
->  	int nblks = 0, ret, bsize = journal->j_blocksize;
-> -	int subtid = atomic_read(&sbi->s_fc_subtid);
-> +	int subtid, alloc_ctx;
->  	int status = EXT4_FC_STATUS_OK, fc_bufs_before = 0;
->  	ktime_t start_time, commit_time;
->  	int old_ioprio, journal_ioprio;
-> +	bool ineligible_on_entry;
->  
->  	if (!test_opt2(sb, JOURNAL_FAST_COMMIT))
->  		return jbd2_complete_transaction(journal, commit_tid);
-> @@ -1601,6 +1613,12 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
->  	start_time = ktime_get();
->  	old_ioprio = get_current_ioprio();
->  
-> +	/* Keep ineligibility observed before waiting for another fast commit. */
-> +	alloc_ctx = ext4_fc_lock(sb);
-> +	ineligible_on_entry = ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
-> +	subtid = atomic_read(&sbi->s_fc_subtid);
-> +	ext4_fc_unlock(sb, alloc_ctx);
-> +
->  restart_fc:
->  	ret = jbd2_fc_begin_commit(journal, commit_tid);
->  	if (ret == -EALREADY) {
-> @@ -1608,6 +1626,13 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
->  		if (atomic_read(&sbi->s_fc_subtid) <= subtid &&
->  		    tid_gt(commit_tid, journal->j_commit_sequence))
->  			goto restart_fc;
-> +		if (tid_gt(commit_tid, journal->j_commit_sequence) &&
-> +		    (ineligible_on_entry ||
-> +		     ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
-> +			ext4_fc_update_stats(sb, EXT4_FC_STATUS_INELIGIBLE,
-> +					0, 0, commit_tid);
-> +			return jbd2_complete_transaction(journal, commit_tid);
-> +		}
->  		ext4_fc_update_stats(sb, EXT4_FC_STATUS_SKIPPED, 0, 0,
->  				commit_tid);
->  		return 0;
-> @@ -2726,6 +2751,7 @@ static const char * const fc_ineligible_reasons[] = {
->  	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
->  	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
->  	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
-> +	[EXT4_FC_REASON_QUOTA] = "Quota data modified",
->  };
->  
->  int ext4_fc_info_show(struct seq_file *seq, void *v)
-> diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
-> index 2f77a37fb101..1a3294fad6c6 100644
-> --- a/fs/ext4/fast_commit.h
-> +++ b/fs/ext4/fast_commit.h
-> @@ -100,6 +100,7 @@ enum {
->  	EXT4_FC_REASON_MIGRATE,
->  	EXT4_FC_REASON_VERITY,
->  	EXT4_FC_REASON_MOVE_EXT,
-> +	EXT4_FC_REASON_QUOTA,
->  	EXT4_FC_REASON_MAX
->  };
->  
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04..8f3c1de720be 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -7560,6 +7560,8 @@ static ssize_t ext4_quota_write(struct super_block *sb, int type,
->  	memcpy(bh->b_data+offset, data, len);
->  	flush_dcache_folio(bh->b_folio);
->  	unlock_buffer(bh);
-> +	/* Fast commit does not track quota file updates. */
-> +	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_QUOTA, handle);
->  	err = ext4_handle_dirty_metadata(handle, NULL, bh);
->  	brelse(bh);
->  out:
-> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-> index 92048da9dae4..56edde70dbac 100644
-> --- a/include/trace/events/ext4.h
-> +++ b/include/trace/events/ext4.h
-> @@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
->  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
->  TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
->  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
-> +TRACE_DEFINE_ENUM(EXT4_FC_REASON_QUOTA);
->  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
->  
->  #undef EM
-> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
->  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
->  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
->  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
-> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
-> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},	\
-> +		{ EXT4_FC_REASON_QUOTA,		"QUOTA"})
->  
->  TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
->  TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
-> 
-> base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
