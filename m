@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796039663;
-	b=a0MUeXwDNu8jiR8QgCTuf+XhjF6ivQ9wSC5gCrSYsaSZC3AaeBmQN6Q5/ynGyNAxa4pJ
-	 NnKYHijISbJNLqY+Iob+DUyWVe/hXA6Dr/0O1j6NZVy1EDbtkJucdKVpLoqJwI3Cd0CZU
-	 c8X75W3kSxkSmIm4h6ISHcKnHgMeNLEP0V++m77KwCwUj0/bKIGz0Fmn1IelKXQCBMbSX
-	 R2kavGI3K9Chnq5knoqWlIk3atESWcsSOKT+VkntN/JMnPe0yDu9l7jro946T67jTlaiK
-	 vFV39cHHJNEc5DGlAMN1H9/A+66SX+hdwbu9N+Ed/1xzfgDvCNGm8gt6nj0Pa0CStWQ==
+	t=1796039670;
+	b=RKB8b795TzcMHP7czpbnZkbFdYAPrDU0R8EWdp42XVWB64bb3ruETl/zcGpnuUlBENZr
+	 kNwTWBcYT8a/TdjWlKFvLfCjRsakDtLShgazP0/oy+VLNXxd+TBq7NMIjKc3T1/pXsgjv
+	 2zfxlrbU3DVkz04Ybd/g3rlg7FcNlQGuvF/UgS4A3kA8BGEExt67orf30xdF5Tj+Od29H
+	 pjyfgiHnaqKyiMomkO59Qouw9xcErZRwlasurtWgE9/Fbk+xyimkoINdYn5zAH0WsFKTz
+	 AO42Lg24OeIlgbjYYcxzFPOrkjKRwrRXxc8hA++ggxDtuBB99QoxIVk/MplmmO+ypnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039670;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0AFc00UxbP5fZac3VuoYomGMsnmFbWChhjNsZiYCtCQ=;
-	b=0fUkeQkyVTVmf1CRAM+qsEHgsHO4WM5TX5Skz01efQc1zCYrUsDOZNUQ7dk1J/eJd3fJ
-	 +oWzsFtGAiYWq1V6g1PG/0gs8Hm0P3tXQ/XhN4XgGevLP2FZB5xUpJ8x3p1Az9/fibONc
-	 hYTOk9L0O4wa4vC96YxoWUWRjx64P65bDDSxKU/CfjyABL2a/nJ2i5l7vPRcn6y7jz6Jg
-	 LI+9AHIuauNU9GUrRSHaBIq0yKw5amCUtscub1mLcsXb+PxDAFGr9raZnk66CTafC4SiW
-	 +SFqrfoEo4qeaEhyPwrd/31djdmEc4NnFsBZEynqiE1U4yX//b6D+U6Ela/DF7oqG5w==
+	bh=lzysHPHKPEQFnAVdSPFXt+z7/eRCwaF/LUuecA7OoMM=;
+	b=pkSZmpRKtvT5Nv+EznYLySesU6WgUxMK51FGvvFT1iJkP9/kTDADStd3MVQZ8F6S8n7J
+	 vrpNZ/i8spPj6N7DXumFKspB5TOSSogNXjVVy4oWERYY8HWqQ3uU9NvPfPogYQwsFMTdI
+	 ixgXcGY3RviogxFuPY6YgLrflHwHZ2gwHBL5Ta2DzBC4bh1RCe7ZGYnm9eK4SBa4aWGnI
+	 BdgEDdGEKjUxoNZEfrLeGtJR70IXkqY+zhD94EP/QmLWx1ProR7Juq6tcmsfcY59UBRFz
+	 AaZqlZHdTxJYcgsiQuizVtuG3zQ9ScGKW8o/mHsOwAi3gdBcK+UZ/trZwc6XqvePd4Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr2o4Zld;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URcM5kuS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C742606A68E;
-	Mon, 30 Nov 2026 11:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E762606A686;
+	Mon, 30 Nov 2026 11:54:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr2o4Zld
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URcM5kuS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796039662;
-	b=1LUE0nWKqVWNXxdR16z2qrcBcYJ66WqcGmeTy/WN7w0pkGfPtYBXm4vNBhzL6k6EIIdL
-	 6RoGVamqZ/4NcLxTpswyAIBQ64uJn14dN5daF2yM4WDaLzLo/wnvjd71Zt0RrpJ+foY0d
-	 dlKD0lSFeqxQCY/PEEMBtLpSeg0ELRJEbRwqaMcuHV3iTKyU0vDHpaiR3HhzgKE+jlXPB
-	 WYTG9qT9vWzWUHdY6tKmphpHzGozI3a/QsFvMeFUBn7OMiHnXkHr8I+3YEEybp7t+ElZv
-	 kLxTrI5DGax9pY+E1x8sAHQmY01/LBX9n8sllXpbny5rxboHTaZi2yLkIhnvPLuglWw==
+	t=1796039669;
+	b=dJ3cLghYxfBYDIST8VpIRooWzfBYqj3G4cz7sRkYy3a0nS5e5IeDjzlwhro7F6Ufey0X
+	 J0yHdgR1wEI+xQScwNUlxHuZuQ1xinwvH1Dh34q0ZCtFaPCwrkRsr+luYB09DkGwzAnnF
+	 0ojUFOj2uc1i+hFqK3zwvbdUtni2sugyAeof8bFXS10DB4jg5LcEAKy2djEcEhPtAQiIS
+	 zFKlhHBNi0Non4yLqNSnzHWjtIge+WT+x4KF5VhPfXN+TMzOc1MEGjnpxRLFiaIlyOX2t
+	 GcBt2115PQ4F78V8lD43KwC3MXDs4tIPGIWdLJzOFsg2zCJGSqH5ivxrPuTMi590Tgg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796039662;
+	c=relaxed/relaxed; t=1796039669;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0AFc00UxbP5fZac3VuoYomGMsnmFbWChhjNsZiYCtCQ=;
-	b=ETi02XmQT1z0mCP9L8YTGEzj8S/cwTUTdNkoh7yXSSJexzljH78ehF0V23IDwBF7VWdL
-	 QUg6C32y/tXRTaCzvbtWA/FwJQWoO7+VsD8fNLC7sOuohT/nqe56aEORDdqBTFupdIx0F
-	 h0JO6NnWV4emSVZq//0S51QgpyChD7oHvuV/BRaclhnByttkg4EwFdzBCC15r7cTvFjzy
-	 fa5pxnPQ0TRzEkFFs6UIyLQsnDqpIh0zJ67kGRzn1JG0Z6tBBUeU+ojNvjqP3omPu9TlR
-	 70GdsEotrpOOBYjNrCZ5+duuZmF9nXiZjolBz4L8+waKMhdHDpednMmaqicecHUDC8A==
+	bh=lzysHPHKPEQFnAVdSPFXt+z7/eRCwaF/LUuecA7OoMM=;
+	b=ELcCXCvcvutEKw+fYgk0NOjuf3TToXXGcmp/3Legr2df4Lo5drUDuu3+lfycLnpXauq6
+	 lpF2XKde5sApIb6MPcn6xkaa31wY4MpkAIUX44kKO3GdZqSikNKLP/6obQq4okSETdD1H
+	 4vvXOnZqqq6KsuulIlL9B7ieRlQeSxFBkLFAupb4BxSH9WmkskJVLUk5F8t64ZBKEYuyA
+	 emRFvwhYsD4Z4m+NTKVKg8/juHrYpjs2zDmxTY4fmV5uz4N3vQoYGUX65Aj3XhUFn/gxh
+	 5o9grFGuvGRfBqkvBE43yysEycfOSVi6NUcuWF8N3miQD7LZfOU6VRgr2YbQSvn7P6A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DD59A1F00899;
-	Mon, 30 Nov 2026 11:54:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B79D61F00919;
+	Mon, 30 Nov 2026 11:54:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039662;
-	bh=0AFc00UxbP5fZac3VuoYomGMsnmFbWChhjNsZiYCtCQ=;
+	s=k20260515; t=1796039669;
+	bh=lzysHPHKPEQFnAVdSPFXt+z7/eRCwaF/LUuecA7OoMM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kr2o4Zldr9GLNnC79f+7oH9Ca3r87fWt6ArIddjHI9+IRFP0DW9eCexo+8s+1hQZs
-	 sxGZm57i0sQqXxASS1zchyjoOWzpVG9LYYfmZOsZ3dcyqXlgKx9tvD83k4PS6A4dhs
-	 sTPNZU047Rh8HAqGl3YukoawAONMqstDXCJxVVXvxyqVTVA1nidGY+Y9JI/Soto/eP
-	 Onqd/uLDgAQV68SfYPBBlM8PIJtWHpsAN/pZm87Ylkg6aJsjpdy9yhpLmKq1BO7IB9
-	 B8Fp5l58CsQwey/XjqxRxPNbKnPIZsIxRevjxb8mG3IzmfHSGSv23ItYfycKdmoeCk
-	 MrVkBr50iLuxg==
+	b=URcM5kuSgGXXNmp8K3ThYqKmbVFB5Mdx5MEpZ1MpUfIfmrk0mMiF8M3jakYfvPjmL
+	 afCuTEo7nOISJqbRYrGE86L2Rm0D1VQn70yvfsggbQcM4fHBv9hVLkhsesUXbYswYW
+	 +zd4IarfZZEU6MczGZ54WTugIt+ZVfeQvyu3Rw8ZU4/KiJm8ZQvfjq6sX1ufFviSjD
+	 wH8ZJhg5dEz9Pm13sO7RrnHVHZftS27I/j+n7SqRYoL/TMglqVlcKo3e1kWDZU12HX
+	 1dQ34KBS1WnCgQozQSFm08QRGJzRj6CbeDlq10jLNywDBdp6QCJsz6Hmk3XTQOf3P/
+	 jwuwLo/3oItmg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 688E14E7EF;
-	Mon, 30 Nov 2026 11:54:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2558F4E810;
+	Mon, 30 Nov 2026 11:54:06 +0000 (UTC)
 From: Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org>
-Date: Mon, 30 Nov 2026 13:54:01 +0200
-Subject: [PATCH bpf-next v4 1/6] bpf: Avoid per-CPU private stack in
- preemptible tracing progs
+Date: Mon, 30 Nov 2026 13:54:06 +0200
+Subject: [PATCH bpf-next v4 6/6] selftests/bpf: Add preemption recursion
+ test for tracing programs
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-bpf-preempt-v2-r2-v4-1-bd28389dfd64@sentinelone.com>
+Message-Id: <20261130-bpf-preempt-v2-r2-v4-6-bd28389dfd64@sentinelone.com>
 References: <20261130-bpf-preempt-v2-r2-v4-0-bd28389dfd64@sentinelone.com>
 In-Reply-To: <20261130-bpf-preempt-v2-r2-v4-0-bd28389dfd64@sentinelone.com>
 To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
  JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mike Bazov <mikeba@sentinelone.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796039644; l=18050;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796039644; l=21588;
  i=mikeba@sentinelone.com; s=20261022; h=from:subject:message-id;
- bh=pSjm4oJ+neOfiQbAZgx771iqXqi00GcmpBOT9jlBfEs=;
- b=yxMB/yLi4dHvFlepKzgspzTTtwVcBtb1b68p1PLFXNhHLCYc3g+ww93Fc5/e6eVgFF3wOxAtE
- Gua8kLmoDFrAu7HEoQAzB38ZIOAbMTFFXJSerhYIwtBiIFyRV7Xn4b0
+ bh=lNV0ewvhJHWbj1I/ojw2ftoxW+BD4j+tMiV5HfeXKAg=;
+ b=gZTKLR1cYhYMiIc5g9SHYTCvrU0JvEH6t3Zsg4nROTsGjn65/pSgror1euQIbs6CCWNww9L/c
+ 5BsELavP54YAFxNCsS/RBeoa/zHUHTDhCmiqV09Za3SpO6etJJgDcie
 X-Developer-Key: i=mikeba@sentinelone.com; a=ed25519;
  pk=DBXcQ0qoCkgacRsRwT1JU7oOWpWSYuTyLiXMfNLcP+A=
 X-Endpoint-Received: by B4 Relay for mikeba@sentinelone.com/20261022 with
@@ -117,523 +117,660 @@ Content-Transfer-Encoding: 7bit
 
 From: Mike Bazov <mikeba@sentinelone.com>
 
-A per-CPU private stack is only safe if a program never runs in two
-tasks at once on one CPU. Commit a76ab5731e32 ("bpf: Find eligible
-subprogs for private stack support") gave one to tracing, raw_tp and
-tracepoint programs, but they run preemptibly, and two tasks can
-already be inside one of them on a CPU:
+Pin two threads to one CPU. Thread B is SCHED_FIFO and waits for a
+signal that thread A sends from inside the program under test, so B
+wakes up while A is inside the program and enters it on the same CPU.
+Each subtest runs 20 rounds.
 
-- Two raw_tp dispatchers that tail-call the same handler each pass
-  their own per-CPU recursion check, so both tasks run the handler.
-- A tracepoint program attached to a syscall tracepoint and to a
-  regular tracepoint can be entered by a second task through the
-  regular one, which only checks bpf_prog_active.
-
-The second task then overwrites the preempted task's stack. Neither
-case can be seen when the program is loaded, so never give these
-program types a private stack. The next patches make such overlap the
-normal case.
-
-check_recursion() told tracing programs apart by whether they can get a
-private stack. Make it check the program type instead, so that
-recursive subprograms stay rejected in these program types.
-
-Move the selftests that relied on these program types having a private
-stack to kprobe.multi and perf_event programs.
-
-Trade-offs:
-
-- These programs use the kernel stack again.
-- A program with two 2000-byte frames no longer loads: "combined stack
-  size of 2 calls is 4000. Too large".
-- Unwinding on a private stack is no longer tested at run time: raw_tp
-  was the only such program type that BPF_PROG_TEST_RUN runs.
+- fentry, fexit, fmod_ret, fentry_s, raw_tp, raw_tp_s, tp_syscall,
+  may_goto: a program without per-CPU state. B preempts A inside it and
+  runs it too, in every round, without recursion misses.
+- *_percpu, percpu_var, this_cpu_ptr, smp_processor_id, tail_call: a
+  program with a per-CPU map, a per-CPU variable, bpf_this_cpu_ptr(),
+  bpf_get_smp_processor_id() or a tail call.
+  It runs with preemption disabled: B runs it after A has left, in
+  every round, without recursion misses. The sleepable variants have
+  no protection, so B runs inside them. A constant selects the per-CPU
+  state; with none selected, the same code doesn't mark the program.
+- two_dispatchers: two raw tracepoint programs tail-call one handler.
+  B runs it after A, and A's stack buffer stays intact.
+- recursion_raw_tp, recursion_two_hops, recursion_test_run: true
+  recursion is still dropped and counted: directly, through a second
+  program, and from BPF_PROG_TEST_RUN.
+- ext_attach: an extension that uses a per-CPU map can't be attached
+  to a raw tracepoint program that doesn't, while one without can.
 
 Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
 ---
- kernel/bpf/verifier.c                              | 42 +++++++----
- .../selftests/bpf/prog_tests/may_goto_priv_stack.c |  6 +-
- .../selftests/bpf/prog_tests/timed_may_goto.c      |  6 +-
- .../selftests/bpf/progs/may_goto_priv_stack.c      | 14 +++-
- .../selftests/bpf/progs/test_global_func3.c        |  9 +++
- .../selftests/bpf/progs/timed_may_goto_user.c      | 16 ++++-
- .../selftests/bpf/progs/verifier_private_stack.c   | 81 ++++++++++++----------
- .../testing/selftests/bpf/progs/verifier_unwind.c  | 33 +++++++--
- 8 files changed, 146 insertions(+), 61 deletions(-)
+ .../selftests/bpf/prog_tests/trampoline_preempt.c  | 338 +++++++++++++++++++++
+ .../selftests/bpf/progs/trampoline_preempt.c       | 275 +++++++++++++++++
+ 2 files changed, 613 insertions(+)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 5c824f7569be..3dee5dce18cb 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -5426,9 +5426,15 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 	if (!bpf_jit_supports_private_stack())
- 		return NO_PRIV_STACK;
- 
--	/* bpf_prog_check_recur() checks all prog types that use bpf trampoline
--	 * while kprobe/tp/perf_event/raw_tp don't use trampoline hence checked
--	 * explicitly.
-+	/*
-+	 * A private stack is per CPU, so a program using it must never run in two
-+	 * tasks at once on one CPU. Tracing, raw_tp and tracepoint programs run
-+	 * preemptibly, and the same program can be entered by another task on the
-+	 * same CPU, e.g. through a second tail-call dispatcher, or as a tracepoint
-+	 * program attached to both a syscall and a regular tracepoint. They always
-+	 * use the task's kernel stack. Kprobe multi, kprobe session and perf_event
-+	 * programs are serialized per CPU by bpf_prog_active, and struct_ops
-+	 * programs that request a private stack keep per-CPU recursion protection.
- 	 */
- 	switch (prog->type) {
- 	case BPF_PROG_TYPE_KPROBE:
-@@ -5441,14 +5447,10 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 		    prog->expected_attach_type != BPF_TRACE_KPROBE_SESSION)
- 			return NO_PRIV_STACK;
- 		fallthrough;
--	case BPF_PROG_TYPE_TRACEPOINT:
- 	case BPF_PROG_TYPE_PERF_EVENT:
--	case BPF_PROG_TYPE_RAW_TRACEPOINT:
- 		return PRIV_STACK_ADAPTIVE;
--	case BPF_PROG_TYPE_TRACING:
--	case BPF_PROG_TYPE_LSM:
- 	case BPF_PROG_TYPE_STRUCT_OPS:
--		if (prog->aux->priv_stack_requested || bpf_prog_check_recur(prog))
-+		if (prog->aux->priv_stack_requested)
- 			return PRIV_STACK_ADAPTIVE;
- 		fallthrough;
- 	default:
-@@ -5458,6 +5460,22 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 	return NO_PRIV_STACK;
- }
- 
-+/* Progs that run on top of other progs, whose frames are still on the stack */
-+static bool bpf_prog_runs_nested(struct bpf_prog *prog)
+diff --git a/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
+new file mode 100644
+index 000000000000..1e6c8c166b70
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
+@@ -0,0 +1,338 @@
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
++#include <pthread.h>
++#include <sched.h>
++#include <signal.h>
++#include <sys/prctl.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++#include <test_progs.h>
++#include "trampoline_preempt.skel.h"
++
++#define NR_ROUNDS 20
++
++/* The kernel's own "not supported" error, which the libc headers don't have */
++#ifndef ENOTSUPP
++#define ENOTSUPP 524
++#endif
++
++/*
++ * Threads A and B are pinned to one CPU. B is SCHED_FIFO and waits for a signal:
++ *
++ *   A: prctl() -> enters the program under test
++ *                 the program sends B the signal
++ *   B:            wakes up and preempts A, which is still inside the program
++ *                 prctl() -> enters the same program on the same CPU
++ *
++ * A program without per-CPU state runs for B too, while A is preempted inside
++ * it. A program with per-CPU state runs with preemption disabled: B wakes up
++ * only when A has left the program, and then runs it. A sleepable program has
++ * to disable preemption itself, so B runs inside it too.
++ */
++
++/* The per-CPU state that a program touches, see progs/trampoline_preempt.c */
++enum { NO_PERCPU, PERCPU_MAP, PERCPU_VAR, THIS_CPU_PTR, CPU_ID };
++
++enum expect {
++	B_RUNS,		/* B runs the program while A is preempted inside it */
++	B_AFTER,	/* B runs the program after A has left it */
++};
++
++/* What threads A and B share */
++struct ctx {
++	struct trampoline_preempt *skel;
++	sigset_t sigset;
++	int cpu, err_a, err_b;
++	int overlaps;	/* rounds in which B found A still inside the program */
++};
++
++static int pin_to_cpu(int cpu)
 +{
-+	switch (prog->type) {
-+	case BPF_PROG_TYPE_KPROBE:
-+	case BPF_PROG_TYPE_PERF_EVENT:
-+	case BPF_PROG_TYPE_TRACEPOINT:
-+	case BPF_PROG_TYPE_RAW_TRACEPOINT:
-+		return true;
-+	case BPF_PROG_TYPE_TRACING:
-+		return bpf_prog_check_recur(prog);
-+	default:
-+		return false;
-+	}
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(cpu, &set);
++	return sched_setaffinity(0, sizeof(set), &set) ? -errno : 0;
 +}
 +
- static int round_up_stack_depth(struct bpf_verifier_env *env, int stack_depth)
- {
- 	if (env->prog->jit_requested)
-@@ -5594,12 +5612,10 @@ static int check_recursion(struct bpf_verifier_env *env, struct bpf_call_graph *
- 		}
- 		if (env->subprog_info[s].recursive) {
- 			/*
--			 * These progs run on top of other progs. Their frames belong in the
--			 * private stack, which has room for one frame of a subprog. A kprobe prog
--			 * that can be attached to a uprobe has no private stack, and is no better.
-+			 * These progs run on top of other progs. A private stack has room for one
-+			 * frame of a subprog, and the kernel stack under them is already in use.
- 			 */
--			if ((bpf_enable_priv_stack(env->prog) != NO_PRIV_STACK ||
--			     env->prog->type == BPF_PROG_TYPE_KPROBE) &&
-+			if (bpf_prog_runs_nested(env->prog) &&
- 			    !env->prog->aux->priv_stack_requested) {
- 				verbose(env, "recursive %s() in a tracing program\n",
- 					bpf_subprog_name(env, s));
-diff --git a/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c b/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c
-index 4f8476d36250..b4aab50b8a77 100644
---- a/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c
-+++ b/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c
-@@ -24,13 +24,17 @@ void test_may_goto_priv_stack(void)
- 		return;
- 
- 	err = may_goto_priv_stack__attach(skel);
-+	if (err == -EOPNOTSUPP) {
++/* A enters the program under test, which wakes B from inside it */
++static void *worker_a(void *arg)
++{
++	struct ctx *c = arg;
++	int i;
++
++	c->err_a = pin_to_cpu(c->cpu);
++	c->skel->bss->tid_a = syscall(SYS_gettid);
++	for (i = 0; i < NR_ROUNDS && !c->err_a; i++) {
++		/* Passes every hook that the programs under test are attached to */
++		if (prctl(PR_SET_NAME, "worker_a"))
++			c->err_a = -errno;
++	}
++	return NULL;
++}
++
++/* B is SCHED_FIFO on A's CPU: A runs only while B waits, and B preempts A as soon as A wakes it */
++static void *worker_b(void *arg)
++{
++	struct sched_param sp = { .sched_priority = 1 };
++	struct timespec ts = { .tv_sec = 5 };	/* give up if the signal never comes */
++	struct ctx *c = arg;
++	int i;
++
++	c->err_b = pin_to_cpu(c->cpu);
++	if (!c->err_b && sched_setscheduler(0, SCHED_FIFO, &sp))
++		c->err_b = -errno;
++	c->skel->bss->tid_b = syscall(SYS_gettid);
++	for (i = 0; i < NR_ROUNDS && !c->err_b; i++) {
++		while (sigtimedwait(&c->sigset, NULL, &ts) < 0) {
++			if (errno != EINTR) {
++				c->err_b = -errno;
++				return NULL;
++			}
++		}
++		/* B preempted A only if A is still inside the program */
++		if (*(volatile int *)&c->skel->bss->a_inside)
++			c->overlaps++;
++		/* B's own run of the program, while A is preempted inside it */
++		if (prctl(PR_SET_NAME, "worker_b"))
++			c->err_b = -errno;
++	}
++	return NULL;
++}
++
++/* Load and attach only programs @a, @b and @c. NULL after a failure or a skip. */
++static struct trampoline_preempt *load_progs(const char *a, const char *b, const char *c,
++					     int percpu)
++{
++	struct trampoline_preempt *skel = trampoline_preempt__open();
++	struct bpf_program *p;
++	const char *name;
++	int err;
++
++	if (!ASSERT_OK_PTR(skel, "open"))
++		return NULL;
++	bpf_object__for_each_program(p, skel->obj) {
++		name = bpf_program__name(p);
++		bpf_program__set_autoload(p, !strcmp(name, a) || (b && !strcmp(name, b)) ||
++					  (c && !strcmp(name, c)));
++	}
++	skel->bss->sig = SIGUSR1;
++	skel->rodata->percpu = percpu;
++	err = trampoline_preempt__load(skel);
++	/* The kernel or its JIT doesn't support one of the programs */
++	if (err == -EOPNOTSUPP || err == -ENOTSUPP)
++		test__skip();
++	else if (ASSERT_OK(err, "load") && ASSERT_OK(trampoline_preempt__attach(skel), "attach"))
++		return skel;
++	trampoline_preempt__destroy(skel);
++	return NULL;
++}
++
++static const struct subtest {
++	const char *name;
++	const char *prog;	/* A enters it; its recursion misses are checked */
++	int percpu;		/* the per-CPU state that the program touches */
++	enum expect expect;
++	const char *prog_b;	/* two_dispatchers: B reaches the handler through this one */
++	const char *handler;	/* two_dispatchers: the target of both tail calls */
++} subtests[] = {
++	/* Each kind of program, without per-CPU state and with a per-CPU map lookup */
++	{ "fentry",		"on_fentry",		NO_PERCPU,	B_RUNS },
++	{ "fentry_percpu",	"on_fentry",		PERCPU_MAP,	B_AFTER },
++	{ "fexit",		"on_fexit",		NO_PERCPU,	B_RUNS },
++	{ "fexit_percpu",	"on_fexit",		PERCPU_MAP,	B_AFTER },
++	{ "fmod_ret",		"on_fmod_ret",		NO_PERCPU,	B_RUNS },
++	{ "fmod_ret_percpu",	"on_fmod_ret",		PERCPU_MAP,	B_AFTER },
++	{ "fentry_s",		"on_fentry_s",		NO_PERCPU,	B_RUNS },
++	{ "fentry_s_percpu",	"on_fentry_s",		PERCPU_MAP,	B_RUNS },
++	{ "raw_tp",		"on_raw_tp",		NO_PERCPU,	B_RUNS },
++	{ "raw_tp_percpu",	"on_raw_tp",		PERCPU_MAP,	B_AFTER },
++	{ "raw_tp_s",		"on_raw_tp_s",		NO_PERCPU,	B_RUNS },
++	{ "raw_tp_s_percpu",	"on_raw_tp_s",		PERCPU_MAP,	B_RUNS },
++	{ "tp_syscall",		"on_tp_syscall",	NO_PERCPU,	B_RUNS },
++	{ "tp_syscall_percpu",	"on_tp_syscall",	PERCPU_MAP,	B_AFTER },
++	/* The other things that mark a program */
++	{ "percpu_var",		"on_raw_tp",		PERCPU_VAR,	B_AFTER },
++	{ "this_cpu_ptr",	"on_raw_tp",		THIS_CPU_PTR,	B_AFTER },
++	{ "smp_processor_id",	"on_raw_tp",		CPU_ID,		B_AFTER },
++	{ "tail_call",		"on_tail_call",		NO_PERCPU,	B_AFTER },
++	/* Timed may_goto doesn't mark a program: B runs while A is inside the loop */
++	{ "may_goto",		"on_may_goto",		NO_PERCPU,	B_RUNS },
++	/* B runs the handler through the other dispatcher after A; A's stack stays intact */
++	{ "two_dispatchers",	"dispatcher_a",		NO_PERCPU,	B_AFTER,
++	  "dispatcher_b", "handler" },
++};
++
++static void run_subtest(const struct subtest *t)
++{
++	struct bpf_prog_info info = {};
++	__u32 info_len = sizeof(info), zero = 0;
++	struct ctx c = {};
++	sigset_t oldset;
++	pthread_t ta, tb;
++	int err, fd;
++
++	c.skel = load_progs(t->prog, t->prog_b, t->handler, t->percpu);
++	if (!c.skel)
++		return;
++	if (t->handler) {
++		/* Both dispatchers tail-call the handler through the prog array */
++		fd = bpf_program__fd(bpf_object__find_program_by_name(c.skel->obj, t->handler));
++		err = bpf_map_update_elem(bpf_map__fd(c.skel->maps.prog_array), &zero, &fd,
++					  BPF_ANY);
++		if (!ASSERT_OK(err, "prog_array_update"))
++			goto out;
++	}
++
++	/* Both threads go on this CPU. B takes the signal with sigtimedwait(), so block it. */
++	c.cpu = sched_getcpu();
++	sigemptyset(&c.sigset);
++	sigaddset(&c.sigset, SIGUSR1);
++	if (!ASSERT_OK(pthread_sigmask(SIG_BLOCK, &c.sigset, &oldset), "sigmask"))
++		goto out;
++	if (ASSERT_OK(pthread_create(&tb, NULL, worker_b, &c), "pthread_b")) {
++		/* A's program needs tid_b to wake B */
++		while (!c.skel->bss->tid_b)
++			usleep(1000);
++		if (ASSERT_OK(pthread_create(&ta, NULL, worker_a, &c), "pthread_a"))
++			pthread_join(ta, NULL);
++		pthread_join(tb, NULL);
++	}
++	pthread_sigmask(SIG_SETMASK, &oldset, NULL);
++
++	/* B may not be allowed to become SCHED_FIFO */
++	if (c.err_b == -EPERM || c.err_b == -EACCES) {
 +		test__skip();
 +		goto out;
 +	}
- 	if (!ASSERT_OK(err, "attach"))
- 		goto out;
- 
- 	memset(skel->bss->regs_64, 0xff, sizeof(skel->bss->regs_64));
- 	memset(skel->bss->regs_128, 0xff, sizeof(skel->bss->regs_128));
- 
--	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.priv_stack_64), &topts);
-+	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.trigger), &topts);
- 	if (!ASSERT_OK(err, "test_run"))
- 		goto out;
- 
-diff --git a/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c b/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-index 3da3f33a2898..ee7b79ef77e0 100644
---- a/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-+++ b/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-@@ -131,10 +131,14 @@ static void test_user_ringbuf(struct timed_may_goto_user *skel)
- static void test_priv_stack(struct timed_may_goto_user *skel)
- {
- 	LIBBPF_OPTS(bpf_test_run_opts, opts);
--	int fd = bpf_program__fd(skel->progs.priv_stack);
-+	int fd = bpf_program__fd(skel->progs.trigger);
- 	struct bpf_link *link;
- 
- 	link = bpf_program__attach(skel->progs.priv_stack);
-+	if (!link && errno == EOPNOTSUPP) {
++	ASSERT_OK(c.err_a, "worker_a");
++	ASSERT_OK(c.err_b, "worker_b");
++	ASSERT_EQ(c.skel->bss->sig_err, 0, "sig_err");
++	if (t->expect == B_RUNS && !c.overlaps) {
++		/* B never preempted A inside the program, so nothing was tested */
 +		test__skip();
-+		return;
++		goto out;
 +	}
- 	if (!ASSERT_OK_PTR(link, "attach"))
- 		return;
- 	ASSERT_OK(bpf_prog_test_run_opts(fd, &opts), "test_run");
-diff --git a/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c b/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c
-index 5c2aa0aa5055..e11a7f7493a6 100644
---- a/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c
-+++ b/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c
-@@ -10,11 +10,11 @@ __u64 regs_64[7];
- __u64 regs_128[7];
- 
- /*
-- * fentry prog with 64 or more bytes of stack uses private stack.
-+ * kprobe.multi prog with 64 or more bytes of stack uses private stack.
-  * Loop until may_goto expires. r0-r5 should stay zero.
-  */
- #define TIMED_MAY_GOTO_PRIV_STACK(size, func)				\
--SEC("fentry/" #func)							\
-+SEC("kprobe.multi/" #func)						\
- __naked void priv_stack_##size(void)					\
- {									\
- 	asm volatile (							\
-@@ -49,4 +49,14 @@ __naked void priv_stack_##size(void)					\
- TIMED_MAY_GOTO_PRIV_STACK(64, bpf_fentry_test1)
- TIMED_MAY_GOTO_PRIV_STACK(128, bpf_fentry_test2)
- 
++	ASSERT_EQ(c.overlaps, t->expect == B_RUNS ? NR_ROUNDS : 0, "overlaps");
++	ASSERT_EQ(c.skel->bss->runs_a, NR_ROUNDS, "runs_a");
++	ASSERT_EQ(c.skel->bss->runs_b, NR_ROUNDS, "runs_b");
++	if (t->handler)
++		ASSERT_EQ(c.skel->bss->stack_corrupt, 0, "stack_corrupt");
++	fd = bpf_program__fd(bpf_object__find_program_by_name(c.skel->obj, t->prog));
++	err = bpf_prog_get_info_by_fd(fd, &info, &info_len);
++	if (!ASSERT_OK(err, "prog_info"))
++		goto out;
++	ASSERT_EQ(info.recursion_misses, 0, "recursion_misses");
++out:
++	trampoline_preempt__destroy(c.skel);
++}
++
 +/*
-+ * No tests in here, just to trigger 'bpf_fentry_test*'
-+ * through tracing test_run
++ * The program calls bpf_printk(), which fires the bpf_trace_printk tracepoint
++ * that it is attached to: the nested run must be rejected as recursion. With a
++ * hop, a second program runs in between, so the check has to look past the
++ * frame right below.
 + */
-+SEC("fentry/bpf_modify_return_test")
-+int trigger(void *ctx)
++static const struct recursion {
++	const char *name, *prog, *hop;
++	bool test_run;	/* Start the outer run with BPF_PROG_TEST_RUN of @prog */
++} recursions[] = {
++	{ "recursion_raw_tp", "recur_raw_tp" },
++	{ "recursion_two_hops", "recur_two_hops", "recur_hop" },
++	{ "recursion_test_run", "recur_raw_tp", .test_run = true },
++};
++
++static void run_recursion(const struct recursion *t)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	struct trampoline_preempt *skel = load_progs(t->prog, t->hop, "recur_trigger", NO_PERCPU);
++	struct bpf_prog_info info = {};
++	__u32 info_len = sizeof(info);
++	int err, fd, run_fd;
++
++	if (!skel)
++		return;
++	fd = bpf_program__fd(bpf_object__find_program_by_name(skel->obj, t->prog));
++	/* The outer run: of @prog itself, or of a program that fires its tracepoint */
++	run_fd = t->test_run ? fd : bpf_program__fd(skel->progs.recur_trigger);
++	skel->bss->recur_tid = syscall(SYS_gettid);
++	err = bpf_prog_test_run_opts(run_fd, &opts);
++	skel->bss->recur_tid = 0;
++	/* The outer run got in; the nested one was dropped and counted */
++	if (ASSERT_OK(err, "test_run")) {
++		ASSERT_EQ(skel->bss->recur_runs, 1, "recur_runs");
++		ASSERT_EQ(skel->bss->hop_runs, t->hop ? 1 : 0, "hop_runs");
++		err = bpf_prog_get_info_by_fd(fd, &info, &info_len);
++		if (ASSERT_OK(err, "prog_info"))
++			ASSERT_EQ(info.recursion_misses, 1, "recursion_misses");
++	}
++	trampoline_preempt__destroy(skel);
++}
++
++/*
++ * An extension runs under the recursion check of its target. A target that
++ * keeps no per-CPU state is checked per task, so an extension that does keep
++ * such state can't be attached to it.
++ */
++static void run_ext_subtest(void)
++{
++	static const struct {
++		const char *prog;
++		int err;
++	} exts[] = {
++		{ "ext_plain", 0 },		/* no per-CPU state: attaches */
++		{ "ext_percpu", -EINVAL },	/* a per-CPU map lookup: rejected */
++	};
++	struct trampoline_preempt *tgt_skel, *skel = NULL;
++	struct bpf_program *ext, *p;
++	struct bpf_link *link;
++	int i, err, tgt_fd;
++
++	tgt_skel = trampoline_preempt__open();
++	if (!ASSERT_OK_PTR(tgt_skel, "open_tgt"))
++		return;
++	bpf_object__for_each_program(p, tgt_skel->obj)
++		bpf_program__set_autoload(p, p == tgt_skel->progs.ext_target);
++	if (!ASSERT_OK(trampoline_preempt__load(tgt_skel), "load_tgt"))
++		goto out;
++	tgt_fd = bpf_program__fd(tgt_skel->progs.ext_target);
++
++	for (i = 0; i < ARRAY_SIZE(exts); i++) {
++		skel = trampoline_preempt__open();
++		if (!ASSERT_OK_PTR(skel, "open_ext"))
++			goto out;
++		ext = bpf_object__find_program_by_name(skel->obj, exts[i].prog);
++		bpf_object__for_each_program(p, skel->obj)
++			bpf_program__set_autoload(p, p == ext);
++		err = bpf_program__set_attach_target(ext, tgt_fd, "ext_target");
++		if (!ASSERT_OK(err, "set_attach_target"))
++			goto out;
++		if (!ASSERT_OK(trampoline_preempt__load(skel), "load_ext"))
++			goto out;
++
++		link = bpf_program__attach_freplace(ext, tgt_fd, "ext_target");
++		ASSERT_EQ(libbpf_get_error(link), exts[i].err, "attach_ext");
++		bpf_link__destroy(link);
++		trampoline_preempt__destroy(skel);
++		skel = NULL;
++	}
++out:
++	trampoline_preempt__destroy(skel);
++	trampoline_preempt__destroy(tgt_skel);
++}
++
++void test_trampoline_preempt(void)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(subtests); i++) {
++		if (test__start_subtest(subtests[i].name))
++			run_subtest(&subtests[i]);
++	}
++	for (i = 0; i < ARRAY_SIZE(recursions); i++) {
++		if (test__start_subtest(recursions[i].name))
++			run_recursion(&recursions[i]);
++	}
++	if (test__start_subtest("ext_attach"))
++		run_ext_subtest();
++}
+diff --git a/tools/testing/selftests/bpf/progs/trampoline_preempt.c b/tools/testing/selftests/bpf/progs/trampoline_preempt.c
+new file mode 100644
+index 000000000000..56eb797d220c
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/trampoline_preempt.c
+@@ -0,0 +1,275 @@
++// SPDX-License-Identifier: GPL-2.0
++#include "vmlinux.h"
++#include <asm/unistd.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++#include "bpf_compiler.h"
++#include <bpf_may_goto.h>
++
++/* The programs of prog_tests/trampoline_preempt.c. The comment there describes the test. */
++
++char _license[] SEC("license") = "GPL";
++
++struct task_struct *bpf_task_from_pid(s32 pid) __ksym;
++void bpf_task_release(struct task_struct *p) __ksym;
++int bpf_send_signal_task(struct task_struct *task, int sig, enum pid_type type, u64 value) __ksym;
++
++/* The target of the tail calls: empty for tail_call, the handler for two_dispatchers */
++struct {
++	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, __u32);
++	__type(value, __u32);
++} prog_array SEC(".maps");
++
++/* recur_two_hops deletes from it, which runs recur_hop */
++struct {
++	__uint(type, BPF_MAP_TYPE_HASH);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, int);
++} recur_map SEC(".maps");
++
++/* The per-CPU state: a map, a variable, a kernel variable for the helper, and the CPU id */
++struct {
++	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, __u64);
++} percpu_map SEC(".maps");
++
++__u64 percpu_var SEC(".percpu");
++__u32 cpu_id;
++extern const struct rq runqueues __ksym;
++
++/* The per-CPU state that a program touches. The test picks one before the load. */
++enum { NO_PERCPU, PERCPU_MAP, PERCPU_VAR, THIS_CPU_PTR, CPU_ID };
++const volatile int percpu;
++
++/* Set by the test */
++int tid_a, tid_b, sig, recur_tid;
++int loops;	/* 0, read at run time so that the may_goto loop is not optimized away */
++
++/* Read by the test */
++int runs_a, runs_b, sig_err, stack_corrupt, recur_runs, hop_runs;
++int a_inside;	/* A is inside the program: B reads it to see that it preempted A there */
++
++static void signal_worker_b(void)
++{
++	struct task_struct *task = bpf_task_from_pid(tid_b);
++
++	if (!task || bpf_send_signal_task(task, sig, PIDTYPE_PID, 0))
++		sig_err = 1;
++	if (task)
++		bpf_task_release(task);
++}
++
++/*
++ * The body of every program under test: count the run of A or of B. A also
++ * wakes B from here, so B preempts A inside the program and enters it too.
++ */
++static __always_inline int record_run(void)
++{
++	__u32 tid = (__u32)bpf_get_current_pid_tgid();
++	int zero = 0;
++
++	/* The verifier walks only the selected branch, so only that one marks the program */
++	switch (percpu) {
++	case PERCPU_MAP:
++		bpf_map_lookup_elem(&percpu_map, &zero);
++		break;
++	case PERCPU_VAR:
++		percpu_var++;
++		break;
++	case THIS_CPU_PTR:
++		bpf_this_cpu_ptr(&runqueues);
++		break;
++	case CPU_ID:
++		cpu_id = bpf_get_smp_processor_id();
++		break;
++	}
++
++	if (tid == tid_a) {
++		runs_a++;
++		/* volatile: both stores must stay, B reads a_inside between them */
++		*(volatile int *)&a_inside = 1;
++		signal_worker_b();
++		*(volatile int *)&a_inside = 0;
++	} else if (tid == tid_b) {
++		runs_b++;
++	}
++	return 0;
++}
++
++/* Both threads call prctl(PR_SET_NAME), which passes each of the hooks below */
++
++SEC("fentry/__set_task_comm")
++int BPF_PROG(on_fentry)
++{
++	return record_run();
++}
++
++SEC("fexit/__set_task_comm")
++int BPF_PROG(on_fexit)
++{
++	return record_run();
++}
++
++/* Returns 0: prctl() runs as usual */
++SEC("fmod_ret/" SYS_PREFIX "sys_prctl")
++int BPF_PROG(on_fmod_ret)
++{
++	return record_run();
++}
++
++SEC("fentry.s/" SYS_PREFIX "sys_prctl")
++int BPF_PROG(on_fentry_s)
++{
++	return record_run();
++}
++
++SEC("raw_tp/task_rename")
++int BPF_PROG(on_raw_tp)
++{
++	return record_run();
++}
++
++SEC("raw_tp.s/sys_enter")
++int BPF_PROG(on_raw_tp_s, struct pt_regs *regs, long id)
++{
++	return id == __NR_prctl ? record_run() : 0;
++}
++
++SEC("tp/syscalls/sys_enter_prctl")
++int on_tp_syscall(void *ctx)
++{
++	return record_run();
++}
++
++/* The prog array is empty, so the tail call does nothing */
++SEC("raw_tp/task_rename")
++int on_tail_call(void *ctx)
++{
++	bpf_tail_call(ctx, &prog_array, 0);
++	return record_run();
++}
++
++/* can_loop is a may_goto. With timed may_goto its time budget is per CPU. */
++SEC("raw_tp/task_rename")
++int on_may_goto(void *ctx)
++{
++	int i;
++
++	for (i = loops; i < 1 && can_loop; i++)
++		;
++	return record_run();
++}
++
++/* Two dispatchers tail-call one handler: A enters through dispatcher_a, B through dispatcher_b */
++SEC("raw_tp/task_rename")
++int dispatcher_a(void *ctx)
++{
++	if ((__u32)bpf_get_current_pid_tgid() == tid_a)
++		bpf_tail_call(ctx, &prog_array, 0);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++int BPF_PROG(dispatcher_b, struct pt_regs *regs, long id)
++{
++	if (id == __NR_prctl && (__u32)bpf_get_current_pid_tgid() == tid_b)
++		bpf_tail_call(ctx, &prog_array, 0);
++	return 0;
++}
++
++/* The handler keeps 64 bytes of stack across the point where B runs it too */
++SEC("raw_tp")
++int handler(void *ctx)
++{
++	__u32 tid = (__u32)bpf_get_current_pid_tgid();
++	__u64 buf[8];
++
++	__pragma_loop_unroll
++	for (int i = 0; i < 8; i++)
++		buf[i] = ((__u64)tid << 32) | i;
++	/* Make the compiler keep buf on the stack across record_run() */
++	asm volatile("" : "+m"(buf));
++
++	record_run();
++
++	asm volatile("" : "+m"(buf));
++	/* Don't trust a copy of tid that may have been spilled to the stack under test */
++	tid = (__u32)bpf_get_current_pid_tgid();
++	__pragma_loop_unroll
++	for (int i = 0; i < 8; i++) {
++		if (buf[i] != (((__u64)tid << 32) | i))
++			stack_corrupt = 1;
++	}
++	return 0;
++}
++
++/* bpf_printk() fires the bpf_trace_printk tracepoint that the program is attached to */
++SEC("raw_tp/bpf_trace_printk")
++int recur_raw_tp(void *ctx)
++{
++	/* Other tasks print too: only the runs of the test's thread count */
++	if ((__u32)bpf_get_current_pid_tgid() != recur_tid)
++		return 0;
++	recur_runs++;
++	bpf_printk("recur");
++	return 0;
++}
++
++/* The test runs it with BPF_PROG_TEST_RUN to fire the tracepoint once */
++SEC("syscall")
++int recur_trigger(void *ctx)
++{
++	bpf_printk("trigger");
++	return 0;
++}
++
++/* The same through a second program: recur_two_hops -> recur_hop -> recur_two_hops */
++SEC("raw_tp/bpf_trace_printk")
++int recur_two_hops(void *ctx)
++{
++	int zero = 0;
++
++	if ((__u32)bpf_get_current_pid_tgid() != recur_tid)
++		return 0;
++	recur_runs++;
++	bpf_map_delete_elem(&recur_map, &zero);
++	return 0;
++}
++
++SEC("fentry/htab_map_delete_elem")
++int BPF_PROG(recur_hop, struct bpf_map *map)
++{
++	if (map != (struct bpf_map *)&recur_map || (__u32)bpf_get_current_pid_tgid() != recur_tid)
++		return 0;
++	hop_runs++;
++	bpf_printk("hop");
++	return 0;
++}
++
++/* For ext_attach: a target without per-CPU state, and an extension without and with it */
++SEC("raw_tp/task_rename")
++int ext_target(struct bpf_raw_tracepoint_args *ctx)
 +{
 +	return 0;
 +}
 +
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/test_global_func3.c b/tools/testing/selftests/bpf/progs/test_global_func3.c
-index b916355c5e59..a473bed346d2 100644
---- a/tools/testing/selftests/bpf/progs/test_global_func3.c
-+++ b/tools/testing/selftests/bpf/progs/test_global_func3.c
-@@ -267,6 +267,15 @@ int global_func3_recursion_in_tracing_prog(void *ctx)
- 	return depth(again + 7);
- }
- 
-+SEC("raw_tp")
-+__arch_x86_64
-+__arch_arm64
-+__failure __msg("recursive depth() in a tracing program")
-+int global_func3_recursion_in_raw_tp(void *ctx)
-+{
-+	return depth(again + 7);
-+}
-+
- __attribute__ ((noinline))
- int redirects(struct __sk_buff *skb, int n)
- {
-diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-index 8b85815d45d2..ed56b6afb607 100644
---- a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-+++ b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-@@ -277,7 +277,7 @@ int drain(void *ctx)
- }
- 
- /*
-- * A tracing prog with large frames: they are in a private stack.
-+ * A kprobe.multi prog with large frames: they are in a private stack.
-  */
- int priv_stack_spun, priv_stack_cb_spun;
- 
-@@ -296,8 +296,8 @@ static int priv_stack_cb(__u64 i, int *spun)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test1")
--int BPF_PROG(priv_stack)
-+SEC("kprobe.multi/bpf_fentry_test1")
-+int BPF_KPROBE(priv_stack)
- {
- 	volatile char buf[128] = {};
- 	int i, n = buf[zero & 127], spun = 0;
-@@ -309,3 +309,13 @@ int BPF_PROG(priv_stack)
- 	priv_stack_cb_spun = spun;
- 	return 0;
- }
-+
-+/*
-+ * No tests in here, just to trigger 'bpf_fentry_test*'
-+ * through tracing test_run
-+ */
-+SEC("fentry/bpf_modify_return_test")
-+int BPF_PROG(trigger)
++SEC("freplace")
++int ext_plain(struct bpf_raw_tracepoint_args *ctx)
 +{
 +	return 0;
 +}
-diff --git a/tools/testing/selftests/bpf/progs/verifier_private_stack.c b/tools/testing/selftests/bpf/progs/verifier_private_stack.c
-index ed2a40475125..a55acdb5cdab 100644
---- a/tools/testing/selftests/bpf/progs/verifier_private_stack.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_private_stack.c
-@@ -61,7 +61,7 @@ __naked void private_stack_single_prog(void)
- "	::: __clobber_all);
- }
- 
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("No private stack")
- __success
- __arch_x86_64
-@@ -95,7 +95,7 @@ __naked static long subprog_6args(long a, long b, long c, long d, long e, long f
- }
- 
- /* x86-64 has one register for the private stack and for the sixth argument */
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("No private stack, stack arguments")
- __success
- __load_if_JITed()
-@@ -113,7 +113,7 @@ __naked void no_private_stack_stack_args(void)
- "	::: __clobber_all);
- }
- #else
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("No private stack, stack arguments")
- __skip("stack_arg is not supported by compiler")
- __success
-@@ -140,6 +140,23 @@ __naked void no_private_stack_kprobe(void)
- "	::: __clobber_all);
- }
- 
-+SEC("fentry/bpf_fentry_test9")
-+__description("No private stack, fentry")
-+__success
-+__arch_x86_64
-+__jited("	subq	$0x100, %rsp")
-+__arch_arm64
-+__jited("	sub	sp, sp, #0x100")
-+__naked void no_private_stack_fentry(void)
-+{
-+	asm volatile ("			\
-+	r1 = 42;			\
-+	*(u64 *)(r10 - 256) = r1;	\
-+	r0 = 0;				\
-+	exit;				\
-+"	::: __clobber_all);
-+}
 +
- SEC("uprobe")
- __description("No private stack, uprobe")
- __success
-@@ -236,7 +253,7 @@ static unsigned long loop_callback(void)
- 	: __clobber_common);
- }
- 
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("Private stack, callback")
- __success
- __arch_x86_64
-@@ -304,9 +321,9 @@ __naked void private_stack_callback(void)
- 	: __clobber_common);
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("perf_event")
- __description("Private stack, exception in main prog")
--__success __retval(0)
-+__success
- __arch_x86_64
- __jited("	pushq	%r9")
- __jited("...")
-@@ -352,9 +369,9 @@ __used static int subprog_exception(void)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("perf_event")
- __description("Private stack, exception in subprog")
--__success __retval(0)
-+__success
- __arch_x86_64
- __jited("	movq	%rdi, -0x200(%r9)")
- __jited("	pushq	%r9")
-@@ -386,20 +403,16 @@ int private_stack_exception_sub_prog(void)
- }
- 
- /*
-- * Nothing attaches the two fentry progs above, so they are loaded, but never
-- * run. BPF_PROG_TEST_RUN does run a raw_tp prog. The default exception callback
-- * returns the cookie of bpf_throw().
-+ * Nothing attaches the two perf_event progs above, so they are loaded, but
-+ * never run. BPF_PROG_TEST_RUN does run a raw_tp prog. The default exception
-+ * callback returns the cookie of bpf_throw().
-  */
- SEC("raw_tp")
--__description("Private stack, run, exception in main prog")
-+__description("No private stack, run, exception in main prog")
- __success __retval(1)
- __arch_x86_64
--__jited("	movq	%rdi, -0x200(%r9)")
--__jited("	movl	$0x1, %edi")
--__jited("	pushq	%r9")
--__jited("...")
--__jited("	callq")
--__naked void private_stack_run_exception_main_prog(void)
-+__jited("	subq	$0x200, %rsp")
-+__naked void big_stack_run_exception_main_prog(void)
- {
- 	asm volatile ("			\
- 	r1 = 42;			\
-@@ -427,15 +440,11 @@ __naked static void subprog_throw(void)
- }
- 
- SEC("raw_tp")
--__description("Private stack, run, exception in subprog")
-+__description("No private stack, run, exception in subprog")
- __success __retval(2)
- __arch_x86_64
--__jited("	movq	%rdi, -0x200(%r9)")
--__jited("	pushq	%r9")
--__jited("...")
--__jited("	callq")
--__jited("	popq	%r9")
--__naked void private_stack_run_exception_sub_prog(void)
-+__jited("	subq	$0x200, %rsp")
-+__naked void big_stack_run_exception_sub_prog(void)
- {
- 	asm volatile ("			\
- 	r1 = 42;			\
-@@ -447,7 +456,7 @@ __naked void private_stack_run_exception_sub_prog(void)
- }
- 
- __used
--__naked static void private_stack_subprog_throw(void)
-+__naked static void big_stack_subprog_throw(void)
- {
- 	asm volatile ("			\
- 	r1 = 42;			\
-@@ -461,24 +470,22 @@ __naked static void private_stack_subprog_throw(void)
- 	: __clobber_all);
- }
- 
--/* Only the frame of the main prog counts, and it has nothing pushed at the call */
-+/* The subprog that throws has a large frame, the main prog a small one */
- SEC("raw_tp")
--__description("Private stack, run, exception in subprog, no private stack in main prog")
-+__description("No private stack, run, exception in subprog with a large stack")
- __success __retval(3)
- __arch_x86_64
- __jited("	subq	$0x8, %rsp")
- __jited("...")
- __jited("func #1")
- __jited("...")
--__jited("	movq	%rdi, -0x200(%r9)")
--__jited("	movl	$0x3, %edi")
--__jited("	pushq	%r9")
-+__jited("	subq	$0x200, %rsp")
- __naked void no_private_stack_run_exception_sub_prog(void)
- {
- 	asm volatile ("				\
- 	r1 = 42;				\
- 	*(u64 *)(r10 - 8) = r1;			\
--	call private_stack_subprog_throw;	\
-+	call big_stack_subprog_throw;	\
- 	r0 = 0;					\
- 	exit;					\
- "	::: __clobber_all);
-@@ -509,9 +516,9 @@ __noinline static int timer_cb2(void *map, int *key, struct bpf_timer *timer)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("kprobe.multi")
- __description("Private stack, async callback, not nested")
--__success __retval(0)
-+__success
- __arch_x86_64
- __jited("	movabsq	$0x{{.*}}, %r9")
- __arch_arm64
-@@ -538,9 +545,9 @@ int private_stack_async_callback_1(void)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("kprobe.multi")
- __description("Private stack, async callback, potential nesting")
--__success __retval(0)
-+__success
- __load_if_JITed()
- __log_level(4) __msg("stack depth max 272")
- __msg("subprog 0 (private_stack_async_callback_2) main {{.*}} stack 8")
-@@ -571,7 +578,7 @@ int private_stack_async_callback_2(void)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("kprobe.multi")
- __description("private stack, max stack depth is private stack")
- __success
- __log_level(4) __msg("stack depth max 256")
-diff --git a/tools/testing/selftests/bpf/progs/verifier_unwind.c b/tools/testing/selftests/bpf/progs/verifier_unwind.c
-index 596e5e0301e5..c779b455e1db 100644
---- a/tools/testing/selftests/bpf/progs/verifier_unwind.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_unwind.c
-@@ -1197,9 +1197,9 @@ static unsigned long may_unwind_big_stack(void)
-  * x86-64 keeps the pointer to the private stack in r9 and saves it around a call.
-  * The value that is read back in the pad is there only when r9 is restored.
-  */
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("unwind: private stack, the callee unwinds")
--__success __retval(47)
-+__success
- __load_if_JITed()
- __arch_x86_64
- __jited("	movl	$0x1234, %esi") /* past the load, see above */
-@@ -1232,12 +1232,37 @@ __naked int private_stack_unwinds(void)
- }
- 
- SEC("raw_tp")
--__description("unwind: private stack, the callee returns")
-+__description("unwind: big stack, the callee unwinds")
-+__success __retval(47)
-+__load_if_JITed()
-+__arch_x86_64
-+__arch_arm64
-+__naked int big_stack_unwinds(void)
++SEC("freplace")
++int ext_percpu(struct bpf_raw_tracepoint_args *ctx)
 +{
-+	asm volatile (
-+		"*(u64 *)(r10 - 200) = 42;"
-+		"r1 = %[one] ll;"
-+		"r1 = *(u64 *)(r1 + 0);"
-+		"call may_unwind_big_stack;"
-+		unwind_goto(1)
-+		"exit;"
-+		"r1 = *(u64 *)(r10 - 200);"
-+		"r0 += r1;"
-+		"exit;"
-+		:
-+		: __imm_addr(one),
-+		  __imm_unwind_goto(1)
-+		: __clobber_all
-+	);
-+}
++	int zero = 0;
 +
-+SEC("raw_tp")
-+__description("unwind: big stack, the callee returns")
- __success __retval(49)
- __load_if_JITed()
- __arch_x86_64
- __arch_arm64
--__naked int private_stack_returns(void)
-+__naked int big_stack_returns(void)
- {
- 	asm volatile (
- 		"*(u64 *)(r10 - 200) = 42;"
++	bpf_map_lookup_elem(&percpu_map, &zero);
++	return 0;
++}
 
 -- 
 2.43.0
