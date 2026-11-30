@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013901;
-	b=Mmg1jaErbmAb4rKFj6+gZoTG23tmhNgw+TER69nD//Ylga13UGQKwug+r/3PfW+su2lH
-	 b9Z1y/h3PHKjQ19hXaQ287949GQu9Bhi2nwhLnPwRbQZi6b22bcvvU+/4RQcEy3BDrqdM
-	 AjevLQ6nrD2sy9e2MPfJudAhwm4Qt+IfY1GcHfCxv0kgmwKu/MGprvlzXVam3txnDEuTW
-	 sBxR/Si1gIFWPQbQrolQOlJzwh/cdAD1ZqpGCdblir+uxKphnhgp9BdWQ9oMDlxRfk8Zv
-	 YdZXmzQil9FMvhToSne1NauVOYIHDBcm9wDpmOVB5tuXkYaWH/xtpYGqgqqTcz6fUug==
+	t=1796014979;
+	b=SxutIFaAQ6D68MOQ78vVvqajklgemTsdo6INQSWRXLqg2dKf2sHwHexy3RwD0U65e6qB
+	 OmobWxugxtMjToOzVeB5XjBQivcFRHXxU9QrejU3bn4xPfNPAvgaxPoFG79/WerOBf9hC
+	 wA1paDFXTgHyFv68PtHQy7y52syBelvSqi92iKZCT2ZvNcNIMJhDk2cekL7LAlWEaPWbo
+	 wEhiSWAGsgUCy7DxCJOoqcxlFc9jRJey1zO4koy5/VpSUHt0X0NLlbFywTC2g3wZS2Zh7
+	 pJnjFwylx91peBRBB5Ufkz5M6HcsWNER8QgUoYKKzmZAwhmDcL4wvyeMRNhhVxO5ieg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ld7xvKeNjR/i49M/WewOVzAGIvmhgAm1S3yDUtYuP6g=;
-	b=4BUSPuLjvMaJopbYIakfkXdOw8MohnrqwX4pQkWLQ1FZaNUZ91gASAa8/mnuK7D1yZMb
-	 BH7eeJSXuxzSgnTivTrB+XZdMLJRZ99AhYq1YWu9N4JMWF7QUCPHH/SdlErotY/a/lsFB
-	 cH9F9MhakZ7vj3MhySUKlWtRY4iUIs/URCabbDUzmod2iyoiud8Vaz+gChkZoIA2YwM9P
-	 tVwMz7wwYk5mSt4HPp2KTlWMhEv1OBck+jefTOOEFaNWGZopOgG+jg4sbWj4uJvfaABhU
-	 kTU3mHpDFW5+nJCdWxug2v5DjsTESBWujcfb94CBJ6zd/tOQ7TFo11AINYVKBxldohg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ab3yMvTd+Qq4SItjPTOd5I+zoqWouuyvcR55XPiF0es=;
+	b=mX6R2Hg7Cw8N0bO4Dz4xLFlH5q+c//lZEFki1i+NTliTTrvmiIUAGCK+9K5+tBEQj4f2
+	 Uc/qoq7n7XYyTzHAfULPRTF325cs5O3fKFuLy2Zlnqe1Md33tI6tN0ac0TNN7mEnijfYx
+	 DxVy6ZWikE3Md8ufsFwITA1so7tvScr7GM1eyWGz6sfc0cOEGSyTKWIW9doFWa78gqqey
+	 Cpi1p8Er1XhsXHIRHBbYqzjIyUZ8mRmPBRUR4TjJmmQDI5qRPaLZyFu+QCHABIKDjbiiB
+	 hMLPEUdsmlNzKVa9ZqZEnfqLJdwUvabU4BfgVmZt0pPVbzKpFvAWXnizdZW8PwhCSBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cke3RXzi;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Va8ZUQ1S;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2446C606A31C
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:44:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2446C606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122EA606A31C
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 122EA606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cke3RXzi
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so58175075e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:44:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Va8ZUQ1S
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-385d8a00598so17205285eec.1
+        for <linux-trace-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:02:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796013898; x=1796618698; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ld7xvKeNjR/i49M/WewOVzAGIvmhgAm1S3yDUtYuP6g=;
-        b=cke3RXziBv5G3A+3KqKmiHHDtBWKstM6FPL5VoBS9LriO0dg/cNM4gPTiUb1Bekjp8
-         cOW6uqoK2BruQnxW8yth6uVjx0TL+vkB7/HnAYSMEYODAigPbjOFKwY6LLICQNhtyNCc
-         dGy2U3s9C/CK5lCYF1PT9g9ilyc3D14c3o8gdFAjf8yOqg0yKCrnOkZzCvCm9KD+q9xU
-         uFquj3AdMgIOc/tZoo1DRH9OvC95+XjRd1bLnI+swOmveGqUx2PxgCtuZjVURj6Imjaq
-         7Xd+CqwSeJkMDiYGMNT/2xxyfsFosOkIIdWRtyJV1Nht/I1JHn5vAXX/JMn/it1bz1FO
-         7lvQ==
+        d=gmail.com; s=20260707; t=1796014978; x=1796619778; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ab3yMvTd+Qq4SItjPTOd5I+zoqWouuyvcR55XPiF0es=;
+        b=Va8ZUQ1SXzf+JIUx2HHozgWYZSnvYbkf8vLKqWog38O2qJg+TuVvUexrJU6YtfKYwe
+         +Q5YXMqtKrAZdhKv7MhkFXg0BPqZsZ60uCccbvTrkM7sOEYqvPMM1zIW71OEagARVwLU
+         g5sgmxnuult4X+44Pt99xo4vO2S68PdgiMwloUwl4RnoOXf5CP8uqeW44myGu9ME+YFu
+         vqiZ0NwhmUUrsVTjg5f2RaaRoB2WUVmS5T4xQYxEy38+XgL6cJCkVtQRCSDnnNp2BHCI
+         lzUXFgH7jMb7FKE3RzXsWiT6Wa4AN9TKiT/YtghvREySRiK0umMVR9/TxQMpde/MVJmK
+         OzRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796013898; x=1796618698;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ld7xvKeNjR/i49M/WewOVzAGIvmhgAm1S3yDUtYuP6g=;
-        b=xVb5nJ8EJIkoIcdNy/AkIxuSV/cAeqNtAbX6oZDOsBMXrZ6ixE51xvK3kI9DIAQPeN
-         0shqpx+tia0IXInnYl8r412MpbR2JxW7yCwWdL3wPkrSCkqzUJ8J/sSUWn6Ua6ke1Tv5
-         Tsud8Lhqtv51EtHz+3qe+1MubUCvelSOHynAcTZvD5jB9KFtKitqy0weulI8rcpTii0I
-         HDiZ7AKXzPoXNhoFNCH2D374wjkO7usIabdkIRrY/SGvNyDAOE00jhiEEQlZDZMz7zXu
-         lyLHm3pkS1DjihQcO0pM8uS0TsXsSg8XNxUatqOxweuhHVxXS6pX7DMGBcEeGHgXdQug
-         cPHQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+Sx5FBEjIByIjB73F57C34c4icYuCKFJcwo8w8NxrZyBQuFUZc66jjPOEkVF/dAx1oC4KlbgJTT2VTMI0tAbGY/0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/22JbA/RTnZQYHTYXtDa/8GjQl/2xnP6pASTlGyKJ5EwgjCG7s
-	LUZ8te6eWmhU+IVE4S/f72h0ktXqbER5+F1yoCsfYp1E8Ud7NZbZ8Ejd
-X-Gm-Gg: AZFdTZfmx0Kv14Isp39OBEVfzSi4kkm3weMpG8T9XUa2y/jrvNK4S108ji280UE9289
-	CvDI5yJB4TBB+EsT3UQZT2J0Y+9FpSmW4V1Mhn9VEWCCrTs1OmmtAighNddFH/c9ZrTtjUOhITT
-	x/NH2tqYHW7OWfDXK/rQli53yRHOfIFAzdQvtrz69bQn1Ode07178FoKGq609zfcbSeh1Pjjogl
-	Rh5psAM+gtKFiuo3oJf8zfLEkwkGA+pA0sdxnIRk8uNo7bxRDySeMct8OjYcwAhQrDF5Dw8buSs
-	O1s/hYUWSad+UIf1NpTjTcnGSPK6F0dgSiYlVazZHmorX+r3wrEsAnBAvxDozoUE2tItGofRLGK
-	0uzdCc53eRUIQijMHotEH34SDn7IRLhSdNSrRiSMwu0toDtfvFyfBcFdr7gG1idsrXHHzOo7zU7
-	8ordx4H6u84S6ipBLAxUPtq+81/WiJlMr2APFZA2Y9Bn4i2MLmaS4DG4gVDl7+5pwUexLeaRLuJ
-	LyEuQzedF0hS/ZpKLruw/9u7ZKfAInIjHd8/HEgOh61N1lVA7ZJkIrXkAnBx8a4tXzsXw82b2JL
-	wJL7mBrP4c1/pCVRr58/OtU6ts4TtFCfr6Q1OdStfSN3oJvObUNRuh298x2KBbW7ikSPX8b30jl
-	3GkDk/rdDgRn5dmXhypcA8NK2xefmsjVkA2kVE+6hj9NeidnOy+PQDApwKr+oEGt1hh4b+oU=
-X-Received: by 2002:a05:600d:82e4:b0:4bb:6847:7927 with SMTP id 5b1f17b1804b1-4bb8882677cmr668706655e9.7.1796013898375;
-        Sun, 29 Nov 2026 20:44:58 -0800 (PST)
-Received: from localhost.localdomain (dynamic-095-114-224-004.95.114.pool.telefonica.de. [95.114.224.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8960068fsm362875235e9.4.2026.11.29.20.44.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 20:44:57 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Wen Yang <wen.yang@linux.dev>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	Nam Cao <namcao@linutronix.de>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 04/14] rv: Disarm HA timers on the storage free path
-Date: Mon, 30 Nov 2026 05:43:35 +0100
-Message-Id: <20261130044335.31832-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <0ab3632933008e028855e158b4b978881a2715dc.1793900349.git.wen.yang@linux.dev>
-References: <cover.1793900349.git.wen.yang@linux.dev> <0ab3632933008e028855e158b4b978881a2715dc.1793900349.git.wen.yang@linux.dev>
+        d=1e100.net; s=20260707; t=1796014978; x=1796619778;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ab3yMvTd+Qq4SItjPTOd5I+zoqWouuyvcR55XPiF0es=;
+        b=CPtM55sdeyaqjGA45UZwvR7VAOS54HLaw60zpcKbbH4tP4mTgznDGD3siVJPpBoxA5
+         70ZP2SB4zc2otNHn/2PeL201lUCdkVTv5mGeTIUi/2YOzB8886ceM6znVjtV3wnxlt9u
+         n9l1JVStyTAstjme5ok43Dmlq06zrabavd4udHfaRIBGKMLZ0EdYkRit9RwTUKvIg0eB
+         An0SpL0hn8FonFdpGxSEb7BRKHZDp7bFzQrU3R58o5GnlZ7BnAvROX/UQe/nI1hOFRfL
+         Pc5dtqStX3T5b0tYQr74ATPn6wFUD2b8dLIkdrky+i6Tat2ggwY/Ar6abGPEm0sOFDro
+         QORw==
+X-Forwarded-Encrypted: i=1; AL+hErGM3emdfB2/bT2BYicmSeqR37JfZLf8MvMI26LuvnQSEIZIlHT9spibg+RC1IgJp25/IlN9HKkktPiaRPXPANak43E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+z5QZXzAg2ZKsXKQ4ApxPP269ZLD0FCIO1wFjT3020pkbN7pY6
+	bXvEC6Bj20xeuqI7378H0/VSoXEUPMwlhlxBPlBhypWQFxP7FqiF4CwnM6zi9MLF
+X-Gm-Gg: AZFdTZe8TiLGXxXklusZA+mCug5vIpdRuZIZKGE9OK8SdqvfH7u7eyJUtsnbMAraQ3W
+	xSezOMkUkGYqQyQby33Qsir4/mUCwKGQF4Bb/3Q97MUQd2B9dMykA0UTw9YSRHKn/hmbgELR5JD
+	ivMI118QhTDSJy0ImP+Q3Q9BDcy22NOaXtmBCCJ2oy5SAy10Z6DhteZm6CGrfRZ0XtWEfUkwwsY
+	UPvRwD3+BAFzR7b/b3lDHbOqBejOXqAvVEx1q2lHgM7m+lsB3MmEba++T7z9mZgbnwquGVeswmm
+	mseIwaoUMf95aBUkP0NCu/xGBx29tql9DySWeYhjelQyPpkbNpOGfXv++2h8AtxyNZ95Ngt7Ohk
+	CqfDSswBWifOCgNuV/bmXMguqtjlJp0XmecZu8QIW/Cu952gBCp+8m1C3mnccC92x9R7BlGWWZ7
+	OUjrdL4O63CHvSgl5vqlfe+GsZ4RZo6Zf+76aULTW4eO8+tMN7WzHsm/Iu2ygkih8jM/yLvgKw3
+	9C8KLmqv79KhS5/8fcCaPfuD2yYos3C3hSJaAn8OROVF+eL2YZTTWAFpcFSbGPn8dcGr4YQh2TX
+	KUoPo6VAiAkzyt+QM05yaYRgFb7gdtSSDEFYuL/JsiWB/DSDnS7SX2Ddb5MpwelosgYfelyIJ7X
+	68WQJB/ikvmJYnFSY8MY=
+X-Received: by 2002:a05:693c:88d4:20b0:386:a8de:2bfc with SMTP id 5a478bee46e88-386a8de2f67mr23917237eec.6.1796014978018;
+        Sun, 29 Nov 2026 21:02:58 -0800 (PST)
+Received: from localhost ([211.249.71.105])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm95082531eec.23.2026.11.29.21.02.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:02:57 -0800 (PST)
+From: Jaewon Jung <jaewon8868@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing: Use test_bit() in event_enable_count_probe()
+Date: Mon, 30 Nov 2026 14:02:02 +0900
+Message-ID: <20261130050252.1182166-1-jaewon8868@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -103,41 +99,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, 6 Nov 2026 01:49:04 +0800, Wen Yang wrote:
-> @@ -607,6 +631,7 @@ static inline void da_monitor_destroy(void)
->  	 * pending, we can safely assume no concurrent user.
->  	 */
->  	hash_for_each_safe(da_monitor_ht, bkt, tmp, mon_storage, node) {
-> +		da_monitor_free_hook(&mon_storage->rv.da_mon);
->  		hash_del_rcu(&mon_storage->node);
->  		kfree(mon_storage);
->  	}
+The ftrace callback reads SOFT_DISABLED without event_mutex while
+update_event_probe() updates it with set_bit()/clear_bit().  Use test_bit()
+for the lockless read.
 
-da_monitor_destroy() also needs rcu_barrier() after this loop so
-in-flight da_kfree_cb() callbacks finish before teardown returns.
+Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+---
+ kernel/trace/trace_events.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> @@ -551,6 +553,12 @@ static inline bool ha_cancel_timer(struct ha_monitor *ha_mon)
->  static inline void ha_cancel_timer_sync(struct ha_monitor *ha_mon) { }
->  #endif
->
-> +static inline void ha_monitor_free_env(struct da_monitor *da_mon)
-> +{
-> +	if (da_monitoring(da_mon))
-> +		ha_cancel_timer_sync(to_ha_monitor(da_mon));
-> +}
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 394d7cde1a70..ab4950c497f2 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -4353,7 +4353,8 @@ event_enable_count_probe(unsigned long ip, unsigned long parent_ip,
+ 		return;
+ 
+ 	/* Skip if the event is in a state we want to switch to */
+-	if (edata->enable == !(edata->file->flags & EVENT_FILE_FL_SOFT_DISABLED))
++	if (edata->enable == !test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
++				       &edata->file->flags))
+ 		return;
+ 
+ 	if (edata->count != -1)
+-- 
+2.43.0
 
-A handler that already passed da_monitoring() can rearm the timer after
-da_destroy_storage() clears monitoring and cancels it. The RCU callback
-then sees monitoring disabled, skips the final cancel, and frees the
-storage with the timer still pending.
-
-A local stress test with 800 deadline tasks hit "ODEBUG: free active"
-three times in each of two runs with a 300 us delay around reset and
-once without it. I tested v8 patches 1, 2 and 4 on 7.4-rc5 with KASAN
-and DEBUG_OBJECTS_TIMERS (up to five debugobjects reports per run).
-
-Could we initialize the timer at storage creation and cancel it
-unconditionally before freeing storage?
-
-Thanks,
-Karl
