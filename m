@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000021;
-	b=Ake/4Nb8j2FNFfHGn3L6+GtjeSulTNUwD/MiqgFt5yj2A0CnzugG3BKT8NB32shL9s5f
-	 42cOC4PPEpofdXGobr6nn/aSqTLs5NuQb50SVFs4n9hVgST303eUYVNc3S89Qt2CscXae
-	 P/w2QbcPqp0VN+WK/hCGZ89oeRwXuKTjwI0zsRYLGuT55v2arfbK4+UykTY7YzYXzl2un
-	 JCCKeCLhG1wYpaviSb3V3XXI6DvPD2RnoP3bQRZpxLBVcIk79zMaM86IrzPxYKgkJSipC
-	 vj3xeamSsI41hYjOQ3YVmc2lCwT5p3IGSp7k2Y3Cnl83wufw09nsQzlA5PuuVNlfQoQ==
+	t=1796003683;
+	b=QySLQufMUszs86iFozBnQfUGeWysVex2X3L2MmfzfbeQiNH4HazmBJh1OQW1P2PVUDOz
+	 52jr23G4OhI4zpRAU5SbgAKoiTVe//w+WcdG+od97ZzC8lt6Dcz9JtTa+BYscd72r7YJ7
+	 W11oPZ83EMCPYHwHDgr4C5AUi+YncRsDLva9F7/OHqVNLE/5DLtZx5cpMLka8sUfCV8ic
+	 mgjpxJNYTfbxmxOInAkWtseicXpy7K/RGEJmeTigUmDa1A3u5mZKEhw6v1PpAT6wiQyid
+	 eIIVIgr5SKfp7lgkSiMfuVu4Eq87+ZC9ct22XzEbLu+NqqjpJx6NtupLiC6J5/oi3EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003683;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3AlRFsL0hw7bnRjRySOVdz+r8VSTsrjMjJ5VhhJw9Qo=;
-	b=Tf7zomFgrcgbds3/ijxWbNWvkni/wYFNDxt2El6z9B7xW/0MJA6mikNLVx2OnRG5absl
-	 g536eQiW+jmcBvWWN7hBqH/tMiCDNtmUtCuWS90lhvGniXe6erGiMk89qiaH1YpueVERh
-	 6GV26nAxn5LooF1mttbLspdG3Di9E0u75ccahY96pBwAhjjXJf7UDkcwDiZhOCeEtUlTK
-	 soNKWVi4J+CTlYg8v4HdHg0hO20pqnrZRcNp0+zP5PEhw1DfZPt21QXWujQ9XwKAgcwiJ
-	 0qM52+mpbkwCQiqvOusIGDteM3hY5V0ByiYXl86VbXSjgEhUalc9JSm/BuGpV9TJUFA==
+	bh=c6CwHP5WeVY1AoIa+WAmcjEhOEh5HZYE/ZZ+2vqtoZQ=;
+	b=ZiZ8sR8dwE92J3FABXK4TQOfw3UisLM8XYEJJeiL9HGugZD89nL9hAvTxa84F82XoWZX
+	 PUKCWqwD/P+yzWFhQSFGAjwewLEcQIsun9sRVofC024xvUEOViQjhaR/0bvtiRLANLNa3
+	 DCbbxae7Knnmz1B/BEmI391PMcOLkDO7N27fhq30qdbHPOwN0McTRhHjvWXBJ+Wy0wMqH
+	 FV/CsEINoWHoqaQ0p1Zia3NPQkW+bHc/ShxYT3fTKBBKykP35D92SNn5liTvRge3R2Oqi
+	 uy6iP3DG9naSQAeJPed6Vw19vlkKbrInesfWrTJmwtEKf+4Wgqn2An/eCfjnuGTc4RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4dhxcw5;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jORNdWVw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EEC606A327
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1EEC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE4B606A31C;
+	Mon, 30 Nov 2026 01:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4dhxcw5
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso93824525e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:53:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796000019; x=1796604819; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3AlRFsL0hw7bnRjRySOVdz+r8VSTsrjMjJ5VhhJw9Qo=;
-        b=v4dhxcw56EsUi0SfcfdtDfFp2yL5l3QWtCSvOnFJrLsh5OM8hzLqMfYv/CgaTgnM6e
-         gB+zPFZjDDySCxVahPrIxTjC2JoKL0CArU7PgXUnNvF39eIIZ0/mlJlgTuoXDf4GnSX3
-         EPFDom0e8lyZcJ0anu9hzUdU5LaZEZKox/SJ7Be2Jn4+2ByVn3OJ/dYXGm5j9LE8mr+q
-         //oz3EnyxqNCu+FirmBkcKRPPN4DSc/wBUPgPhwDMDohi1LBrncsaoPq3HBdLxvyhqRD
-         1jqXUJZAsYXk/0RRf3ZXQafGq2V0Gk6flw4+bf45KRlgchf4q8ws3EV+uWWS9bkL3G4s
-         SCNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796000019; x=1796604819;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3AlRFsL0hw7bnRjRySOVdz+r8VSTsrjMjJ5VhhJw9Qo=;
-        b=oRMm/AMIv2BwL0+fE2NcSeh+0lhHJimcqr0vDbK7ztteEc81ulNMyHiwW8MzAwukpr
-         5Qq+sRP8tXn41VAaJTEM+K5lTnFy3sN8Mv5GUWQZg+WzjncBLdcCpRHtPQeJj/iRTLUq
-         edfLvcZ80ESjDv1aolXXyWokZaWcn+ESbI0MaxVcNImxNMq+RZPBco6vPbMPtjTC4NvN
-         9f4y4hvOpW4H7ffl/7S3tz98beua/zOjZNREzCCrfyQJVvSCNJ4XMWQRAj2Ly3SCroMl
-         R32Z7J+r6yISTI43VoT156LGUBN/B2uo3grrWZVZsuDpNVw9j+R5dL1ZbUmTKRM0pfQK
-         th3g==
-X-Forwarded-Encrypted: i=1; AL+hErGd/0sxsg9DllVu2UiC0uY+x7+x3TBIYZiV2KV7/QZMLT4U4dyTucFCdvU76GnDFlXmiKuxuQu2WTLxkWaHashnEPQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0XfhZ4MFj5yTpluF8lVAwz+0DQGOAYzmANn0Vtg3tP4yQn1Xj
-	tNRA26CF5f9InBIOArc4mpHmDjl4ppWSM7DR9Ly1Lqd5HTMnq4yWmOVk
-X-Gm-Gg: AZFdTZeah27Epa2fmLQCKLIfSVUokWqHF+nmKYreIkJ4PKUxO+ebhO5Kk1HF04fe2YS
-	Lga20EC7XaUlyXowDMoDKWFr62iCCSpVqpwTfttLOwpGPHW+ua8wBmyZOX6Dyl2VAwOpKNt+Imw
-	trXdPtq1appzCpt+77moDy7w6QOimuC9ldc90lNWLjOpV0iJ2Y/+LhJFobWoriYTIN3BHOrgfZt
-	mFVdcEshVBYwSWDems+H45fzyvKqnxb8NBH4wc3Icj48iIwGD7ji0Kx9m6d2EoA21bYRg+3Ovsl
-	JLSxSVsVWFg6jAdZdXljqv2OirAnokNqIdXK+QWf2PdO8z/5bN3FlJ0MJqAHOAxh8+gjPKPAp9p
-	b9hWTfjQirpTzVtrtvpfCOIYYLUuF3ZF74xqbKrRngvg9RUxVf0Ora5DcMSCZzf51JRFYG6si+s
-	Hy1Hb0cUBjylpCoFBrYiSVDGh0GODtNBuOcKMomnF4SoAUds4RcadZ1D54EQbMxuhUfb7aEtnla
-	5RIIsdQHx1KF0kyRKaklxZlw6AJ+YihFHsPjrd0LKi23XcnQE4mBoqJg9MrG2tMindyK6uiEgXj
-	QRszqxUyP0Wd3VnKjEWN13YsyFy3zeuFSb50wnaGE9gMOYzNfA8Vb9kAgzS6vTaD4u/yWt80as+
-	BP6++j6PtIUZgeQ3oQM1UI7byxnHdZdvWb4eoaloTMwr/GiAdLEH+RZTIvI1JyIo67zzc02P+3w
-	JiRVTe0rnQTJBCBn6jP1bq55/tEtssQ5xqT+dc
-X-Received: by 2002:a05:600c:4585:b0:4a1:c6f5:2450 with SMTP id 5b1f17b1804b1-4bb8881b8e4mr659869205e9.17.1796000018994;
-        Sun, 29 Nov 2026 16:53:38 -0800 (PST)
-Received: from MBP-von-Karl.localdomain (dynamic-2a02-3100-a047-bb01-dd84-dbfa-d4d0-2a8d.310.pool.telefonica.de. [2a02:3100:a047:bb01:dd84:dbfa:d4d0:2a8d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm222668595e9.0.2026.11.29.16.53.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 16:53:38 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Gabriele Monaco <gmonaco@redhat.com>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nam Cao <namcao@linutronix.de>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] rv: Select RV_LTL_MONITOR for all LTL monitors
-Date: Mon, 30 Nov 2026 01:53:28 +0100
-Message-Id: <20261130005328.11709-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jORNdWVw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544A91F00896;
+	Mon, 30 Nov 2026 01:54:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796003682;
+	bh=c6CwHP5WeVY1AoIa+WAmcjEhOEh5HZYE/ZZ+2vqtoZQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jORNdWVwZqgDV6p/sv7yIb4wgkiiT1Kt+f2QNEjPOBMTLWBoHO1VGUta/PxHbV66Q
+	 mB/5s2h7L9W+9cxP2HgG0dhUljfJF7Vbugeic4NhLWkI7ehJ81noL/CyxsmraHsF8q
+	 P/AYb6g9JzxRgfErEOg6GNSmyNkAibP3jXpxE+qYF8UQDM+9m/WTvoOmwhM3n6GoA+
+	 B1STXYn4GTDr1Z28iqitTiKjcgRxE9UInKUp6wTKUxMLYWFOT+Ovp+ikA1v9MIiPk/
+	 pkR5zrr+rKewaS1xmgDg9O5GIs4iBSeuLpJcWNAqb6LiiTjt+2nbA2voHEOLp3vQzR
+	 p8uNQXGe0Tl+A==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Oleg Nesterov <oleg@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Guo Ren <guoren@kernel.org>, Pekka Enberg <penberg@kernel.org>, =?utf-8?q?Patrick_St=C3=A4hlin?= <me@packi.ch>, linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, Palmer Dabbelt <palmerdabbelt@google.com>, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v6 1/3] riscv: kprobes: fix out-of-bounds read in riscv_probe_decode_insn
+Date: Mon, 30 Nov 2026 10:54:37 +0900
+Message-ID: <undine-1796003677244375951-a71b6d049d6715b9@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261129-probes-in-lrsc-v6-1-f97e90cf07cf@mobileye.com>
+References: <20261129-probes-in-lrsc-v6-0-f97e90cf07cf@mobileye.com> <20261129-probes-in-lrsc-v6-1-f97e90cf07cf@mobileye.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -102,49 +58,59 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Enabling the wakeup monitor without the sleep and pagefault monitors
-breaks the build:
+On Sun, 29 Nov 2026 13:09:15 +0200, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com> wrote:
+> riscv_probe_decode_insn() can trigger an out-of-bounds page fault
+> when probing a 16-bit compressed instruction at the end of a page.
+> 
+> arch_prepare_kprobe() safely reads 16-bit parcels into p->opcode, but then
+> passes p->addr to riscv_probe_decode_insn(), which unconditionally
+> dereferences *addr as a 32-bit probe_opcode_t
+> 
+> If a 16-bit instruction sits in the last two bytes of a mapped page next
+> to an unmapped page, the 32-bit read of *addr crosses the page boundary
+> and faults.
+> 
+> Passing &p->opcode instead of p->addr to riscv_probe_decode_insn()
+> (as arch_uprobe_analyze_insn() already does) avoid reading past the
+> instruction.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-812af091-20d1-4915-97a6-741f51e07022
+> Fixes: c22b0bcb1dd0 ("riscv: Add kprobes supported")
+> Reviewed-by: GUO Ren (XuanTie) <guoren@kernel.org>
+> Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 
-  kernel/trace/rv/monitors/wakeup/wakeup.h:23:31: error: 'RV_MAX_LTL_ATOM' undeclared here (not in a function)
+Looks good to me.
 
-RV_MAX_LTL_ATOM and the members of struct ltl_monitor are only defined
-with RV_LTL_MONITOR. The sleep and pagefault monitors select it, but the
-wakeup monitor only selects LTL_MON_EVENTS_ID. So do the Kconfig files
-rvgen generates for LTL monitors.
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Select RV_LTL_MONITOR from LTL_MON_EVENTS_ID, like HA_MON_EVENTS_ID
-selects RV_HA_MONITOR.
+Thanks,
 
-Fixes: 6fdaab4e1636 ("rv/rtapp: Add wakeup monitor")
-Cc: stable@vger.kernel.org
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
----
-Assisted by an LLM.
+> ---
+>  arch/riscv/kernel/probes/kprobes.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
+> index 9e2afabf94e8..63ee5066def5 100644
+> --- a/arch/riscv/kernel/probes/kprobes.c
+> +++ b/arch/riscv/kernel/probes/kprobes.c
+> @@ -85,7 +85,7 @@ int __kprobes arch_prepare_kprobe(struct kprobe *p)
+>  		p->opcode |= (kprobe_opcode_t)(*insn) << 16;
+>  
+>  	/* decode instruction */
+> -	switch (riscv_probe_decode_insn(p->addr, &p->ainsn.api)) {
+> +	switch (riscv_probe_decode_insn(&p->opcode, &p->ainsn.api)) {
+>  	case INSN_REJECTED:	/* insn not supported */
+>  		return -EINVAL;
+>  
+> 
+> -- 
+> 2.43.0
+> 
+>
 
-Build-tested on x86_64 with GCC 14.2, CONFIG_RV_MON_WAKEUP=y,
-CONFIG_RV_MON_SLEEP=n and CONFIG_RV_MON_PAGEFAULT=n. Without this patch,
-kernel/trace/rv/ fails to build. With it, the whole kernel builds
-without warnings.
-
- kernel/trace/rv/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/kernel/trace/rv/Kconfig b/kernel/trace/rv/Kconfig
-index 9bfd429ff..24a400b83 100644
---- a/kernel/trace/rv/Kconfig
-+++ b/kernel/trace/rv/Kconfig
-@@ -18,6 +18,7 @@ config DA_MON_EVENTS_ID
- 
- config LTL_MON_EVENTS_ID
- 	select RV_MON_EVENTS
-+	select RV_LTL_MONITOR
- 	bool
- 
- config RV_LTL_MONITOR
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.47.3
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
