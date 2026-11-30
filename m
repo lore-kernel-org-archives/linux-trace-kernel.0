@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071114;
-	b=nM/l2LUaw8qFCVCUL2mjXlfMn1rEaSladWM1j1gOFCfJ8cO/a/qTTqZpcGg8zox7pS7M
-	 D87dwo51ZZXepXKFoPE+gTbgBz3SdNQjm+lpTT5ytwLuQkbJua3PznokAlX1LPmlzf8JP
-	 LF3pLjrdztEPaEtYXdL2l1sOdAHW7qNRS5MVpo2KO69e70mP7my0h+vzfiY8fLW/ocwG1
-	 csBo9MzwE8StuQ4Hjc1cYYBgexNoLgYC+8asJrQOt+ZFj59eVO0EY+xipwrUC7xDy4QWI
-	 cttkr174uK99dKxpP8ARfHdXVP/3e/O/hvF3QPrO4a00Mc0w1uXg8j19Q1JgaQIUXfw==
+	t=1796071323;
+	b=QceOnR41CMV6vvsd4HJv7wB9+RhwLm+uJCbAHGAbxcuxtTi73zwcNkdtr+QOjmq16vSQ
+	 4uc/ThWK/1n+uiTU8Mf6tlzP5cNYqUSrt1rDM80UnH8ej3n5ggafutduT70OWBsOddriI
+	 JB/8HkolZ8v2/E2Pf46HTSkF7fYu9rgT6mHyjokSVE94RZfL64lb1hePv72somnduqZjG
+	 WywgIp8i34hC9O33RViK5gVZ7xmxeD5JkagPnTkUGi27Iq6IZRPpY6maSKLm+2Na52UTC
+	 j/sUaqy2ARW5Hd6y2/TgikvvAK6tG0Zo8x6juPq5o/fDN9hgHwBly48oyPHqoC7TTVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071323;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Status:
-	 X-Rspamd-Server:X-Stat-Signature:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=nRDKC3SPO5MjzQZYnMgQAqZAXWkBs3fEuZpq/ybIneg=;
-	b=UC+o5glc1oKBhhis9Ys6eI5fB1tsXSV4U4eZwHwZwQ5bayXv7KIN96fa0F09t1IZLjsR
-	 TvD+JM37HxZ7BahrUiBVr88A6PNEUFufInJ9hjW278LX/VQgB/tqVEC8df/yFKzOZGHUW
-	 tGQ/F7bgLVOFlFholCXow1tt9l3wenwdJnztyf794LLEpm4w5bdsaWhLWhfyOoG5TAXXZ
-	 +jKYfiOyF5DxmWzZ2hrzpBH/EYVTPiGZKvLCoA7r/1t3StmDmPCjQbKQLq2gZgF1+m3oE
-	 gnmT/n1Pq/fFWv9zAj9rVFR/JvhzeTaJcde3p/Io5ZCWDH/O1M1JSD4aKLl8cGTE4Uw==
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:X-Rspamd-Server:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=iTY6nnEuqtzO3wdvVg9mVyLo2PBq4NmaJco0gdcRlq0=;
+	b=Sgvi+NhpT1J2gW4RjFvH+V/2oX1Mh4tTSyUQHtA2TfkmBbHpMxR9h9hbDSy7MVfSsZms
+	 ZAbsjy+pelSPlOH/UPqQ68eYA6fIgL4jkdfqPmBUSXEru6MQLX0m4dT6n3VvvghdaZAbo
+	 MGVfzjH0xJ2HRpUqeu+pKQhgH8iycpFYZgOAQ94VsuKeR2isTZQPGDQSVI5EamqbWwIuZ
+	 VhB0wQCi3yGWXPwMMQgK4mo6E5mmrSri+43s0Mu6TuwFuMCkEoWJG/v/6qBe7I8MNU7qQ
+	 bKYQ2wE84q8H6fvkWFKsUOPqww+UFhmmW7clk1qvCxu6li88mwwUQIhZ87ymxYFfT/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xrThrxgt;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6rjs39Ei;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22736606A31A;
-	Mon, 30 Nov 2026 20:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22736606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B03606A320;
+	Mon, 30 Nov 2026 20:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B03606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xrThrxgt
-Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 84F17160C27;
-	Mon, 30 Nov 2026 20:38:32 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id C0D9017;
-	Mon, 30 Nov 2026 20:38:30 +0000 (UTC)
-Date: Mon, 30 Nov 2026 15:38:29 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6rjs39Ei
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9969C1C4665;
+	Mon, 30 Nov 2026 20:42:01 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id EB6092000F;
+	Mon, 30 Nov 2026 20:41:59 +0000 (UTC)
+Date: Mon, 30 Nov 2026 15:41:58 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Manuel Ebner <manuelebnerli@mailbox.org>
+To: LKML <linux-kernel@vger.kernel.org>, Linux Trace Kernel
+ <linux-trace-kernel@vger.kernel.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Anubhav Shelat <ashelat@redhat.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracefs: fix kernel-doc
-Message-ID: <20261130153829.6e0a6024@gandalf.local.home>
-In-Reply-To: <20261130195627.1893730-1-manuelebnerli@mailbox.org>
-References: <20261130195627.1893730-1-manuelebnerli@mailbox.org>
+ <mathieu.desnoyers@efficios.com>, Manuel Ebner <manuelebnerli@mailbox.org>
+Subject: [PATCH] eventfs: Add kernel doc to eventfs_root_lookup_ro()
+Message-ID: <20261130154158.30cfa3d5@gandalf.local.home>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -62,47 +59,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: C0D9017
-X-Rspamd-Server: rspamout08
-X-Stat-Signature: 9ma6r1isao7cc7fbuuebzpuszdf6atkj
+X-Rspamd-Queue-Id: EB6092000F
+X-Stat-Signature: 5mzegkhcci7h1xpyz1kozbu15jxrk7oy
+X-Rspamd-Server: rspamout03
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18SY4f3enS2PQEAiUNfNnVlyJuMv7SL2lA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=nRDKC3SPO5MjzQZYnMgQAqZAXWkBs3fEuZpq/ybIneg=; b=xrThrxgtkxMnGNz0rUuXjJV32u6YSCmAApnp8G8Ky0Ml1ST0gJvLv5Aemd9tzD57WaDJazPnXsfHYyomQAyamHr+nlZCU8ysNeo21BzmfkRAKtzQ+6+5OPVM1dILMuRY7kzqqcWn7FAUgXZV2KoFIZ5qHuj9kbCSlugQjZpKTKE=
-X-HE-Tag: 1796071110-722607
-X-HE-Meta: U2FsdGVkX18dJ+V6CcL0P4zU4ScUrSL8Swq58kesVqMRlaVxq4gz6Ab79ImucupfQ4EvzILp4MjUrZcP0XT2He1M4LVp83r1G8K2znLUB3/7/4LI4irHPkm+mcThwAwRbqCFjFdbZIoStRcZlCuB3Y2flJe0k0Idx4AWqYAu4mN1DIek0+K0MLw5T2Q68WhJDYkuQziCNfBFDo3hxHm4h+nVdnQQ74ZQYtubD28yIGGJiE8EGZHRnKYRjgCN12sYhmOjtBMistHQFvx5ivNpElchTQi/VEMY1BWVzZXXJeTkgc9Z02RgMPRQRRWCjApq2L29jCw+a6eMVZ0z/uuMFrD3fiqL9aBpWyRlk/dgZOy8X7JZMYpi7KQRtb3dROIl2PiLtljScUcXOp2lt2dYgQ==
+X-Session-ID: U2FsdGVkX1/NF0P1diulL7v3WFqAIZsntsyZNvBwvq0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=iTY6nnEuqtzO3wdvVg9mVyLo2PBq4NmaJco0gdcRlq0=; b=6rjs39EiTUIO6ppwDHuA3O8KAdx+fTxuWYasOHfQ6qPnIi+FBPjnu4qdZQV+nO/tr5Sg6Ycj5mtZKlkTju3/x6g9NXlnjiSgqzOcQMObiA5s8ul0eqSjBACKUu2W2AscsPAMCcxX06eJKu8i+Iwky3l3nu6/R/yUqXxPvUGAOdk=
+X-HE-Tag: 1796071319-762784
+X-HE-Meta: U2FsdGVkX19pBoQCd2awrkefXSCSpYel56SHpZU3XkgGnD5rDmDxi83pCoqB9+DEtMO2+dD8kSzsCdIGb6GMZfqoBFBCFEHgwlOQx9NxalPK6M3X19up1YNqrDmdrHEOoTY4sNmo+Rg4OZefjfCZ3ErqsHL9O9Fa4ykzWztp10YUDhG5/DB02uVJ9+Zn0OXDCdxa8O53K40EKFFj+pWlfiF+WZcyQ82f3+xWYDSJXOp6SMk3xm2NIHbz86Mq9n4dnfjI888s7fFaPdDeH2GzHVPHYfBcTeJNBf5j5KFh6pUHdnvDPgBmLw5fLz2mPOOy6U3oU0SUzF4kJh+dfY1cKJQvdkcv2kDzxxbQC1YBouGde5ogJhmYp6ejmLWC0dZjYoEmIXau856tO3/m6UKrW2N4TyY/1Hyk4s+kQVJwoxJCArbxEUbCrlmI1apoWkYBaWEY59tZNCNHuQ6FTrbsow==
 
-On Mon, 30 Nov 2026 20:56:26 +0100
-Manuel Ebner <manuelebnerli@mailbox.org> wrote:
+From: Steven Rostedt <rostedt@goodmis.org>
 
-> Update function name, fixing:
->   ./scripts/kernel-doc --none fs/tracefs/event_inode.c
->   Warning: fs/tracefs/event_inode.c:667 expecting prototype for eventfs_root_lookup(). Prototype was for __eventfs_root_lookup() instead
-> 
-> Fixes: 42ecc8eec338 ("tracefs: Add read-only eventfs filesystem at /sys/kernel/events")
-> CC: Anubhav Shelat <ashelat@redhat.com>
-> Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-> ---
->  fs/tracefs/event_inode.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/tracefs/event_inode.c b/fs/tracefs/event_inode.c
-> index e57c962ca4..8c7f94420e 100644
-> --- a/fs/tracefs/event_inode.c
-> +++ b/fs/tracefs/event_inode.c
-> @@ -651,7 +651,7 @@ lookup_file_dentry(struct dentry *dentry,
->  }
->  
->  /**
-> - * eventfs_root_lookup - lookup routine to create file/dir
-> + * __eventfs_root_lookup - lookup routine to create file/dir
->   * @dir: in which a lookup is being done
->   * @dentry: file/dir dentry
->   * @flags: Just passed to simple_lookup()
+When eventfs_root_lookup() was split to have a read-only version, the
+kerneldoc stayed with the helper function and just added the @ro
+parameter. But what really should have been done was add a kerneldoc to
+the new eventfs_root_lookup_ro() function.
 
-This is rather short sighted to what should be fixed. The bug is that we
-added a another way to do updates. I'll write up a patch and give you
-reported-by.
+Also fix up the description to mention the creation of inodes and
+dentries.
 
-Thanks,
+Reported-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Link: https://lore.kernel.org/all/20261130195627.1893730-1-manuelebnerli@mailbox.org/
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+---
+ fs/tracefs/event_inode.c | 34 +++++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
--- Steve
+diff --git a/fs/tracefs/event_inode.c b/fs/tracefs/event_inode.c
+index e57c962ca441..8f5e714f267e 100644
+--- a/fs/tracefs/event_inode.c
++++ b/fs/tracefs/event_inode.c
+@@ -650,17 +650,6 @@ lookup_file_dentry(struct dentry *dentry,
+ 	return lookup_file(ei, dentry, mode, attr, data, fops, ro);
+ }
+ 
+-/**
+- * eventfs_root_lookup - lookup routine to create file/dir
+- * @dir: in which a lookup is being done
+- * @dentry: file/dir dentry
+- * @flags: Just passed to simple_lookup()
+- * @ro: Denote if this is from a read-only eventfs
+- *
+- * Used to create dynamic file/dir with-in @dir, search with-in @ei
+- * list, if @dentry found go ahead and create the file/dir
+- */
+-
+ static struct dentry *__eventfs_root_lookup(struct inode *dir,
+ 					    struct dentry *dentry,
+ 					    unsigned int flags,
+@@ -712,6 +701,16 @@ static struct dentry *__eventfs_root_lookup(struct inode *dir,
+ 	return NULL;
+ }
+ 
++/**
++ * eventfs_root_lookup - lookup routine to create file/dir
++ * @dir: in which a lookup is being done
++ * @dentry: file/dir dentry
++ * @flags: Just passed to simple_lookup()
++ *
++ * Used to create dynamic file/dir with-in @dir, search with-in @ei
++ * list, if @dentry found go ahead and create the file/dir inode and
++ * dentries.
++ */
+ static struct dentry *eventfs_root_lookup(struct inode *dir,
+ 					  struct dentry *dentry,
+ 					  unsigned int flags)
+@@ -719,6 +718,19 @@ static struct dentry *eventfs_root_lookup(struct inode *dir,
+ 	return __eventfs_root_lookup(dir, dentry, flags, false);
+ }
+ 
++/**
++ * eventfs_root_lookup_ro - lookup routine to create read only file/dir
++ * @dir: in which a lookup is being done
++ * @dentry: file/dir dentry
++ * @flags: Just passed to simple_lookup()
++ *
++ * Used to create dynamic file/dir with-in @dir, search with-in @ei
++ * list, if @dentry found go ahead and create the file/dir inode and
++ * dentries.
++ *
++ * This is used only for read only eventfs file system that displays
++ * only inframtion files for trace events.
++ */
+ static struct dentry *eventfs_root_lookup_ro(struct inode *dir,
+ 					     struct dentry *dentry,
+ 					     unsigned int flags)
+-- 
+2.53.0
+
