@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796067862;
-	b=pFp3q+Gf9shoRCct9GubIn/mvllEetDiN+UryqQQfZzh5e2r7mbLlBp3rbpdn+J1ZWP0
-	 QpaESIbgE4aUxoKOCNxELEPS/Sn3FgYlamqovCo29sJ7qEt8MEz7WimW20Uax0oFjp/tC
-	 ntku0kv+C4FhgRJxx5z8TPTaT4MY0HneszDdn1qlYbox12sG1wpNHncrx5U/CRjWSI4yT
-	 8w+3GJuUM6I2gAdokemvh994FSoKEsVNQNpS0WJQWrZt6TDW9lIyoczYG12EgV5nEoImu
-	 +vpjHZ8rF0FbIKFTE+LsGHkKKAP10QQufqt+BbcJlbF0Xk7oSvYkEgHzOewrykpGfjg==
+	t=1796068186;
+	b=s4C3b0F1FBoEk5r3schVYsMLMHK0WULOC3hOw+4prrlCyFc1KsCK7MsRSKB4pT3FDHbM
+	 uORwgH/qBh7lgw7A2iCJHwx3C5zsJcQ4Me/wtAqz3Pfwii2p4jlFqbLZOOWGdH5SC4ymk
+	 w4vNuWUtOdKPgkSrpZRzKZDcYru39C0vhHXMMkP6ODh4YSoY7H5b3Q8ReYhTOCoBAd1Ty
+	 Mfdz/5gPwNUYE+SBIrZucJj+AtW7cY7v/JcX9WyvFFY9hOw44ehUinhb+H+SB2B3vNohS
+	 2mBH8cf2XuMbf68Li4mZLWh4vN9CbFeTMNx0BL11H8DBKuCnS0G4eOqllnUUSro6XNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-	b=Ghys48HWXkClFLMZ1pCr8pQ2wRrgdPmIZKlsF1tEgCB5W90bXCa1lPTAkQSkkP+rP1ym
-	 AXBKo1b3lcA99eNVDCkz5lR1Mu4IvKwxQ6+9MTa81DPensORlldA0X7dCYRTHb9zzH7WZ
-	 2CQkc9RsANBtYSGA2YpjfQ1o8huzhL37mNv493yRS3i0ki1NcguRtW9efepB6ztf+V+X8
-	 BS0HD04N4Yms+IfORFwksC/u3Iz6Omh2glBiCkzIOnRz8EobGCYtuEWYJqeaOAyh9b5BX
-	 SRgz/bACLsszR0p8Uk02G5kOv1j+bzi0zkG04103zC9xqpYlr+VIPiVjIhgJBMEhveA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068186;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:X-Rspamd-Server:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=2hklqlWGMhVs1b5kBAX40Ct5ax3ocpTLSVcm+FseQo4=;
+	b=GBvKcE7IdZMEXrz8U779hdSndEVjGSfYoPEaqlb0CK3vxEOINEGRlCyGu8x8SC/xdUJV
+	 KN9OYxaAEyPLzkVgt1O92mNa7YryRGognzYZ+6esliFn+WGWu6hWjxU5CigzzmRRrrw6z
+	 HxWy+DhAhelD2fdljYy2mKLroT8Fc0Pi6ORvlm2Gme4rfiQSPg9Xb9NtI+FnMT5+qG2nv
+	 ru0itR9x/BL+XhO6OLmf99vzMtKDt6EHWExTA0TA7uIkZGQD2ik0ln5YJm96bC9QuCEJK
+	 f2xkVQPOl4gybQ+xwbvuY6pa2hd0vtWxbzDNtX1dJPn0R1gEptHd+HWB7QGBG36FKxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=koU4ndb4;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="lI/0Em14";
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB7E606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB7E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14AB606A320;
+	Mon, 30 Nov 2026 19:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A14AB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=koU4ndb4
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9217fbf97fbso51540426d6.2
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:44:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796067861; x=1796672661; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-        b=koU4ndb4k+B8k88hd9HhWnGJYV60APqA7+gZIFPfVbTmjnrxB9RPqcPizKeLYD/vtq
-         QiuGajt48M2TGr6ExdcZtKrS6kipWoAfY10GsYhlhcKw08bLaqEaVT0wljhJmivcJlvs
-         vuKJE37tmOxwWp99n4Ikv7zMieBHIuppNRmi6VW32OkV3EikCPd2t9IaTBZ87Dnpm+v8
-         h3kxc4nsmF9j2Yaf/MklA/BdgK6kETnN71eBWFNqefqdzvDUedk+ybmDzDPMBPA7pjUY
-         2FHpnwPcsiWaPn/5fhyk0LFEMxNFb1RHsHkO3AEk971jr9E0//1hxC+MnIgL07W8L4GV
-         NhFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796067861; x=1796672661;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-        b=2enLedAEe/UhaKKfdupblqttwmYZDgM978FqqryXDri/JGW5e4Ufkg311V2ppuXf+I
-         jfHK4bAmKhbLtAHYSQhNmiXItNd3GgVluwJY4mnMyAGY/bgbShClFFon0VyoyBIUL99x
-         4KBvvwYrDtS6+G7JRReqw1/ugD2j0MulZ8IPeyZUNybpzvb0tenX39VACV0B7zeHf9om
-         paFOyjeFgPdEG7487mGTpIkLZmXI7SM7X8K42nrJbxQTHPCGpFaIOzCq1ej8M7NQMAVW
-         iFdMxq0Mw/BRqiagc8JOlnad70Lwy2ESjMntl/ZLKL54y4D3dWZKKA4roP0ne3mJPe2P
-         kq7w==
-X-Forwarded-Encrypted: i=1; AL+hErFwKlLt+diyUioj3+iaL37LWTKanLdORMF2rEMV88YMBctBZRDNjv3O6iaDNshoglbgdtfQ6r7nBCqM1qy1c2fYmdk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+T25XjE13uFt8xn5yUSGEwvvqYYqRJa0voeYf/S2m/A1Wk4KdV
-	J9sdkHh3VyTj8TUUAl8UjgRhH2//u6uudhj9LIwZcjmWo9GPRXxDZd3XzfoTCfJoiCo=
-X-Gm-Gg: AZFdTZdEwMOJ/j5ajZB/irzzmB3PmGNYzvTxhwEq7oZqRkH9wMaC6PaBkrWuLCErus0
-	eunFpIm84S/516BcOWahjByrMqYJisbqvv7bkljk+jAbHlZGpVcYvdPMBS/qH8gb/9fr8IzXyZD
-	EJVjEQV5nWcDFdHXpJBOjGVmEq5s2Na+b7ln8eQdAdGd5B8eQKdh9dBpuTVWuS8U/ElrkIFaBLM
-	eUKgicF5OPwjKUWx1E49WmE9r4Xesz3oI5acRFUAqJl+WL2qYloHLYc0D1Qlauz+YHwk1plXxzQ
-	tGSJrEcNz1f2cb4YJIq0XFNN+BqspwzwHiXSWIwXCwDUov+hziftmIGTIcm86Y+HHAfIZSTaMIB
-	BLeSx2/QWWzR92CbLefX8J6f9u5y0OjlWgwUyRTz53w85Ao4+oLICbsAfZZ24GtWl0EGInb69AV
-	lpIkb9CVSDWs0huCUz7LFOm7cuBlg+maOZ5uvV/5fNCtrZk2SzSg0GiEM1kBEj4lLX3w4udkX9P
-	/z5aAeRbDsKKtip5BI0eggSCpnfEqs1LVsoyYtYEgwk9ZWXJ30eCo62rqa3cyoxNFv0hDwY4NI2
-	K9lPJdhHZMYs50KzDzuYgMZ0pt3a5Bkq77E70Wk7ckff0/r1kReu/nPjlmYyhFy8AVI3JmOt/eV
-	uYZithDzxRafrfsLr96RUejuuT7Kj
-X-Received: by 2002:a05:6214:5904:b0:921:a41c:8c5c with SMTP id 6a1803df08f44-921a41ca2eamr146460876d6.38.1796067861223;
-        Mon, 30 Nov 2026 11:44:21 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b50besm300319356d6.9.2026.11.30.11.44.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:44:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=lI/0Em14
+Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3B3F6A8A31;
+	Mon, 30 Nov 2026 19:49:44 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id 9E9FE20028;
+	Mon, 30 Nov 2026 19:49:42 +0000 (UTC)
+Date: Mon, 30 Nov 2026 14:49:41 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: LKML <linux-kernel@vger.kernel.org>, Linux Trace Kernel
+ <linux-trace-kernel@vger.kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v7] tracing: Rename __dynamic_array() to __dynamic_field()
+ for ftrace events
+Message-ID: <20261130144941.27cdb72d@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -89,68 +58,169 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
- beyond nr_node_ids
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <20261127230128.111933-4-ynorov@nvidia.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-4-ynorov@nvidia.com>
-Date: Mon, 30 Nov 2026 14:44:17 -0500
-Message-Id: <179606785774.412063.4544398580306436192.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-Rspamd-Queue-Id: 9E9FE20028
+X-Stat-Signature: m5k98tw45q4w4decg3zsf7k6sw9gwppd
+X-Rspamd-Server: rspamout02
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/jdggPX1SRus0XZd7nXAjanjE5OcZ2rks=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=2hklqlWGMhVs1b5kBAX40Ct5ax3ocpTLSVcm+FseQo4=; b=lI/0Em14fWKg6KYoTYyGZYNrEiQpX0UOl2gILXRg6evegP/ZEX2QqI4xFxF35C2a2/0DugBu+F9sQawgok9tecFVoAzxnsQ+mDnSnOtT8+lvKwR2PHj84dbwYPSpCm01rzKEo8brSsJES3yL3mfWHuTrXeMeokN8Ix10nU7thQ4=
+X-HE-Tag: 1796068182-215504
+X-HE-Meta: U2FsdGVkX18kVF1guRP2rO2OxRuLaBM3UaXyFKEsvqw5DBLEd8y7jJyGZlKccZGevU7oYXOLkHcEk/LQa/DCdKBrHhwpuNu9CyOd/TKzbwcozS4vQ80p3OMZLFy1fFI6OUw8Au8ybLQBTYyzvtsTaCscj9Cf2QjtnYlTcAJAjYcQfHBxu7VlsX/h8i+Ph0ZW5TPxrDSgkfZAjS05ioGEU+il1ryMAh1f7thx7bvnqJPVM+ICCqZv/CosyVN95n3ThSzToiE+kXJmrrK3lHtr5CmafP3mTHOk1OEcPIk8GyNfsm/EFpkeRBn7Khrczy1l6sJlRQXV6AXCIjbl+y3S1QjxnorW5r8F63QUi9gWfW7qlfUMrukqBmLoemOd0uUC+u+BkXV9N8S2ikM0BRcLJGX+yRUssvqLbPR0Pt6Ei5fKKcXAu2y91L0G/ydjDd2h7h/zt4YA6+gThMY83AKhiihJYw7rWGFQ1o14wJSFtLc=
 
-On 2026-11-27 18:01 -0500, Yury Norov wrote:
-> The runtime nodemask conversion limits source iteration and weight
-> calculations in do_migrate_pages() to the runtime node range. Reject
-> userspace source masks containing node IDs at or above nr_node_ids
-> instead of silently ignoring those bits during migration selection.
->
+From: Steven Rostedt <rostedt@goodmis.org>
 
-So previously a migrate_pages() call with:
-   nr_node_ids = 2
-   possible_nodes = {0,1}
-   source_nodes = {0,65}
-   dest_nodes = {1}
+The ftrace events (like function, trace_print, etc) are created somewhat
+manually and not via the TRACE_EVENT() or tracepoint magic macros. It has
+its own macros.
 
-Would have successfully migrated memory from node0 to node1, and
-this change now returns -EINVAL.
+The dynamic fields used __dynamic_array() to be created, but the output is
+different than the __dynamic_array() used by TRACE_EVENT().
 
-> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
-> -EINVAL if any source bit lies outside the runtime range. Keep the
-> existing destination permission checks and the do_migrate_pages() API.
+The TRACE_EVENT() __dynamic_array() creates the field like:
 
-Can we just strip those nodes from 'old' instead?  That would keep
-userspace behavior the same.
+	field:__data_loc u8[] v_data;   offset:120;     size:4; signed:0;
 
+Whereas the ftrace event is created as:
+
+	field:char buf[];       offset:12;      size:0; signed:0;
+
+The difference is that the ftrace field is defined as the rest of the size
+of the event saved in the ring buffer. TRACE_EVENT() doesn't have such a
+dynamic field, and its version saves a word that holds the offset into the
+event that the field is stored, as well as the size.
+
+For consistency rename the ftrace event macro to __dynamic_field(). This
+way the ftrace event can also include a __dynamic_array() later that works
+the same as the TRACE_EVENT() dynamic array.
+
+Signed-off-by: Steven Rostedt (Google) <rostedt@goodmis.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+---
+Changes since v6: https://patch.msgid.link/20250828180356.716157474@kernel.org
+
+- Make a separate patch from the user stack trace series. This patch stands
+  on its own.
+
+- Update a missed conversion due to the fgraph_retaddr_ent_entry event
+  being added.
+
+ kernel/trace/trace.h         |  4 ++--
+ kernel/trace/trace_entries.h | 12 ++++++------
+ kernel/trace/trace_export.c  | 12 ++++++------
+ 3 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index 2efb580d7a15..ff08474d6e79 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -97,8 +97,8 @@ enum trace_type {
+ #undef __array_desc
+ #define __array_desc(type, container, item, size)
+ 
+-#undef __dynamic_array
+-#define __dynamic_array(type, item)	type	item[];
++#undef __dynamic_field
++#define __dynamic_field(type, item)	type	item[];
+ 
+ #undef __rel_dynamic_array
+ #define __rel_dynamic_array(type, item)	type	item[];
+diff --git a/kernel/trace/trace_entries.h b/kernel/trace/trace_entries.h
+index 54417468fdeb..4981f21267a7 100644
+--- a/kernel/trace/trace_entries.h
++++ b/kernel/trace/trace_entries.h
+@@ -63,7 +63,7 @@ FTRACE_ENTRY_REG(function, ftrace_entry,
+ 	F_STRUCT(
+ 		__field_fn(	unsigned long,		ip		)
+ 		__field_fn(	unsigned long,		parent_ip	)
+-		__dynamic_array( unsigned long,		args		)
++		__dynamic_field( unsigned long,		args		)
+ 	),
+ 
+ 	F_printk(" %ps <-- %ps",
+@@ -81,7 +81,7 @@ FTRACE_ENTRY(funcgraph_entry, ftrace_graph_ent_entry,
+ 		__field_struct(	struct ftrace_graph_ent,	graph_ent	)
+ 		__field_desc_packed(unsigned long,	graph_ent,	func	)
+ 		__field_desc_packed(unsigned long,	graph_ent,	depth	)
+-		__dynamic_array(unsigned long,	args				)
++		__dynamic_field(unsigned long,	args				)
+ 	),
+ 
+ 	F_printk("--> %ps (%lu)", (void *)__entry->func, __entry->depth)
+@@ -99,7 +99,7 @@ FTRACE_ENTRY_PACKED(fgraph_retaddr_entry, fgraph_retaddr_ent_entry,
+ 		__field_desc_packed(	unsigned long,	graph_rent.ent,	func	)
+ 		__field_desc_packed(	unsigned long,	graph_rent.ent,	depth	)
+ 		__field_desc_packed(	unsigned long,	graph_rent,	retaddr	)
+-		__dynamic_array(unsigned long,	args				)
++		__dynamic_field(unsigned long,	args				)
+ 	),
+ 
+ 	F_printk("--> %ps (%lu) <- %ps", (void *)__entry->func, __entry->depth,
+@@ -260,7 +260,7 @@ FTRACE_ENTRY(bprint, bprint_entry,
+ 	F_STRUCT(
+ 		__field(	unsigned long,	ip	)
+ 		__field(	const char *,	fmt	)
+-		__dynamic_array(	u32,	buf	)
++		__dynamic_field(	u32,	buf	)
+ 	),
+ 
+ 	F_printk("%ps: %s",
+@@ -273,7 +273,7 @@ FTRACE_ENTRY_REG(print, print_entry,
+ 
+ 	F_STRUCT(
+ 		__field(	unsigned long,	ip	)
+-		__dynamic_array(	char,	buf	)
++		__dynamic_field(	char,	buf	)
+ 	),
+ 
+ 	F_printk("%ps: %s",
+@@ -288,7 +288,7 @@ FTRACE_ENTRY(raw_data, raw_data_entry,
+ 
+ 	F_STRUCT(
+ 		__field(	unsigned int,	id	)
+-		__dynamic_array(	char,	buf	)
++		__dynamic_field(	char,	buf	)
+ 	),
+ 
+ 	F_printk("id:%04x %08x",
+diff --git a/kernel/trace/trace_export.c b/kernel/trace/trace_export.c
+index 32a42ef31855..f0060bea2dad 100644
+--- a/kernel/trace/trace_export.c
++++ b/kernel/trace/trace_export.c
+@@ -60,8 +60,8 @@ static int ftrace_event_register(struct trace_event_call *call,
+ #undef __array_desc
+ #define __array_desc(type, container, item, size)	type item[size];
+ 
+-#undef __dynamic_array
+-#define __dynamic_array(type, item)			type item[];
++#undef __dynamic_field
++#define __dynamic_field(type, item)			type item[];
+ 
+ #undef F_STRUCT
+ #define F_STRUCT(args...)				args
+@@ -129,8 +129,8 @@ static void __always_unused ____ftrace_check_##name(void)		\
+ #undef __array_desc
+ #define __array_desc(_type, _container, _item, _len) __array(_type, _item, _len)
+ 
+-#undef __dynamic_array
+-#define __dynamic_array(_type, _item) {					\
++#undef __dynamic_field
++#define __dynamic_field(_type, _item) {					\
+ 	.type = #_type "[]", .name = #_item,				\
+ 	.size = 0, .align = __alignof__(_type),				\
+ 	is_signed_type(_type), .filter_type = FILTER_OTHER },
+@@ -170,8 +170,8 @@ static struct trace_event_fields ftrace_event_fields_##name[] = {	\
+ #undef __array_desc
+ #define __array_desc(type, container, item, len)
+ 
+-#undef __dynamic_array
+-#define __dynamic_array(type, item)
++#undef __dynamic_field
++#define __dynamic_field(type, item)
+ 
+ #undef F_printk
+ #define F_printk(fmt, args...) __stringify(fmt) ", "  __stringify(args)
 -- 
-~Gregory
+2.53.0
 
