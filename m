@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071884;
-	b=iuYcfWtaqW3Yq3O1E1HNym5qfImS+vrVhlIfBSMPPzIu7CDVv0J11UHF2gHK6Yo2lTWG
-	 FbFZ4gl96z6man8a/9PkVgllg9hUP+TlLqQ+GajNpHWM20+ur+a04FPOgnYCrmVQj2QZJ
-	 7tcI+9qhiOibuMTvo1vtANdhgBhQVI01rtWurwuTM/7u/fkwU2YjubU6Po5obgH2437lr
-	 QJuHQl0pztpH34vtlJbVVWM2pbdUYF28iyfuXm9v17wRxoPA3lY2aeD+9HV0FqlF4gZOE
-	 SzjYAEPKMSNR2o/nNs1cK2h9Y++I3zgoltD2+16hRW1MM2rDFOSeHNy1Y9QZWuMFq8Q==
+	t=1796072002;
+	b=nlyLpJspmlDXFvtbXkEmw8pAW0DnQPhiVoM6zC7xqPE5Zt8p6aKsldZwpaWrzPBcrNs8
+	 JNFmZBv/LOvNG7//FYq0urdCiZY1VK2IGZdBRWGUardiUl1q2meE0ViLPLwAvgKbMGpKc
+	 6VfN+IHhMlmD7pZsA/bqB6iQZXcFVx+5tuG9FBEr97he9vAgTtwcHPFn8Kds/sLN9sn2A
+	 mtiuk+8L+dClBXhGmSjmcZg7V7N068DowAaUMx7XmetE4ed1083QxqJkVrecKfz7bQ7ov
+	 kJOhnUp6fgNkZZu/H6M0bM3odccvvoL5fvOPfA2iv1tePT0Jg8h+mwWsDP+7piv70rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071884;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=071nBFBOpVqCIIEm6DN+p557oLJz0VdHn0+aVf479SU=;
-	b=yg8cxvPvn9wKfVo8C0wS3Jmbz/2IxLLWe716muhM28KSmNmzMUU40VO/gpqQOBy5kWTd
-	 /ADd4XNz8+aoZ4/pn8+fNs7Q9XwLuY9YpO/9d0hp5aQfVpB7iO3J/t8q49UycyS9cwlt+
-	 vXnoZFT/4WvUGKeMQHK3+ZfOTkgKF6hdhxPKlapQekFHeBQkiQEHQeloq6ScCTNi+uDuV
-	 i5IvqHK4jhGtlzIqvoOQkyMdMdhzXaYaiG8RPfRASQNR6Fvkeb+1dJrrEonMfdkgpz/E6
-	 A4urp27qXkZ8vI+EXolAKF6VuQ5lO6OBe3iIQBGrysnvEuVeUq5um+KYA24gFrAuwow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072002;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JdT4Pp9TGrNfRkylbHswL1MHP6GxrUYvbPhg5Io3gz4=;
+	b=Q6ZqpfUwMfS6rabIFVZOyRhnhX3H9Zce7SDnrXeNkX1mBuljs16bDMqyNg0r7B39cnkW
+	 eGuUtU81DP0Xv7iyBqt7id96Xah3CrRDWaPMYMgqx+K7hWgQ+9UNKL/XJyqHM+lwdBVYo
+	 ccrzxwVwFny05Ic3GCfuGE9MW5S00nXfu7MQ/MiHTEH4cWbN45pl5uSCZwrpXLjVmpkPb
+	 /GqKEo3S8S4argm+JK3ppjgB4MmmppCqWOKonJ7Vdj0gNuJw7kP2ygSZKD70KAykb94YZ
+	 Scj5OOvS8UIU9Nfhv0ABxJTdHpul89SixKtqAQZntbNrT/L/dZ2Gg1Uq/kks5GdxTMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xQn66m1r;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NulA0Gi3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5784F606A329
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5784F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCFB606A325;
+	Mon, 30 Nov 2026 20:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xQn66m1r
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2566E80BED;
-	Mon, 30 Nov 2026 20:51:22 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 55F2D30;
-	Mon, 30 Nov 2026 20:51:20 +0000 (UTC)
-Date: Mon, 30 Nov 2026 15:51:19 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Crystal Wood <crwood@redhat.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 06/10] tracing/osnoise: Reset cleanup
-Message-ID: <20261130155119.3a67474c@gandalf.local.home>
-In-Reply-To: <8e121bf5d3e3dc1d0afe7dcc18f6feb68fae9ee8.camel@redhat.com>
-References: <20261113064103.3041704-1-crwood@redhat.com>
-	<20261113064103.3041704-7-crwood@redhat.com>
-	<sashiko-outbox-212339@kernel.org>
-	<8e121bf5d3e3dc1d0afe7dcc18f6feb68fae9ee8.camel@redhat.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NulA0Gi3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7021F00898;
+	Mon, 30 Nov 2026 20:53:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796072002;
+	bh=JdT4Pp9TGrNfRkylbHswL1MHP6GxrUYvbPhg5Io3gz4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NulA0Gi34uL6pbD7URX8FIXjNN+kjueU4xIVqCKljPKBOpcwSUwqssz6K/t3em+eU
+	 plaY4PxDxHipIEd6c/efMy2vJ4ji0TTUl/pb/zFS60+ePwD4N+fwogFIjEXAfrtlkF
+	 JlljCSlRuEaqG8QojoFc3azMYGbbb1k1DbvuyAn/TqjRRwg+Oe/Gk7W+pUUVu5FgbZ
+	 jxFj6GEp6woeEqe8ph9xpONCPHMCKkjE91iDG5Vljnd0n09LJLGR5VG85sDUHAxpXc
+	 V2ofAiVzUmkbCucfRtUOGeoBZa1slqKao40bpBg/r7xtn8cT3XUq805V5u9lsi2yex
+	 f5DPxp+L0mJ9Q==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: David Windsor <dwindsor@gmail.com>
+Cc: peterz@infradead.org, oleg@redhat.com, x86@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, andrii@kernel.org, jolsa@kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] uprobes/x86: Recognize user ENDBR64 without kernel IBT
+Date: Tue, 01 Dec 2026 05:53:17 +0900
+Message-ID: <undine-1796071997131643212-cbb058cf60144679@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261130122035.1586780-1-dwindsor@gmail.com>
+References: <20261130122035.1586780-1-dwindsor@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,28 +58,136 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 55F2D30
-X-Stat-Signature: wj1di4tbnrxqf8afdoggzn45mrmbarg9
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/3Nn7I/i8pH+AR38w15So9PUL9ptogOfc=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=071nBFBOpVqCIIEm6DN+p557oLJz0VdHn0+aVf479SU=; b=xQn66m1rwfTagVnJ7FBDT9h1c4mKWeGKe+BKZstnZCaOLGp3zFv82IYcsQovGvtoPCTNyjSsOTroejGdkY8ET8GlddVkK7wIQuNfTTVbJBxWAhIkMDvW5RMj3QepaMJMyKSY1Q5CUhzvu8ZNiepZv8j7+264CSGlAmTZg9ty10g=
-X-HE-Tag: 1796071880-399416
-X-HE-Meta: U2FsdGVkX191p7wevjSfjlR49WMGCnhaomB6xEdGNpjDT9pVAxkasyU5Uy8wMK946scNBMa+abmaO0S8wcGaFaJTntnvD93/1Y7xgwmd3pm87HOBvKQks94L1AFISNvqsMkrFoWneZsO1KbmOaew9LhWROb3HHnLjphrLCQW4fyIAwKzyGuMleEjSRd8WDS//9b/O5tC1/jkdqQKT0IBSjrsekM+zjiGsSg1RdM9vK7WEs7XRQplcko4dAC2lniN+w+Nkb931m0nr4XdVFkwLKvCAkDThTG11hAXMQHyWaQKKLHvM8aKZBRUWI7iT80mQKljV9yZw4u8Mrui7Snw97WplzF7XIr0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, 13 Nov 2026 14:38:48 -0600
-Crystal Wood <crwood@redhat.com> wrote:
+On Mon, 30 Nov 2026 07:20:35 -0500, David Windsor <dwindsor@gmail.com> wrote:
+> When a uprobe is placed at the start of a function, the prologue has not
+> run yet and the return address is still at *regs->sp. To capture the
+> caller, the unwinder checks is_uprobe_at_func_entry(), which looks at
+> the probed instruction for a push %rbp or an endbr64.
+> 
+> The endbr64 check uses is_endbr(). On a kernel built without
+> CONFIG_X86_KERNEL_IBT that is a stub returning false, so a uprobe on a
+> function starting with endbr64 is not treated as a function entry and
+> the caller is missing from the stack trace. Most binaries start their
+> functions with endbr64 since -fcf-protection=branch is on by default.
+> 
+> Whether the user binary contains endbr64 has nothing to do with whether
+> the kernel was built with IBT. Compare the probed instruction against
+> gen_endbr() instead, and move gen_endbr() out of the HAS_KERNEL_IBT
+> block so it is available without kernel IBT. is_endbr() is unchanged.
+> 
+> Fixes: cfa7f3d2c526 ("perf,x86: avoid missing caller address in stack traces captured in uprobe")
+> Signed-off-by: David Windsor <dwindsor@gmail.com>
 
-> True, but not a new problem other than that we have a new way of
-> detecting it.  I can send a followup patch once I return (I'll be away
-> for the next three weeks).
+This looks good to me.
 
-Hi Crystal,
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-I'm removing this series from my queue and will wait for v8.
+Peter, can you pick this via tip tree?
 
-Thanks!
+Thank you,
 
--- Steve
+> ---
+>  arch/x86/include/asm/ibt.h | 39 +++++++++++++++++++++++---------------
+>  arch/x86/kernel/uprobes.c  | 11 +++++++++--
+>  2 files changed, 33 insertions(+), 17 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/ibt.h b/arch/x86/include/asm/ibt.h
+> index 5e45d6424722..c0cf481d50d5 100644
+> --- a/arch/x86/include/asm/ibt.h
+> +++ b/arch/x86/include/asm/ibt.h
+> @@ -17,6 +17,30 @@
+>   *
+>   * When all the above are satisfied, HAS_KERNEL_IBT will be 1, otherwise 0.
+>   */
+> +
+> +#ifndef __ASSEMBLER__
+> +
+> +/*
+> + * Not dependent on HAS_KERNEL_IBT: userspace can contain ENDBR64 regardless
+> + * of whether the kernel itself is built with IBT.
+> + */
+> +static __always_inline __attribute_const__ u32 gen_endbr(void)
+> +{
+> +	u32 endbr;
+> +
+> +	/*
+> +	 * Generate ENDBR64 in a way that is sure to not result in
+> +	 * an ENDBR64 instruction as immediate.
+> +	 */
+> +	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
+> +	      "not %[endbr]\n\t"
+> +	       : [endbr] "=&r" (endbr) );
+> +
+> +	return endbr;
+> +}
+> +
+> +#endif /* __ASSEMBLER__ */
+> +
+>  #if defined(CONFIG_X86_KERNEL_IBT) && !defined(__DISABLE_EXPORTS)
+>  
+>  #define HAS_KERNEL_IBT	1
+> @@ -41,21 +65,6 @@
+>  	_ASM_PTR fname "\n\t"				\
+>  	".popsection\n\t"
+>  
+> -static __always_inline __attribute_const__ u32 gen_endbr(void)
+> -{
+> -	u32 endbr;
+> -
+> -	/*
+> -	 * Generate ENDBR64 in a way that is sure to not result in
+> -	 * an ENDBR64 instruction as immediate.
+> -	 */
+> -	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
+> -	      "not %[endbr]\n\t"
+> -	       : [endbr] "=&r" (endbr) );
+> -
+> -	return endbr;
+> -}
+> -
+>  static __always_inline __attribute_const__ u32 gen_endbr_poison(void)
+>  {
+>  	/*
+> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> index fc07bcd0f462..bbb71ec44c6a 100644
+> --- a/arch/x86/kernel/uprobes.c
+> +++ b/arch/x86/kernel/uprobes.c
+> @@ -15,9 +15,11 @@
+>  #include <linux/syscalls.h>
+>  
+>  #include <linux/kdebug.h>
+> +#include <linux/unaligned.h>
+>  #include <asm/processor.h>
+>  #include <asm/insn.h>
+>  #include <asm/insn-eval.h>
+> +#include <asm/ibt.h>
+>  #include <asm/mmu_context.h>
+>  #include <asm/nops.h>
+>  
+> @@ -1928,8 +1930,13 @@ bool is_uprobe_at_func_entry(struct pt_regs *regs)
+>  	if (auprobe->insn[0] == 0x55)
+>  		return true;
+>  
+> -	/* endbr64 (64-bit only) */
+> -	if (user_64bit_mode(regs) && is_endbr((u32 *)auprobe->insn))
+> +	/*
+> +	 * endbr64 (64-bit only). Compare against gen_endbr() rather than
+> +	 * is_endbr(): the latter is a stub when CONFIG_X86_KERNEL_IBT is
+> +	 * unset, but userspace can contain ENDBR64 regardless.
+> +	 */
+> +	if (user_64bit_mode(regs) &&
+> +	    get_unaligned((u32 *)auprobe->insn) == gen_endbr())
+>  		return true;
+>  
+>  	return false;
+> -- 
+> 2.53.0
+> 
+> 
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
