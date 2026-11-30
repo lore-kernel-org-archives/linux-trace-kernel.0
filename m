@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796072002;
-	b=nlyLpJspmlDXFvtbXkEmw8pAW0DnQPhiVoM6zC7xqPE5Zt8p6aKsldZwpaWrzPBcrNs8
-	 JNFmZBv/LOvNG7//FYq0urdCiZY1VK2IGZdBRWGUardiUl1q2meE0ViLPLwAvgKbMGpKc
-	 6VfN+IHhMlmD7pZsA/bqB6iQZXcFVx+5tuG9FBEr97he9vAgTtwcHPFn8Kds/sLN9sn2A
-	 mtiuk+8L+dClBXhGmSjmcZg7V7N068DowAaUMx7XmetE4ed1083QxqJkVrecKfz7bQ7ov
-	 kJOhnUp6fgNkZZu/H6M0bM3odccvvoL5fvOPfA2iv1tePT0Jg8h+mwWsDP+7piv70rQ==
+	t=1796072926;
+	b=Y6CbA0W9iLc1JldNKqUxo+OHyyztN8+vC0haXZHXOocBxuKnM+bKfpew4j9nZW1od3WS
+	 HU5Payiak7OCpTdNP1mzAGrkqI1sg9KJiQT0Vx1oGbnApISimA6fg0HAEdyMJxv7QXXPI
+	 +O4zx67rUQoCTFJe3Xpysqh0k0Wu9saIXQIXjMXUyUkzaoti/pH8DlWDIvsdFGNx7P74x
+	 VL/+obajvivgWn4XpgIvRaL7c+Kpifk7y1uxzAf5Bwyv3W0ACfk3EcdbNpWojWXMSwUme
+	 aT0AQSC5Gw2qNjoY12v61Dx8RU0f63aPUsLE9nb3WSBFDwNNp+yI1Lf3cenqb9nM5Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072002;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JdT4Pp9TGrNfRkylbHswL1MHP6GxrUYvbPhg5Io3gz4=;
-	b=Q6ZqpfUwMfS6rabIFVZOyRhnhX3H9Zce7SDnrXeNkX1mBuljs16bDMqyNg0r7B39cnkW
-	 eGuUtU81DP0Xv7iyBqt7id96Xah3CrRDWaPMYMgqx+K7hWgQ+9UNKL/XJyqHM+lwdBVYo
-	 ccrzxwVwFny05Ic3GCfuGE9MW5S00nXfu7MQ/MiHTEH4cWbN45pl5uSCZwrpXLjVmpkPb
-	 /GqKEo3S8S4argm+JK3ppjgB4MmmppCqWOKonJ7Vdj0gNuJw7kP2ygSZKD70KAykb94YZ
-	 Scj5OOvS8UIU9Nfhv0ABxJTdHpul89SixKtqAQZntbNrT/L/dZ2Gg1Uq/kks5GdxTMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072926;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=iSaK6pRGQCSOG9W/qo4eQtSKm1iAoD3hxlrnHJrNiQM=;
+	b=BvCB5K+pxsW0225nKVfYfUa9fwIvICzR7MtOHK5KARM2GFQAuDJSrh/Zjonfd7Vzve+T
+	 WqlBsK0m7LG47+i4MJx9PYrbrduwdzjv1uD1X26DsL/sAIBuV3Ced2w6A+awOfMNRpNuQ
+	 0dbVXLHj0tp/oz79bQUpZyG8yYE7zkf8EspqtyodusuxJ4nQLNg7/jlNU7lD0yJp1RcJL
+	 3JQUsaRDmMAxI0/dwwtufzNLXZYogHnXf/8Kr65HhQyyPI+IH7ohZ6DVO3tmladzSVFuH
+	 b5skRPm5SlJqzylCbYzPDK5fxk6Z3vKcGpBwDrju+beLA1dJ6K0QeK4h2WbwSA1vrtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NulA0Gi3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=2nWQUtMZ;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCFB606A325;
-	Mon, 30 Nov 2026 20:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BEF606A31A;
+	Mon, 30 Nov 2026 21:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2BEF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NulA0Gi3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7021F00898;
-	Mon, 30 Nov 2026 20:53:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072002;
-	bh=JdT4Pp9TGrNfRkylbHswL1MHP6GxrUYvbPhg5Io3gz4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NulA0Gi34uL6pbD7URX8FIXjNN+kjueU4xIVqCKljPKBOpcwSUwqssz6K/t3em+eU
-	 plaY4PxDxHipIEd6c/efMy2vJ4ji0TTUl/pb/zFS60+ePwD4N+fwogFIjEXAfrtlkF
-	 JlljCSlRuEaqG8QojoFc3azMYGbbb1k1DbvuyAn/TqjRRwg+Oe/Gk7W+pUUVu5FgbZ
-	 jxFj6GEp6woeEqe8ph9xpONCPHMCKkjE91iDG5Vljnd0n09LJLGR5VG85sDUHAxpXc
-	 V2ofAiVzUmkbCucfRtUOGeoBZa1slqKao40bpBg/r7xtn8cT3XUq805V5u9lsi2yex
-	 f5DPxp+L0mJ9Q==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: David Windsor <dwindsor@gmail.com>
-Cc: peterz@infradead.org, oleg@redhat.com, x86@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, andrii@kernel.org, jolsa@kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] uprobes/x86: Recognize user ENDBR64 without kernel IBT
-Date: Tue, 01 Dec 2026 05:53:17 +0900
-Message-ID: <undine-1796071997131643212-cbb058cf60144679@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261130122035.1586780-1-dwindsor@gmail.com>
-References: <20261130122035.1586780-1-dwindsor@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=2nWQUtMZ
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 642351A0B50;
+	Mon, 30 Nov 2026 21:08:43 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id EEAB320015;
+	Mon, 30 Nov 2026 21:08:40 +0000 (UTC)
+Date: Mon, 30 Nov 2026 16:08:39 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Temitope obabi <obabitemitope765@gmail.com>
+Cc: mhiramat@kernel.org, mathieu.desnoyers@efficios.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, dhowells@redhat.com,
+ brauner@kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH] cachefiles: Remove unused cachefiles_prep_read
+ tracepoint
+Message-ID: <20261130160839.7a07359f@gandalf.local.home>
+In-Reply-To: <20261116154852.7765-1-obabitemitope765@gmail.com>
+References: <20261116154852.7765-1-obabitemitope765@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,136 +62,148 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: EEAB320015
+X-Stat-Signature: dgttpfs851q4duppgcorz3fjdsxwagdr
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19d0CAD0TwQXKYVj4WfhhwzHI7L4go2HiY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=iSaK6pRGQCSOG9W/qo4eQtSKm1iAoD3hxlrnHJrNiQM=; b=2nWQUtMZF+9W0NwR4ZDnr3vMLbAHebbqwOabo5SAo0Pm7jrsuCoxFexg6NApkNcdDy8xYGWtUHMvm8DxQBVI9Fzk5YJ8cJkACWB9j6NegIXO98KHxr+ETeWOMo606bc7qxJlASMYwvfsK9DGN3na1tU43NlQjxfPC+nMVvv3MLo=
+X-HE-Tag: 1796072920-297524
+X-HE-Meta: U2FsdGVkX196IuJcP5ANqcfvl9yN1bQrY2F6KvSlhPZIW7xqncfMv55DTFRLi5QQEix5vs16jCZa5CV4GReIq7MM+6ev8GObOO443ch0YO7HA4zlbUqiFkfE9LyHXHPGaL+mmOrY4fQJPIeX3KNIK9EBRNA8P0gu+Rq/2CztG9ZaWY59Ucq3ciTY0ycdhMg1nl2x501Osh48y2gciNZlEyEMPfomADY4iQkvHTSAqReDj5NkvqoKCSBJbXzUt+W1sM6BzGWN0hpQQ33IbqjOnmr0Oc5zHR0EQ/TY3qv/Uxa6sXYERIP/mK2MxyrR7LTIvt6tp9Kf62OZi6mJzqc/PkNGulSgMscZxDGcuZDNz6m8NCwWEIX6C20MXPN6uJB51uruLyLyq7A+AxmPEhsJVg==
 
-On Mon, 30 Nov 2026 07:20:35 -0500, David Windsor <dwindsor@gmail.com> wrote:
-> When a uprobe is placed at the start of a function, the prologue has not
-> run yet and the return address is still at *regs->sp. To capture the
-> caller, the unwinder checks is_uprobe_at_func_entry(), which looks at
-> the probed instruction for a push %rbp or an endbr64.
+On Mon, 16 Nov 2026 17:48:52 +0200
+Temitope obabi <obabitemitope765@gmail.com> wrote:
+
+> Nothing calls trace_cachefiles_prep_read(), so the tracepoint is
+> unused. Remove it, along with the cachefiles_prepare_read_trace enum
+> and its name table, and the entry in the BPF raw tracepoint null-args
+> table, which exist only for this tracepoint.
 > 
-> The endbr64 check uses is_endbr(). On a kernel built without
-> CONFIG_X86_KERNEL_IBT that is a stub returning false, so a uprobe on a
-> function starting with endbr64 is not treated as a function entry and
-> the caller is missing from the stack trace. Most binaries start their
-> functions with endbr64 since -fcf-protection=branch is on by default.
-> 
-> Whether the user binary contains endbr64 has nothing to do with whether
-> the kernel was built with IBT. Compare the probed instruction against
-> gen_endbr() instead, and move gen_endbr() out of the HAS_KERNEL_IBT
-> block so it is available without kernel IBT. is_endbr() is unchanged.
-> 
-> Fixes: cfa7f3d2c526 ("perf,x86: avoid missing caller address in stack traces captured in uprobe")
-> Signed-off-by: David Windsor <dwindsor@gmail.com>
+> Fixes: c990057233d1 ("cachefiles: Don't rely on backing fs storage map for most use cases")
 
-This looks good to me.
+So the above commit removed the use cases of this code?
 
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+If it's not used then it should be removed.
 
-Peter, can you pick this via tip tree?
+Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
-Thank you,
+-- Steve
 
+
+> Signed-off-by: Temitope obabi <obabitemitope765@gmail.com>
 > ---
->  arch/x86/include/asm/ibt.h | 39 +++++++++++++++++++++++---------------
->  arch/x86/kernel/uprobes.c  | 11 +++++++++--
->  2 files changed, 33 insertions(+), 17 deletions(-)
+>  include/trace/events/cachefiles.h | 64 -------------------------------
+>  kernel/bpf/btf.c                  |  1 -
+>  2 files changed, 65 deletions(-)
 > 
-> diff --git a/arch/x86/include/asm/ibt.h b/arch/x86/include/asm/ibt.h
-> index 5e45d6424722..c0cf481d50d5 100644
-> --- a/arch/x86/include/asm/ibt.h
-> +++ b/arch/x86/include/asm/ibt.h
-> @@ -17,6 +17,30 @@
->   *
->   * When all the above are satisfied, HAS_KERNEL_IBT will be 1, otherwise 0.
->   */
-> +
-> +#ifndef __ASSEMBLER__
-> +
-> +/*
-> + * Not dependent on HAS_KERNEL_IBT: userspace can contain ENDBR64 regardless
-> + * of whether the kernel itself is built with IBT.
-> + */
-> +static __always_inline __attribute_const__ u32 gen_endbr(void)
-> +{
-> +	u32 endbr;
-> +
-> +	/*
-> +	 * Generate ENDBR64 in a way that is sure to not result in
-> +	 * an ENDBR64 instruction as immediate.
-> +	 */
-> +	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
-> +	      "not %[endbr]\n\t"
-> +	       : [endbr] "=&r" (endbr) );
-> +
-> +	return endbr;
-> +}
-> +
-> +#endif /* __ASSEMBLER__ */
-> +
->  #if defined(CONFIG_X86_KERNEL_IBT) && !defined(__DISABLE_EXPORTS)
+> diff --git a/include/trace/events/cachefiles.h b/include/trace/events/cachefiles.h
+> index a19233e8ae78..8380a4156c4e 100644
+> --- a/include/trace/events/cachefiles.h
+> +++ b/include/trace/events/cachefiles.h
+> @@ -72,17 +72,6 @@ enum cachefiles_trunc_trace {
+>  	cachefiles_trunc_zap,
+>  };
 >  
->  #define HAS_KERNEL_IBT	1
-> @@ -41,21 +65,6 @@
->  	_ASM_PTR fname "\n\t"				\
->  	".popsection\n\t"
->  
-> -static __always_inline __attribute_const__ u32 gen_endbr(void)
-> -{
-> -	u32 endbr;
+> -enum cachefiles_prepare_read_trace {
+> -	cachefiles_trace_read_after_eof,
+> -	cachefiles_trace_read_found_hole,
+> -	cachefiles_trace_read_found_part,
+> -	cachefiles_trace_read_have_data,
+> -	cachefiles_trace_read_no_data,
+> -	cachefiles_trace_read_no_file,
+> -	cachefiles_trace_read_seek_error,
+> -	cachefiles_trace_read_seek_nxio,
+> -};
 > -
-> -	/*
-> -	 * Generate ENDBR64 in a way that is sure to not result in
-> -	 * an ENDBR64 instruction as immediate.
-> -	 */
-> -	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
-> -	      "not %[endbr]\n\t"
-> -	       : [endbr] "=&r" (endbr) );
+>  enum cachefiles_error_trace {
+>  	cachefiles_trace_alignment_error,
+>  	cachefiles_trace_create_nospace,
+> @@ -163,16 +152,6 @@ enum cachefiles_error_trace {
+>  	EM(cachefiles_trunc_shrink,		"SHRINK")		\
+>  	E_(cachefiles_trunc_zap,		"ZAP   ")
+>  
+> -#define cachefiles_prepare_read_traces					\
+> -	EM(cachefiles_trace_read_after_eof,	"after-eof ")		\
+> -	EM(cachefiles_trace_read_found_hole,	"found-hole")		\
+> -	EM(cachefiles_trace_read_found_part,	"found-part")		\
+> -	EM(cachefiles_trace_read_have_data,	"have-data ")		\
+> -	EM(cachefiles_trace_read_no_data,	"no-data   ")		\
+> -	EM(cachefiles_trace_read_no_file,	"no-file   ")		\
+> -	EM(cachefiles_trace_read_seek_error,	"seek-error")		\
+> -	E_(cachefiles_trace_read_seek_nxio,	"seek-enxio")
 > -
-> -	return endbr;
-> -}
+>  #define cachefiles_error_traces						\
+>  	EM(cachefiles_trace_alignment_error,	"align")		\
+>  	EM(cachefiles_trace_create_nospace,	"create-nospace")	\
+> @@ -210,7 +189,6 @@ cachefiles_obj_kill_traces;
+>  cachefiles_obj_ref_traces;
+>  cachefiles_coherency_traces;
+>  cachefiles_trunc_traces;
+> -cachefiles_prepare_read_traces;
+>  cachefiles_error_traces;
+>  
+>  /*
+> @@ -468,48 +446,6 @@ TRACE_EVENT(cachefiles_vol_coherency,
+>  		      __entry->ino)
+>  	    );
+>  
+> -TRACE_EVENT(cachefiles_prep_read,
+> -	    TP_PROTO(struct cachefiles_object *obj,
+> -		     uoff_t start,
+> -		     size_t len,
+> -		     unsigned short flags,
+> -		     enum netfs_io_source source,
+> -		     enum cachefiles_prepare_read_trace why,
+> -		     ino_t cache_inode, ino_t netfs_inode),
 > -
->  static __always_inline __attribute_const__ u32 gen_endbr_poison(void)
->  {
->  	/*
-> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-> index fc07bcd0f462..bbb71ec44c6a 100644
-> --- a/arch/x86/kernel/uprobes.c
-> +++ b/arch/x86/kernel/uprobes.c
-> @@ -15,9 +15,11 @@
->  #include <linux/syscalls.h>
->  
->  #include <linux/kdebug.h>
-> +#include <linux/unaligned.h>
->  #include <asm/processor.h>
->  #include <asm/insn.h>
->  #include <asm/insn-eval.h>
-> +#include <asm/ibt.h>
->  #include <asm/mmu_context.h>
->  #include <asm/nops.h>
->  
-> @@ -1928,8 +1930,13 @@ bool is_uprobe_at_func_entry(struct pt_regs *regs)
->  	if (auprobe->insn[0] == 0x55)
->  		return true;
->  
-> -	/* endbr64 (64-bit only) */
-> -	if (user_64bit_mode(regs) && is_endbr((u32 *)auprobe->insn))
-> +	/*
-> +	 * endbr64 (64-bit only). Compare against gen_endbr() rather than
-> +	 * is_endbr(): the latter is a stub when CONFIG_X86_KERNEL_IBT is
-> +	 * unset, but userspace can contain ENDBR64 regardless.
-> +	 */
-> +	if (user_64bit_mode(regs) &&
-> +	    get_unaligned((u32 *)auprobe->insn) == gen_endbr())
->  		return true;
->  
->  	return false;
-> -- 
-> 2.53.0
-> 
-> 
->
+> -	    TP_ARGS(obj, start, len, flags, source, why, cache_inode, netfs_inode),
+> -
+> -	    TP_STRUCT__entry(
+> -		    __field(unsigned int,		obj)
+> -		    __field(unsigned short,		flags)
+> -		    __field(enum netfs_io_source,	source)
+> -		    __field(enum cachefiles_prepare_read_trace,	why)
+> -		    __field(size_t,			len)
+> -		    __field(uoff_t,			start)
+> -		    __field(unsigned int,		netfs_inode)
+> -		    __field(unsigned int,		cache_inode)
+> -			     ),
+> -
+> -	    TP_fast_assign(
+> -		    __entry->obj	= obj ? obj->debug_id : 0;
+> -		    __entry->flags	= flags;
+> -		    __entry->source	= source;
+> -		    __entry->why	= why;
+> -		    __entry->len	= len;
+> -		    __entry->start	= start;
+> -		    __entry->netfs_inode = netfs_inode;
+> -		    __entry->cache_inode = cache_inode;
+> -			   ),
+> -
+> -	    TP_printk("o=%08x %s %s f=%02x s=%llx %zx ni=%x B=%x",
+> -		      __entry->obj,
+> -		      __print_symbolic(__entry->source, netfs_sreq_sources),
+> -		      __print_symbolic(__entry->why, cachefiles_prepare_read_traces),
+> -		      __entry->flags,
+> -		      __entry->start, __entry->len,
+> -		      __entry->netfs_inode, __entry->cache_inode)
+> -	    );
+> -
+>  TRACE_EVENT(cachefiles_read,
+>  	    TP_PROTO(struct cachefiles_object *obj,
+>  		     struct inode *backer,
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 538129ed2418..c6403edf97a4 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -7264,7 +7264,6 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+>  	{ "cachefiles_lookup", 0x1 | 0x200 },
+>  	{ "cachefiles_unlink", 0x1 },
+>  	{ "cachefiles_rename", 0x1 },
+> -	{ "cachefiles_prep_read", 0x1 },
+>  	{ "cachefiles_mark_active", 0x1 },
+>  	{ "cachefiles_mark_failed", 0x1 },
+>  	{ "cachefiles_mark_inactive", 0x1 },
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
