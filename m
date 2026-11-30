@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058025;
-	b=TOEPDVPVWiQwimKZ+Hdxdwp1NPI/TlrdnzjJV6ntyAzT1kiicqMbY0pintnDGpVXLL3x
-	 ImjLJxilqBK2rV7y6It+8Dz4I+ZZbBpDJZfDrJahyVB1KZURNsJxV4rIXJAqZomCfaDkj
-	 MZXt6A85qRjBYLh4lUG9/WESCcRXUxWjcqTJbZWpsBitDQrz6AKzf1iQJuhjzABVkOpVq
-	 RSUKt9xbMDmSpfyBE85kQNnilWf2/CMM8jUtMDRbeB/TsW/fiSl70BLJmz7pQSjJ/miq/
-	 IohsE/2HV1DF3hbiv4JLNo/jAuu+RM2bZ+ywF11ER8geIIyMApaOHQ/UdMWqUt4ly9Q==
+	t=1796058888;
+	b=qMLXjFRE2zAXinHo5ktJxg8g8eRIOgwDStjxtcOvoCUPL6mz4HRKn2EV63X3akFJW/Zv
+	 2P3rLAM76D3ajZLU9sa52Aa6WpkuUClvzLZmiwFqarPgYd9Asm1mtHTT4HeIeVa0R+c8v
+	 ZkpKk4+ugfGJDq5Jy5WRwiCMO+pT2H+0VQ/B50wYDH2/qW/RDDDCbcsxtyN8+tDrxQlPc
+	 ukI1AhvKTlLbC4cIdcv2fEisP739sWUzV2DA/uYHiOHDI0F0kcrUdhC+YdYsBocuOWz+3
+	 8pgRMT63E3P9dC43fQXAbcXtuoB6dzwUzRPkWEylYVXL+M3vhHkuroKAv+P2loozgLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058025;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=oE0K5JBIQpvCTPj9A/TV71tqHysQS88MdLN5zSx3dYU=;
-	b=utl81hbacJHGeK1tP5gZZ5hCtElIWqaGXTpDykzRpPX3L54YjviB3mK1vi+KkkgRil0o
-	 wSg+ebmfwOiJ2cjH0kxmR75fO9dp84U0AiQYHG64Q0VDincEZtfkBqaNGnYAZX7H4rGMr
-	 nxQhOEyqTY316eCy06pD0K/Nz7uMyHXCTSkrU9HBcOeQsvCvrYN6IGYqDNnCXqAdHQawX
-	 blpDdEw7cOhu7FYJUWsEYwaNPjIXMzCLhS2UxeeB0rcWnBao4Mn1Zx/XRw/RmTn5j1osv
-	 YqGImHZ6XCaF8GRBuE9OWMK08z7k0oHK2jMxasCjUvv0yhV0XrYu4MAN7Va4PeAq4xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058888;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uxpN9dN6fgEBA2lGDRfKXTz239yQHWTFrTfP8sWmr+0=;
+	b=r9P3OC2m1C+Dw5iCXTEO7kmooS03YmsJaXHoLXdlVNbneZlB9nKd9PeQnoObWdH21+c1
+	 c3NnQNcBhZs8j6z68Df/fpcC93iX+CH2mtROCTh8PKcSpAPZ2OmjT+Ra5z9AR+8Oa64k6
+	 XfvOh4L43TD7xbco5YFKUp0YGyMrVqJoNhyISgRLrnZdX5qlwP4uN9CynUTo9oH4qKD+p
+	 I/s2mtGZU7o1OxTtfsnjgWclRfulW7tNRrYnphDO4NNVj50086x2Fdi2visR8T4xxeNT5
+	 tJCmQDmNDvOQHTxvnEJ0dYTTPSld33HBzslJe12S6zJ3GvZSGf7NkBhLUIE6bkmHvWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=redhat.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v9xzDqvS;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHaPkf5X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EFFF606A31C
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:00:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EFFF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9B8606A320
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v9xzDqvS
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9215934a14cso87947656d6.0
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:00:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058023; x=1796662823; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oE0K5JBIQpvCTPj9A/TV71tqHysQS88MdLN5zSx3dYU=;
-        b=v9xzDqvSml9FVVegGmFO6k6cTD44Xz26hOV62/vPYWW3jG/yvF6r7jQhxbtQJ4ZlBw
-         9/KclVKBZlkWMr3Qh7UWrVwjHNm/kLPvyzAnFEzZkG7EoXCs/ZjU1gONwPRPHtrPGhRa
-         DDxw3ft/7YH6R5D5k0ND6nU5kiKm5tDC75rIkX+5Gj+PN2tlWznxHPRKtTpBnXNXHXFI
-         5r7dBXYj7017T2Qg+mxqOCpFvqkQivflLAL+SjLSj5S7amxXKpv78eVDu8r/zww1BzXS
-         ZxA/stwup7tGP/+JB3CFrnBcFmL742tCjFLJtjySg113IWpO3IAUEGsljyiQx/H5fb/u
-         Ik9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058023; x=1796662823;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oE0K5JBIQpvCTPj9A/TV71tqHysQS88MdLN5zSx3dYU=;
-        b=HkuCNqSx4uJGK7xffSirQnQvtviYz+z1YL3fqC2Y32IyKucAsOAIJUhf5rjMO5oolE
-         9hIeg6f6cIQk2k2yj0xmqTE1PQGs4m+IXkki9YJMTmHPw6F1NqMNyn8Okd9DotuotCGr
-         KI9rRd6weVDSMv2aiDJgo9n1X02oZmbHQJkQYBtKF82gYBZwsm3Wxo/RGRJQ+3b+PxlZ
-         CxapaxAbIzwJJ7jyC5wAHrhqGj7/fLbcFQ5WNi5YTtPFtwnKIrGcj/yBuIQYpg2fdM+w
-         9dvXfA1zvp8VeNZ2d5rLYgS0AWbz5C8lu6AcOA5FekmwBXjS9M9Eu2tv58xC6i9/IVVC
-         hVPA==
-X-Forwarded-Encrypted: i=1; AL+hErEKKGY5/6rpVfja1ioiP9xBTvMulR3C8YfWWjhTjQ5GV45leK2EYciOvm6FU7BbIPQ5ZgDw+qVADy2iiD4I5gbqTog=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91qTjzQVAEv9vSQ89fXCrmPxRyYvLd5jb1t4Wm/M080Z9Gd3Z8
-	JJCRKnCAqPyQEnU1Qu5h6+0trGMhAgjKfPqt7EcY/PHHxHSyXM6WugL9iyUPfw==
-X-Gm-Gg: AZFdTZdo9bJHHmFPHr1fLEQMq28qqxdlib4yuYCWrhaOdTU1gOPtdEB4rgDDjRhCHBt
-	C1tlkj14Ka4npzfCYF7Zbdvnl9+XJ4IeBusZnV3iqPtLV0hETjX6UlEj11TTkiFIXTWAd7srScm
-	IuYOh6Bv3HWc/PkI9M086TH7XDO+2vWhcEed9fUhDWTkDzDYO7Q5WN/PVeEbswpo+JO9Hp8daG5
-	gCcsd0Zd1QM95pbUFwxaTsZmCHmUzobBX/IqQOohSkRf8E52aFwXNlOjg72bR7ea1ct8La2waD/
-	8o9/3CpmS+SikwGLY/cqcX00tcU2Z0v734ktFuELPgovWjhqm2/8lCsaWnNQGUwwgLrQFbAwvs/
-	jEu7OENcOc9ftKUOQu7fiGZ/NWm7Aa4ZjOmdTTVKBnBr7nS/MRr18B2T/rnJ5oD6CsxBCBF84Iv
-	NSQHj9ZCIXcLgl+/9wKnU8ha5cz6fZ5gcTWdtK0I5AXhCy79oqFuL3Z8rU3TRXa+Nedp2QqYDWC
-	x4zeMbPMBPCiWed179ROl3NAeK5YBjvec5ZG1KtVeZnQJpEsZ6vm4SaVNR8DbFCR2QITWgWzxqJ
-	+O5zovASJDXNqogBg5DoYY9/Dc9AAEeoyMxwWAJUU7bSjWigj8tktBtxLrZeHsphXDBxUZ0Ekyi
-	Q
-X-Received: by 2002:ad4:4eaf:0:b0:921:1e23:3e9c with SMTP id 6a1803df08f44-92134a3730emr629046506d6.18.1796058021698;
-        Mon, 30 Nov 2026 09:00:21 -0800 (PST)
-Received: from brigit ([70.53.46.49])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134796329sm296708326d6.2.2026.11.30.09.00.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:00:20 -0800 (PST)
-Sender: John Kacur <jkacur@gmail.com>
-From: John Kacur <jkacur@redhat.com>
-To: Tomas Glozar <tglozar@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: John Kacur <jkacur@redhat.com>,
-	Luis Goncalves <lgoncalv@redhat.com>,
-	Crystal Wood <crwood@redhat.com>,
-	Costa Shulyupin <costa.shul@redhat.com>,
-	Wander Lairson Costa <wander@redhat.com>,
-	linux-trace-kernel <linux-trace-kernel@vger.kernel.org>
-Subject: Re: [RFC PATCH 00/10] rtla/timerlat: Add auto-analysis action and report spike timestamps
-Date: Mon, 30 Nov 2026 12:00:01 -0500
-Message-ID: <20261130170001.74941-1-jkacur@redhat.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127153206.134322-1-tglozar@redhat.com>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHaPkf5X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B599A1F00899
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:14:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796058887;
+	bh=uxpN9dN6fgEBA2lGDRfKXTz239yQHWTFrTfP8sWmr+0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=AHaPkf5XLZ5zCXt1ILwWfG3929MuU67TquXoYEVFN7Y0R8PhVKDGAfYm2Vby5SGD0
+	 ufvBAIH7fJEE2Dw9mjQaiiJfzZDU4UJ7SmUEivbjaTwKgy5AYwb64mQXkk7CbNFIOn
+	 YSXYvTlPotgf3PLWIyS+YyPZAiFbtVK9UfLgw9KtVm2BqTcDyYPpoOhpm+Yt4MTulz
+	 NO+lYVHfjhj1WF+Z2IvSilihd402WL2Vuae9k0kGO+OCWtss+6aRKv/LFRR1G2iL4Q
+	 cV/HPI1DoIZC4hJ6NrnXlAwnbE2HS1ECEMezujWOiBqI5YnU7JseHV2dYdXsX1Vh1Z
+	 wCnn+xDkdHRoQ==
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-93f2049ea7aso746480785a.2
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:14:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG+JwYrQGmnN/nmeVP4JCAOH7/tIGIf3cEIFHizC+0h0hbFBtX/+ZyzHJ2ErVM3t8GEQAKAD4ASUIj11nEmKxbt2qw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ep3Ha2wcHN5VDvIHhGh+UmTSX35dNRPWoAcHLH7PpxMqb2+Hw
+	9lXGgCpY387BrO7eV7Z2L5rsT0+ANcvMbnbPUs+0iL7hymJ+HbrHIBuU9WNG+qU2dQoDySCmj0b
+	cqnH1awVRsL2GLZaV0OBR+Biuk3QFMyY=
+X-Received: by 2002:a05:620a:4046:b0:949:6476:91df with SMTP id
+ af79cd13be357-949ba9b395bmr6635904885a.27.1796058886918; Mon, 30 Nov 2026
+ 09:14:46 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -105,23 +59,70 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261023011049.1164625-1-song@kernel.org> <20261023011049.1164625-8-song@kernel.org>
+ <20261023093256.20d3e300@gandalf.local.home> <CAPhsuW78w86tV3gwRWQMOdWUK7Rcc8dSsp==XypKdB5BMP6QiQ@mail.gmail.com>
+ <20261028210844.105c431f@fedora> <CAPhsuW54Tco1Y_khWHeomq_ZTxvDoHFuX77w9cqojuXCrhGKWg@mail.gmail.com>
+ <20261029134721.66bb584c@gandalf.local.home> <CAPhsuW5t2OqERqVm5LDCGDjae17LNpijqRgB3mbi8Mmv41P2RQ@mail.gmail.com>
+ <20261116103450.4575d61b@gandalf.local.home>
+In-Reply-To: <20261116103450.4575d61b@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Mon, 30 Nov 2026 09:14:34 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qtIM20F1yuFDIRYD9XdsPGotFXLkI2uYgdbQMzA-VnGlo3-8pb4B4xOi4
+Message-ID: <CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
+Subject: Re: [PATCH v2 07/16] tracepoint: Mark __do_trace_##name() notrace
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 27 Nov 2026 16:31:56 +0100, Tomas Glozar wrote:
-> This patchset adds a new action, "aa", that allows auto-analysis to be
-> used right after a spike is detected.
+Hi Steven,
 
-I went through the whole series. The aa action and the per-CPU
-timestamping look good to me. Pinning each "now ts" reader to its CPU and
-releasing the reads together with the barrier keeps the per-CPU start
-references aligned, which is what the cross-CPU spike timeline relies on.
+On Mon, Nov 16, 2026 at 7:35=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org=
+> wrote:
+>
+> On Fri, 13 Nov 2026 12:33:28 -0800
+> Song Liu <song@kernel.org> wrote:
+>
+> > Hi Steven,
+> >
+> > On Thu, Oct 29, 2026 at 10:47=E2=80=AFAM Steven Rostedt <rostedt@goodmi=
+s.org> wrote:
+> > >
+> > [...]
+> > > >
+> > > > I think this should go through the ftrace tree. It has very little =
+to do with
+> > > > BPF. We discovered the need for this change when building live patc=
+hes.
+> > > >
+> > > > Regarding ACKs, it is a bit tricky. For the code we touched in this=
+ set,
+> > > > there is actually no behavior change at all. OTOH, the real change
+> > > > happens to "inline"s that we didn't touch in this set. If such a fu=
+nction
+> > > > was left out-of-line by the compiler, it was not traceable before, =
+but is
+> > > > traceable after this set. How should we approach this? Maybe we can
+> > > > just ask ACKs from the maintainers of all the code touched here.
+> > > >
+> > >
+> > > OK, I'll just add it to Linux next around -rc2 then.
+> >
+> > I haven't seen this set in linux-next yet. I guess we would like to que=
+ue it
+> > up soon so it gets enough pre-upstream testing?
+>
+> Sorry, I've been traveling. I'm trying hard to catch up on all my patches=
+ this week.
 
-One minor, non-blocking note on patch 1: --no-aa together with
---on-threshold aa (or --on-end aa) is accepted but then does nothing,
-since timerlat_analyze() skips when no_aa is set. It might be worth
-rejecting that combination with a parse-time check in the timerlat arg
-parsers, in the same way osnoise already rejects any aa action it does
-not support.
+I just noticed that this set was not included in the for-next patchset [1].
+Did we miss this patchset?
 
-Reviewed-by: John Kacur <jkacur@redhat.com>
+Thanks,
+Song
+
+
+[1] https://lore.kernel.org/lkml/20261126162423.442922469@kernel.org/
