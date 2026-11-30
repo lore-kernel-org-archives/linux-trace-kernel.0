@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052221;
-	b=wuZhVqwGXHeLHyelPoBmJRSGnRlscjKY3Rbs2EBRMEx5R5DGf4Kt/vCx2jJAJfA8lT2J
-	 nUgMJ9DYfnQBeOo/ukALmIKleejhJZBjtk0LVk05WM/4SAM0Jw+OwLF8dgp3ePI8VIACU
-	 4W/NUVMawopsOTl0dt79VvxoAh6QCUnOAiySQIhh7yUzXern5JI/Xdc4ojWWiYvtg+5dd
-	 9hTmD6iCymz5bfSSD1RcMR3joaJaQhcMW3EMLSFpTei7dQa6w5OFczvkgSn/m7sao85Go
-	 SHU+m54OvCfNfYqzPKp7sYi2VgTtOcdG6scqF4aIA9fYGrnsY6kWg+qKABE3P0LQPjg==
+	t=1796052223;
+	b=DhXg4dMrmvOtEVk/T6VrEh9VBu6DqmpEx+a7oq4C6fyFuDzeRhTR1NAy3atxvyPcWrta
+	 AR3CZmitAW5qDj6juza9j3nGAODBSikTbNvEyB3WRxyF1MVBaReKq7HHa05oZi/ghmcZ7
+	 vx1acY19IN2r7CwMjiBhWAiQqGL034FqrXNeFl/0shEk6NSRl6bvIidwXFfz4m6PWNa80
+	 uf4/WPJKmA7T3cXryGYdad8gKlKby6mADJn4d/LafaKvRg6ztdhZSsb1IX3IvhtCZjRYI
+	 g15AnI2BseogThgOgHsR34Z2Cb5CRbistaZf5RMW4lo6xqAFbbn504rPQejRW3U95FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=JuUzZKn8upy+WN77AsxdxFc8cLGuFmkqiui8mYzAzBk=;
-	b=C39o3CHQUFyb3UfzI4cudubVNBGi1ke0+REolc4J8ENlhYvjWj8Aayhi6aSpELNyBW1x
-	 xnLipXWxE7MIEl91CMlyTk4bjuprugj5rf1tZbNVrjXk0XmGvwN7uWQt5xST5hp5cNN8X
-	 VHbuB8CJv52MtSIHtKV2wSpU2H+VTjInAPksz54bsDVhtYNzF6v4Ky5KLsGBorO3vu5X+
-	 X880mMtfyZUdCLNAFeCtFZ0B9esHO2cP78n2ssFGU+xgL6zDN7xkFWnhJLZZvWEh8UfAo
-	 P03cbepYfLqcQPjQ3B5hABqVNLFoOxkBroDMbeL54zHctP2WgtuJ2JrP4kvSe8kn+Jg==
+	bh=0FXpIDKYGUp1xIOj/pKJ+gHVVvoTNkLiawUzkoaxX2A=;
+	b=bK95QPszloUnuUXYiMBgWTuY+T7csZAfGlBHsgiFPHzsUO47GNNnC7GDt6IT2+WJNbPe
+	 CDbs1RWhGmgy2YoMEBCjNEL3djEjdosBa2kVv6gPHB5P5G2KSqEIkokFyVdLRpFbRyFGZ
+	 RkyVxeWNdfqX0BK0RrxxJ5MmoWZzwa4cFUJRqO91XjmUUVg8pDVGHl13EF8UGCI/7cWID
+	 J/wxkT5mf1l5TuMb/947UByd3uba2VxwYRrQuoDveMiUZnHJkuSQ82x0GiqnMGR8iAe3W
+	 0KI6AQ0bamvAmacOpx6vwn9PuDkaE8njMWLkU42+D659h+mzsSxRzAhCXC2Urqj6Dww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="BRSUC/Yk";
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WpXb33CK;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CA1606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96CA1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7956606A331
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:23:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7956606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BRSUC/Yk
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48fcb657f32so6300465f8f.2
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:23:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WpXb33CK
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so21813295e9.2
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:23:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796052220; x=1796657020; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796052221; x=1796657021; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JuUzZKn8upy+WN77AsxdxFc8cLGuFmkqiui8mYzAzBk=;
-        b=BRSUC/YkzpBgXOl6jrxAkgfBMO2oahig0wX1SJOIOvW75e2vtZ5Aoa3pifct9Fceyx
-         WRvGvWIwWRlJq9zMjHo3pEcyvDo/nKzDN7CZeDQmwR0Uz13+bZHt1Ojn6qnS48qn7D7C
-         vGhjC3sL9tttc1BvWqOvIuzk3TJK3gqYs8GgReouoyb+/mSjlqFgnAP05Jwo1BxnN1GS
-         VTaCIeNqjrrtbrp6qv8/gEdFoBEroNlPTpU4e0zaUC2gULn8cNcFNCGggY2VUhznmiIv
-         R6l2QHyWh2fJGnn0PW4F/OmzGEyvFFWPsM7Wg+H9phFrch1yoKGAdik3XICdxIC8KRpl
-         HwAA==
+        bh=0FXpIDKYGUp1xIOj/pKJ+gHVVvoTNkLiawUzkoaxX2A=;
+        b=WpXb33CKAnXA0YmHj1LbKD7b5/Ea57WOPBdGWyXx1HlpzMRuHtzEIOkYtHggW0g6u4
+         Cu3iAAk8fX5MEaAOSaOjtAZb4CdHhpFX2cemlMpJzYaKgXi/TakeOEtl6AhqlR6QVcKw
+         HvcsnU3oe6aM0h9kbmsf9NTE9uX4eVWjzUjftOYWj43LLBURg4DSK7PVHTabsScKnysg
+         ljpKuzFamoKdMVqC99C2kuacwcuAOVeL3v3Jzuqtqo1KKlg+auiI/Xp77+Ln2p9ejnp1
+         DZEBpDiEkX91cYMqzd7T5Nn5zMtNuSks1vFqdyFcC+s78mpE9nRnzVs6kAtPQzjpkWVr
+         O/bQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052220; x=1796657020;
+        d=1e100.net; s=20260707; t=1796052221; x=1796657021;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JuUzZKn8upy+WN77AsxdxFc8cLGuFmkqiui8mYzAzBk=;
-        b=HCiI9ZDNnam2wuIdwpSBhGuOymxUL9b37epBx+SedMpzR3U6qx92lVPqB67zmnyP6E
-         AAs4mQkJkMlpfmcEJolReTTmbAb/x2Bg3lIAuOV4Y96yaQH9OHxfVMuHsFLIGshyMNWj
-         jhda3EdUMY7sT80dPTxa33+AITjZbbguqYKzlFO6DOV4jSNZXgKn0658kfFhk5SoeINk
-         uV7HsjjQxvS54E4eyrpMUVz6rh6a/LupIjiX0P5Skb+ZIGG63jrfyuUSQaMT2qdni/l8
-         XcioPmsCWGcqSA6mRlmomkzkCXKwixam2kQoqzZF1sBM1Y2zMlavnALRMrN+MwOJLMbx
-         F9HQ==
-X-Forwarded-Encrypted: i=1; AL+hErEG2wfG0WEGtEaB6ztavoFaVoZfIxI3RTovThC1+061Qpm9nPteuiKh9lP7tJ4v3bWjWq5JWw86sYHnd244QKSqzIY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sBXiyjChhJppx7BpkzubCx2QGN9gjPzIfhbGLXW0OyxgsLNjL
-	kI3rcHiOIley9SNQQlpGhc4DN6OVo9v+QI8us54NzIV4P8sGHzQm+PYlQRoUIFqrKYqAy4n4dkj
-	br8kYh6IlhQZdQ/VvsxcPfA==
-X-Received: from wmbz25.prod.google.com ([2002:a05:600c:c099:b0:4a1:e676:5ad4])
+        bh=0FXpIDKYGUp1xIOj/pKJ+gHVVvoTNkLiawUzkoaxX2A=;
+        b=VRoMRb7LSriyZFfHTWfuqZOxFZ3lnzIgPH31UDNSvjKHWPs07cOxuCNNqrSfi6TKtl
+         FzeMr0gsmt/p0mFr6uZhO+sQVf9gnZqU3s9kAx/3YyE3a8twtqbjfp2tPVoEOHgnHiai
+         UJZSH63qD/z3f8/JkTiUMK4XY3YLu5mYWvfsI/22iP9GUd9YChqu3jmwdypRQpJZrSHo
+         SRdb/+GHvNkEbVLG8AyQlbSS7TDOj+L1ZGqtySpmAVhi2AQLS3Bh2a1AGHQ42L5f84e8
+         GFluFU632LHoUhkA6AHAi33Duw4DGLYd5M9S7rAwcoV3JMaa5bWh7s6QZOB0UGMgIuR0
+         b7Fg==
+X-Forwarded-Encrypted: i=1; AL+hErENqKSg9QKxWHKp+ocXCYRL68usY2iuyCmWtp9x01OkhMbfStxqEli16x6Ok/efDDdKQp2fJF/UVNyOavr8SRPRvzo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3FrkJON3H0vmDQdWAS7wdFt7/IHmSM8uPNphWQe/FpMHPru1Q
+	yQFRPhU7u6dD37LVjd6MNASdR2MZP6hBQ548LLrM/Cb5c7feWepKu8e5nlSaVL+lhs/4lZGNJOf
+	aFJCjztrC1LBXFN/aGTCZvw==
+X-Received: from wmg25.prod.google.com ([2002:a05:600c:22d9:b0:4b6:4096:72ad])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3508:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bb88826921mr686136025e9.5.1796052219860;
- Mon, 30 Nov 2026 07:23:39 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:23:34 +0000
+ 2002:a05:600c:a08e:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bb887c3afamr722564415e9.3.1796052220856;
+ Mon, 30 Nov 2026 07:23:40 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:23:35 +0000
 In-Reply-To: <20261130152335.2304881-1-vdonnefort@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130152335.2304881-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130152335.2304881-2-vdonnefort@google.com>
-Subject: [PATCH v1 1/2] ring-buffer: Use irqsave for the reader lock in ring_buffer_poll_remote
+Message-ID: <20261130152335.2304881-3-vdonnefort@google.com>
+Subject: [PATCH v1 2/2] ring-buffer: Avoid reader_lock deadlock during panic
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -91,60 +91,40 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	Sashiko <sashiko-bot@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-Calling rb_wakeups with the reader lock held but interrupts enabled can
-lead to a deadlock: the irq_work might run on the same CPU, but will
-block when acquiring that very same reader spinlock.
+Although reader_lock is taken with IRQs disabled, panic shutdown can
+stop CPUs with NMIs (most likely if the first attempt with maskable
+interrupts failed). Those NMIs may stop a CPU while it holds the
+reader_lock. Use trylock when panic_on_this_cpu() just like in_nmi().
 
-First, rb_wakeups does not even need to be called under the reader lock.
-Move the function outside of the reader lock scope.
-
-Second, the reader lock must be acquired with IRQs disabled anyway. Use
-the irqsave variant of the spinlock.
-
-Fixes: 2e67fabd8b77 ("ring-buffer: Introduce ring-buffer remotes")
+Fixes: 289a5a25c5d0 ("ring-buffer: Give NMIs a chance to lock the reader_lock")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260602171146.2238998-1-vdonnefort%40google.com # patch 8
+Closes: https://lore.kernel.org/linux-trace-kernel/20260924151509.23AEE1F000FF@smtp.kernel.org/
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- kernel/trace/ring_buffer.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ kernel/trace/ring_buffer.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index a5a0adc934fa..9a268361762a 100644
+index 9a268361762a..59ea54990d93 100644
 --- a/kernel/trace/ring_buffer.c
 +++ b/kernel/trace/ring_buffer.c
-@@ -6928,14 +6928,19 @@ int ring_buffer_poll_remote(struct trace_buffer *buffer, int cpu)
- 	struct ring_buffer_per_cpu *cpu_buffer;
+@@ -22,6 +22,7 @@
+ #include <linux/kthread.h>	/* for self test */
+ #include <linux/module.h>
+ #include <linux/percpu.h>
++#include <linux/panic.h>
+ #include <linux/mutex.h>
+ #include <linux/delay.h>
+ #include <linux/slab.h>
+@@ -6323,7 +6324,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_iter_peek);
  
- 	if (cpu != RING_BUFFER_ALL_CPUS) {
-+		bool wakeup;
-+
- 		if (!cpumask_test_cpu(cpu, buffer->cpumask))
- 			return -EINVAL;
- 
- 		cpu_buffer = buffer->buffers[cpu];
- 
--		guard(raw_spinlock)(&cpu_buffer->reader_lock);
--		rb_read_remote_meta_page(cpu_buffer);
--		if (rb_num_of_entries(cpu_buffer))
-+		scoped_guard(raw_spinlock_irqsave, &cpu_buffer->reader_lock) {
-+			rb_read_remote_meta_page(cpu_buffer);
-+			wakeup = rb_num_of_entries(cpu_buffer);
-+		}
-+
-+		if (wakeup)
- 			rb_wakeups(buffer, cpu_buffer);
- 
- 		return 0;
-@@ -6950,7 +6955,7 @@ int ring_buffer_poll_remote(struct trace_buffer *buffer, int cpu)
- 	for_each_buffer_cpu(buffer, cpu) {
- 		cpu_buffer = buffer->buffers[cpu];
- 
--		guard(raw_spinlock)(&cpu_buffer->reader_lock);
-+		guard(raw_spinlock_irqsave)(&cpu_buffer->reader_lock);
- 		rb_read_remote_meta_page(cpu_buffer);
+ static inline bool rb_reader_lock(struct ring_buffer_per_cpu *cpu_buffer)
+ {
+-	if (likely(!in_nmi())) {
++	if (likely(!in_nmi() && !panic_on_this_cpu())) {
+ 		raw_spin_lock(&cpu_buffer->reader_lock);
+ 		return true;
  	}
- 
 -- 
 2.56.1.839.g22a8290db9-goog
 
