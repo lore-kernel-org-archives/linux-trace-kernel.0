@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057389;
-	b=DI3wNdVTc0rGIXjXtwrzLOERCHoUhWmYRIr+Z42ykpLkV7V4kpPuPbqW9OuC4Ak+wXRY
-	 wkuPapHbdTWpQuTYrI4dIydf1z4FPTuAvMf/3khE9gfLA2KILf3SN1/PfmIrJp2qz7iiN
-	 RnhKGOagqawksyCZj89WpMuzO/AY3fSkkpiRLEbe01xy8xkTYFlY7OnRCRyI14vQulKTE
-	 O2njZCgIcHea548olVJijmsV5IpqRfSeWqjbhLIvZdZ+ZWjQIU3FOe9FRxC6vXiin6gJ4
-	 5K5Eb57ZOfrPR9SoEUo1i3JmiKTaPneNHdPWrDhxLGFiAEeeHCG8t8Pe3wa2tnnupDA==
+	t=1796058025;
+	b=TOEPDVPVWiQwimKZ+Hdxdwp1NPI/TlrdnzjJV6ntyAzT1kiicqMbY0pintnDGpVXLL3x
+	 ImjLJxilqBK2rV7y6It+8Dz4I+ZZbBpDJZfDrJahyVB1KZURNsJxV4rIXJAqZomCfaDkj
+	 MZXt6A85qRjBYLh4lUG9/WESCcRXUxWjcqTJbZWpsBitDQrz6AKzf1iQJuhjzABVkOpVq
+	 RSUKt9xbMDmSpfyBE85kQNnilWf2/CMM8jUtMDRbeB/TsW/fiSl70BLJmz7pQSjJ/miq/
+	 IohsE/2HV1DF3hbiv4JLNo/jAuu+RM2bZ+ywF11ER8geIIyMApaOHQ/UdMWqUt4ly9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057389;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=;
-	b=01KXrgEDTkBA9/iuUAFp5d9I37tXHJ3qPLovhj9yfhdkdBSWC+MztFeT7fdleo8QzngN
-	 MwtPTIjiAoVTg5gMsHRP/vcqzbrA6jjbntzgP0lt5XwYSj5kHyywUPUyHKyo/LldSYScC
-	 8WawKcFH0VEFOjmYQFMX8J+2CN1owe+5x8GTPnebh0+l3tGRpqqpaudVSuQwZPEjlRzsh
-	 Vvh4Bsp8/9UBzAXqESQb9khuk+8tOyq7liiFN1X8Mh/I1VRcck2djM0wy9LhX2HeTdSvj
-	 flDzzNAYrpYwJ38mtAjL6Aoqyf8NJDtIgVeGK2Hla+DHRw4ctScqIOhf2HJdu4GG7GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=oE0K5JBIQpvCTPj9A/TV71tqHysQS88MdLN5zSx3dYU=;
+	b=utl81hbacJHGeK1tP5gZZ5hCtElIWqaGXTpDykzRpPX3L54YjviB3mK1vi+KkkgRil0o
+	 wSg+ebmfwOiJ2cjH0kxmR75fO9dp84U0AiQYHG64Q0VDincEZtfkBqaNGnYAZX7H4rGMr
+	 nxQhOEyqTY316eCy06pD0K/Nz7uMyHXCTSkrU9HBcOeQsvCvrYN6IGYqDNnCXqAdHQawX
+	 blpDdEw7cOhu7FYJUWsEYwaNPjIXMzCLhS2UxeeB0rcWnBao4Mn1Zx/XRw/RmTn5j1osv
+	 YqGImHZ6XCaF8GRBuE9OWMK08z7k0oHK2jMxasCjUvv0yhV0XrYu4MAN7Va4PeAq4xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=redhat.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v9xzDqvS;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337DB606A325;
-	Mon, 30 Nov 2026 16:49:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337DB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EFFF606A31C
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:00:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EFFF606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E8B6DC0B51;
-	Mon, 30 Nov 2026 16:49:40 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id EE1B98000E;
-	Mon, 30 Nov 2026 16:49:38 +0000 (UTC)
-Date: Mon, 30 Nov 2026 11:49:37 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Wenwu Hou <hwenwur@gmail.com>
-Cc: Frederic Weisbecker <frederic@kernel.org>, mhiramat@kernel.org,
- mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/hwlat: Bind the sampler kthread instead of
- setting its affinity
-Message-ID: <20261130114937.3e19c325@gandalf.local.home>
-In-Reply-To: <awzbcmIfEDN9843p@gmail.com>
-References: <20261125084600.2306377-1-hwenwur@gmail.com>
-	<awbklFE66PIMKFop@localhost.localdomain>
-	<20261125103822.2129a7ec@gandalf.local.home>
-	<awcLwio_qyE3d1bL@localhost.localdomain>
-	<awf4-hjPFkBxPUev@gmail.com>
-	<20261127110037.6ab35dae@gandalf.local.home>
-	<awzbcmIfEDN9843p@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v9xzDqvS
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9215934a14cso87947656d6.0
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:00:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796058023; x=1796662823; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oE0K5JBIQpvCTPj9A/TV71tqHysQS88MdLN5zSx3dYU=;
+        b=v9xzDqvSml9FVVegGmFO6k6cTD44Xz26hOV62/vPYWW3jG/yvF6r7jQhxbtQJ4ZlBw
+         9/KclVKBZlkWMr3Qh7UWrVwjHNm/kLPvyzAnFEzZkG7EoXCs/ZjU1gONwPRPHtrPGhRa
+         DDxw3ft/7YH6R5D5k0ND6nU5kiKm5tDC75rIkX+5Gj+PN2tlWznxHPRKtTpBnXNXHXFI
+         5r7dBXYj7017T2Qg+mxqOCpFvqkQivflLAL+SjLSj5S7amxXKpv78eVDu8r/zww1BzXS
+         ZxA/stwup7tGP/+JB3CFrnBcFmL742tCjFLJtjySg113IWpO3IAUEGsljyiQx/H5fb/u
+         Ik9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796058023; x=1796662823;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oE0K5JBIQpvCTPj9A/TV71tqHysQS88MdLN5zSx3dYU=;
+        b=HkuCNqSx4uJGK7xffSirQnQvtviYz+z1YL3fqC2Y32IyKucAsOAIJUhf5rjMO5oolE
+         9hIeg6f6cIQk2k2yj0xmqTE1PQGs4m+IXkki9YJMTmHPw6F1NqMNyn8Okd9DotuotCGr
+         KI9rRd6weVDSMv2aiDJgo9n1X02oZmbHQJkQYBtKF82gYBZwsm3Wxo/RGRJQ+3b+PxlZ
+         CxapaxAbIzwJJ7jyC5wAHrhqGj7/fLbcFQ5WNi5YTtPFtwnKIrGcj/yBuIQYpg2fdM+w
+         9dvXfA1zvp8VeNZ2d5rLYgS0AWbz5C8lu6AcOA5FekmwBXjS9M9Eu2tv58xC6i9/IVVC
+         hVPA==
+X-Forwarded-Encrypted: i=1; AL+hErEKKGY5/6rpVfja1ioiP9xBTvMulR3C8YfWWjhTjQ5GV45leK2EYciOvm6FU7BbIPQ5ZgDw+qVADy2iiD4I5gbqTog=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91qTjzQVAEv9vSQ89fXCrmPxRyYvLd5jb1t4Wm/M080Z9Gd3Z8
+	JJCRKnCAqPyQEnU1Qu5h6+0trGMhAgjKfPqt7EcY/PHHxHSyXM6WugL9iyUPfw==
+X-Gm-Gg: AZFdTZdo9bJHHmFPHr1fLEQMq28qqxdlib4yuYCWrhaOdTU1gOPtdEB4rgDDjRhCHBt
+	C1tlkj14Ka4npzfCYF7Zbdvnl9+XJ4IeBusZnV3iqPtLV0hETjX6UlEj11TTkiFIXTWAd7srScm
+	IuYOh6Bv3HWc/PkI9M086TH7XDO+2vWhcEed9fUhDWTkDzDYO7Q5WN/PVeEbswpo+JO9Hp8daG5
+	gCcsd0Zd1QM95pbUFwxaTsZmCHmUzobBX/IqQOohSkRf8E52aFwXNlOjg72bR7ea1ct8La2waD/
+	8o9/3CpmS+SikwGLY/cqcX00tcU2Z0v734ktFuELPgovWjhqm2/8lCsaWnNQGUwwgLrQFbAwvs/
+	jEu7OENcOc9ftKUOQu7fiGZ/NWm7Aa4ZjOmdTTVKBnBr7nS/MRr18B2T/rnJ5oD6CsxBCBF84Iv
+	NSQHj9ZCIXcLgl+/9wKnU8ha5cz6fZ5gcTWdtK0I5AXhCy79oqFuL3Z8rU3TRXa+Nedp2QqYDWC
+	x4zeMbPMBPCiWed179ROl3NAeK5YBjvec5ZG1KtVeZnQJpEsZ6vm4SaVNR8DbFCR2QITWgWzxqJ
+	+O5zovASJDXNqogBg5DoYY9/Dc9AAEeoyMxwWAJUU7bSjWigj8tktBtxLrZeHsphXDBxUZ0Ekyi
+	Q
+X-Received: by 2002:ad4:4eaf:0:b0:921:1e23:3e9c with SMTP id 6a1803df08f44-92134a3730emr629046506d6.18.1796058021698;
+        Mon, 30 Nov 2026 09:00:21 -0800 (PST)
+Received: from brigit ([70.53.46.49])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134796329sm296708326d6.2.2026.11.30.09.00.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:00:20 -0800 (PST)
+Sender: John Kacur <jkacur@gmail.com>
+From: John Kacur <jkacur@redhat.com>
+To: Tomas Glozar <tglozar@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: John Kacur <jkacur@redhat.com>,
+	Luis Goncalves <lgoncalv@redhat.com>,
+	Crystal Wood <crwood@redhat.com>,
+	Costa Shulyupin <costa.shul@redhat.com>,
+	Wander Lairson Costa <wander@redhat.com>,
+	linux-trace-kernel <linux-trace-kernel@vger.kernel.org>
+Subject: Re: [RFC PATCH 00/10] rtla/timerlat: Add auto-analysis action and report spike timestamps
+Date: Mon, 30 Nov 2026 12:00:01 -0500
+Message-ID: <20261130170001.74941-1-jkacur@redhat.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127153206.134322-1-tglozar@redhat.com>
+References: 
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -67,39 +105,23 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: tetmsu6fp8bkpi7bc99q13j6h3nmj51s
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: EE1B98000E
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+lPMonyAJenk1RPbEDk8d+217+OaUnqWI=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=; b=Wn65deuTjnHI3/DUa3Q/spN/rE3D/fBpdg/Jk3bJc1R1gKaRdZ5jth/pIGZ/hFKs9Hai52jII2S3/iOMiYTxO30B1hhEvNaJX72g8R5+GPUel4cYTUkKlXyt7v6ZY57NL4JccoisbQQEMiJK4lBg083rwK7vw6JC3eqLBUMKjgI=
-X-HE-Tag: 1796057378-572896
-X-HE-Meta: U2FsdGVkX1+jmhicKPGaorgR1ik+A0+6rFwQj6cIWrhmIDu46EOo3BsKUENj0bAP2JlEEMbIhNbx5yY6cksI5fsFR4wdzOtDIZt5u0XMf7KEI/jb746Wa4AZmM1bilOvQAuVYevNb1r0kbTCEmgjX8OxVhHJjE2N9lT3N5TaUfG3zwU8f945a+QV3fUnjtxalHtvRCxXHYZ3vZXebclChVPTi6te343w/F4lsmc0rrwDu8SGJ2pGF58DlbVyNDQt/UJ1TZSi7MKHvwucqZoEMYZaFs8QR6USHO+w+4jQFUyqeHh/6EyX1KeKrhQ2nTlXMoyzkaGuKgqLpaXxVLtYsRynLKOFxTIo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 10:12:02 +0800
-Wenwu Hou <hwenwur@gmail.com> wrote:
+On Fri, 27 Nov 2026 16:31:56 +0100, Tomas Glozar wrote:
+> This patchset adds a new action, "aa", that allows auto-analysis to be
+> used right after a spike is detected.
 
-> On Fri, Nov 27, 2026 at 11:00:37AM -0500, Steven Rostedt wrote:
-> > On Thu, 26 Nov 2026 17:16:42 +0800
-> > Wenwu Hou <hwenwur@gmail.com> wrote:
-> >   
-> > > > 
-> > > > Right, the affinity should only be changed by the kernel if tracing_cpumask is
-> > > > written. Otherwise it doesn't seem to make sense to let the user play with the
-> > > > affinity.    
-> > > 
-> > > I agree. Perhaps v1 is better.  
-> > 
-> > A version of it. It needs to remove and prevent user space from modifying
-> > the tasks affinity.  
-> 
-> v1 already leaves PF_NO_SETAFFINITY set for hwlatd via
-> kthread_bind_mask(), which prevents userspace from changing the task's
-> affinity. Is there anything else you would like removed or changed?
-> 
+I went through the whole series. The aa action and the per-CPU
+timestamping look good to me. Pinning each "now ts" reader to its CPU and
+releasing the reads together with the barrier keeps the per-CPU start
+references aligned, which is what the cross-CPU spike timeline relies on.
 
-Yes, remove the code that Sashiko mentioned is useless with this change.
+One minor, non-blocking note on patch 1: --no-aa together with
+--on-threshold aa (or --on-end aa) is accepted but then does nothing,
+since timerlat_analyze() skips when no_aa is set. It might be worth
+rejecting that combination with a parse-time check in the timerlat arg
+parsers, in the same way osnoise already rejects any aa action it does
+not support.
 
--- Steve
+Reviewed-by: John Kacur <jkacur@redhat.com>
