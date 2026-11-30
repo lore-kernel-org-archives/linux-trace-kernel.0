@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071521;
-	b=nNKE0qOQcsMiBgQGJjWJhFTn+IPmUAZMQ8ZjuExPTRGxcY8lOCXCDdinIc5q5QflEA20
-	 iMp2qdgrzfnEishYzYCUxUaZdLtSZ7bIh+46NYLwEYcTdZ4bg1F1HG2Q1GI141JLHqqra
-	 yIdcHIeUUXVGTKDkfaBlpG0y+3UA0Xxs8UGub/lBgomZY+3j8ZDIbKpIc83+Orv3rZI8o
-	 lphSBqXjRIHTwSxJbauBNtnGJ9WHMyMIuPkcQaxbIUUbRBq9lJg7fMkBnlSLRiMqWl4aa
-	 NYAvpgd4atM6rFbSUf82ZI8nOpwXgZd2/MifgGRQvnBl7X/5zmE0f1riAWg5v+Iy2HQ==
+	t=1796071884;
+	b=iuYcfWtaqW3Yq3O1E1HNym5qfImS+vrVhlIfBSMPPzIu7CDVv0J11UHF2gHK6Yo2lTWG
+	 FbFZ4gl96z6man8a/9PkVgllg9hUP+TlLqQ+GajNpHWM20+ur+a04FPOgnYCrmVQj2QZJ
+	 7tcI+9qhiOibuMTvo1vtANdhgBhQVI01rtWurwuTM/7u/fkwU2YjubU6Po5obgH2437lr
+	 QJuHQl0pztpH34vtlJbVVWM2pbdUYF28iyfuXm9v17wRxoPA3lY2aeD+9HV0FqlF4gZOE
+	 SzjYAEPKMSNR2o/nNs1cK2h9Y++I3zgoltD2+16hRW1MM2rDFOSeHNy1Y9QZWuMFq8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071521;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SjJQSQAFaFyFU1ZTeS8h/UkhhZsPBNtV+9f1H1yOZOQ=;
-	b=U6kZm6HYHXq3z4Z4MHP71Kd3y/q165MBLVWt4qOfHuJ0cWjYOxcEznX9gN7X2ZOtNrSD
-	 5B0pPbPGyN6oGlSMgKcoWm1vjdmG7Gs5QlF2w1VFERx9WydgUQ2ugeqgNiKM+HCunRLi4
-	 V4ORkoTP+m+P65zvP+ffFtnYhHfUYbiy2tg7927qmE4feVhS4cjqnC3tQu+v8I1rYGqSd
-	 J30H5ABcEZgJBskIZCnvY5OsXfTY7oUEFTgG1tKSs6ke4skhkn+luB6RqCJ5ExgDvC2Z1
-	 Dkr7PjDYwv8eaU3Q3HHmfhzbG7WRweHg29raU7VYyv1v/v58OxTfDYLX+0yam6PKVNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071884;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=071nBFBOpVqCIIEm6DN+p557oLJz0VdHn0+aVf479SU=;
+	b=yg8cxvPvn9wKfVo8C0wS3Jmbz/2IxLLWe716muhM28KSmNmzMUU40VO/gpqQOBy5kWTd
+	 /ADd4XNz8+aoZ4/pn8+fNs7Q9XwLuY9YpO/9d0hp5aQfVpB7iO3J/t8q49UycyS9cwlt+
+	 vXnoZFT/4WvUGKeMQHK3+ZfOTkgKF6hdhxPKlapQekFHeBQkiQEHQeloq6ScCTNi+uDuV
+	 i5IvqHK4jhGtlzIqvoOQkyMdMdhzXaYaiG8RPfRASQNR6Fvkeb+1dJrrEonMfdkgpz/E6
+	 A4urp27qXkZ8vI+EXolAKF6VuQ5lO6OBe3iIQBGrysnvEuVeUq5um+KYA24gFrAuwow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHNOwcOv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xQn66m1r;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 930D4606A327;
-	Mon, 30 Nov 2026 20:45:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5784F606A329
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5784F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHNOwcOv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2B61F00896;
-	Mon, 30 Nov 2026 20:45:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796071521;
-	bh=SjJQSQAFaFyFU1ZTeS8h/UkhhZsPBNtV+9f1H1yOZOQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EHNOwcOvX1DQe0EMKrhxTFNkZAakoblx14OllG7XzuwUdGGCDLkL+KSluOJRHcZFc
-	 L6MvsTK+VtT2u09xRAR21MIwLgCKt2QL37LDKQtDn/wu9ECKDmwutATcu68g67Mkl5
-	 GCuW30t353MI50J8SLn7Nkivh64cD0mV5IBPuW1W+yaweDaosG/pRPT5BaAmHyTvaZ
-	 HubU2oSRxAWi0F5UKC3TXICx3uGC355eE0F6GVBMMCFC6BiFHixdvbUMA1wJb81015
-	 OBeKcgwNxpG4BDUk8XCP1XHqs0q+S6Th9Cz0VbkNADZpwaIZqoAeGoNPaOv+W2lUf9
-	 qT2yS3HINtlJw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, Linux Trace Kernel <linux-trace-kernel@vger.kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Subject: Re: [PATCH v7] tracing: Do not bother getting user space stacktraces for kernel threads
-Date: Tue, 01 Dec 2026 05:45:18 +0900
-Message-ID: <undine-1796071518414984404-768b099601b70498@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261130145215.347d42c0@gandalf.local.home>
-References: <20261130145215.347d42c0@gandalf.local.home>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xQn66m1r
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2566E80BED;
+	Mon, 30 Nov 2026 20:51:22 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 55F2D30;
+	Mon, 30 Nov 2026 20:51:20 +0000 (UTC)
+Date: Mon, 30 Nov 2026 15:51:19 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Crystal Wood <crwood@redhat.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 06/10] tracing/osnoise: Reset cleanup
+Message-ID: <20261130155119.3a67474c@gandalf.local.home>
+In-Reply-To: <8e121bf5d3e3dc1d0afe7dcc18f6feb68fae9ee8.camel@redhat.com>
+References: <20261113064103.3041704-1-crwood@redhat.com>
+	<20261113064103.3041704-7-crwood@redhat.com>
+	<sashiko-outbox-212339@kernel.org>
+	<8e121bf5d3e3dc1d0afe7dcc18f6feb68fae9ee8.camel@redhat.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,56 +61,28 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 55F2D30
+X-Stat-Signature: wj1di4tbnrxqf8afdoggzn45mrmbarg9
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/3Nn7I/i8pH+AR38w15So9PUL9ptogOfc=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=071nBFBOpVqCIIEm6DN+p557oLJz0VdHn0+aVf479SU=; b=xQn66m1rwfTagVnJ7FBDT9h1c4mKWeGKe+BKZstnZCaOLGp3zFv82IYcsQovGvtoPCTNyjSsOTroejGdkY8ET8GlddVkK7wIQuNfTTVbJBxWAhIkMDvW5RMj3QepaMJMyKSY1Q5CUhzvu8ZNiepZv8j7+264CSGlAmTZg9ty10g=
+X-HE-Tag: 1796071880-399416
+X-HE-Meta: U2FsdGVkX191p7wevjSfjlR49WMGCnhaomB6xEdGNpjDT9pVAxkasyU5Uy8wMK946scNBMa+abmaO0S8wcGaFaJTntnvD93/1Y7xgwmd3pm87HOBvKQks94L1AFISNvqsMkrFoWneZsO1KbmOaew9LhWROb3HHnLjphrLCQW4fyIAwKzyGuMleEjSRd8WDS//9b/O5tC1/jkdqQKT0IBSjrsekM+zjiGsSg1RdM9vK7WEs7XRQplcko4dAC2lniN+w+Nkb931m0nr4XdVFkwLKvCAkDThTG11hAXMQHyWaQKKLHvM8aKZBRUWI7iT80mQKljV9yZw4u8Mrui7Snw97WplzF7XIr0
 
-On Mon, 30 Nov 2026 14:52:36 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> From: Steven Rostedt <rostedt@goodmis.org>
->
-> If a user space stacktrace is requested when running a kernel thread, just
-> return, as there's no point trying to get the user space stacktrace as
-> there is no user space.
->
-> Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+On Fri, 13 Nov 2026 14:38:48 -0600
+Crystal Wood <crwood@redhat.com> wrote:
 
-Looks good to me.
+> True, but not a new problem other than that we have a new way of
+> detecting it.  I can send a followup patch once I return (I'll be away
+> for the next three weeks).
 
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Hi Crystal,
 
-Thanks,
+I'm removing this series from my queue and will wait for v8.
 
-> ---
-> Changes from v6: https://patch.msgid.link/20250828180356.546256287@kernel.org
->
-> - Make a separate patch from the user stack trace series. This patch stands
->   on its own.
->
-> - Use the new "is_user_task()" helper function instead of open coding what
->   makes a task a kernel thread.
->
->  kernel/trace/trace.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index 926a2eb247df..181b565786a9 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -2280,6 +2280,10 @@ ftrace_trace_userstack(struct trace_array *tr,
->  	if (!(tr->trace_flags & TRACE_ITER(USERSTACKTRACE)))
->  		return;
->  
-> +	/* No point doing user space stacktraces on kernel threads */
-> +	if (!is_user_task(current))
-> +		return;
-> +
->  	/*
->  	 * NMIs can not handle page faults, even with fix ups.
->  	 * The save user stack can (and often does) fault.
-> -- 
-> 2.53.0
->
->
->
+Thanks!
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+-- Steve
