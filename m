@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054659;
-	b=WXXLLFHVAp0KyKH0DSMpYidPPAyRPmBAoIBvX2Ldc2HhbbbR+vcZa4OK+JfpQ7M9QR6L
-	 Gh+pFFbDKFhhypIvIgUUm7L02Rw8ziVlq4cDpB14dhAFKeLSBmPgZP80lukzWgha/YxTx
-	 7BqR3pqfTtmgMrnOh2A2u0R4UpqU/A+lawZgh1q8oPt7FjaqFc9yg1yalZZJf7XRSS6Hl
-	 7wKhAmb2nJEPFnkzHVXlR9E+2+u1XHlripWHAEQBgU4cWKQW1vJXmx2kvqf94PlWDaab9
-	 REWAwXr6DuQ16t9d1/DDZGUQsWDvgFg6PVM2nSw47xu4Skjl3/effBO9eLH8h2xfflQ==
+	t=1796055751;
+	b=SoPo60GoYo5fSayLX+tiTfqjvkE7Cgd59/R9qjkO82xQ0CP35PjMTCdshPgnGfURnW0K
+	 R80Hd47bDUOqMzGocI7p4cufjT+2gMo334e8hx0h9OK+xrA/DxcxlAUu/J8F9vRnQmknI
+	 MMgPPn8VwOKCSGEljK/6Jt6eSR5ysfr7GUpxh3cFH+lm1dTRfuEMyFX1UBU2Y6K5hmwGb
+	 APnDWzFR4jxPXksFy6Fww4ULsxslZRbTK+Ob70ZU2yQCdf9zfzWYH5sR+VrY2hW0QPQI8
+	 2Xkta7gjGd51xLQWV/SY+8K3ANj7D/bD77/mbhlOIgeo/yLDaEn6RakcJ0eDvrCVpHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054659;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=MXWf7aMXyy9B1X69laqGtWIT82j0a5HmGdgHUi43Eco=;
-	b=rnvlYcdjsIdqleKXVp7mbqhAIWu4oh2IsbZq0m8hWmjJ/UL4a1IZlOGm0ZT+P7JVN2GN
-	 10Z7TVzaOG5rg9g+naq+wgDdyU+8rVXZbIJtfSaXbzeKwTR/4wVA7ObSmeK3KS+xa6sLY
-	 h+7OqnYCIjolIygbXAA2RcSioED2uwH0JnoQrSJDLCQURllttTMQdSofYx1LwnXsqKpQl
-	 jVFRCJLEpOnOD3qpDo+m/dJXPI05MiNEXpTj+Hte9ZgTIu7Y0xrUuOFweoGB3XEhnGz+C
-	 Vq0sbL3B9DVlN/Hf6DhDg6cUySmlf6ADPIXzGL596/ZCmtw8TJKKOWAitAHH5zvlFFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055751;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DRsVWiB4xgwXetUTwy6anjtIiJA7MhVMJLkBlZx/X5I=;
+	b=Bl6/5ZBFYqCOcnNfBMcU/PswpoiBhO58RhhNfZndIBBqTrhtB2c8xZf7+oj5sJdjHX5C
+	 Y60lTcpM5IfXKP7DihpQdxw9PQrQlVcs+cfCDgDH9dr7RpiU7AOsQ66JcbL2T2knn4G4D
+	 0dWIA/B1iJ/+Nke0axvefHEnEHICOoEObW7xXixJx2xp0FPHclORZuTKbW6edd2I+FNr8
+	 h+br/fvMeSZOzVxicAjyr/VT8uv6GTkSSyz/899T70GiZTdkYoP/y/YmhxXYqi5k/qWO4
+	 Ebtz7czp8I+b2mjF+jQ7g+Uy14w9lQLplxX3ZwcdRHOyjVdLEa980x6DTQTZQujzfUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="PV+Fuly/";
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB3sTfe+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7CF606A333
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C7CF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CDA606A31C
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PV+Fuly/
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a35e1d2dddso86416955e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:04:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054657; x=1796659457; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MXWf7aMXyy9B1X69laqGtWIT82j0a5HmGdgHUi43Eco=;
-        b=PV+Fuly/4f9TqDZU5n+z8z5vawOunvz6ds/iS2ccEVW1u80NAAJecvauVlUN19gJUG
-         MUeEewZFfdTR+weHnXWoNb8j1Q4MbtCEylmF4a/VOHpuNR/Q4L1M5+l0pNR9tMWVQuBV
-         uI7OevoS/hMYYxv+pVs23QJNvFBbP41JZIie9Tvt5W4kTdVSuZdc1A/IH3joTF9wAKOa
-         oixXJVIUeJpe1aIV9WtG3e0j0Wh2pMMfAlZF8pDlg/hy8sFET51a+/Vi7nkHvBwvpyEb
-         1mgFyzFklQht4NHdOdxAqhGQ+CrMAczt250QUwnLqSnUeo4K5BH2N9qCmeHWlqKnRtzD
-         9mXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054657; x=1796659457;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MXWf7aMXyy9B1X69laqGtWIT82j0a5HmGdgHUi43Eco=;
-        b=DGFI7l4emEMruokqkjOD/ec6ki6ILJ7ARlxu+uTBsnrRMD+3PDpwupEOsKF1Lf9qZF
-         dLd6HqnKmHrBslBlovD7PikKffZKU0O2cs3sXY9PnB903S9TeBPBGBJuj2lcKkDRUJDy
-         Ol1UVCQavHab9A3m63Fg0uoOgg7zr8isdwD4foxKKtDeveXas0ZTsxC007hIjB4RHDmJ
-         lRaOB7+V6gZletBYSeFIBSRM4JhQSgglt2LM0D1Myz/C7FjCgBsFeHBbGSd/iHXIm/jO
-         fYWmqZTbtM0MxI21BmSp+m3SIxt+3ksEDC3LG1Ge3FzJ0Bd7W8YMK8TqnVLVUMoZXyzT
-         6OnQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjAF4IUfKMvNt+t/6ylZly55E85f4YpXi+m4gECDmDIcTSkbD7sgOYIj7g98Vo5nlzXv8zXNa8JwDYaf0lU5TI42o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Fif3eq8sMeDmHpKH7Heyt4mFJtPqzvaNC6lVzaaK6thuDNwQK
-	SaaHvuBag/TBgP1CqdSzHH0Kt0HZ7to3HNkRPv/crS6Nbodjiv9QjkgrgfAswK3xcg+mZ/O7RQ=
-	=
-X-Received: from wmg12.prod.google.com ([2002:a05:600c:22cc:b0:4a1:8e4a:36d3])
- (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:34c9:b0:4a3:5d64:df91
- with SMTP id 5b1f17b1804b1-4bb88810d28mr750706215e9.18.1796054657328; Mon, 30
- Nov 2026 08:04:17 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:04:16 +0100
-In-Reply-To: <20261126154041.GJ49833@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB3sTfe+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943D81F00897;
+	Mon, 30 Nov 2026 16:22:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796055750;
+	bh=DRsVWiB4xgwXetUTwy6anjtIiJA7MhVMJLkBlZx/X5I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fB3sTfe+IeGY+9c6fLk0GhhpgH3xXMUQK0SJbIeRI3o4nc/QYKq0KAKcR4c7ShNfc
+	 1M0wEFCNSqDr+Z6bIBM0GbtEi+82S2jTEqwhrAy9JL/oD1kiE+kes4Sm22J9x57pkS
+	 IvUDODS6tymb++CC0+XQu4tXIGn80ZAE3pLEcfpBO+hR+EYlBWRPCYUCA7NjwLydfP
+	 fcxuljhnvplsDGMWCsCf2+DnFtqujvTAxoRU43iPgFv1+cbCiwhJRLdNGHPtJnv0/W
+	 7T/+naurYiplbJW/H6IMFkyuo850PMjVCyfxiNDJhddGuKxtys6UYwCsjXwfkzEiuL
+	 0G+4MDAQDVSvw==
+Message-ID: <sashiko-outbox-241572@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] tracing/synthetic: bound dynamic string and stack
+ stores to reserved size
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dominik Maier" <dmnk@google.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261130160412.2637358-1-dmnk@google.com>
+References: <20261130160412.2637358-1-dmnk@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 16:22:30 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -78,29 +59,103 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261124180611.75836-1-dmnk@google.com> <20261126154041.GJ49833@noisy.programming.kicks-ass.net>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261130160416.2641921-1-dmnk@google.com>
-Subject: Re: [PATCH v2] perf/core: check perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER
-From: Dominik Maier <dmnk@google.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Dominik Maier <dmnk@google.com>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, linux-perf-users@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, dmnk+artist@google.com
-Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Nov 26, 2026 at 04:40:41PM +0100, Peter Zijlstra wrote:
-> Does this want a Fixes tag? Or should I stick this in perf/core for the
-> next cycle?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tracing/synthetic: out-of-bounds read on empty dynstring in
+  print_synth_event()
+--
 
-Putting it in perf/core for the next cycle sounds right to me. Counting
-tracepoints intentionally skip perf_allow_tracepoint() when
-PERF_SAMPLE_RAW is unset, so tightening PERF_EVENT_IOC_SET_FILTER under
-perf_event_paranoid >= 2 changes long-standing behavior enough that
-soaking it in -next rather than backporting via Fixes seems safer.
+commit fd194d819ad6073b2273ec9552d1b33827c2073f
+Author: Dominik Maier <dmnk@google.com>
 
-Best
-Dominik
+tracing/synthetic: bound dynamic string and stack stores to reserved size
+
+This commit bounds synthetic event dynamic string and stack trace stores
+to the remaining reserved ring buffer budget and adds length and depth
+guards to downstream histogram readers.
+
+> diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_event=
+s_synth.c
+> index e2870212e58d4..4989b59473667 100644
+> --- a/kernel/trace/trace_events_synth.c
+> +++ b/kernel/trace/trace_events_synth.c
+> @@ -424,11 +424,25 @@ static struct trace_event_functions synth_event_fun=
+cs =3D {
+>  	.trace		=3D print_synth_event
+>  };
+> =20
+> +static __always_inline unsigned int synth_stack_size(const long *stack)
+> +{
+> +	unsigned long n_entries;
+> +
+> +	if (!stack)
+> +		return 0;
+> +
+> +	n_entries =3D min_t(unsigned long,
+> +			  READ_ONCE(*(const unsigned long *)stack),
+> +			  HIST_STACKTRACE_DEPTH);
+> +	return (n_entries + 1) * sizeof(unsigned long);
+> +}
+> +
+>  static unsigned int trace_string(struct synth_trace_event *entry,
+>  				 struct synth_event *event,
+>  				 char *str_val,
+>  				 bool is_dynamic,
+>  				 unsigned int data_size,
+> +				 unsigned int maxlen,
+>  				 unsigned int *n_u64)
+>  {
+>  	unsigned int len =3D 0;
+> @@ -438,11 +452,12 @@ static unsigned int trace_string(struct synth_trace=
+_event *entry,
+>  	if (is_dynamic) {
+>  		union trace_synth_field *data =3D &entry->fields[*n_u64];
+> =20
+> -		len =3D fetch_store_strlen((unsigned long)str_val);
+>  		data->as_dynamic.offset =3D struct_size(entry, fields, event->n_u64) +=
+ data_size;
+> -		data->as_dynamic.len =3D len;
+> +		data->as_dynamic.len =3D min_t(unsigned int, maxlen, MAX_STRING_SIZE);
+> =20
+>  		ret =3D fetch_store_string((unsigned long)str_val, &entry->fields[*n_u=
+64], entry);
+> +		if (ret > 0)
+> +			len =3D ret;
+> =20
+>  		(*n_u64)++;
+>  	} else {
+
+[Severity: Medium]
+Can print_synth_event() read out of bounds when formatting a dynamic
+string with data->as_dynamic.len =3D=3D 0?
+
+If an earlier dynamic field grows between sizing and copying and consumes
+the reserved budget, maxlen becomes 0 for a subsequent dynamic string.
+trace_string() then sets data->as_dynamic.offset to the end of the
+reserved entry and data->as_dynamic.len to 0, and fetch_store_string()
+returns -ENOMEM without writing a NUL terminator.  Unlike
+hist_field_dynstring(), print_synth_event() passes
+(char *)entry + data->as_dynamic.offset directly to trace_seq_printf()
+without checking data->as_dynamic.len:
+
+kernel/trace/trace_events_synth.c:print_synth_event() {
+    ...
+		if (se->fields[i]->is_string) {
+			if (se->fields[i]->is_dynamic) {
+				union trace_synth_field *data =3D &entry->fields[n_u64];
+
+				trace_seq_printf(s, print_fmt, se->fields[i]->name,
+						 (char *)entry + data->as_dynamic.offset,
+						 i =3D=3D se->n_fields - 1 ? "" : " ");
+    ...
+}
+
+Reading the trace output (or formatting via tracepoint_printk) will then
+read past the end of the reserved ring buffer entry.  Checking
+data->as_dynamic.len in print_synth_event() and falling back to "" when it
+is 0 (matching hist_field_dynstring()) would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130160412.2637=
+358-1-dmnk@google.com?part=3D1
