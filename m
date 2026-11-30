@@ -1,126 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796036062;
-	b=x1Jz1jpXjYrYt4WGeZPyauE1JzkbGbVwk3Qegylpmtm5O63hT2/354pmgVmAoNZDqxBI
-	 5qTVNnDXp8EPQDDuVuG1odrCnQluLz8tWGFDvN+La44w/ryAtZadgQ/X6mSM2czp8ld6p
-	 d6FlTx/teGc3RcXAZSjxm3q7lxez7aGwdE7XOLnlyA6B1li0l2g1xMpzQYNY4P0Y7UImT
-	 oGjlwTtef2RQzvg8bIhUIXTVBkZlF2xlXbI32kOBXo4xlHDqz3bDrUFT7GbQfKeO+S4my
-	 O6wPuMQMFID2MNnOgvT/MoltG9eGa6RQqvaNwmDgDn8HcTwiHV9Eh0FxEjiTrASwwDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036062;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2D1XoaBIer39q24WE9gYQst217jfgena73Gbj8rUdqc=;
-	b=pdDzT2DkSQnedGTxw5YBRaqW/VigvjtChDrELd/DfOI9etaqXIDdfWijoNOBsfZ+SMCz
-	 0BSVJktF2EgiMNFqwFLBlDt5mg3Mzc+WO76Mqy89P2Cgs+Dq3gtumvpAIIk8up8DFmrAZ
-	 nepcAjDWapBWwlYCic/bFptLrAWYVVSyAWujvSfhlxYYx11ei34OHkCmS44JWfd48ONCo
-	 AJuBstnFexIx2zDflhWyoaLUeA7DYVRdnQwY4uDzHwDrtAJIxuKfoX6bdKE7OI8zeXenx
-	 JbuefH6kfgfhoHppNN/v4sk2MHAcnInz8W0F9O4DvkySxxZMWmtsXA3jSPtoiWXPP8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=o8O99Onp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.30
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012030.outbound.protection.outlook.com [52.101.66.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796036196;
+	b=RSqumLJR/novnBazzekaS3HZHrlkJba4xGmrfu2xNuz04ZJb9w2JCkFFdRGStjVXj/Bx
+	 9pXOz5TQHj2QmSpiMsqiLLaOLAinsiNqPrKAk3Api9X02R51R1IRuKDFGHtavJJYB7e3e
+	 wC9BWnt36/Ku9sEVHSTkgCoEjgyoC3MYx2dJ7GjX2fBkPCPUTLZDgCd7BRn8baHv+G6y4
+	 6UaLaQt+tJLHv8Gq5G198ej1e0hYDMLgsDPSjTAdQhFpsJNRLf7badUSlMG7UKYpfC1Yi
+	 CY+/C0K3ekkDcY2RtujFv/+9ai3WK8X4sEDGyxaSMxWKXStriygFyJeqBeB2t9tH6bw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036196;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=e3+LzxCptEJ0YSEFaGEkWo7h2gGICOn9BNBijF0fe40=;
+	b=QbMzBX4VX1urS7BqfH13btyhb3lRpfnsNJOLixTszYU9jXgx1A6lWFzm6JIpcoHtJTEn
+	 sOGJtXUtVNAsc8UrTjXl2+nYhAd/VSaiGr5w3EVw0YHV8jyI99AdGBsStwCVvN6Q9B3H/
+	 YxKwKhitiisrip+6RuHt7WDolrFUoDLJPBecI37evcYPhlI51VoH4pTHD6V0k5QQOGlj6
+	 6lUOcIaZDZoTBcfRo0bVmQogdf4sYiZ+7UcXRP0Uwz5B+Z225JfJum/TzdmTzSGBr/x9w
+	 kSVYg87h36fbTtpOBYFxyqhbrSW1mW+FW2ulLy3mchDzeVJZC2oNidEkeIfxxZZc38w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ND2hot8a;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C53606A325;
-	Mon, 30 Nov 2026 10:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C53606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B33606A320
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B33606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=o8O99Onp
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HPsaLnxh2KjO/Z0znB35gpZgS9A+1xFuPbgHZ6wULrkACA2NUs9G4nluqNFphW6lB+rOBW8QUbcdJ7Oq0xiSVOOiRNYCtrVZebh38TgXX94HAu16aW2Cq5jH0AjJtBYuAdFE1mWK8qf6kKlz9WvxQO4K8kMjry/3okNIalr6Ah3LxxLN1AAX7XjkuqyrELMmkT6QB8SdLLiKBW9UmutvuZ+808Yq+dH85jp+Itax1BG3MVeBu/YX/dRpMptVab68bCZ/dzNOKezTDJQszCoj1Yo7Gq39P7/wx5+MVBKTPXZ69qfIaTuoihhQ7OULAiQPMLFLhkoJvitqFJdmK73irg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2D1XoaBIer39q24WE9gYQst217jfgena73Gbj8rUdqc=;
- b=wRTcoQpxvuWJHdUoaGb7iowY7wsQfPReWU69qTScDBdCEiDcGTFk97m8JKvaV4jKwutHfyhODbvrvSdqYwbRNM5FDJ4SrHFPlarCcGfHDU7sptkpcw8WfhGlX2XeSF33Lfv9Ng+Hb67zdmSOm4pxuNA0g5+kh7x7DUlNASVuvTRMlqtw51K/zfSFKZ0ikkNmVCFcJoxXiLRdcG1oBUyORn7cY4pHV0JaJfdbIBYb+lF2wTEUjzEEwgCGIMRQkBG1mQd8tQZ7u/o3wAzJxjcYcO2Lu/ih1mVIVCbXmJmMhavImS8jwuNzWCHnwemgHsnKo5xO2ae265iQSDjS19Y4zw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2D1XoaBIer39q24WE9gYQst217jfgena73Gbj8rUdqc=;
- b=o8O99OnpJgLT3suWBQTmVVXMv8XU6C1SuZoaYg7dxSnvWyqidpogteLdo75uqTGWNr1Qzbuo3KcD6Ok9zWqYeXG4TnRBWXGEwFURYk5iQUQUZz0fCl+Y9tkgogmFVCQbVsS6yLsoDAVRr+oy5xQyK8Gbt7W7ABkC90XBrvw8s63gfND5j8XQ5ALB7NI99nc338OQJxWVBcAJPmamor3OAAQMG8I8gOsknsgaVzxGwsUsQd7LZMmzedqbdmeJREk6ntco4yJjuatstL3HjvrtImSUvO7kaJsOoBfffALZDi4r7fFmSN7EjyGTvtyqikLqtjhz5lMlBok+2WPlYwouHA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by DB8PR04MB6953.eurprd04.prod.outlook.com with HTTP
- via P2P; Mon, 30 Nov 2026 10:54:16 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 10:54:16 +0000
-Date: Mon, 30 Nov 2026 18:59:24 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
-	Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 06/35] spi: spi-mem: Add support for dummy cycles
-Message-ID: <20261130105924.qv7z4ednx7bygdur@shlinux89>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
-X-ClientProxiedBy: SG2PR06CA0235.apcprd06.prod.outlook.com
- (2603:1096:4:c8::17) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ND2hot8a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796036195;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=e3+LzxCptEJ0YSEFaGEkWo7h2gGICOn9BNBijF0fe40=;
+	b=ND2hot8aQHNtwviI439tBCyDoHfp8KUyYtj3H4B5AD982T8hsmnsDdmcqOrO2tuOlbiLN3
+	DxFKfDbGysPc1zAWNq4jbgko5SZu05zAEOggmdIskMhnbMClj1oXtq5IcowOFXBpE9nIiN
+	MS7QpA9UW0TOK79pbezGgDk5eaoA0nc=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-453-zHkVDlmJPlSSlaZJmJv4rw-1; Mon, 30 Nov 2026 10:56:33 +0000
+X-MC-Unique: zHkVDlmJPlSSlaZJmJv4rw-1
+X-Mimecast-MFC-AGG-ID: zHkVDlmJPlSSlaZJmJv4rw_1796036192
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a35e1d2dddso84037995e9.0
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:56:33 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796036192; x=1796640992;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=e3+LzxCptEJ0YSEFaGEkWo7h2gGICOn9BNBijF0fe40=;
+        b=U9L4Mfn+HSXa9gO5Kn2KMMfv3J30xCMTY5TOasK5t8HJCX34CwG2vjucNoO0t+19rs
+         69ctN7PSN4VUs8bqnWFQQmEG8Q5qQLl8vuy2sKq7OZXtY273DDPD+X7a9BPV/pAe/8/f
+         Ny8YW1bTJxsHEoxMvzg3CJQCoiB+epekvMj2PFqOf0pvLyv/dJZWBXh+iKpS2QceNPl4
+         VQt288z7/NjC+zufhCIVp65Vwj6OFKtcAjnyU18TMgxkiaTmTBBsqNTvdkMKRGQI0C+T
+         ya0DzMIeEoh8atNwTN2nwrzRohnVAK7hJNB59HyqtEVZO3CuFmHkCdgc8Rbv/Vc/shJQ
+         U09Q==
+X-Forwarded-Encrypted: i=1; AL+hErFULRxvOZ+6QQX2AhQ6H1DcBqVNVQuDnf0gxeU4AVE5Q1o/byZ+D24BLY0DDZ47RemNP+PqAvJh2qTW4IoDPz3kWmQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8el3nRRhLENGP2hT8DW+7VCzfaHCkDl+xJExkQD0NpkXVSXGE8
+	PogYYSnSAkzeCvcuFUdZ6t+waRxv2J2vQRILsMSTEr1vqVRATuR/ZcFl0SEGtRuGetLdUvfibgD
+	yA/uMJ7+fijMH1M+fTPmZQfPjJRaNJxYt3t515hrGnHARZpHsMXTerXV78QBlCtr3cEGGA8/kWg
+	==
+X-Gm-Gg: AZFdTZemLjJK+13Z+VA/LIOvy+bKsrW71OcpQPaut6dcQ+mdyZHoCnDIeRe8oJ93MaW
+	3iZjwowedEcRuklLyar70ivBeoVtdXk5N5Sv1b1Q0FqQVINXkAYXy9rYyO+mE1hi5tB1gsIuFgw
+	sPGvR198GgJYuDCLUyU29BKfElXsIRAdqNuD06RwF9IXVHPKaobSIX1wb7Ctz/H0UJ3CMArN+/e
+	F1TgpppZwo3g5iN6rlc9lM9ez3CQmjy9LWBj7Mgk4s+RSMfrETyfM1P718z+dT+L4P74bb1UhkA
+	PJXOMJjlGRPHBYwkOy+J4OPK/q4V5GTE3oK8fcuWpJS6p7xmk51X/mNQo6Ms5kT5bA59JfOKSzI
+	V9bIpRHjW/Zot2jxOWWLbooHwI2VdWAH164ALS3Q4O2VktsyI/ZCN4iMZtcFpoKTWafhKNbHSvy
+	9kjw==
+X-Received: by 2002:a05:600c:3b99:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bb8880b984mr752910785e9.14.1796036192228;
+        Mon, 30 Nov 2026 02:56:32 -0800 (PST)
+X-Received: by 2002:a05:600c:3b99:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bb8880b984mr752910275e9.14.1796036191792;
+        Mon, 30 Nov 2026 02:56:31 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm914267595e9.10.2026.11.30.02.56.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:56:31 -0800 (PST)
+Message-ID: <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+	 <mhiramat@kernel.org>
+Cc: Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, Tobias
+ Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>,
+ Peter Zijlstra	 <peterz@infradead.org>, John Ogness
+ <john.ogness@linutronix.de>
+Date: Mon, 30 Nov 2026 11:56:29 +0100
+In-Reply-To: <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+References: <20261126130004.127155-1-gmonaco@redhat.com>
+	 <20261126130004.127155-6-gmonaco@redhat.com>
+	 <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -130,589 +124,329 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|DB8PR04MB6953:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 9c8ae5cc-2498-4663-a9e8-219878cb6ec6
-request-id: f4106347-59ac-4030-a239-08df4ed04718
-X-MS-Office365-Filtering-Correlation-Id: f4106347-59ac-4030-a239-08df4ed04718
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|19092799006|10067099003|56012099006|5023799004|11063799006|261021121427099003|261021123027099003|261102130727099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261026121527099003|18002099003|22082099003|4143699003|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	AdL2KLasMcEzjpTyfKNL6xrQMEb9kvkzZK8JMnAdjxKQ/BoWlU932jaicSd1GaCcANm9SYh4fAnGjU2PKnIIbUPRj1DHUIDWmuAZfgm3+Rj965z9e6TENwmGrZc7jXkVoKtREDFjDlMPDOC0HtAk6SEX74QeHxDtMUZKl+sr044KLresoigsZoDw1FxJJbrQZmNNWAB62pXL0+fb5LDqe5bVWGbF9jn+2UOmRDxos4s+JNDJQUgVpMVpD9EO4lKuoClhidvLlPbhCtAJrYIqPyBgUWNrzh7sVEItks8vOEN8a5naH0JADSlluqtT3UziLMgIzlqnBayJOsT0ginNLXu8pX8K8oZw+EJu55DXGbiq4jOj1cqVHqrh0vaB+HwyoxkTKbHohQbZ7qVCRW7Ha0LwWl2Z1LYRnUkAaA71/vQyG8SiZ9lEWM9p2dAyT6u6PWLHId9iQtiBlWeu//mOaDVnWPIFDH4XfVh41WtZ9jvbiLZJoQ121Yhwo8SnDoHpJeTNEPrDla/XR6EJhkoppJPD/CW501eG2bo99hpdutbNYjcNO7IV1esqW3+n7KDeeg5Pk24h7azj8Gd3HAN6C2mVnE/lTybSRaByFHPZzbX/fHJ3grAjmugYFRmMiHbt
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(19092799006)(10067099003)(56012099006)(5023799004)(11063799006)(261021121427099003)(261021123027099003)(261102130727099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(6133799003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?cL3d1o8kwTKrrvHEAP51ehZyONH5n77EpEUSNZpQG9+3b/Z/h7MRtwy4VcjX?=
- =?us-ascii?Q?FWUKXvMYa+6sLldMiPOOXsVNdL4FByn4wYWYAbe8gdwISP8hhkmUMYYD8c5+?=
- =?us-ascii?Q?g6rfWkT214RiIpP4nwwqP7wBj/kai24cyTIkpprTd1xF5RNdGgIjUiPrsK6C?=
- =?us-ascii?Q?rp42U3g+i7V1kKCJX3dYo/5MC7VAqQvvqyFvk8VZWQICuvLlDwDECKKQS95v?=
- =?us-ascii?Q?hnrrDvJlb72P8YN+hTjw2GEsaPddJeRd7y7uERpQWLtiiqvo/syc5EApqyhM?=
- =?us-ascii?Q?RRd8mvrTKgmxKAP9CIyvEFiRXjlulFsp6s50i3o+ltHLwVwLcuERMj3tv46e?=
- =?us-ascii?Q?mU0IqGoQKC2m48d5a1bUH0FKzeTG0d+ANTjHik0dQ+vW1i0eYiU2h4g2TmBJ?=
- =?us-ascii?Q?S3NrAIVwdb5YUQSSqq5W2mDQuCmMZW/zPRvG/LPj+eyqObhuvxJPC7sjZwoE?=
- =?us-ascii?Q?kdT9KHg9zJ025ndqL2vGhjl7o3TLTafmJSRgplf+XSq13D6YWzF4R38spds9?=
- =?us-ascii?Q?lFgVr/pOoqv6rcFQoGhTNbUQeGmCTxPcgtMsCfuGb8AR/egLZc0HddSzp65h?=
- =?us-ascii?Q?jyoXCpOAsnGvBYzqOPdfNdzV6nFQpuuc4WTGTeqwSNat2yM6/wDfCOpCqnu6?=
- =?us-ascii?Q?J2trvMZszk3+u4OlROXIAC5dDTOnDiI3DLyai/Wv9eNtEEoohhRnCiK5nlwc?=
- =?us-ascii?Q?/n5QXBVQKSFOecKXcChNxKEkKCekhkqOJqseXeTW9+cQR+8qRxW2WIGxcJoW?=
- =?us-ascii?Q?szLVHrb49vtHi7vhykhVzHHqdRbsXfqInONvDg/AzhAk2sjnTAlyQtjBQXLn?=
- =?us-ascii?Q?00TSZEGGXnQ8C4GX7/QYD2tF31ncU23PwH46KxjwgEHLgm/Bevn2tNLxwuuv?=
- =?us-ascii?Q?a9cF2+Gifgfh+2ka5pVvXn2tBbTTW082fFUaFEEgp8TGVsnbB35uyUoOB440?=
- =?us-ascii?Q?vGU4L4G6/s7TffHjo3ICp6aUZhRaIdp1d1+/qDbhFjpoTvHrrTun2RhfjoSJ?=
- =?us-ascii?Q?xa+9dgRGPljXEGg5Sl7Xix+gYJzZzDrG740/l5xYIJQKLwKvNUqfoz0sLh5B?=
- =?us-ascii?Q?6Wm7OfBuIqs9SQS6HcoysjVgYPZNxYYEpJ4MbLd4W2jUvHxrAUe1HQncmU94?=
- =?us-ascii?Q?ispNFSHRcEaYMJ2p46k5lfCEIeLBX9/pyhnhOtvtKcKPaf2r9LcLaEe1//zm?=
- =?us-ascii?Q?gOrL8HMVqSk0HRMudQtwwQFRkw+0gsk45EOQ7mcfoIDpd2BlcALE39iyP4DF?=
- =?us-ascii?Q?qLDuDoEU6PSCTTUJOEwSUEIxs118qbBfRpnx1v3RTDBRBSb9e+ks6fIEk+yz?=
- =?us-ascii?Q?zMb/+3yn8tZXk/76lB89I8pOS08FsqoVNzXdrYCwDq2wT60NywIOs/wXEKL0?=
- =?us-ascii?Q?tV1HGSg1+lx50//He+pPUVWJF2/gQR4idD/ucxCQLUkL99X4XVPzKI/O7m3G?=
- =?us-ascii?Q?FVogVplEQvB1fSm/3xlZ29KWjZvBiCebXBuszwcW6VtJasopYlKb/yY1u9cy?=
- =?us-ascii?Q?tsycm8wLp6RGbc+h+BTaAwDpiqqdU5CCPH47S+PcGTE89jNZLbRVF97X+i+8?=
- =?us-ascii?Q?tYc+7x+LSc+KHp6ifxFvjpohrRXT3IpklEEHH1bUtxBAfq5iOfOWtCfkOPBc?=
- =?us-ascii?Q?sIuHnpdIjHn+YKuyyfi4+IoVB71levQaDoTncEVMkkQ7nRdDsSWUKaDw3aSb?=
- =?us-ascii?Q?zzTsksGwsgPQvlROdDEImlyb7qGCGL3SWtxZQQaa1sqEhDE+7QjLOKpOtjDM?=
- =?us-ascii?Q?puGT++E4G8IQ57mhZ1YIrgKIQl0Cbr2dxiIPUwj7/B+oGYV85xW5?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f4106347-59ac-4030-a239-08df4ed04718
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:54:16.4398
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZBTKFRnGd9HFWXc1R9IiQZT2kVLHKhvVGgIlOCadOpL5n4Ptf7MuJsHmwWhI98XhCKJpQHBJLwV9l69pYY4ikowDylZNeSwSe8laMEGrUkvu2r1m+7PKFCOpWP6hde5M
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6953
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: Gg0qsiitQFFllyL3xk-azVQFBw4yqegmRjk-HgZCwh8_1796036192
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 03:22:28PM +0100, Miquel Raynal wrote:
-> The dummy phase is a number of clock cycles, not a number of bytes. SPI
-> NOR flashes commonly require a number of dummy cycles that is not a
-> multiple of 8, and the byte-based representation cannot express it.
-> 
-> Add a dummy.ncycles field and make it the primary representation. Keep
-> dummy.nbytes for the legacy byte-oriented controllers and users. The two
-> fields are mutually exclusive and spi_mem_check_op() enforces that rule.
-> 
-> Controllers that can program an arbitrary number of cycles advertise the
-> dummy_cycles capability and consume dummy.ncycles directly. The core
-> converts the legacy dummy.nbytes to cycles for them, so the users that
-> still describe the dummy phase in bytes keep working. If the byte count
-> cannot be expressed as a whole number of cycles, the operation is
-> rejected.
-> 
-> For the other controllers the core converts dummy.ncycles to the legacy
-> dummy.nbytes representation using the usual maths. If the cycle count
-> cannot be represented exactly, the operation is rejected instead of
-> being silently truncated.
-> 
-> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
-> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
-> 
-> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
-> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
+On Fri, 2026-11-27 at 23:33 +0000, Alexei Starovoitov wrote:
+> On Thu, Nov 26, 2026 at 04:59 AM Gabriele Monaco <gmonaco@redhat.com> wro=
+te:
+> > Add also bpf_rv_event_monitor() / bpf_rv_error_monitor() kfuncs wrappin=
+g
+> > them, so BPF monitors can emit similar events to in-kernel monitors.
+> >=20
+> > Userspace callers need now to use ftrace filters to get the right event=
+s
+> > but events and errors are separate channels to ease the most common
+> > filtering and account for dramatically different volume (errors are
+> > rare).
+>=20
+> I thought we agreed that plain bpf_printk() works with glob filtering on =
+top.
+> Why do you need these new kfuncs?
+> See below diff that illustrates the point.
 
-Duplicate Link. With this removed:
+Thanks for the diff.
 
-Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
+I tried this alternative as it offers separate channels for events, errors =
+and
+standard bpf_printk users.
 
+Especially the events channel has the potential to flood other bpf_printk
+readers, I'm not sure whether that's acceptable.
 
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-> ---
->  drivers/spi/spi-mem.c          | 224 ++++++++++++++++++++++++++++++++++++++---
->  include/linux/spi/spi-mem.h    |  39 ++++++-
->  include/trace/events/spi-mem.h |   5 +-
->  3 files changed, 245 insertions(+), 23 deletions(-)
-> 
-> diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
-> index a1f129c47698..1642388b7004 100644
-> --- a/drivers/spi/spi-mem.c
-> +++ b/drivers/spi/spi-mem.c
-> @@ -12,6 +12,24 @@
->  #include <linux/spi/spi-mem.h>
->  #include <linux/sched/task_stack.h>
->  
-> +static unsigned int
-> +spi_mem_get_dummy_nbytes(const struct spi_mem_op *op)
-> +{
-> +	u32 bits;
-> +
-> +	if (!op->dummy.ncycles)
-> +		return op->dummy.nbytes;
-> +
-> +	if (!op->dummy.buswidth)
-> +		return 0;
-> +
-> +	bits = (u32)op->dummy.ncycles * op->dummy.buswidth;
-> +	if (op->dummy.dtr)
-> +		bits *= 2;
-> +
-> +	return DIV_ROUND_UP(bits, 8);
-> +}
-> +
->  #define CREATE_TRACE_POINTS
->  #include <trace/events/spi-mem.h>
->  
-> @@ -252,6 +270,111 @@ static bool spi_mem_buswidth_is_valid(u8 buswidth)
->  	return true;
->  }
->  
-> +/**
-> + * spi_mem_dummy_cycles_to_bytes() - Convert the dummy phase cycles to bytes
-> + * @op: the SPI memory operation
-> + *
-> + * Return: the number of dummy bytes on success, a negative error code if the
-> + *	   dummy phase cannot be represented as a whole number of bytes.
-> + *	   If @op->dummy.ncycles is zero, @op->dummy.nbytes is returned.
-> + *
-> + * This helper can be used to convert dummy cycles into dummy bytes for
-> + * controllers that can only insert a whole number of dummy bytes.
-> + */
-> +static int spi_mem_dummy_cycles_to_bytes(const struct spi_mem_op *op)
-> +{
-> +	u32 bits;
-> +
-> +	if (!op->dummy.ncycles)
-> +		return op->dummy.nbytes;
-> +
-> +	if (!op->dummy.buswidth)
-> +		return -EOPNOTSUPP;
-> +
-> +	bits = (u32)op->dummy.ncycles * op->dummy.buswidth;
-> +	if (op->dummy.dtr)
-> +		bits *= 2;
-> +
-> +	if (bits % 8 || bits / 8 > U8_MAX)
-> +		return -EOPNOTSUPP;
-> +
-> +	return bits / 8;
-> +}
-> +
-> +/**
-> + * spi_mem_dummy_bytes_to_cycles() - Convert the dummy phase bytes to cycles
-> + * @op: the SPI memory operation
-> + *
-> + * Return: the number of dummy clock cycles on success, a negative error code
-> + *	   if the dummy phase cannot be represented as a whole number of clock
-> + *	   cycles. If @op->dummy.nbytes is zero, @op->dummy.ncycles is returned.
-> + *
-> + * This helper can be used to convert inlet operations using dummy bytes
-> + * into operations using dummy cycles.
-> + */
-> +static int spi_mem_dummy_bytes_to_cycles(const struct spi_mem_op *op)
-> +{
-> +	u32 bits, bits_per_cycle;
-> +
-> +	if (!op->dummy.nbytes)
-> +		return op->dummy.ncycles;
-> +
-> +	bits_per_cycle = op->dummy.buswidth;
-> +	if (op->dummy.dtr)
-> +		bits_per_cycle *= 2;
-> +	if (!bits_per_cycle)
-> +		return -EOPNOTSUPP;
-> +
-> +	bits = (u32)op->dummy.nbytes * 8;
-> +	if (bits % bits_per_cycle)
-> +		return -EOPNOTSUPP;
-> +
-> +	bits /= bits_per_cycle;
-> +	if (bits > U8_MAX)
-> +		return -EOPNOTSUPP;
-> +
-> +	return bits;
-> +}
-> +
-> +/*
-> + * Controllers either program the dummy phase in clock cycles or in whole
-> + * bytes. Convert the representation used by the operation to the one the
-> + * controller expects.
-> + *
-> + * Return: 0 if the operation is lossless, -EOPNOTSUPP otherwise.
-> + */
-> +static int spi_mem_convert_dummy(struct spi_mem *mem, struct spi_mem_op *op)
-> +{
-> +	struct spi_controller *ctlr = mem->spi->controller;
-> +	int n;
-> +
-> +	if (op->dummy.ncycles) {
-> +		if (spi_mem_controller_is_capable(ctlr, dummy_cycles))
-> +			return 0;
-> +
-> +		n = spi_mem_dummy_cycles_to_bytes(op);
-> +		if (n < 0)
-> +			return n;
-> +
-> +		op->dummy.nbytes = n;
-> +		op->dummy.ncycles = 0;
-> +	} else if (op->dummy.nbytes) {
-> +		if (!spi_mem_controller_is_capable(ctlr, dummy_cycles))
-> +			return 0;
-> +
-> +		n = spi_mem_dummy_bytes_to_cycles(op);
-> +		if (n < 0)
-> +			return n;
-> +
-> +		op->dummy.ncycles = n;
-> +		op->dummy.nbytes = 0;
-> +
-> +		return 0;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static int spi_mem_check_op(const struct spi_mem_op *op)
->  {
->  	if (!op->cmd.buswidth || !op->cmd.nbytes)
-> @@ -259,9 +382,13 @@ static int spi_mem_check_op(const struct spi_mem_op *op)
->  
->  	if ((op->addr.nbytes && !op->addr.buswidth) ||
->  	    (op->dummy.nbytes && !op->dummy.buswidth) ||
-> +	    (op->dummy.ncycles && !op->dummy.buswidth) ||
->  	    (op->data.nbytes && !op->data.buswidth))
->  		return -EINVAL;
->  
-> +	if (op->dummy.nbytes && op->dummy.ncycles)
-> +		return -EINVAL;
-> +
->  	if (!spi_mem_buswidth_is_valid(op->cmd.buswidth) ||
->  	    !spi_mem_buswidth_is_valid(op->addr.buswidth) ||
->  	    !spi_mem_buswidth_is_valid(op->dummy.buswidth) ||
-> @@ -321,6 +448,9 @@ bool spi_mem_supports_op(struct spi_mem *mem, const struct spi_mem_op *op)
->  	if (spi_mem_check_op(&eval_op))
->  		return false;
->  
-> +	if (spi_mem_convert_dummy(mem, &eval_op))
-> +		return false;
-> +
->  	return spi_mem_internal_supports_op(mem, &eval_op);
->  }
->  EXPORT_SYMBOL_GPL(spi_mem_supports_op);
-> @@ -366,6 +496,7 @@ static void spi_mem_access_end(struct spi_mem *mem)
->  static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
->  				 const struct spi_mem_op *op, int exec_op_ret)
->  {
-> +	int dummy_nbytes = spi_mem_get_dummy_nbytes(op);
->  	struct spi_statistics *stats;
->  	u64 len, l2len;
->  
-> @@ -382,7 +513,7 @@ static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
->  
->  	/* Use the sum of all lengths as bytes count and histogram value. */
->  	len = op->cmd.nbytes + op->addr.nbytes;
-> -	len += op->dummy.nbytes + op->data.nbytes;
-> +	len += dummy_nbytes + op->data.nbytes;
->  	u64_stats_add(&stats->bytes, len);
->  	l2len = min(fls(len), SPI_STATISTICS_HISTO_SIZE) - 1;
->  	u64_stats_inc(&stats->transfer_bytes_histo[l2len]);
-> @@ -409,31 +540,41 @@ static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
->  /**
->   * spi_mem_exec_op() - Execute a memory operation
->   * @mem: the SPI memory
-> - * @op: the memory operation to execute
-> + * @ro_op: the memory operation to execute (shall not be edited)
->   *
->   * Executes a memory operation.
->   *
-> - * This function first checks that @op is supported and then tries to execute
-> - * it.
-> + * This function first checks that @ro_op is supported and then tries to
-> + * execute it.
->   *
->   * Return: 0 in case of success, a negative error code otherwise.
->   */
-> -int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
-> +int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *ro_op)
->  {
->  	unsigned int tmpbufsize, xferpos = 0, totalxferlen = 0;
->  	struct spi_controller *ctlr = mem->spi->controller;
-> +	struct spi_mem_op wr_op = *ro_op, *op = &wr_op;
->  	struct spi_transfer xfers[4] = { };
->  	struct spi_message msg;
->  	u8 *tmpbuf;
->  	int ret;
->  
->  	/* Make sure the operation frequency is correct before going futher */
-> -	spi_mem_adjust_op_freq(mem, (struct spi_mem_op *)op);
-> +	spi_mem_adjust_op_freq(mem, op);
-> +
-> +	ret = spi_mem_check_op(op);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Also make sure the dummy phase can be consumed by the controller */
-> +	ret = spi_mem_convert_dummy(mem, op);
-> +	if (ret)
-> +		return ret;
->  
->  	dev_vdbg(&mem->spi->dev, "[cmd: 0x%02x][%dB addr: %#8llx][%2dB dummy][%4dB data %s] %d%c-%d%c-%d%c-%d%c @ %uHz\n",
->  		 op->cmd.opcode,
->  		 op->addr.nbytes, (op->addr.nbytes ? op->addr.val : 0),
-> -		 op->dummy.nbytes,
-> +		 spi_mem_get_dummy_nbytes(op),
->  		 op->data.nbytes, (op->data.nbytes ? (op->data.dir == SPI_MEM_DATA_IN ? " read" : "write") : "     "),
->  		 op->cmd.buswidth, op->cmd.dtr ? 'D' : 'S',
->  		 op->addr.buswidth, op->addr.dtr ? 'D' : 'S',
-> @@ -441,10 +582,6 @@ int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
->  		 op->data.buswidth, op->data.dtr ? 'D' : 'S',
->  		 op->max_freq ? op->max_freq : mem->spi->max_speed_hz);
->  
-> -	ret = spi_mem_check_op(op);
-> -	if (ret)
-> -		return ret;
+We can apply filters for rv, but then any other user interested in bpf_prin=
+tk
+would need to filter rv out.
+
+Other ergonomics advantages are actually minor, though.
+I would have liked structured fields but it gets unnecessarily complicated.
+
+If the amount of messages isn't an issue on the standard bpf_printk, we can=
+ just
+use that, users are going to need to parse strings either ways.
+
+Thanks,
+Gabriele
+
+>=20
+> > +=09if (strnlen(msg, msg__sz) =3D=3D msg__sz)
+> > +=09=09return -EINVAL;
+> > +
+> > +=09trace_event_monitor(mon__str, id__nullable, msg);
+>=20
+> This will read out of bounds. msg can point to a map value.
+> Take a BPF_F_MMAPABLE array with one page size value. NUL is the last byt=
+e:
+>=20
+> =C2=A0 prog=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 user space
+> =C2=A0 strnlen(msg, msg__sz) finds the NUL
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 writes 'x' over the NUL
+> =C2=A0 __string(msg, msg) -> strlen(msg)
+> =C2=A0 runs into the vmalloc guard page
+>=20
+> There is no limit on msg__sz either.
+> When perf is on the event, a msg above 8192 bytes hits WARN_ONCE() in
+> perf_trace_buf_alloc().
+>=20
+>=20
+> diff --git a/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
+> b/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
+> index e9e673c..6996c01 100644
+> --- a/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
+> +++ b/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
+> @@ -24,8 +24,6 @@
+> =C2=A0#define da_implicit_guard()
+> =C2=A0#define IS_ENABLED(conf) 0
+> =C2=A0
+> -#define DA_TRACE_MSG_MAX 128
 > -
->  	if (!spi_mem_internal_supports_op(mem, op))
->  		return -EOPNOTSUPP;
->  
-> @@ -472,6 +609,22 @@ int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
->  		}
->  	}
->  
-> +	/*
-> +	 * spi_mem_convert_dummy() converted the dummy phase to cycles because
-> +	 * the controller advertised the dummy_cycles capability. The regular
-> +	 * SPI transfer path below builds spi_transfer segments and can only
-> +	 * express the dummy phase in bytes, so convert it back. Reject the
-> +	 * operation if the cycle count cannot be represented exactly.
-> +	 */
-> +	if (op->dummy.ncycles) {
-> +		ret = spi_mem_dummy_cycles_to_bytes(op);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		op->dummy.nbytes = ret;
-> +		op->dummy.ncycles = 0;
-> +	}
-> +
->  	tmpbufsize = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
->  
->  	/*
-> @@ -625,12 +778,22 @@ int spi_mem_adjust_op_size(struct spi_mem *mem, struct spi_mem_op *op)
->  {
->  	struct spi_controller *ctlr = mem->spi->controller;
->  	size_t len;
-> +	int ret;
-> +
-> +	ret = spi_mem_convert_dummy(mem, op);
-> +	if (ret)
-> +		return ret;
->  
->  	if (ctlr->mem_ops && ctlr->mem_ops->adjust_op_size)
->  		return ctlr->mem_ops->adjust_op_size(mem, op);
->  
->  	if (!ctlr->mem_ops || !ctlr->mem_ops->exec_op) {
-> -		len = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
-> +		int dummy_nbytes = spi_mem_dummy_cycles_to_bytes(op);
-> +
-> +		if (dummy_nbytes < 0)
-> +			return dummy_nbytes;
-> +
-> +		len = op->cmd.nbytes + op->addr.nbytes + dummy_nbytes;
->  
->  		if (len > spi_max_transfer_size(mem->spi))
->  			return -EINVAL;
-> @@ -701,9 +864,12 @@ u64 spi_mem_calc_op_duration(struct spi_mem *mem, struct spi_mem_op *op)
->  	ncycles += ((op->cmd.nbytes * 8) / op->cmd.buswidth) / (op->cmd.dtr ? 2 : 1);
->  	ncycles += ((op->addr.nbytes * 8) / op->addr.buswidth) / (op->addr.dtr ? 2 : 1);
->  
-> -	/* Dummy bytes are optional for some SPI flash memory operations */
-> -	if (op->dummy.nbytes)
-> -		ncycles += ((op->dummy.nbytes * 8) / op->dummy.buswidth) / (op->dummy.dtr ? 2 : 1);
-> +	/* Dummy cycles are optional for some SPI flash memory operations */
-> +	if (op->dummy.ncycles)
-> +		ncycles += op->dummy.ncycles;
-> +	else if (op->dummy.nbytes)
-> +		ncycles += ((op->dummy.nbytes * 8) / op->dummy.buswidth) /
-> +			   (op->dummy.dtr ? 2 : 1);
->  
->  	ncycles += ((op->data.nbytes * 8) / op->data.buswidth) / (op->data.dtr ? 2 : 1);
->  
-> @@ -809,6 +975,21 @@ spi_mem_dirmap_create(struct spi_mem *mem,
->  	desc->mem = mem;
->  	desc->info = *info;
->  	desc->info.op_tmpl = &desc->info.primary_op_tmpl;
-> +
-> +	ret = spi_mem_convert_dummy(mem, &desc->info.primary_op_tmpl);
-> +	if (ret) {
-> +		kfree(desc);
-> +		return ERR_PTR(ret);
-> +	}
-> +
-> +	if (desc->info.secondary_op_tmpl.cmd.opcode) {
-> +		ret = spi_mem_convert_dummy(mem, &desc->info.secondary_op_tmpl);
-> +		if (ret) {
-> +			kfree(desc);
-> +			return ERR_PTR(ret);
-> +		}
-> +	}
-> +
->  	if (ctlr->mem_ops && ctlr->mem_ops->dirmap_create) {
->  		ret = spi_mem_access_start(mem);
->  		if (ret) {
-> @@ -819,6 +1000,8 @@ spi_mem_dirmap_create(struct spi_mem *mem,
->  		ret = ctlr->mem_ops->dirmap_create(desc);
->  
->  		spi_mem_access_end(mem);
-> +	} else {
-> +		ret = -EOPNOTSUPP;
->  	}
->  
->  	if (ret) {
-> @@ -1065,6 +1248,7 @@ int spi_mem_poll_status(struct spi_mem *mem,
->  			u16 timeout_ms)
->  {
->  	struct spi_controller *ctlr = mem->spi->controller;
-> +	struct spi_mem_op eval_op = *op;
->  	int ret = -EOPNOTSUPP;
->  	int read_status_ret;
->  	u16 status;
-> @@ -1074,11 +1258,19 @@ int spi_mem_poll_status(struct spi_mem *mem,
->  		return -EINVAL;
->  
->  	if (ctlr->mem_ops && ctlr->mem_ops->poll_status && !spi_get_csgpiod(mem->spi, 0)) {
-> +		ret = spi_mem_check_op(&eval_op);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = spi_mem_convert_dummy(mem, &eval_op);
-> +		if (ret)
-> +			return ret;
-> +
->  		ret = spi_mem_access_start(mem);
->  		if (ret)
->  			return ret;
->  
-> -		ret = ctlr->mem_ops->poll_status(mem, op, mask, match,
-> +		ret = ctlr->mem_ops->poll_status(mem, &eval_op, mask, match,
->  						 initial_delay_us, polling_delay_us,
->  						 timeout_ms);
->  
-> diff --git a/include/linux/spi/spi-mem.h b/include/linux/spi/spi-mem.h
-> index 0cce6b57242a..fc9f75c0609f 100644
-> --- a/include/linux/spi/spi-mem.h
-> +++ b/include/linux/spi/spi-mem.h
-> @@ -11,6 +11,7 @@
->  #ifndef __LINUX_SPI_MEM_H
->  #define __LINUX_SPI_MEM_H
->  
-> +#include <linux/math.h>
->  #include <linux/spi/spi.h>
->  
->  #define SPI_MEM_OP_CMD(__opcode, __buswidth)			\
-> @@ -75,6 +76,12 @@
->  		.buswidth = __buswidth,				\
->  	}
->  
-> +#define SPI_MEM_OP_DUMMY_CYCLES(__ncycles, __buswidth)		\
-> +	{							\
-> +		.ncycles = __ncycles,				\
-> +		.buswidth = __buswidth,				\
-> +	}
-> +
->  #define SPI_MEM_DTR_OP_DUMMY(__nbytes, __buswidth)		\
->  	{							\
->  		.nbytes = __nbytes,				\
-> @@ -82,6 +89,13 @@
->  		.dtr = true,					\
->  	}
->  
-> +#define SPI_MEM_DTR_OP_DUMMY_CYCLES(__ncycles, __buswidth)	\
-> +	{							\
-> +		.ncycles = __ncycles,				\
-> +		.buswidth = __buswidth,				\
-> +		.dtr = true,					\
-> +	}
-> +
->  #define SPI_MEM_OP_NO_DUMMY	{ }
->  
->  #define SPI_MEM_OP_DATA_IN(__nbytes, __buf, __buswidth)		\
-> @@ -154,10 +168,18 @@ enum spi_mem_data_dir {
->   *	      address value, so users should make sure the value fits in the
->   *	      assigned number of bytes.
->   * @dummy: data for dummy operation
-> - * @dummy.nbytes: number of dummy bytes to send after an opcode or address. Can
-> - *		  be zero if the operation does not require dummy bytes
-> - * @dummy.buswidth: number of IO lanes used to transmit the dummy bytes
-> - * @dummy.dtr: whether the dummy bytes should be sent in DTR mode or not
-> + * @dummy.ncycles: number of dummy clock cycles to insert after an opcode or
-> + *		   address. Can be zero if the operation does not require
-> + *		   dummy cycles. Mutually exclusive with @dummy.nbytes.
-> + * @dummy.nbytes: legacy number of dummy bytes to send after an opcode or
-> + *		  address. Can be zero if the operation does not require dummy
-> + *		  bytes. Mutually exclusive with @dummy.ncycles.
-> + * @dummy.buswidth: number of IO lanes used during the dummy phase. It is
-> + *		    also used to convert @dummy.ncycles to bytes for controllers
-> + *		    that can only insert a whole number of dummy bytes.
-> + * @dummy.dtr: whether the dummy phase is clocked in DTR mode. This only
-> + *	       describes the pin state and does not change the number of
-> + *	       clock cycles.
->   * @data: the data attributes
->   * @data.buswidth: number of IO lanes used to send/receive the data
->   * @data.dtr: whether the data should be sent in DTR mode or not
-> @@ -191,6 +213,7 @@ struct spi_mem_op {
->  	} addr;
->  
->  	struct {
-> +		u8 ncycles;
->  		u8 nbytes;
->  		u8 buswidth;
->  		u8 dtr : 1;
-> @@ -392,6 +415,11 @@ struct spi_controller_mem_ops {
->   *                   is a pause in the transfer (eg. internal bus contention or
->   *                   DMA arbitration on an interconnect). Features such as NAND
->   *                   continuous reads shall not be leveraged.
-> + * @dummy_cycles: Supports programming the exact number of dummy clock cycles.
-> + *                When set, the core converts the legacy @dummy.nbytes to clock
-> + *                cycles. When unset, the core converts @dummy.ncycles to whole
-> + *                dummy bytes for the controller and rejects operations that
-> + *                cannot be converted exactly.
->   */
->  struct spi_controller_mem_caps {
->  	bool dtr;
-> @@ -400,6 +428,7 @@ struct spi_controller_mem_caps {
->  	bool per_op_freq;
->  	bool secondary_op_tmpl;
->  	bool no_cs_assertion;
-> +	bool dummy_cycles;
->  };
->  
->  #define spi_mem_controller_is_capable(ctlr, cap)	\
-> @@ -473,7 +502,7 @@ bool spi_mem_supports_op(struct spi_mem *mem,
->  			 const struct spi_mem_op *op);
->  
->  int spi_mem_exec_op(struct spi_mem *mem,
-> -		    const struct spi_mem_op *op);
-> +		    const struct spi_mem_op *ro_op);
->  
->  const char *spi_mem_get_name(struct spi_mem *mem);
->  
-> diff --git a/include/trace/events/spi-mem.h b/include/trace/events/spi-mem.h
-> index d13f0bcff5e7..9df571d7799d 100644
-> --- a/include/trace/events/spi-mem.h
-> +++ b/include/trace/events/spi-mem.h
-> @@ -22,7 +22,8 @@ TRACE_EVENT(spi_mem_start_op,
->  
->  	TP_STRUCT__entry(
->  		__string(name, mem->name)
-> -		__dynamic_array(u8, op, 1 + op->addr.nbytes + op->dummy.nbytes)
-> +		__dynamic_array(u8, op, 1 + op->addr.nbytes +
-> +				    spi_mem_get_dummy_nbytes(op))
->  		__dynamic_array(u8, data, op->data.dir == SPI_MEM_DATA_OUT ?
->  					  min(op->data.nbytes, 64) : 0)
->  		__field(u32, data_len)
-> @@ -53,7 +54,7 @@ TRACE_EVENT(spi_mem_start_op,
->  				op->addr.val >> (8 * (op->addr.nbytes - i - 1));
->  
->  		memset(((u8 *)__get_dynamic_array(op)) + op->addr.nbytes + 1,
-> -		       0xff, op->dummy.nbytes);
-> +		       0xff, spi_mem_get_dummy_nbytes(op));
->  
->  		__entry->data_len = op->data.nbytes;
->  		__entry->data_buswidth = op->data.buswidth;
-> 
-> -- 
-> 2.56.0
-> 
+> =C2=A0/*
+> =C2=A0 * Also used to filter out events higher values imply lower ones.
+> =C2=A0 * Userspace will parse this enum but expects EVENT to imply ERROR(=
+s) and
+> ERROR
+> @@ -328,10 +326,9 @@ static inline void da_reset_bpf(da_id_type id,
+> monitor_target_bpf target)
+> =C2=A0
+> =C2=A0#endif /* RV_MON_TYPE */
+> =C2=A0
+> -extern int bpf_rv_event_monitor(const char *mon, const int *id__nullable=
+,
+> -=09=09=09=09const char *msg, u32 msg__sz) __ksym;
+> -extern int bpf_rv_error_monitor(const char *mon, const int *id__nullable=
+,
+> -=09=09=09=09const char *msg, u32 msg__sz) __ksym;
+> +/* "rv: <type>: <monitor>: <text>" in bpf_trace:bpf_trace_printk */
+> +#define rv_printk(type, fmt, ...) \
+> +=09bpf_printk("rv: " type ": " __stringify(MONITOR_NAME) ": " fmt,
+> __VA_ARGS__)
+> =C2=A0
+> =C2=A0#if RV_MON_TYPE =3D=3D RV_MON_GLOBAL || RV_MON_TYPE =3D=3D RV_MON_P=
+ER_CPU
+> =C2=A0/*
+> @@ -345,28 +342,22 @@ static inline void da_trace_event(struct da_monitor
+> *da_mon,
+> =C2=A0=09=09=09=09=C2=A0 const char *next_state, bool is_final,
+> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
+> =C2=A0{
+> -=09char msg[DA_TRACE_MSG_MAX];
+> -
+> =C2=A0=09if (trace_level < RV_TRACE_EVENT)
+> =C2=A0=09=09return;
+> =C2=A0
+> -=09BPF_SNPRINTF(msg, sizeof(msg), "%s x %s -> %s%s",
+> -=09=09curr_state, event, next_state, is_final ? " (final)" : "");
+> -=09bpf_rv_event_monitor(__stringify(MONITOR_NAME), NULL, msg,
+> sizeof(msg));
+> +=09rv_printk("event", "%s x %s -> %s%s",
+> +=09=09=C2=A0 curr_state, event, next_state, is_final ? " (final)" : "");
+> =C2=A0}
+> =C2=A0
+> =C2=A0static inline void da_trace_error(struct da_monitor *da_mon,
+> =C2=A0=09=09=09=09=C2=A0 const char *curr_state, const char *event,
+> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
+> =C2=A0{
+> -=09char msg[DA_TRACE_MSG_MAX];
+> -
+> =C2=A0=09if (trace_level < RV_TRACE_ERROR)
+> =C2=A0=09=09return;
+> =C2=A0
+> -=09BPF_SNPRINTF(msg, sizeof(msg), "event %s not expected in the state
+> %s",
+> -=09=09 event, curr_state);
+> -=09bpf_rv_error_monitor(__stringify(MONITOR_NAME), NULL, msg,
+> sizeof(msg));
+> +=09rv_printk("error", "event %s not expected in the state %s",
+> +=09=09=C2=A0 event, curr_state);
+> =C2=A0}
+> =C2=A0
+> =C2=A0#elif RV_MON_TYPE =3D=3D RV_MON_PER_TASK || RV_MON_TYPE =3D=3D RV_M=
+ON_PER_OBJ
+> @@ -379,28 +370,22 @@ static inline void da_trace_event(struct da_monitor
+> *da_mon,
+> =C2=A0=09=09=09=09=C2=A0 const char *next_state, bool is_final,
+> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
+> =C2=A0{
+> -=09char msg[DA_TRACE_MSG_MAX];
+> -
+> =C2=A0=09if (trace_level < RV_TRACE_EVENT)
+> =C2=A0=09=09return;
+> =C2=A0
+> -=09BPF_SNPRINTF(msg, sizeof(msg), "%d: %s x %s -> %s%s", id,
+> -=09=09curr_state, event, next_state, is_final ? " (final)" : "");
+> -=09bpf_rv_event_monitor(__stringify(MONITOR_NAME), &id, msg,
+> sizeof(msg));
+> +=09rv_printk("event", "%d: %s x %s -> %s%s", id,
+> +=09=09=C2=A0 curr_state, event, next_state, is_final ? " (final)" : "");
+> =C2=A0}
+> =C2=A0
+> =C2=A0static inline void da_trace_error(struct da_monitor *da_mon,
+> =C2=A0=09=09=09=09=C2=A0 const char *curr_state, const char *event,
+> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
+> =C2=A0{
+> -=09char msg[DA_TRACE_MSG_MAX];
+> -
+> =C2=A0=09if (trace_level < RV_TRACE_ERROR)
+> =C2=A0=09=09return;
+> =C2=A0
+> -=09BPF_SNPRINTF(msg, sizeof(msg), "%d: event %s not expected in the
+> state %s",
+> -=09=09 id, event, curr_state);
+> -=09bpf_rv_error_monitor(__stringify(MONITOR_NAME), &id, msg,
+> sizeof(msg));
+> +=09rv_printk("error", "%d: event %s not expected in the state %s",
+> +=09=09=C2=A0 id, event, curr_state);
+> =C2=A0}
+> =C2=A0#endif /* RV_MON_TYPE */
+> =C2=A0
+> diff --git a/tools/verification/rv/src/trace.c
+> b/tools/verification/rv/src/trace.c
+> index 629b4f6..91f86bf 100644
+> --- a/tools/verification/rv/src/trace.c
+> +++ b/tools/verification/rv/src/trace.c
+> @@ -15,7 +15,7 @@
+> =C2=A0#include <trace.h>
+> =C2=A0#include <utils.h>
+> =C2=A0
+> -#define FILTER_MAX 128
+> +#define FILTER_MAX 256
+> =C2=A0
+> =C2=A0/**
+> =C2=A0 * collect_registered_events - print an event collected from the tr=
+ace buffer
+> @@ -176,20 +176,25 @@ static int enable_specific_event(struct trace_insta=
+nce
+> *inst, const char *event_
+> =C2=A0}
+> =C2=A0
+> =C2=A0/*
+> - * enable_generic_event - enable a generic event with filters
+> + * enable_bpf_events - collect the messages of a BPF monitor
+> + *
+> + * BPF monitors report via bpf_printk("rv: <event|error>: <monitor>: ...=
+").
+> + *
+> + * Returns 0 on success, -1 otherwise.
+> =C2=A0 */
+> -static int enable_generic_event(struct trace_instance *inst, const char
+> *event_name, char *name)
+> +static int enable_bpf_events(struct trace_instance *inst, char *name)
+> =C2=A0{
+> -=09struct tep_event *tevent =3D tep_find_event_by_name(inst->tep, "rv",
+> event_name);
+> +=09struct tep_event *tevent;
+> =C2=A0=09char filter[FILTER_MAX] =3D "";
+> =C2=A0=09size_t len;
+> =C2=A0
+> +=09tevent =3D tep_find_event_by_name(inst->tep, "bpf_trace",
+> "bpf_trace_printk");
+> =C2=A0=09if (!tevent) {
+> -=09=09err_msg("trace: fail finding the rv:%s event\n", event_name);
+> +=09=09err_msg("trace: fail finding the bpf_trace_printk event\n");
+> =C2=A0=09=09return -1;
+> =C2=A0=09}
+> =C2=A0
+> -=09len =3D snprintf(filter, sizeof(filter), "mon =3D=3D \"%s\"", name);
+> +=09len =3D snprintf(filter, sizeof(filter), "bpf_string ~ \"rv: *: %s:
+> *\"", name);
+> =C2=A0=09if (len >=3D sizeof(filter)) {
+> =C2=A0=09=09err_msg("trace: monitor name %s too long\n", name);
+> =C2=A0=09=09return -1;
+> @@ -197,31 +202,12 @@ static int enable_generic_event(struct trace_instan=
+ce
+> *inst, const char *event_n
+> =C2=A0
+> =C2=A0=09if (config.my_pid > 0)
+> =C2=A0=09=09snprintf(filter + len, sizeof(filter) - len,
+> -=09=09=09 " && common_pid !=3D %d && !(has_id =3D=3D 1 && id =3D=3D
+> %d)",
+> -=09=09=09 config.my_pid, config.my_pid);
+> +=09=09=09 " && common_pid !=3D %d && !(bpf_string ~ \"rv: *: %s:
+> %d: *\")",
+> +=09=09=09 config.my_pid, name, config.my_pid);
+> =C2=A0
+> =C2=A0=09return apply_filter_enable(inst, tevent, filter);
+> =C2=A0}
+> =C2=A0
+> -/*
+> - * enable_bpf_events - enable rv:event_monitor and rv:error_monitor for =
+a
+> monitor
+> - *
+> - * BPF monitors report via generic rv:event_monitor and rv:error_monitor
+> events.
+> - * Enable the events and filter them to only collect the messages of the
+> given monitor.
+> - *
+> - * Returns 0 on success, -1 otherwise.
+> - */
+> -static int enable_bpf_events(struct trace_instance *inst, char *name)
+> -{
+> -=09if (!config.trace_errors_only && enable_generic_event(inst,
+> "event_monitor", name))
+> -=09=09return -1;
+> -
+> -=09if (enable_generic_event(inst, "error_monitor", name))
+> -=09=09return -1;
+> -
+> -=09return 0;
+> -}
+> -
+> =C2=A0/**
+> =C2=A0 * trace_enable_monitor_events - enable a monitor's events in a tra=
+ce
+> instance
+> =C2=A0 *
+> diff --git a/tools/verification/rv/tests/rv_mon.t
+> b/tools/verification/rv/tests/rv_mon.t
+> index 30d1dda..f51f194 100644
+> --- a/tools/verification/rv/tests/rv_mon.t
+> +++ b/tools/verification/rv/tests/rv_mon.t
+> @@ -104,16 +104,16 @@ cpu=3D"\[[0-9]\{3\}\][[:space:]]\+"
+> =C2=A0state=3D"[a-z_]\+ "
+> =C2=A0id=3D"[0-9]\+"
+> =C2=A0selfid=3D"\$pid"
+> -# BPF monitors report via the common rv:event_monitor/rv:error_monitor
+> -# events, which add a "<mon>: " prefix to the message.
+> +# BPF monitors report via bpf_printk()
+> +type_bpf=3D"bpf_trace_printk: rv: \(event\|error\)"
+> =C2=A0trace_task=3D"${genpid}${cpu}${type}: ${id}: ${state}"
+> =C2=A0trace_task_self=3D"${genpid}${cpu}${type}: ${selfid}: ${state}"
+> =C2=A0trace_cpu=3D"${genpid}${cpu}${type}: ${state}"
+> =C2=A0trace_cpu_self=3D"${selfpid}${cpu}${type}: ${state}"
+> -trace_task_bpf=3D"${genpid}${cpu}${type}: ${mon}: ${id}: ${state}"
+> -trace_task_bpf_self=3D"${genpid}${cpu}${type}: ${mon}: ${selfid}: ${stat=
+e}"
+> -trace_cpu_bpf=3D"${genpid}${cpu}${type}: ${mon}: ${state}"
+> -trace_cpu_bpf_self=3D"${selfpid}${cpu}${type}: ${mon}: ${state}"
+> +trace_task_bpf=3D"${genpid}${cpu}${type_bpf}: ${mon}: ${id}: ${state}"
+> +trace_task_bpf_self=3D"${genpid}${cpu}${type_bpf}: ${mon}: ${selfid}: ${=
+state}"
+> +trace_cpu_bpf=3D"${genpid}${cpu}${type_bpf}: ${mon}: ${state}"
+> +trace_cpu_bpf_self=3D"${selfpid}${cpu}${type_bpf}: ${mon}: ${state}"
+> =C2=A0
+> =C2=A0check_if_exists "run per-task monitor with tracing" \
+> =C2=A0=09"$RV mon sssw -t" "$RVDIR/monitors/sched/sssw" \
+> @@ -154,10 +154,10 @@ check_if_exists "run per-task monitor tracing only
+> errors" \
+> =C2=A0
+> =C2=A0check_if_exists "run per-task BPF monitor tracing only errors" \
+> =C2=A0=09"$RV mon tqueue -t -E" "$RVTOOL/bpf_monitors/tqueue.o" \
+> -=09"$header" "event_monitor"
+> +=09"$header" "rv: event"
+> =C2=A0
+> =C2=A0check_if_exists "run per-cpu BPF monitor tracing only errors" \
+> =C2=A0=09"$RV mon nohz -t -E" "$RVTOOL/bpf_monitors/nohz.o" \
+> -=09"error_monitor" "event_monitor"
+> +=09"rv: error" "rv: event"
+> =C2=A0
+> =C2=A0test_end
+>=20
