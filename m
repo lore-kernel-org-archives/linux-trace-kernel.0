@@ -1,129 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796045102;
-	b=qcTyfJW2r//wMQhiXgwgvuqSXTSWminP6zhVwjucGQ4Pb8UALna3OlpX1X4Gq6Jn8YUU
-	 u3D0A1/LMsYWDciuccUScPP+mItupF9VRThDN0ugxf9dhGpQKiwT5KN78zv+DG46hoL/5
-	 6vRsIf4eCIxsy9XbwCJK5jcPa2W9d25qHPdMuSU6NLWIbmr5/P+HmZlWQExbT5o2hjkE7
-	 saxQuOsKNPMqzdDlynvxGqHuH+Cb4o4d0gh1caHkiSUwt0oIYFgqAeyVi/Lj3g2bUNjyv
-	 o3/i6puMxjtTJCftUfPR7DO+qk2wHzIUbRfPG/3eoAN9xx/g6mkjXIc9IXtXLJfjLJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045102;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VbRvHjwbdR6xgLNxa9Dee3W3DWEJKuoB/hvB4ifC2H0=;
-	b=hbg+NmvB6w8KfWqaYs14WfEEy/Jl9wz+Cli4NbSg+Y3+KMJgrF66rW/Pi3XYxxljWUhp
-	 xSFzi/bsfP44WF2WV4fE6WpAHfIX30bkBtyb99Z441tuafm+KFOHFq4fLHGjoiTSjIrlp
-	 qzmIcgepDv6HXo4cSxA/rjL/iHMJXRjVT3Sm6vZUhkxVoycsVf2C0qy+yGNiMdKCSkCuU
-	 1MXL+KXHFQeQZGZUCSFwe8OGVrGklx8XWY5Mvn2nToHvYSnnF2NYsWap7suSuRurgyxue
-	 92gedFBt+NJ+8PSCoypizHgzO1FTBGxOZ47Kff5dkWVR2+e52yQesCDRxoprqFgQrbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hsFmjmay;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.61
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013061.outbound.protection.outlook.com [40.107.162.61])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796046168;
+	b=JIAcmNGOef/SatnykFoQYV+7yWlbKUI5MbqLxgllO+xi47AUM5BaDfxn9GpA51HYtkVC
+	 AeI4qAo6myIULDRiIebtjCyRjqiWD7jIY++RmGHSU0BIMeObC8XwM5fYsdMSSUYQu/ndc
+	 1iWUrdcOSvPVusluBuVubIgM/jeVhgDwEDsdj0+2KAgMQvXt6kLC/kG7TEwc93TOuGvkf
+	 2LVm2fuubJPJMSTOYfljbv11VEctImxPVcO0kCGzWjw+9PVY/4OhWshSyeCWTRNqo/z1J
+	 /vv3lMVYDjJ0HvawMvTm5jWnf+bWuw21Kd6fCVHEiotw8rNPVIaar7Z9B/+DQcryerg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046168;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=kS+CWqWjn5PAbTSrJSyYK93KkJBfj6gDWF0kseL73oif9vYG4xpZpDsGCm6bR0kZFk8v
+	 G5mS0h32ZvWdBda/fOno9ME8EPoaC2ZgBEgZNelchxPFuNB8e+HCajARK3qvunHYw/fL6
+	 sBLN3XeGeyN9gabSLZFblm0ZULHNqbPHJ24rT4GkWhfBqg0wsoLDUbWQ9TS14d/OPV70D
+	 aViEbooy47z3UtAFinP6eYqcu1AW3ShgZH/Gd4pl0gKGv0RiKlyGXkm4peIyVApHtQKuh
+	 v3GLkvW+YO7/MrFwN0q3oShNTh58s7zogK03nVdLH98t2f5TRxbKzbQxwcdvhpOrDRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OKBHzW9v;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UGXosl4J;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Dm2lZ/uz";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6bNM1WBI;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE53606A327;
-	Mon, 30 Nov 2026 13:25:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE53606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85733606A33A
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85733606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hsFmjmay
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cJYWJ0AlzqWQfWiGswR1fC5BeVueZRPFTB8snxKUiTO9SaE2nteGuZmEIDn1c1OdEeft631G5sFdo771k/PmDBzp9jfyxfO2BKAR24QwVckVpbOQaeFWBSSgXt0IH6EYSj9xgJZxAUj2u38jl1M23slZ0Jhc0ZpqE1KQ3OGleO2C4T+5tTxzIo1k5oZLj1whOq/kTeCGNADExAgO26EyrfHr0Ke0yuFvO9Qe0w15iMTXqSpv15b1yB9LzHKIiMGNR4xWXatqCmpw2hZh5WTCUusEWuq/PavgdIu6UL1IRM1rdnfEThjWoEkU15KrByYpJkmvYoo7/NAXcXja38cUBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VbRvHjwbdR6xgLNxa9Dee3W3DWEJKuoB/hvB4ifC2H0=;
- b=WJMBgVXSpKRz63ZWuq4dX0zrYQSREA7XopBpHq3gOz+OMXTtDhbadMIFyN+HfWmCf8B5kWF1tm0NBpOb+oecPFwsJeTZAOSJbR9twrW8mhd7+mc6zcV4XNokcxh2g+KdYpeeyUvkEEKqXqla+8RRxuiGAOOgH/D997S0kNiPoJvm2c1DvwrSXTO0jQh4eLzFodnODdVxXPzlhlRxYBfI+ASQ0Tk7M5BidCbvdfJtgTzNQDA43nhtGUHF0yYOLv9YWvNJZTQa6jqgqTKCw+4lR6BtD0Tq9Xx9QznWwXzr+brgR5W4bhEgPLPtuol3K1J3Iczi3yFQy4oZ51kV/GGA8Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VbRvHjwbdR6xgLNxa9Dee3W3DWEJKuoB/hvB4ifC2H0=;
- b=hsFmjmay/3IKIhOPO9oTsSaKcMeweuTfYAuO8nB8yaQ77+35RuAP1pClC272MHboDr1ybiUbS6lHcX5RHJs3b9+C3XwFqS2XNAm7/bcGjMB1avY7dtLiSrmzh2lpNL9LMHRQp0Uk9wtoMKvsuD17rpLe7JAFuom471FrvJmwuUr2hO1jcQNmCpkRdZCXSlgvCftGQnY4c+3WHyhOapTzDJAsWf2fzeiYo+S4EKgnh1CtS/6IFPURTuDTOAww6E4arJ0zPMxJ7Ey9I41/5xkyG24YZ2P1FaAJ0B9eTfWIfwTnoVmU9CPjwYZ84ZLWX1VnR+OaB+bcnoHs4j6c4VzwjA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by DB9PR04MB9890.eurprd04.prod.outlook.com
- (2603:10a6:10:4c0::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 13:24:57 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 13:24:57 +0000
-Date: Mon, 30 Nov 2026 21:30:05 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
-	Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 35/35] mtd: spi-nor: Express the dummy phase in
- cycles
-Message-ID: <20261130133005.r6v4n5lkfuj7sta2@shlinux89>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <20261127-macronix-upstreaming-spi-mem-cycles-v2-35-5c93f5e5d630@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-35-5c93f5e5d630@bootlin.com>
-X-ClientProxiedBy: SI2PR02CA0047.apcprd02.prod.outlook.com
- (2603:1096:4:196::14) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OKBHzW9v;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UGXosl4J;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Dm2lZ/uz;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6bNM1WBI
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 3ABB11F458;
+	Mon, 30 Nov 2026 13:42:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046158; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=OKBHzW9vK+8h5d3gq2ydDvfZ/4RxRKr2LCSQiqSIE2+gCQEOdvPrhJ919lAE/S3t3zxyIE
+	I64s/99i7orjxPQIaQAdEXYXJ9e0WaKYS1cTeewDMJ7pBok56s0gTeCv5HP5UYsKlQVaxd
+	2hwscE83FZ7lgnZcAQD+b0D2BcO7xeg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046158;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=UGXosl4JH+7L4xQhapNXZ6xAP5SIcy2FmQIJJyCoAf3WK4FTTJhMy+dgHtAcqNBsPr1HDs
+	/SfIB6FcGFDK3/CQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046157; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=Dm2lZ/uzAls7YAiYjyccdaconO+tRCeWHUg/4kZavb3JSjMvhJNEFpTOCTI0BnpH8eqMVB
+	FaUxkPYRo0yBadi7iKtQ1PHht/kNqH4jPBVLn5Xe+xR8VwT2YHLOUzpzDQJ7kPhqvz8OOj
+	VtARGk0V1Y0j8GtdK5T4JMhovhsQ+VI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046157;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=6bNM1WBIuGj8ZI+XfyrXLqoa9YEfFO098G01ShTF3PtH76Gy9oTbCJ+x5H+X454n8gy+rI
+	WIS7csyI10ZzC/AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 97A8B13408;
+	Mon, 30 Nov 2026 13:42:36 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id u+NPGUx9DWv0YAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:42:36 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 57C5251383; Mon, 30 Nov 2026 14:42:34 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:42:34 +0100
+From: Jan Kara <jack@suse.cz>
+To: Wesley Atwell <atwellwea@gmail.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jan Kara <jack@suse.cz>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] ext4: force a full commit when quota data is modified
+Message-ID: <pfsq7staajdpgqgrta4dfbaw6qfqetzyoxhrq2gtmv7zd7xeey@ljmnolscjklw>
+References: <kernel-7f509bcdfe16388c-v1.atwellwea@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -133,119 +114,224 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|DB9PR04MB9890:EE_
-X-MS-Office365-Filtering-Correlation-Id: c6d98751-0f50-406a-6b6a-08df4ee55417
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|1800799024|366016|7416014|376014|4143699003|6133799003|18002099003|22082099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	+1cA7hqR3GQwx4qr0Pxi8ApM5P8iinsTC89fG8bRNWfMKzJBBzXztcDv1XRWuGzpoHaUN5OVMx6vF2O7T7DcJo0R7m9JngydRpkcwlBM4qQ/OXFUk2jqlr1rhAlBloMvEWaTKOiHBzp5jh405nnTUeHGB85JLBYnI2hk/2/A/0e4JImyIS16ikr8XHUbkST/VOEKTN+GQFqxRXjrO//IdP1StFCN3yiSYumnTLt/uLy2oyMdIy7jhY2IvFXvs+rDufUrDTdIQZpkRQH5LXOGV+RGpJGrOVojRA53CkKzk3PdIrpOTGSbNDRcCFZw21H99PTNNqUiePpPhrDqP90MbCITIKVcFH90mEMTwpKHcpABaPYutoFM+jPotqbvBQYrevXZ75QfLhY0tvgYaC4xa5qDfcK47TWz4VFUxTJB3GRKgCuCI40N3sZzkrt/eZ8O9iKbbocLTmfQ5EKos4NYF1p5tZ2dgpCIgsspZif/eEJtoqaqRFszyspnH5logFn/5iC02MB6td6AA2F6vcOYT6rTabUhJUNXVaKKjXi8NCiKfJyI1mfU4bqmU/0xZQm4hp/1Mm5AlDBWbTSEjuvtTQuuHABvQvPQg4+kzy48ZiS19oaujDhWu+VZFkPxv1H45//L2ss37Sd+JjVdLPkqzQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(1800799024)(366016)(7416014)(376014)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rnTFC0RCqdRVDrj47YWG0x64zOZsqR6z876+DJq2pAXWEvYNa2avh+20Qzie?=
- =?us-ascii?Q?nkMiRKoeSgz9LdMY8mMp+WPfVCkend+L7+IRWK4riGzerNRoBEviByTUzUP+?=
- =?us-ascii?Q?PaCpTJvkxlvfO7VPq95n8jor7i55DckutnJiznumphyCAD3H7zMkIyaEVcRK?=
- =?us-ascii?Q?1ClZOBylcL5r/w5VPYaWev5Bsshdqex0AYPTvLG0ChAHsaePxWQLw4Ky4Jbz?=
- =?us-ascii?Q?yxNxjqJcYaiH3VH25XGTYfWD4e0otFRYASTHMzreUihxU2ptf6FayoLtMlUX?=
- =?us-ascii?Q?f8lb9PH7Q/D3m+LAQzKe2XVzrenQla60/gBVMlidIYqLARFG5aJKDTU8B8yY?=
- =?us-ascii?Q?3n5Sy0M6YTj5NFOweEy40fmkuxhGttZUMsY9OOoTzIiXKuAgFa2rJGpyrlbe?=
- =?us-ascii?Q?8s+ggwCSsWW8FUZAOXTQbJughZqUkOv5gYD2JWAjmIYJbnc3/79iWbXY0abR?=
- =?us-ascii?Q?J5UB0WTyOar/gigSIu5T8MfPGS3IDmV8RlAMnWLGo5K5V2GOBFt5xux+YIDI?=
- =?us-ascii?Q?vf9R4kMfga/MF4KUcpbSlniEv9LO4WuIfTaTq32VkFbopAXlKTwPfLHZrkig?=
- =?us-ascii?Q?5FUz/fEwFS3oNiPbPz6Qaa2gDAADMk+7C4hbX0B4r+8S/2NkmnazcNlTYPmb?=
- =?us-ascii?Q?Kuesw/mASBWhC5Uq0N/9WgQ8uzY2BkgbxfEc0sPt71zidL8p0kEYsqUwmBj1?=
- =?us-ascii?Q?DtJ8aJC6VstFL4xh8DrtOj2FyqjJYtpbVbEF6wJA/IlQSx2B/26xu0lN/24E?=
- =?us-ascii?Q?ALi9K8OlS3U9BqFr4Ze0wSb3AHbJOR5Jx97BGNI2kMq2rBADl7Q4j0mfZpd7?=
- =?us-ascii?Q?DQlidZPilvwB4BO7YnE83W9um1zLAJ9rzGITK5FRefMqcgIK6XO2ngAPnxmB?=
- =?us-ascii?Q?Hy/RpBT7hv7OCeaIR7gjllGuxm/kasQuHl5Xwutwaj9DyFR/oJzfoE0qmQA2?=
- =?us-ascii?Q?cHHUq0K2aI6bhFk4CSNtwlnWxNlVwCgUI/2LHeSLy9xX1fqp3JXPUqhomTxE?=
- =?us-ascii?Q?xjIE6RQKctKA8ixcuU65eGbflMdNanul4njPcaOwA/qvDkMVgSVc/63iYKqS?=
- =?us-ascii?Q?sQFjg6oqW5bKrp8LSnrt8NE+Os2l3Wkq3nzDCjFuMysWsAlJZUg/v5ajH6hc?=
- =?us-ascii?Q?NAQiVAfIeK8cLCLC5Z7sNaZJ2NasZ5rhxTNTJqZ/Zik5RuoR1CeiyiQwLVMJ?=
- =?us-ascii?Q?6z/5p6BYklV9IuqgucEA/8YQaOKTZOfDwiYcXYXhWa5tLPW0CCF6CuiAn8bo?=
- =?us-ascii?Q?XgOXTlyNaXm+R+U13SirLqBjWW+PFPdv9xwogn//KB6vgr2YZkQsdktiZmoQ?=
- =?us-ascii?Q?ZiwVO66kGK5uPgba02KQwurOFFIIQOHmJ5OSB67SxhOjkTzf/MOHXnxoEE2z?=
- =?us-ascii?Q?kD+YqKVRUiD6Ik9AKM6sHTrvf0aTEjoWl4Es4GVfaELEPujYgYTa1unTgVbw?=
- =?us-ascii?Q?Il+tJtx+xEGUkUKMNUqIxxeHFloxItACu0Yy5tjUG70D5lOheIKTcHR59LuE?=
- =?us-ascii?Q?Hfek5ghcaJCMY4joUjE/4Zd+uQGNaxYVEzHLE/HySftFDBpYttay9UUJRgc4?=
- =?us-ascii?Q?CnId2k+B6fYOsOHiaUV3Fwa1hjLOv5JJ7wZQKlasDyA2w9RDJdTeX9zNxwv+?=
- =?us-ascii?Q?5LCHrGIHXanT2wXnykIcoFzBIymKdEb8QnnDXPKOGR1vNCkcFoyCyh47TfF+?=
- =?us-ascii?Q?+qFBqjltcZhlWHPvWQWgkrXtsC4vnjfRbSNn8IPAEOJc8ZUbetWHm74kdm9B?=
- =?us-ascii?Q?6YwYXk+oCF/A2uYtjujpvfLT/afJc5RXgjZKeNnC1iWK3J3ngLcs?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c6d98751-0f50-406a-6b6a-08df4ee55417
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:24:57.7104
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: A12eXVCzmRuu+VIJgD78SRO8iWYo+Y94ibFjzXE2S1Jf2r73XFRjmgNR47PnyIbpCx0vvaicKNUNADeqhpCQeZ5DfcAlVYeBewqNK+E5dYe+0F9AwJxEawRP+gDatpjC
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9890
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <kernel-7f509bcdfe16388c-v1.atwellwea@gmail.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.ibm.com,huawei.com,suse.cz,gmail.com,goodmis.org,linux.alibaba.com,efficios.com,kernel.org,vger.kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.30
 
-On Fri, Nov 27, 2026 at 03:22:57PM +0100, Miquel Raynal wrote:
-> SFDP tables and datasheets provide the number of dummy cycles, not the
-> number of dummy bytes. Set dummy.ncycles directly instead of converting
-> it to dummy.nbytes. Depending on controller capabilities, this may help
-> supporting more use cases (typically Macronix 1S-8S-8S 20 dummy cycles)
-> while performing less useless maths in the core.
+On Sat 28-11-26 14:19:25, Wesley Atwell wrote:
+> Fast commits record regular inode and extent changes, but not the
+> contents of ext4's internal quota file. With journalled user quotas
+> and fast commits, an fsynced file can survive a crash while its quota
+> charge does not. Recovery can then let the user exceed a hard limit.
 > 
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> On the unmodified ext4 dev tree, a QEMU guest wrote and fsynced an 8 MiB
+> file as UID 1000 under a 16 MiB hard limit. After an abrupt stop,
+> recovery kept the file and its hash but reported zero quota usage; the
+> user then wrote another 10 MiB successfully. Full-commit controls kept
+> the charge and stopped that write at the limit.
+
+I agree there's a bug but your fix isn't really acceptable as it will
+effectively disable fastcommit with quotas enabled. A proper fix is to make
+ext4_mb_new_blocks_simple() account allocated blocks to the inode's owner
+as ext4_mb_new_blocks() does it. We might only need to mark the filesystem
+as fast-commit ineligible when allocating space for new quota structure in
+ext4_acquire_dquot().
+
+								Honza
+
+> 
+> Mark the current transaction fast-commit-ineligible when
+> ext4_quota_write() modifies a quota buffer. The first eligibility check
+> alone is insufficient: an active handle can write quota after that
+> check but before jbd2_journal_lock_updates() drains handles. Recheck
+> under the update barrier before writing the fast-commit log. Another
+> quota-changing handle can join after the barrier and share the running
+> transaction. If its fsync waits behind a fast commit, an advanced
+> fast-commit sub-TID does not make its quota update durable. Snapshot
+> ineligibility before reading the sub-TID and wait for a full JBD2 commit
+> when that fsync receives -EALREADY and its TID is still uncommitted.
+> Name the new QUOTA reason in the ext4 trace output as well.
+> 
+> With the fix, the crash/recovery workload retained 8,392,704 quota
+> bytes and two inodes, and the 10 MiB follow-up stopped with EDQUOT.
+> Test-only timing pauses also exercised normal UID 1000 fallocate and
+> fsync operations before and after the update barrier. The changed
+> kernel preserved a 12 MiB file with 12,587,008 charged bytes in the first
+> case; in the second, fsync waited for the full commit and recovery kept
+> the extended file and matching quota charge. The pauses only scheduled
+> those operations; they did not create quota writes. Quota-changing
+> transactions pay the full-commit cost. No latency benchmark was run.
+> 
+> OpenAI Codex identified the quota durability gap, drafted the fix and
+> changelog, and prepared the QEMU crash recovery and concurrency tests.
+> The changed kernel retained the quota charge after recovery, returned
+> EDQUOT on the over-limit write, and preserved quota accounting in both
+> controlled overlaps.
+> 
+> Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
 > ---
->  drivers/mtd/spi-nor/core.c      | 36 ++++++++++--------------------------
->  drivers/mtd/spi-nor/core.h      |  8 ++++----
->  drivers/mtd/spi-nor/micron-st.c |  2 +-
->  drivers/mtd/spi-nor/spansion.c  |  8 ++++----
->  4 files changed, 19 insertions(+), 35 deletions(-)
+>  fs/ext4/fast_commit.c       | 28 +++++++++++++++++++++++++++-
+>  fs/ext4/fast_commit.h       |  1 +
+>  fs/ext4/super.c             |  2 ++
+>  include/trace/events/ext4.h |  4 +++-
+>  4 files changed, 33 insertions(+), 2 deletions(-)
 > 
-[...]
-> diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
-> index b1b14ed0fd46..96bb2383448c 100644
-> --- a/drivers/mtd/spi-nor/spansion.c
-> +++ b/drivers/mtd/spi-nor/spansion.c
-> @@ -53,10 +53,10 @@
->  		   SPI_MEM_OP_NO_DUMMY,					\
->  		   SPI_MEM_OP_DATA_OUT(ndata, buf, 0))
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 9beb423b208f..5e7c9b4b0c2b 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+> @@ -1414,6 +1414,16 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
+>  	 * doing logical-to-physical mapping.
+>  	 */
+>  	alloc_ctx = ext4_fc_lock(sb);
+> +	/*
+> +	 * An active handle may have marked this transaction ineligible
+> +	 * since the first check in ext4_fc_commit(). Recheck after draining
+> +	 * those handles and before writing a fast commit.
+> +	 */
+> +	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
+> +		ext4_fc_unlock(sb, alloc_ctx);
+> +		ret = -EAGAIN;
+> +		goto out_unlock_updates;
+> +	}
+>  	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
+>  		ext4_set_inode_state(&iter->vfs_inode,
+>  				     EXT4_STATE_FC_COMMITTING);
+> @@ -1422,6 +1432,7 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
 >  
-> -#define CYPRESS_NOR_RD_ANY_REG_OP(naddr, addr, ndummy, buf)		\
-> +#define CYPRESS_NOR_RD_ANY_REG_OP(naddr, addr, ncycles, buf)		\
->  	SPI_MEM_OP(SPI_MEM_OP_CMD(SPINOR_OP_RD_ANY_REG, 0),		\
->  		   SPI_MEM_OP_ADDR(naddr, addr, 0),			\
-> -		   SPI_MEM_OP_DUMMY(ndummy, 0),				\
-> +		   SPI_MEM_OP_DUMMY_CYCLES(ncycles, 0),			\
->  		   SPI_MEM_OP_DATA_IN(1, buf, 0))
+>  	ret = ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
+>  				      &snap_inodes, &snap_ranges, &snap_err);
+> +out_unlock_updates:
+>  	jbd2_journal_unlock_updates(journal);
+>  	locked_ns = ktime_to_ns(ktime_sub(ktime_get(), lock_start));
+>  	atomic64_add(locked_ns, &snap_stats->lock_updates_ns_total);
+> @@ -1588,10 +1599,11 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+>  	struct super_block *sb = journal->j_private;
+>  	struct ext4_sb_info *sbi = EXT4_SB(sb);
+>  	int nblks = 0, ret, bsize = journal->j_blocksize;
+> -	int subtid = atomic_read(&sbi->s_fc_subtid);
+> +	int subtid, alloc_ctx;
+>  	int status = EXT4_FC_STATUS_OK, fc_bufs_before = 0;
+>  	ktime_t start_time, commit_time;
+>  	int old_ioprio, journal_ioprio;
+> +	bool ineligible_on_entry;
 >  
->  #define CYPRESS_NOR_EN4B_EX4B_OP(enable)				\
-> @@ -115,7 +115,7 @@ static int cypress_nor_sr_ready_and_clear_reg(struct spi_nor *nor, u64 addr)
+>  	if (!test_opt2(sb, JOURNAL_FAST_COMMIT))
+>  		return jbd2_complete_transaction(journal, commit_tid);
+> @@ -1601,6 +1613,12 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+>  	start_time = ktime_get();
+>  	old_ioprio = get_current_ioprio();
 >  
->  	if (nor->reg_proto == SNOR_PROTO_8_8_8_DTR) {
->  		op.addr.nbytes = nor->addr_nbytes;
-> -		op.dummy.nbytes = params->rdsr_dummy;
-> +		op.dummy.ncycles = params->rdsr_dummy;
->  		op.data.nbytes = 2;
->  	}
-[...]
+> +	/* Keep ineligibility observed before waiting for another fast commit. */
+> +	alloc_ctx = ext4_fc_lock(sb);
+> +	ineligible_on_entry = ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
+> +	subtid = atomic_read(&sbi->s_fc_subtid);
+> +	ext4_fc_unlock(sb, alloc_ctx);
+> +
+>  restart_fc:
+>  	ret = jbd2_fc_begin_commit(journal, commit_tid);
+>  	if (ret == -EALREADY) {
+> @@ -1608,6 +1626,13 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+>  		if (atomic_read(&sbi->s_fc_subtid) <= subtid &&
+>  		    tid_gt(commit_tid, journal->j_commit_sequence))
+>  			goto restart_fc;
+> +		if (tid_gt(commit_tid, journal->j_commit_sequence) &&
+> +		    (ineligible_on_entry ||
+> +		     ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
+> +			ext4_fc_update_stats(sb, EXT4_FC_STATUS_INELIGIBLE,
+> +					0, 0, commit_tid);
+> +			return jbd2_complete_transaction(journal, commit_tid);
+> +		}
+>  		ext4_fc_update_stats(sb, EXT4_FC_STATUS_SKIPPED, 0, 0,
+>  				commit_tid);
+>  		return 0;
+> @@ -2726,6 +2751,7 @@ static const char * const fc_ineligible_reasons[] = {
+>  	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
+>  	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
+>  	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
+> +	[EXT4_FC_REASON_QUOTA] = "Quota data modified",
+>  };
 >  
-> @@ -591,7 +591,7 @@ static int s25fs256t_late_init(struct spi_nor *nor)
->  	/* Read Architecture Configuration Register (ARCFN) */
->  	op = (struct spi_mem_op)
->  		CYPRESS_NOR_RD_ANY_REG_OP(nor->params->addr_mode_nbytes,
-> -					  SPINOR_REG_CYPRESS_ARCFN, 1,
-> +					  SPINOR_REG_CYPRESS_ARCFN, 8,
->  					  nor->bouncebuf);
-
-This change deserves some explanation and should be submitted as a separate patch
-
-Regards
-Haibo Chen
->  	ret = spi_nor_read_any_reg(nor, &op, nor->reg_proto);
->  	if (ret)
+>  int ext4_fc_info_show(struct seq_file *seq, void *v)
+> diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
+> index 2f77a37fb101..1a3294fad6c6 100644
+> --- a/fs/ext4/fast_commit.h
+> +++ b/fs/ext4/fast_commit.h
+> @@ -100,6 +100,7 @@ enum {
+>  	EXT4_FC_REASON_MIGRATE,
+>  	EXT4_FC_REASON_VERITY,
+>  	EXT4_FC_REASON_MOVE_EXT,
+> +	EXT4_FC_REASON_QUOTA,
+>  	EXT4_FC_REASON_MAX
+>  };
+>  
+> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+> index 880f664d6c04..8f3c1de720be 100644
+> --- a/fs/ext4/super.c
+> +++ b/fs/ext4/super.c
+> @@ -7560,6 +7560,8 @@ static ssize_t ext4_quota_write(struct super_block *sb, int type,
+>  	memcpy(bh->b_data+offset, data, len);
+>  	flush_dcache_folio(bh->b_folio);
+>  	unlock_buffer(bh);
+> +	/* Fast commit does not track quota file updates. */
+> +	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_QUOTA, handle);
+>  	err = ext4_handle_dirty_metadata(handle, NULL, bh);
+>  	brelse(bh);
+>  out:
+> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+> index 92048da9dae4..56edde70dbac 100644
+> --- a/include/trace/events/ext4.h
+> +++ b/include/trace/events/ext4.h
+> @@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
+> +TRACE_DEFINE_ENUM(EXT4_FC_REASON_QUOTA);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
+>  
+>  #undef EM
+> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+>  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+>  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+>  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
+> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},	\
+> +		{ EXT4_FC_REASON_QUOTA,		"QUOTA"})
+>  
+>  TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
+>  TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
 > 
-> -- 
-> 2.56.0
-> 
+> base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
