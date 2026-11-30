@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027764;
-	b=aSsVGkFgtsMoSDNvxZ/er4k0XW6MXqB/z3yMRd21jxIYEZaZm+mE4riIM1A306znQQyu
-	 acoS5GEMLJilgI5bc/0Le3v9//F4Uo/MwDT0qlI5t+Wcsge+pz+HTb+TmZv0Car9iLbRu
-	 av8qxX9We2bQZ2V3kz3M90D2/4KYbtHp5o4yA95NsMgorN/WJeISmfq/dUntAQ403Qgw9
-	 G8M6Vl8PZ8YiivxlPgJ6I4t+WTBN+GHBgfUsdIRXePw0b+nHx00kI2BItQEydCj+UwR1R
-	 Qja/gqGN+/ebgyPiJNW5Flv+XbAvTxTuskwpftkytyV2zGHDOSu3+j/Mdsr57cjmtGw==
+	t=1796027763;
+	b=gjIU7LE4TH5sPjuq5uLpnDbbukRl4+J8bwM6nZSm8AbmRvP1wMpLmXcJH/C8UYu1rJsB
+	 lIt/JKDm9eWMxMOjMwMhEaAlNpQez5OA0PzX7Lbvycd5PzeLbCleqe+TUtxeggrHJXcpc
+	 XcghgKCATCKh8BPK4hc4ajeO+x/P6rmoVarTS2rs/M4z8S3Y7PIWMXJOwkTFD2gY8+lQd
+	 6CRKSVCj3HFgDAUSFVfaDcVHvxLOLFyu9qww1q+w+PRQ0vim/ClU68UzWFdJZ7cSkrBa9
+	 vpDmaLhbdDtifse/wy8RraiEetjodlKl/fiNqF5kjuFuIYGYe74dKYwYXDY5Jx2T0fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027763;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
-	bh=k5VF6Dx6kF9NMtF+Y5ZOkYab5HOIl1FL41ZyO9m9Evk=;
-	b=kmxmGstx5EVk/oB9D1EURrEtGzHi5W2tIJG5lpLswoQrS5I5ThYXKZ9udKilNiZLtotN
-	 faxX8VOTumBjoQDaZD8V0a1hbWAa62cIm97IHZmCb/NY10fCwLnzjZFsMWJUwNWXt8J9/
-	 hSCW2FohBBUxYCURiK5QL8zukSW3/6tgKvaUmSOtdGpiPLarso4gtKx5Dz8RPac4WKzcV
-	 62Abc1Hmsq9l4Gs7NeVavYrxDL9BJomsmMyYCNrW/JSBcYfcf3H9j1YQppXexLUkK9yWh
-	 u9Q/Ia/HGaYDFsjpN7ske/UXF25V0thKcldIA52fKR5gWWZx6f0xdFiB/E9oEoX80tA==
+	bh=90u9fVyxdH6EsN+Jhgib+0CM36rvdsrUEhbDyX/08Qk=;
+	b=pOX+bgkkZIhgJhg8ZngK24498nL1WN3DMNA2mCjSWjSgnH6Fl4/tAKEnr5MZXco7NzAq
+	 pOkJLzNDLC+NKKHhBaKTXh3QSZuomrrjawa8Xy1aTw81ibc/LYeDFl5mkCydZfuVIYh6A
+	 MToair1etlvXhtdITdlW8WjpvyDr50VbNlxvJ8mtAdEgefsoEUUJavp5SIgDp+cvlszb1
+	 3Iwq3NudKsyWKnKdLF0R7bsPwTgW6Ftx7Zr4HrwJ08viOZBHDARU2LRgpUGUYqWX1vKpn
+	 tn94IGXbN/RjIocSeHsL3wrivMSRz44Sj5tjWKjA3ca4CdGNflnBRvZX5yxOrSe/kfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pisnp.net;
 	spf=pass smtp.mailfrom=pisnp.net;
-	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=YmdJlsHf;
+	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=SxvIK6gK;
 	arc=none smtp.remote-ip=49.212.243.145
 Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0BA606A681;
-	Mon, 30 Nov 2026 08:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0BA606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC93606A325;
+	Mon, 30 Nov 2026 08:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC93606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=YmdJlsHf
+	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=SxvIK6gK
 Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YpF6026348;
-	Mon, 30 Nov 2026 17:34:51 +0900 (JST)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YrdB026379;
+	Mon, 30 Nov 2026 17:34:53 +0900 (JST)
 	(envelope-from hiro@pisnp.net)
 Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
 	(authenticated bits=0)
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfO026202
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfQ026202
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Mon, 30 Nov 2026 17:34:50 +0900 (JST)
+	Mon, 30 Nov 2026 17:34:52 +0900 (JST)
 	(envelope-from hiro@pisnp.net)
-DKIM-Signature: a=rsa-sha256; bh=k5VF6Dx6kF9NMtF+Y5ZOkYab5HOIl1FL41ZyO9m9Evk=;
+DKIM-Signature: a=rsa-sha256; bh=90u9fVyxdH6EsN+Jhgib+0CM36rvdsrUEhbDyX/08Qk=;
         c=relaxed/relaxed; d=pisnp.net;
         h=From:Message-ID:To:Subject:Date;
-        s=rs20260908; t=1796027691; v=1;
-        b=YmdJlsHf3OpkXWkYgk6icl/WLOXnztTKXa+jlmQTaUrO8Dw9A7tFZVkB+TYb8VvX
-         a84T7we9HvPAvDSVRph56UQiPaNc2byRFjUaXL3BXylZq8Pnqcg/Ia2EnlwhYzIV
-         iSkCmvHt+LkuXUUdL7b3Df+izuWhyCatYcVdXTEgL33U3PzVGgYJOpjWqONmxVH+
-         v6KoRulv1JBhQPhqY7lfSRJmlJFDYCR1YEpG8zrT+ONzllZzAiPwWpF9wVgJS6yA
-         xun+sDD+cpWZmasOaNdSTWHbMHz9ZcxpBJKtJF4iFsNLyCz+iKd5M2W6C02Cd0pD
-         4DSAvw3xHTdHs4qRggzzHg==
+        s=rs20260908; t=1796027693; v=1;
+        b=SxvIK6gKRttQDiUS0Fe2S/EXM3xbF3YzV2f5sq5DKkSFBupW1WwLoR++BQQ+Rt8D
+         oA46jBOjjBTJiqhRfNBadik+rAxBkunSrkFEMRTHGXl/uqXCfA/C7piDj5NXm/hv
+         JkwfAp48TWG8kTva5BA+OQCnMQTb4ryJ/MEy7iLJgkjJPFzlJvZ+elV4NoE6KveA
+         v8ybI2O8IlMcxalnCtsJzsyn+IpvMoRSNTEpmAdwfmCyrJoEt4PtXat3y5qswUzN
+         gEqN+kM3/4KyOphlgkvzBqUkXqCI3RFxHyRQWc//U5LyrktIULwsEsYiyDzDnqb2
+         ufziOf4n7pBb0uEvkOzeow==
 From: Hirotaka Yamagata <hiro@pisnp.net>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
@@ -68,9 +68,9 @@ Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
         Minchan Kim <minchan@kernel.org>,
         Alexandre Marciano Gimenez <raging@google.com>,
         Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA handling
-Date: Mon, 30 Nov 2026 17:34:04 +0900
-Message-ID: <20261130083407.2669584-2-hiro@pisnp.net>
+Subject: [RFC PATCH v1 3/4] mm/volatile: purge volatile anonymous folios during reclaim
+Date: Mon, 30 Nov 2026 17:34:06 +0900
+Message-ID: <20261130083407.2669584-4-hiro@pisnp.net>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
 References: <20261130083407.2669584-1-hiro@pisnp.net>
@@ -84,465 +84,346 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Anti-Virus-Server: fsav312.rs.sakura.ne.jp
+X-Anti-Virus-Server: fsav115.rs.sakura.ne.jp
 X-Virus-Status: clean
 
-Userspace caches that hold regenerable data (such as decoded images or
-compiled assets) need a way to let the kernel discard cached pages under
-memory pressure without swap I/O, while being notified whether any pages
-were discarded when the range is marked active again.
+Connect the VM_VOLATILE VMA state and PTE_MARKER_PURGED entries to page
+reclaim and MADV_NONVOLATILE:
 
-Introduce the MADV_VOLATILE (26) and MADV_NONVOLATILE (27) madvise()
-behaviors and the corresponding VM_VOLATILE (VMA_VOLATILE_BIT) VMA flag
-on 64-bit architectures.
+1. In shrink_folio_list(), once a folio has been selected for reclaim by
+   normal LRU/MGLRU aging, call purge_volatile_folio() before allocating
+   swap space. It returns PURGE_DONE (free the folio), PURGE_RETRY (keep
+   it for a later attempt) or PURGE_NONE (reclaim it normally).
+2. In __purge_volatile_folio(), skip non-anonymous and KSM folios. For a
+   mapped folio, walk its anon_vma rmap under the anon_vma read lock and
+   check that every VMA mapping it has VM_VOLATILE set; if one does not
+   (e.g. after fork()), reclaim the folio normally. Otherwise unmap an
+   order-0 folio with TTU_PURGE to install PTE_MARKER_PURGED entries,
+   free its swap cache entry and freeze its refcount so that
+   shrink_folio_list() frees it.
 
-Check the whole range in check_volatile_range() before changing any VMA.
-Unmapped holes fail with -ENOMEM. File-backed, hugetlb, mixedmap and
-special VMAs fail with -EINVAL. MADV_VOLATILE additionally fails on
-mlocked VMAs (-EINVAL), because mlocked memory is not purged, and on
-mseal()ed VMAs (-EPERM), because sealed memory must not be discarded.
-MADV_NONVOLATILE stays allowed on mlocked and sealed VMAs. Conversely,
-mseal() fails with -EBUSY and seals nothing if its range contains a
-volatile page: MADV_NONVOLATILE first, then retry.
+   folio_ref_freeze() can fail on a reference taken without pinning
+   (speculative or FOLL_GET references, PFN walkers); such a holder
+   keeps the old contents, as after MADV_DONTNEED. The markers are in
+   place by then, so return PURGE_RETRY and let shrink_folio_list() keep
+   the folio, as it does when __remove_mapping() cannot freeze the
+   refcount, rather than swap it out. On the next attempt the folio is
+   unmapped and out of the swap cache, so the rmap walk is skipped and
+   only the freeze is retried. This also frees any other unmapped,
+   swap-backed anonymous folio outside the swap cache that reclaim meets
+   once volatile ranges are in use; no PTE or swap entry refers to such
+   a folio, so nothing is lost.
 
-The check also fails with -ENOMEM up front if the boundary splits would
-exceed max_map_count, so the usual failures change nothing. Only an
-allocation failure inside a split or merge can leave a prefix of the
-range changed. The start address is untagged, as for the other
-behaviors.
+   A folio that may be DMA-pinned is not purged: __purge_volatile_folio()
+   returns PURGE_NONE for it, so the regular pin handling keeps or
+   activates it, and it is not reported by the mm_purge_volatile_folio
+   tracepoint. try_to_unmap(TTU_PURGE) also backs off on a racing GUP
+   pin, and the folio is kept for a later pass. Mlocked mappings are
+   respected: try_to_unmap() keeps a folio mapped by a VM_LOCKED VMA and
+   moves it to the unevictable LRU.
+3. In madvise_volatile() for MADV_NONVOLATILE, walk the range with
+   walk_page_range() to find and clear PTE_MARKER_PURGED entries, and
+   return 1 if any page in the range was purged. If the call fails after
+   changing part of the range, it returns the error and leaves the
+   markers in place, so a retry reports them.
 
-Disallow MADV_VOLATILE and MADV_NONVOLATILE in process_madvise()
-(vector_madvise()), as its byte-count return value cannot unambiguously
-represent the positive purge status (1) returned by MADV_NONVOLATILE.
+Guard purge_volatile_folio() with a static branch (volatile_ranges_key)
+so that systems not using volatile ranges do not pay for it in the
+reclaim path. The first MADV_VOLATILE that passes validation enables it
+after dropping mmap_lock. The mvolatile.h declarations depend on
+CONFIG_64BIT && CONFIG_MMU, matching mm/Makefile.
 
-Also expose the "vo" mnemonic in /proc/<pid>/smaps and mmflags
-tracepoints.
-
-Based on the earlier volatile ranges series by John Stultz and Minchan
-Kim.
-
-Link: https://lore.kernel.org/1398806483-19122-1-git-send-email-john.stultz@linaro.org
 Cc: John Stultz <jstultz@google.com>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Alexandre Marciano Gimenez <raging@google.com>
 Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
 Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
 ---
- MAINTAINERS                            |   2 +
- fs/proc/task_mmu.c                     |   1 +
- include/linux/mm.h                     |  12 +++
- include/linux/mvolatile.h              |  18 ++++
- include/trace/events/mmflags.h         |   7 ++
- include/uapi/asm-generic/mman-common.h |   3 +
- mm/Makefile                            |   2 +-
- mm/madvise.c                           |  29 +++++
- mm/mseal.c                             |  20 ++++
- mm/mvolatile.c                         | 143 +++++++++++++++++++++++++
- 10 files changed, 236 insertions(+), 1 deletion(-)
- create mode 100644 include/linux/mvolatile.h
- create mode 100644 mm/mvolatile.c
+ include/linux/mvolatile.h |  32 +++++++-
+ mm/mvolatile.c            | 156 +++++++++++++++++++++++++++++++++++++-
+ mm/vmscan.c               |  14 ++++
+ 3 files changed, 199 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3a19da74d00c..390c2197b3d8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17528,8 +17528,10 @@ L:	linux-mm@kvack.org
- S:	Maintained
- W:	http://www.linux-mm.org
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-+F:	include/linux/mvolatile.h
- F:	include/uapi/asm-generic/mman-common.h
- F:	mm/madvise.c
-+F:	mm/mvolatile.c
- 
- MEMORY TECHNOLOGY DEVICES (MTD)
- M:	Miquel Raynal <miquel.raynal@bootlin.com>
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 5c54aebe2118..4bd0085f008a 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1248,6 +1248,7 @@ static void show_smap_vma_flags(struct seq_file *m, struct vm_area_struct *vma)
- #endif
- #ifdef CONFIG_64BIT
- 		[ilog2(VM_SEALED)] = "sl",
-+		[ilog2(VM_VOLATILE)] = "vo",
- #endif
- 	};
- 	size_t i;
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index dd09c438fa23..0f9373c40274 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -355,6 +355,9 @@ enum {
- 	DECLARE_VMA_BIT(UFFD_MINOR, 41),
- 	DECLARE_VMA_BIT(SEALED, 42),
- 	DECLARE_VMA_BIT(UFFD_RWP, 43),
-+#ifdef CONFIG_64BIT
-+	DECLARE_VMA_BIT(VOLATILE, 44),
-+#endif
- 	/* Flags that reuse flags above. */
- 	DECLARE_VMA_BIT_ALIAS(PKEY_BIT0, HIGH_ARCH_0),
- 	DECLARE_VMA_BIT_ALIAS(PKEY_BIT1, HIGH_ARCH_1),
-@@ -532,9 +535,13 @@ enum {
- #ifdef CONFIG_64BIT
- #define VM_ALLOW_ANY_UNCACHED	INIT_VM_FLAG(ALLOW_ANY_UNCACHED)
- #define VM_SEALED		INIT_VM_FLAG(SEALED)
-+#define VM_VOLATILE		INIT_VM_FLAG(VOLATILE)
-+#define VMA_VOLATILE		mk_vma_flags(VMA_VOLATILE_BIT)
- #else
- #define VM_ALLOW_ANY_UNCACHED	VM_NONE
- #define VM_SEALED		VM_NONE
-+#define VM_VOLATILE		VM_NONE
-+#define VMA_VOLATILE		EMPTY_VMA_FLAGS
- #endif
- #if defined(CONFIG_64BIT) || defined(CONFIG_PPC32)
- #define VM_DROPPABLE		INIT_VM_FLAG(DROPPABLE)
-@@ -1561,6 +1568,11 @@ static inline bool vma_is_anonymous(const struct vm_area_struct *vma)
- 	return !vma->vm_ops;
- }
- 
-+static inline bool vma_is_volatile(const struct vm_area_struct *vma)
-+{
-+	return vma_test_single_mask(vma, VMA_VOLATILE);
-+}
-+
- /*
-  * Indicate if the VMA is a heap for the given task; for
-  * /proc/PID/maps that is the heap of the main task.
 diff --git a/include/linux/mvolatile.h b/include/linux/mvolatile.h
-new file mode 100644
-index 000000000000..bc8828c8e6c4
---- /dev/null
+index bc8828c8e6c4..bf2625aad07b 100644
+--- a/include/linux/mvolatile.h
 +++ b/include/linux/mvolatile.h
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_MVOLATILE_H
-+#define _LINUX_MVOLATILE_H
+@@ -2,17 +2,47 @@
+ #ifndef _LINUX_MVOLATILE_H
+ #define _LINUX_MVOLATILE_H
+ 
++#include <linux/jump_label.h>
+ #include <linux/mm_types.h>
+ 
+-#ifdef CONFIG_64BIT
++/**
++ * enum purge_result - outcome of purge_volatile_folio()
++ * @PURGE_NONE: not purgeable, reclaim the folio normally (still locked).
++ * @PURGE_RETRY: purgeable, but a transient reference prevented the purge;
++ *	keep the folio for a later attempt (still locked).
++ * @PURGE_DONE: purged; the folio is unlocked, out of the swap cache and its
++ *	refcount is frozen to zero.
++ */
++enum purge_result {
++	PURGE_NONE,
++	PURGE_RETRY,
++	PURGE_DONE,
++};
 +
-+#include <linux/mm_types.h>
++/* mm/mvolatile.o is built only for 64BIT && MMU, see mm/Makefile. */
++#if defined(CONFIG_64BIT) && defined(CONFIG_MMU)
++DECLARE_STATIC_KEY_FALSE(volatile_ranges_key);
 +
-+#ifdef CONFIG_64BIT
-+int madvise_volatile(struct mm_struct *mm, unsigned long start,
-+		     unsigned long end, int behavior);
-+#else
-+static inline int madvise_volatile(struct mm_struct *mm, unsigned long start,
-+				   unsigned long end, int behavior)
+ int madvise_volatile(struct mm_struct *mm, unsigned long start,
+ 		     unsigned long end, int behavior);
++enum purge_result __purge_volatile_folio(struct folio *folio);
++
++static inline enum purge_result purge_volatile_folio(struct folio *folio)
 +{
-+	return -EINVAL;
++	if (!static_branch_unlikely(&volatile_ranges_key))
++		return PURGE_NONE;
++	return __purge_volatile_folio(folio);
 +}
-+#endif
-+
-+#endif /* _LINUX_MVOLATILE_H */
-diff --git a/include/trace/events/mmflags.h b/include/trace/events/mmflags.h
-index 935893e5ea53..cda8b8ec7b53 100644
---- a/include/trace/events/mmflags.h
-+++ b/include/trace/events/mmflags.h
-@@ -198,6 +198,12 @@ IF_HAVE_PG_ARCH_3(arch_3)
- # define IF_HAVE_VM_DROPPABLE(flag, name)
+ #else
+ static inline int madvise_volatile(struct mm_struct *mm, unsigned long start,
+ 				   unsigned long end, int behavior)
+ {
+ 	return -EINVAL;
+ }
++static inline enum purge_result purge_volatile_folio(struct folio *folio)
++{
++	return PURGE_NONE;
++}
  #endif
  
-+#ifdef CONFIG_64BIT
-+# define IF_HAVE_VM_VOLATILE(flag, name) {flag, name},
-+#else
-+# define IF_HAVE_VM_VOLATILE(flag, name)
-+#endif
-+
- #define __def_vmaflag_names						\
- 	{VM_READ,			"read"		},		\
- 	{VM_WRITE,			"write"		},		\
-@@ -233,6 +239,7 @@ IF_HAVE_VM_SOFTDIRTY(VM_SOFTDIRTY,	"softdirty"	)		\
- 	{VM_HUGEPAGE,			"hugepage"	},		\
- 	{VM_NOHUGEPAGE,			"nohugepage"	},		\
- IF_HAVE_VM_DROPPABLE(VM_DROPPABLE,	"droppable"	)		\
-+IF_HAVE_VM_VOLATILE(VM_VOLATILE,	"volatile")			\
- 	{VM_MERGEABLE,			"mergeable"	}		\
- 
- #define show_vma_flags(flags)						\
-diff --git a/include/uapi/asm-generic/mman-common.h b/include/uapi/asm-generic/mman-common.h
-index ef1c27fa3c57..cfaa94aea62a 100644
---- a/include/uapi/asm-generic/mman-common.h
-+++ b/include/uapi/asm-generic/mman-common.h
-@@ -79,6 +79,9 @@
- 
- #define MADV_COLLAPSE	25		/* Synchronous hugepage collapse */
- 
-+#define MADV_VOLATILE	26		/* Mark pages as volatile */
-+#define MADV_NONVOLATILE 27		/* Mark pages non-volatile, report if purged */
-+
- #define MADV_GUARD_INSTALL 102		/* fatal signal on access to range */
- #define MADV_GUARD_REMOVE 103		/* unguard range */
- 
-diff --git a/mm/Makefile b/mm/Makefile
-index e7245cb88c66..b4811b6e7a15 100644
---- a/mm/Makefile
-+++ b/mm/Makefile
-@@ -45,7 +45,7 @@ mmu-$(CONFIG_MMU)	+= process_vm_access.o
- endif
- 
- ifdef CONFIG_64BIT
--mmu-$(CONFIG_MMU)	+= mseal.o
-+mmu-$(CONFIG_MMU)	+= mseal.o mvolatile.o
- endif
- 
- obj-y			:= filemap.o mempool.o oom_kill.o fadvise.o \
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 96f2387b2f46..d9d9d5a7221f 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -33,6 +33,7 @@
- #include <linux/shmem_fs.h>
- #include <linux/mmu_notifier.h>
- #include <linux/swap_ops.h>
-+#include <linux/mvolatile.h>
- 
- #include <asm/tlb.h>
- 
-@@ -1548,6 +1549,8 @@ madvise_behavior_valid(int behavior)
- 	case MADV_KEEPONFORK:
- 	case MADV_GUARD_INSTALL:
- 	case MADV_GUARD_REMOVE:
-+	case MADV_VOLATILE:
-+	case MADV_NONVOLATILE:
- #ifdef CONFIG_MEMORY_FAILURE
- 	case MADV_SOFT_OFFLINE:
- 	case MADV_HWPOISON:
-@@ -1967,9 +1970,15 @@ static int madvise_do_behavior(unsigned long start, size_t len_in,
-  *		triggering read faults if required
-  *  MADV_POPULATE_WRITE - populate (prefault) page tables writable by
-  *		triggering write faults if required
-+ *  MADV_VOLATILE - mark pages in the given range as volatile, allowing
-+ *		the kernel to purge them under memory pressure.
-+ *  MADV_NONVOLATILE - mark pages in the given range as non-volatile and
-+ *		report if any pages in the range were purged.
-  *
-  * return values:
-  *  zero    - success
-+ *  1       - success, and at least one page in the range was purged
-+ *		(MADV_NONVOLATILE only).
-  *  -EINVAL - start + len < 0, start is not page-aligned,
-  *		"behavior" is not a valid value, or application
-  *		is attempting to release locked or shared pages,
-@@ -1999,6 +2008,18 @@ int do_madvise(struct mm_struct *mm, unsigned long start, size_t len_in, int beh
- 	if (error || !len_in)
- 		return error;
- 
-+	/*
-+	 * The volatile behaviors validate the whole range before changing any
-+	 * VMA, and MADV_NONVOLATILE can return 1, so they do not use the
-+	 * per-VMA walk below.
-+	 */
-+	if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE) {
-+		if (!PAGE_ALIGNED(len_in))
-+			return -EINVAL;
-+		start = get_untagged_addr(mm, start);
-+		return madvise_volatile(mm, start, start + len_in, behavior);
-+	}
-+
- 	error = madvise_lock(&madv_behavior);
- 	if (error)
- 		return error;
-@@ -2028,6 +2049,14 @@ static ssize_t vector_madvise(struct mm_struct *mm, struct iov_iter *iter,
- 		.tlb = &tlb,
- 	};
- 
-+	/*
-+	 * process_madvise() returns a byte count, which cannot carry the purge
-+	 * report of MADV_NONVOLATILE. Reject MADV_VOLATILE as well, it is of no
-+	 * use without its counterpart.
-+	 */
-+	if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE)
-+		return -EINVAL;
-+
- 	total_len = iov_iter_count(iter);
- 
- 	ret = madvise_lock(&madv_behavior);
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..058b2194fb1b 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -32,6 +32,24 @@ static bool range_contains_unmapped(unsigned long start, unsigned long end)
- 	return prev_end < end;
- }
- 
-+/*
-+ * Sealed memory must not be discarded, so refuse to seal volatile memory that
-+ * reclaim may purge: madvise(MADV_NONVOLATILE) first, then retry. Check every
-+ * VMA before sealing any, so that a refused mseal() changes nothing.
-+ */
-+static bool range_contains_volatile(unsigned long start, unsigned long end)
-+{
-+	VMA_ITERATOR(vmi, current->mm, start);
-+	struct vm_area_struct *vma;
-+
-+	for_each_vma_range(vmi, vma, end) {
-+		if (vma_is_volatile(vma))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int __mseal_range(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-@@ -75,6 +93,8 @@ static int mseal_range(unsigned long start, unsigned long end)
- 		return err;
- 	if (range_contains_unmapped(start, end))
- 		err = -ENOMEM;
-+	else if (range_contains_volatile(start, end))
-+		err = -EBUSY;
- 	else
- 		err = __mseal_range(start, end);
- 	mmap_write_unlock(current->mm);
+ #endif /* _LINUX_MVOLATILE_H */
 diff --git a/mm/mvolatile.c b/mm/mvolatile.c
-new file mode 100644
-index 000000000000..fbe1028aaf5c
---- /dev/null
+index fbe1028aaf5c..c111bc4f111d 100644
+--- a/mm/mvolatile.c
 +++ b/mm/mvolatile.c
-@@ -0,0 +1,143 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2014, LG Electronics, Minchan Kim <minchan@kernel.org>
-+ * Copyright (C) 2014 Linaro Ltd., John Stultz <john.stultz@linaro.org>
-+ */
-+#include <linux/syscalls.h>
-+#include <linux/mvolatile.h>
-+#include <linux/mm_inline.h>
-+#include <linux/pagemap.h>
-+#include <linux/rmap.h>
-+#include <linux/hugetlb.h>
-+#include <linux/mmu_notifier.h>
-+#include <linux/pgtable.h>
-+#include <linux/mman.h>
-+#include <linux/swap.h>
-+#include <linux/swapops.h>
-+#include <linux/pagewalk.h>
-+#include "internal.h"
-+#include "vma.h"
+@@ -18,6 +18,46 @@
+ #include "internal.h"
+ #include "vma.h"
+ 
++/* Enabled by the first MADV_VOLATILE, never disabled. */
++DEFINE_STATIC_KEY_FALSE(volatile_ranges_key);
 +
-+static int check_volatile_range(struct mm_struct *mm, unsigned long start,
-+				unsigned long end, int behavior)
++struct mvolatile_walker {
++	int page_was_purged;
++};
++
++static int mvolatile_check_purged_pte(pte_t *ptep, unsigned long addr,
++				     unsigned long next, struct mm_walk *walk)
 +{
-+	VMA_ITERATOR(vmi, mm, start);
-+	unsigned long prev_end = start;
-+	struct vm_area_struct *vma;
-+	bool make_volatile = behavior == MADV_VOLATILE;
-+	int splits = 0;
++	struct mvolatile_walker *vw = walk->private;
++	pte_t pte = ptep_get(ptep);
 +
-+	for_each_vma_range(vmi, vma, end) {
-+		if (vma->vm_start > prev_end)
-+			return -ENOMEM;
++	if (!pte_present(pte)) {
++		softleaf_t entry = softleaf_from_pte(pte);
 +
-+		if (vma_test_any_mask(vma, VMA_SPECIAL_FLAGS) ||
-+		    vma_test_any(vma, VMA_MIXEDMAP_BIT, VMA_HUGETLB_BIT))
-+			return -EINVAL;
++		if (softleaf_is_purged_marker(entry)) {
++			vw->page_was_purged = 1;
 +
-+		if (vma->vm_file)
-+			return -EINVAL;
-+
-+		/*
-+		 * Mlocked memory is not purged and sealed memory must not be
-+		 * discarded, so neither may become volatile. MADV_NONVOLATILE
-+		 * stays allowed.
-+		 */
-+		if (make_volatile && vma_test(vma, VMA_LOCKED_BIT))
-+			return -EINVAL;
-+		if (make_volatile && vma_is_sealed(vma))
-+			return -EPERM;
-+
-+		/* Only the first and last VMA can need a split. */
-+		if (vma_is_volatile(vma) != make_volatile)
-+			splits += (vma->vm_start < start) + (vma->vm_end > end);
-+
-+		prev_end = vma->vm_end;
++			/* Clear the marker, the next access maps a zero page. */
++			pte_clear(walk->mm, addr, ptep);
++		}
 +	}
-+
-+	if (prev_end < end)
-+		return -ENOMEM;
-+
-+	/*
-+	 * Fail before changing any VMA if the splits would exceed
-+	 * max_map_count, rather than in split_vma() after earlier VMAs have
-+	 * been changed.
-+	 */
-+	if (splits && mm->map_count + splits > get_sysctl_max_map_count())
-+		return -ENOMEM;
-+
 +	return 0;
 +}
 +
-+/**
-+ * madvise_volatile() - Mark or unmark the VMAs in [start, end) volatile
-+ * @mm: target mm_struct
-+ * @start: start address, page aligned
-+ * @end: end address (exclusive), page aligned
-+ * @behavior: %MADV_VOLATILE or %MADV_NONVOLATILE
-+ *
-+ * The whole range is checked before any VMA is changed, so unmapped holes,
-+ * unsupported VMAs and VMA splits beyond max_map_count fail with nothing
-+ * changed. Only an allocation failure while splitting or merging a VMA can
-+ * leave a prefix of the range changed.
-+ *
-+ * Return: 0 on success or a negative errno.
-+ */
-+int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long end, int behavior)
++static const struct mm_walk_ops mvolatile_walk_ops = {
++	.pte_entry = mvolatile_check_purged_pte,
++	.walk_lock = PGWALK_RDLOCK,
++};
++
++static int mvolatile_check_purged(struct mm_struct *mm, unsigned long start,
++				 unsigned long end)
 +{
-+	VMA_ITERATOR(vmi, mm, start);
-+	struct vm_area_struct *vma, *prev;
-+	int ret = 0;
++	struct mvolatile_walker vw = { .page_was_purged = 0 };
 +
-+	if (start >= TASK_SIZE || end > TASK_SIZE)
-+		return -EINVAL;
++	walk_page_range(mm, start, end, &mvolatile_walk_ops, &vw);
++	return vw.page_was_purged;
++}
 +
-+	if (mmap_write_lock_killable(mm))
-+		return -EINTR;
+ static int check_volatile_range(struct mm_struct *mm, unsigned long start,
+ 				unsigned long end, int behavior)
+ {
+@@ -79,14 +119,17 @@ static int check_volatile_range(struct mm_struct *mm, unsigned long start,
+  * The whole range is checked before any VMA is changed, so unmapped holes,
+  * unsupported VMAs and VMA splits beyond max_map_count fail with nothing
+  * changed. Only an allocation failure while splitting or merging a VMA can
+- * leave a prefix of the range changed.
++ * leave a prefix of the range changed; %MADV_NONVOLATILE then returns the
++ * error without consuming purged pages, so that a retry reports them.
+  *
+- * Return: 0 on success or a negative errno.
++ * Return: 0 on success, 1 if %MADV_NONVOLATILE found purged pages in the
++ * range, or a negative errno.
+  */
+ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long end, int behavior)
+ {
+ 	VMA_ITERATOR(vmi, mm, start);
+ 	struct vm_area_struct *vma, *prev;
++	bool validated = false;
+ 	int ret = 0;
+ 
+ 	if (start >= TASK_SIZE || end > TASK_SIZE)
+@@ -98,6 +141,7 @@ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long en
+ 	ret = check_volatile_range(mm, start, end, behavior);
+ 	if (ret)
+ 		goto out;
++	validated = true;
+ 
+ 	vma = vma_iter_load(&vmi);
+ 	prev = vma_prev(&vmi);
+@@ -137,7 +181,115 @@ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long en
+ 		prev = vma;
+ 	}
+ 
++	if (behavior == MADV_NONVOLATILE)
++		ret = mvolatile_check_purged(mm, start, end);
 +
-+	ret = check_volatile_range(mm, start, end, behavior);
-+	if (ret)
-+		goto out;
+ out:
+ 	mmap_write_unlock(mm);
++	/* Outside mmap_lock: static_branch_enable() takes cpus_read_lock(). */
++	if (validated && behavior == MADV_VOLATILE &&
++	    !static_key_enabled(&volatile_ranges_key))
++		static_branch_enable(&volatile_ranges_key);
+ 	return ret;
+ }
 +
-+	vma = vma_iter_load(&vmi);
-+	prev = vma_prev(&vmi);
-+	if (start > vma->vm_start)
-+		prev = vma;
++/**
++ * __purge_volatile_folio() - Discard a folio only mapped by volatile VMAs
++ * @folio: locked folio isolated for reclaim
++ *
++ * If every VMA mapping the order-0 anonymous @folio is volatile, replace its
++ * PTEs with PTE_MARKER_PURGED markers, drop its swap cache and freeze its
++ * refcount.
++ *
++ * Context: Caller holds the folio lock; @folio is not on the LRU.
++ * Return: see &enum purge_result.
++ */
++enum purge_result __purge_volatile_folio(struct folio *folio)
++{
++	struct anon_vma *anon_vma;
++	struct anon_vma_chain *avc;
++	pgoff_t pgoff_start, pgoff_end;
++	bool mapped = false;
 +
-+	for_each_vma_range(vmi, vma, end) {
-+		const unsigned long curr_start = max(vma->vm_start, start);
-+		const unsigned long curr_end = min(vma->vm_end, end);
-+		vma_flags_t vma_flags = vma->flags;
++	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
++	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(folio), folio);
 +
-+		if (behavior == MADV_VOLATILE) {
-+			if (!vma_is_volatile(vma)) {
-+				vma_flags_set(&vma_flags, VMA_VOLATILE_BIT);
-+				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-+						       curr_end, &vma_flags);
-+				if (IS_ERR(vma)) {
-+					ret = PTR_ERR(vma);
-+					goto out;
-+				}
-+				vma_start_write(vma);
-+				vma_set_flags(vma, VMA_VOLATILE_BIT);
-+			}
-+		} else { /* MADV_NONVOLATILE */
-+			if (vma_is_volatile(vma)) {
-+				vma_flags_clear(&vma_flags, VMA_VOLATILE_BIT);
-+				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-+						       curr_end, &vma_flags);
-+				if (IS_ERR(vma)) {
-+					ret = PTR_ERR(vma);
-+					goto out;
-+				}
-+				vma_start_write(vma);
-+				vma_clear_flags(vma, VMA_VOLATILE_BIT);
-+			}
-+		}
-+		prev = vma;
++	if (!folio_test_anon(folio) || folio_test_ksm(folio))
++		return PURGE_NONE;
++
++	/* Like swap-out, keep a folio the pin holder may still be using. */
++	if (folio_maybe_dma_pinned(folio))
++		return PURGE_NONE;
++
++	/*
++	 * An earlier attempt may have installed the markers and dropped the
++	 * swap cache, and then failed to freeze the refcount. The folio can no
++	 * longer be found through its anon_vma, but no PTE or swap entry refers
++	 * to it either, so just retry the freeze. Lazyfree folios take their
++	 * own path in shrink_folio_list().
++	 */
++	if (!folio_mapped(folio)) {
++		if (!folio_test_swapbacked(folio) || folio_test_swapcache(folio) ||
++		    folio_test_large(folio))
++			return PURGE_NONE;
++		goto freeze;
 +	}
 +
-+out:
-+	mmap_write_unlock(mm);
-+	return ret;
++	anon_vma = folio_lock_anon_vma_read(folio, NULL);
++	if (!anon_vma)
++		return PURGE_NONE;
++
++	pgoff_start = folio_pgoff(folio);
++	pgoff_end = pgoff_start + folio_nr_pages(folio) - 1;
++
++	/*
++	 * Keep the contents if any VMA mapping the folio, e.g. in a child
++	 * after fork(), is not volatile.
++	 */
++	anon_rmap_tree_foreach(avc, anon_vma, pgoff_start, pgoff_end) {
++		struct vm_area_struct *vma = avc->vma;
++
++		if (!vma_is_volatile(vma)) {
++			anon_vma_unlock_read(anon_vma);
++			return PURGE_NONE;
++		}
++		mapped = true;
++	}
++	anon_vma_unlock_read(anon_vma);
++
++	/* Not expected for a mapped folio, but never purge without a VMA. */
++	if (!mapped)
++		return PURGE_NONE;
++
++	/* Only order-0 folios are supported for now. */
++	if (folio_test_large(folio))
++		return PURGE_NONE;
++
++	try_to_unmap(folio, TTU_PURGE | TTU_SYNC);
++
++	/*
++	 * try_to_unmap_one() backs off if the folio got pinned meanwhile or is
++	 * mapped by a VM_LOCKED VMA; in the latter case it restores the mlock,
++	 * so the folio goes to the unevictable LRU. Some mappings may already
++	 * hold markers, so retry rather than swap the folio out.
++	 */
++	if (folio_mapped(folio))
++		return PURGE_RETRY;
++
++	/* Other PTEs still refer to the swap entry, the data must stay. */
++	if (folio_test_swapcache(folio) && !folio_free_swap(folio))
++		return PURGE_NONE;
++
++freeze:
++	/*
++	 * Like __remove_mapping(), back off on a transient reference. No new
++	 * pin can be taken from here on; the holder of a reference taken
++	 * without pinning (speculative or FOLL_GET) keeps the old contents,
++	 * as after MADV_DONTNEED.
++	 */
++	if (!folio_ref_freeze(folio, 1))
++		return PURGE_RETRY;
++
++	folio_unlock(folio);
++	return PURGE_DONE;
 +}
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index f11491ee9ed5..b72078a37930 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -59,6 +59,7 @@
+ #include <linux/mmu_notifier.h>
+ #include <linux/parser.h>
+ #include <linux/swap_ops.h>
++#include <linux/mvolatile.h>
+ 
+ #include <asm/tlbflush.h>
+ #include <asm/div64.h>
+@@ -1252,6 +1253,19 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			continue;
+ 		}
+ 
++		/*
++		 * Discard folios only mapped by volatile VMAs instead of
++		 * allocating swap for them.
++		 */
++		switch (purge_volatile_folio(folio)) {
++		case PURGE_DONE:
++			goto free_it;
++		case PURGE_RETRY:
++			goto keep_locked;
++		case PURGE_NONE:
++			break;
++		}
++
+ 		/*
+ 		 * Anonymous process memory has backing store?
+ 		 * Try to allocate it some swap space here.
 -- 
 2.56.1.839.g22a8290db9-goog
 
