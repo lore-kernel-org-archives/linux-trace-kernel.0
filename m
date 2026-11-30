@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047952;
-	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
-	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
-	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
-	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
-	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
+	t=1796048619;
+	b=o0Bu3BG40tfXJV1OFpdTGZO4lsg2JxQblKYPK5uo2r67nwSLqJbdneUpA1eLwl3U1R+R
+	 DufdI/fTJfRTpFeeWChGTe7fdgdEQMPksbEzldcmSX/EOpCd2tLQIyODRlJVnLQ55Q1jW
+	 Npb7GRpweHZYrOJONjnxrAK4n9Pdrw/5hJPQu8hOCsOQ0waskO2F5Qw11US9UH6X2t0qE
+	 c44zrpBf9EJs6tG9bFifzn9iYxi3VEdQwFAgZvf5JjEJ7vwwubIHGGvLJiCY8L3EvVQR6
+	 iQq300lNBAWOMtCQnB2qBC6OEccIK0JLhITwrey2g3dSym5FaQj0dGAVIX3RNU6RLrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048619;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
-	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
-	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
-	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
-	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
+	bh=c00hy2rbj3T1nGFpyb7xBRgLH+sLwGRJyt0W0TDnqdU=;
+	b=Zt1sGM/FALn488+ZaWsyBKcWCFvPe8LLwknA8SrgBWADu1wUyzlW2mb0lPvVm+5a+Foy
+	 AEB/u7gfdbORxzCg5BvG88TkLPVFeqCoY6e3nxMk5pxd5F8XuyYKmu/CW5u2zMXkVgaow
+	 o1LBviwMPNO1U8ZsxexwZ4fO0j7uFebLjdPGtPcF3JIsCp8W+8NwEYZC0jcS9uGY8gMfR
+	 ewtMuidJgPC1WOMNcvVN9iSIujwzB7Ba8HBZjWF99rd/7GpbNpCRjrL+R81Jvnq3cwwNt
+	 qGvMfjm1Hbi+SFAQ95cT6khigwgYTGwsCgA8c1EF6LZoyx+bJYM4iC99kew9BQxtGjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNKS7upq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
-	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0532606A32A;
+	Mon, 30 Nov 2026 14:23:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
-	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNKS7upq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5674E1F00897;
+	Mon, 30 Nov 2026 14:23:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047951;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	s=k20260515; t=1796048619;
+	bh=c00hy2rbj3T1nGFpyb7xBRgLH+sLwGRJyt0W0TDnqdU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
-	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
-	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
-	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
-	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
-	 WRqtpf8Cy0MBA==
-Date: Mon, 30 Nov 2026 15:12:24 +0100
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
-	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
-	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-ID: <aw2D9rP-d63n4PcK@beelink>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
- <179603667800.328104.9375209355503748002.b4-ty@b4>
+	b=eNKS7upqiyvN8ZQ4f0DV2DtPfGbEm+ebM7fdzUEw2zt4HscMcLwkUBHhWu9G2XhFX
+	 jdEbu0rSmLBwM3lgH/p906h9kBwTdQEug3kMrcdBoswR4xfQV3/gT2qPoB4DoLFGMu
+	 cHBLYl4E70iWVk+5262B2bCFqcq9hYL1rrnt6N5jx4GRNCn++mAXsg3En5EZuecJTn
+	 H3ygcPEKNjITXaljQhfKBUbST6/aSBw715YJ3Pf/nKorhWGi7cxEX24cH4JglDKmIx
+	 5uPjv6Cu3t2pZ/4R30X9EiQY5azCBCH/hBr4HRbyAsIjHQBZGwj7+Lw2mTXUB+sEIl
+	 +KrdPoZmidFKw==
+Date: Mon, 30 Nov 2026 15:23:33 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Amir Goldstein <amir73il@gmail.com>, linux-fsdevel@vger.kernel.org
+Cc: Chris Down <chris@chrisdown.name>, 
+	Miklos Szeredi <mszeredi@redhat.com>, linux-unionfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH v2 06/13] ima: handle errors from resolving the real inode
+Message-ID: <20261130-tresor-jungtier-stabil-0d2400376d46@brauner>
+References: <20261116-work-ovl-d_real-v2-0-90564c4ae347@kernel.org>
+ <20261116-work-ovl-d_real-v2-6-90564c4ae347@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -65,56 +59,34 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
+In-Reply-To: <20261116-work-ovl-d_real-v2-6-90564c4ae347@kernel.org>
 
-On Nov 30 2026, Benjamin Tissoires wrote:
-> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> > Add spi-hid transport driver
-> > 
-> > This series picks up the spi-hid driver work originally started by
-> > Microsoft. The patch breakdown has been modified and the implementation
-> > has been refactored to address upstream feedback and testing issues. We
-> > are submitting this as a new series while keeping the original sign-off
-> > chain to reflect the history.
-> > 
-> > [...]
-> 
-> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+On Mon, Nov 16, 2026 at 10:44:03AM +0100, Christian Brauner wrote:
+> Currently, if overlayfs fails to resolve the data of a file it hands
+> back the overlayfs inode. process_measurement() then sees
+> real_inode == inode, skips the detection of changes in the backing file
+> and returns the cached verdict.
 
-I've temporarily dropped the series from for-next. We are missing SoB
-from Jarrett in patches 1, 2, and 9.
+Ok, Mimi asked off-list whether this is limited to overlayfs with an
+fsverity backing file because she couldn't reproduce it on a simple
+overlay. Answering here so it's on the list and because Mimi said that's
+ok:
 
-Cheers,
-Benjamin
+It's not limited to verity. ovl_d_real() can only fail for D_REAL_DATA
+and only in ovl_verify_lowerdata():
 
-> 
-> [01/11] Documentation: Correction in HID output_report callback description.
->         https://git.kernel.org/hid/hid/c/13e66e46f131
-> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
->         https://git.kernel.org/hid/hid/c/5650fa1193f2
-> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
->         https://git.kernel.org/hid/hid/c/228adae75caa
-> [04/11] HID: spi-hid: add spi-hid driver HID layer
->         https://git.kernel.org/hid/hid/c/198270c33dc0
-> [05/11] HID: spi-hid: add HID SPI protocol implementation
->         https://git.kernel.org/hid/hid/c/bfa737d083ac
-> [06/11] HID: spi-hid: add spi_hid traces
->         https://git.kernel.org/hid/hid/c/10e0ca21496a
-> [07/11] HID: spi-hid: add ACPI support for HID over SPI
->         https://git.kernel.org/hid/hid/c/53a73eb282b9
-> [08/11] dt-bindings: input: Document hid-over-spi DT schema
->         https://git.kernel.org/hid/hid/c/373cb0928cbe
-> [09/11] HID: spi-hid: add device tree support for HID over SPI
->         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-> [10/11] HID: spi-hid: add power management implementation
->         https://git.kernel.org/hid/hid/c/547efcd26b57
-> [11/11] HID: spi-hid: add panel follower support
->         https://git.kernel.org/hid/hid/c/b0515d0016cb
-> 
-> Cheers,
-> -- 
-> Benjamin Tissoires <bentiss@kernel.org>
-> 
-> 
+(1) lazy lookup of lower data
+
+    For example, a metacopy file whose redirect points into a data-only
+    lower layer (lowerdir=...::data). If that data file can't be found
+    then the lookup fails.
+
+(2) verity=on/require
+
+    If the data file doesn't match the digest stored in the metacopy
+    file validation fails.
+
+On a simple overlay without metacopy the lower dentry is the data. So
+d_real() can't fail because nothing has to be resolved.
