@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163872;
-	b=arI5jHCXEWnXr13Jv0NraQJ86i73HEm1Q0WK/rTJL4842yfe72teYe2T5La3YA/BqwwL
-	 G+BgIyDdMBr+mCIX0uYCo5r8UX8U4jLD6PA49y3p6DX91oKjcduDFg/ob525zBTyFZXcl
-	 VZJL68tXAH33ug4oZp/5TWARX0QNWkdK9Bxfr7SvZirxEFM5dY8JykrmNhH0hEUctg0D9
-	 BffgTvxHLXccARkzc7sLwoB07qeqoorGMWhO0IaPhoVhTxLz8JGQMwTdRCIvlhOp6ifmS
-	 DUyofBW+JjLirDyA2e6ShZMJZT0CspYWEm36YLRZXFMfkNmhZpnF9lc6XsV3QXQzDNg==
+	t=1796164074;
+	b=stUFDU7TWeRMdaIN8mJKo5sacbHymmf02Dr4yz/makcTkn+buI3vIUVcngTYE/K3rHtC
+	 K4l9GICqYWS/yCzYdoSlhw51659mDG4oYYKzLEaqy4ztNex+wb1U5AjYidJPWo1TDUDxa
+	 3yrQNwi+rGkTsWksWi0Mucf6oWLefNfdYSuumWpcL7d71pgk9VOeAqlQSYRhLwcJGkEdL
+	 mFDIYmMn1BsNzXFG+b7gKIf+ffUZhnToiwuKJcc/bMe4aeb/DufCqoBiXRlPnoLE2BlHz
+	 TlNWRy18TR3k38SnvyRvaguJDMlEnP9rt5GjlW1aikDd7vPAP4u9cZAXh04ZVHzJaOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163872;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=puJr91iM3e3C0a5Y4stIOtF5aYIDEbN/T9zeIkkdC4A=;
-	b=nEOu5oj5CQRGoxHoIKY14KIuJ84Y651PKxVgtBNdaWvGHVVGEgiu6pDN/ze3bf2l+JLn
-	 wkH2b3LMrSA5SrrhlrBTlX03c37B6l82iLDtrU5+FyVWeGtZkEZaNk+p7Y61igkM21cDR
-	 8+bAEptmPgzBt5efwe/GxLDi+1p1Fvf8fgmP/vPYVwueSu7HikZLj0Iu+xAmJuPusmPlq
-	 rTNyEfd8z1Oh1aRUFj3VpAiOIAJi1ifF58eLKxM9LBLb6XeW5XS1KQZ7dO8R6jak7iFnB
-	 1DBAakvQK9dZYtrR2WgW7O/9mPEq28Kug1ebf1WHPtDTnthyoShC+38/Mf2MqVjf80Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
+	b=VrDI11/9ilhgYfq/RGIUM7Oibp/F5F+ltqW75XxMA2wASjOgPHefEKJnX0sJxC3yTrNR
+	 gsDdZSQX9KXlVPl/Qv7JTmwqKboj8YTEP5OqKjUTeRrTQpqd0z8kAr3SRsZ9HwFLi74Yy
+	 gZV3OobZCaNvzpzRdc6vo/0uRUP/DLACZqhJdu8TmtThSk8C8Ni4+D7FQrGeEp+aU4HUN
+	 cW54pA1RHTEbT9z1B1vW1ABPlqXWzYvQoDQAH/fq8imD5yz3ZD1+9V9qMAs/bpRMZwmlb
+	 oAzU5ltNqVAMgn2GdSv6d4nC3VAJT5YTzsZVYXh73XyrkPgrSfrQvZ5sOLQg3OXtH+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiEy56aY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7ateiUw;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E057606A325;
-	Tue,  1 Dec 2026 22:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5775606A32A
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5775606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiEy56aY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBBB51F00897;
-	Tue,  1 Dec 2026 22:24:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163872;
-	bh=puJr91iM3e3C0a5Y4stIOtF5aYIDEbN/T9zeIkkdC4A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iiEy56aYP6s3lQP0BoJ4h5rwvwNw6hnPd7o6bg+wFcku16t77vpWPIXeKkgnulhKk
-	 osDlRzxFRObpmiWwo6iYUvi1Jcp0MmcySMoW3MkV+rSTKqcSud5tEqc4+wCP5ftH1N
-	 5zKf1tqsvFRPXRCvRcLIecsH3oNCIR8quBZ3JlHqZY7qrXF7T4CMJB8Q+zmRp6uIln
-	 8ZyageZdcSw1aI7vOhNPxOLCTiShWX28ly849P5MLNQsjcM2yYEtUab2QSqatJoPLG
-	 Xa04Rsjz0IZ2d2MNlFcxfdhk6Dc6PX17COdS6seby+fBEkrqz1ZPec4keKdlL/IZkJ
-	 IWdcItaoa97SQ==
-Message-ID: <sashiko-outbox-244341@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: keep internal quota inode growth out of fast
- commits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wesley Atwell" <atwellwea@gmail.com>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261201.da276679711b4a31aaa4af05bfcbc1be@gmail.com>
-References: <20261201.da276679711b4a31aaa4af05bfcbc1be@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 22:24:31 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7ateiUw
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491971ac844so10720932f8f.2
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:27:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796164072; x=1796768872; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
+        b=W7ateiUw/FUsAdT4l8ZZDCo6yXOsUnbWw9sScsflcQXdy1sXI0letnYUT7YeUybec1
+         Qis0kb6FLlE/+GAWEycv0ioDDrXdFY0UpG3LElk6bwC7910ksLvreHaubkJ/4WGte4Td
+         Odj197C/Hpt3p0bbl1hkHwmizw53c9YAhaWlBfexxrbc+mCN0TimiVQC6XYxNW6c3T3m
+         KFpRUSOmZPrGnMDl2hieKFxPRMsYIoDxSB3xRqAF+afmdAoyDx6aw1XYCWsra//o+154
+         Oy0x559mw4xf/2Ywll3B6MnRmdW274rFzZN4jTfEZOiQyQngkcRbTRB3yD7NGRgjcaUq
+         8Wgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796164072; x=1796768872;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
+        b=HOM2BCM5fWehI0/WyarkC56bMbJh4FwE8FhMpJ+sN9+7UvN2JQJVrvNQCRf8k0dMl3
+         lyNLyVmrhandH0G4aP8LKRYfJ4r4wj4aM0XRLfeSs/iICkFxXx2kUmDVVyWzIskbkcmL
+         +GdwuZPV80j5iiWEMIUYjAhZ0FT2Qzg6YKWXYx0hvdDzl2ht9iw0HLNfpZZllMnWWm+x
+         vjDiBc5YgN+ME0fZocAQYqbqbPWeDCJlHTWVMnRoGOnub3H8uF3WjbaAZfS3nrktzV2w
+         pogzrWxu6ifRmhRrUnE4nIkDdqV2deoyTnmNBJnDGJA7WIDMwKSQh7JNM39Uxntbbliq
+         zTZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWLVGg72JVG3jRHD7w1vxfZkU4U7cqOTlU68Xgdr1SYcTY3gDixUysMvFslQK7qXdgW4BgQsTT3g/pneA4Aau7wFQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Su1qscFpfWqKIkUNyWz1kaLoYTApgLWUVrTvpS1SlXGa5MWAo
+	ljBxwOAku6MwNZhoADY8jJSoOb47osfF1VJnbxeZyWVHa+XiakK9YMaK
+X-Gm-Gg: AZFdTZe//melqN0WeElENomyk00GaSfhXhdwlSzM0J8+4r6Qdz6RxzcPz5zzpai26LW
+	ppxYo2MKa0jiJb5mygSm8NH65+RLnOqHI0mEfWkshHIl3ZS33mXMDPtqy85RjBkM7VLOXZTyDKT
+	ipZrALFBSwENlU20qiAUJmxNkbUkP8HU29CXSUpTQyHEVP+MXcG2FaTvg/m4qhZQjJfqHTggMBw
+	5oBLj/FGFf8E2jol967fT/nwkOvOUx8d9kdVQVbN0VhXLVwhwZOCfudNbdN/CRVf97AxLxoQJ+l
+	FFywhqZAsqBUYDHm45n/JVni294ZXQoyun5oASV5zZpKoLuSPHzUMqGl5RJT31hAcP/e5qtyR8G
+	9sxv3Xz3JEhIiJODRU7DPN5uS5FApH0m7Br78Z5H9Ms5VM+SLw/ZO8stg6g7xJqQKWYzRp5oLN2
+	ht/3IxwPI9P53gpFqVQXwJ6d8lPbJUOPsqUtxl6o8jUDS1hsNgQlC6X0W7KlZmBodGKFPyXqdBK
+	PjIEloz4Wjni34DAvlqTHkKQ18UTrJiC2YGkFjjyDjHoca2QgT56HnSpQG9Jt8bkrxFq7KtCkJl
+	xs0WXzM5Q6E2CqDkEA8iTzqzdnev2ngpw9xQaoR87Uk/vKlGsby/WoWEpDUyFw2j
+X-Received: by 2002:a5d:5d10:0:b0:4a7:f82a:7f6d with SMTP id ffacd0b85a97d-4abaa9769demr80962224f8f.6.1796164072148;
+        Tue, 01 Dec 2026 14:27:52 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm80687526f8f.59.2026.12.01.14.27.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 14:27:51 -0800 (PST)
+Date: Tue, 1 Dec 2026 22:27:50 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+ bpf@vger.kernel.org, rostedt@goodmis.org, mhiramat@kernel.org,
+ mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
+ frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
+ will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+ npiggin@gmail.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Message-ID: <20261201222750.5f97992a@pumpkin>
+In-Reply-To: <c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org>
+	<20261201111333.2bc36726@pumpkin>
+	<c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,264 +108,38 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ext4: internal quota inode queued on s_fc_q when fallback
-  clears ineligible flag
-- [Medium] ext4: premature return in ext4_fc_commit() when fallback
-  clears ineligible flag
-- [Low] ext4: missing EXT4_FC_REASON_QUOTA_INODE in ext4_fc_stats
-  tracepoint TP_printk
-- [Low] ext4: duplicate ext4_fc_mark_ineligible() call on
-  block-allocating quota writes
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] ext4: stale FC_Q_STAGING entries survive full commit in
-  ext4_fc_cleanup() [1]
---
+On Tue, 1 Dec 2026 23:03:55 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-commit dcaa353a248a8dfde49d12865c6eaba385032da3
-Author: Wesley Atwell <atwellwea@gmail.com>
+> Le 01/12/2026 =C3=A0 12:13, David Laight a =C3=A9crit=C2=A0:
+> > On Mon, 30 Nov 2026 20:21:39 -0800
+> > Song Liu <song@kernel.org> wrote:
+> >  =20
+> >> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+> >> functions"), every function marked inline is also notrace. When the
+> >> compiler does not inline such a function, the out-of-line copy cannot
+> >> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+> >> be livepatched. =20
+> >=20
+> > That seems entirely reasonable to me.
+> > Anything marked inline is really expected to be inlined (even if the
+> > compiler decides otherwise). =20
+>=20
+> Obviously not, see commit 60a3cdd06394 ("x86: add optimized inlining")
 
-ext4: keep internal quota inode growth out of fast commits
+That is just because some things are marked inline that really shouldn't be.
+And they are still marked inline, and the code author probably expected them
+to be inlined, that patch just lets the compiler not inline them.
+It has also forced a lot of other code be marked always_inline=20
+I remember the sheer amount of object code that some large (too large)
+nested #defines generated on the SYSV kernel - inlined bloat isn't new.
 
-This commit marks the filesystem fast-commit ineligible when an internal
-quota inode maps blocks or grows in size, and rechecks ineligibility in
-ext4_fc_perform_commit() and ext4_fc_commit().
+David
 
-Link: https://lore.kernel.org/all/20261201013742.1562967-1-maxing.lan@byted=
-ance.com/
+>=20
+> Christophe
 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index 9beb423b208f8..0c072cf800a4e 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -1414,13 +1414,20 @@ static int ext4_fc_perform_commit(journal_t *jour=
-nal, tid_t commit_tid)
->  	 * doing logical-to-physical mapping.
->  	 */
->  	alloc_ctx =3D ext4_fc_lock(sb);
-> +	/* A drained handle may have made this transaction ineligible. */
-> +	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
-> +		ret =3D -EAGAIN;
-> +		goto out_unlock_fc;
-> +	}
->  	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
->  		ext4_set_inode_state(&iter->vfs_inode,
->  				     EXT4_STATE_FC_COMMITTING);
->  	}
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can ext4_fc_cleanup()
-promote stale entries [1] from FC_Q_STAGING into FC_Q_MAIN when an
-active handle in the committing transaction tracks updates after
-JBD2_FULL_COMMIT_ONGOING is set?
-
-CPU0 (transaction T)              CPU1 (kjournald2, transaction T)
-ext4_unlink()
-  ext4_journal_start()
-                                  jbd2_journal_commit_transaction()
-                                    j_flags |=3D JBD2_FULL_COMMIT_ONGOING
-  ext4_fc_track_unlink()
-    __track_dentry_update()
-      list_add_tail(...,
-        &s_fc_dentry_q[FC_Q_STAGING])
-  ext4_journal_stop()
-                                    jbd2_journal_wait_updates()
-                                    ...
-                                    ext4_fc_cleanup(journal, 1, T)
-                                      /* drains FC_Q_MAIN only */
-                                      list_splice_init(
-                                        &s_fc_dentry_q[FC_Q_STAGING],
-                                        &s_fc_dentry_q[FC_Q_MAIN])
-                                        <-- stale T entry in FC_Q_MAIN
-
-__track_dentry_update() and ext4_fc_track_template() queue updates onto
-FC_Q_STAGING while JBD2_FULL_COMMIT_ONGOING is set.  Because
-jbd2_journal_commit_transaction() sets that flag before calling
-jbd2_journal_wait_updates(), in-flight handles in transaction T land on
-FC_Q_STAGING.
-
-At the end of full commit T, ext4_fc_cleanup() only drains FC_Q_MAIN and
-splices FC_Q_STAGING into FC_Q_MAIN for transaction T+1.  A fast commit in
-T+1 then logs those already-committed updates, so crash recovery replays
-them after full commit T and corrupts directory state.
-
-> +out_unlock_fc:
->  	ext4_fc_unlock(sb, alloc_ctx);
-> =20
-> -	ret =3D ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
-> +	if (!ret)
-> +		ret =3D ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
->  				      &snap_inodes, &snap_ranges, &snap_err);
->  	jbd2_journal_unlock_updates(journal);
->  	locked_ns =3D ktime_to_ns(ktime_sub(ktime_get(), lock_start));
-> @@ -1604,6 +1611,13 @@ int ext4_fc_commit(journal_t *journal, tid_t commi=
-t_tid)
->  restart_fc:
->  	ret =3D jbd2_fc_begin_commit(journal, commit_tid);
->  	if (ret =3D=3D -EALREADY) {
-> +		/* An ongoing commit may not cover this ineligible transaction. */
-> +		if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE) &&
-> +		    !jbd2_transaction_committed(journal, commit_tid)) {
-> +			ext4_fc_update_stats(sb, EXT4_FC_STATUS_INELIGIBLE, 0, 0,
-> +					commit_tid);
-> +			return jbd2_complete_transaction(journal, commit_tid);
-> +		}
-
-[Severity: Medium]
-Can a waiter returning -EALREADY from jbd2_fc_begin_commit() miss
-EXT4_MF_FC_INELIGIBLE and return 0 before the fallback full commit of
-commit_tid finishes?
-
-CPU0                          CPU1                          CPU2
-/* fast commit on T,
- * s_fc_subtid =3D=3D N,
- * past unlock_updates */
-                              ext4_fc_mark_ineligible()
-                              ext4_fc_commit(T)
-                                subtid =3D N
-                                jbd2_fc_begin_commit(T)
-                                  /* sleeps on j_fc_wait */
-atomic_inc(&s_fc_subtid)
-jbd2_fc_end_commit()
-  wake_up(&j_fc_wait)
-                                                            ext4_fc_commit(=
-T)
-                                                              jbd2_fc_begin=
-_commit(T)
-                                                              jbd2_fc_end_c=
-ommit_fallback()
-                                                                ext4_fc_cle=
-anup(0, T)
-                                                                  clear EXT=
-4_MF_FC_INELIGIBLE
-                                                                wake_up(&j_=
-fc_wait)
-                                /* wakes, returns -EALREADY */
-                                test EXT4_MF_FC_INELIGIBLE
-                                  -> false
-                                s_fc_subtid <=3D subtid
-                                  -> false (N + 1 <=3D N)
-                                return 0  <-- T not yet committed
-                                                                jbd2_comple=
-te_transaction(T)
-
-Inside jbd2_fc_end_commit_fallback() -> __jbd2_fc_end_commit(),
-ext4_fc_cleanup(journal, 0, tid) clears EXT4_MF_FC_INELIGIBLE before
-jbd2_complete_transaction(journal, tid) runs.  If CPU0's earlier fast
-commit already incremented s_fc_subtid without covering CPU1's post-snapshot
-ineligible update, CPU1 sees neither EXT4_MF_FC_INELIGIBLE nor
-s_fc_subtid <=3D subtid and returns to ext4_sync_file() while commit_tid is
-still uncommitted.
-
-[ ... ]
-
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..eec8cf33a4e73 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -929,6 +929,11 @@ int ext4_map_blocks(handle_t *handle, struct inode *=
-inode,
->  		internal_handle =3D true;
->  	}
-> =20
-> +	/* Internal quota inode mappings cannot be replayed by fast commit. */
-> +	if (ext4_is_quota_file(inode) &&
-> +	    is_special_ino(inode->i_sb, inode->i_ino))
-> +		ext4_fc_mark_ineligible(inode->i_sb,
-> +					EXT4_FC_REASON_QUOTA_INODE, handle);
->  	ext4_fc_track_inode(handle, inode);
-
-[Severity: Medium]
-Can the internal quota inode still be queued onto s_fc_q[FC_Q_STAGING] if a
-concurrent fast commit falls back before ext4_fc_track_inode() or
-ext4_fc_track_range() runs?
-
-CPU0 (transaction T)                  CPU1 (transaction T)
-ext4_map_blocks(quota_inode)
-  ext4_fc_mark_ineligible(..., T)
-                                      ext4_fc_commit(T)
-                                        /* sees EXT4_MF_FC_INELIGIBLE */
-                                        jbd2_fc_end_commit_fallback()
-                                          ext4_fc_cleanup(journal, 0, T)
-                                            clear EXT4_MF_FC_INELIGIBLE
-                                          j_flags |=3D JBD2_FULL_COMMIT_ONG=
-OING
-  ext4_fc_track_inode(quota_inode)
-    /* ext4_fc_eligible() is true */
-    list_add_tail(...,
-      &s_fc_q[FC_Q_STAGING])
-                                          jbd2_complete_transaction(T)
-                                            ...
-                                            ext4_fc_cleanup(journal, 1, T)
-                                              list_splice_init(
-                                                &s_fc_q[FC_Q_STAGING],
-                                                &s_fc_q[FC_Q_MAIN])
-                                              <-- quota_inode on FC_Q_MAIN
-
-Both ext4_map_blocks() and ext4_quota_write() (via ext4_mark_inode_dirty())
-still call ext4_fc_track_inode() on the internal quota inode after marking
-the filesystem ineligible, relying on EXT4_MF_FC_INELIGIBLE to make
-ext4_fc_eligible() return false.  However, jbd2_fc_end_commit_fallback()
-runs ext4_fc_cleanup(journal, 0, tid) before jbd2_complete_transaction()
-waits for open handles on tid to drain, and ext4_fc_cleanup() clears
-EXT4_MF_FC_INELIGIBLE even when full =3D=3D 0.  Once spliced onto FC_Q_MAIN,
-the special quota inode is written out by the next fast commit and causes
-mount recovery to fail in ext4_fc_replay_inode().
-
-Should ext4_fc_track_inode() and ext4_fc_track_range() ignore special quota
-inodes directly (or should ext4_fc_cleanup() only clear
-EXT4_MF_FC_INELIGIBLE when full is set)?
-
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04b..76d617e023d2c 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -7539,6 +7539,10 @@ static ssize_t ext4_quota_write(struct super_block=
- *sb, int type,
->  			(unsigned long long)off, (unsigned long long)len);
->  		return -EIO;
->  	}
-> +	/* Size can grow even when the quota inode's last block is mapped. */
-> +	if (inode->i_size < off + len && ext4_is_quota_file(inode) &&
-> +	    is_special_ino(sb, inode->i_ino))
-> +		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_QUOTA_INODE, handle);
-> =20
->  	do {
->  		bh =3D ext4_bread(handle, inode, blk,
-
-[Severity: Low]
-When a write to an internal quota file grows i_size and allocates a new
-block via ext4_bread(..., EXT4_GET_BLOCKS_CREATE), doesn't this call
-ext4_fc_mark_ineligible() twice for the same write=E2=80=94once here and ag=
-ain in
-ext4_map_blocks()=E2=80=94taking s_fc_lock twice and double-counting
-fc_ineligible_reason_count[EXT4_FC_REASON_QUOTA_INODE]?
-
-> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-> index 92048da9dae43..f73288d0d6ffe 100644
-> --- a/include/trace/events/ext4.h
-> +++ b/include/trace/events/ext4.h
-
-[ ... ]
-
-> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
->  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
->  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
->  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
-> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
-> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},	\
-> +		{ EXT4_FC_REASON_QUOTA_INODE, "QUOTA_INODE"})
-
-[Severity: Low]
-show_fc_reason() is only used by FC_REASON_NAME_STAT() in
-TRACE_EVENT(ext4_fc_stats).  Should TP_printk in TRACE_EVENT(ext4_fc_stats)
-also be updated to print FC_REASON_NAME_STAT(EXT4_FC_REASON_QUOTA_INODE)?
-
-[1] https://sashiko.dev/#/bug/linux-1abe6f8d-3af8-47e4-9040-53c37377486a
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201.da27667971=
-1b4a31aaa4af05bfcbc1be@gmail.com?part=3D1
