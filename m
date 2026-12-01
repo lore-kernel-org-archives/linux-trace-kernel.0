@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796139183;
-	b=HQja5WGyrO7ugEem2w/vOfAxxJ2l3EonIB72qHap/J3KNvUv1Ra0QB6qOiPc8AzmqzLF
-	 dr49O5MmoqDZY1RXwSQc8ytBusCW8MaTF3LqzyfZJZugMpKY1Ok9WQ34xT12e9z8L3TsB
-	 e1LMsk7o3CQSfMw6ngyHdYOzHAvnMc0P2glyf56Q1Ks0MVO3oHQaHWYeKhUFF0qPxPG0B
-	 1Rh3x6C59qRhNv+4ONaR4SnZPvHAVDgBW/FHPevVBRtKv1KcPuYaDTnieipTxSYF0mIO+
-	 UfGG1hJaht81FCy7qa5d50KpU7UYP/knAgr9SwHOzv7PJWo9RMt1rjvbq+hdCF7tyww==
+	b=mXodv+sMndQWztLgh+/sgBQTwkywqi5DqmkrcRdjlmtoF1ooH4XUncHTTqpLXGbZaCzU
+	 nmLAdgJo24dgxlpkPuQ+229lf8UUXhDsBcRNmj6YAjsxZaPCWCl00bI1u9F073jXjNhpA
+	 Im9OvRaU4XRxS/DZQZJWfcwF3h0pXkfl80aUMzG64jqcjOKuWvtOHJJza+q0vIpt7GlDg
+	 yduzajjFob8+0FHcJAhUZD2RsnZVRcD6U6W/tkx9DJ8l8Bb/mExBRApVBYxVaUnxRK5zw
+	 db6uAYWwm1IGqgg+On9a/HQIPnKsGg1IqHzWfrdUOX+QlU7yvICnPwRCmGTbZG173qA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796139183;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
-	b=sG7wtHtGaZLOxIBiFe9r6D/ckywu94LxQPIqudtMU8gYzWbSLXK0PVf35yWLpGrboSuE
-	 6TKJMP+aklzsg6TDjc9mHAeUsy6mYMAddYt1p7yL6cNVXoJ0XkJiPEeTPTqc3lGFIcmt9
-	 7ttedX4Fqdo6p0ZeDb7McbhEOYEY2UxYDNJd6JZshbWYZESueaJxEqxhXTVGTSQgp3RDp
-	 OGqvryMCfZfwlDnI9DckbdiYcNCxmneeW1XD9DffqwMeodZSuplDCoaMf4EwfTDSfrvv1
-	 CPVkfprjNrKICpIFE9nSyLN6z3VG8TnVIvO/3hi9TRPeUDbDXmjm+BO5ypscCc7OHiA==
+	bh=hft2dhO7WqFK8OBU5JA7r4puOBdy6x7OuZLIAoIOzBA=;
+	b=RSpI04unr/fDVvJuzfqpHaCPy/3axdtgW18sTrDqJ0g2ReXzqt1WLydVc82V94yvyC1e
+	 BYW+3dpzXdyI7Ad8q6bEP2i9P9fpSiOcdQxV3TWXDCkDhP5GbVjMZzWGC9UXpL1PY61Ik
+	 nXPPkljVSRKLpARXw0PjjathBSjPKgT8jMeZZ91ZCkyi/46/3dYpYHMRZQZwC78qYTiLN
+	 ukSNW866c6bhB8Fh/O8zIKvTMPeQGDODHtHcGgf31GNMI4PCST2O1qGAenGc4fUSeN5Ef
+	 2wBhGak7lGNUJHXFqPdtujt/4xrEQdJTVOA1gsJ+IvIQUZOa/I2WCF9VHJBp1Rvc1vA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYoHbysm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiK+RJWr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA6E606A33B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7120A606A33E;
 	Tue,  1 Dec 2026 15:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYoHbysm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiK+RJWr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796139182;
-	b=eSvEs0x2V9GhHu9hjB0UXh6F9Wvook3XhF7bEGhYqCOAEdWPFuuDgc0Yf4kID5Ug7PqN
-	 Y+AirY4OtGAfEhpSWXMfLxZymMuoQr/5u7zqh+iRo9MZDqN0IelBgRdTwZ8RmtDdHtARX
-	 xN00vBtVDgqm6okPHvP0o/0Zg6Red8BNrTXdltHt40Ii4IENYRJQc1fqUCggQ94+CPdiB
-	 kjXroA/MZ7TbzVzXd5yT30xudu+ubnkSZy1iy0BkvZSLagRb21kGwi0hrijw5mK7tAuBG
-	 4wbUXguUCQr7HM7HjFae2f8EnSLKyRdvTCX4A+zddRw1XRXLTpzhwb45bJCxLVBwSDQ==
+	t=1796139183;
+	b=ic5xeZCoWchw69ZYkfDFK3Ix1pkW9PmnS8+2uk69DhtFuTiLA/Fl7ixwS3NAOVIHOkGu
+	 +8FTxrAE2b47r++cduwe74Pxq0Mv9RADE32Dx00QsP2r+Li86sYda+0S5rhBNbdN5PbMJ
+	 8pQJjB/vqFcm8XDZfzOeAoeUek9S1CgIPDnL70hpVcaLQMS44iil5JIVVnpRTFV8QPOC6
+	 R6cwD5IZpom31FOyKTZbPLgfBC92Y7nZRAGcAFmGHmXtCIqmx+/Vc9Nz2bqxcN0XytNqt
+	 HHInZp/fbFqlt9NPoJKUvRJKswk3clPtLdWMKBRDqHqw2qeccyrbqZFgiCMDjgzu+xw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796139182;
+	c=relaxed/relaxed; t=1796139183;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
-	b=QeY1wvZW9BKsFwwp9syrIgFQ52wdSagrK8etU5bUl3Coz6Y8zgYPvfT7t2O8q1f3LA/M
-	 J2VVa9foT8CKIJ2tS+09M5vKXBZcI9MzdzFFoiXU2OhhpZ/M/BFoE7s4/evRqke04f6E5
-	 DAXS8NtLuHsRrAuk0+svBpAA5VermRxjCZhMnV3LHxOXd9EhID5pmpmcbLuR94NCD3JlB
-	 aMTIa4Ge5MYEXNwCkqzwN/EStgUsLBkAIMFEl5axA08yydELpgVWl0ieUAFpAATfY7fAs
-	 gqn3GoI7rBWB6HHxbof/Jb8CbWsoR8IQsCwHiHOFbSa6taQrXq1EhkjVQqXMVD9cshA==
+	bh=hft2dhO7WqFK8OBU5JA7r4puOBdy6x7OuZLIAoIOzBA=;
+	b=2B1cxh6MMWlRDPtFtizFUTueqHWNxNcnVIIPRO8HKXA59nh+m8sFVfk3DaMJUT5aIjmj
+	 FF4fLEGFiSVyXOmDsAoiE1VRiP5BxTHgECplIpAHrR/focf6oQz4RiCl1R4g2opWiDiDe
+	 hQCec605ZZtRqFzl+v3Antp6DwwVB7EL9c+6S2y2/mxB/EaVTNBGqZRMf0kOKGLPCYWTR
+	 rxFwjwI9Oz7ZH7FQH73AxyAhmI6mdXq/3Vy54VqUH7S092Rhm/CmPHk4412ZQajE/DW5W
+	 XjOl2jyo+VUzE7rL4Q1HLRAEuCTTdWPFVUVf9Hn+JQyZS8h1ET71eNjaqDfmJlkueSg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F7F81F0093A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 49A151F00933;
 	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139182;
-	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
+	s=k20260515; t=1796139183;
+	bh=hft2dhO7WqFK8OBU5JA7r4puOBdy6x7OuZLIAoIOzBA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gYoHbysmleAnzZ+ZH2L9Ymy52mVuwED6sqarD3KGRl9XPYTZdcbWUm4aie7M51dvj
-	 CZAGwS61jHpsEUPShIvWWavg7zrROEVQq5NgvChZ5YiTknW4RftK7PhEzv3Wt5nO01
-	 s4fS85M4u19UE33mBnOstWLAnoBY075+R3FHvFVbppytj351khOGN3YiAEMht2LLlc
-	 d8UorgKoq0qlglmTc4rSKsebt98HE6NiaT4+OVW6ZkR6fiY9EVWd1xwxus+nKeP6kB
-	 Y4ZlK1T55W1o4D7GwTGeekhnDULus95K/DAH6zJHL1lt63veYP6Cgm7YUWpzopTBqg
-	 B0AxnLHH/1prg==
+	b=HiK+RJWrZcTNxCTnUsCrrJNuZnAXxAdp8ojp0KRz7RlqAqJ3FXIE+2zajvdGf+7+q
+	 Fi6lQEFvDbTP7HwqoVjxH2tsBohh1J6URSk7kTCPJsmeZhmZguDwAGk1boLCUk6qgU
+	 7Na7BYsSU+Mj0d8Ldslty9rfRxsd/oVvhh5Iu1ZCxBb7Aqxck+BbIki1AU16OEsw9E
+	 FEApy+1FzyY0NZ/YRF+BtlwMSwhn9kbQJEdJk6g/hgJAuQlXABHQK9Xv1c7BSHoHgR
+	 2iMtGMQdq6FCVDxZO7TidK1BSRNlrd32MM7MXzDupNN9YZtMh/+t0B8xY3PhClcn60
+	 sRuaqhhl9Bcpg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 14F534EE80;
-	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C225B4EE78;
+	Tue,  1 Dec 2026 15:32:33 +0000 (UTC)
 From: Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:32:15 +0200
-Subject: [PATCH bpf-next v5 4/5] bpf: Remove the per-CPU recursion counter
- of programs
+Date: Tue, 01 Dec 2026 17:32:13 +0200
+Subject: [PATCH bpf-next v5 2/5] bpf: Mark programs that keep per-CPU state
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-bpf-preempt-v2-r2-v5-4-a6bb30daae35@sentinelone.com>
+Message-Id: <20261201-bpf-preempt-v2-r2-v5-2-a6bb30daae35@sentinelone.com>
 References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
 In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
 To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -102,11 +101,11 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
  JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mike Bazov <mikeba@sentinelone.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=3685;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=5020;
  i=mikeba@sentinelone.com; s=20261022; h=from:subject:message-id;
- bh=sMlGGh+4PNtOew5gXfucz1Pq/zCn3LIfp4US0L1bcf8=;
- b=falh3zfY32l6jzyafdDr/xq8jdPGf7CQh0F2dSLsqUnvY6uZWXMTKXVLj2SDC5l0ONZhVT9q4
- 6LxHo2MugvRBMKMzBcrp0CMvx0Vpkh8xXsL/sZCHY0H7Pez5Bf+lo6s
+ bh=MAN4BsOQsF+2236yMU2IzLuGAdc8pvBefiw3r1JXMCY=;
+ b=/XvuD2BIDcSsLT+0vXD7YcmiYwlIcPrf1vKF27XNnt1YpbtZ+iy646xblTyWBC8OhKbLcp3W4
+ FfrQ57BZOzFBAlxc5CZDBA/sX0PhCsRov6mIyjTVUzbJRBKR2S0qV3m
 X-Developer-Key: i=mikeba@sentinelone.com; a=ed25519;
  pk=DBXcQ0qoCkgacRsRwT1JU7oOWpWSYuTyLiXMfNLcP+A=
 X-Endpoint-Received: by B4 Relay for mikeba@sentinelone.com/20261022 with
@@ -117,130 +116,121 @@ Content-Transfer-Encoding: 7bit
 
 From: Mike Bazov <mikeba@sentinelone.com>
 
-Recursion of every program that used prog->active is checked per task
-now. Remove the counter, the bpf_prog_get_recursion_context() and
-bpf_prog_put_recursion_context() helpers, BPF_NR_CONTEXTS, and the
-per-CPU memory that each program allocated for it.
+Once recursion is checked per task, a second task can enter a tracing or
+raw tracepoint program while another task is preempted inside it on the
+same CPU. Some programs rely on that not happening:
+
+- A per-CPU map value that a program looked up stays its own until the
+  run ends: programs use these maps as scratch space.
+- A private stack is per CPU. Of the programs whose recursion check
+  becomes per task, only struct_ops programs that request one have it.
+
+Mark them at load time, so that their runs on a CPU can be kept apart.
+
+Set prog->percpu_state when the verifier sees:
+
+- a helper called with a per-CPU map, also through an inner map,
+- the address of a per-CPU array value loaded directly,
+- bpf_this_cpu_ptr() or bpf_per_cpu_ptr(),
+- bpf_get_smp_processor_id(): the CPU id often indexes per-CPU slots
+  that the program keeps itself, e.g. in a regular array,
+- a tail call: the target runs in the caller's run and may use a
+  per-CPU map,
+- a private stack.
+
+Only code the verifier walks counts: a per-CPU map referenced in a
+branch that a constant in .rodata disables doesn't mark the program.
+
+Timed may_goto doesn't mark a program: a marked program would run the
+loop with preemption disabled, for up to 250 ms. Its budget is per-CPU
+memory that the first insns of a run reset, so a run that preempts
+another one can renew the other's budget. lsm, cgroup and uprobe progs,
+and struct_ops progs without a private stack, already share the budget
+this way.
+
+No functional change: nothing reads the flag yet.
+
+Trade-off: every program that calls bpf_get_smp_processor_id() is
+marked, also one that only records the CPU id.
 
 Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
 ---
- include/linux/bpf.h | 37 -------------------------------------
- kernel/bpf/core.c   | 12 ------------
- 2 files changed, 49 deletions(-)
+ include/linux/bpf.h   |  3 ++-
+ kernel/bpf/verifier.c | 15 +++++++++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 2172e732ccc2..648a8b9be47b 100644
+index 4f9c2bf64643..2dfd963a2703 100644
 --- a/include/linux/bpf.h
 +++ b/include/linux/bpf.h
-@@ -2055,8 +2055,6 @@ struct bpf_prog_aux {
- 	struct bpf_map __rcu *st_ops_assoc;
- };
- 
--#define BPF_NR_CONTEXTS        4       /* normal, softirq, hardirq, NMI */
--
- struct bpf_prog {
- 	u16			pages;		/* Number of allocated pages */
- 	u32			jited:1,	/* Is our filter JIT'ed? */
-@@ -2086,7 +2084,6 @@ struct bpf_prog {
- 		u8 tag[BPF_TAG_SIZE];
- 	};
- 	struct bpf_prog_stats __percpu *stats;
--	u8 __percpu		*active;	/* u8[BPF_NR_CONTEXTS] for recursion protection */
- 	unsigned int		(*bpf_func)(const void *ctx,
- 					    const struct bpf_insn *insn);
- 	struct bpf_prog_aux	*aux;		/* Auxiliary fields */
-@@ -2379,40 +2376,6 @@ struct bpf_struct_ops_common_value {
- 	enum bpf_struct_ops_state state;
- };
- 
--static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
--{
--#ifdef CONFIG_ARM64
--	u8 rctx = interrupt_context_level();
--	u8 *active = this_cpu_ptr(prog->active);
--	u32 val;
--
--	preempt_disable();
--	active[rctx]++;
--	val = le32_to_cpu(*(__le32 *)active);
--	preempt_enable();
--	if (val != BIT(rctx * 8))
--		return false;
--
--	return true;
--#else
--	return this_cpu_inc_return(*(int __percpu *)(prog->active)) == 1;
--#endif
--}
--
--static inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
--{
--#ifdef CONFIG_ARM64
--	u8 rctx = interrupt_context_level();
--	u8 *active = this_cpu_ptr(prog->active);
--
--	preempt_disable();
--	active[rctx]--;
--	preempt_enable();
--#else
--	this_cpu_dec(*(int __percpu *)(prog->active));
--#endif
--}
--
- static inline bool is_tracing_multi(enum bpf_attach_type type)
- {
- 	return type == BPF_TRACE_FENTRY_MULTI || type == BPF_TRACE_FEXIT_MULTI ||
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index facb0d6d2e8d..32a267656c0e 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -118,14 +118,6 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flag
- 		vfree(fp);
- 		return NULL;
- 	}
--	fp->active = __alloc_percpu_gfp(sizeof(u8[BPF_NR_CONTEXTS]), 4,
--					bpf_memcg_flags(GFP_KERNEL | gfp_extra_flags));
--	if (!fp->active) {
--		vfree(fp);
--		kfree(aux);
--		return NULL;
--	}
--
- 	fp->pages = size / PAGE_SIZE;
- 	fp->aux = aux;
- 	fp->aux->main_prog_aux = aux;
-@@ -161,7 +153,6 @@ struct bpf_prog *bpf_prog_alloc(unsigned int size, gfp_t gfp_extra_flags)
- 
- 	prog->stats = alloc_percpu_gfp(struct bpf_prog_stats, gfp_flags);
- 	if (!prog->stats) {
--		free_percpu(prog->active);
- 		kfree(prog->aux);
- 		vfree(prog);
- 		return NULL;
-@@ -282,7 +273,6 @@ struct bpf_prog *bpf_prog_realloc(struct bpf_prog *fp_old, unsigned int size,
- 		 */
- 		fp_old->aux = NULL;
- 		fp_old->stats = NULL;
--		fp_old->active = NULL;
- 		__bpf_prog_free(fp_old);
+@@ -2075,7 +2075,8 @@ struct bpf_prog {
+ 				call_get_func_ip:1, /* Do we call get_func_ip() */
+ 				call_session_cookie:1, /* Do we call bpf_session_cookie() */
+ 				tstamp_type_access:1, /* Accessed __sk_buff->tstamp_type */
+-				sleepable:1;	/* BPF program is sleepable */
++				sleepable:1,	/* BPF program is sleepable */
++				percpu_state:1; /* Runs must not overlap on a CPU */
+ 	enum bpf_prog_type	type;		/* Type of BPF program */
+ 	enum bpf_attach_type	expected_attach_type; /* For some prog types */
+ 	u32			len;		/* Number of filter blocks */
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index d43b54caa9a1..dd35abb37a23 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -6158,6 +6158,7 @@ static int check_max_stack_depth(struct bpf_verifier_env *env)
+ 		if (round_up_stack_depth(env, si[s].stack_depth) >= BPF_PRIV_STACK_MIN_SIZE) {
+ 			si[s].priv_stack_mode = PRIV_STACK_ADAPTIVE;
+ 			env->prog->aux->jits_use_priv_stack = true;
++			env->prog->percpu_state = true;
+ 		}
  	}
  
-@@ -302,7 +292,6 @@ void __bpf_prog_free(struct bpf_prog *fp)
- 		kfree(fp->aux);
- 	}
- 	free_percpu(fp->stats);
--	free_percpu(fp->active);
- 	vfree(fp);
- }
+@@ -13106,6 +13107,10 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
+ 	if (err)
+ 		return err;
  
-@@ -1816,7 +1805,6 @@ static void bpf_prog_clone_free(struct bpf_prog *fp)
- 	 */
- 	fp->aux = NULL;
- 	fp->stats = NULL;
--	fp->active = NULL;
- 	__bpf_prog_free(fp);
- }
++	/* A per-CPU value stays the run's own only while no other run starts on the CPU */
++	if (meta.map.ptr && bpf_map_is_percpu_map(meta.map.ptr->map_type))
++		env->prog->percpu_state = true;
++
+ 	err = record_func_map(env, &meta, func_id, insn_idx);
+ 	if (err)
+ 		return err;
+@@ -13132,10 +13137,16 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
  
+ 	switch (func_id) {
+ 	case BPF_FUNC_tail_call:
++		/* The target runs without a recursion check of its own */
++		env->prog->percpu_state = true;
+ 		err = check_resource_leak(env, false, true, "tail_call");
+ 		if (err)
+ 			return err;
+ 		break;
++	case BPF_FUNC_get_smp_processor_id:
++		/* The CPU id often indexes per-CPU slots that the program keeps itself */
++		env->prog->percpu_state = true;
++		break;
+ 	case BPF_FUNC_get_local_storage:
+ 		/* check that flags argument in get_local_storage(map, flags) is 0,
+ 		 * this is required because get_local_storage() can't return an error.
+@@ -13247,6 +13258,8 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
+ 		struct bpf_reg_state *reg = &regs[BPF_REG_1];
+ 		const struct btf_type *type;
+ 
++		env->prog->percpu_state = true;
++
+ 		if (reg->type & MEM_RCU) {
+ 			type = btf_type_by_id(reg->btf, reg->btf_id);
+ 			if (!type || !btf_type_is_struct(type)) {
+@@ -19638,6 +19651,8 @@ static int check_ld_imm(struct bpf_verifier_env *env, struct bpf_insn *insn)
+ 		__mark_reg_known(dst_reg, aux->map_off);
+ 		dst_reg->type = PTR_TO_MAP_VALUE;
+ 		dst_reg->map_ptr = map;
++		if (bpf_map_is_percpu_map(map->map_type))
++			env->prog->percpu_state = true;
+ 		WARN_ON_ONCE(map->map_type != BPF_MAP_TYPE_INSN_ARRAY &&
+ 			     map->max_entries != 1);
+ 		/* We want reg->id to be same (0) as map_value is not distinct */
 
 -- 
 2.43.0
