@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111853;
-	b=yUxooXyzxdP63zCKI+M8ClXwYDZsFWABQgcJpNnz086/0k9BVF+ZhxwUTycJJtJBRFcj
-	 OFC4ofYj2PFQoqggA6k1aSUpQrXoO/lzcHFm/jq8QUnoNQrRAq6HUl7IBfExKAcj5kdX9
-	 37NBEu6XmfCRTYRj3nM+1MG7MFuSZMmod4LsV7lSx7yxg+/T2vcqAn79xYTbXsdkMagsZ
-	 +iteG5VJ5+9vTviIGUDPbu/delvbMTrPCSnR+jrj58H/c2eJ/Bjq4bmPzg2s4RJk1Z7ob
-	 ux6iXfUOEZWmGUuqYk+/2GupEMIU5dh0dsyx220JW+8Dw3sajlJfJKCqmzX0X0iRzjQ==
+	t=1796112772;
+	b=a+gLjJGEPMggxq9cNGqyL1m3Sq99Lnp1K4T4LuFpb5a4jNJ+oM5xKqzM+sYBVYDtnvFn
+	 660hXlvN1RxXVkm2sSvQj+BGBLrga6su9npfGeLURC4+bF9MVVxyZ4+Rg/NSscemPhVjA
+	 37VLl6ZrBl+s17unEsP0+S4Rjz56iONMTFsGCyeSVvWVI474y78Tcm3VO1IOzZdZnS/mT
+	 PLMEyVlbiI/GPFJYbErAhyOJxuDp2lND2Gr65rlgB8ce1h27CVpvAYUhB/1NfLqZT+ZVz
+	 8HK2HuHogEmtCons+SDz2aCSvm92c5ACcqiG7Kmo9Mthbr9thtWLyyBkahRvFAfWr6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111853;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Duv7XbBAT0QTqb4xY44Bw23Y30eXcR3JqYY0TD8SM9M=;
-	b=xiXhOXQhM9OUyEVDO0C14ZvUdpLn22lC/k65hpSrYrDuAhIUG7Wq3wIak5ShQMyV5CFa
-	 fZUc4YQgmmGi/6J7xMNSjTxpNN8iaiw8iM4TEZUddnxBiC5c73gV7609Bz0wz6LzVQp2h
-	 +BLEFrDhQaFv62i0f9UvVsPKJJE2o19BvYcwu2ioiD4wkrMDwt/udugwqZI+Y+FAxBlJ7
-	 X+9LUDwAKT1nktbwbS1jbUhBYOaZRsppyPBAAT9QTbjgUW6CSQ+RwIA8jDdeT5xZdvGSO
-	 D+LKLztJacN8efzzHR956Mm1ymWWjMMcELieIU//7Lc4h+QDvUKTQaLrUfUwMnG4WeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112772;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
+	b=sArrF5R55tHxTAy15kh1gms1oGc0sE9MSUZfRBMkaWLjfa7tYIaSWYVAoKElZCi/T04x
+	 IbA2fhm30j4EWWnIS3PeKJsRtggyq/I6IPMsxcPVD04Tzp+qB09QqlVvzxW2Y3J7mf5Ow
+	 J7BgtMEeUmZZ0bNeI3Xagk+TfAj/I/TSErznSZfdXh4KcsGOqKx5nB/PNBK+PAKieFNzf
+	 Djik4xamCS0cvtdvEpILyr6TZeVzhz+rWipbXCLqnLY/kEjnZtUReqYu+Z8vwwt5getFY
+	 FMpk16e9tpszgvhokadDfx5humHpOpPBvcgHhG/4IsVg02EFmNnwdF2UYW7c/lipcwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ob9foHVs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQb51aUb;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572A6606A320
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8154E606A32A
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8154E606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ob9foHVs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0EE61F000C1;
-	Tue,  1 Dec 2026 07:57:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796111852;
-	bh=Duv7XbBAT0QTqb4xY44Bw23Y30eXcR3JqYY0TD8SM9M=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Ob9foHVsPCFBagfdCWaaICVwD9ehAyp+t1LnBYwR+kdPQfLSbAibop9xEMK2WYygF
-	 P7RqGgOojVi3aJb78drLoneem+UsVSGL70S86AFuUW6xRxC27lqmZouGUthpGciFXG
-	 FfsKmblJSqZNxa8fVHpGSdh4kD4kr/SMZC8L7eJ9QOU/EI4mHQS0nHN+qYh8DPlilO
-	 S6N56jX/Gp8pK56qfJIucajOtUWT+0ZPnJo+IjRjp3bpAaz+Zi0eKVf32PsSBQZSrP
-	 cwQieXIizNinwlFy80D0/S7xEjYl9tSuO0BMbBdG4uHC2Y4LA+DcVDoYpFbvkEARhr
-	 HCy4ExQv6ttjw==
-Message-ID: <sashiko-outbox-242802@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rv: Represent uninitialised and dying DA monitors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriele Monaco" <gmonaco@redhat.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261201073453.56226-2-gmonaco@redhat.com>
-References: <20261201073453.56226-2-gmonaco@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 07:57:32 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQb51aUb
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b403511a3eso1814029a91.1
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:12:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796112771; x=1796717571; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
+        b=SQb51aUbkRv8NlnnGQUuud5m9hOA4gzd+amQbD+YkUnSZq+BG3f9shc21h80f7sRWi
+         4ZaHY7Bur+PdgfIjs9S+qIFj4naf2rSRFdkqrG1n+u1WRyRQJ1SwlwvY39V6R1N8jaF1
+         4A56EFCIKvOJkvSACpow5kc5mZSDxNPXfpcJDrUi6ZDHlGFkWLymnEd5h8ooz87XV+Zv
+         oRT62y+5i3U3zFy6vNbGERcJDQzn9K7shxQEP+v2BxI7kdEg9A1TcyFTtBbEX7NoWJlt
+         LHa6lG08VD+rOlPc+uXaATeniZAPGCy1cVbtUx6evl97XoUlUw84UrsLCvHtYdy4IGGK
+         ugRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796112771; x=1796717571;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
+        b=XcKEO1/CdNMelqqceIG50eQ/JEmUD/wFnCmVVJcp+wtPIZnXjLsOVgmz5httF0anMU
+         V+sW2hWsAVTuvp4FTQ880bl0iTTjMDr5h0djDkoRQw6lRucfcGYg9ULyA+SsFD9CKclD
+         ruX2mZYnwSh3zha5+SdFtKi2xCXLqZNEOlgmzv8/bOFO5MQ/Hx+Aky9EHfgb75lG8Wiy
+         TSUdzjw9Nv+qCRpE0iWoeZc7q8tL0HzndGeXocr9fuVYEVIUxC2rdk3U5Ig/J6RHHTof
+         jMskgucL4Nn6nvEymnR9b6wdixufvVTpRuysvJDZb4vod6ipAL+/xgdQuljEuyIVnBsh
+         E9AQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSyICnFLjU5Bet5s0yiRXFIjwDEXedRPqR/dD1WK5r0+fqyiwOUH/paRuCO49FNfHVWp/WjJ1yXKs0a0/QBf8gBLk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UZxIB6vaZ8O/68oKiSO9EDzINsGYjmg/rHWRGLH0m7n/lqQYr
+	EsRUAfgh2vmIE5Ij8bi79Mlmglvj/x4wlThKgWuliezv4a0qPtA+LoEQHjyEzoidpwI=
+X-Gm-Gg: AZFdTZcCK326P2ysQ+uCM5Hq4c3XFT+cDXoWyzhOtmMMpPY/pQG3bSrpj9Z0G1zItfX
+	6Tw4P0B90QxTQRUQxMvvGaQSCXZ1NWhEcwYCMIyvi4p+D9Rel3bLG6kIHQByX1b38RnpaQnj7TD
+	K05tu9AlnaE2FzjOJobmLef5l+OMseRgqhIB0XTNeJ+FpTz6DDqITCoZCKSMPCh/dIjusnGr9f0
+	O7JXO3pFzHSrZ6UNi2Yjfqfp/zlgqfkmJClFzw0hQEGjj9jJnXH8mT9+gmS7LSjcYPGnA8mmsKG
+	ks5J0C6Aw6TuTOIx4l6lVLa8lZkk01lY38oYje7W2kYsjrMc/RPOMAEv391M4WNkovEefkKGt5I
+	SAKDnvcCql2QHiI0UnuOZTzcx0J0u3cyB1dsaeOf+G4hLSggoo5O/B3JVv5/kFECK8WwiHYu9SZ
+	fLt30pDv72zQCXdiZHw1HgV7s06D5EM1JhAouWa5YzCqt48HqyKMh0sPombfebCyRCjtmsqNVUq
+	ppMxPMU131llp39WY8dnW+ciy/3AMIQi1BpKlklg4r9NpuwRaK+XXpg2JzeSVb0uDiEx2D1Ow7e
+	W7JEBnkcQbccStaFMTaG5Axo1K05Gs52bQod/H30e30vQIt88lQo4jU=
+X-Received: by 2002:a17:90a:e705:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b41c7e4cf5mr54019757a91.2.1796112771493;
+        Tue, 01 Dec 2026 00:12:51 -0800 (PST)
+Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.234])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm59647290a91.16.2026.12.01.00.12.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:12:50 -0800 (PST)
+From: Wenwu Hou <hwenwur@gmail.com>
+To: rostedt@goodmis.org
+Cc: mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	frederic@kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Wenwu Hou <hwenwur@gmail.com>
+Subject: [PATCH v3] tracing/hwlat: Bind the sampler kthread instead of setting its affinity
+Date: Tue,  1 Dec 2026 16:12:17 +0800
+Message-ID: <20261201081217.3881097-1-hwenwur@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -57,223 +98,126 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rv: missing release-acquire ordering on started in
-  da_monitor_started()
-- [Medium] rv: TOCTOU race on da_mon->dead leaves active timer in freed
-  storage
-- [Medium] rv: uncanceled lingering timer in ha_monitor_init_env() on
-  restart
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] rv: data race in __da_handle_start_run_event() [1]
---
+start_single_kthread() sets the affinity of the kthread it just created
+before waking it up, but kthread_affine_node() overrides that mask on the
+first wake-up. See commit 60ba9c38b931 ("kthread: Comment on the purpose
+and placement of kthread_affine_node() call").
 
-commit 6a4e0fa63b29a97676bbea1165f00da0397f7006
-Author: Gabriele Monaco <gmonaco@redhat.com>
+In round-robin mode, move_to_next_cpu() compares save_cpumask against
+current->cpus_ptr, sees the replaced mask, and switches the tracer to
+MODE_NONE on its very first iteration:
 
-rv: Represent uninitialised and dying DA monitors
+  hwlat_detector: cpumask changed while in round-robin mode,
+  switching to mode none
 
-This commit adds started and dead flags to struct da_monitor to track
-whether a monitor has been initialized at least once and whether its
-storage is being destroyed, updating HA timer setup and cleanup paths to
-check these flags instead of monitoring.
+So the tracer no longer migrates across tracing_cpumask. More importantly,
+tracing_cpumask is not honoured at all, and with isolcpus=/nohz_full= the
+thread cannot run on the isolated CPUs it is meant to sample.
 
-> diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
-> index 6fc5ef8142aca..807547639a42c 100644
-> --- a/include/rv/da_monitor.h
-> +++ b/include/rv/da_monitor.h
-> @@ -96,6 +96,32 @@ static inline void da_monitor_reset_state(struct da_mo=
-nitor *da_mon)
->  	smp_store_release(&da_mon->curr_state, model_get_initial_state());
->  }
-> =20
-> +/*
-> + * da_monitor_reset_init - reset a monitor and clear the startup flags
-> + */
-> +static inline void da_monitor_reset_init(struct da_monitor *da_mon)
-> +{
-> +	WRITE_ONCE(da_mon->started, false);
-> +	WRITE_ONCE(da_mon->dead, false);
-> +	da_monitor_reset_state(da_mon);
-> +}
-> +
-> +/*
-> + * da_monitor_started - returns true once da_monitor_start() ran
-> + */
-> +static inline bool da_monitor_started(struct da_monitor *da_mon)
-> +{
-> +	return READ_ONCE(da_mon->started);
-> +}
-> +
-> +/*
-> + * da_monitor_dead - returns true once the monitor storage is being dest=
-royed
-> + */
-> +static inline bool da_monitor_dead(struct da_monitor *da_mon)
-> +{
-> +	return READ_ONCE(da_mon->dead);
-> +}
-> +
->  /*
->   * da_monitor_reset - reset a monitor and setting it to init state
->   */
-> @@ -115,6 +141,7 @@ static inline void da_monitor_start(struct da_monitor=
- *da_mon)
->  {
->  	da_mon->curr_state =3D model_get_initial_state();
->  	da_monitor_init_hook(da_mon);
-> +	WRITE_ONCE(da_mon->started, true);
->  	/* Pairs with smp_load_acquire in da_monitoring(). */
->  	smp_store_release(&da_mon->monitoring, 1);
->  }
+Use kthread_bind_mask() to preserve the requested affinity across the
+first wake-up. This also sets PF_NO_SETAFFINITY, preventing userspace from
+changing the sampler's CPU affinity.
 
-[Severity: Medium]
-Does da_mon->started need release-acquire ordering between
-da_monitor_start() and da_monitor_started()?
+The mask is now computed and validated before kthread_create(), which also
+avoids creating a thread when tracing_cpumask has no online CPU in common.
 
-Commit 2b9a8c27417e ("rv: Fix monitor start ordering and memory ordering
-for monitoring flag") paired smp_store_release(&da_mon->monitoring, 1) with
-smp_load_acquire(&da_mon->monitoring) so that timer initialization stores
-in da_monitor_init_hook() -> ha_setup_timer() are visible before another
-CPU observes monitoring =3D=3D 1.
+Tested on a 4-vCPU KVM guest, bit 0 of the mask is CPU 0:
 
-This patch replaces da_monitoring(da_mon) with da_monitor_started(da_mon)
-in ha_monitor_reset_env() and ha_handle_sched_process_exit(), but accesses
-da_mon->started with plain WRITE_ONCE() and READ_ONCE().
+  mode        mask    before                    after
+  none        0b0101  Cpus_allowed_list: 0-3    0,2
+  round-robin 0b1111  mode -> none, no migrate  migrates 1 2 3 0
+  round-robin 0b0101  mask 0-3, no migrate      migrates 0 2
+  per-cpu     0b0110  2 threads, cpus 1,2      2 threads, cpus 1,2
 
-CPU0                              CPU1
-da_monitor_start()
-  da_monitor_init_hook()
-    ha_setup_timer()
-  WRITE_ONCE(da_mon->started, 1)
-                                  ha_monitor_reset_env()
-                                    if (da_monitor_started(da_mon))
-                                      ha_cancel_timer(ha_mon)
-                                        hrtimer_try_to_cancel()
-                                          /* hrtimer->base =3D=3D NULL */
+Fixes: d1a89197589c4 ("kthread: Default affine kthread to its preferred NUMA node")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wenwu Hou <hwenwur@gmail.com>
+---
+Changes in v3 (relative to v1):
+- Clarify that binding prevents userspace affinity changes, as discussed
+  in v2.
+- Remove the obsolete affinity check and check for an empty mask.
 
-On weakly ordered architectures such as arm64, CPU1 can observe
-da_mon->started =3D=3D true before the stores in ha_setup_timer() are visib=
-le,
-causing ha_cancel_timer() or ha_cancel_timer_sync() to operate on an
-uninitialized timer and dereference a NULL hrtimer->base.  Using
-smp_store_release(&da_mon->started, true) paired with
-smp_load_acquire(&da_mon->started) would preserve the ordering.
+v1: https://lore.kernel.org/linux-trace-kernel/20261111020755.1422284-1-hwenwur@gmail.com/
+v2: https://lore.kernel.org/linux-trace-kernel/20261125084600.2306377-1-hwenwur@gmail.com/
 
-[ ... ]
+ kernel/trace/trace_hwlat.c | 32 ++++++++++++++------------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
-> @@ -562,6 +593,7 @@ static inline void da_destroy_storage(da_id_type id)
-> =20
->  	if (!mon_storage)
->  		return;
-> +	WRITE_ONCE(mon_storage->rv.da_mon.dead, true);
->  	da_monitor_reset_hook(&mon_storage->rv.da_mon);
->  	hash_del_rcu(&mon_storage->node);
->  	kfree_rcu(mon_storage, rcu);
+diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
+index 5be9031f1ffe3..fbd35f7bfec1a 100644
+--- a/kernel/trace/trace_hwlat.c
++++ b/kernel/trace/trace_hwlat.c
+@@ -314,20 +314,12 @@ static void move_to_next_cpu(void)
+ 	struct trace_array *tr = hwlat_trace;
+ 	int next_cpu;
+ 
+-	/*
+-	 * If for some reason the user modifies the CPU affinity
+-	 * of this thread, then stop migrating for the duration
+-	 * of the current test.
+-	 */
+-	if (!cpumask_equal(current_mask, current->cpus_ptr))
+-		goto change_mode;
+-
+ 	cpus_read_lock();
+ 	cpumask_and(current_mask, cpu_online_mask, tr->tracing_cpumask);
+ 	next_cpu = cpumask_next_wrap(raw_smp_processor_id(), current_mask);
+ 	cpus_read_unlock();
+ 
+-	if (next_cpu >= nr_cpu_ids) /* Shouldn't happen! */
++	if (cpumask_empty(current_mask)) /* No online CPU in tracing_cpumask */
+ 		goto change_mode;
+ 
+ 	cpumask_clear(current_mask);
+@@ -338,7 +330,7 @@ static void move_to_next_cpu(void)
+ 
+  change_mode:
+ 	hwlat_data.thread_mode = MODE_NONE;
+-	pr_info(BANNER "cpumask changed while in round-robin mode, switching to mode none\n");
++	pr_info(BANNER "No online CPU in tracing_cpumask, switching to mode none\n");
+ }
+ 
+ /*
+@@ -423,15 +415,12 @@ static int start_single_kthread(struct trace_array *tr)
+ 	if (kdata->kthread)
+ 		goto out_put_cpus;
+ 
+-	kthread = kthread_create(kthread_fn, NULL, "hwlatd");
+-	if (IS_ERR(kthread)) {
+-		pr_err(BANNER "could not start sampling thread\n");
+-		cpus_read_unlock();
+-		return -ENOMEM;
+-	}
+-
+ 	/* Just pick the first CPU on first iteration */
+ 	cpumask_and(current_mask, cpu_online_mask, tr->tracing_cpumask);
++	if (cpumask_empty(current_mask)) {
++		cpus_read_unlock();
++		return -EINVAL;
++	}
+ 
+ 	if (hwlat_data.thread_mode == MODE_ROUND_ROBIN) {
+ 		next_cpu = cpumask_first(current_mask);
+@@ -440,7 +429,14 @@ static int start_single_kthread(struct trace_array *tr)
+ 
+ 	}
+ 
+-	set_cpus_allowed_ptr(kthread, current_mask);
++	kthread = kthread_create(kthread_fn, NULL, "hwlatd");
++	if (IS_ERR(kthread)) {
++		pr_err(BANNER "could not start sampling thread\n");
++		cpus_read_unlock();
++		return -ENOMEM;
++	}
++
++	kthread_bind_mask(kthread, current_mask);
+ 
+ 	kdata->kthread = kthread;
+ 	wake_up_process(kthread);
+-- 
+2.43.0
 
-[Severity: Medium]
-Can an in-flight event handler that passed da_monitor_dead() before dead is
-set arm the timer after da_destroy_storage() (or
-ha_handle_sched_process_exit()) has already cancelled it?
-
-CPU0                              CPU1
-__da_handle_start_run_event()
-  if (da_monitor_dead(da_mon))
-                                  da_destroy_storage()
-                                    WRITE_ONCE(da_mon.dead, true)
-                                    da_monitor_reset_hook()
-                                      /* started =3D=3D false, skips cancel=
- */
-                                    hash_del_rcu(&mon_storage->node)
-                                    kfree_rcu(mon_storage, rcu)
-  da_monitor_start(da_mon)
-    ha_setup_timer()
-  __da_handle_event_common()
-    ...
-      ha_start_timer_ns()  <-- timer armed after cancel
-
-The same race occurs if da_mon->started was already true and CPU0 is inside
-da_event() before reaching ha_setup_invariants() -> ha_start_timer_ns()
-when CPU1 runs da_monitor_reset_hook().  Once the RCU grace period elapses,
-mon_storage (or task_struct for per-task monitors) is freed while the timer
-remains queued, causing a use-after-free when the timer expires.
-
-[ ... ]
-
-> @@ -736,6 +768,8 @@ static inline bool __da_handle_start_event(struct da_=
-monitor *da_mon,
->  {
->  	if (!da_monitor_enabled())
->  		return 0;
-> +	if (unlikely(da_monitor_dead(da_mon)))
-> +		return 0;
->  	if (unlikely(!da_monitoring(da_mon))) {
->  		da_monitor_start(da_mon);
->  		return 0;
-> @@ -751,6 +785,8 @@ static inline bool __da_handle_start_run_event(struct=
- da_monitor *da_mon,
->  {
->  	if (!da_monitor_enabled())
->  		return 0;
-> +	if (unlikely(da_monitor_dead(da_mon)))
-> +		return 0;
->  	if (unlikely(!da_monitoring(da_mon)))
->  		da_monitor_start(da_mon);
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but nothing serializes
-concurrent start events in __da_handle_start_run_event() or
-__da_handle_start_event() [1], can two CPUs still call
-da_monitor_start() and ha_setup_timer() concurrently on the same monitor?
-
-CPU0                              CPU1
-__da_handle_start_run_event()     __da_handle_start_run_event()
-  if (!da_monitoring(da_mon))
-                                    if (!da_monitoring(da_mon))
-    da_monitor_start()                da_monitor_start()
-      ha_monitor_init_env()             ha_monitor_init_env()
-        if (!da_monitor_started())        if (!da_monitor_started())
-          ha_setup_timer()                  ha_setup_timer()  <-- corruption
-
-Both CPUs can observe !da_monitoring(da_mon) and !da_monitor_started(da_mon)
-before either sets started or monitoring, running timer_setup() or
-hrtimer_setup() concurrently on the same timer (or re-initializing an
-already queued timer) and corrupting timer list and debugobjects state.
-
-> diff --git a/include/rv/ha_monitor.h b/include/rv/ha_monitor.h
-> index 6e1c7fe5449a3..67a0d50e99bf2 100644
-> --- a/include/rv/ha_monitor.h
-> +++ b/include/rv/ha_monitor.h
-> @@ -186,7 +186,8 @@ static inline void ha_monitor_init_env(struct da_moni=
-tor *da_mon)
->  	struct ha_monitor *ha_mon =3D to_ha_monitor(da_mon);
-> =20
->  	ha_monitor_reset_all_stored(ha_mon);
-> -	ha_setup_timer(ha_mon);
-> +	if (!da_monitor_started(da_mon))
-> +		ha_setup_timer(ha_mon);
->  }
-
-[Severity: Medium]
-Should ha_monitor_init_env() cancel an existing timer when
-da_monitor_started(da_mon) is already true?
-
-When a reset races with an event arming the timer (the scenario described
-in the changelog), the monitor is left with monitoring =3D=3D 0,
-started =3D=3D true, and a queued timer.  On the next start event,
-da_monitor_start() -> ha_monitor_init_env() resets env_store[] to
-ENV_INVALID_VALUE, skips ha_setup_timer() because started is true, and sets
-curr_state to the initial state and monitoring =3D 1 without cancelling the
-lingering timer.  If that timer expires before another state transition
-re-arms or cancels it, __ha_monitor_timer_callback() sees
-da_monitor_handling_event() =3D=3D true and triggers a false-positive
-ha_react() in the initial state.
-
-[1] https://sashiko.dev/#/bug/linux-554ed765-b9c7-486b-bf80-1a4691988567
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201073453.5622=
-6-2-gmonaco@redhat.com?part=3D1
