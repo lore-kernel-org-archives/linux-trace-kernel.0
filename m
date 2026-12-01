@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796139181;
-	b=UNMh04wbumJKHnKFlHRZT3rrx6kHYDY7en/dEGTZa73WQ/EqICpB/R307eDSZiNaf+/S
-	 n9zaXboeb1tvoQhOZgp2unTlTq9Wy17LzuGBBiy1pKfQ/gjO1RRGR5qDx5rh5IzoTCcX8
-	 VfY2spo5qiiMl1SglF46DmpAgh0gQNPBIhEz/4kpJ3ytPtKT5paXbeH25k8yqNzIczdMK
-	 k9x158c1bjsfpGjGLOxZ5LoWznKSsjDxw0muM00ncswQo6czP2F2rgIk9BD+SgcCDDS6f
-	 NvDupvW2uCOF4bLo/mR9Tu54aMw5Biw9/MAb2OO7tpJw+hanZdMOXgi0xxeH0koqrAw==
+	t=1796139183;
+	b=HQja5WGyrO7ugEem2w/vOfAxxJ2l3EonIB72qHap/J3KNvUv1Ra0QB6qOiPc8AzmqzLF
+	 dr49O5MmoqDZY1RXwSQc8ytBusCW8MaTF3LqzyfZJZugMpKY1Ok9WQ34xT12e9z8L3TsB
+	 e1LMsk7o3CQSfMw6ngyHdYOzHAvnMc0P2glyf56Q1Ks0MVO3oHQaHWYeKhUFF0qPxPG0B
+	 1Rh3x6C59qRhNv+4ONaR4SnZPvHAVDgBW/FHPevVBRtKv1KcPuYaDTnieipTxSYF0mIO+
+	 UfGG1hJaht81FCy7qa5d50KpU7UYP/knAgr9SwHOzv7PJWo9RMt1rjvbq+hdCF7tyww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139183;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wzFX1wAapIJj/DnDSYWQspTWxmPMQlKe4wsQ/u+dmXk=;
-	b=odlv0ecRRBU3kBxwx9u19d7VRYQyZK1YNDD2eOuc3XaBQ3mh5X+R9NdrxmUxK+Y0EX5H
-	 F1Co7ejom4DDY9GoZ6EFXMSn0GrdYiyQ5rVquw5tIiXFkUQl3iMmWqvzj6EoubOJyAatI
-	 wlgQblXiRbDtZa58wynUCQUGvakLDPENf+YahuzISAcl1ey+eGunzTWod2ae3N2i/1+Qu
-	 8VEjmCYdjmEr4gqyuD7viac83RLXBR/tm/j9M7dcmW724eGNzwDBEwCCB2LX9gmuTozzi
-	 1NXc6VLDUHvMzCi/B3y0V/F9Vxn+IU7LZxc8GTfZILATZX62gY5ldqRZ0o3ILzIqugw==
+	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
+	b=sG7wtHtGaZLOxIBiFe9r6D/ckywu94LxQPIqudtMU8gYzWbSLXK0PVf35yWLpGrboSuE
+	 6TKJMP+aklzsg6TDjc9mHAeUsy6mYMAddYt1p7yL6cNVXoJ0XkJiPEeTPTqc3lGFIcmt9
+	 7ttedX4Fqdo6p0ZeDb7McbhEOYEY2UxYDNJd6JZshbWYZESueaJxEqxhXTVGTSQgp3RDp
+	 OGqvryMCfZfwlDnI9DckbdiYcNCxmneeW1XD9DffqwMeodZSuplDCoaMf4EwfTDSfrvv1
+	 CPVkfprjNrKICpIFE9nSyLN6z3VG8TnVIvO/3hi9TRPeUDbDXmjm+BO5ypscCc7OHiA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2VbDRzN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYoHbysm;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4F5606A33F;
-	Tue,  1 Dec 2026 15:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA6E606A33B;
+	Tue,  1 Dec 2026 15:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2VbDRzN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYoHbysm
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796139181;
-	b=mAIhKcwdDLhbquEKPbxug1Vvgo2W4/vFZSbhAnkDOzClmyZzUgzU1t/WixL1a0avE5rJ
-	 mBaeHWzciOSefUtxLls9s5un+pHIwew9QqAcUufUpRRP09MNdMo1NYwc+fLS7HOXPdkgL
-	 gXTHwx7400Ay3U1+w/n72Y0Nj2iSvUKgjuB5WWDP8Hzg/u3PmaFYMb32po93plHIe3tEP
-	 T/+KNhktoAlG2wvOpwzyMRDBMAZkaigzIJZ/smjqlV2uPyWZIIOIJGufD2nMtJgcAMY3U
-	 6P//sTwoKMCrxTxLBTapDTPRd8KxG4zToH/dfmcyj/bNUJLfioLSiL3kQlkFSWcdhwQ==
+	t=1796139182;
+	b=eSvEs0x2V9GhHu9hjB0UXh6F9Wvook3XhF7bEGhYqCOAEdWPFuuDgc0Yf4kID5Ug7PqN
+	 Y+AirY4OtGAfEhpSWXMfLxZymMuoQr/5u7zqh+iRo9MZDqN0IelBgRdTwZ8RmtDdHtARX
+	 xN00vBtVDgqm6okPHvP0o/0Zg6Red8BNrTXdltHt40Ii4IENYRJQc1fqUCggQ94+CPdiB
+	 kjXroA/MZ7TbzVzXd5yT30xudu+ubnkSZy1iy0BkvZSLagRb21kGwi0hrijw5mK7tAuBG
+	 4wbUXguUCQr7HM7HjFae2f8EnSLKyRdvTCX4A+zddRw1XRXLTpzhwb45bJCxLVBwSDQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796139181;
+	c=relaxed/relaxed; t=1796139182;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wzFX1wAapIJj/DnDSYWQspTWxmPMQlKe4wsQ/u+dmXk=;
-	b=UNMU9QW+N570K083FFv1FaErzAl295uq8xFZMXhiwC0QczbCb4G/QSQWGLT0w/qMJgYR
-	 o81QrPfbBQVZM6mcl1SJSBN8aFYwWv00HukHOe/C/hhaniOgPKni+bZ5gllnwCx/2MhBH
-	 BYdvKgC9p4XnkAYGHicuDZnV1otFr1jRkVdqBEdWR4futbntZ/9PpPVkdekHuVdPzG4Ca
-	 s1fIcZLIYNiJLgQrjdbhp38VtLezbqZe51cIFF8KjIosUETqwm9hQkKbgJ40T1sop7djh
-	 /9lS8NdMC3pGVDJiW/I4M5En/VCGrLL4FxYkQvUwKcY7+nLShVWOegyzaualw3nrOtw==
+	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
+	b=QeY1wvZW9BKsFwwp9syrIgFQ52wdSagrK8etU5bUl3Coz6Y8zgYPvfT7t2O8q1f3LA/M
+	 J2VVa9foT8CKIJ2tS+09M5vKXBZcI9MzdzFFoiXU2OhhpZ/M/BFoE7s4/evRqke04f6E5
+	 DAXS8NtLuHsRrAuk0+svBpAA5VermRxjCZhMnV3LHxOXd9EhID5pmpmcbLuR94NCD3JlB
+	 aMTIa4Ge5MYEXNwCkqzwN/EStgUsLBkAIMFEl5axA08yydELpgVWl0ieUAFpAATfY7fAs
+	 gqn3GoI7rBWB6HHxbof/Jb8CbWsoR8IQsCwHiHOFbSa6taQrXq1EhkjVQqXMVD9cshA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2608A1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F7F81F0093A;
 	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139181;
-	bh=wzFX1wAapIJj/DnDSYWQspTWxmPMQlKe4wsQ/u+dmXk=;
+	s=k20260515; t=1796139182;
+	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=o2VbDRzN9ULsRHoe+4qCuLqrLh/JOpUWzyLzaC0U04GL0tEWlgGpNX2bpig0PlLD7
-	 8zsx7P6RMhGi/vMwXk3i8QXhjEQ5m4FVmtAL5LhVLrRKaPkxGB8NIAwdZ75hHJLnMS
-	 FIKUECkhUH9oG64WeMjQfVpM8S9PqZOFySfzhpfVJmuXXWf6TXwehGrq6QhRqhfiKq
-	 Z9m1htzaam+bzgkBvH+ycNlCwnK7qnGc54HkbUDDuGS55jDogwMebE06AMlD9Bc5jb
-	 XtHO7To+aF4LkfPhXJ0oYpRH3rV4AfYDAGMbUNHJmTFOCTb+n9Pp5VNoxQoEgwp5ev
-	 4KaZogaI0Cgdg==
+	b=gYoHbysmleAnzZ+ZH2L9Ymy52mVuwED6sqarD3KGRl9XPYTZdcbWUm4aie7M51dvj
+	 CZAGwS61jHpsEUPShIvWWavg7zrROEVQq5NgvChZ5YiTknW4RftK7PhEzv3Wt5nO01
+	 s4fS85M4u19UE33mBnOstWLAnoBY075+R3FHvFVbppytj351khOGN3YiAEMht2LLlc
+	 d8UorgKoq0qlglmTc4rSKsebt98HE6NiaT4+OVW6ZkR6fiY9EVWd1xwxus+nKeP6kB
+	 Y4ZlK1T55W1o4D7GwTGeekhnDULus95K/DAH6zJHL1lt63veYP6Cgm7YUWpzopTBqg
+	 B0AxnLHH/1prg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C63F4EE72;
-	Tue,  1 Dec 2026 15:32:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 14F534EE80;
+	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
 From: Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:32:12 +0200
-Subject: [PATCH bpf-next v5 1/5] bpf: Avoid per-CPU private stack in
- preemptible tracing progs
+Date: Tue, 01 Dec 2026 17:32:15 +0200
+Subject: [PATCH bpf-next v5 4/5] bpf: Remove the per-CPU recursion counter
+ of programs
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-bpf-preempt-v2-r2-v5-1-a6bb30daae35@sentinelone.com>
+Message-Id: <20261201-bpf-preempt-v2-r2-v5-4-a6bb30daae35@sentinelone.com>
 References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
 In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
 To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
  JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mike Bazov <mikeba@sentinelone.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=19936;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=3685;
  i=mikeba@sentinelone.com; s=20261022; h=from:subject:message-id;
- bh=n0hodBEhHP1+MPB49UJhBicMzF0+aG91SBFjrBqIHQk=;
- b=S9vlGAYr+Pp/azJFwlX0hIkVRtJRZQpN7Jv7igxkCM8FgqRQ6H6KzAcX/v0tJpMt9uYvSJL5k
- pn88QaJjlpKArIyfIDJEoKNUOT9JGFxK04n7v1vhE2VHr8I6tzRhlow
+ bh=sMlGGh+4PNtOew5gXfucz1Pq/zCn3LIfp4US0L1bcf8=;
+ b=falh3zfY32l6jzyafdDr/xq8jdPGf7CQh0F2dSLsqUnvY6uZWXMTKXVLj2SDC5l0ONZhVT9q4
+ 6LxHo2MugvRBMKMzBcrp0CMvx0Vpkh8xXsL/sZCHY0H7Pez5Bf+lo6s
 X-Developer-Key: i=mikeba@sentinelone.com; a=ed25519;
  pk=DBXcQ0qoCkgacRsRwT1JU7oOWpWSYuTyLiXMfNLcP+A=
 X-Endpoint-Received: by B4 Relay for mikeba@sentinelone.com/20261022 with
@@ -117,576 +117,130 @@ Content-Transfer-Encoding: 7bit
 
 From: Mike Bazov <mikeba@sentinelone.com>
 
-A per-CPU private stack is only safe if a program never runs in two
-tasks at once on one CPU. Commit a76ab5731e32 ("bpf: Find eligible
-subprogs for private stack support") gave one to tracing, raw_tp and
-tracepoint programs, but they run preemptibly, and two tasks can
-already be inside one of them on a CPU:
-
-- Two raw_tp dispatchers that tail-call the same handler each pass
-  their own per-CPU recursion check, so both tasks run the handler.
-- A tracepoint program attached to a syscall tracepoint and to a
-  regular tracepoint can be entered by a second task through the
-  regular one, which only checks bpf_prog_active.
-
-The second task then overwrites the preempted task's stack. Neither case
-can be seen when the program is loaded, so never give these program
-types a private stack.
-
-check_recursion() told tracing programs apart by whether they can get a
-private stack. Make it check the program type instead, so that
-recursive subprograms stay rejected in these program types.
-
-Move the selftests that relied on these program types having a private
-stack to kprobe.multi and perf_event programs. The stack argument test
-keeps a raw_tp copy, which still runs the program.
-
-Trade-offs:
-
-- These programs use the kernel stack again.
-- A program with two 2000-byte frames no longer loads: "combined stack
-  size of 2 calls is 4000. Too large".
-- Unwinding on a private stack is no longer tested at run time: raw_tp
-  was the only such program type that BPF_PROG_TEST_RUN runs.
+Recursion of every program that used prog->active is checked per task
+now. Remove the counter, the bpf_prog_get_recursion_context() and
+bpf_prog_put_recursion_context() helpers, BPF_NR_CONTEXTS, and the
+per-CPU memory that each program allocated for it.
 
 Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
 ---
- kernel/bpf/verifier.c                              | 42 +++++++----
- .../selftests/bpf/prog_tests/may_goto_priv_stack.c |  6 +-
- .../selftests/bpf/prog_tests/timed_may_goto.c      |  6 +-
- .../selftests/bpf/progs/may_goto_priv_stack.c      | 14 +++-
- .../selftests/bpf/progs/test_global_func3.c        |  9 +++
- .../selftests/bpf/progs/timed_may_goto_user.c      | 16 ++++-
- .../selftests/bpf/progs/verifier_private_stack.c   | 81 ++++++++++++----------
- .../selftests/bpf/progs/verifier_stack_arg.c       | 38 ++++++++--
- .../testing/selftests/bpf/progs/verifier_unwind.c  | 33 +++++++--
- 9 files changed, 180 insertions(+), 65 deletions(-)
+ include/linux/bpf.h | 37 -------------------------------------
+ kernel/bpf/core.c   | 12 ------------
+ 2 files changed, 49 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 18c59ae784eb..d43b54caa9a1 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -5426,9 +5426,15 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 	if (!bpf_jit_supports_private_stack())
- 		return NO_PRIV_STACK;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 2172e732ccc2..648a8b9be47b 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2055,8 +2055,6 @@ struct bpf_prog_aux {
+ 	struct bpf_map __rcu *st_ops_assoc;
+ };
  
--	/* bpf_prog_check_recur() checks all prog types that use bpf trampoline
--	 * while kprobe/tp/perf_event/raw_tp don't use trampoline hence checked
--	 * explicitly.
-+	/*
-+	 * A private stack is per CPU, so a program using it must never run in two
-+	 * tasks at once on one CPU. Tracing, raw_tp and tracepoint programs run
-+	 * preemptibly, and the same program can be entered by another task on the
-+	 * same CPU, e.g. through a second tail-call dispatcher, or as a tracepoint
-+	 * program attached to both a syscall and a regular tracepoint. They always
-+	 * use the task's kernel stack. Kprobe multi, kprobe session and perf_event
-+	 * programs are serialized per CPU by bpf_prog_active, and struct_ops
-+	 * programs that request a private stack keep per-CPU recursion protection.
+-#define BPF_NR_CONTEXTS        4       /* normal, softirq, hardirq, NMI */
+-
+ struct bpf_prog {
+ 	u16			pages;		/* Number of allocated pages */
+ 	u32			jited:1,	/* Is our filter JIT'ed? */
+@@ -2086,7 +2084,6 @@ struct bpf_prog {
+ 		u8 tag[BPF_TAG_SIZE];
+ 	};
+ 	struct bpf_prog_stats __percpu *stats;
+-	u8 __percpu		*active;	/* u8[BPF_NR_CONTEXTS] for recursion protection */
+ 	unsigned int		(*bpf_func)(const void *ctx,
+ 					    const struct bpf_insn *insn);
+ 	struct bpf_prog_aux	*aux;		/* Auxiliary fields */
+@@ -2379,40 +2376,6 @@ struct bpf_struct_ops_common_value {
+ 	enum bpf_struct_ops_state state;
+ };
+ 
+-static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+-{
+-#ifdef CONFIG_ARM64
+-	u8 rctx = interrupt_context_level();
+-	u8 *active = this_cpu_ptr(prog->active);
+-	u32 val;
+-
+-	preempt_disable();
+-	active[rctx]++;
+-	val = le32_to_cpu(*(__le32 *)active);
+-	preempt_enable();
+-	if (val != BIT(rctx * 8))
+-		return false;
+-
+-	return true;
+-#else
+-	return this_cpu_inc_return(*(int __percpu *)(prog->active)) == 1;
+-#endif
+-}
+-
+-static inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
+-{
+-#ifdef CONFIG_ARM64
+-	u8 rctx = interrupt_context_level();
+-	u8 *active = this_cpu_ptr(prog->active);
+-
+-	preempt_disable();
+-	active[rctx]--;
+-	preempt_enable();
+-#else
+-	this_cpu_dec(*(int __percpu *)(prog->active));
+-#endif
+-}
+-
+ static inline bool is_tracing_multi(enum bpf_attach_type type)
+ {
+ 	return type == BPF_TRACE_FENTRY_MULTI || type == BPF_TRACE_FEXIT_MULTI ||
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index facb0d6d2e8d..32a267656c0e 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -118,14 +118,6 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flag
+ 		vfree(fp);
+ 		return NULL;
+ 	}
+-	fp->active = __alloc_percpu_gfp(sizeof(u8[BPF_NR_CONTEXTS]), 4,
+-					bpf_memcg_flags(GFP_KERNEL | gfp_extra_flags));
+-	if (!fp->active) {
+-		vfree(fp);
+-		kfree(aux);
+-		return NULL;
+-	}
+-
+ 	fp->pages = size / PAGE_SIZE;
+ 	fp->aux = aux;
+ 	fp->aux->main_prog_aux = aux;
+@@ -161,7 +153,6 @@ struct bpf_prog *bpf_prog_alloc(unsigned int size, gfp_t gfp_extra_flags)
+ 
+ 	prog->stats = alloc_percpu_gfp(struct bpf_prog_stats, gfp_flags);
+ 	if (!prog->stats) {
+-		free_percpu(prog->active);
+ 		kfree(prog->aux);
+ 		vfree(prog);
+ 		return NULL;
+@@ -282,7 +273,6 @@ struct bpf_prog *bpf_prog_realloc(struct bpf_prog *fp_old, unsigned int size,
+ 		 */
+ 		fp_old->aux = NULL;
+ 		fp_old->stats = NULL;
+-		fp_old->active = NULL;
+ 		__bpf_prog_free(fp_old);
+ 	}
+ 
+@@ -302,7 +292,6 @@ void __bpf_prog_free(struct bpf_prog *fp)
+ 		kfree(fp->aux);
+ 	}
+ 	free_percpu(fp->stats);
+-	free_percpu(fp->active);
+ 	vfree(fp);
+ }
+ 
+@@ -1816,7 +1805,6 @@ static void bpf_prog_clone_free(struct bpf_prog *fp)
  	 */
- 	switch (prog->type) {
- 	case BPF_PROG_TYPE_KPROBE:
-@@ -5441,14 +5447,10 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 		    prog->expected_attach_type != BPF_TRACE_KPROBE_SESSION)
- 			return NO_PRIV_STACK;
- 		fallthrough;
--	case BPF_PROG_TYPE_TRACEPOINT:
- 	case BPF_PROG_TYPE_PERF_EVENT:
--	case BPF_PROG_TYPE_RAW_TRACEPOINT:
- 		return PRIV_STACK_ADAPTIVE;
--	case BPF_PROG_TYPE_TRACING:
--	case BPF_PROG_TYPE_LSM:
- 	case BPF_PROG_TYPE_STRUCT_OPS:
--		if (prog->aux->priv_stack_requested || bpf_prog_check_recur(prog))
-+		if (prog->aux->priv_stack_requested)
- 			return PRIV_STACK_ADAPTIVE;
- 		fallthrough;
- 	default:
-@@ -5458,6 +5460,22 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 	return NO_PRIV_STACK;
+ 	fp->aux = NULL;
+ 	fp->stats = NULL;
+-	fp->active = NULL;
+ 	__bpf_prog_free(fp);
  }
  
-+/* Progs that run on top of other progs, whose frames are still on the stack */
-+static bool bpf_prog_runs_nested(struct bpf_prog *prog)
-+{
-+	switch (prog->type) {
-+	case BPF_PROG_TYPE_KPROBE:
-+	case BPF_PROG_TYPE_PERF_EVENT:
-+	case BPF_PROG_TYPE_TRACEPOINT:
-+	case BPF_PROG_TYPE_RAW_TRACEPOINT:
-+		return true;
-+	case BPF_PROG_TYPE_TRACING:
-+		return bpf_prog_check_recur(prog);
-+	default:
-+		return false;
-+	}
-+}
-+
- static int round_up_stack_depth(struct bpf_verifier_env *env, int stack_depth)
- {
- 	if (env->prog->jit_requested)
-@@ -5594,12 +5612,10 @@ static int check_recursion(struct bpf_verifier_env *env, struct bpf_call_graph *
- 		}
- 		if (env->subprog_info[s].recursive) {
- 			/*
--			 * These progs run on top of other progs. Their frames belong in the
--			 * private stack, which has room for one frame of a subprog. A kprobe prog
--			 * that can be attached to a uprobe has no private stack, and is no better.
-+			 * These progs run on top of other progs. A private stack has room for one
-+			 * frame of a subprog, and the kernel stack under them is already in use.
- 			 */
--			if ((bpf_enable_priv_stack(env->prog) != NO_PRIV_STACK ||
--			     env->prog->type == BPF_PROG_TYPE_KPROBE) &&
-+			if (bpf_prog_runs_nested(env->prog) &&
- 			    !env->prog->aux->priv_stack_requested) {
- 				verbose(env, "recursive %s() in a tracing program\n",
- 					bpf_subprog_name(env, s));
-diff --git a/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c b/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c
-index 4f8476d36250..b4aab50b8a77 100644
---- a/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c
-+++ b/tools/testing/selftests/bpf/prog_tests/may_goto_priv_stack.c
-@@ -24,13 +24,17 @@ void test_may_goto_priv_stack(void)
- 		return;
- 
- 	err = may_goto_priv_stack__attach(skel);
-+	if (err == -EOPNOTSUPP) {
-+		test__skip();
-+		goto out;
-+	}
- 	if (!ASSERT_OK(err, "attach"))
- 		goto out;
- 
- 	memset(skel->bss->regs_64, 0xff, sizeof(skel->bss->regs_64));
- 	memset(skel->bss->regs_128, 0xff, sizeof(skel->bss->regs_128));
- 
--	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.priv_stack_64), &topts);
-+	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.trigger), &topts);
- 	if (!ASSERT_OK(err, "test_run"))
- 		goto out;
- 
-diff --git a/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c b/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-index 3da3f33a2898..ee7b79ef77e0 100644
---- a/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-+++ b/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-@@ -131,10 +131,14 @@ static void test_user_ringbuf(struct timed_may_goto_user *skel)
- static void test_priv_stack(struct timed_may_goto_user *skel)
- {
- 	LIBBPF_OPTS(bpf_test_run_opts, opts);
--	int fd = bpf_program__fd(skel->progs.priv_stack);
-+	int fd = bpf_program__fd(skel->progs.trigger);
- 	struct bpf_link *link;
- 
- 	link = bpf_program__attach(skel->progs.priv_stack);
-+	if (!link && errno == EOPNOTSUPP) {
-+		test__skip();
-+		return;
-+	}
- 	if (!ASSERT_OK_PTR(link, "attach"))
- 		return;
- 	ASSERT_OK(bpf_prog_test_run_opts(fd, &opts), "test_run");
-diff --git a/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c b/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c
-index 5c2aa0aa5055..e11a7f7493a6 100644
---- a/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c
-+++ b/tools/testing/selftests/bpf/progs/may_goto_priv_stack.c
-@@ -10,11 +10,11 @@ __u64 regs_64[7];
- __u64 regs_128[7];
- 
- /*
-- * fentry prog with 64 or more bytes of stack uses private stack.
-+ * kprobe.multi prog with 64 or more bytes of stack uses private stack.
-  * Loop until may_goto expires. r0-r5 should stay zero.
-  */
- #define TIMED_MAY_GOTO_PRIV_STACK(size, func)				\
--SEC("fentry/" #func)							\
-+SEC("kprobe.multi/" #func)						\
- __naked void priv_stack_##size(void)					\
- {									\
- 	asm volatile (							\
-@@ -49,4 +49,14 @@ __naked void priv_stack_##size(void)					\
- TIMED_MAY_GOTO_PRIV_STACK(64, bpf_fentry_test1)
- TIMED_MAY_GOTO_PRIV_STACK(128, bpf_fentry_test2)
- 
-+/*
-+ * No tests in here, just to trigger 'bpf_fentry_test*'
-+ * through tracing test_run
-+ */
-+SEC("fentry/bpf_modify_return_test")
-+int trigger(void *ctx)
-+{
-+	return 0;
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/test_global_func3.c b/tools/testing/selftests/bpf/progs/test_global_func3.c
-index b916355c5e59..a473bed346d2 100644
---- a/tools/testing/selftests/bpf/progs/test_global_func3.c
-+++ b/tools/testing/selftests/bpf/progs/test_global_func3.c
-@@ -267,6 +267,15 @@ int global_func3_recursion_in_tracing_prog(void *ctx)
- 	return depth(again + 7);
- }
- 
-+SEC("raw_tp")
-+__arch_x86_64
-+__arch_arm64
-+__failure __msg("recursive depth() in a tracing program")
-+int global_func3_recursion_in_raw_tp(void *ctx)
-+{
-+	return depth(again + 7);
-+}
-+
- __attribute__ ((noinline))
- int redirects(struct __sk_buff *skb, int n)
- {
-diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-index 8b85815d45d2..ed56b6afb607 100644
---- a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-+++ b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-@@ -277,7 +277,7 @@ int drain(void *ctx)
- }
- 
- /*
-- * A tracing prog with large frames: they are in a private stack.
-+ * A kprobe.multi prog with large frames: they are in a private stack.
-  */
- int priv_stack_spun, priv_stack_cb_spun;
- 
-@@ -296,8 +296,8 @@ static int priv_stack_cb(__u64 i, int *spun)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test1")
--int BPF_PROG(priv_stack)
-+SEC("kprobe.multi/bpf_fentry_test1")
-+int BPF_KPROBE(priv_stack)
- {
- 	volatile char buf[128] = {};
- 	int i, n = buf[zero & 127], spun = 0;
-@@ -309,3 +309,13 @@ int BPF_PROG(priv_stack)
- 	priv_stack_cb_spun = spun;
- 	return 0;
- }
-+
-+/*
-+ * No tests in here, just to trigger 'bpf_fentry_test*'
-+ * through tracing test_run
-+ */
-+SEC("fentry/bpf_modify_return_test")
-+int BPF_PROG(trigger)
-+{
-+	return 0;
-+}
-diff --git a/tools/testing/selftests/bpf/progs/verifier_private_stack.c b/tools/testing/selftests/bpf/progs/verifier_private_stack.c
-index ed2a40475125..a55acdb5cdab 100644
---- a/tools/testing/selftests/bpf/progs/verifier_private_stack.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_private_stack.c
-@@ -61,7 +61,7 @@ __naked void private_stack_single_prog(void)
- "	::: __clobber_all);
- }
- 
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("No private stack")
- __success
- __arch_x86_64
-@@ -95,7 +95,7 @@ __naked static long subprog_6args(long a, long b, long c, long d, long e, long f
- }
- 
- /* x86-64 has one register for the private stack and for the sixth argument */
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("No private stack, stack arguments")
- __success
- __load_if_JITed()
-@@ -113,7 +113,7 @@ __naked void no_private_stack_stack_args(void)
- "	::: __clobber_all);
- }
- #else
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("No private stack, stack arguments")
- __skip("stack_arg is not supported by compiler")
- __success
-@@ -140,6 +140,23 @@ __naked void no_private_stack_kprobe(void)
- "	::: __clobber_all);
- }
- 
-+SEC("fentry/bpf_fentry_test9")
-+__description("No private stack, fentry")
-+__success
-+__arch_x86_64
-+__jited("	subq	$0x100, %rsp")
-+__arch_arm64
-+__jited("	sub	sp, sp, #0x100")
-+__naked void no_private_stack_fentry(void)
-+{
-+	asm volatile ("			\
-+	r1 = 42;			\
-+	*(u64 *)(r10 - 256) = r1;	\
-+	r0 = 0;				\
-+	exit;				\
-+"	::: __clobber_all);
-+}
-+
- SEC("uprobe")
- __description("No private stack, uprobe")
- __success
-@@ -236,7 +253,7 @@ static unsigned long loop_callback(void)
- 	: __clobber_common);
- }
- 
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("Private stack, callback")
- __success
- __arch_x86_64
-@@ -304,9 +321,9 @@ __naked void private_stack_callback(void)
- 	: __clobber_common);
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("perf_event")
- __description("Private stack, exception in main prog")
--__success __retval(0)
-+__success
- __arch_x86_64
- __jited("	pushq	%r9")
- __jited("...")
-@@ -352,9 +369,9 @@ __used static int subprog_exception(void)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("perf_event")
- __description("Private stack, exception in subprog")
--__success __retval(0)
-+__success
- __arch_x86_64
- __jited("	movq	%rdi, -0x200(%r9)")
- __jited("	pushq	%r9")
-@@ -386,20 +403,16 @@ int private_stack_exception_sub_prog(void)
- }
- 
- /*
-- * Nothing attaches the two fentry progs above, so they are loaded, but never
-- * run. BPF_PROG_TEST_RUN does run a raw_tp prog. The default exception callback
-- * returns the cookie of bpf_throw().
-+ * Nothing attaches the two perf_event progs above, so they are loaded, but
-+ * never run. BPF_PROG_TEST_RUN does run a raw_tp prog. The default exception
-+ * callback returns the cookie of bpf_throw().
-  */
- SEC("raw_tp")
--__description("Private stack, run, exception in main prog")
-+__description("No private stack, run, exception in main prog")
- __success __retval(1)
- __arch_x86_64
--__jited("	movq	%rdi, -0x200(%r9)")
--__jited("	movl	$0x1, %edi")
--__jited("	pushq	%r9")
--__jited("...")
--__jited("	callq")
--__naked void private_stack_run_exception_main_prog(void)
-+__jited("	subq	$0x200, %rsp")
-+__naked void big_stack_run_exception_main_prog(void)
- {
- 	asm volatile ("			\
- 	r1 = 42;			\
-@@ -427,15 +440,11 @@ __naked static void subprog_throw(void)
- }
- 
- SEC("raw_tp")
--__description("Private stack, run, exception in subprog")
-+__description("No private stack, run, exception in subprog")
- __success __retval(2)
- __arch_x86_64
--__jited("	movq	%rdi, -0x200(%r9)")
--__jited("	pushq	%r9")
--__jited("...")
--__jited("	callq")
--__jited("	popq	%r9")
--__naked void private_stack_run_exception_sub_prog(void)
-+__jited("	subq	$0x200, %rsp")
-+__naked void big_stack_run_exception_sub_prog(void)
- {
- 	asm volatile ("			\
- 	r1 = 42;			\
-@@ -447,7 +456,7 @@ __naked void private_stack_run_exception_sub_prog(void)
- }
- 
- __used
--__naked static void private_stack_subprog_throw(void)
-+__naked static void big_stack_subprog_throw(void)
- {
- 	asm volatile ("			\
- 	r1 = 42;			\
-@@ -461,24 +470,22 @@ __naked static void private_stack_subprog_throw(void)
- 	: __clobber_all);
- }
- 
--/* Only the frame of the main prog counts, and it has nothing pushed at the call */
-+/* The subprog that throws has a large frame, the main prog a small one */
- SEC("raw_tp")
--__description("Private stack, run, exception in subprog, no private stack in main prog")
-+__description("No private stack, run, exception in subprog with a large stack")
- __success __retval(3)
- __arch_x86_64
- __jited("	subq	$0x8, %rsp")
- __jited("...")
- __jited("func #1")
- __jited("...")
--__jited("	movq	%rdi, -0x200(%r9)")
--__jited("	movl	$0x3, %edi")
--__jited("	pushq	%r9")
-+__jited("	subq	$0x200, %rsp")
- __naked void no_private_stack_run_exception_sub_prog(void)
- {
- 	asm volatile ("				\
- 	r1 = 42;				\
- 	*(u64 *)(r10 - 8) = r1;			\
--	call private_stack_subprog_throw;	\
-+	call big_stack_subprog_throw;	\
- 	r0 = 0;					\
- 	exit;					\
- "	::: __clobber_all);
-@@ -509,9 +516,9 @@ __noinline static int timer_cb2(void *map, int *key, struct bpf_timer *timer)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("kprobe.multi")
- __description("Private stack, async callback, not nested")
--__success __retval(0)
-+__success
- __arch_x86_64
- __jited("	movabsq	$0x{{.*}}, %r9")
- __arch_arm64
-@@ -538,9 +545,9 @@ int private_stack_async_callback_1(void)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("kprobe.multi")
- __description("Private stack, async callback, potential nesting")
--__success __retval(0)
-+__success
- __load_if_JITed()
- __log_level(4) __msg("stack depth max 272")
- __msg("subprog 0 (private_stack_async_callback_2) main {{.*}} stack 8")
-@@ -571,7 +578,7 @@ int private_stack_async_callback_2(void)
- 	return 0;
- }
- 
--SEC("fentry/bpf_fentry_test9")
-+SEC("kprobe.multi")
- __description("private stack, max stack depth is private stack")
- __success
- __log_level(4) __msg("stack depth max 256")
-diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
-index 16afc69af947..b5746bcb3b3b 100644
---- a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
-@@ -1175,13 +1175,43 @@ long priv_stack_10args(long a, long b, long c, long d, long e, long f, long g, l
- }
- 
- /*
-- * A frame of 64 bytes in a raw_tp prog goes to the private stack.
-- * arm64 and riscv64 pass args 9 and 10 on the kernel stack. On x86-64
-- * both frames stay there as well.
-+ * A frame of 64 bytes in a raw_tp prog stays on the kernel stack: raw_tp progs
-+ * get no private stack, since two tasks can run one on a CPU at once.
-  */
- SEC("raw_tp")
--__description("stack_arg: private stack in the caller and in the callee")
-+__description("stack_arg: 64-byte frames in the caller and in the callee")
- __success __retval(890)
-+__naked void stack_arg_big_frames(void)
-+{
-+	asm volatile (
-+		"r1 = 800;"
-+		"*(u64 *)(r10 - 64) = r1;"
-+		"r1 = r10;"
-+		"r1 += -64;"
-+		"*(u64 *)(r11 - 40) = r1;"
-+		"*(u64 *)(r11 - 32) = 90;"
-+		"*(u64 *)(r11 - 24) = 8;"
-+		"*(u64 *)(r11 - 16) = 7;"
-+		"*(u64 *)(r11 - 8) = 6;"
-+		"r1 = 1;"
-+		"r2 = 2;"
-+		"r3 = 3;"
-+		"r4 = 4;"
-+		"r5 = 5;"
-+		"call priv_stack_10args;"
-+		"exit;"
-+		::: __clobber_all
-+	);
-+}
-+
-+/*
-+ * A frame of 64 bytes in a kprobe.multi prog goes to the private stack.
-+ * arm64 and riscv64 pass args 9 and 10 on the kernel stack. On x86-64
-+ * both frames stay there as well. kprobe.multi progs can't be test-run.
-+ */
-+SEC("kprobe.multi")
-+__description("stack_arg: private stack in the caller and in the callee")
-+__success
- __naked void stack_arg_priv_stack(void)
- {
- 	asm volatile (
-diff --git a/tools/testing/selftests/bpf/progs/verifier_unwind.c b/tools/testing/selftests/bpf/progs/verifier_unwind.c
-index 596e5e0301e5..c779b455e1db 100644
---- a/tools/testing/selftests/bpf/progs/verifier_unwind.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_unwind.c
-@@ -1197,9 +1197,9 @@ static unsigned long may_unwind_big_stack(void)
-  * x86-64 keeps the pointer to the private stack in r9 and saves it around a call.
-  * The value that is read back in the pad is there only when r9 is restored.
-  */
--SEC("raw_tp")
-+SEC("kprobe.multi")
- __description("unwind: private stack, the callee unwinds")
--__success __retval(47)
-+__success
- __load_if_JITed()
- __arch_x86_64
- __jited("	movl	$0x1234, %esi") /* past the load, see above */
-@@ -1232,12 +1232,37 @@ __naked int private_stack_unwinds(void)
- }
- 
- SEC("raw_tp")
--__description("unwind: private stack, the callee returns")
-+__description("unwind: big stack, the callee unwinds")
-+__success __retval(47)
-+__load_if_JITed()
-+__arch_x86_64
-+__arch_arm64
-+__naked int big_stack_unwinds(void)
-+{
-+	asm volatile (
-+		"*(u64 *)(r10 - 200) = 42;"
-+		"r1 = %[one] ll;"
-+		"r1 = *(u64 *)(r1 + 0);"
-+		"call may_unwind_big_stack;"
-+		unwind_goto(1)
-+		"exit;"
-+		"r1 = *(u64 *)(r10 - 200);"
-+		"r0 += r1;"
-+		"exit;"
-+		:
-+		: __imm_addr(one),
-+		  __imm_unwind_goto(1)
-+		: __clobber_all
-+	);
-+}
-+
-+SEC("raw_tp")
-+__description("unwind: big stack, the callee returns")
- __success __retval(49)
- __load_if_JITed()
- __arch_x86_64
- __arch_arm64
--__naked int private_stack_returns(void)
-+__naked int big_stack_returns(void)
- {
- 	asm volatile (
- 		"*(u64 *)(r10 - 200) = 42;"
 
 -- 
 2.43.0
