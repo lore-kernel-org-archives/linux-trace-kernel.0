@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141150;
-	b=XmUc3yFdii8soJVH9YLejvZ8BKAmSP3PbudbRLK+UiITeEDW58BuyBM/KDckDQQZPW8l
-	 D2LFS879zWDTlBpTXsXkt6kIr1doVdcRub9KubPonPamQYHFTUt29exWFExXvyYCDBIam
-	 ELVzwMMOgVP8mYAWApNlsz0vtKDSq7gR+U9Icd8897hl8wwcx0Lj7NDpmsZNnGCdZxW3d
-	 Y6cxQPtQgStBZ0WE9YiNg5pFlLNSu0fFxo4MUB0V1N7ybaDKtZX8dADQrWHuL98JKxKeq
-	 ezp4RT8atslu+aBCPX5sb5P5OlM6XNqWhr0oBeNnPm6SuGDhgu3dyoQXb/ziVLa+BqQ==
+	t=1796143024;
+	b=4a24Iqup+zXl9OjNxFliqL4UlcdnUbYPKfx4af9KlVA2602nbO36TpD46QxiHmyKDfuC
+	 kWg/Slm7BxuQj/JRgGFcwGUnliT7CHQnFf31p7QV6R31zjggYVu44qiuY0q/urW78cc6T
+	 sXcZDaIKZoMoF6FumCiW5Tvmh8RfyOY4RDD3MvBeZjXwKfh0UMwKQ1kO9LWehvehj6LpY
+	 7H0sMV1gsl7AogmjJVG1UPsaBaVLi8PL1PlG63esnlhzFq53aZT2BMSstfKpZeXQctE3a
+	 cjbFx6seHSQNE7FSNxwTZQDGqh+PiFUSHcqiyhtV7ssOxrDFWStVs3Q223eWjlShfXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141150;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=INYBvB+o8F9W11JLGW+MIt+t8ZC/JAJ/mohLJLcvTvc=;
-	b=NcnhGFc3W/JmVD0eop/frxyh9SNhJsepXMF1nk2YkV27E42RiOH1iHFzXq9PD/VMvBlO
-	 OxzVyA/jAEE4WFsCkvmQ0QzXFc0Cchw0rT5+kgZGKbPDg4JfjlXNRuF+DqQv4jAK88DX0
-	 O88bY/ymFPD7Bvv7vmhYA+sSQRCN/PwewA6G79iGyqVJXGuVbPFnRS9O8IjvSpip0lVYF
-	 be0doGQ/DoNlt2mpJoAl1mUczdIbiPtuyleUoIN8RK4S9IcpAKRVSZpU+VDslcNmsoq8N
-	 /kFp0i3hTOizA9uDOB64URDLvR+/ltwXPVkVUxJkBpKOqVqO58M1rd/ZhkxEEv+LT4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143024;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=1Q7GzFouniF7QJHCkO31zk1h9zxXpyODSb/imxcB6Sk=;
+	b=EhWpnMtY4slHfI7SHB2HWSa9SjBdFmYVU4q6SaRkkWrs+JDnmPvOGoZZzcC9roxrAH3Q
+	 n0ad/NSeDixh86tvCnxNKonoEPVDO1uIuxpiu9fMZLWMqQe0Gv4prSZ9z3i7leSr7mEvA
+	 WqwkE+EPn03mFsm/ldfvr56lAj9gcWm7vC9V1NdYrRxb1ZgP+3NYSTUHNYSNlOFdHE07k
+	 IZKSfolRAjMw4G7wvqMZvoEvt/kTOD+Ao1g6o2+NxDFnpzfFsE3GsYw4g9nCmf43p22ys
+	 J+RPobRd98vUKIOvhL2CsNJ6MdxPfEjAP3TOD9auP0Z+fPdsrxiDPzocbjYUeaUy3mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQauEiOD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SFWOJjYI;
+	arc=none smtp.remote-ip=198.54.127.74
+Received: from out-zbxj-a74.jellyfish.systems (out-zbxj-a74.jellyfish.systems [198.54.127.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D96F606A31A;
-	Tue,  1 Dec 2026 16:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBBD606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFBBD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQauEiOD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7761F00893;
-	Tue,  1 Dec 2026 16:05:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141149;
-	bh=INYBvB+o8F9W11JLGW+MIt+t8ZC/JAJ/mohLJLcvTvc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jQauEiOD/giBhRX7nwuRGTKImYhyMtymAyi0D+vCB2Az4QAzCkAB+/CPls7f+2dMD
-	 zao2iK+GKiV7RnX48D44ytdcxkOnmWLw/5El9bADoVqnVIjgIG4lcXLpiU5UZL4D1G
-	 rmuySTsYla2Drn0iO5v4yZcvSoOB+JOVby/CTv6mHdZQWZWnsXaQT89ki+a1qeoysm
-	 ovTndsTOSfZXBW5XUf/qhiWWfKUwFqGi1euSxZsU3DbeI63mu7mifOLF947ZZrVQyw
-	 Qn+inB3Mt/xBPMt3J16ymFlql6/g7VjpP/lRav2WUuMW+viAwhwJeERrHjPEekCQ7z
-	 558eJrfkjy+2w==
-Message-ID: <sashiko-outbox-243640@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v5 3/5] bpf: Check program recursion per task
- via bpf_ctx
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mike Bazov" <mikeba@sentinelone.com>, bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-3-a6bb30daae35@sentinelone.com>
-References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
- <20261201-bpf-preempt-v2-r2-v5-3-a6bb30daae35@sentinelone.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 16:05:49 +0000
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SFWOJjYI
+Received: from fedora (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jf63f55FXz8sWP;
+	Tue, 01 Dec 2026 16:36:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1796143010;
+	bh=1Q7GzFouniF7QJHCkO31zk1h9zxXpyODSb/imxcB6Sk=;
+	h=From:To:Cc:Subject:Date:From;
+	b=SFWOJjYIDlKAKVPYR1StetKNqpOLmtC+ofiPg7a5bEdEtXXtD/WaJzL3ldx/mwxKa
+	 hNArFNSN7C8hvGkLGsMQ2vmEGpXi2h2JyjCEjgKuWVBjye5fE8sStqRn97UBawVCfP
+	 smXctNWri36H/5Zz7qKLFnMMw2nUQLVCCU1XfQ4imLnx2fioehdrusCtLbCmkrM/6z
+	 dThECqLyQsBUWDBlQG84Df81To1/AIKa2qwSCpqnWPJYOH2COhFgdeeP6beXNlU/+x
+	 cR0eixv0VIYX4uoP7EVWfiB2Pi0qPlvzBQdgzl2XPGqrFXNLkyzYIZbhikuRkO+YMP
+	 uF+33FSKK4Igg==
+From: Tianyi Chen <hi@tychen.cc>
+To: Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Alexander Aring <alex.aring@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hi@tychen.cc
+Subject: [RFC PATCH] filelock: trace the conflicting lock when a request is refused or deferred
+Date: Wed,  2 Dec 2026 01:36:02 +0900
+Message-ID: <20261201163611.467129-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,80 +74,149 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Assisted-by: LLM
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] bpf: per-CPU private stack corruption in tail-called struct_ops
-  progs
---
+A SQLite writer retrying F_SETLK never joins the kernel wait queue.
+When a frozen process held the conflicting lock in my test, the writer
+got EAGAIN but /proc/locks showed no waiter. The new event identified
+the blocker on byte 120. A later F_GETLK can only describe a conflict
+at query time, not the one that caused the refusal.
 
-commit 2791d0c4355e1253047a56e8095c3bf4c6c3cf5f
-Author: Mike Bazov <mikeba@sentinelone.com>
+Trace the request and conflicting lock together while fs/locks.c still
+holds the file-lock context lock. This also records blocking requests
+that are deferred and POSIX deadlock refusals; it does not change lock
+or freezer policy. For OFD and flock locks, blocker_pid is the recorded
+PID, not the identity of every task that can release the lock.
 
-bpf: Check program recursion per task via bpf_ctx
+This patch was developed with coding-assistant help.
 
-This commit replaces per-CPU, per-program recursion counters with per-task
-recursion tracking through current->bpf_ctx, while disabling preemption for
-non-sleepable programs with prog->percpu_state set.
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+---
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index dd35abb37a236..2e3be7c112213 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -5434,7 +5434,8 @@ static enum priv_stack_mode bpf_enable_priv_stack(s=
-truct bpf_prog *prog)
->  	 * program attached to both a syscall and a regular tracepoint. They al=
-ways
->  	 * use the task's kernel stack. Kprobe multi, kprobe session and perf_e=
-vent
->  	 * programs are serialized per CPU by bpf_prog_active, and struct_ops
-> -	 * programs that request a private stack keep per-CPU recursion protect=
-ion.
-> +	 * programs that get a private stack run with preemption disabled, see
-> +	 * bpf_prog_enter_run_ctx(). A sleepable one can't, so it gets none.
->  	 */
->  	switch (prog->type) {
->  	case BPF_PROG_TYPE_KPROBE:
-> @@ -5450,7 +5451,7 @@ static enum priv_stack_mode bpf_enable_priv_stack(s=
-truct bpf_prog *prog)
->  	case BPF_PROG_TYPE_PERF_EVENT:
->  		return PRIV_STACK_ADAPTIVE;
->  	case BPF_PROG_TYPE_STRUCT_OPS:
-> -		if (prog->aux->priv_stack_requested)
-> +		if (prog->aux->priv_stack_requested && !prog->sleepable)
->  			return PRIV_STACK_ADAPTIVE;
->  		fallthrough;
->  	default:
+Would you prefer to limit this event to non-blocking refusals?
 
-[Severity: High]
-Can a tail-called struct_ops program run on its per-CPU private stack
-without preemption disabled or recursion tracking, allowing two runs on
-the same CPU to overwrite prog->aux->priv_stack_ptr?
+Built and tested on mainline 19cc08c1a6a6 in one KVM boot (no dmesg
+warnings): no event on uncontended acquisition and release; the expected
+conflicts appeared for POSIX, OFD and flock refusals, deferred POSIX
+and flock requests, a POSIX deadlock, and the frozen SQLite writer case.
 
-When an entry struct_ops program calls bpf_tail_call,
-check_max_stack_depth() disables its private stack (jits_use_priv_stack =3D
-false) while check_helper_call() sets prog->percpu_state =3D true.  However,
-bpf_trampoline_enter() checks bpf_prog_check_recur(), which for
-BPF_PROG_TYPE_STRUCT_OPS only tests prog->aux->jits_use_priv_stack:
+ fs/locks.c                      | 16 +++++++---
+ include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
+ 2 files changed, 66 insertions(+), 5 deletions(-)
 
-include/linux/bpf_verifier.h:bpf_prog_check_recur() {
-    ...
-	case BPF_PROG_TYPE_STRUCT_OPS:
-		return prog->aux->jits_use_priv_stack;
-    ...
-}
+diff --git a/fs/locks.c b/fs/locks.c
+index 6e4ff7fce..5c3ab48c3 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
+ 		if (!flock_locks_conflict(&request->c, &fl->c))
+ 			continue;
+ 		error = -EAGAIN;
+-		if (!(request->c.flc_flags & FL_SLEEP))
+-			goto out;
+-		error = FILE_LOCK_DEFERRED;
+-		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
++		if (request->c.flc_flags & FL_SLEEP) {
++			error = FILE_LOCK_DEFERRED;
++			locks_insert_block(&fl->c, &request->c,
++					   flock_locks_conflict);
++		}
++		trace_filelock_conflict(inode, request, fl, error);
+ 		goto out;
+ 	}
+ 	if (request->c.flc_flags & FL_ACCESS)
+@@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 			if (conflock)
+ 				locks_copy_conflock(conflock, fl);
+ 			error = -EAGAIN;
+-			if (!(request->c.flc_flags & FL_SLEEP))
++			if (!(request->c.flc_flags & FL_SLEEP)) {
++				trace_filelock_conflict(inode, request, fl,
++							error);
+ 				goto out;
++			}
+ 			/*
+ 			 * Deadlock detection and insertion into the blocked
+ 			 * locks list must be done while holding the same lock!
+@@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 						     posix_locks_conflict);
+ 			}
+ 			spin_unlock(&blocked_lock_lock);
++			trace_filelock_conflict(inode, request, fl, error);
+ 			goto out;
+ 		}
+ 	}
+diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
+index f11284be0..93a1f064b 100644
+--- a/include/trace/events/filelock.h
++++ b/include/trace/events/filelock.h
+@@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
+ 		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
+ 		TP_ARGS(inode, fl, ret));
+ 
++TRACE_EVENT(filelock_conflict,
++	TP_PROTO(struct inode *inode, struct file_lock *req,
++		 struct file_lock *blocker, int ret),
++
++	TP_ARGS(inode, req, blocker, ret),
++
++	TP_STRUCT__entry(
++		__field(u64, i_ino)
++		__field(loff_t, req_start)
++		__field(loff_t, req_end)
++		__field(loff_t, blocker_start)
++		__field(loff_t, blocker_end)
++		__field(fl_owner_t, req_owner)
++		__field(fl_owner_t, blocker_owner)
++		__field(dev_t, s_dev)
++		__field(pid_t, req_pid)
++		__field(pid_t, blocker_pid)
++		__field(unsigned int, req_flags)
++		__field(unsigned int, blocker_flags)
++		__field(int, ret)
++		__field(unsigned char, req_type)
++		__field(unsigned char, blocker_type)
++	),
++
++	TP_fast_assign(
++		__entry->s_dev = inode->i_sb->s_dev;
++		__entry->i_ino = inode->i_ino;
++		__entry->req_owner = req->c.flc_owner;
++		__entry->req_pid = req->c.flc_pid;
++		__entry->req_flags = req->c.flc_flags;
++		__entry->req_type = req->c.flc_type;
++		__entry->req_start = req->fl_start;
++		__entry->req_end = req->fl_end;
++		__entry->blocker_owner = blocker->c.flc_owner;
++		__entry->blocker_pid = blocker->c.flc_pid;
++		__entry->blocker_flags = blocker->c.flc_flags;
++		__entry->blocker_type = blocker->c.flc_type;
++		__entry->blocker_start = blocker->fl_start;
++		__entry->blocker_end = blocker->fl_end;
++		__entry->ret = ret;
++	),
++
++	TP_printk("dev=0x%x:0x%x ino=0x%llx req_owner=%p req_pid=%d req_flags=%s req_type=%s req_start=%lld req_end=%lld blocker_owner=%p blocker_pid=%d blocker_flags=%s blocker_type=%s blocker_start=%lld blocker_end=%lld ret=%d",
++		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
++		__entry->req_owner, __entry->req_pid,
++		show_fl_flags(__entry->req_flags),
++		show_fl_type(__entry->req_type),
++		__entry->req_start, __entry->req_end,
++		__entry->blocker_owner, __entry->blocker_pid,
++		show_fl_flags(__entry->blocker_flags),
++		show_fl_type(__entry->blocker_type),
++		__entry->blocker_start, __entry->blocker_end,
++		__entry->ret)
++);
++
+ #define show_lease_break_flags(val)					\
+ 	__print_flags(val, "|",						\
+ 		{ LEASE_BREAK_LEASE,		"LEASE" },		\
 
-As a result, the entry program uses __bpf_prog_enter() instead of
-__bpf_prog_enter_recur(), calling bpf_set_run_ctx() rather than
-bpf_prog_enter_run_ctx().  If it tail-calls a second struct_ops program
-that has no tail calls of its own and was allocated a per-CPU private
-stack, the target executes on prog->aux->priv_stack_ptr with preemption
-enabled and with run_ctx.prog left NULL (and even under
-__bpf_prog_enter_recur(), run_ctx.prog records only the entry program, not
-the tail-call target).  Preemption or nested re-entry on the same CPU can
-then enter the target program a second time and corrupt its active private
-stack.
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.56.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-bpf-preemp=
-t-v2-r2-v5-0-a6bb30daae35@sentinelone.com?part=3D3
