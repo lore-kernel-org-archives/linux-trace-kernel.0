@@ -1,55 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120904;
-	b=4sZcxmbiUz2R3491rrZyoYfi8/3HFE4KMNKTcZ0tBvn2MI4dfJdNJki5lSNUtm665st/
-	 RPq8iDxTTKET5YKT0mB0uCLo1cdSh4TAJk43HD0VYHYtDGbKqacNO0F8wD+Mx1bINrpjd
-	 e+guUwQSm5iC4fdWXT2H84C9DrpuLq5m4BtLI2e714RNFU1V+I/Oj4mSMkJtAsOhnns7K
-	 WDjLc3P8jIGCUjb3gVNrpJ03KUuG8P+z/BLL+xQVzuWJsg7V9RIYoImdPg2ZObmlnqnkH
-	 4wFK+385RliwMlP6aj5HB1TFfnwlBw8oDeH7oJtljPe4FAOQAnc1gdD5Gbkq4IuscOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120904;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:References:Content-Language:
-	 In-Reply-To:User-Agent:Date:Mime-Version:X-Lms-Return-Path:Autocrypt:
-	 From:Cc:Subject:Message-Id:X-Original-From:Content-Transfer-Encoding:
-	 To;
-	bh=9ua7FZjV8Ia5LSAp0IiWk4/ddAQCAFPClDIPineZGzQ=;
-	b=rZanBYQi8yCxYIvm1LuNdbtmerke8d/LowSw+6JAafJEnjNWsiuPrZ4pFZx+3DSueTX/
-	 QzbWiswaTFRGIotDAc1CwiygAR/78srKyuK1izrykl/U2tywcnIMgKEW+vyhsZeq6umPg
-	 5Y6ZIBdGB2oRg0oK0yMRRm7vrKa7HxsiQPkm1E2/7v8jok5CwQV0nDzc2+Q4axVoP3wK0
-	 O4OdRCFY94+SQsFtwedfbKQrjpaREzg3jpZ3MvLnzc7CxyPy/JC12mQT4GIxjJNhMSanI
-	 P+ocKVxmAKTqUrWCerQrX8YAQZUuIXvvEzZdaNxqYxZMR5/GaaX/AVRk5hkcYmoSgrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Rgnr6c+R;
-	arc=none smtp.remote-ip=209.127.231.111
-Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796123091;
+	b=JqvWYuzrcTq4Qi2KOFezAcBQVSjsk0hFzsCagvboGsFA1dxn+ABx/BMKjTaDp4A/5FsC
+	 zVNPG6jBgVcU4BNTTEYxap9unuewWX5h0iEtudk+QWub5FEjdQmnWNcwv+1po1DRUii23
+	 yOphrrDUq21AOW0YnFUf83dHvxnpogPvvlJW9uS5dNgKQrh/U6fhN3wPYxW1hW5LgNPVO
+	 EXcrm/wKOQImfLM7MqWpENXX26WUtfKIInwlpEzrRsgZ06HXeoTYYizh7Kv6C6+q14Sh7
+	 mpGSU0zTgpaaH1cLuj4vALfzQ7AiBzyL4ChUIeGYUb3vjwq/MDzA7izNAGINqbiRwVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123091;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
+	b=3DRbzNEBjxMwsTYpA3693BAYx7zm3ytI4LEFYxhH2tcsJm+2n0L53ORT56I17UZKktlE
+	 2i5Oq9aNhsFpFxo4ZUQM41midXjuJFcSYBKjxMOYJ1V034rc9dVj9iQvWoK5ruMbfeW95
+	 ooCxC/8BxlUIB8XaovsMMHJClMhW2hJ3ehvQLirq+LCCttI17TSHFwfnKsrJ8gCu4VBke
+	 lGgYwOF+Qdru4Mk+GVei7wNtBEzTCYCrn67kL/GxMVRJAnOSA9N0cY3MPwohe6kDIYWhg
+	 pyV9hLHOAxfizMhD2Ok2xSI1QHMdASFbENdMZNFCdfeEKzrPaEpCnbFnA1lU+mPmFqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OYVgZp4c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0E9606A699
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A0E9606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB91606A327
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB91606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Rgnr6c+R
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796120897; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=9ua7FZjV8Ia5LSAp0IiWk4/ddAQCAFPClDIPineZGzQ=;
- b=Rgnr6c+RlrAs2LhpetrN7isBIquW6RHg4QAFJut8JBU6x2WpMeuv7XyNxQzgx0cJqWERWs
- 4/rj1gugmIfp1DsydVZqVTSXlyxuME04rIDSHRBI3+KjfdSBOKt5Bb9zhxTCB+oAATxg+4
- sbswRiBz0H+aYFLcgIdyMq9ZEl+jNykTtP2puHEl5CEKLB2kH8YNjnmr12aIqSVRmosdj6
- +SwqgRsNCgMaqY+F+LvwnZ68DoziXRXNGqmDQzwvZeHfH+wlK4uF5BMkZqbk9hHclUaOuJ
- P1COVJZUAFC3FtLDpHQE0AV+E50TOYSlAC2Ciz1IWei9BOVXuNEdOgg4AnnzuQ==
-Content-Type: text/plain; charset=UTF-8
-References: <20261128124922.3900189-1-hanguidong02@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261128124922.3900189-1-hanguidong02@gmail.com>
-User-Agent: Mozilla Thunderbird
-Date: Tue, 1 Dec 2026 18:28:04 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OYVgZp4c
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c154a41f8aso961182e87.2
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:04:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796123090; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GQPtz1qdyN1OeYZbFEwwE6KVwIJLp1WG5BMsoE14hP4TcuMKEiSMN5K6Y+FzC5dYkS
+         KnzsthD84ddJ0IS6cYFl6CYZs9iv1+d8ybUmylmmqeJAQesU9a257/spC3GK88Utyoa/
+         vMid4bLZwDjsRuW9pqrOsDaUx+KkyXfaonqmcABNYNNZt6F//SNscON118LOwpcaGBxk
+         anjks6TVBWMad/XvBowZMGhqJiNotSc1XIujlqcNJW0nEMRtrqrsGF/RQkbKZ9ls0HS7
+         ptZ8UuqWfoL+Tw1ixVTNfHBf90mKpUVco0vIO10bjOGUksdfr6QIxxsQO0PA5fzn+W9z
+         8Sxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
+        fh=cR8v/bHq41vCGsrt3ZtAqVFw6c0ejCPAln3V5QI7Ncs=;
+        b=iPf/rt6NG1P33XK1bIgemNgdGIIqRf/Qrdk+BefoDMDdpHvv2UsSmC95b4xw8Ltc+t
+         vt55UgLqdyKcrJyWRPTWSu/G234qTFydnv8FMnSTQmrkXwTlF3dQQp4dnMAfF5lC/hIp
+         yzuZoTD+76LoLsu+7HYOP0Ma0bRJnhuPhJnecgyoVaOYx6/vIVbbNopIReMLn6bMajWb
+         2QjPXAASSRKJ7tH3iFxrcpJ3Xh88wxhKqgUdxF86WkLHEr1lf56YfiND5LNjdkZlhxGF
+         PmkdDyV2ZNK70m2L0vosJExFLWerBlehC+bKxAkJoqaLllA253hgTc0QNLuF5U+Wa1GH
+         vM5A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796123090; x=1796727890; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
+        b=OYVgZp4cuJ4ig8Uo6+UxEM+q/kS5nxFKioaaFBIVtLJ+ne6hLYV9AULi6L0hZlQ8Bf
+         3nPExeXQ1BXO14rCRPy4eiQuFrrvbjKvtBgw0Xwx5mbw4+9Mtygi/AXtV6s0ERs4upCH
+         Gi9vwmM6AmMUk9Q49lGTXhUB/NH6X5eoUDoJLKopKOL0JRD/evA/XswJMk5cjOHvGeWR
+         2DoD5TPVbxlBrY9T9KJNfwVTlaUHyp/cn4ewmndU7+++SchWJCe55lv33dh7We5BX8pg
+         KT83/lMZV93TZwA3KerSC7s/IgYTyNdj1UJIj7fgxAT2F+POgcX8J3CzP+4zAjC4UkOV
+         KTIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796123090; x=1796727890;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
+        b=m13AJ/DV5PAzAnafb9bh6IckoSD84nFOXbzt6/RC2DITTECwNSKX/O2MEayoGZs/qc
+         Ivh+LoJP2eI5P9JCqV6FxoEM15F0g7PfUpbWRwgVdLLzIuyUr5USFIPgXMObZl6sfnSw
+         ZKkiNjbYjW7skvSYGrhHK6KUGRUt7Eoyph9DUiOqZkLaOHzuDnvfQ4LEIcR0+I8piNq7
+         /nRJHdfKst1xw5t0jdjIg81XXW0c2mK6zUyuazr6JPMbKEugZonCqPvjE6wEr4w1z4Eq
+         T/Sm9AZ7EXwySgPQLUSs+tDg6y2Ho5AeiZyjKl8xFCosGzNvYpC8irNbfetadMZEODBC
+         l1TA==
+X-Forwarded-Encrypted: i=1; AL+hErGvXbF6azu+3L/3fpxF9j8OqWM+phGKti4yGKu6nHmBS9vkJ4wg667otZVgfp0gWBLH+/KiDlJTQ3R7YIO/qNiNShQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+TwPGA8EzsFxrlA0BG1Kp6bcxcH0W826+aEwGlN5XtCRHwfbd
+	2DK62Bqg3js+IH+XlLr7E0vgosBDrBDonzvLxIvZIO/D9vD3067EGVFP7nhTGML2KyFRODPzMqu
+	TL7WSGjz/YE85cmWUf/qaalSfr/AfDlw=
+X-Gm-Gg: AZFdTZcBmmrzdfm5C0gw9qaRMBkbdCM5WLCeKtSg3xCHIObrEqhD0rjAAYLzV6wYvZ5
+	jO+KSMsg84CAkcBTFnyVO1gaQx6xpkg4AVuq7qZ6C4NhCK7TYDMqnaZsHmLOqwNS76dvTtM+j9p
+	e8b2g29/UvF9VGZSXUqC0MWgIPK+FjaBwsB2UbQOtxQd5YnhsPZUh3AFsji7/UtyOop7adLvLvH
+	LZ9udm5OI93uQVusqwUui+Tm/VIJBF76FbeKfbSOKgnxxHmczOE/7pJaOJugOgM1Bp2Begd7fij
+	cBXmolWanetB39szWkzJUEwTXPSO540pr856gXUqVKB62dLpG5lT1UNdkaMlbH8bWDjl3X2saPV
+	NIU5mMy6Rl8577JdA9ypK0eKAARuojca+KvYiCK9AR+cXAA60ArLk4Gc8ssBvCfOm0qgwm4/DB7
+	l3pG451Zqg28pI4r9lXARPPwUXDvtEuwdQkv4NSepo3+3h3GAuQAQqPys91MS/R/SdR7TjvgfX2
+	oUXX5kWXgYoFuAFZsEFNjQvemsC6sCu8V0MnX7rKcr0/oJnDh1NzVcCixrEQ4CqIAj+1vOw
+X-Received: by 2002:a05:6512:318d:b0:5bf:d00a:b6c0 with SMTP id
+ 2adb3069b0e04-5c1bc78eb99mr14314954e87.3.1796123089349; Tue, 01 Dec 2026
+ 03:04:49 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,91 +105,43 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b0ea13f+9f0c04+vger.kernel.org+wuqiang.matt@bytedance.com>
-Autocrypt: addr=wuqiang.matt@bytedance.com; keydata= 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 4mCJUdEkdwCS
-From: "wuqiang.matt" <wuqiang.matt@bytedance.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
-	<linux-trace-kernel@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<baijiaju1990@gmail.com>
-Subject: Re: [PATCH] objpool: fix missing acquire when reading slot->last
-Message-Id: <a576ab33-c2c6-4cf8-b5ad-fd99b2b9abff@bytedance.com>
-X-Original-From: "wuqiang.matt" <wuqiang.matt@bytedance.com>
+MIME-Version: 1.0
+References: <20261201042201.3199928-1-song@kernel.org> <20261201042201.3199928-23-song@kernel.org>
+In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 1 Dec 2026 12:04:38 +0100
+X-Gm-Features: Aa3M54p7tteeQlmj0a3cSz_K8javV2rt3HujXKL8GOv6GvzWiTCBXxm-Y2L0tzg
+Message-ID: <CANiq72=aHwWOMrve4AOH4Xef_fRbozuSxr+i6cpukX32ia7ahw@mail.gmail.com>
+Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-To: "Gui-Dong Han" <hanguidong02@gmail.com>, 
-	"Masami Hiramatsu" <mhiramat@kernel.org>
 
-Indeed, 'obj =3D READ_ONCE()' could be re-ordered before the if-branch. And
-smp_load_acquire() can make sure the correct order.
+On Tue, Dec 1, 2026 at 5:29=E2=80=AFAM Song Liu <song@kernel.org> wrote:
+>
+> -#define __always_inline                 inline __attribute__((__always_i=
+nline__))
+> +#define __always_inline                 inline __attribute__((__always_i=
+nline__)) notrace
 
-Has this issue been reproduced on real hardware? If you don=E2=80=99t mind =
-sharing,
-what CPU/architecture is it?
+The LLMs point out that this would break, and yeah: this header is
+supposed to stand on its own (please see the comment at the top of the
+file), so if this would need to do something else (like moving
+`__always_inline` out of the file, like `__preserve_most` which also
+uses `notrace`).
 
-Masami, please help review and include this patch into your patch set if
-it's appropriate to you. Thanks.
+Thanks!
 
-Reviewed-by: Matt Wu <wuqiang.matt@bytedance.com>
-
-On 2026/11/28 20:49, Gui-Dong Han wrote:
-> __objpool_try_add_slot() writes slot->entries[idx] and publishes it with
-> smp_store_release(&slot->last, tail + 1). __objpool_try_get_slot()
-> checks slot->last with plain READ_ONCE() before loading
-> slot->entries[idx].
->=20
-> Because idx is derived from head rather than slot->last, there is no
-> address dependency to order the entry load after the slot->last checks.
-> On weakly ordered architectures, the entry load can be reordered after
-> smp_load_acquire(&slot->head) but before the slot->last checks, reading
-> a stale entry from the previous ring cycle:
->=20
->    // Initially: head =3D=3D last =3D=3D k, entries[idx] holds old_obj
->=20
->    CPU 0                         CPU 1
->    -----                         -----
->    // __objpool_try_add_slot()   // __objpool_try_get_slot()
->                                  head =3D smp_load_acquire(&slot->head);
->                                  // reordered before slot->last checks:
->                                  obj =3D READ_ONCE(slot->entries[idx]);
->                                    // reads old_obj
->    WRITE_ONCE(slot->entries[idx], new_obj);
->    smp_store_release(&slot->last, k + 1);
->                                  while (head !=3D READ_ONCE(slot->last))
->                                    // sees k + 1
->                                  if (READ_ONCE(slot->last) - head - 1
->                                      >=3D pool->nr_objs)
->                                    // sees k + 1
->                                  try_cmpxchg_release(&slot->head,
->                                                      &head, k + 1);
->                                  return obj;
->=20
-> CPU 1 then returns old_obj while new_obj is lost.
->=20
-> Use smp_load_acquire(&slot->last) in the range check to pair with
-> smp_store_release(&slot->last, ...). The initial loop condition can
-> remain READ_ONCE().
->=20
-> Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC"=
-)
-> Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
-> ---
->   include/linux/objpool.h | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/include/linux/objpool.h b/include/linux/objpool.h
-> index b713a1fe7521..8350302d6e15 100644
-> --- a/include/linux/objpool.h
-> +++ b/include/linux/objpool.h
-> @@ -144,7 +144,8 @@ static inline void *__objpool_try_get_slot(struct obj=
-pool_head *pool, int cpu)
->   		 * that is equivalent to 'last - head - 1 < nr_objs' as
->   		 * 'last' and 'head' are both unsigned int32
->   		 */
-> -		if (READ_ONCE(slot->last) - head - 1 >=3D pool->nr_objs) {
-> +		/* pair with smp_store_release() in __objpool_try_add_slot() */
-> +		if (smp_load_acquire(&slot->last) - head - 1 >=3D pool->nr_objs) {
->   			head =3D READ_ONCE(slot->head);
->   			continue;
->   		}
->=20
-> base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+Cheers,
+Miguel
