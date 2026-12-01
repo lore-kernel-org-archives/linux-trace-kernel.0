@@ -1,105 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164074;
-	b=stUFDU7TWeRMdaIN8mJKo5sacbHymmf02Dr4yz/makcTkn+buI3vIUVcngTYE/K3rHtC
-	 K4l9GICqYWS/yCzYdoSlhw51659mDG4oYYKzLEaqy4ztNex+wb1U5AjYidJPWo1TDUDxa
-	 3yrQNwi+rGkTsWksWi0Mucf6oWLefNfdYSuumWpcL7d71pgk9VOeAqlQSYRhLwcJGkEdL
-	 mFDIYmMn1BsNzXFG+b7gKIf+ffUZhnToiwuKJcc/bMe4aeb/DufCqoBiXRlPnoLE2BlHz
-	 TlNWRy18TR3k38SnvyRvaguJDMlEnP9rt5GjlW1aikDd7vPAP4u9cZAXh04ZVHzJaOw==
+	t=1796164771;
+	b=sTDYhkBolvSSVly+FcjV8Mal53yHjeTkpKjO+zSytresBAMpzgcRqFi4nKD7s5u4buZ9
+	 FPx6natr1fztc3tm4YOMvDuB2CM0LhjYuOM9RkMPDhU+2DrbPY80wkw5EJjNLsAff6VAz
+	 5w8Kf6wkp2u8D5dHIZBG/DSaoDzsLn9Zp/VJ+AP7FfDxItVZbVk6RUlVa3TnkLWIO+5Rr
+	 NZCMgrit3bXKkgbpBz0Tjy4tARSA5ANTXAutG6AMK0aEJ/xVj3uA5lUOoBsTV5wT8KMl/
+	 ngaY4CriYCQRtLSiuSo9OoiKVJmBsO69TsBvh9l57TxdBaFmByW8FUgqR9pUiHUzkWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164074;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
-	b=VrDI11/9ilhgYfq/RGIUM7Oibp/F5F+ltqW75XxMA2wASjOgPHefEKJnX0sJxC3yTrNR
-	 gsDdZSQX9KXlVPl/Qv7JTmwqKboj8YTEP5OqKjUTeRrTQpqd0z8kAr3SRsZ9HwFLi74Yy
-	 gZV3OobZCaNvzpzRdc6vo/0uRUP/DLACZqhJdu8TmtThSk8C8Ni4+D7FQrGeEp+aU4HUN
-	 cW54pA1RHTEbT9z1B1vW1ABPlqXWzYvQoDQAH/fq8imD5yz3ZD1+9V9qMAs/bpRMZwmlb
-	 oAzU5ltNqVAMgn2GdSv6d4nC3VAJT5YTzsZVYXh73XyrkPgrSfrQvZ5sOLQg3OXtH+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164771;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=ZP+PfsE+7t5MPR45kLNlTIkgr3WTpMs9RHBC13kJALc=;
+	b=WCSuKIr8juZLsWr86kr9qrbz65KAwDLRDDT7jS0rdzRYoLarsYX6CRsN8bRG3KwB96v5
+	 5yFGl4SFPiQXCuPjTgYQc3SUUqOvj9we3cS82PB6sZAD8uBfV1RGI9QygrkqPYN+adI9m
+	 QmIy//XX5QIoc9/Jk+l3rqsg0hRgvoagErOlZj7pO622DXmWgaUqiBNM6VArF8Z8PEB7s
+	 4IBzOJK29pHscVgdBQUEL2mtaJE9wY/NavHryJL8da9ndAFzcOwaSrc+vSOukM8nLTasJ
+	 Nk+KdFi7k+G0SOTUnu/8Yrjatw80mhePvzebaxUHAaXeeTAy76gOLFZ8Ewj0/jmhAyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7ateiUw;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hTQLybm3;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5775606A32A
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5775606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B361606A31A;
+	Tue,  1 Dec 2026 22:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B361606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7ateiUw
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491971ac844so10720932f8f.2
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:27:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796164072; x=1796768872; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
-        b=W7ateiUw/FUsAdT4l8ZZDCo6yXOsUnbWw9sScsflcQXdy1sXI0letnYUT7YeUybec1
-         Qis0kb6FLlE/+GAWEycv0ioDDrXdFY0UpG3LElk6bwC7910ksLvreHaubkJ/4WGte4Td
-         Odj197C/Hpt3p0bbl1hkHwmizw53c9YAhaWlBfexxrbc+mCN0TimiVQC6XYxNW6c3T3m
-         KFpRUSOmZPrGnMDl2hieKFxPRMsYIoDxSB3xRqAF+afmdAoyDx6aw1XYCWsra//o+154
-         Oy0x559mw4xf/2Ywll3B6MnRmdW274rFzZN4jTfEZOiQyQngkcRbTRB3yD7NGRgjcaUq
-         8Wgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164072; x=1796768872;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
-        b=HOM2BCM5fWehI0/WyarkC56bMbJh4FwE8FhMpJ+sN9+7UvN2JQJVrvNQCRf8k0dMl3
-         lyNLyVmrhandH0G4aP8LKRYfJ4r4wj4aM0XRLfeSs/iICkFxXx2kUmDVVyWzIskbkcmL
-         +GdwuZPV80j5iiWEMIUYjAhZ0FT2Qzg6YKWXYx0hvdDzl2ht9iw0HLNfpZZllMnWWm+x
-         vjDiBc5YgN+ME0fZocAQYqbqbPWeDCJlHTWVMnRoGOnub3H8uF3WjbaAZfS3nrktzV2w
-         pogzrWxu6ifRmhRrUnE4nIkDdqV2deoyTnmNBJnDGJA7WIDMwKSQh7JNM39Uxntbbliq
-         zTZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWLVGg72JVG3jRHD7w1vxfZkU4U7cqOTlU68Xgdr1SYcTY3gDixUysMvFslQK7qXdgW4BgQsTT3g/pneA4Aau7wFQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Su1qscFpfWqKIkUNyWz1kaLoYTApgLWUVrTvpS1SlXGa5MWAo
-	ljBxwOAku6MwNZhoADY8jJSoOb47osfF1VJnbxeZyWVHa+XiakK9YMaK
-X-Gm-Gg: AZFdTZe//melqN0WeElENomyk00GaSfhXhdwlSzM0J8+4r6Qdz6RxzcPz5zzpai26LW
-	ppxYo2MKa0jiJb5mygSm8NH65+RLnOqHI0mEfWkshHIl3ZS33mXMDPtqy85RjBkM7VLOXZTyDKT
-	ipZrALFBSwENlU20qiAUJmxNkbUkP8HU29CXSUpTQyHEVP+MXcG2FaTvg/m4qhZQjJfqHTggMBw
-	5oBLj/FGFf8E2jol967fT/nwkOvOUx8d9kdVQVbN0VhXLVwhwZOCfudNbdN/CRVf97AxLxoQJ+l
-	FFywhqZAsqBUYDHm45n/JVni294ZXQoyun5oASV5zZpKoLuSPHzUMqGl5RJT31hAcP/e5qtyR8G
-	9sxv3Xz3JEhIiJODRU7DPN5uS5FApH0m7Br78Z5H9Ms5VM+SLw/ZO8stg6g7xJqQKWYzRp5oLN2
-	ht/3IxwPI9P53gpFqVQXwJ6d8lPbJUOPsqUtxl6o8jUDS1hsNgQlC6X0W7KlZmBodGKFPyXqdBK
-	PjIEloz4Wjni34DAvlqTHkKQ18UTrJiC2YGkFjjyDjHoca2QgT56HnSpQG9Jt8bkrxFq7KtCkJl
-	xs0WXzM5Q6E2CqDkEA8iTzqzdnev2ngpw9xQaoR87Uk/vKlGsby/WoWEpDUyFw2j
-X-Received: by 2002:a5d:5d10:0:b0:4a7:f82a:7f6d with SMTP id ffacd0b85a97d-4abaa9769demr80962224f8f.6.1796164072148;
-        Tue, 01 Dec 2026 14:27:52 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm80687526f8f.59.2026.12.01.14.27.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:27:51 -0800 (PST)
-Date: Tue, 1 Dec 2026 22:27:50 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, rostedt@goodmis.org, mhiramat@kernel.org,
- mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
- frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
- will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
- npiggin@gmail.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261201222750.5f97992a@pumpkin>
-In-Reply-To: <c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<20261201111333.2bc36726@pumpkin>
-	<c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hTQLybm3
+Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C0A684109A;
+	Tue,  1 Dec 2026 22:39:28 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id D741B3D;
+	Tue,  1 Dec 2026 22:39:26 +0000 (UTC)
+Date: Tue, 1 Dec 2026 17:39:25 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Tom Zanussi
+ <tom.zanussi@linux.intel.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] tracing/synthetic: Bound dynamic string copy to
+ reserved length
+Message-ID: <20261201173925.1bda8445@gandalf.local.home>
+In-Reply-To: <20261201142918.1849179-3-lee@kernel.org>
+References: <20261201142918.1849179-1-lee@kernel.org>
+	<20261201142918.1849179-3-lee@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -109,37 +63,234 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: D741B3D
+X-Stat-Signature: f1xc1ey3pgcngdxfenmnaqzbpiak1c7p
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+SI0ku0G3t16pe6Ns4K1MWo9iEMIs+6YM=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ZP+PfsE+7t5MPR45kLNlTIkgr3WTpMs9RHBC13kJALc=; b=hTQLybm3uVF9iHXRSdcQHngte9EKkcYNc+lasXcOK0NdJCI5sW/2tZmvJgDrFR99yo4aSxKBkaaIMUFoZilE2QyoCVndN9yruX1spMtB250zJNKCOsd0AurLkCuJSrPK7lO/+mqBXAyregtIlfvsjto16pvczRPtnwvV650lKUw=
+X-HE-Tag: 1796164766-910030
+X-HE-Meta: U2FsdGVkX18DSeuBm6kg5tjq6JyCEk4iakCpg5sMZGIsiej4XRAkOU2u44N08T3jHypMb9qr+qFCKqCtB8oTEwjVNN9SsPX3ug/L2BrB3y2aelLfWpiyj5x2pXC3OUcZnF9Xqsu+BC3KUigsA27H2pASAdXT0F/98Q6mHb73WTxizPPeuIqSKXpWYAF3ZT/7qshQvIlRLZNJL34nIBiTEnf5RPz8FaIc0tbzhz1HtCWaIUq0bzHXTjxTKkf/BnciXCzgzWKy9ZizP/FMwGEPlZAJntBMt+faKrpuSTsVFBCB+wlcC/gYoK+SKIKOx2tuXk0LV7SxkfSxz9QTKmd6TrlnMI5H2rtR
 
-On Tue, 1 Dec 2026 23:03:55 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+On Tue,  1 Dec 2026 14:29:07 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-> Le 01/12/2026 =C3=A0 12:13, David Laight a =C3=A9crit=C2=A0:
-> > On Mon, 30 Nov 2026 20:21:39 -0800
-> > Song Liu <song@kernel.org> wrote:
-> >  =20
-> >> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
-> >> functions"), every function marked inline is also notrace. When the
-> >> compiler does not inline such a function, the out-of-line copy cannot
-> >> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
-> >> be livepatched. =20
-> >=20
-> > That seems entirely reasonable to me.
-> > Anything marked inline is really expected to be inlined (even if the
-> > compiler decides otherwise). =20
->=20
-> Obviously not, see commit 60a3cdd06394 ("x86: add optimized inlining")
+>  static unsigned int trace_string(struct synth_trace_event *entry,
+>  				 struct synth_event *event,
+>  				 char *str_val,
+>  				 bool is_dynamic,
+>  				 unsigned int data_size,
+> +				 u16 max_len,
+>  				 unsigned int *n_u64)
+>  {
+>  	unsigned int len = 0;
+> @@ -442,14 +453,13 @@ static unsigned int trace_string(struct synth_trace_event *entry,
+>  
+>  		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
+>  
+> -		ret = fetch_store_strlen((unsigned long)str_val);
+> -		if (ret <= 0) {
+> +		if (!max_len) {
 
-That is just because some things are marked inline that really shouldn't be.
-And they are still marked inline, and the code author probably expected them
-to be inlined, that patch just lets the compiler not inline them.
-It has also forced a lot of other code be marked always_inline=20
-I remember the sheer amount of object code that some large (too large)
-nested #defines generated on the SYSV kernel - inlined bloat isn't new.
+Why not just make this into:
 
-David
+		if (!is_dynamic || !max_len) {
 
->=20
-> Christophe
+>  			data->as_dynamic.len = 0;
+>  			(*n_u64)++;
+>  			return 0;
+>  		}
+>  
+> -		data->as_dynamic.len = ret;
+> +		data->as_dynamic.len = max_len;
+>  
+>  		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
+>  		if (ret > 0)
+> @@ -512,7 +522,8 @@ static unsigned int trace_stack(struct synth_trace_event *entry,
+>  
+>  static __always_inline int get_field_size(struct synth_event *event,
+>  					  u64 *var_ref_vals,
+> -					  unsigned int *var_ref_idx)
+> +					  unsigned int *var_ref_idx,
+> +					  u16 *dyn_lens)
+>  {
+>  	int fields_size;
+>  
+> @@ -532,9 +543,8 @@ static __always_inline int get_field_size(struct synth_event *event,
+>  			len = *((unsigned long *)str_val) + 1;
+>  			len *= sizeof(unsigned long);
+>  		} else {
+> -			len = fetch_store_strlen((unsigned long)str_val);
+> -			if (len <= 0)
+> -				continue;
+> +			len = synth_str_len(str_val);
+> +			dyn_lens[field_pos] = len;
+>  		}
+>  
+>  		fields_size += len;
+> @@ -545,7 +555,8 @@ static __always_inline int get_field_size(struct synth_event *event,
+>  static __always_inline void write_synth_entry(struct synth_event *event,
+>  					      struct synth_trace_event *entry,
+>  					      u64 *var_ref_vals,
+> -					      unsigned int *var_ref_idx)
+> +					      unsigned int *var_ref_idx,
+> +					      const u16 *dyn_lens)
+>  {
+>  	int data_size = 0;
+>  	int i, n_u64;
+> @@ -556,10 +567,12 @@ static __always_inline void write_synth_entry(struct synth_event *event,
+>  		val_idx = var_ref_idx[i];
+>  		if (event->fields[i]->is_string) {
+>  			char *str_val = (char *)(long)var_ref_vals[val_idx];
+> +			bool is_dynamic = event->fields[i]->is_dynamic;
+>  
+>  			len = trace_string(entry, event, str_val,
+> -					   event->fields[i]->is_dynamic,
+> -					   data_size, &n_u64);
+> +					   is_dynamic, data_size,
+> +					   is_dynamic ? dyn_lens[i] : 0,
+
+As you duplicate the above for each instance of trace_string, it would be
+better to eliminate the conditional operator and simply have:
+
+			len = trace_string(entry, event, str_val,
+					   is_dynamic, data_size, dyn_lens[i],
+
+> +					   &n_u64);
+>  			data_size += len; /* only dynamic string increments */
+>  		} else if (event->fields[i]->is_stack) {
+>  			long *stack = (long *)(long)var_ref_vals[val_idx];
+> @@ -600,6 +613,7 @@ static void trace_event_raw_event_synth(void *__data,
+>  	struct trace_event_file *trace_file = __data;
+>  	struct synth_trace_event *entry;
+>  	struct trace_event_buffer fbuffer;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct trace_buffer *buffer;
+>  	struct synth_event *event;
+>  	int fields_size;
+> @@ -609,7 +623,7 @@ static void trace_event_raw_event_synth(void *__data,
+>  	if (trace_trigger_soft_disabled(trace_file))
+>  		return;
+>  
+> -	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
+> +	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	/*
+>  	 * Avoid ring buffer recursion detection, as this event
+> @@ -623,7 +637,7 @@ static void trace_event_raw_event_synth(void *__data,
+>  	if (!entry)
+>  		return;
+>  
+> -	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
+> +	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	trace_event_buffer_commit(&fbuffer);
+>  }
+> @@ -635,6 +649,7 @@ static void perf_event_raw_event_synth(void *__data,
+>  {
+>  	struct trace_event_call *call = __data;
+>  	struct synth_trace_event *entry;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct hlist_head *perf_head;
+>  	struct synth_event *event;
+>  	struct pt_regs *regs;
+> @@ -649,7 +664,7 @@ static void perf_event_raw_event_synth(void *__data,
+>  	if (!perf_head || hlist_empty(perf_head))
+>  		return;
+>  
+> -	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
+> +	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	size = ALIGN(sizeof(*entry) + fields_size, 8);
+>  
+> @@ -658,7 +673,7 @@ static void perf_event_raw_event_synth(void *__data,
+>  	if (unlikely(!entry))
+>  		return;
+>  
+> -	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
+> +	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	perf_fetch_caller_regs(regs);
+>  
+> @@ -1834,6 +1849,7 @@ __synth_event_trace_end(struct synth_event_trace_state *trace_state)
+>  int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+>  {
+>  	unsigned int i, n_u64, len, data_size = 0;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct synth_event_trace_state state;
+>  	va_list args;
+>  	int ret;
+> @@ -1855,7 +1871,9 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+>  			    state.event->fields[i]->is_dynamic) {
+>  				char *str_val = (char *)(long)val;
+>  
+> -				data_size += strlen(str_val) + 1;
+> +				len = synth_str_len(str_val);
+> +				dyn_lens[i] = len;
+> +				data_size += len;
+>  			}
+>  		}
+>  
+> @@ -1881,10 +1899,12 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+>  
+>  		if (state.event->fields[i]->is_string) {
+>  			char *str_val = (char *)(long)val;
+> +			bool is_dynamic = state.event->fields[i]->is_dynamic;
+>  
+>  			len = trace_string(state.entry, state.event, str_val,
+> -					   state.event->fields[i]->is_dynamic,
+> -					   data_size, &n_u64);
+> +					   is_dynamic, data_size,
+> +					   is_dynamic ? dyn_lens[i] : 0,
+
+Because this...
+
+> +					   &n_u64);
+>  			data_size += len; /* only dynamic string increments */
+>  		} else {
+>  			struct synth_field *field = state.event->fields[i];
+> @@ -1939,6 +1959,7 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+>  			    unsigned int n_vals)
+>  {
+>  	unsigned int i, n_u64, field_pos, len, data_size = 0;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct synth_event_trace_state state;
+>  	char *str_val;
+>  	int ret;
+> @@ -1952,9 +1973,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+>  
+>  	if (state.event->n_dynamic_fields) {
+>  		for (i = 0; i < state.event->n_dynamic_fields; i++) {
+> +			if (!state.event->dynamic_fields[i]->is_string)
+> +				continue;
+>  			field_pos = state.event->dynamic_fields[i]->field_pos;
+>  			str_val = (char *)(long)vals[field_pos];
+> -			len = strlen(str_val) + 1;
+> +			len = synth_str_len(str_val);
+> +			dyn_lens[field_pos] = len;
+>  			data_size += len;
+>  		}
+>  	}
+> @@ -1973,10 +1997,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+>  	for (i = 0, n_u64 = 0; i < state.event->n_fields; i++) {
+>  		if (state.event->fields[i]->is_string) {
+>  			char *str_val = (char *)(long)vals[i];
+> +			bool is_dynamic = state.event->fields[i]->is_dynamic;
+>  
+>  			len = trace_string(state.entry, state.event, str_val,
+> -					   state.event->fields[i]->is_dynamic,
+> -					   data_size, &n_u64);
+> +					   is_dynamic, data_size,
+> +					   is_dynamic ? dyn_lens[i] : 0,
+
+and this, surely are error prone.
+
+-- Steve
+
+> +					   &n_u64);
+>  			data_size += len; /* only dynamic string increments */
+>  		} else {
+>  			struct synth_field *field = state.event->fields[i];
 
