@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135370;
-	b=RoBDq+N1ih2Sync1PLYo11KBa8wyZJDjD/Cf6KG9Q8Z4McrNYwNiQgKjLXODgZ0r1Ghk
-	 QsT5/k3aPe0k/f4CL+ydZGBlHIpi15/3jatHorbX+8l+xye9M23ZymhWB4LMlXJCK7JV8
-	 O1Gpr/Zm+VWSZ/0/SRtl2Ne0FJaawNvV/ueSpTm+bc2IkwhqN+c3QL2+vu068dAOmYM8A
-	 hCHMMemf7OhldK0qb7mwaXZBR5vN8UYVBJoyXSnB3j8wnAucLyBCYyDLQNDe7SPPi4zjv
-	 tmYZQbPv0QHHj5xMeodc2tF31kxFpJoBU2qzawHNsz9j/NLwYTLqyzu5bJ2KGihEFHA==
+	t=1796135378;
+	b=TKHtdbfFR6ZY23m+98Lnux9dvohP/DvauSbqckdiYauOaHi/N8KRadBU3MVk1Vh8kkfu
+	 lT6Tq14F9f1PHmmNTWuOWToYlCklcttXp4Jv7TW7+aUSYcLwF0XzMwlm3w1VC/duEzw9c
+	 uTlWQeDcugVux/MaZHlikkWws5jkLBfSnskKmz5nmi2FFEt+JJ3/ipwD0rKu2YHwboWxL
+	 b4/nnFFeBn1bdRle3DRxMdx3PU5C4j/KXVNdt71Lf+0+3Uzp7SeV9SB0kYWpLGU6boLOk
+	 2Ieda7Nwi9IL32MtTeXni2Yz+DWRsc6CZVhV/72xtMjQhsRL8Iag5koXs6uf0zs9pJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135378;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=u87m/0gePO+FcaMvLJ2Zsf15/vJPrcHmMrAGSDQTNVQ=;
-	b=GRh/kVq3Ymy0NsumphiWcdSjDIErohoxQAAbjKeBINDexmpLfNAR7cc0KP/I9dukdDUO
-	 57RQqFdn4HBiR7BXFSmTg6xmSoTXXWr0Svktx9IyA1vOjJppYaninqH6FBlYNAIeS+lzu
-	 buxEAt4/uU5YgVsijMnlF0lEzq3BBWB3rOdj0FRdGfLbLFqFcY2a/O4Lg/QOkfv9IDo8P
-	 pKjH/sZNR3jblsSo64asGzPO1w8kHrI57drGwyqh+aG9Q+cNBERy3xq6LjThiM1Vbg4fL
-	 SI/O0pYmznTIMQJqYS3dDD3ZJGPdy14dVah9tK9pUEqQY9PVd9ZA3V1Hmj9lWjwUuDA==
+	bh=dqAcMCpZd5iesRdkGYpglOexvkWwAWc7eQQVhujXVMY=;
+	b=z4q7lu48DcvKCBvQ5r5/DIcHIY/TXwkl0eWTrqdFIfOMSSnxrx2wC3s/y+O9Zfrd3//C
+	 pBkGiSaT2oUlDmTgG/3WsGowtJjxBQsYjdhNtysTv2pO2p14oLaAQWSLDkrFhkt/C+ABv
+	 eVrNxovlr2Y9xIwYtfgIO7JEepaOQyG7oMFtadYv5xg4EPCvPCZFAep1HHH83+FrZzOfo
+	 Vq7HEYgjdmO1sugKKlmJxSB8uw2+mUWeuq/56pMhyt+pCvhRVIKTBkKVqa17XLUikbl2x
+	 x5Gx+ssEEpzQkahqI/IOyGYe/oryRV/srIVs0i/AbkBhHKNtnNEioBH69NaGFGB93LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ltufl/Jq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT9r8wFn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B327606A33F;
-	Tue,  1 Dec 2026 14:29:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A569606A33A;
+	Tue,  1 Dec 2026 14:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltufl/Jq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09BB81F00925;
-	Tue,  1 Dec 2026 14:29:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT9r8wFn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D47C1F00925;
+	Tue,  1 Dec 2026 14:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135370;
-	bh=u87m/0gePO+FcaMvLJ2Zsf15/vJPrcHmMrAGSDQTNVQ=;
+	s=k20260515; t=1796135377;
+	bh=dqAcMCpZd5iesRdkGYpglOexvkWwAWc7eQQVhujXVMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ltufl/JquFzYHPcuVHdt85w5Zz6XSEjVD9U3KnVkSDTnmyhpLnirMCkZvDkCL7tOQ
-	 hGgfeEKSSFverF2Q5z1flZw7DjfnDDanVV2hVJBh+tz1tyzSofTqWRsAWEUwaxAirz
-	 wua/NKY4MskflJ3SmedFvFXZyQpDFJrMwGtY7SorZLFF6izYgyNkf4ypcmXSF9kvMw
-	 FBKOlkFE4AkjxGSYd/O3nFRz9iJRHzSogPGqyYjXTysyfkWh0OK4LJYiICZEkl1yeH
-	 BPiCAobzvXyYmAFl6LxtEqikQhtVq+PDgzpb+C81m9TxwPj5yuQGlfr1T0nOniVOso
-	 1W3Atr7PgP4Lg==
+	b=OT9r8wFns4RKJPlxSEgyOoUIA2a3Fj6mxc1STzDg/VVfWhdnAQxLemGoKNMeCJcH6
+	 b2raucxWwn/sGJQ0WI1y/wiQSTlARrv3v9Xm0h9uSJFfn67kSl1dzBD65wqVlClC2n
+	 TjQY2baMukVn5czjdTvBzKU7S6HVCmWtLw+JfeaJh9Gr7HRjfhlbaw27liD86mG776
+	 7SjkTcBF9cob12GAsg/I3aaGTz1mJfXUHJQxE5yS2taaxV+B+7yEq0Fg9+B46B3xXA
+	 a0gjt4iUDzjRo7O44ufBro8Ut/STSIEygd5hE11dq5BjjSP9o3IB88/m9nbVYCJ8ro
+	 UesT6tZfaR3ww==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Steven Rostedt <rostedt@goodmis.org>,
@@ -48,9 +48,9 @@ To: lee@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 1/2] tracing/histograms: Reject non-string fields for synthetic string fields
-Date: Tue,  1 Dec 2026 14:29:06 +0000
-Message-ID: <20261201142918.1849179-2-lee@kernel.org>
+Subject: [PATCH 2/2] tracing/synthetic: Bound dynamic string copy to reserved length
+Date: Tue,  1 Dec 2026 14:29:07 +0000
+Message-ID: <20261201142918.1849179-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261201142918.1849179-1-lee@kernel.org>
 References: <20261201142918.1849179-1-lee@kernel.org>
@@ -65,75 +65,248 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In check_synth_field(), when a synthetic event field is a string
-(field->is_string) and the histogram field does not match the "char["
-dynamic string shortcut, validation falls through to the generic size
-comparison (which also skips signedness checks for string fields).
+trace_event_raw_event_synth() and perf_event_raw_event_synth() measure
+each dynamic string via get_field_size(), reserve a buffer entry of
+that size, and then call write_synth_entry() -> trace_string() to copy
+the strings into the entry.  Likewise, synth_event_trace() and
+synth_event_trace_array() measure dynamic string lengths before
+reserving the entry and calling trace_string().
 
-Because a dynamic string synthetic field ("__data_loc char[]") has a
-size of sizeof(u64), any 8-byte scalar histogram field, constant, or
-pointer field (including FILTER_PTR_STRING fields that
-create_hist_field() intentionally excludes from HIST_FIELD_FL_STRING)
-passes the fallback check.  Its scalar value is then dereferenced as a
-string pointer in get_field_size() and trace_string().  Likewise, an
-8-byte scalar can match a char[8] static string synthetic field, or a
-char[8] static string field can match an 8-byte scalar synthetic field
-and leak a kernel pointer address.
+Because trace_string() calls fetch_store_strlen() a second time and
+writes the new length into data->as_dynamic.len before invoking
+fetch_store_string(), a source string that grows concurrently between
+the reservation and copy passes (for example, when another CPU updates
+a shared histogram element string buffer) causes fetch_store_string()
+to copy past the end of the reserved ring buffer or perf buffer entry.
 
-Propagate HIST_FIELD_FL_STRING to variable references and field
-variables (matching HIST_FIELD_FL_STACKTRACE, with variable aliases
-already excluded from per-element string capture), and reject any
-mismatch between HIST_FIELD_FL_STRING and field->is_string in
-check_synth_field().
+Record each dynamic string's reserved length (measured once with
+fetch_store_strlen() and capped at MAX_STRING_SIZE) in a per-field
+array during the sizing pass, and pass that reserved length into
+trace_string() so fetch_store_string() never writes beyond the space
+reserved for the field.
 
-Fixes: b05e89ae7cf3 ("tracing: Accept different type for synthetic event fields")
+Fixes: bd82631d7ccd ("tracing: Add support for dynamic strings to synthetic events")
+Closes: https://sashiko.dev/#/bug/linux-99ac32b2-e9bc-4529-bfdc-62d0b5345672
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- kernel/trace/trace_events_hist.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ kernel/trace/trace_events_synth.c | 66 +++++++++++++++++++++----------
+ 1 file changed, 46 insertions(+), 20 deletions(-)
 
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..7f5ec9ff19e5 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -2138,7 +2138,7 @@ static int init_var_ref(struct hist_field *ref_field,
- 	ref_field->is_signed = var_field->is_signed;
- 	ref_field->flags |= var_field->flags &
- 		(HIST_FIELD_FL_TIMESTAMP | HIST_FIELD_FL_TIMESTAMP_USECS |
--		 HIST_FIELD_FL_STACKTRACE);
-+		 HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
+diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
+index 8492a5f285c4..bdbfcecae6fa 100644
+--- a/kernel/trace/trace_events_synth.c
++++ b/kernel/trace/trace_events_synth.c
+@@ -426,11 +426,22 @@ static struct trace_event_functions synth_event_funcs = {
+ 	.trace		= print_synth_event
+ };
  
- 	if (system) {
- 		ref_field->system = kstrdup(system, GFP_KERNEL);
-@@ -3331,7 +3331,8 @@ static struct field_var *create_field_var(struct hist_trigger_data *hist_data,
- 		ret = PTR_ERR(var);
- 		goto err;
- 	}
--	var->flags |= val->flags & HIST_FIELD_FL_STACKTRACE;
-+	var->flags |= val->flags &
-+		(HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
- 
- 	field_var = kzalloc_obj(struct field_var);
- 	if (!field_var) {
-@@ -3951,13 +3952,15 @@ static int check_synth_field(struct synth_event *event,
- 
- 	field = event->fields[field_pos];
- 
-+	if (!!(hist_field->flags & HIST_FIELD_FL_STRING) != field->is_string)
-+		return -EINVAL;
++static unsigned int synth_str_len(const char *str_val)
++{
++	int len = fetch_store_strlen((unsigned long)str_val);
 +
- 	/*
- 	 * A dynamic string synth field can accept static or
- 	 * dynamic. A static string synth field can only accept a
- 	 * same-sized static string, which is checked for later.
- 	 */
--	if (strstr(hist_field->type, "char[") && field->is_string
--	    && field->is_dynamic)
-+	if (field->is_string && field->is_dynamic)
- 		return 0;
++	if (len <= 0)
++		return 0;
++
++	return min_t(unsigned int, len, MAX_STRING_SIZE);
++}
++
+ static unsigned int trace_string(struct synth_trace_event *entry,
+ 				 struct synth_event *event,
+ 				 char *str_val,
+ 				 bool is_dynamic,
+ 				 unsigned int data_size,
++				 u16 max_len,
+ 				 unsigned int *n_u64)
+ {
+ 	unsigned int len = 0;
+@@ -442,14 +453,13 @@ static unsigned int trace_string(struct synth_trace_event *entry,
  
- 	if (!!(hist_field->flags & HIST_FIELD_FL_STACKTRACE) != field->is_stack)
+ 		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
+ 
+-		ret = fetch_store_strlen((unsigned long)str_val);
+-		if (ret <= 0) {
++		if (!max_len) {
+ 			data->as_dynamic.len = 0;
+ 			(*n_u64)++;
+ 			return 0;
+ 		}
+ 
+-		data->as_dynamic.len = ret;
++		data->as_dynamic.len = max_len;
+ 
+ 		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
+ 		if (ret > 0)
+@@ -512,7 +522,8 @@ static unsigned int trace_stack(struct synth_trace_event *entry,
+ 
+ static __always_inline int get_field_size(struct synth_event *event,
+ 					  u64 *var_ref_vals,
+-					  unsigned int *var_ref_idx)
++					  unsigned int *var_ref_idx,
++					  u16 *dyn_lens)
+ {
+ 	int fields_size;
+ 
+@@ -532,9 +543,8 @@ static __always_inline int get_field_size(struct synth_event *event,
+ 			len = *((unsigned long *)str_val) + 1;
+ 			len *= sizeof(unsigned long);
+ 		} else {
+-			len = fetch_store_strlen((unsigned long)str_val);
+-			if (len <= 0)
+-				continue;
++			len = synth_str_len(str_val);
++			dyn_lens[field_pos] = len;
+ 		}
+ 
+ 		fields_size += len;
+@@ -545,7 +555,8 @@ static __always_inline int get_field_size(struct synth_event *event,
+ static __always_inline void write_synth_entry(struct synth_event *event,
+ 					      struct synth_trace_event *entry,
+ 					      u64 *var_ref_vals,
+-					      unsigned int *var_ref_idx)
++					      unsigned int *var_ref_idx,
++					      const u16 *dyn_lens)
+ {
+ 	int data_size = 0;
+ 	int i, n_u64;
+@@ -556,10 +567,12 @@ static __always_inline void write_synth_entry(struct synth_event *event,
+ 		val_idx = var_ref_idx[i];
+ 		if (event->fields[i]->is_string) {
+ 			char *str_val = (char *)(long)var_ref_vals[val_idx];
++			bool is_dynamic = event->fields[i]->is_dynamic;
+ 
+ 			len = trace_string(entry, event, str_val,
+-					   event->fields[i]->is_dynamic,
+-					   data_size, &n_u64);
++					   is_dynamic, data_size,
++					   is_dynamic ? dyn_lens[i] : 0,
++					   &n_u64);
+ 			data_size += len; /* only dynamic string increments */
+ 		} else if (event->fields[i]->is_stack) {
+ 			long *stack = (long *)(long)var_ref_vals[val_idx];
+@@ -600,6 +613,7 @@ static void trace_event_raw_event_synth(void *__data,
+ 	struct trace_event_file *trace_file = __data;
+ 	struct synth_trace_event *entry;
+ 	struct trace_event_buffer fbuffer;
++	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+ 	struct trace_buffer *buffer;
+ 	struct synth_event *event;
+ 	int fields_size;
+@@ -609,7 +623,7 @@ static void trace_event_raw_event_synth(void *__data,
+ 	if (trace_trigger_soft_disabled(trace_file))
+ 		return;
+ 
+-	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
++	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
+ 
+ 	/*
+ 	 * Avoid ring buffer recursion detection, as this event
+@@ -623,7 +637,7 @@ static void trace_event_raw_event_synth(void *__data,
+ 	if (!entry)
+ 		return;
+ 
+-	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
++	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
+ 
+ 	trace_event_buffer_commit(&fbuffer);
+ }
+@@ -635,6 +649,7 @@ static void perf_event_raw_event_synth(void *__data,
+ {
+ 	struct trace_event_call *call = __data;
+ 	struct synth_trace_event *entry;
++	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+ 	struct hlist_head *perf_head;
+ 	struct synth_event *event;
+ 	struct pt_regs *regs;
+@@ -649,7 +664,7 @@ static void perf_event_raw_event_synth(void *__data,
+ 	if (!perf_head || hlist_empty(perf_head))
+ 		return;
+ 
+-	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
++	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
+ 
+ 	size = ALIGN(sizeof(*entry) + fields_size, 8);
+ 
+@@ -658,7 +673,7 @@ static void perf_event_raw_event_synth(void *__data,
+ 	if (unlikely(!entry))
+ 		return;
+ 
+-	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
++	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
+ 
+ 	perf_fetch_caller_regs(regs);
+ 
+@@ -1834,6 +1849,7 @@ __synth_event_trace_end(struct synth_event_trace_state *trace_state)
+ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+ {
+ 	unsigned int i, n_u64, len, data_size = 0;
++	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+ 	struct synth_event_trace_state state;
+ 	va_list args;
+ 	int ret;
+@@ -1855,7 +1871,9 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+ 			    state.event->fields[i]->is_dynamic) {
+ 				char *str_val = (char *)(long)val;
+ 
+-				data_size += strlen(str_val) + 1;
++				len = synth_str_len(str_val);
++				dyn_lens[i] = len;
++				data_size += len;
+ 			}
+ 		}
+ 
+@@ -1881,10 +1899,12 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+ 
+ 		if (state.event->fields[i]->is_string) {
+ 			char *str_val = (char *)(long)val;
++			bool is_dynamic = state.event->fields[i]->is_dynamic;
+ 
+ 			len = trace_string(state.entry, state.event, str_val,
+-					   state.event->fields[i]->is_dynamic,
+-					   data_size, &n_u64);
++					   is_dynamic, data_size,
++					   is_dynamic ? dyn_lens[i] : 0,
++					   &n_u64);
+ 			data_size += len; /* only dynamic string increments */
+ 		} else {
+ 			struct synth_field *field = state.event->fields[i];
+@@ -1939,6 +1959,7 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+ 			    unsigned int n_vals)
+ {
+ 	unsigned int i, n_u64, field_pos, len, data_size = 0;
++	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+ 	struct synth_event_trace_state state;
+ 	char *str_val;
+ 	int ret;
+@@ -1952,9 +1973,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+ 
+ 	if (state.event->n_dynamic_fields) {
+ 		for (i = 0; i < state.event->n_dynamic_fields; i++) {
++			if (!state.event->dynamic_fields[i]->is_string)
++				continue;
+ 			field_pos = state.event->dynamic_fields[i]->field_pos;
+ 			str_val = (char *)(long)vals[field_pos];
+-			len = strlen(str_val) + 1;
++			len = synth_str_len(str_val);
++			dyn_lens[field_pos] = len;
+ 			data_size += len;
+ 		}
+ 	}
+@@ -1973,10 +1997,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+ 	for (i = 0, n_u64 = 0; i < state.event->n_fields; i++) {
+ 		if (state.event->fields[i]->is_string) {
+ 			char *str_val = (char *)(long)vals[i];
++			bool is_dynamic = state.event->fields[i]->is_dynamic;
+ 
+ 			len = trace_string(state.entry, state.event, str_val,
+-					   state.event->fields[i]->is_dynamic,
+-					   data_size, &n_u64);
++					   is_dynamic, data_size,
++					   is_dynamic ? dyn_lens[i] : 0,
++					   &n_u64);
+ 			data_size += len; /* only dynamic string increments */
+ 		} else {
+ 			struct synth_field *field = state.event->fields[i];
 -- 
 2.56.1.839.g22a8290db9-goog
 
