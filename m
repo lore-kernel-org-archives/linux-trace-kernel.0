@@ -1,71 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154288;
-	b=wSQVac019gt5Ib2XvS8/3DLkkxgDrHDBahCj9rRzQRI48EwQRuYR+Fx/lYVbPTJwCpwv
-	 CFymBUYMKCfoPorYwT0ON1cxCtb7KJudl5k8mAFW0yKAggm9vzFCLx+kryhhPJYLXE/xd
-	 7cywYlinQYeIC7ZI0vxV7se9W30j4WIJjPxbLP81C5STmuwzXahK0/+1vBhLw/iM0oOXm
-	 u6irJNP0Cda+3G2PA9SP3ohXvos5373VMtq1LoBLdSYZ8bWiJ7rJCfcoH9IyjwX6hUbi2
-	 tVlT7R6j12JCtaYxjq9FqZdsviQnMhXgpW8mM9DzXVFVsshYqyNZdWyRJkqz/wEIwFQ==
+	t=1796154358;
+	b=LO1lbBAZfK7+EMLwbtpIcQoCw2sbyMOI4pNAbVCYrjEOWv7waWMfAEZ7+VpseCFrqudD
+	 FwLdJAFbwouVuqjSK3DoXY7n70W7NVGXaDcIR3lbk9f4p2MwPuGVwLsNjODUWCibTpG4z
+	 +EbQKfqrRc4MQcnxWCEE73KOytaQcBoOboFL/ZI2HItQsG1yCHjOSZeh3GU3dRLOZ7T9Y
+	 l9BsvkcLNQGKrnChPqyjaNH6N53qvPdQePdS6lEc2czIzqmYsjl483+NQuoEcyC5uDLSw
+	 c0PwF5olkR9cqUntYrCGfUEam9TJM2WTl3jtWd4r6IKpqzOhD3YG0+KrcOTmKWX5vNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154288;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QYdt+wL2mE4pJSIVWAKVVG6O1Als+ImiKH3EYzxTQHs=;
-	b=hdCnQgNiWJwYshm3l2yBN0nlLXULN9j48j1ajsrYfTvOCvLwqaN1lpiIjWNyDrhsSKvR
-	 wBLI2tSULS6H7oQmiM0gU7lst6ynGjbRzG14dT8h6JzS4vWVEgMD3SwXhWyJm4NcRzw8w
-	 XIXW8UXnbBAxQPTlxg2x6vVcsKuqGJ/YONeBABimiRsuWRhhGjHHO8KVLJsN1Qd9ZdMi/
-	 sbnSIIlq+LDjisb10fkDBI95s2fSVq2cZDGmPJRAd5EC8TPI8NMxwOLG3H6erwUSVg3Ky
-	 qEbqIQIv4KbUhUoRczyl1e/FezN7qaep58y0BnnRkpfxEVaDLhPUi320Enpgk4iz99Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154358;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=6wdXBE+RltHMdT+PJz161w8I7DBIuRjsF8P16qItBGQ=;
+	b=xXRuIEzWuGUJOuD/I8v99dX19fy632SYKpSoYPYmQP93XpWPBzPZNJ6UTpUIc6T44TGD
+	 5BHS3l/9kTAplbYKCNA7NwAmRQ616L47khGJIo97EtoI99FQKjWfjkZIPTL81ob8mkAXb
+	 zVs6KD/4cUSG3nG3lksqgA9wSpWlCbN8K/mFbEAASiXED5Ctd2SB5r5wqiXQV9zdALlJU
+	 kxAMokMTniM54eSjIc3ZGE/cF3g9nWfp7qHL4s400Wg41z370cnC8kcc6S9gN0MSWDzPF
+	 V2kN4HYQaKk2AgKYxqs5Nd3Zy4vICggUgzGOdibWU5le7mLsY/nRAGTiXtkK1vxs5ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1m1KDZQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ihdyvUB/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B69E8606A336;
-	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A949606A337;
+	Tue,  1 Dec 2026 19:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1m1KDZQ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 22D681F00A17;
-	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihdyvUB/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5E171F000C1;
+	Tue,  1 Dec 2026 19:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154288;
-	bh=QYdt+wL2mE4pJSIVWAKVVG6O1Als+ImiKH3EYzxTQHs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K1m1KDZQu3EwB7/sb3YxUbssg28Io6b+faeaH6xyxz9YyvcnNU/m+BRIgS7lr16wV
-	 S2TxmlEYogdiN8rzkrW4LX5flrHTGUc7uAjlGMO2k0ZFYE7qn0Ffo1JtG+TLaOsHtK
-	 CWM51e+b7Qnse76pjJ/BTzo5Li3C6W8SsFWX4yMx+d+R9pTm+iCM4mtGT9hRyCDii2
-	 kYuC5IqKYj0gVhtjha7TO3jmVFYH703ZQUA83LC06xKje/hYMUq3QULkE3voV4EMTR
-	 EffudnNZojk7sgm+rxtaScbubMHJu9AOIOo6322gwtj7Rnz2WFE6VvMdji8bfSF8+Z
-	 Q7WlZ1V3rbuzQ==
-Date: Tue, 1 Dec 2026 14:44:47 -0500
-From: Joel Fernandes <jfern@kernel.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: "Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Puranjay Mohan <puranjay@kernel.org>, rcu@vger.kernel.org,
-	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcu-tasks-trace: Let TASKS_TRACE_RCU_NO_MB default on
- without RCU_EXPERT
-Message-ID: <20261201194447.GA3277646@joelbox>
-References: <179614881389.4.17347597738097573591@bacik.io>
+	s=k20260515; t=1796154357;
+	bh=6wdXBE+RltHMdT+PJz161w8I7DBIuRjsF8P16qItBGQ=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=ihdyvUB/4Ec/XVNosMIMacM9Gwce/t15AZs3B9bp649bdpDgOEP4JmtrzfnVjzk8E
+	 v3Mc6JYzJtlGSmWFwAB/ChEYl8QWqAOR1xkOGOwG3PMDguxiRkB5EhxPcPS0iI3+Cp
+	 OfVCP/xEI7Irwe/phn/p183XaqNvOUDmcB5YKqustRsMlifSMlavymdz6aWk+iOIyu
+	 UVqPKHdE9WXDNTlZ+qOAgrj5LetTBzRtw3CgqHHcDr39w0uwpQdY3vj2ODnsFPwlrm
+	 afHEX9L8DjMvv9qsmQWfGr/RnQaLQRz3WuMQ9ygObdWq+hB4o8nBQve+q3g2+7I90O
+	 B7uJF1ugSb46Q==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 91973CE18FD; Tue,  1 Dec 2026 11:45:57 -0800 (PST)
+Date: Tue, 1 Dec 2026 11:45:57 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org,
+	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+	peterz@infradead.org, tglx@kernel.org, frederic@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 11/22] rcu: Mark the Tiny RCU rcu_is_watching() notrace
+Message-ID: <8ac715bd-da0d-40f6-9bd0-64ab9e35af1f@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-12-song@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -77,59 +72,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179614881389.4.17347597738097573591@bacik.io>
+In-Reply-To: <20261201042201.3199928-12-song@kernel.org>
 
-On 12/01, Josef Bacik <josef@bacik.io> wrote:
-> From: Josef Bacik <josef@toxicpanda.com>
+On Mon, Nov 30, 2026 at 08:21:50PM -0800, Song Liu wrote:
+> ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
+> taken the recursion lock. The Tree RCU version is a notrace function,
+> but the Tiny RCU version is a plain inline function. An out-of-line copy
+> of it is untraced only because inline implies notrace.
 > 
-> TASKS_TRACE_RCU_NO_MB defaults to ARCH_WANTS_NO_INSTR, on the grounds
-> (see 1a72f4bb6f3e) that architectures with noinstr entry code only ever
-> run tracing where RCU is watching and so can dispense with the read-side
-> smp_mb() in rcu_read_lock_trace() and friends.  But the option also
-> depends on RCU_EXPERT, and a Kconfig default is not applied to a symbol
-> whose dependencies are unmet, so on an ordinary RCU_EXPERT=n build of
-> such an architecture the option is simply absent and every Tasks Trace
-> reader pays for two full barriers that the architecture does not need.
+> Mark it notrace explicitly. No functional change.
 > 
-> Keep the prompt behind RCU_EXPERT, so that overriding the default in
-> either direction remains an expert decision, but let the default itself
-> apply unconditionally.  On x86-64 and arm64 defconfig this turns the
-> barriers off, as intended; architectures without ARCH_WANTS_NO_INSTR
-> are unchanged.
-> 
-> Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
 
-Applied for 7.5, thanks!
-
-Joel Fernandes
-
-
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
 > ---
-> Alexei asked for this one on its own.  It hasn't changed since v6 apart
-> from Paul's Reviewed-by.
+>  include/linux/rcutiny.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> v6: https://lore.kernel.org/all/20260929-b4-rcu-tasks-preempt-qs-v6-1-c111ee02caca@toxicpanda.com/
-> 
->  kernel/rcu/Kconfig | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
-> index bc9483c0b5d84..7a9fe0ad0a9fe 100644
-> --- a/kernel/rcu/Kconfig
-> +++ b/kernel/rcu/Kconfig
-> @@ -142,8 +142,8 @@ config TASKS_TRACE_RCU
->  	default n
+> diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
+> index e56ded733b1b..38a3427de0c7 100644
+> --- a/include/linux/rcutiny.h
+> +++ b/include/linux/rcutiny.h
+> @@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
+>  void rcu_scheduler_starting(void);
+>  static inline void rcu_end_inkernel_boot(void) { }
+>  static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
+> -static inline bool rcu_is_watching(void) { return true; }
+> +static inline bool notrace rcu_is_watching(void) { return true; }
+>  static inline void rcu_momentary_eqs(void) { }
 >  
->  config TASKS_TRACE_RCU_NO_MB
-> -	bool "Override RCU Tasks Trace inclusion of read-side memory barriers"
-> -	depends on RCU_EXPERT && TASKS_TRACE_RCU
-> +	bool "Override RCU Tasks Trace inclusion of read-side memory barriers" if RCU_EXPERT
-> +	depends on TASKS_TRACE_RCU
->  	default ARCH_WANTS_NO_INSTR
->  	help
->  	  This option prevents the use of read-side memory barriers in
-> 
-> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+>  /* Avoid RCU read-side critical sections leaking across. */
+> -- 
+> 2.53.1-Meta
 > 
