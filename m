@@ -1,102 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796123091;
-	b=JqvWYuzrcTq4Qi2KOFezAcBQVSjsk0hFzsCagvboGsFA1dxn+ABx/BMKjTaDp4A/5FsC
-	 zVNPG6jBgVcU4BNTTEYxap9unuewWX5h0iEtudk+QWub5FEjdQmnWNcwv+1po1DRUii23
-	 yOphrrDUq21AOW0YnFUf83dHvxnpogPvvlJW9uS5dNgKQrh/U6fhN3wPYxW1hW5LgNPVO
-	 EXcrm/wKOQImfLM7MqWpENXX26WUtfKIInwlpEzrRsgZ06HXeoTYYizh7Kv6C6+q14Sh7
-	 mpGSU0zTgpaaH1cLuj4vALfzQ7AiBzyL4ChUIeGYUb3vjwq/MDzA7izNAGINqbiRwVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123091;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796123290;
+	b=iY0vX6epW1XjeQUohSydLEzuzDe1RH/eGtbn6rG88hmNNyoxPxwfOabn0UYI3s5mbpB0
+	 o5qkfrn7zKLoZXMI8dwUUHY4/ixEwW5zJVB63DkDNf1zdOC+02zOhg33p2dn2qOTqH/Bc
+	 M9S/YISdMeQeUre8noNybF7u1HsWtCP3T8aCCX851+0x+r89EJBw5h243i8jeAaUmBqK/
+	 N8CTyICWBpdCxaUt+SI7D+MlqS2K7kgw+ctAQO3Q27TgvvNo6o3f1wtlxuzODqEWj8fI+
+	 Ew2CwC/+W7Pe3SIiNJ+y/LtgDKpPZm44YoIoxhXT1bltuz986lM9i0CcYd7a6s4UPHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123290;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
-	b=3DRbzNEBjxMwsTYpA3693BAYx7zm3ytI4LEFYxhH2tcsJm+2n0L53ORT56I17UZKktlE
-	 2i5Oq9aNhsFpFxo4ZUQM41midXjuJFcSYBKjxMOYJ1V034rc9dVj9iQvWoK5ruMbfeW95
-	 ooCxC/8BxlUIB8XaovsMMHJClMhW2hJ3ehvQLirq+LCCttI17TSHFwfnKsrJ8gCu4VBke
-	 lGgYwOF+Qdru4Mk+GVei7wNtBEzTCYCrn67kL/GxMVRJAnOSA9N0cY3MPwohe6kDIYWhg
-	 pyV9hLHOAxfizMhD2Ok2xSI1QHMdASFbENdMZNFCdfeEKzrPaEpCnbFnA1lU+mPmFqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OYVgZp4c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
+	b=YUMxYUphym9KuIoBCTrKA1We/OqiDjapwF/wqgYAAO54+K6+ORUbGnJv+64+JokA8tmn
+	 50WGbnOtstO5MzIGdj/zDsgHkjl41e1UDLP+YomDQWXDOe/uyVQGjSLeUIziKBVE9y7GQ
+	 G/br103lNyZsLH8yrMAGPZFK+tP+siovyV6Ey/47PxUCwKXPvr69RmQwZHzSq1lEibBdj
+	 2k8Zor3/nyTLh31aBHWJ/cnhGanrdY2QhyPYnZRAkD33euXd1gTMeiKYsgdTMUQMH8sMy
+	 gf1ZtJ9oU+7BoRGBp8Fv2jiuBKdDozMklq6EUn5qMltbe425ToYPu4wFIlRrhpdGrLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aXcO50Jo;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB91606A327
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB91606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EBB606A320
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56EBB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OYVgZp4c
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c154a41f8aso961182e87.2
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:04:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796123090; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GQPtz1qdyN1OeYZbFEwwE6KVwIJLp1WG5BMsoE14hP4TcuMKEiSMN5K6Y+FzC5dYkS
-         KnzsthD84ddJ0IS6cYFl6CYZs9iv1+d8ybUmylmmqeJAQesU9a257/spC3GK88Utyoa/
-         vMid4bLZwDjsRuW9pqrOsDaUx+KkyXfaonqmcABNYNNZt6F//SNscON118LOwpcaGBxk
-         anjks6TVBWMad/XvBowZMGhqJiNotSc1XIujlqcNJW0nEMRtrqrsGF/RQkbKZ9ls0HS7
-         ptZ8UuqWfoL+Tw1ixVTNfHBf90mKpUVco0vIO10bjOGUksdfr6QIxxsQO0PA5fzn+W9z
-         8Sxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
-        fh=cR8v/bHq41vCGsrt3ZtAqVFw6c0ejCPAln3V5QI7Ncs=;
-        b=iPf/rt6NG1P33XK1bIgemNgdGIIqRf/Qrdk+BefoDMDdpHvv2UsSmC95b4xw8Ltc+t
-         vt55UgLqdyKcrJyWRPTWSu/G234qTFydnv8FMnSTQmrkXwTlF3dQQp4dnMAfF5lC/hIp
-         yzuZoTD+76LoLsu+7HYOP0Ma0bRJnhuPhJnecgyoVaOYx6/vIVbbNopIReMLn6bMajWb
-         2QjPXAASSRKJ7tH3iFxrcpJ3Xh88wxhKqgUdxF86WkLHEr1lf56YfiND5LNjdkZlhxGF
-         PmkdDyV2ZNK70m2L0vosJExFLWerBlehC+bKxAkJoqaLllA253hgTc0QNLuF5U+Wa1GH
-         vM5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796123090; x=1796727890; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
-        b=OYVgZp4cuJ4ig8Uo6+UxEM+q/kS5nxFKioaaFBIVtLJ+ne6hLYV9AULi6L0hZlQ8Bf
-         3nPExeXQ1BXO14rCRPy4eiQuFrrvbjKvtBgw0Xwx5mbw4+9Mtygi/AXtV6s0ERs4upCH
-         Gi9vwmM6AmMUk9Q49lGTXhUB/NH6X5eoUDoJLKopKOL0JRD/evA/XswJMk5cjOHvGeWR
-         2DoD5TPVbxlBrY9T9KJNfwVTlaUHyp/cn4ewmndU7+++SchWJCe55lv33dh7We5BX8pg
-         KT83/lMZV93TZwA3KerSC7s/IgYTyNdj1UJIj7fgxAT2F+POgcX8J3CzP+4zAjC4UkOV
-         KTIg==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aXcO50Jo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796123288;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
+	b=aXcO50Jo9H1pj4Vjs3h8gCT/jCCOM0HzeLVMX0kmpj/U7O8AErHl/ZtpxqTHhNLazYE/8Z
+	aFiQ1MwWKxeZdtUnPZgqJjrOwIKbDSi0kRpBRTneYF5isyxy5IAOxzRcd09YAN/YKth6wX
+	fhFgA6nwlrkmCMn8JBLK7zgv84E2BjM=
+X-MC-Rep: binary re single
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
+ [209.85.210.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-584-EQ5mYLkOMomxhFBRzqSbTA-1; Tue, 1 Dec 2026 11:08:06 +0000
+X-MC-Unique: EQ5mYLkOMomxhFBRzqSbTA-1
+X-Mimecast-MFC-AGG-ID: EQ5mYLkOMomxhFBRzqSbTA_1796123286
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b203b0c139so8168690b3a.2
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:08:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796123090; x=1796727890;
+        d=1e100.net; s=20260707; t=1796123286; x=1796728086;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
-        b=m13AJ/DV5PAzAnafb9bh6IckoSD84nFOXbzt6/RC2DITTECwNSKX/O2MEayoGZs/qc
-         Ivh+LoJP2eI5P9JCqV6FxoEM15F0g7PfUpbWRwgVdLLzIuyUr5USFIPgXMObZl6sfnSw
-         ZKkiNjbYjW7skvSYGrhHK6KUGRUt7Eoyph9DUiOqZkLaOHzuDnvfQ4LEIcR0+I8piNq7
-         /nRJHdfKst1xw5t0jdjIg81XXW0c2mK6zUyuazr6JPMbKEugZonCqPvjE6wEr4w1z4Eq
-         T/Sm9AZ7EXwySgPQLUSs+tDg6y2Ho5AeiZyjKl8xFCosGzNvYpC8irNbfetadMZEODBC
-         l1TA==
-X-Forwarded-Encrypted: i=1; AL+hErGvXbF6azu+3L/3fpxF9j8OqWM+phGKti4yGKu6nHmBS9vkJ4wg667otZVgfp0gWBLH+/KiDlJTQ3R7YIO/qNiNShQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+TwPGA8EzsFxrlA0BG1Kp6bcxcH0W826+aEwGlN5XtCRHwfbd
-	2DK62Bqg3js+IH+XlLr7E0vgosBDrBDonzvLxIvZIO/D9vD3067EGVFP7nhTGML2KyFRODPzMqu
-	TL7WSGjz/YE85cmWUf/qaalSfr/AfDlw=
-X-Gm-Gg: AZFdTZcBmmrzdfm5C0gw9qaRMBkbdCM5WLCeKtSg3xCHIObrEqhD0rjAAYLzV6wYvZ5
-	jO+KSMsg84CAkcBTFnyVO1gaQx6xpkg4AVuq7qZ6C4NhCK7TYDMqnaZsHmLOqwNS76dvTtM+j9p
-	e8b2g29/UvF9VGZSXUqC0MWgIPK+FjaBwsB2UbQOtxQd5YnhsPZUh3AFsji7/UtyOop7adLvLvH
-	LZ9udm5OI93uQVusqwUui+Tm/VIJBF76FbeKfbSOKgnxxHmczOE/7pJaOJugOgM1Bp2Begd7fij
-	cBXmolWanetB39szWkzJUEwTXPSO540pr856gXUqVKB62dLpG5lT1UNdkaMlbH8bWDjl3X2saPV
-	NIU5mMy6Rl8577JdA9ypK0eKAARuojca+KvYiCK9AR+cXAA60ArLk4Gc8ssBvCfOm0qgwm4/DB7
-	l3pG451Zqg28pI4r9lXARPPwUXDvtEuwdQkv4NSepo3+3h3GAuQAQqPys91MS/R/SdR7TjvgfX2
-	oUXX5kWXgYoFuAFZsEFNjQvemsC6sCu8V0MnX7rKcr0/oJnDh1NzVcCixrEQ4CqIAj+1vOw
-X-Received: by 2002:a05:6512:318d:b0:5bf:d00a:b6c0 with SMTP id
- 2adb3069b0e04-5c1bc78eb99mr14314954e87.3.1796123089349; Tue, 01 Dec 2026
- 03:04:49 -0800 (PST)
+        bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
+        b=O0fVQFWNxtR6bf+f36r9EssrDxZwj/hOs49mRPRmSn/tlSny+kobz5gQYYjJvOLo1k
+         xYDCiuKZsgCSiFt/aRlMauJaZ5IIN164JSbMpp5rZi7aMui7gHNlpBPLCASAM+m39hr/
+         i7YPKZiwWB7oQtKFSfu/qEgsGtwpTk3hEEWJVc4UcgwwfqP9O0zEOpNDxDPXUH3DFuBd
+         Ki0mxw2jNr0hWOiidpcAgJZRfMeQxzpTGb5ioc8UDA78M0kfD1wNB6uyvLEGpAY3yOgF
+         miBMlTcURtltupnMLM3ZJcGebo1gAIjII7Z2lQCS0uufFjD91S0vzMJNszx/+OoCismN
+         0C2A==
+X-Forwarded-Encrypted: i=1; AL+hErGfbqiE+qgpX0FqLlmQQjbNVcGooCcy3MdjEtF3wP/uqmmQuV/oj20XxxbGXZV3Pwq2+VMW85kzdGZVRDf/7ac86zc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3kj95i2mDOiDcfDn7krPYZLyYXshNoSWi6IXN/R0vR8ov6EnJ
+	j6pzuiMOQsTQQpGZGOSRX/UGQrQGI0pnKoScTNHEJjDH1Wv+hSB2khRrlaGfos2tpeugJ0fHZQ2
+	yKg9EPo2RLl1Pfv0x4ssnRa8N4xXFtZZ0lbQIw1RboY0C2g54KUB1goE9yed1AArWfMq6ucK9LU
+	OWYj40A2shSIej+PG+py4mpVng5EdJKI33BCk0MS8Ptq6S8PD+
+X-Gm-Gg: AZFdTZdkst9/0ENRrSwwtVvoZ7nGDyWF+wR8+z4Dus590/NqOp8jKBPtL3bpR23WLLq
+	m4kN77+U4kbv/4xH6iCi9IYmWY4pqcMuVdIxCBpv0/Sycs04MZ6dOOlnJQGNIgsC1uc0xPRis/D
+	5agO5lL9F+NNusvLsysIFeJgPKNzJ3iJnX5gOr+uw2gBEyGnMFAgj8+XPD
+X-Received: by 2002:a05:6a00:600a:b0:8b6:594d:7031 with SMTP id d2e1a72fcca58-8c87d51edf1mr36696881b3a.59.1796123285720;
+        Tue, 01 Dec 2026 03:08:05 -0800 (PST)
+X-Received: by 2002:a05:6a00:600a:b0:8b6:594d:7031 with SMTP id
+ d2e1a72fcca58-8c87d51edf1mr36696853b3a.59.1796123285221; Tue, 01 Dec 2026
+ 03:08:05 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,42 +91,99 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <20261201042201.3199928-23-song@kernel.org>
-In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 1 Dec 2026 12:04:38 +0100
-X-Gm-Features: Aa3M54p7tteeQlmj0a3cSz_K8javV2rt3HujXKL8GOv6GvzWiTCBXxm-Y2L0tzg
-Message-ID: <CANiq72=aHwWOMrve4AOH4Xef_fRbozuSxr+i6cpukX32ia7ahw@mail.gmail.com>
-Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
-To: Song Liu <song@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
-	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
+References: <20261126130004.127155-1-gmonaco@redhat.com> <20261126130004.127155-6-gmonaco@redhat.com>
+ <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com> <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+ <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+In-Reply-To: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+From: Tomas Glozar <tglozar@redhat.com>
+Date: Tue, 1 Dec 2026 12:07:54 +0100
+X-Gm-Features: Aa3M54rh_LP3bQ7v8d3l2W2bC5u4yOVEnNxzzzBqyNS1M-_hSyIFYPXmA6sBaJM
+Message-ID: <CAP4=nvRWBc+YfzEPDYAvcTkyRq5nLbNGfs1dkq0e=UfiDDdwFA@mail.gmail.com>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, 
+	Tobias Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, John Ogness <john.ogness@linutronix.de>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: fC0gNW8athUFCduISAPSXMn94JzxZOS0-WrPWRiD8a8_1796123286
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 5:29=E2=80=AFAM Song Liu <song@kernel.org> wrote:
+On Tue, Dec 1, 2026 at 6:06=E2=80=AFAM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
 >
-> -#define __always_inline                 inline __attribute__((__always_i=
-nline__))
-> +#define __always_inline                 inline __attribute__((__always_i=
-nline__)) notrace
+> On Mon, Nov 30, 2026 at 02:56 AM Gabriele Monaco <gmonaco@redhat.com> wro=
+te:
+> > Especially the events channel has the potential to flood other bpf_prin=
+tk
+> > readers, I'm not sure whether that's acceptable.
+> >
+> > We can apply filters for rv, but then any other user interested in bpf_=
+printk
+> > would need to filter rv out.
+>
+> Well, yes, but one filter drops them for all trace_pipe readers:
+>
+>   cd /sys/kernel/tracing/events/bpf_trace/bpf_trace_printk
+>   echo '!(bpf_string ~ "rv: *")' > filter
+>
+> trivial thing, so I really don't get the idea of introducing extra kfuncs
+> to behave like printk-s.
+>
 
-The LLMs point out that this would break, and yeah: this header is
-supposed to stand on its own (please see the comment at the top of the
-file), so if this would need to do something else (like moving
-`__always_inline` out of the file, like `__preserve_most` which also
-uses `notrace`).
+ftrace filters are instance-local, non-global instances are unaffected by t=
+hat:
 
-Thanks!
+    [root@cs9 tracing]# echo 'pid > 1000' > events/sched/sched_wakeup/filte=
+r
+    [root@cs9 tracing]# echo 1 > events/sched/sched_wakeup/enable;
+sleep 5; echo 0 > events/sched/sched_wakeup/enable; head -n20 trace
+                htop-54386   [000] d.L.4.. 358269.229286:
+sched_wakeup: comm=3Dkworker/u16:2 pid=3D54396 prio=3D120 target_cpu=3D000
+    kworker/u16:2-54396   [000] d...311 358269.229291: sched_wakeup:
+comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
+                htop-54386   [000] d.L.4.. 358269.229304:
+sched_wakeup: comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
+                htop-54386   [000] d.L.4.. 358269.229340:
+sched_wakeup: comm=3Dkworker/u16:2 pid=3D54396 prio=3D120 target_cpu=3D000
+    kworker/u16:2-54396   [000] d...311 358269.229341: sched_wakeup:
+comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
+                htop-54386   [000] d.L.4.. 358269.229344:
+sched_wakeup: comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
+    [root@cs9 tracing]# mkdir instances/new
+    [root@cs9 tracing]# echo 1 >
+instances/new/events/sched/sched_wakeup/enable; sleep 5; echo 0 >
+instances/new/events/sched/sched_wakeup/enable; head -n20
+instances/new/trace
+   ...
+                bash-54314   [000] dn.h6.. 358299.447640:
+sched_wakeup: comm=3Dirq_work/0 pid=3D24 prio=3D98 target_cpu=3D000
+        irq_work/0-24      [000] d...311 358299.447646: sched_wakeup:
+comm=3Dtuned pid=3D1447 prio=3D120 target_cpu=3D000
+                sudo-54311   [000] d.L.4.. 358299.447699:
+sched_wakeup: comm=3Dkworker/u16:0 pid=3D54147 prio=3D120 target_cpu=3D000
+    kworker/u16:0-54147   [000] d...311 358299.447700: sched_wakeup:
+comm=3Dsshd-session pid=3D5726 prio=3D120 target_cpu=3D000
+            sleep-54433   [000] dn.h3.. 358299.447932: sched_wakeup:
+comm=3Dirq/54-virtio1- pid=3D474 prio=3D49 target_cpu=3D000
+            sleep-54433   [000] dn.h6.. 358299.448000: sched_wakeup:
+comm=3Dirq_work/0 pid=3D24 prio=3D98 target_cpu=3D000
 
-Cheers,
-Miguel
+So this works only for trace_pipe readers on the same instance; if we
+want to filter bpf_trace_printk globally, rv has to set the filter in
+all instances, including watching newly created ones during the
+monitoring, as instances do not inherit filters from the global
+instance. I don't think that would be practically feasible: it would
+be racy, and the user of the instance might want its own
+bpf_trace_printk filter, conflicting with the one needed to filter out
+rv.
+
+> [cut]
+
+
+Tomas
