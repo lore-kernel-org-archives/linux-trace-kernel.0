@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156610;
-	b=qVtSfmRWlktl28P56lClZAK6v9Av59di5ZdSNZpanupcxXskzEmQmTbVi1LOQ7ZDVews
-	 P+BV7KJCQa87NxvpsmONPZ+lqqiMQaIjaZEml+szyAtWV0lx/mI4sxVUD1iAQitIOqxwA
-	 dC89di3xw9ZR8lmavUZoEQvLUBBAZw8RM0rRO91OLd5W9hMtLk8Y+NCD+jkhSUI3WGALM
-	 YLvZolAy6P8AC3TWoTk8TAz6HDpkeHHnVAqnZ9idW7Sj62H9KnlFcUhFL/FGilmlGKlds
-	 faqsGtDTPK4UJzeCixEyOhkjowidaeqrM4j6bn3BfaRulCH+AC9shezsrndyXDYisgg==
+	t=1796157067;
+	b=bV2MpmmdxOScZzgjSEIiAEYPtUWaV/sk9deEQRKv/afsJxe0dZ+99KZetvuiGzZvXna/
+	 96INJRi+C0jyiR41i9sqnqy6bKAvLsh62ImEhT0F73RqL5FpOBLSrLHw9LvHkfhtrURBK
+	 Vprw83DTLV4YCed04z+TJ3p/HoWYCh5wc/gzk8O8CDNim3aBnzjDk4ljFXtELlYmgSor1
+	 t9jJz3YcQlo1rVyRtEcYpkOylvlCB6E0S68l8pSAgf89wcqtFbgaXXFCvULRvvKT2rSf6
+	 GAalNbfXAAYHg5/CGYyynQG4Un+3JrUbcKgiud3w8btBaIGX/vrQRMvRf5fb2Z5ha2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156610;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=d4QZVGq/rLefejoYIpAAtH72I6QoIq75WQPN+NnQnk0=;
-	b=TwK2AG2/e+xkD/INguqGX2maxGm54L0eRpH3fedarrx9p/PSOM9eB+OgjdsDtiPpyTWs
-	 CRWHG7w2sLYRxG3c0JLtEtJf6GUKL3Pqy4aUaWtPcEUGA7LcbaHY5vWT0NtyDlT3LIzb3
-	 2AHZqegJ9GBk/Mmkm8HVppaOfN36h0TuWFYFnui9fML9LuP2nBQUwUGk/h0KkXudWWyt6
-	 IMszHtIjQs0so+roCy0TV6EqJpTG0dOsTMRrH+cx/l9bHG5eR+yPkPXD4YdHEbGsYjPPL
-	 etJZEHBxADLv4g3rOL/zeb4HSi2NJOXmV/5+vefapxbHgj2t6mWcjg/vKUe6WnucaVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157067;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=60mspwL0xluomcwGcBRdO1MT8PK3+QtT6g0vBtTGEGE=;
+	b=bubwDZI5VMTt9MpZuAy8zM3F++ferIV+9CR3SGP8t1WxeFWoVZyfprCxwlb1dbWAhAGL
+	 ZCSIcHr2j13XKs4FasqnCUJjsBax3hvwA7XO1mVdVcj2z06bmPfvFXLAL8j3aUrqgSetV
+	 p6487kEDgcdFJ0z0HJubFVzs/Tb/rmZLHgOCQM5VBGWuQN2EyLeifHr2dOQBXpuTJCIG8
+	 AM3PbdGr/KPI52A2E2QjQf188zvYg8AB4keJbjucXjAnZbiTycJIhAaCQlfmJ8bjYT4nz
+	 atG3AFQJAOh4gNuCVIskpJveWuF4kZp5vX/xn3hSsbi9fKoJwgMRSj6+7pEd+34KIMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQMA0sv9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xHshdCha;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B4F606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9007F606A31A;
+	Tue,  1 Dec 2026 20:31:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9007F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQMA0sv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCD71F00893;
-	Tue,  1 Dec 2026 20:23:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156609;
-	bh=d4QZVGq/rLefejoYIpAAtH72I6QoIq75WQPN+NnQnk0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=iQMA0sv9+eoS0W38AFHlQPOyJKSiA3s6L6fJMCFKTl+gze0GsUDrojjBf9C/tjaex
-	 yhttNRsV18+ddxezQHMGyRQbuNtFaqElyEq036LXPgBI92jnVa8nCXJWW2bbBAmaGO
-	 vNVI0gTyOKCM8B0Q92+X0U3vhyAm50XFZoPM64Bj5NLemDyoy+b0LmMPmJPhOI4Tsn
-	 2ufUTI2RAL3ltTXyUKRJatIaG1zH4X7dNme0BZ6NipQLRJCB9aC4AFUIMC/DPx75T9
-	 IoR2nOe4CBQNeemEGX4sUA2DXx29dVwdRNE1dWcyVqfdTnqicny1jb2aDAFwnBSJV8
-	 AaYY5VG+bF0ZQ==
-Message-ID: <sashiko-outbox-244183@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tracing: Free all event filters after RCU
- synchronization
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steven Rostedt" <rostedt@goodmis.org>, "Linux Trace Kernel" <linux-trace-kernel@vger.kernel.org>
-In-Reply-To: <20261201151540.797d15a0@gandalf.local.home>
-References: <20261201151540.797d15a0@gandalf.local.home>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 20:23:29 +0000
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xHshdCha
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id DF30041041;
+	Tue,  1 Dec 2026 20:30:57 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id C62D820027;
+	Tue,  1 Dec 2026 20:30:55 +0000 (UTC)
+Date: Tue, 1 Dec 2026 15:30:54 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, kernel-team@android.com,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 00/21] tracing/remotes: Add printk, dump_on_panic and
+ boot parameters
+Message-ID: <20261201153054.0d4089ff@gandalf.local.home>
+In-Reply-To: <aw2VWByW1hJel7MC@google.com>
+References: <20261124152845.2233401-1-vdonnefort@google.com>
+	<20261125160106.01c468e2@gandalf.local.home>
+	<awiSEPZdfQog3o-k@google.com>
+	<aw2VWByW1hJel7MC@google.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,147 +63,35 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 556gr1rai16dq8ma94i43iwgf54o6tc1
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: C62D820027
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+2FoqJqBE+071MQxhdCc3OUcbHiHIP5VQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=60mspwL0xluomcwGcBRdO1MT8PK3+QtT6g0vBtTGEGE=; b=xHshdChaBL+Nj6P64yBjnNDdx4Nc9ZI7ptINAouPVp6TAUWZyHhFaZtJIpQ8b6R58gxNa0vG4K51BNvJfZDIkkcFb45XtBIq7wEWyXP9qRutOJjR06+B/vadNQJOb73Uuhyhrip24+3k+BZaYEZq1YRzzExMqDYjsWR7nK0ic1I=
+X-HE-Tag: 1796157055-289809
+X-HE-Meta: U2FsdGVkX1+55J6PF+6eMH32FW91NsUDKBGCD0AA0XUAt6psfH/zKOnteYktuRxpOcal1ls/fr4M3w7zV0JFYlQxWkAYH2vSoeNCjhdSfWnbb3g9xWR0mqs7FO2qIhF7d/8teAX9UAQLSdzEWQXwP6oZ0Dq+yAKw3cSyrt2ArOWkTyyOlmkQbPRUiHdE4xc/WIGE+UBasJGtUVvbsAsZneD4Yk+pgpU8ac4SkD+J8G+aLHEIScibt4eU4rOxFpQY3qU92q/F4wVI9YRxoZafWGvEv3KItlUX/JfJWlFvfL9HdVJBCtKha1txbfEE2s96l0B2Mc5/hRTz4rV6+vIwp0Smf72s12t8tfNM48L4klzEB0R0V8dIbA==
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] tracing: uninitialized filter_list freed in
-  process_system_preds()
-- [Low] tracing: unused helper __free_subsystem_filter() after cleanup
---
+On Mon, 30 Nov 2026 15:25:12 +0000
+Vincent Donnefort <vdonnefort@google.com> wrote:
 
-commit 518c7fa50c8e4292c7d8d3a95b21ff8e8a148b9f
-Author: Steven Rostedt <rostedt@goodmis.org>
+> I have sent the fixes separately [1]
+> 
+> [1] lore.kernel.org/all/20261130152335.2304881-1-vdonnefort@google.com/
 
-tracing: Free all event filters after RCU synchronization
+Thanks, but after looking at the entire series, I changed my mind ;-)
 
-This commit embeds the list_head, rcu_head, and rcu_work fields directly
-in struct event_filter so that all filter freeing paths, including
-free_event_filter() and ftrace_profile_free_filter(), defer freeing until
-after RCU synchronization without allocating temporary list nodes.
+The series looks fine to me. I think this should be your first test of
+putting together a pull request.
 
-Link: https://lore.kernel.org/linux-trace-kernel/20261126132830.14992-1-ate=
-nart@kernel.org/
+I have a few patches in my ring-buffer queue that I'm going to start
+running my tests on, and when they finish, I'll push it to the
+ring-buffer/for-next branch. Then you can base this series off of that for
+your own pull request.
 
-> diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_even=
-ts_filter.c
-> index 588215f7252ff..a5b527c8a8a08 100644
-> --- a/kernel/trace/trace_events_filter.c
-> +++ b/kernel/trace/trace_events_filter.c
-[ ... ]
-> @@ -1393,45 +1388,31 @@ static void filter_free_subsystem_preds(struct tr=
-ace_subsystem_dir *dir,
->  	}
->  }
-> =20
-> -struct filter_list {
-> -	struct list_head	list;
-> -	struct event_filter	*filter;
-> -};
-> -
-> -struct filter_head {
-> -	struct list_head	list;
-> -	union {
-> -		struct rcu_head		rcu;
-> -		struct rcu_work		rwork;
-> -	};
-> -};
-> -
-> -static void free_filter_list(struct filter_head *filter_list)
-> +static void free_filter_list(struct event_filter *filter_list)
->  {
-> -	struct filter_list *filter_item, *tmp;
-> +	struct event_filter *filter_item, *tmp;
-> =20
->  	list_for_each_entry_safe(filter_item, tmp, &filter_list->list, list) {
-> -		__free_filter(filter_item->filter);
->  		list_del(&filter_item->list);
-> -		kfree(filter_item);
-> +		__free_filter(filter_item);
->  	}
-> -	kfree(filter_list);
-> +	__free_filter(filter_list);
->  }
-[ ... ]
-> @@ -1495,47 +1464,33 @@ static void filter_free_subsystem_filters(struct =
-trace_subsystem_dir *dir,
-[ ... ]
-> -	list_for_each_entry(file, &tr->events, list) {
-> -		if (file->system !=3D dir || !file->filter)
-> -			continue;
-> -		__free_subsystem_filter(file);
-> +		event_clear_filter(file);
->  	}
-> -	__free_filter(filter);
-> +
-> +	delay_free_filter(filter_list);
->  }
+Thanks,
 
-[Severity: Low]
-Removing the fallback path in filter_free_subsystem_filters() leaves
-__free_subsystem_filter() unused.  Should it be removed as well?
-
-> @@ -2377,9 +2332,9 @@ static int process_system_preds(struct trace_subsys=
-tem_dir *dir,
->  				char *filter_string)
->  {
->  	struct trace_event_file *file;
-> -	struct filter_list *filter_item;
->  	struct event_filter *filter =3D NULL;
-> -	struct filter_head *filter_list;
-> +	struct event_filter *filter_list;
-> +	struct event_filter *efilter;
->  	bool fail =3D true;
->  	int ret =3D -ENOMEM;
->  	int err;
-> @@ -2413,18 +2368,16 @@ static int process_system_preds(struct trace_subs=
-ystem_dir *dir,
->  			fail =3D false;
->  		}
-> =20
-> -		filter_item =3D kzalloc_obj(*filter_item);
-> -		if (!filter_item)
-> -			goto fail_mem;
-> -
-> -		list_add_tail(&filter_item->list, &filter_list->list);
->  		/*
->  		 * Regardless of if this returned an error, we still
->  		 * replace the filter for the call.
->  		 */
-> -		filter_item->filter =3D event_filter(file);
-> +		efilter =3D event_filter(file);
->  		event_set_filter(file, filter);
->  		filter =3D NULL;
-> +
-> +		if (efilter)
-> +			list_add_tail(&efilter->list, &filter_list->list);
->  	}
-
-[Severity: High]
-Does free_filter_list() pass uninitialized filter_list->prog and
-filter_list->filter_string pointers to free_prog() and kfree()?
-
-process_system_preds() still allocates a dummy filter_list with
-kmalloc_obj() and only initializes filter_list->list:
-
-kernel/trace/trace_events_filter.c:process_system_preds() {
-	...
-	filter_list =3D kmalloc_obj(*filter_list);
-	if (!filter_list)
-		return -ENOMEM;
-
-	INIT_LIST_HEAD(&filter_list->list);
-	...
-}
-
-Because free_filter_list() now calls __free_filter(filter_list) on the
-list head itself instead of kfree(filter_list), writing a subsystem filter
-causes __free_filter() to dereference and free uninitialized heap memory
-from filter_list->prog and filter_list->filter_string.
-
-Could process_system_preds() initialize filter_list to NULL and use the
-first non-NULL efilter as the list head, matching
-filter_free_subsystem_filters()?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201151540.797d=
-15a0@gandalf.local.home?part=3D1
+-- Steve
