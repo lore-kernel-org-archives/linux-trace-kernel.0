@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.241
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135515;
-	b=2UdnH7TuW/uOyX8jRsTZx+5CwROC7Y2WktmxN4odvuN8ZO7ju21C626KKqPTB8VD6xeP
-	 NRMYcYXlKCrKKV9Zwunzn4MbWnS8VOmcziPBXG39EOwHW3AxcrizrzVu26X/KuU4f0Yy3
-	 6ipUBBdwxQdceuQdEG2iebiqUxaSZkS9SaaMnHzRehMq0zfzZKMAhT/HODHWcY/XxEel0
-	 AH4cgn96VZqOIlBxrwphG3m/FZYqHpi55S4ZOIu2v4DDwqfDNM1knrzT6J+B86RUjWod0
-	 7lA/Q7L/bj2H3H5y9rhUNRNMHWc6tmnY629HeWKPcRtqvD//KsaAlxumPe3HBncKO+w==
+	t=1796135609;
+	b=SAIzJ7T5wqhH4p5he6x5iSjM9tUs8TQ2zt/mxhK5sOE+Cw/HiY/1Jl2qkzEhyEwn3xkh
+	 r7POn6YD+T7PtMQvOjKEchiLYWCMRhAR91WgwnWJnoKc33CU+wb7pJuCVBvuzPpPKJoGC
+	 ykE6DWvIGemS6WqYvfL0hGxFdfxtOIHJyrXYpggBKf9IhtTwyyWIC8y6MATXst3EcZMQe
+	 L4eIEDYvx3Cflei1PvbA6UIgxshLTkt91uOvGiqW8s7/qHVosYB4YtMLDpV5omzgItUBo
+	 3w9vFyc90ZCjlS2Ns/48s8osuLL139O6GzB8qCxKr6qY4sIq1jYK6tXYJPzEZBfs50Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135515;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Rt94aRHarsw258oxIVP1CIi6SkCGoSoVI4pdG8mj5xo=;
-	b=gLJfXULU13xxGq1Mo7DvDkGxyrUIeLwrV8IiMlUrgxFMJEpVluFlL3jrHnOwiF2Z3Tyo
-	 Im5NCCOhQYIsfILZ0LkVAQLWtCxAgllRYykQL8kWNrjp6b28rcBaetwLtcZl4NwsvScDK
-	 ozqO9zLVVbKZLYMuWLFkgUcPWfV6yxK+LPucYroV1ScKTvqEmDBib6nWzCDtf4ZB1oc5i
-	 dOPZ/puEE0jImEdvsOr6eYgkIYa5xeVPgcvI2CXOJu2tDojYe+Q/Nt277Tt0GMTIF+1QD
-	 07UQgJV/JxuMGZZI3Ju9DN0ChwNjckHfVIYMcm5RG5HRJz+RvY3EAZPf3MhzX5xf5VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135609;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
+	bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=;
+	b=r+ODgL8ew8Qw95DzZ3gxoXXxRgte2au6HumOSzO+ZpaNnGysPyP2HyckuEeIYEe5RIsp
+	 McjU8L8IfLEdMcbXOrSBwWb2mIiDH/htdLSUAkP8EdVDZrPM6qLll8Hb1E9fwov6/LBQs
+	 EyFGYU0pddriNbynQPuKIHp7P7ZnA/FPGY+RiyUmh0EpG3MoQ+H4IYBUjoT2pvNaLYeJw
+	 lFJNYOjCXo2E8Ql3iEEXdAHI+bv4V/jwNOvtOFR6CsHRWo4Gi2DSUSYYym4JLAVn824s7
+	 YEYxDrVjAyayo28BpD49mUSjpOS2FFdpSY8FFlRAMDgcEcJDCjOZBqm6K1s2CXdzHCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUUrtXSi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx;
+	arc=none smtp.remote-ip=57.103.88.241
+Received: from outbound.ci.icloud.com (ci-2002k-snip4-11.eps.apple.com [57.103.88.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301B1606A31A;
-	Tue,  1 Dec 2026 14:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7135A606A320
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7135A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUUrtXSi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98191F00893;
-	Tue,  1 Dec 2026 14:31:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135515;
-	bh=Rt94aRHarsw258oxIVP1CIi6SkCGoSoVI4pdG8mj5xo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lUUrtXSiVS5aqxtjS7wqZMuIcf81CeiVdeByYUNhb5z40nlCKfIM1ouCpsic2NKEx
-	 Ngqf/ylqnCtCFWOMS55OtPwzGroilKDSoFB0HiSTu9UZIrXwi03WxFhZAaoEUSC3ng
-	 vBV9X25WawqhhjyBQq26flbrqkoEGe+L/CLlFmtNC4jfe4OkIIeh1TTWl91vbp+vv6
-	 /7LaQmru4XWDwif66j0h2PuE1rEXSePR3Hxt+NjHdcbhyVsKdlFSLmgfJKc2NZ/B69
-	 ko3GRamoFXlsNS5j0Xo6N2I0II0AqQYNvZepKfS4U0Is0NXtYHETsxxo31IfjeT+h6
-	 obOFO6wjmrUDQ==
-Message-ID: <sashiko-outbox-243489@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v21 08/11] tracing/wprobe: Add set_wprobe and
- clear_wprobe event triggers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>
-Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261130020252.32126-9-mhiramat@kernel.org>
-References: <20261130020252.32126-1-mhiramat@kernel.org>
- <20261130020252.32126-9-mhiramat@kernel.org>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPS id 572EB1800324;
+	Tue, 01 Dec 2026 14:33:27 +0000 (UTC)
+X-ICL-RepId: 01a23206-5c26-74a9-aa79-838df0352f44
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796135608; x=1827671608; bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=bVhlx4Jx910onRJO5s2wKT9jKXsH4p+ViRPAK8Zocqa/y32Q17EL5cQG0iVmGRxKhGgtoxqVSNBQz8eAHdqRJ+dT5eF2j+FSVd0x4qE5/4YcUpLZd+zQ7nfYMH1iek3t0rVlg50U8cPNtvkOS9GIzPcbmq+qsHDsBG2KGH7oJhvpW8h2+1rqt2pQ1W80YqYCGeMFRM+1L7EtfNgPLmUgto1tjcvNbSUh5ZQ5rU4JEbBjJ3EXKF75AUPN2ZkvQNyrEpxkHu+/ZI7PFaqAKzuiT8olkTa/47QtDMyQjlLnT/Qzuqvv6BTThnH4iMLUCLmmP3C8Zkb14ufWSVp9kts2gg==
+Received: from smtpclient.apple (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPSA id D7D0E1800846;
+	Tue, 01 Dec 2026 14:33:26 +0000 (UTC)
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 14:31:54 +0000
+From: fiizemanperez02@icloud.com
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,155 +54,58 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0 (1.0)
+Date: Tue, 1 Dec 2026 08:33:14 -0600
+Subject: Re: [PATCH v21 06/11] selftests: tracing: Add a basic testcase for wprobe
+Message-Id: <AE8DF501-3E68-423A-98FB-D6A9E957E53F@icloud.com>
+Cc: alexander.shishkin@linux.intel.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, hpa@zytor.com, irogers@google.com,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mingo@kernel.org, peterz@infradead.org,
+ rostedt@goodmis.org, tglx@linutronix.de, wangjinchao600@gmail.com,
+ x86@kernel.org
+To: mhiramat@kernel.org
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-ORIG-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX/vhZPioWSsm/
+ 7XNYRnF5ODZyCsGXpSzFkK0DM0tKfo8fR/9OOEpGs/8fb+3zS06uTofI2svdfY6/Ui5o7ufDIUH
+ +/Ffsv9R7goMzca1vWp7HK0DsvqdEx0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX8FRPDjRxThW1
+ z0H52l0hypmOB+qFgKEp5plpWJgZdOhwlyIMbb95qrOr/RP73R58Ja6ZbJyLkpuKuvPvSjvNvcI
+ 9Hngai8AANnXuJy366FvCOu0AFAdjOZYxvdEF4gArTDZ8EqAmsECrczZefSgwY8uHAamUqnZ5Vo
+ 9dbekD5YM1grYX/Pcm7fHJA63mvAgetAl3UFE+lWV5SgMfXg0WKtHPPlNo/Ep0w9PCKFG+GFzT9
+ Fg2p2IjiRdgHrnbFtIpEVOZ3OIQH8dOaocxxxzKUxdIWcz5A9/b7fyWASiCKqk1yTqCJdxkB078
+ Sivf1ITD7Z41IipO+6zIJbsjtNknHeY0tryPOREAP3DFhap1uHmrmnBSgZrI/s=
+X-Proofpoint-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
+X-Authority-Info-Out: v=2.4 cv=PsgG/AM3 c=1 sm=1 tr=0 ts=6b0edab7
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=HxOO8S7qDNDRVQTpMkN7:22 a=6uOZW5gG_GFTgJ11RZm6:22 a=-vFg26Cn2G0S7XMoHJcA:9
+ a=QEXdDO2ut3YA:10
+X-JNJ: AAAAAAABKLxalMzbhN/siCaxB8iFu3FmymKGUdS9NZuRq7InaMdhbCyMYdUiDYa9DQMfN9
+ xPkPKYUGFbTFFKL1nI2Uun8mRM+/IlKOYZmeBeaqjfo8AGoaAbnE0xni/tgSnRW/E2la7P
+ u2u2EzQDOHTbsG3TW5aT2GyiHmbLMmrSdNeWOysliOXyPRGVI54jEDjXqWNmMDO1q7+3yW
+ 2ULTCkP05Kwg7wD/VxGiydGrQE49DnIOqARlO8vleWbW0XbeNc3bDptPkyd5G3qUwnibcj
+ XsoAh9CDEFNLMWjJdj0UPIq6iilX35w1wGME2v02C5t2jrkEZ4Uei/mpeTGVTlyZGnR0V+
+ DzxVZMguOwXp89PMDfBLAxAdDF53L1N92V2JcRAILrwfLhRSXmvK36gXGY0q3nEj5IPqa4
+ 0gc7JSzZ6/gi20l+cfPj3JeC81G7zx1BvtodstGfQ9sKaavYha5WAiDJBxXqoQU8z7CZAy
+ JS0HV5M49ljqPwzkONFXmXnFthgXDJHu/r72hV65fuMqTHIU+9msRI1acOngul/wMH1muf
+ DsuUuifGEhIkU6Y4cSdck1Y+HBbQ7AufHerlCRpnLexTOdRbJwpxZr3plZSoLaDau3G+/Q
+ YXSe9Yo0XIzljAIf61jG9fBbDvrRBOzo/5w7bihvKck4mkXyc5+Ky1CowXF/Ib1YP4HPx3
+ Dz1FxOZqKbYbXeBumc9umi298AMzRWv3W1+hJg0Lw2pcMSKnaWCyZ6AMK1DDVRDVchJlIz
+ jUiQu2CL6v2Lu7DuMW5e65ypzbkFcPruR64hp74L/WxNXwX3nNUv79TvMZ9mQ4fnE7sfI3
+ +mnYxM9kLIc+rnf0m2YjMcizztYrsutqMrNM3apGgwToBrS7ex8bYpDzw/wzDh3S83DIku
+ 30RuvBajAY5jMiU8u1RFToROmUp+2sx5kPnt0qDSmcCuztvE/ZEIGDZSflqS+Rh0TyedY1
+ dZ3g4ckrP+8xysVwkktJ8zlDHRKZiddOVxABZCqhB2mVnHLj+2uNPIhyo8nNjiXIgICWFX
+ jbGNmQzywNQLyDr7C4H/T1EUavoOZo2vjco9u8Kb8mOq3Zv67+XhNH6D8XKHb39xg8B88p
+ ISm4WcG8yATcV8I0YAzwlywRWRu7H++vbFETY3leK4AKD1+rOk2OY3YgMd38ryHXSK0Sa5
+ XL6Vm/AF+L4a083wHo9QdHklqE19gNJFqK0q8n2X3uDKHY1F7ogSuqZnqNbBXdXkBGlSAN
+ JEOf0MaSF8K9Mf+o9zhDI3gOO4o0ju9VtYiZDiH+5fzP4qMtUxpyIPWlkqZdzZCUzJK5r2
+ HaEKs2NNlYkt8SsR32tJcEuvxWLAzcpfA6LbcAaFPEmxDaO291VI8Az+Qsz4tsRB+86PUT
+ QV79GeUzK/LndkZBQMdeQJdKtOK2w5MSxH6LnJwsDekszlKJ7u3ieUP2H8q8cmkCfy+pFI
+ BEvFcW3D1SuSiFjIjYpNgRkkETp9WL
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] tracing/wprobe: active wprobe not disabled in
-  wprobe_trigger_free()
-- [Medium] tracing/wprobe: missing trigger_ref check in
-  enable_trace_wprobe()
---
-
-commit b34209141a2f57610f24f8dfae5fab61ea9cb031
-Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
-tracing/wprobe: Add set_wprobe and clear_wprobe event triggers
-
-This commit adds set_wprobe and clear_wprobe event triggers to dynamically
-attach and detach hardware watchpoint address monitoring based on event
-field values.
-
-Link: https://lore.kernel.org/all/59637b96946653393a7ad3c7de094094796b39c2.=
-1785067572.git.wangjinchao600@gmail.com/
-
-> diff --git a/kernel/trace/trace_wprobe.c b/kernel/trace/trace_wprobe.c
-> index 90073c9471e94..0d40082462a2d 100644
-> --- a/kernel/trace/trace_wprobe.c
-> +++ b/kernel/trace/trace_wprobe.c
-
-[ ... ]
-
-> @@ -826,9 +1015,717 @@ static int trace_wprobe_show(struct seq_file *m, s=
-truct dyn_event *ev)
-
-[ ... ]
-
-> +static void wprobe_trigger_free(struct event_trigger_data *data)
-> +{
-> +	struct wprobe_trigger_data *wprobe_data =3D data->private_data;
-> +	struct trace_wprobe *tw =3D wprobe_data->tw;
-> +
-> +	if (WARN_ON_ONCE(data->ref <=3D 0))
-> +		return;
-> +
-> +	data->ref--;
-> +	if (!data->ref) {
-> +		tw->trigger_ref--;
-> +		if (tw->trigger_ref > 0) {
-> +			/*
-> +			 * Other triggers remain attached to this wprobe, so
-> +			 * tw->bp_event and the event reference stay alive.
-> +			 * Batch-free trigger data asynchronously via
-> +			 * trigger_kthread; free_private_wprobe_trigger_data()
-> +			 * does not touch tw or file.
-> +			 */
-> +			trace_event_enable_disable(wprobe_data->file, 0, 1);
-> +			trigger_data_free(data);
-> +			return;
-> +		}
-> +
-> +		/*
-> +		 * Last trigger on this wprobe: synchronize once so all
-> +		 * in-flight wprobe_trigger() callbacks exit before tearing
-> +		 * down tw->bp_event and releasing the dynamic event ref.
-> +		 */
-> +		tw->trigger_file =3D NULL;
-> +		if (rcu_access_pointer(data->filter) && data->cmd_ops->set_filter)
-> +			data->cmd_ops->set_filter(NULL, data, NULL);
-> +		else if (system_state !=3D SYSTEM_BOOTING)
-> +			tracepoint_synchronize_unregister();
-> +
-> +		/* Remove the SOFT_MODE flag */
-> +		trace_event_enable_disable(wprobe_data->file, 0, 1);
-> +		trace_event_put_ref(trace_probe_event_call(&tw->tp));
-> +		free_wprobe_trigger_data(wprobe_data);
-> +		kfree(data);
-> +	}
-> +}
-
-[Severity: High]
-Does removing the last trigger after a set_wprobe trigger has fired leave
-tw->bp_event armed and the wprobe event enabled?
-
-When set_wprobe fires, wprobe_trigger() clears
-EVENT_FILE_FL_SOFT_DISABLED_BIT on wprobe_data->file->flags.  If the last
-trigger is removed while the watchpoint is still set,
-trace_event_enable_disable(wprobe_data->file, 0, 1) decrements
-file->sm_ref to 0, but __ftrace_event_enable_disable() only unregisters
-the event when EVENT_FILE_FL_SOFT_DISABLED is set:
-
-kernel/trace/trace_events.c:__ftrace_event_enable_disable() {
-    ...
-		if (soft_disable) {
-			if (atomic_dec_return(&file->sm_ref) > 0)
-				break;
-			disable =3D file->flags & EVENT_FILE_FL_SOFT_DISABLED;
-			soft_mode =3D false;
-    ...
-		if (disable && (file->flags & EVENT_FILE_FL_ENABLED)) {
-    ...
-}
-
-As a result, disable_trace_wprobe() and __unregister_trace_wprobe() are
-skipped, leaving tw->bp_event active in CPU debug registers on the captured
-address and leaving the wprobe event hard-enabled (so deleting the wprobe
-or attaching new triggers fails with -EBUSY).  Setting
-EVENT_FILE_FL_SOFT_DISABLED_BIT on wprobe_data->file->flags in the final
-tw->trigger_ref =3D=3D 0 teardown path before trace_event_enable_disable()
-would ensure the wprobe is unregistered.
-
-> +
-> +static int wprobe_trigger_cmd_parse(struct event_command *cmd_ops,
-> +				    struct trace_event_file *file,
-> +				    char *glob, char *cmd,
-> +				    char *param_and_filter)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * Reject attaching triggers to a manually enabled wprobe, or
-> +	 * sharing one wprobe across different trace instances.
-> +	 */
-> +	if (!remove) {
-> +		if (tw->trigger_ref) {
-> +			if (tw->trigger_file !=3D wprobe_file) {
-> +				wprobe_trigger_log_err(file, orig_cmd,
-> +						       event_str - glob,
-> +						       WPROBE_BUSY);
-> +				return -EBUSY;
-> +			}
-> +		} else if (trace_probe_is_enabled(&tw->tp)) {
-> +			wprobe_trigger_log_err(file, orig_cmd,
-> +					       event_str - glob, WPROBE_BUSY);
-> +			return -EBUSY;
-> +		}
-> +	}
-
-[Severity: Medium]
-Can a wprobe already managed by triggers in one trace instance still be
-enabled from another trace instance?
-
-wprobe_trigger_cmd_parse() checks tw->trigger_ref and
-trace_probe_is_enabled() when attaching a trigger, but
-enable_trace_wprobe() does not check tw->trigger_ref.  If a user attaches a
-trigger in instance A and then enables the same wprobe in instance B,
-enable_trace_wprobe() links instance B's trace_event_file onto tw->tp.
-When the triggers in instance A are later removed,
-disable_trace_wprobe() sees !trace_probe_has_single_file(tp) and skips
-__unregister_trace_wprobe(), leaving tw->addr at the trigger-modified
-address instead of restoring tw->orig_addr.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130020252.3212=
-6-1-mhiramat@kernel.org?part=3D8
+Gobierno de M=C3=A9xico AULA=20
+Enviado desde mi iPhone=
