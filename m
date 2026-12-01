@@ -1,123 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139743;
-	b=BQGnTITefd02o0uvFA6bkS4o2UwTe17v5KBFRrrtthvCK1C8FcVmVIb47LxVcR+hfjcR
-	 26BNaiv+jmLst+JLQhriuhIfvA4y2yUlvEkpanh+9dwTEGWiOZe+NZatIqiaNxxiqEwEi
-	 XenmSAO7Q31/9OkcmVK/RYP7KTt4n4juR4DHqQRNjg4NEi5gIIeSk5BNVPYv0cjg2FiyM
-	 BoLmNcA05aj8aftTZQEpZ0eSsYLoEh5Eo02l5dEEQYAo6gVGM2eMnV0hJXW362WZ1WIrg
-	 O3NRbnvzTDUUGfgSCEmaH75Ofx4IAstIIhLvi3FXuFtcxUqMOytAd0BaC/Py8r8El1A==
+	t=1796139997;
+	b=eaVNLA+GYZZNKtaJbmkMvSLVy+D/crp2s0HT9F6UXiqTz7woFnFHossg4ufb3wfQEZEL
+	 LPdxS6XpjyX2F1SdrAEXsh3S66l5vGq5+DUM6w4GuHBGMNLtkw87S1LrsGRRg4OpMDFMU
+	 giMQYQZ7D7H+enwwNZk6axOfnnFirhxp3tcD9eSOVKSrfZlDBodb4b0tgT2Th+8Uynxlr
+	 LPcWj9K+rYpQ4oX5fVg0H58hiYzkHNiqzYVx2RqVS7ttaYBH7L4AH+bK4hn1PqhQjkavH
+	 eR9UxtEWnZY0vRx8vplCXKYeA+6MmDoGkN3pYjaeozC+b1S224AffokvC+aiYihi/Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139743;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SHzXKZT9gFcAVYxFAXbZbfU0BpgwM2tTznTQDpJkWFU=;
-	b=TviFf31AEnTivptzW9oghr9B7c3FLx0d5fxx6EoKyFEqj0DWfllprq02sIR5e2s8UxNw
-	 K5SRccdOwEAYgzsqi1xVb6a9nzqLlYJspsSx5JZNlx0oufeRm9v2cLfbJpihQ8X0J/U4t
-	 VDf9EVwMzzKrn8S2tdpnS+1Wx8iqqnXbFEQ65v64ATdrv8wIlhMLCSJdz+V1F2vqdOxFc
-	 kdeGV7e+5Og5ahoWdZGLlxR7umnVvwLcbtJqYEkmQitidnMhjjtZE7e0oRRaTYT01lDn8
-	 8QcD90TbQ/YgBzqNF3DvckNSOYPlUlKAtxUeT2RyS1KFLPFyelCJ26IrQ8LhSJCX59w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139997;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+zfSK+droCabkqRveqBQU2VsTq0e5yU2/Dp6WzUHcHI=;
+	b=kCOg6ZdC3ZTOyj0htl9yFz0yqDylTIOXV7IcuSJm35Hig8WcPj/ttZScgBfH4KXzV2ak
+	 qpATazWsP1wbZl9MiIE5A9qkP3ignWmZz306K/fzaFRPZ6pauUx7LFicLfIpQfyjByFtj
+	 kOjgKwwwjoP3zoI2RdlXTCyI/bSA8sDB2R8smwGeUM+sKzWGH50Ek1qbH24E6bfD474NX
+	 R63UcriKh3R5maGJYrDP38hWcwCTPJDTc67BTNzOa25FCAs8+SdYUXc6bJdfdGgXm/EiC
+	 VulcegY5sfAkMLkm6NVKO87v47HEbBu63hbyky8ty3/Ny41FBeOSAeqb8yRKp1ghrvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="F/1/VOFy";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyB48wp1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C01606A32A
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C01606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099B6606A322;
+	Tue,  1 Dec 2026 15:46:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F/1/VOFy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796139741;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=SHzXKZT9gFcAVYxFAXbZbfU0BpgwM2tTznTQDpJkWFU=;
-	b=F/1/VOFyxbtkjWQLuv4V8CpZXcQ4QzMrvZLhwL00KfxduHa6IQYl7O9mb9DApxvlRYzF1o
-	AEoRfLYiH9vkLM9iCO+VA8lCeSwRdw5QnmjmqlqH8nOVBdBepEkDULim6lC/JG+Ue2AA5L
-	PNyZek3pT6pvuE3U41I0VUL4+Q9dK/E=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-493-K2PVz_HBNlCeS9oFHqqQ-w-1; Tue, 1 Dec 2026 15:42:19 +0000
-X-MC-Unique: K2PVz_HBNlCeS9oFHqqQ-w-1
-X-Mimecast-MFC-AGG-ID: K2PVz_HBNlCeS9oFHqqQ-w_1796139738
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a7c864000eso6973749f8f.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:42:19 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139738; x=1796744538;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SHzXKZT9gFcAVYxFAXbZbfU0BpgwM2tTznTQDpJkWFU=;
-        b=CIe0Ra6BmfmlVTHcp9rMwn5UTVoSMQ4WzBbf8aPOU7ptw83pUJje3dMmcVpZTK+DYR
-         K3/jjvcpSX0RZw29SxFBbpXDK/094wNi3lM6/RzOSgtByYzTkNlB55KIAR6lQ1yzJcgB
-         O/hG4UIk+mJzTgUKip6zWbd2G5X9DrfyK59jxAKlrVlT7CW+d/MeJy+ZesJ2RPpTExhH
-         N5fWucwNyJdWF221wYks7NVDEODy7OFVTc6fsEFBZpXR8fiav0G6xMtR18bDBe32sTYS
-         QVyMtkmcuTi4BnKnZmmz39eouL7sPm5+HoQo4t+SxqFMAITpJmysXfl31Xfm0yI4J8Qw
-         wXOg==
-X-Forwarded-Encrypted: i=1; AL+hErEXMmgGCmH2HmkyEimimWaQFOUntNRMw8oGBZXV+HuI5ydZKuCfTk+VcGNz8XM6OYJMd5GGFYSAtASvpALGeilYygw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9nQBNDxCkTqoCzSuETsGyndcbehO+H/YMWL61jbMCBk5rqLuhU
-	U51HqfVtReaHm2C6w/Xb+yDS+GEYzgb5ktvsITdAcjQnwiGfaFxWAM907qlM923nuWXt+3uX2/U
-	peQh+iEUfrCbIFRZ+SUEd23+V8dIsmtSlQP/taYH2eKeNwldXfrT1P/LKHOTDclgv32rBPQGUOg
-	==
-X-Gm-Gg: AZFdTZfVX5eEo19LZdrMq4OnWQ10H8JLsOs3LWw4YCeJqifCoHf2y730x0tx1s5EcMm
-	m2rUcyIsW9Mh5VZcNiS7ri8EGMtWU5UPSnVy4kCW7rt+J3Ua6iVeQoHEESQ90GZ4J6ljlCnt+Pn
-	dfCXeTpN0N+PFfvjR7/x8JGU6op9WY32ZfQOSQ3QKjy0QhYXRvNtKvGslpV4kHdOuVq4H+rm8CK
-	CexVI2FFuGb7d2M2N3izWdmHaa9dn8h3wC858Yge6zYop8D6+HxyTdOeTtChEGwN2Cw+SeCWp9i
-	HwfCyKtqR5CB6dUZ5X6YCQSLEAX7+EL00aHfBmngeBdv2DY9MT6oQMfCfjdRCCIE8nCVFF5IiE6
-	Kk5zCdd0IwvE/zeJ/pWDYhIenGIGWdX5K2coPHso5wcq/biNVsBid6J02Xp3HBgb8JCq9jzznhh
-	9gNw==
-X-Received: by 2002:a5d:5f91:0:b0:48d:f9dd:e3df with SMTP id ffacd0b85a97d-4abb386134bmr67452933f8f.18.1796139738628;
-        Tue, 01 Dec 2026 07:42:18 -0800 (PST)
-X-Received: by 2002:a5d:5f91:0:b0:48d:f9dd:e3df with SMTP id ffacd0b85a97d-4abb386134bmr67452889f8f.18.1796139738246;
-        Tue, 01 Dec 2026 07:42:18 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe48sm65909889f8f.23.2026.12.01.07.42.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:42:17 -0800 (PST)
-Message-ID: <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	bpf@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
-	 <mhiramat@kernel.org>
-Cc: Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, Tobias
- Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>,
- Peter Zijlstra	 <peterz@infradead.org>, John Ogness
- <john.ogness@linutronix.de>
-Date: Tue, 01 Dec 2026 16:42:15 +0100
-In-Reply-To: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-References: <20261126130004.127155-1-gmonaco@redhat.com>
-	 <20261126130004.127155-6-gmonaco@redhat.com>
-	 <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
-	 <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
-	 <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyB48wp1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A091F00899;
+	Tue,  1 Dec 2026 15:46:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796139996;
+	bh=+zfSK+droCabkqRveqBQU2VsTq0e5yU2/Dp6WzUHcHI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QyB48wp1oYdVkbsEX0ZrPlamn54clgwzfltGaoOoK3Tkn6iaompYCrkXJ1ogG+nni
+	 4gfdtIx81YMwBkourfrjnYjWo8ufnDUkFLEe800V7bdkzuMiCq6m3N7Efc/olIgzO1
+	 TI9eG40TWXRdkfLhg99zeSWLqh3rJNc0Uf/3Kg04jE7z4sG+wxY7fDkav2iCNWvR0/
+	 fkXlPB8GJW7naWJGM7+Q8fPgIubNWzsFeN98i80JSmskA1gAOH3K/EdJ757x6Ak6D9
+	 jF4wdmGHF15nLUegkAinpmKgMUBQ9d55hikeTOPXg3EmBiWfZofgVvdarYBfubU06u
+	 UeCu2uqSCZfmw==
+Message-ID: <sashiko-outbox-243612@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v5 1/5] bpf: Avoid per-CPU private stack in
+ preemptible tracing progs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mike Bazov" <mikeba@sentinelone.com>, bpf@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-1-a6bb30daae35@sentinelone.com>
+References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
+ <20261201-bpf-preempt-v2-r2-v5-1-a6bb30daae35@sentinelone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 15:46:35 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -126,53 +60,59 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: AIfy-3CtLxsKQTRBNhF-nrjvOTmn9_d_1B_GdHKbL8A_1796139738
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, 2026-12-01 at 05:06 +0000, Alexei Starovoitov wrote:
-> bpf_printk is based on ftrace/tracing/ring_buffer and it's definitely flo=
-od-
-> proof.
-> Last time I checked it worked from NMI and from page fault handlers where
-> normal printk isn't an option.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: missing Fixes trailer for commit a76ab5731e32 in commit
+  message
+--
 
-It may not break the kernel, which is good, but if rv floods the ring buffe=
-r
-(unfiltered), it may as well drop more important events that relied on
-bpf_printk.
+commit b9bc691f12fd2d87c140aae92f53de48b0e0b644
+Author: Mike Bazov <mikeba@sentinelone.com>
 
-Another point in favour of separate channels is that it can be interpreted =
-as a
-somewhat stable API, we can attach handlers to these tracepoints and implem=
-ent
-some generic reactions.
-Having to parse bpf_printk works too but is more brittle.
+> bpf: Avoid per-CPU private stack in preemptible tracing progs
+>
+> A per-CPU private stack is only safe if a program never runs in two
+> tasks at once on one CPU. Commit a76ab5731e32 ("bpf: Find eligible
+> subprogs for private stack support") gave one to tracing, raw_tp and
+> tracepoint programs, but they run preemptibly, and two tasks can
+> already be inside one of them on a CPU:
+>
+> - Two raw_tp dispatchers that tail-call the same handler each pass
+>   their own per-CPU recursion check, so both tasks run the handler.
+> - A tracepoint program attached to a syscall tracepoint and to a
+>   regular tracepoint can be entered by a second task through the
+>   regular one, which only checks bpf_prog_active.
+>
+> The second task then overwrites the preempted task's stack. Neither case
+> can be seen when the program is loaded, so never give these program
+> types a private stack.
+>
+> check_recursion() told tracing programs apart by whether they can get a
+> private stack. Make it check the program type instead, so that
+> recursive subprograms stay rejected in these program types.
+>
+> Move the selftests that relied on these program types having a private
+> stack to kprobe.multi and perf_event programs. The stack argument test
+> keeps a raw_tp copy, which still runs the program.
+>
+> Trade-offs:
+>
+> - These programs use the kernel stack again.
+> - A program with two 2000-byte frames no longer loads: "combined stack
+>   size of 2 calls is 4000. Too large".
+> - Unwinding on a private stack is no longer tested at run time: raw_tp
+>   was the only such program type that BPF_PROG_TEST_RUN runs.
+>
+> Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
 
-But I agree, in its current shape, the tracepoint really looks like printk.
+[Severity: Low]
+Should this bug fix include a Fixes tag for the commit that enabled
+private stacks for these program types:
 
-What I'd really like to have is a structured version of this, e.g.:
+  Fixes: a76ab5731e32 ("bpf: Find eligible subprogs for private stack suppo=
+rt")
 
-  event_monitor(state, event, next) -> fmt "state x event -> next"
-
-This however needs me to pass a series of strings to the kfunc and the only
-meaningful way without exploding in number of arguments is defining a struc=
-t
-uniquely for this purpose.
-
-There's also the other issue with NULL termination you raised, so in the en=
-d I'd
-probably need to do something like 2 rounds of memcpy to ensure data writte=
-n to
-the ring buffer.
-
-
-If you don't have anything against using kfuncs themselves and passing a bu=
-nch
-of (structured) strings, I can start drafting that and see how it behaves.
-
-Thanks,
-Gabriele
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-bpf-preemp=
+t-v2-r2-v5-0-a6bb30daae35@sentinelone.com?part=3D1
