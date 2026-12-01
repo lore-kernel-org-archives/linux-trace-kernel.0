@@ -1,95 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112772;
-	b=a+gLjJGEPMggxq9cNGqyL1m3Sq99Lnp1K4T4LuFpb5a4jNJ+oM5xKqzM+sYBVYDtnvFn
-	 660hXlvN1RxXVkm2sSvQj+BGBLrga6su9npfGeLURC4+bF9MVVxyZ4+Rg/NSscemPhVjA
-	 37VLl6ZrBl+s17unEsP0+S4Rjz56iONMTFsGCyeSVvWVI474y78Tcm3VO1IOzZdZnS/mT
-	 PLMEyVlbiI/GPFJYbErAhyOJxuDp2lND2Gr65rlgB8ce1h27CVpvAYUhB/1NfLqZT+ZVz
-	 8HK2HuHogEmtCons+SDz2aCSvm92c5ACcqiG7Kmo9Mthbr9thtWLyyBkahRvFAfWr6g==
+	t=1796114171;
+	b=sWLR6U/QaEZvNpAN+jP1tiXr5hSUmarQDQLxzM18CmIZSq8ruZ8ZcP48R8WlS6RLuzMN
+	 P5V6HdgwB0kPFUaqs7rKLIf3dqyJEJaIv32CmjNDPln7Q3ZskcWNcPiN9gS6p5/iS6aY3
+	 AI2Pyg5MZ0zK04ZeupIKl+fWSvH0vCpPm9InZc+nDYxDnK6UpBPbmfc20HYkNGmICyP0P
+	 K/LUjOZ42kGiyI9LU+Iz42yGs8K8U/KuUOS38ZUhXYsWN8Imbl6b7IAOGICy2Lnn5voFy
+	 s0wfXfR19wwimbvTjZxuoFYreYkANNv7YOxQUJ5yLOYJbV12y6B/5uiLHikcxeX6/bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112772;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
-	b=sArrF5R55tHxTAy15kh1gms1oGc0sE9MSUZfRBMkaWLjfa7tYIaSWYVAoKElZCi/T04x
-	 IbA2fhm30j4EWWnIS3PeKJsRtggyq/I6IPMsxcPVD04Tzp+qB09QqlVvzxW2Y3J7mf5Ow
-	 J7BgtMEeUmZZ0bNeI3Xagk+TfAj/I/TSErznSZfdXh4KcsGOqKx5nB/PNBK+PAKieFNzf
-	 Djik4xamCS0cvtdvEpILyr6TZeVzhz+rWipbXCLqnLY/kEjnZtUReqYu+Z8vwwt5getFY
-	 FMpk16e9tpszgvhokadDfx5humHpOpPBvcgHhG/4IsVg02EFmNnwdF2UYW7c/lipcwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114171;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=zwp9Wcy4/Zw+4E5p/c3IpdHI/1PtJ3tg02XvccDQrCM=;
+	b=L6NX9VSdvMXJHHzvMWpnXDcyN4AihFPzRFol50pujfq9H465BBPZrDytM+RfcrJqPM6f
+	 BBWsSq4iesP+DOv5sfkOWAbsyIfiON0vytRarewAowWuSgv4LbYaaq9+B90vbf/dgUe9e
+	 iLCyS7aWbhYnwpCYYS9vqxa/fLTYQf0PfrQ3j/IHGjQL8f0/+zVtsXCPYoVkOafVkqQFS
+	 hJKIpyVX3do/ZJQik6WrdA7PvdgM0j3/ASYVnPnxe9gogVRc8D2w5T6HNzYYQthcqYyOC
+	 PJrVF9BOmlndcwq80tWayxBj3OLOFFOh7PTePf4dSwvAUCIuStkK2BC1kvFRz40gylQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQb51aUb;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa8jtMis;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8154E606A32A
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8154E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CE0606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQb51aUb
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b403511a3eso1814029a91.1
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:12:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796112771; x=1796717571; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
-        b=SQb51aUbkRv8NlnnGQUuud5m9hOA4gzd+amQbD+YkUnSZq+BG3f9shc21h80f7sRWi
-         4ZaHY7Bur+PdgfIjs9S+qIFj4naf2rSRFdkqrG1n+u1WRyRQJ1SwlwvY39V6R1N8jaF1
-         4A56EFCIKvOJkvSACpow5kc5mZSDxNPXfpcJDrUi6ZDHlGFkWLymnEd5h8ooz87XV+Zv
-         oRT62y+5i3U3zFy6vNbGERcJDQzn9K7shxQEP+v2BxI7kdEg9A1TcyFTtBbEX7NoWJlt
-         LHa6lG08VD+rOlPc+uXaATeniZAPGCy1cVbtUx6evl97XoUlUw84UrsLCvHtYdy4IGGK
-         ugRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796112771; x=1796717571;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
-        b=XcKEO1/CdNMelqqceIG50eQ/JEmUD/wFnCmVVJcp+wtPIZnXjLsOVgmz5httF0anMU
-         V+sW2hWsAVTuvp4FTQ880bl0iTTjMDr5h0djDkoRQw6lRucfcGYg9ULyA+SsFD9CKclD
-         ruX2mZYnwSh3zha5+SdFtKi2xCXLqZNEOlgmzv8/bOFO5MQ/Hx+Aky9EHfgb75lG8Wiy
-         TSUdzjw9Nv+qCRpE0iWoeZc7q8tL0HzndGeXocr9fuVYEVIUxC2rdk3U5Ig/J6RHHTof
-         jMskgucL4Nn6nvEymnR9b6wdixufvVTpRuysvJDZb4vod6ipAL+/xgdQuljEuyIVnBsh
-         E9AQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSyICnFLjU5Bet5s0yiRXFIjwDEXedRPqR/dD1WK5r0+fqyiwOUH/paRuCO49FNfHVWp/WjJ1yXKs0a0/QBf8gBLk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UZxIB6vaZ8O/68oKiSO9EDzINsGYjmg/rHWRGLH0m7n/lqQYr
-	EsRUAfgh2vmIE5Ij8bi79Mlmglvj/x4wlThKgWuliezv4a0qPtA+LoEQHjyEzoidpwI=
-X-Gm-Gg: AZFdTZcCK326P2ysQ+uCM5Hq4c3XFT+cDXoWyzhOtmMMpPY/pQG3bSrpj9Z0G1zItfX
-	6Tw4P0B90QxTQRUQxMvvGaQSCXZ1NWhEcwYCMIyvi4p+D9Rel3bLG6kIHQByX1b38RnpaQnj7TD
-	K05tu9AlnaE2FzjOJobmLef5l+OMseRgqhIB0XTNeJ+FpTz6DDqITCoZCKSMPCh/dIjusnGr9f0
-	O7JXO3pFzHSrZ6UNi2Yjfqfp/zlgqfkmJClFzw0hQEGjj9jJnXH8mT9+gmS7LSjcYPGnA8mmsKG
-	ks5J0C6Aw6TuTOIx4l6lVLa8lZkk01lY38oYje7W2kYsjrMc/RPOMAEv391M4WNkovEefkKGt5I
-	SAKDnvcCql2QHiI0UnuOZTzcx0J0u3cyB1dsaeOf+G4hLSggoo5O/B3JVv5/kFECK8WwiHYu9SZ
-	fLt30pDv72zQCXdiZHw1HgV7s06D5EM1JhAouWa5YzCqt48HqyKMh0sPombfebCyRCjtmsqNVUq
-	ppMxPMU131llp39WY8dnW+ciy/3AMIQi1BpKlklg4r9NpuwRaK+XXpg2JzeSVb0uDiEx2D1Ow7e
-	W7JEBnkcQbccStaFMTaG5Axo1K05Gs52bQod/H30e30vQIt88lQo4jU=
-X-Received: by 2002:a17:90a:e705:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b41c7e4cf5mr54019757a91.2.1796112771493;
-        Tue, 01 Dec 2026 00:12:51 -0800 (PST)
-Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.234])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm59647290a91.16.2026.12.01.00.12.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:12:50 -0800 (PST)
-From: Wenwu Hou <hwenwur@gmail.com>
-To: rostedt@goodmis.org
-Cc: mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com,
-	frederic@kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Wenwu Hou <hwenwur@gmail.com>
-Subject: [PATCH v3] tracing/hwlat: Bind the sampler kthread instead of setting its affinity
-Date: Tue,  1 Dec 2026 16:12:17 +0800
-Message-ID: <20261201081217.3881097-1-hwenwur@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa8jtMis
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 158031F00899;
+	Tue,  1 Dec 2026 08:36:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796114171;
+	bh=zwp9Wcy4/Zw+4E5p/c3IpdHI/1PtJ3tg02XvccDQrCM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Wa8jtMisnFbwA58phnhwjTPIieiHN34sbN+veAzIe+iymTP5Hm2+PfHdiLZ25V7sE
+	 M6vpRE6+1P54VfwbAIJH48X3lrGlo/gdaAYyWlD8RuOf2tIq9oAl27j1XHWraWUzSp
+	 0eNH7r1666OU18QZYIoPKLvfXtRTN7XXaspi3ncFa4mP77rrcqMfQO9rTSlFpKWlPP
+	 LgOA9bZ5gHn7zsqhhyJ6jmeKxzZW+7wJnA28elnZy6HtYKy+BlpC4oWjbbivsNHFEE
+	 Ke4nbpTDEbLIl8jDZNraEOqozgaKpQdNj/rCq8WSK1JGbhfkddSEXdhb+sE3D2aZBh
+	 C+OtH+4KazPCA==
+Message-ID: <sashiko-outbox-242853@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and
+ MADV_VOLATILE/MADV_NONVOLATILE VMA handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hirotaka Yamagata" <hiro@pisnp.net>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "David
+ Hildenbrand" <david@kernel.org>, "Chris Li" <chrisl@kernel.org>, "Kairui
+ Song" <kasong@tencent.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, "John
+ Stultz" <jstultz@google.com>, "Minchan Kim" <minchan@kernel.org>, "Alexandre
+ Marciano Gimenez" <raging@google.com>, "Tatsuyuki Ishi" <ishitatsuyuki@google.com>, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261130083407.2669584-2-hiro@pisnp.net>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
+ <20261130083407.2669584-2-hiro@pisnp.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 08:36:09 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -98,126 +67,76 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-start_single_kthread() sets the affinity of the kthread it just created
-before waking it up, but kthread_affine_node() overrides that mask on the
-first wake-up. See commit 60ba9c38b931 ("kthread: Comment on the purpose
-and placement of kthread_affine_node() call").
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] mm: missing MADV_VOLATILE UAPI definitions on alpha, mips,
+  parisc, xtensa
+- [Low] mm: madvise_behavior_valid() accepts MADV_VOLATILE on
+  !CONFIG_64BIT
+--
 
-In round-robin mode, move_to_next_cpu() compares save_cpumask against
-current->cpus_ptr, sees the replaced mask, and switches the tracer to
-MODE_NONE on its very first iteration:
+commit ab93af5a4c34f06ecde808f11b3ce153dea7ddf6
+Author: Hirotaka Yamagata <hiro@pisnp.net>
 
-  hwlat_detector: cpumask changed while in round-robin mode,
-  switching to mode none
+mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA handling
 
-So the tracer no longer migrates across tracing_cpumask. More importantly,
-tracing_cpumask is not honoured at all, and with isolcpus=/nohz_full= the
-thread cannot run on the isolated CPUs it is meant to sample.
+This commit introduces the VM_VOLATILE VMA flag on 64-bit architectures and
+adds VMA handling for the MADV_VOLATILE and MADV_NONVOLATILE madvise()
+behaviors.
 
-Use kthread_bind_mask() to preserve the requested affinity across the
-first wake-up. This also sets PF_NO_SETAFFINITY, preventing userspace from
-changing the sampler's CPU affinity.
+Link: https://lore.kernel.org/1398806483-19122-1-git-send-email-john.stultz=
+@linaro.org
 
-The mask is now computed and validated before kthread_create(), which also
-avoids creating a thread when tracing_cpumask has no online CPU in common.
+> diff --git a/include/uapi/asm-generic/mman-common.h b/include/uapi/asm-ge=
+neric/mman-common.h
+> index ef1c27fa3c570..cfaa94aea62af 100644
+> --- a/include/uapi/asm-generic/mman-common.h
+> +++ b/include/uapi/asm-generic/mman-common.h
+> @@ -79,6 +79,9 @@
+> =20
+>  #define MADV_COLLAPSE	25		/* Synchronous hugepage collapse */
+> =20
+> +#define MADV_VOLATILE	26		/* Mark pages as volatile */
+> +#define MADV_NONVOLATILE 27		/* Mark pages non-volatile, report if purge=
+d */
+> +
+>  #define MADV_GUARD_INSTALL 102		/* fatal signal on access to range */
+>  #define MADV_GUARD_REMOVE 103		/* unguard range */
 
-Tested on a 4-vCPU KVM guest, bit 0 of the mask is CPU 0:
+[Severity: High]
+Should MADV_VOLATILE and MADV_NONVOLATILE also be defined in the
+arch-specific UAPI asm/mman.h headers for alpha, mips, parisc and xtensa?
 
-  mode        mask    before                    after
-  none        0b0101  Cpus_allowed_list: 0-3    0,2
-  round-robin 0b1111  mode -> none, no migrate  migrates 1 2 3 0
-  round-robin 0b0101  mask 0-3, no migrate      migrates 0 2
-  per-cpu     0b0110  2 threads, cpus 1,2      2 threads, cpus 1,2
+Those four architectures define their MADV_* constants directly rather than
+including asm-generic/mman-common.h, while mm/madvise.c and mm/mvolatile.c
+reference MADV_VOLATILE and MADV_NONVOLATILE unconditionally, causing the
+build to fail on alpha, mips, parisc and xtensa.
 
-Fixes: d1a89197589c4 ("kthread: Default affine kthread to its preferred NUMA node")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wenwu Hou <hwenwur@gmail.com>
----
-Changes in v3 (relative to v1):
-- Clarify that binding prevents userspace affinity changes, as discussed
-  in v2.
-- Remove the obsolete affinity check and check for an empty mask.
+> diff --git a/mm/madvise.c b/mm/madvise.c
+> index 96f2387b2f46d..d9d9d5a7221fa 100644
+> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+[ ... ]
+> @@ -1548,6 +1549,8 @@ madvise_behavior_valid(int behavior)
+>  	case MADV_KEEPONFORK:
+>  	case MADV_GUARD_INSTALL:
+>  	case MADV_GUARD_REMOVE:
+> +	case MADV_VOLATILE:
+> +	case MADV_NONVOLATILE:
+>  #ifdef CONFIG_MEMORY_FAILURE
+>  	case MADV_SOFT_OFFLINE:
+>  	case MADV_HWPOISON:
 
-v1: https://lore.kernel.org/linux-trace-kernel/20261111020755.1422284-1-hwenwur@gmail.com/
-v2: https://lore.kernel.org/linux-trace-kernel/20261125084600.2306377-1-hwenwur@gmail.com/
+[Severity: Low]
+Should MADV_VOLATILE and MADV_NONVOLATILE in madvise_behavior_valid() be
+guarded by #ifdef CONFIG_64BIT?
 
- kernel/trace/trace_hwlat.c | 32 ++++++++++++++------------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+On 32-bit kernels where volatile ranges are unsupported, do_madvise() checks
+if (error || !len_in) return error; before reaching the !CONFIG_64BIT
+madvise_volatile() stub, so a zero-length madvise(addr, 0, MADV_VOLATILE)
+call returns 0 instead of -EINVAL.
 
-diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
-index 5be9031f1ffe3..fbd35f7bfec1a 100644
---- a/kernel/trace/trace_hwlat.c
-+++ b/kernel/trace/trace_hwlat.c
-@@ -314,20 +314,12 @@ static void move_to_next_cpu(void)
- 	struct trace_array *tr = hwlat_trace;
- 	int next_cpu;
- 
--	/*
--	 * If for some reason the user modifies the CPU affinity
--	 * of this thread, then stop migrating for the duration
--	 * of the current test.
--	 */
--	if (!cpumask_equal(current_mask, current->cpus_ptr))
--		goto change_mode;
--
- 	cpus_read_lock();
- 	cpumask_and(current_mask, cpu_online_mask, tr->tracing_cpumask);
- 	next_cpu = cpumask_next_wrap(raw_smp_processor_id(), current_mask);
- 	cpus_read_unlock();
- 
--	if (next_cpu >= nr_cpu_ids) /* Shouldn't happen! */
-+	if (cpumask_empty(current_mask)) /* No online CPU in tracing_cpumask */
- 		goto change_mode;
- 
- 	cpumask_clear(current_mask);
-@@ -338,7 +330,7 @@ static void move_to_next_cpu(void)
- 
-  change_mode:
- 	hwlat_data.thread_mode = MODE_NONE;
--	pr_info(BANNER "cpumask changed while in round-robin mode, switching to mode none\n");
-+	pr_info(BANNER "No online CPU in tracing_cpumask, switching to mode none\n");
- }
- 
- /*
-@@ -423,15 +415,12 @@ static int start_single_kthread(struct trace_array *tr)
- 	if (kdata->kthread)
- 		goto out_put_cpus;
- 
--	kthread = kthread_create(kthread_fn, NULL, "hwlatd");
--	if (IS_ERR(kthread)) {
--		pr_err(BANNER "could not start sampling thread\n");
--		cpus_read_unlock();
--		return -ENOMEM;
--	}
--
- 	/* Just pick the first CPU on first iteration */
- 	cpumask_and(current_mask, cpu_online_mask, tr->tracing_cpumask);
-+	if (cpumask_empty(current_mask)) {
-+		cpus_read_unlock();
-+		return -EINVAL;
-+	}
- 
- 	if (hwlat_data.thread_mode == MODE_ROUND_ROBIN) {
- 		next_cpu = cpumask_first(current_mask);
-@@ -440,7 +429,14 @@ static int start_single_kthread(struct trace_array *tr)
- 
- 	}
- 
--	set_cpus_allowed_ptr(kthread, current_mask);
-+	kthread = kthread_create(kthread_fn, NULL, "hwlatd");
-+	if (IS_ERR(kthread)) {
-+		pr_err(BANNER "could not start sampling thread\n");
-+		cpus_read_unlock();
-+		return -ENOMEM;
-+	}
-+
-+	kthread_bind_mask(kthread, current_mask);
- 
- 	kdata->kthread = kthread;
- 	wake_up_process(kthread);
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130083407.2669=
+584-1-hiro@pisnp.net?part=3D1
