@@ -1,136 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146013;
-	b=s05BFlJMYqbfvpQ85rZg8YCygOlmH6RxDJXkM0gmS0lzIjYH4om3DnEw+qlztwNdcPjZ
-	 +MxzXQAVo84bC7oetgb84uoGHd5XEYAa4Wws8ZxFjkujs+4o8pT4BaAWfImBPJHe7bnTK
-	 e25We5ax6GemEOEr97gb9ArGeOQJWm4RG+7GbTdJhIjYOw6eWTEgTGsqrMXaAjoWtPxgb
-	 KfmufCGZ8SC8qpA7jCx2J+w9iMOWa1GsjVobS6T35bD9o1xOsvMAPTiNCIRLQ5bKSKlMU
-	 wDucS0XTxJvDv1f9xgHWIzXzrJJVleUy5WCqIntnQhom+yZ7wgGp9jZJIEjtADLO2iQ==
+	t=1796149551;
+	b=krCYl0mLeKeQPyvp/+bDFyVpCO6EloePXn/7dHPBwbaKp1+K944ywvD05dxaRUY3ovZa
+	 dzUO3m3NRxPqWjWvc891PDSGaFtx1d6NUug1UYjZCFCy0KKdVHalIGQNNPSVDUbXdbsto
+	 OlbtWHe9wOisGDbtTrLx+XL3Ce3CfWp4k/rzQMpoHTiaollv5KkKEXH0mPYdbA+b8dpwn
+	 Yz5PddgdN8xDTiizlRpRaZgrMlaH9eaVERfMmiUBdfEMJwn60qNV8bS4kByP3stkKYNZ0
+	 U/ScIilS7b9yBRnPRoW53runWEleelDioKNrVhQqcy3Ytv4hHNioZxhLDh6pzc51urQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146013;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=/CXfX9rzQUZK/pqZ7tuN5xVaZ/gYTWBlrDHuxd9UjCQ=;
-	b=GKDkeGgxunoUINzyO1pmeBTUy2G3Oti0jp3FX7pBfsGCb1xUjo4QAe4MqSXIP+yrmeA2
-	 F2V9ue2Rxk+vwSKlIJl/8z3OIBOPGhJuvWKNue1Wv30vtFquPWpG24QrjKOIGJDgljC2t
-	 lDn17AYmlbhCB5kBJOTcvl/elquhSIHaP4bMTifc4qIwaRpXnbBEGgwbbEiyN7ESfKg4y
-	 JaKHBqlG3tekE7hJix2QhSQOEriMyspx2lYvoEXg8oHx0xIRVk5ArSZMNcOvKZ8sVNGtA
-	 N65j6wjemBCXkb/ma0eAjYMvhzMZjKyh/64/gKS4/Aml4xAo+at6NB90MQAsXlWfDbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149551;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HK4Gzst5vjWdqciHcXGHAyIIAmfdmSVxCLX7BATSAa4=;
+	b=4WnEtfrCCXeo8MgMa3amTjRuLt0PT1Q0E0/xAvJhDyZzxT6kxVmkuBmLUcLxkumlhRsG
+	 6bhXc8m8+LHV1X9ETyjm5Jz9ihLYMfgqUNve5yhY8gcxTv7xqIsYpmB++00OAsElAduQI
+	 KEvMN8vNCy30CxirLryn2Ztc+T9/H0l60veSkNwYiMAYIOs7+4qfIP5woh5uefQ1lRSAL
+	 bVVrf6BXQ6XaSaROdcNEl0uHEl/qe7Lo4GzED8in2CHYFlPxYvZnrlNGIaJ8iNugTBt0Y
+	 Q4tUTzwLXXG36sI28YDX1snfOYciMkpUUcVMqRREayxfdGtL3N8jvto45UwyQ6fqlXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9xwCqMA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgx5xdQe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19181606A31A;
-	Tue,  1 Dec 2026 17:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06760606A320;
+	Tue,  1 Dec 2026 18:25:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9xwCqMA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B33D1F00898;
-	Tue,  1 Dec 2026 17:26:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgx5xdQe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F182F1F000C1;
+	Tue,  1 Dec 2026 18:25:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146012;
-	bh=/CXfX9rzQUZK/pqZ7tuN5xVaZ/gYTWBlrDHuxd9UjCQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=E9xwCqMA3tSbxD/f3y05Ri7IpXYviW1fIU3O3RxngT8Gkr8bB7H3r9N6cstd/lxq4
-	 RiQEmrLSTYB8/eVDOBNZ2AfI/IhhJfuw7RoNekkGSsYuxf948xnWgvkfsWct5a9qWy
-	 pYAGWJ1eSAx2Gz9uahJ+jBPA/Y476Ysd1q0hgeCoMwxajzEQAqNmK70tASWSuc31fj
-	 D7kHB3+/PYVNDvgMUe7+EDIBrGBsZ+cx05/JGUuJn1rxp0LgL7L9GY6UEZLKNmvONB
-	 hr18rXk3bYeZHQ9k5Hu8I/EQYHX+pI02Q34YqqATvlU/K2O76xZeJmmdvUvpJYgeNF
-	 n3Bdl7xtBLykg==
-Message-ID: <0396b8d697479e51688a5bcd3be5edfd88593e4f.camel@kernel.org>
-Subject: Re: [RFC PATCH] filelock: trace the conflicting lock when a request
- is refused or deferred
-From: Jeff Layton <jlayton@kernel.org>
-To: Tianyi Chen <hi@tychen.cc>, Chuck Lever <cel@kernel.org>
-Cc: Alexander Aring <alex.aring@gmail.com>, Steven Rostedt
- <rostedt@goodmis.org>,  Masami Hiramatsu <mhiramat@kernel.org>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Christian Brauner	
- <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- linux-fsdevel@vger.kernel.org, 	linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 12:26:49 -0500
-In-Reply-To: <20261201163611.467129-1-hi@tychen.cc>
-References: <20261201163611.467129-1-hi@tychen.cc>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	s=k20260515; t=1796149550;
+	bh=HK4Gzst5vjWdqciHcXGHAyIIAmfdmSVxCLX7BATSAa4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cgx5xdQeX+uJNnVyGe5FcfBiPwiJ9CjH0JHsrq1+WAOR0NDmu7AjqTpK9pPVINQ5t
+	 7jik7NXu/eE9hSfq69otXn88Gyi7wJ9lWKg6iKvgUOW2iG1RDFFR/biVDLqfAZfj2O
+	 kiQ0Q7kb62hlIMWthXP8A5asKZf5m7rOv7c+PmrBCmZeYgaTIJ0Ci5inn2h1X/YfkJ
+	 1dlzdeTNxvBERlTKRihXdD2PHwxQdnGvCc7x4yceSUqfFNlTBg5YnpyUL5vz6dBMdI
+	 yuwnfwL6UplchLtMwcml2qJNujKtHZL1a93F8wp9FSfdXjarxJhoZ7Q/ArFzcNs4ty
+	 VJp2AV/uD6rlg==
+Date: Tue, 1 Dec 2026 18:25:40 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
+	selinux@vger.kernel.org
+Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
+ the anon page offset
+Message-ID: <aw77YIEHrFcxsS7Z@gremlin>
+References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
+ <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -140,154 +71,322 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
 
-On Wed, 2026-12-02 at 01:36 +0900, Tianyi Chen wrote:
-> A SQLite writer retrying F_SETLK never joins the kernel wait queue.
-> When a frozen process held the conflicting lock in my test, the writer
-> got EAGAIN but /proc/locks showed no waiter. The new event identified
-> the blocker on byte 120. A later F_GETLK can only describe a conflict
-> at query time, not the one that caused the refusal.
->=20
-> Trace the request and conflicting lock together while fs/locks.c still
-> holds the file-lock context lock. This also records blocking requests
-> that are deferred and POSIX deadlock refusals; it does not change lock
-> or freezer policy. For OFD and flock locks, blocker_pid is the recorded
-> PID, not the identity of every task that can release the lock.
->=20
-> This patch was developed with coding-assistant help.
->=20
-> Signed-off-by: Tianyi Chen <hi@tychen.cc>
+On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
+> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
+> first PFN of the range in CoW mappings, such that __vm_normal_page() can
+> reliably identify CoW'ed anon folios without arch support for pte_special.
+>
+> However, vm_pgoff is also exposed to user space as the file offset,
+> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
+> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
+> reports PFNs to CAP_SYS_ADMIN.
+>
+> Consequently, such mappings can leak physical addresses to user space. In
+> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
+> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
+> mapping of /sys/fs/selinux/status can leak PFNs that way.
+>
+> We don't want to expose the PFNs of mapped pages to user space.
+>
+> Now that we have the anon page offset per VMA, let's fix it by storing
+> the PFN in there instead. That value is never exported to user space.
+>
+> We already handle the anon page offset properly during VMA splits etc.
+> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
+> which includes any PFNMAP mappings.
+
+Hmm, I think unmergeable is not the right criteria here, and is in any case a
+really confusing predicate to use, this has nothing to do with VMA merging.
+
+vma_is_mm_managed() I think would be better to use? It means mixed maps won't
+get their anon offset updated but it's meaningless for those anyway.
+
+>
+> This has medium urgency. Do not CC stable, as backports would be tricky
+> either way and not worth it.
+>
+> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+Oh David :)) what hast thou done to my baby?
+
 > ---
->=20
-> Would you prefer to limit this event to non-blocking refusals?
->=20
-> Built and tested on mainline 19cc08c1a6a6 in one KVM boot (no dmesg
-> warnings): no event on uncontended acquisition and release; the expected
-> conflicts appeared for POSIX, OFD and flock refusals, deferred POSIX
-> and flock requests, a POSIX deadlock, and the frozen SQLite writer case.
->=20
->  fs/locks.c                      | 16 +++++++---
->  include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
->  2 files changed, 66 insertions(+), 5 deletions(-)
->=20
-> diff --git a/fs/locks.c b/fs/locks.c
-> index 6e4ff7fce..5c3ab48c3 100644
-> --- a/fs/locks.c
-> +++ b/fs/locks.c
-> @@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, =
-struct file_lock *request)
->  		if (!flock_locks_conflict(&request->c, &fl->c))
->  			continue;
->  		error =3D -EAGAIN;
-> -		if (!(request->c.flc_flags & FL_SLEEP))
-> -			goto out;
-> -		error =3D FILE_LOCK_DEFERRED;
-> -		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
-> +		if (request->c.flc_flags & FL_SLEEP) {
-> +			error =3D FILE_LOCK_DEFERRED;
-> +			locks_insert_block(&fl->c, &request->c,
-> +					   flock_locks_conflict);
-> +		}
-> +		trace_filelock_conflict(inode, request, fl, error);
->  		goto out;
+>  fs/cramfs/inode.c               |  7 +-----
+>  include/linux/mm.h              | 10 +++++---
+>  mm/memory.c                     | 55 ++++++++++++++++++++---------------------
+>  mm/vma.c                        |  6 ++---
+>  mm/vma.h                        |  3 +--
+>  tools/testing/vma/include/dup.h |  3 ++-
+>  6 files changed, 41 insertions(+), 43 deletions(-)
+>
+> diff --git a/fs/cramfs/inode.c b/fs/cramfs/inode.c
+> index d4cd03f4f60d5..9b05250b2198c 100644
+> --- a/fs/cramfs/inode.c
+> +++ b/fs/cramfs/inode.c
+> @@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct file *file, struct vm_area_struct *vma)
 >  	}
->  	if (request->c.flc_flags & FL_ACCESS)
-> @@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, s=
-truct file_lock *request,
->  			if (conflock)
->  				locks_copy_conflock(conflock, fl);
->  			error =3D -EAGAIN;
-> -			if (!(request->c.flc_flags & FL_SLEEP))
-> +			if (!(request->c.flc_flags & FL_SLEEP)) {
-> +				trace_filelock_conflict(inode, request, fl,
-> +							error);
->  				goto out;
-> +			}
->  			/*
->  			 * Deadlock detection and insertion into the blocked
->  			 * locks list must be done while holding the same lock!
-> @@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, st=
-ruct file_lock *request,
->  						     posix_locks_conflict);
+>
+>  	if (pages == vma_pages(vma)) {
+> -		/*
+> -		 * The entire vma is mappable. remap_pfn_range() will
+> -		 * make it distinguishable from a non-direct mapping
+> -		 * in /proc/<pid>/maps by substituting the file offset
+> -		 * with the actual physical address.
+> -		 */
+> +		/* The entire vma is mappable. */
+>  		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
+>  				      pages * PAGE_SIZE, vma->vm_page_prot);
+>  	} else {
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index abd427c136409..00abd4d250a99 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
+>  	 * mapping not embodied in any attribute of the VMA.
+>  	 *
+>  	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+> -	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
+> +	 * range in the anonymous page offset, which may otherwise cause
+> +	 * spurious merges.
+>  	 */
+>  	if (!vma_flags_is_mm_backed(flags))
+>  		return false;
+> @@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(const struct vm_area_struct *vma)
+>   * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
+>   * page offset within the file.
+>   *
+> - * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
+> - * have their page offset set to the first PFN in the range.
+> + * Edge cases: nommu does not abide by these.
+>   *
+>   * Returns: The page offset of the start of @vma.
+>   */
+> @@ -4680,6 +4680,10 @@ static inline pgoff_t vma_last_pgoff(const struct vm_area_struct *vma)
+>   * This value is used for tracking MAP_PRIVATE file-backed mappings by their
+>   * anonymous page offset.
+>   *
+> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
+> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
+> + * first PFN in the range.
+
+unmergeable -> non-mm-managed. But it feels like a bit overwrought to talk about
+it there.
+
+I mean faulted VMAs of other kinds do not change them and that's not listed as
+an 'edge case' really.
+
+So I'd prefer to just drop that bit.
+
+> + *
+>   * Returns: The anonymous page offset of the start of @vma.
+>   */
+>  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 90fc7c3951247..82e1ec8e44e74 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
+>   *
+>   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
+>   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
+> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
+> - * mapping will always honor the rule
+> + * set, and the anonymous page offset will point to the first PFN mapped: thus
+> + * every special mapping will always honor the rule
+>   *
+> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
+> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
+> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
+>   *
+>   * And for normal mappings this is false.
+>   *
+> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
+>  				if (!pfn_valid(pfn))
+>  					return NULL;
+>  			} else {
+> -				const pgoff_t index = linear_page_index(vma, addr);
+> -
+>  				/* Only CoW'ed anon folios are "normal". */
+> -				if (pfn == index)
+> -					return NULL;
+>  				if (!vma_is_cow_mapping(vma))
+>  					return NULL;
+> +				if (pfn == linear_anon_page_index(vma, addr))
+> +					return NULL;
+
+My word :))
+
+Not sure if it'd be better as a helper at this point actually? Like:
+
+static bool vma_is_cowed_pfnmap(const struct vm_area_struct *vma,
+		unsigned long pfn, unsigned long addr)
+{
+	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
+
+	if (!vma_is_cow_mapping(vma))
+		return false;
+	/* See vma_set_cowed_pfnmap(). */
+	return pfn == linear_anon_page_index(vma, addr);
+}
+
 >  			}
->  			spin_unlock(&blocked_lock_lock);
-> +			trace_filelock_conflict(inode, request, fl, error);
->  			goto out;
 >  		}
->  	}
-> diff --git a/include/trace/events/filelock.h b/include/trace/events/filel=
-ock.h
-> index f11284be0..93a1f064b 100644
-> --- a/include/trace/events/filelock.h
-> +++ b/include/trace/events/filelock.h
-> @@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
->  		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
->  		TP_ARGS(inode, fl, ret));
-> =20
-> +TRACE_EVENT(filelock_conflict,
-> +	TP_PROTO(struct inode *inode, struct file_lock *req,
-> +		 struct file_lock *blocker, int ret),
-> +
-> +	TP_ARGS(inode, req, blocker, ret),
-> +
-> +	TP_STRUCT__entry(
-> +		__field(u64, i_ino)
-> +		__field(loff_t, req_start)
-> +		__field(loff_t, req_end)
-> +		__field(loff_t, blocker_start)
-> +		__field(loff_t, blocker_end)
-> +		__field(fl_owner_t, req_owner)
-> +		__field(fl_owner_t, blocker_owner)
-> +		__field(dev_t, s_dev)
-> +		__field(pid_t, req_pid)
-> +		__field(pid_t, blocker_pid)
-> +		__field(unsigned int, req_flags)
-> +		__field(unsigned int, blocker_flags)
-> +		__field(int, ret)
-> +		__field(unsigned char, req_type)
-> +		__field(unsigned char, blocker_type)
-> +	),
-> +
-> +	TP_fast_assign(
-> +		__entry->s_dev =3D inode->i_sb->s_dev;
-> +		__entry->i_ino =3D inode->i_ino;
-> +		__entry->req_owner =3D req->c.flc_owner;
-> +		__entry->req_pid =3D req->c.flc_pid;
-> +		__entry->req_flags =3D req->c.flc_flags;
-> +		__entry->req_type =3D req->c.flc_type;
-> +		__entry->req_start =3D req->fl_start;
-> +		__entry->req_end =3D req->fl_end;
-> +		__entry->blocker_owner =3D blocker->c.flc_owner;
-> +		__entry->blocker_pid =3D blocker->c.flc_pid;
-> +		__entry->blocker_flags =3D blocker->c.flc_flags;
-> +		__entry->blocker_type =3D blocker->c.flc_type;
-> +		__entry->blocker_start =3D blocker->fl_start;
-> +		__entry->blocker_end =3D blocker->fl_end;
-> +		__entry->ret =3D ret;
-> +	),
-> +
-> +	TP_printk("dev=3D0x%x:0x%x ino=3D0x%llx req_owner=3D%p req_pid=3D%d req=
-_flags=3D%s req_type=3D%s req_start=3D%lld req_end=3D%lld blocker_owner=3D%=
-p blocker_pid=3D%d blocker_flags=3D%s blocker_type=3D%s blocker_start=3D%ll=
-d blocker_end=3D%lld ret=3D%d",
-> +		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
-> +		__entry->req_owner, __entry->req_pid,
-> +		show_fl_flags(__entry->req_flags),
-> +		show_fl_type(__entry->req_type),
-> +		__entry->req_start, __entry->req_end,
-> +		__entry->blocker_owner, __entry->blocker_pid,
-> +		show_fl_flags(__entry->blocker_flags),
-> +		show_fl_type(__entry->blocker_type),
-> +		__entry->blocker_start, __entry->blocker_end,
-> +		__entry->ret)
-> +);
-> +
->  #define show_lease_break_flags(val)					\
->  	__print_flags(val, "|",						\
->  		{ LEASE_BREAK_LEASE,		"LEASE" },		\
->=20
-> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+>
+> @@ -3217,22 +3216,17 @@ static inline int remap_p4d_range(struct mm_struct *mm, pgd_t *pgd,
+>  	return 0;
+>  }
+>
+> -static int get_remap_pgoff(bool is_cow, unsigned long addr,
+> -		unsigned long end, unsigned long vm_start, unsigned long vm_end,
+> -		unsigned long pfn, pgoff_t *vm_pgoff_p)
+> +static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
+> +		unsigned long vm_start, unsigned long vm_end)
+>  {
+>  	/*
+>  	 * There's a horrible special case to handle copy-on-write
+>  	 * behaviour that some programs depend on. We mark the "original"
+> -	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
+> -	 * See vm_normal_page() for details.
+> +	 * un-COW'ed pages by matching them up with the anonymous page
+> +	 * offset. See vm_normal_page() for details.
+>  	 */
+> -	if (is_cow) {
+> -		if (addr != vm_start || end != vm_end)
+> -			return -EINVAL;
+> -		*vm_pgoff_p = pfn;
+> -	}
+> -
+> +	if (addr != vm_start || end != vm_end)
+> +		return -EINVAL;
+>  	return 0;
+>  }
+>
+> @@ -3370,17 +3364,18 @@ int remap_pfn_range_prepare(struct vm_area_desc *desc)
+>  	const struct mmap_action *action = &desc->action;
+>  	const unsigned long start = action->remap.start;
+>  	const unsigned long end = start + action->remap.size;
+> -	const unsigned long pfn = action->remap.start_pfn;
+>  	const bool is_cow = vma_desc_is_cow_mapping(desc);
+>  	int err;
+>
+>  	if (!range_in_vma_desc(desc, start, end))
+>  		return -EFAULT;
+>
+> -	err = get_remap_pgoff(is_cow, start, end, desc->start, desc->end, pfn,
+> -			      &desc->pgoff);
+> -	if (err)
+> -		return err;
+> +	if (is_cow) {
+> +		err = check_cow_pfnmap_range(start, end, desc->start,
+> +					     desc->end);
+> +		if (err)
+> +			return err;
+> +	}
+>
+>  	vma_desc_set_flags_mask(desc, VMA_REMAP_FLAGS);
+>  	return 0;
+> @@ -3394,11 +3389,13 @@ static int remap_pfn_range_prepare_vma(struct vm_area_struct *vma,
+>  	const bool is_cow = vma_is_cow_mapping(vma);
+>  	int err;
+>
+> -	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
+> -			      pfn, &vma->vm_pgoff);
+> -	if (err)
+> -		return err;
+> -
+> +	if (is_cow) {
+> +		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
+> +					     vma->vm_end);
+> +		if (err)
+> +			return err;
+> +		vma_set_anon_pgoff(vma, pfn);
 
-Looks reasonable
+I think it would be nice to abstract this rather than to open-code the
+implementation like:
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
+static void vma_set_cowed_pfnmap(struct vm_area_struct *vma, unsigned long pfn)
+{
+	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
+	VM_WARN_ON_ONCE(!vma_is_cow_mapping(vma));
+
+	/* we stuff this in the anon pgoff which a PFN map doesn't use. */
+	vma_set_anon_pgoff(vma, pfn);
+}
+
+> +	}
+>  	vma_set_flags_mask(vma, VMA_REMAP_FLAGS);
+>  	return 0;
+>  }
+> @@ -3436,6 +3433,8 @@ int remap_pfn_range_complete(struct vm_area_struct *vma,
+>  	const unsigned long size = action->remap.size;
+>  	const pgprot_t prot = action->remap.pgprot;
+>
+> +	if (vma_is_cow_mapping(vma))
+> +		vma_set_anon_pgoff(vma, pfn);
+
+Obviously similar abstraction comment to above.
+
+>  	return do_remap_pfn_range(vma, start, pfn, size, prot);
+>  }
+>
+> diff --git a/mm/vma.c b/mm/vma.c
+> index c82e9306b11ac..2536862ff093a 100644
+> --- a/mm/vma.c
+> +++ b/mm/vma.c
+> @@ -2006,10 +2006,10 @@ struct vm_area_struct *copy_vma(struct vm_area_struct **vmap,
+>  	VMG_VMA_STATE(vmg, &vmi, NULL, vma, addr, addr + len);
+>
+>  	/*
+> -	 * If a vma has not yet been faulted, update its anonymous pgoff to
+> -	 * match the new location to increase its chance of merging.
+> +	 * If a vma has not yet been faulted and can merge, update its anonymous
+> +	 * pgoff to match the new location to increase its chance of merging.
+>  	 */
+> -	if (!vma_has_anon_rmap(vma)) {
+> +	if (!vma_has_anon_rmap(vma) && vma_can_merge(vma)) {
+
+Again vma_is_mm_managed() please.
+
+>  		anon_pgoff = addr >> PAGE_SHIFT;
+>
+>  		if (vma_is_anonymous(vma)) {
+> diff --git a/mm/vma.h b/mm/vma.h
+> index a74143bd22746..8e506f5d15a79 100644
+> --- a/mm/vma.h
+> +++ b/mm/vma.h
+> @@ -290,8 +290,7 @@ static inline void assert_sane_pgoff(struct vm_area_struct *vma, pgoff_t pgoff)
+>  		return;
+>  	/*
+>  	 * File-backed VMAs have arbitrary page offset (either page offset into
+> -	 * file or for pfnmap the PFN of the start of the range or drivers may
+> -	 * set arbitrary page offset).
+> +	 * file or drivers may set arbitrary page offset).
+>  	 */
+>  	if (!vma_is_anonymous(vma))
+>  		return;
+> diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/include/dup.h
+> index f9bafe4e20158..9e72d5f06e10e 100644
+> --- a/tools/testing/vma/include/dup.h
+> +++ b/tools/testing/vma/include/dup.h
+> @@ -1741,7 +1741,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
+>  	 * mapping not embodied in any attribute of the VMA.
+>  	 *
+>  	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+> -	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
+> +	 * range in the anonymous page offset, which may otherwise cause
+> +	 * spurious merges.
+>  	 */
+>  	if (!vma_flags_is_mm_backed(flags))
+>  		return false;
+>
+> --
+> 2.56.1
+>
+
+--
+Cheers, Lorenzo
