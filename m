@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796139184;
-	b=xJg0Fr3SQeklrwGhrrPfoc2LHLrKEr0u38aP992FpbyoLgrcPUWVNEI49lJoefH9HGBM
-	 SEzHjOoHl4NTr/N1FZk++gye09vjvE2Wme4zjmgIgp2pG+H+fldtb7ppSLssb3LAz0Zkl
-	 9CIKc9DSpmvQhQGlmDiCW0j8jkNLkDqM6QMikKAcz8FeTg3YtgH0Xdv9cH4ZsIxwUjDCO
-	 UGgXG/P4SNGmwzeCzZPxPBNMk0THWjW5jDihOFkbwfOirOedR99jn15QssuYjT+7I7QgN
-	 kQQoiwjbDgQ0PG68m/0giizfqg4JZzhLBFKPf4gPjv4pFcrfgpyRG/whohePUpYjSSA==
+	t=1796139208;
+	b=EEHP76ixdoOIZLRkZnhVZ4bh23lQS6jCM2PqUVd7g0Vqf/xecps4qofU2viiznfxriuY
+	 J8iQeHSaDqTVzZwBQ2tXgYRJ621M9WMpnaVwvD3MgN2Ox7a/x4eaSbvHLLPejCgMxuOs+
+	 9O4WCh1R3u0hokxg0Fq6yo5YWDC7GScxxeJKvHKF+78h65C78s+SvLbMXSzV2J4nTMylA
+	 fl98TVerm1oBU3fOPcgGuM9an2JTIohe7i0msHJwxjd7paP8iI0+bzldWSvTDN41pYk9I
+	 D3ZojSXhN3Fn/DtSXusA6ZMdi4756qvz+TZlniBMLMXTrPvUkbPm/QWASDnvxePUYcw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139208;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/F5zcT2+bWyVV2iiurZXGCsEq4tK4ioRWaq1UY9YePw=;
-	b=SlC8DsYql5x9po2krV+Dya+DNKvOHRpUBP1XDQQ+p7drpdcLhgGF3YUw8gh31m+I/9mk
-	 P86OQXCXLAQ+zmNU6NdKv6A5HMgzcjix9Kdht+AQtcnA8yQjRY3Y263QoUZum4z0SKvh7
-	 Jfe9xJQWIn2/43W0Gj1FXWvkszse5JbqDC+kOkMqdSqBBD/eqVwJPxDeK50HORS2vKbl0
-	 qTrB96cbFytDSCLjV6gpsJRSpKDsEQulrUeF8TMgzPPrJNwtCKFmKogZ/5v4POPEnMQHO
-	 8QrxJt2KGsic+Ptbxt2IcmQ0XlB3DnbgFzjEVI2ZLH/Mxjmt74HVI3U8X+q2KqOP5QQ==
+	bh=EtugsUOwhNJfR86XFuupcOV3ntxBQ3/elkLwmQpEOa8=;
+	b=aAi0gNNeQYC0YbfoUID/eDOk82TbOxyFubZYeB+RR4+nTC3wdJJltnqL8lGXoTEAEa9K
+	 PBbs7/2eEo+ZTMcKx6XkyptdADGoOFUqtZc/cViOKaUPaIVyykg/kuqLqRcCGOg3Pp9dp
+	 9hoat0Yc7umL+BxVESrPdBC/XiaxbHcu1dJKjSBoANuy7AqXg3N5iEvfsBl7Bm6nybGFG
+	 MvynfxlvcdDYqy0Dq+PqqjCOwk3bIHqDGqzmGkZnzL6g2X1o9IDBM6JsLOipwP4wJ9KA+
+	 oemyOt3qS1KUTBAyHk+PuLGJMkJhNFqXdY39mgWKo697C5H3t+UpzuyYxULbJiv6pZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEcuNlZ9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFjgOvQ0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FC2606A685;
-	Tue,  1 Dec 2026 15:33:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE77606A327;
+	Tue,  1 Dec 2026 15:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEcuNlZ9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFjgOvQ0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796139184;
-	b=BAocK9tXsE9Ys2DvkNXmwDsLbU813fKsruAnGvKYdbvatVr5SVTwk7LfKQ+vimVMn/hn
-	 tkWgvRqTzWp2hZfNRqQF6kqip9c7hoVpb/1xX/FhDZC4jYog1gZcD36eJw8XQB9NKOvx2
-	 ykIg5JsgLDScuVp2Kw/x4/Y08EeFtmA8d0VEDIcbDwVGf46cc/3d/3mQZqTzshj+PH+2i
-	 SLNDqpv78o6Oyf8YApdANa9DewqE2YhW4UB58i/qwmjspz2yVHON/foUHJ8hNVYiJOoP1
-	 nb0IMTFy5vnZWp0f8TRGXfJ2JFfhr+VpsKVC+swiBM92zmyxMNazZa38H/fEsX9k9fA==
+	t=1796139207;
+	b=WwmIJeV1nt2I3FxE4CtS4CKF56TUtxciBxg2weFMjxxz2NNMRVPp92bFDeCvrjl6taLA
+	 s0irsIl/pPpg9z4yDb/NGeScfWtPVv+Bh22gw2LaPGXsC8CXfKjFSUOewNnXoee0o1bUZ
+	 Y4C8HSiOqz+R+UpUrPoBNOt42oeFVizzJsJJYqNUyi9SVEoLNqA/R9LRQAWOWnX5xHVuS
+	 vsgCEyo94RkcB0TkdqVgM5DlD4DDhIKt4JID7K6IO2WlzdmYLb5nqZNv77CeQPK7bSPdB
+	 9lsOz4DZU8kR6htFOpJx1p4ydaIQPH2P0+2KhaI9BjgLkLi5KUW3kbqQjOrD6i1FZBA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796139184;
+	c=relaxed/relaxed; t=1796139207;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/F5zcT2+bWyVV2iiurZXGCsEq4tK4ioRWaq1UY9YePw=;
-	b=k7nMDFr6ssXDV5ycQPTOCzgoRJjZizbxizeOkXMYeuTJ2d5IrQ4jFns/16j7EuKcu2jZ
-	 IMM+OJbc8sRBQF76tYOZ0t1ZuAXVEihDU3beCQgGdeQh8FuudnHJw8EPXEVNDvbAsc0Gm
-	 LVbB9qGozV5aC54MsTN9KYY2LAUqW2bOD0VCFNlEVyW2CUmHyZv/bhcFoJEcbrtbWCMCV
-	 gcaqe+a3kEXsFUzVTUxsdawZew2tOhesb5Y+TpQ5AKa7Wj5MWRl+tEYUAZg/5QpkyEUSp
-	 PM6X5jOhtP7kKPboDnmW+HUcjwlD8lVVoP+gLJrfNF+bTApPL8RDuKSlm5zxQdGzXcg==
+	bh=EtugsUOwhNJfR86XFuupcOV3ntxBQ3/elkLwmQpEOa8=;
+	b=0OlUWGANYA5hCgcmgrdtlbL3sUn4UqPAm650rnUn93RmfqR1JrVpWGNc5KX4gwpu/OmQ
+	 EgIfnn6VOxl40deU8za4IPlIFmF0Uc5dKnmaW9OEd740in9bUwxxethLkH8eq4RcZUfjI
+	 oveJeuIklJVY9xoEMxcsGAyiru2yeRm+SpfaucwKOdYZjoAMBGXCaGbqnzL6KhkVA7pLq
+	 Eu/n8/HWcsHRf1v+d6dp/IciPOfVA48i7eU5C+7wQ+oBnRfEEzWgpEcpD1uWMhiiHouFK
+	 1uK5J7E8Vd349OXLIeWK7ie6k8b1yt85CHAHQy7XBPRPOf6jnwH0o7nCd9K61mLz0ww==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D41A1F00934;
-	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AFF6A1F02832;
+	Tue,  1 Dec 2026 15:33:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139184;
-	bh=/F5zcT2+bWyVV2iiurZXGCsEq4tK4ioRWaq1UY9YePw=;
+	s=k20260515; t=1796139207;
+	bh=EtugsUOwhNJfR86XFuupcOV3ntxBQ3/elkLwmQpEOa8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lEcuNlZ9mFsvZWjIR1Gm6ZlZnOg55Ynr9iD5rYoDud/wb61d+6GR1Y5HKBVRflgLF
-	 h+IlYRRTHSsVB/z2yD/nTMPNtNjg0+z1A+Rj6JrT/d43coYKFUdgUjZGcwRy1TPt0k
-	 RtzkKyKKfjodEkBuqCBuOTS7q7Qxv4NYRoj7S/w9KgYbJgWHkek8QfcXZ9WIo5uwdm
-	 3q6+mg6hZEI+hT3/noeAtXUb1mKFBPQuqs2bvEVJmmB3s0veroknwv2U8gZSu+LIxv
-	 DhDa59Pz6eou5DzMRaTIBrcrOHWQR/OS38UTzbA/tLeyqyEvKCupDz24KGA30szJil
-	 Clqqr7jKD1FzQ==
+	b=lFjgOvQ0qIoKjm/9Fqzty5nF9aTM+V9L9ncV55dMrC9DN2QqeGGabtKn9mLIpFbwR
+	 hHm7+vPMy7pQ4IMeE1NOo97wW6KEBZrtZjvFepnFZr5h6E+nQXxVckPO+VOEvnlfR4
+	 /Ilito2jek+cuU/P1oopguru+s1HeRXmiZPAhH3C19blxHS38s3aaxzUpXaT9HP/Rj
+	 stv7c+1feoptEl7AL+GYChy6pE/763b75og/OfyUfHwTKDl3W/JeiQ0/hbxJw66/7B
+	 dja220RmI1dkKt9QbRwahCPrMnp941oGJjatMLI/Mr/dANEOlmPphwc4MUxbyeY0VK
+	 JTNB9y4E8Yg9w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E6A6F4EE7C;
-	Tue,  1 Dec 2026 15:32:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 373CA4EE84;
+	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
 From: Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:32:14 +0200
-Subject: [PATCH bpf-next v5 3/5] bpf: Check program recursion per task via
- bpf_ctx
+Date: Tue, 01 Dec 2026 17:32:16 +0200
+Subject: [PATCH bpf-next v5 5/5] selftests/bpf: Add preemption recursion
+ test for tracing programs
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-bpf-preempt-v2-r2-v5-3-a6bb30daae35@sentinelone.com>
+Message-Id: <20261201-bpf-preempt-v2-r2-v5-5-a6bb30daae35@sentinelone.com>
 References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
 In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
 To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
  JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mike Bazov <mikeba@sentinelone.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=20306;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=26570;
  i=mikeba@sentinelone.com; s=20261022; h=from:subject:message-id;
- bh=VERcSBnXqiE6feqwxzOQJiQBb8Ll6iy6Vr7WbTj5Kqg=;
- b=p2Evct5b9492dfXWJarXdjNLst3THdS1jCqFRuqp0g91VCokCdDwC//0Kai8zJ9ZzYbOCRC85
- xSqainqbEA6C3LgfYNWwKgvzk/qKwoDnPckiQ42QoIFn/qblQDSUSjl
+ bh=lnLQZnDhqUMpX4mHUXXYWI+MBuIVyWg7xyLIbI6nO5c=;
+ b=tIGfFQXnfeEXvT71wNgF5jazHWhmI7qMx5SOrtKkmzUt2RcMuHkmPSZdhwBxXSezT68p0WCB9
+ byojcmFusAwCiROltYt/7NkoQVqTWwg8m2+qfo7mj4SUD7eY2CPdcZU
 X-Developer-Key: i=mikeba@sentinelone.com; a=ed25519;
  pk=DBXcQ0qoCkgacRsRwT1JU7oOWpWSYuTyLiXMfNLcP+A=
 X-Endpoint-Received: by B4 Relay for mikeba@sentinelone.com/20261022 with
@@ -117,543 +117,816 @@ Content-Transfer-Encoding: 7bit
 
 From: Mike Bazov <mikeba@sentinelone.com>
 
-Trampoline programs, raw tracepoint programs and tracepoint programs on
-syscall tracepoints run preemptibly, but their recursion check is a
-per-CPU, per-program counter. When a task is preempted inside a program,
-the counter stays raised, and every other task that enters the program
-on that CPU is dropped and counted as a recursion miss, although nothing
-recursed.
+Pin two threads to one CPU. Thread B is SCHED_FIFO and waits for a
+signal that thread A sends from inside the program under test, so B
+wakes up while A is inside the program and enters it on the same CPU.
+The subtests below that use the two threads run 20 rounds each.
 
-Since commit 7dadeaa6e851 ("sched: Further restrict the preemption
-modes") x86 and arm64 have only lazy and full preemption, so this
-happens in normal operation, and every drop is a lost event.
-
-Check recursion per task instead. The runners already link a
-stack-allocated bpf_run_ctx into current->bpf_ctx with
-bpf_set_run_ctx(). Move saved_run_ctx into struct bpf_run_ctx, so every
-frame links to the outer one, and record in the frame the program that
-runs in it. bpf_prog_enter_run_ctx() fills in the frame, refuses a
-program that a frame in the chain already runs, and links the frame only
-if the program may run; bpf_prog_exit_run_ctx() unlinks it. Interrupts
-and NMIs run on top of the chain of the task they interrupt, so
-recursion through them is still caught. The syscall tracepoint runner
-links a frame per program.
-
-An async callback doesn't run in a hook, and current may be any task.
-Its runner now links a frame of its own on the stack, with
-BPF_PROG_ASYNC_CB as the program, so that bpf_in_async_cb() still
-recognizes it and a program that the callback runs into is still checked
-against the frames below. This replaces bpf_async_run_ctx, which all
-CPUs shared.
-
-The frame of a marked program is unlinked before preemption is enabled:
-enabling preemption can switch tasks, and a program that runs in the
-scheduler would otherwise be dropped as recursion.
-
-A program with prog->percpu_state set runs with preemption disabled
-instead, so that no other task starts a run of it on the CPU before it
-exits. Its per-CPU data stays its own, and the runs of other tasks wait
-instead of being dropped. Two marked programs that share a per-CPU map
-are also kept apart: no other task runs on the CPU while one of them
-runs. The per-program counter never did that. A sleepable program can't
-disable preemption: it has to use bpf_preempt_disable() itself, and a
-sleepable struct_ops program no longer gets a private stack.
-
-An extension (freplace) runs in the run of its target, so a marked
-extension can only be attached to a raw tracepoint or tracepoint program
-that runs with preemption disabled: marked and not sleepable.
-
-Trade-offs:
-
-- A marked program can't be preempted until it exits. A program that
-  tail-calls is marked, so its targets run that way too.
-- A sleepable program with per-CPU state gets no protection.
-- On PREEMPT_RT a marked program runs non-preemptibly too, as kprobe
-  programs do.
-- An unmarked program that keeps per-CPU state the verifier doesn't
-  see can have two runs share it, and nothing counts that.
-- A run that preempts another one inside a timed may_goto loop can
-  renew the other's 250 ms budget, as it already can for lsm programs.
-- Attaching a marked extension to a raw tracepoint or tracepoint
-  program that is unmarked or sleepable now fails with -EINVAL.
+- fentry, fexit, fmod_ret, fentry_s, raw_tp, raw_tp_s, tp_syscall,
+  may_goto: a program without per-CPU state. B preempts A inside it and
+  runs it too, in every round, without recursion misses.
+- *_percpu, percpu_var, this_cpu_ptr, smp_processor_id, tail_call: a
+  program with a per-CPU map, a per-CPU variable, bpf_this_cpu_ptr(),
+  bpf_get_smp_processor_id() or a tail call.
+  It runs with preemption disabled: B runs it after A has left, in
+  every round, without recursion misses. The sleepable variants have
+  no protection, so B runs inside them. A constant selects the per-CPU
+  state; with none selected, the same code doesn't mark the program.
+- two_dispatchers: two raw tracepoint programs tail-call one handler.
+  B runs it after A, and A's stack buffer stays intact.
+- recursion_raw_tp, recursion_two_hops, recursion_test_run: true
+  recursion is still dropped and counted: directly, through a second
+  program, and from BPF_PROG_TEST_RUN.
+- timer_cb: a marked program arms a timer on its CPU and stays inside
+  while it fires. The callback hits the program's hook again: that run
+  is dropped and counted instead of starting inside the first one.
+- ext_attach: an extension that uses a per-CPU map can't be attached
+  to a raw tracepoint program that doesn't, nor to a sleepable one that
+  does, while one without can.
 
 Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
 ---
- include/linux/bpf.h      | 120 ++++++++++++++++++++++++++++++++++++++++-------
- kernel/bpf/helpers.c     |   5 +-
- kernel/bpf/syscall.c     |  15 ++++++
- kernel/bpf/trampoline.c  |  29 +++++-------
- kernel/bpf/verifier.c    |   5 +-
- kernel/trace/bpf_trace.c |  11 ++---
- net/bpf/test_run.c       |   9 +---
- net/ipv4/bpf_tcp_ops.c   |   6 +--
- 8 files changed, 141 insertions(+), 59 deletions(-)
+ .../selftests/bpf/prog_tests/trampoline_preempt.c  | 383 +++++++++++++++++++++
+ .../selftests/bpf/progs/trampoline_preempt.c       | 382 ++++++++++++++++++++
+ 2 files changed, 765 insertions(+)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 2dfd963a2703..2172e732ccc2 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2801,7 +2801,22 @@ int bpf_prog_array_copy(struct bpf_prog_array *old_array,
- 			struct bpf_prog_array **new_array);
- struct bpf_prog *bpf_prog_dummy(void);
- 
--struct bpf_run_ctx {};
+diff --git a/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
+new file mode 100644
+index 000000000000..8708239fed5e
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
+@@ -0,0 +1,383 @@
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
++#include <pthread.h>
++#include <sched.h>
++#include <signal.h>
++#include <sys/prctl.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++#include <test_progs.h>
++#include "trampoline_preempt.skel.h"
++
++#define NR_ROUNDS 20
++
 +/*
-+ * A frame in the chain of the programs that a task is running, from
-+ * current->bpf_ctx to the outermost one.
++ * Threads A and B are pinned to one CPU. B is SCHED_FIFO and waits for a signal:
++ *
++ *   A: prctl() -> enters the program under test
++ *                 the program sends B the signal
++ *   B:            wakes up and preempts A, which is still inside the program
++ *                 prctl() -> enters the same program on the same CPU
++ *
++ * A program without per-CPU state runs for B too, while A is preempted inside
++ * it. A program with per-CPU state runs with preemption disabled: B runs only
++ * when A has left the program. A sleepable program has to disable preemption
++ * itself, so B runs inside it too.
 + */
-+struct bpf_run_ctx {
-+	/* The next outer frame, NULL in the outermost one */
-+	struct bpf_run_ctx *saved_run_ctx;
-+	/*
-+	 * The program that runs in the frame, see bpf_prog_enter_run_ctx().
-+	 * NULL if the runner records none, BPF_PROG_ASYNC_CB in an async callback.
-+	 */
-+	const struct bpf_prog *prog;
++
++/* The per-CPU state that a program touches, see progs/trampoline_preempt.c */
++enum { NO_PERCPU, PERCPU_MAP, PERCPU_VAR, THIS_CPU_PTR, CPU_ID };
++
++enum expect {
++	B_RUNS,		/* B runs the program while A is preempted inside it */
++	B_AFTER,	/* B runs the program after A has left it */
 +};
 +
-+/* ->prog of the frame of an async callback, see bpf_in_async_cb() */
-+#define BPF_PROG_ASYNC_CB	((const struct bpf_prog *)1)
- 
- struct bpf_cg_run_ctx {
- 	struct bpf_run_ctx run_ctx;
-@@ -2819,25 +2834,98 @@ struct bpf_tramp_run_ctx {
- 	struct bpf_run_ctx run_ctx;
- 	u64 bpf_cookie;
- 	int retval;
--	struct bpf_run_ctx *saved_run_ctx;
- };
- 
--static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
-+/*
-+ * Link @new_ctx into the chain of the current task, with @prog as the program
-+ * that runs in it. Returns the frame it pointed to before.
-+ */
-+static __always_inline struct bpf_run_ctx *bpf_set_run_ctx_prog(struct bpf_run_ctx *new_ctx,
-+								const struct bpf_prog *prog)
- {
- 	struct bpf_run_ctx *old_ctx = NULL;
- 
- #ifdef CONFIG_BPF_SYSCALL
--	old_ctx = current->bpf_ctx;
--	current->bpf_ctx = new_ctx;
-+	old_ctx = READ_ONCE(current->bpf_ctx);
-+	if (new_ctx) {
-+		new_ctx->saved_run_ctx = old_ctx;
-+		new_ctx->prog = prog;
-+	}
-+	/* Initialize the frame before interrupts and NMIs on this CPU see it. */
-+	barrier();
-+	WRITE_ONCE(current->bpf_ctx, new_ctx);
-+#else
-+	if (new_ctx)
-+		new_ctx->saved_run_ctx = NULL;
- #endif
- 	return old_ctx;
- }
- 
--static inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
-+static __always_inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
++/* What threads A and B share */
++struct ctx {
++	struct trampoline_preempt *skel;
++	sigset_t sigset;
++	int cpu, err_a, err_b;
++	int overlaps;	/* rounds in which B found A still inside the program */
++};
++
++static int pin_to_cpu(int cpu)
 +{
-+	return bpf_set_run_ctx_prog(new_ctx, NULL);
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(cpu, &set);
++	return sched_setaffinity(0, sizeof(set), &set) ? -errno : 0;
 +}
 +
-+static __always_inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
++/* A enters the program under test, which wakes B from inside it */
++static void *worker_a(void *arg)
 +{
-+#ifdef CONFIG_BPF_SYSCALL
-+	WRITE_ONCE(current->bpf_ctx, old_ctx);
-+	/* Unlink the frame before its stack storage can be reused. */
-+	barrier();
-+#endif
++	struct ctx *c = arg;
++	int i;
++
++	c->err_a = pin_to_cpu(c->cpu);
++	c->skel->bss->tid_a = syscall(SYS_gettid);
++	for (i = 0; i < NR_ROUNDS && !c->err_a; i++) {
++		/* Passes every hook that the programs under test are attached to */
++		if (prctl(PR_SET_NAME, "worker_a"))
++			c->err_a = -errno;
++	}
++	return NULL;
 +}
 +
-+/*
-+ * Run @prog in @run_ctx: link the frame into the chain of the current task,
-+ * unless a frame in the chain runs @prog already. That would be recursion, and
-+ * the frame is not linked. Interrupts and NMIs run on top of the chain of the
-+ * task they interrupt, so recursion through them is caught too.
-+ *
-+ * A program with per-CPU state (prog->percpu_state) runs with preemption
-+ * disabled, so that no other run of it starts on this CPU before it exits. A
-+ * sleepable one has to use bpf_preempt_disable() itself. The frame of a
-+ * non-sleepable one is linked only while preemption is disabled: a task switch
-+ * runs the scheduler, and a program there must not find @prog in the chain.
-+ *
-+ * Returns false if @prog must not run. Call bpf_prog_exit_run_ctx() either way.
-+ * Always inline: the callers are notrace.
-+ */
-+static __always_inline bool bpf_prog_enter_run_ctx(struct bpf_prog *prog,
-+						   struct bpf_run_ctx *run_ctx)
- {
-+	struct bpf_run_ctx *ctx, *old_ctx = NULL;
++/* B is SCHED_FIFO on A's CPU: A runs only while B waits, and B preempts A as soon as A wakes it */
++static void *worker_b(void *arg)
++{
++	struct sched_param sp = { .sched_priority = 1 };
++	struct timespec ts = { .tv_sec = 5 };	/* give up if the signal never comes */
++	struct ctx *c = arg;
++	int i;
 +
- #ifdef CONFIG_BPF_SYSCALL
--	current->bpf_ctx = old_ctx;
-+	old_ctx = READ_ONCE(current->bpf_ctx);
- #endif
-+	run_ctx->saved_run_ctx = old_ctx;
-+	run_ctx->prog = prog;
-+	if (prog->percpu_state) {
-+		if (!prog->sleepable)
-+			preempt_disable_notrace();
-+		/* sleepable prog should be using explicit bpf_preempt_disable() */
++	c->err_b = pin_to_cpu(c->cpu);
++	if (!c->err_b && sched_setscheduler(0, SCHED_FIFO, &sp))
++		c->err_b = -errno;
++	c->skel->bss->tid_b = syscall(SYS_gettid);
++	for (i = 0; i < NR_ROUNDS && !c->err_b; i++) {
++		while (sigtimedwait(&c->sigset, NULL, &ts) < 0) {
++			if (errno != EINTR) {
++				c->err_b = -errno;
++				return NULL;
++			}
++		}
++		/* B preempted A only if A is still inside the program */
++		if (*(volatile int *)&c->skel->bss->a_inside)
++			c->overlaps++;
++		/* B's own run of the program */
++		if (prctl(PR_SET_NAME, "worker_b"))
++			c->err_b = -errno;
 +	}
-+	for (ctx = old_ctx; ctx; ctx = ctx->saved_run_ctx) {
-+		if (ctx->prog == prog)
-+			return false;
-+	}
-+#ifdef CONFIG_BPF_SYSCALL
-+	/* Initialize the frame before interrupts and NMIs on this CPU see it. */
-+	barrier();
-+	WRITE_ONCE(current->bpf_ctx, run_ctx);
-+#endif
-+	return true;
++	return NULL;
 +}
 +
-+/* After an enter that returned false the frame is not linked, and the reset changes nothing */
-+static __always_inline void bpf_prog_exit_run_ctx(struct bpf_prog *prog,
-+						  struct bpf_run_ctx *run_ctx)
++/* Load and attach only programs @a, @b and @c. NULL after a failure or a skip. */
++static struct trampoline_preempt *load_progs(const char *a, const char *b, const char *c,
++					     int percpu)
 +{
-+	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
-+	if (!prog->percpu_state)
++	struct trampoline_preempt *skel = trampoline_preempt__open();
++	struct bpf_program *p;
++	const char *name;
++	int err;
++
++	if (!ASSERT_OK_PTR(skel, "open"))
++		return NULL;
++	bpf_object__for_each_program(p, skel->obj) {
++		name = bpf_program__name(p);
++		bpf_program__set_autoload(p, !strcmp(name, a) || (b && !strcmp(name, b)) ||
++					  (c && !strcmp(name, c)));
++	}
++	skel->bss->sig = SIGUSR1;
++	skel->rodata->percpu = percpu;
++	err = trampoline_preempt__load(skel);
++	/* The kernel or its JIT doesn't support one of the programs */
++	if (err == -EOPNOTSUPP || err == -ENOTSUPP)
++		test__skip();
++	else if (ASSERT_OK(err, "load") && ASSERT_OK(trampoline_preempt__attach(skel), "attach"))
++		return skel;
++	trampoline_preempt__destroy(skel);
++	return NULL;
++}
++
++static const struct subtest {
++	const char *name;
++	const char *prog;	/* A enters it; its recursion misses are checked */
++	int percpu;		/* the per-CPU state that the program touches */
++	enum expect expect;
++	const char *prog_b;	/* two_dispatchers: B reaches the handler through this one */
++	const char *handler;	/* two_dispatchers: the target of both tail calls */
++} subtests[] = {
++	/* Each kind of program, without per-CPU state and with a per-CPU map lookup */
++	{ "fentry",		"on_fentry",		NO_PERCPU,	B_RUNS },
++	{ "fentry_percpu",	"on_fentry",		PERCPU_MAP,	B_AFTER },
++	{ "fexit",		"on_fexit",		NO_PERCPU,	B_RUNS },
++	{ "fexit_percpu",	"on_fexit",		PERCPU_MAP,	B_AFTER },
++	{ "fmod_ret",		"on_fmod_ret",		NO_PERCPU,	B_RUNS },
++	{ "fmod_ret_percpu",	"on_fmod_ret",		PERCPU_MAP,	B_AFTER },
++	{ "fentry_s",		"on_fentry_s",		NO_PERCPU,	B_RUNS },
++	{ "fentry_s_percpu",	"on_fentry_s",		PERCPU_MAP,	B_RUNS },
++	{ "raw_tp",		"on_raw_tp",		NO_PERCPU,	B_RUNS },
++	{ "raw_tp_percpu",	"on_raw_tp",		PERCPU_MAP,	B_AFTER },
++	{ "raw_tp_s",		"on_raw_tp_s",		NO_PERCPU,	B_RUNS },
++	{ "raw_tp_s_percpu",	"on_raw_tp_s",		PERCPU_MAP,	B_RUNS },
++	{ "tp_syscall",		"on_tp_syscall",	NO_PERCPU,	B_RUNS },
++	{ "tp_syscall_percpu",	"on_tp_syscall",	PERCPU_MAP,	B_AFTER },
++	/* The other things that mark a program */
++	{ "percpu_var",		"on_raw_tp",		PERCPU_VAR,	B_AFTER },
++	{ "this_cpu_ptr",	"on_raw_tp",		THIS_CPU_PTR,	B_AFTER },
++	{ "smp_processor_id",	"on_raw_tp",		CPU_ID,		B_AFTER },
++	{ "tail_call",		"on_tail_call",		NO_PERCPU,	B_AFTER },
++	/* Timed may_goto doesn't mark a program: B runs it while A is inside it */
++	{ "may_goto",		"on_may_goto",		NO_PERCPU,	B_RUNS },
++	/* B runs the handler through the other dispatcher after A; A's stack stays intact */
++	{ "two_dispatchers",	"dispatcher_a",		NO_PERCPU,	B_AFTER,
++	  "dispatcher_b", "handler" },
++};
++
++static void run_subtest(const struct subtest *t)
++{
++	struct bpf_prog_info info = {};
++	__u32 info_len = sizeof(info), zero = 0;
++	struct ctx c = {};
++	sigset_t oldset;
++	pthread_t ta, tb;
++	int err, fd;
++
++	c.skel = load_progs(t->prog, t->prog_b, t->handler, t->percpu);
++	if (!c.skel)
 +		return;
-+	if (!prog->sleepable)
-+		preempt_enable_notrace();
- }
- 
- /* BPF program asks to bypass CAP_NET_BIND_SERVICE in bind. */
-@@ -3498,11 +3586,11 @@ static inline bool has_current_bpf_ctx(void)
- }
- 
- /* An async callback runs in no hook, and current is not the task that has armed it */
--extern struct bpf_run_ctx bpf_async_run_ctx;
--
- static inline bool bpf_in_async_cb(void)
- {
--	return current->bpf_ctx == &bpf_async_run_ctx;
-+	struct bpf_run_ctx *ctx = current->bpf_ctx;
-+
-+	return ctx && ctx->prog == BPF_PROG_ASYNC_CB;
- }
- 
- void notrace bpf_prog_inc_misses_counter(struct bpf_prog *prog);
-@@ -3519,7 +3607,6 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
- {
- 	const struct bpf_prog_array_item *item;
- 	struct bpf_prog *prog;
--	struct bpf_run_ctx *old_run_ctx;
- 	struct bpf_trace_run_ctx run_ctx;
- 	u32 ret = 1;
- 
-@@ -3530,7 +3617,6 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
- 
- 	run_ctx.is_uprobe = false;
- 
--	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
- 	item = &array->items[0];
- 	while ((prog = READ_ONCE(item->prog))) {
- 		/* Skip dummy_bpf_prog placeholder (len == 0) */
-@@ -3539,15 +3625,14 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
- 			continue;
- 		}
- 
--		if (unlikely(!bpf_prog_get_recursion_context(prog))) {
-+		run_ctx.bpf_cookie = item->bpf_cookie;
-+		if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx.run_ctx))) {
- 			bpf_prog_inc_misses_counter(prog);
--			bpf_prog_put_recursion_context(prog);
-+			bpf_prog_exit_run_ctx(prog, &run_ctx.run_ctx);
- 			item++;
- 			continue;
- 		}
- 
--		run_ctx.bpf_cookie = item->bpf_cookie;
--
- 		if (!prog->sleepable) {
- 			guard(rcu)();
- 			ret &= run_prog(prog, ctx);
-@@ -3555,10 +3640,9 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
- 			ret &= run_prog(prog, ctx);
- 		}
- 
--		bpf_prog_put_recursion_context(prog);
-+		bpf_prog_exit_run_ctx(prog, &run_ctx.run_ctx);
- 		item++;
- 	}
--	bpf_reset_run_ctx(old_run_ctx);
- 	migrate_enable();
- 	return ret;
- }
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 7b3e10a4a97e..aea624c85445 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -1235,14 +1235,13 @@ static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
- 
- static void bpf_async_refcount_put(struct bpf_async_cb *cb);
- 
--struct bpf_run_ctx bpf_async_run_ctx;
--
- static void bpf_run_async_cb(struct bpf_prog *prog, bpf_callback_t callback_fn,
- 			     struct bpf_map *map, void *key, void *value)
- {
--	struct bpf_run_ctx *old_ctx = bpf_set_run_ctx(&bpf_async_run_ctx);
-+	struct bpf_run_ctx run_ctx, *old_ctx;
- 	struct bpf_timed_may_goto saved;
- 
-+	old_ctx = bpf_set_run_ctx_prog(&run_ctx, BPF_PROG_ASYNC_CB);
- 	bpf_timed_may_goto_save(prog, &saved);
- 	callback_fn((u64)(long)map, (u64)(long)key, (u64)(long)value, 0, 0);
- 	bpf_timed_may_goto_restore(prog, &saved);
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 0bdb4288beb2..0525dc376c9a 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -3878,6 +3878,21 @@ static int bpf_tracing_prog_attach(struct bpf_prog *prog,
- 		err = -EINVAL;
- 		goto out_unlock;
- 	}
-+	/*
-+	 * An extension runs in the run of its target. One that keeps per-CPU
-+	 * state relies on its runs not overlapping on a CPU, so a target that
-+	 * is checked per task must run with preemption disabled: marked and
-+	 * not sleepable.
-+	 */
-+	if (prog->type == BPF_PROG_TYPE_EXT && prog->percpu_state &&
-+	    (tgt_prog->type == BPF_PROG_TYPE_RAW_TRACEPOINT ||
-+	     tgt_prog->type == BPF_PROG_TYPE_TRACEPOINT) &&
-+	    (!tgt_prog->percpu_state || tgt_prog->sleepable)) {
-+		bpf_log(log,
-+			"Freplace prog with per-CPU state needs a target that runs with preemption disabled.\n");
-+		err = -EINVAL;
-+		goto out_unlock;
++	if (t->handler) {
++		/* Both dispatchers tail-call the handler through the prog array */
++		fd = bpf_program__fd(bpf_object__find_program_by_name(c.skel->obj, t->handler));
++		err = bpf_map_update_elem(bpf_map__fd(c.skel->maps.prog_array), &zero, &fd,
++					  BPF_ANY);
++		if (!ASSERT_OK(err, "prog_array_update"))
++			goto out;
 +	}
- 	/*
- 	 * The size of these contexts depends on what the program is attached
- 	 * to, or run with. That is compared with max_ctx_offset of the program,
-diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
-index 96454443441b..619297eae8c1 100644
---- a/kernel/bpf/trampoline.c
-+++ b/kernel/bpf/trampoline.c
-@@ -1341,9 +1341,7 @@ static u64 notrace __bpf_prog_enter_recur(struct bpf_prog *prog, struct bpf_tram
- {
- 	rcu_read_lock_dont_migrate();
- 
--	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
--
--	if (unlikely(!bpf_prog_get_recursion_context(prog))) {
-+	if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx->run_ctx))) {
- 		bpf_prog_inc_misses_counter(prog);
- 		if (prog->aux->recursion_detected)
- 			prog->aux->recursion_detected(prog);
-@@ -1384,10 +1382,9 @@ static void notrace __bpf_prog_exit_recur(struct bpf_prog *prog, u64 start,
- 					  struct bpf_tramp_run_ctx *run_ctx)
- 	__releases(RCU)
- {
--	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
--
-+	/* Before the exit, which can enable preemption: time off the CPU is not run time */
- 	update_prog_stats(prog, start);
--	bpf_prog_put_recursion_context(prog);
-+	bpf_prog_exit_run_ctx(prog, &run_ctx->run_ctx);
- 	rcu_read_unlock_migrate();
- }
- 
-@@ -1400,7 +1397,7 @@ static u64 notrace __bpf_prog_enter_lsm_cgroup(struct bpf_prog *prog,
- 	 */
- 	rcu_read_lock_dont_migrate();
- 
--	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
-+	bpf_set_run_ctx(&run_ctx->run_ctx);
- 
- 	return NO_START_TIME;
- }
-@@ -1409,7 +1406,7 @@ static void notrace __bpf_prog_exit_lsm_cgroup(struct bpf_prog *prog, u64 start,
- 					       struct bpf_tramp_run_ctx *run_ctx)
- 	__releases(RCU)
- {
--	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
-+	bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx);
- 
- 	rcu_read_unlock_migrate();
- }
-@@ -1421,9 +1418,7 @@ u64 notrace __bpf_prog_enter_sleepable_recur(struct bpf_prog *prog,
- 	migrate_disable();
- 	might_fault();
- 
--	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
--
--	if (unlikely(!bpf_prog_get_recursion_context(prog))) {
-+	if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx->run_ctx))) {
- 		bpf_prog_inc_misses_counter(prog);
- 		if (prog->aux->recursion_detected)
- 			prog->aux->recursion_detected(prog);
-@@ -1435,10 +1430,8 @@ u64 notrace __bpf_prog_enter_sleepable_recur(struct bpf_prog *prog,
- void notrace __bpf_prog_exit_sleepable_recur(struct bpf_prog *prog, u64 start,
- 					     struct bpf_tramp_run_ctx *run_ctx)
- {
--	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
--
- 	update_prog_stats(prog, start);
--	bpf_prog_put_recursion_context(prog);
-+	bpf_prog_exit_run_ctx(prog, &run_ctx->run_ctx);
- 	migrate_enable();
- 	rcu_read_unlock_trace();
- }
-@@ -1450,7 +1443,7 @@ static u64 notrace __bpf_prog_enter_sleepable(struct bpf_prog *prog,
- 	migrate_disable();
- 	might_fault();
- 
--	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
-+	bpf_set_run_ctx(&run_ctx->run_ctx);
- 
- 	return bpf_prog_start_time();
- }
-@@ -1458,7 +1451,7 @@ static u64 notrace __bpf_prog_enter_sleepable(struct bpf_prog *prog,
- static void notrace __bpf_prog_exit_sleepable(struct bpf_prog *prog, u64 start,
- 					      struct bpf_tramp_run_ctx *run_ctx)
- {
--	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
-+	bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx);
- 
- 	update_prog_stats(prog, start);
- 	migrate_enable();
-@@ -1471,7 +1464,7 @@ static u64 notrace __bpf_prog_enter(struct bpf_prog *prog,
- {
- 	rcu_read_lock_dont_migrate();
- 
--	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
-+	bpf_set_run_ctx(&run_ctx->run_ctx);
- 
- 	return bpf_prog_start_time();
- }
-@@ -1480,7 +1473,7 @@ static void notrace __bpf_prog_exit(struct bpf_prog *prog, u64 start,
- 				    struct bpf_tramp_run_ctx *run_ctx)
- 	__releases(RCU)
- {
--	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
-+	bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx);
- 
- 	update_prog_stats(prog, start);
- 	rcu_read_unlock_migrate();
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index dd35abb37a23..2e3be7c11221 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -5434,7 +5434,8 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 	 * program attached to both a syscall and a regular tracepoint. They always
- 	 * use the task's kernel stack. Kprobe multi, kprobe session and perf_event
- 	 * programs are serialized per CPU by bpf_prog_active, and struct_ops
--	 * programs that request a private stack keep per-CPU recursion protection.
-+	 * programs that get a private stack run with preemption disabled, see
-+	 * bpf_prog_enter_run_ctx(). A sleepable one can't, so it gets none.
- 	 */
- 	switch (prog->type) {
- 	case BPF_PROG_TYPE_KPROBE:
-@@ -5450,7 +5451,7 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
- 	case BPF_PROG_TYPE_PERF_EVENT:
- 		return PRIV_STACK_ADAPTIVE;
- 	case BPF_PROG_TYPE_STRUCT_OPS:
--		if (prog->aux->priv_stack_requested)
-+		if (prog->aux->priv_stack_requested && !prog->sleepable)
- 			return PRIV_STACK_ADAPTIVE;
- 		fallthrough;
- 	default:
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 7b9bd6f560a5..2031c3727320 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -2125,7 +2125,6 @@ void __bpf_trace_run(struct bpf_raw_tp_link *link, u64 *args)
- 	struct srcu_ctr __percpu *scp = NULL;
- 	struct bpf_prog *prog = link->link.prog;
- 	bool sleepable = prog->sleepable;
--	struct bpf_run_ctx *old_run_ctx;
- 	struct bpf_trace_run_ctx run_ctx;
- 
- 	if (sleepable) {
-@@ -2135,19 +2134,15 @@ void __bpf_trace_run(struct bpf_raw_tp_link *link, u64 *args)
- 		rcu_read_lock_dont_migrate();
- 	}
- 
--	if (unlikely(!bpf_prog_get_recursion_context(prog))) {
-+	run_ctx.bpf_cookie = link->cookie;
-+	if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx.run_ctx))) {
- 		bpf_prog_inc_misses_counter(prog);
- 		goto out;
- 	}
- 
--	run_ctx.bpf_cookie = link->cookie;
--	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
--
- 	(void)bpf_prog_run(prog, args);
--
--	bpf_reset_run_ctx(old_run_ctx);
- out:
--	bpf_prog_put_recursion_context(prog);
-+	bpf_prog_exit_run_ctx(prog, &run_ctx.run_ctx);
- 
- 	if (sleepable) {
- 		migrate_enable();
-diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
-index cc3236e3c0c4..8b8c4e9ded9d 100644
---- a/net/bpf/test_run.c
-+++ b/net/bpf/test_run.c
-@@ -748,9 +748,6 @@ __bpf_prog_test_run_raw_tp(void *data)
- 	struct bpf_raw_tp_test_run_info *info = data;
- 	struct srcu_ctr __percpu *scp = NULL;
- 	struct bpf_trace_run_ctx run_ctx = {};
--	struct bpf_run_ctx *old_run_ctx;
--
--	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
- 
- 	if (info->prog->sleepable) {
- 		scp = rcu_read_lock_tasks_trace();
-@@ -759,7 +756,7 @@ __bpf_prog_test_run_raw_tp(void *data)
- 		rcu_read_lock();
- 	}
- 
--	if (unlikely(!bpf_prog_get_recursion_context(info->prog))) {
-+	if (unlikely(!bpf_prog_enter_run_ctx(info->prog, &run_ctx.run_ctx))) {
- 		bpf_prog_inc_misses_counter(info->prog);
- 		goto out;
- 	}
-@@ -767,7 +764,7 @@ __bpf_prog_test_run_raw_tp(void *data)
- 	info->retval = bpf_prog_run(info->prog, info->ctx);
- 
- out:
--	bpf_prog_put_recursion_context(info->prog);
-+	bpf_prog_exit_run_ctx(info->prog, &run_ctx.run_ctx);
- 
- 	if (info->prog->sleepable) {
- 		migrate_enable();
-@@ -775,8 +772,6 @@ __bpf_prog_test_run_raw_tp(void *data)
- 	} else {
- 		rcu_read_unlock();
- 	}
--
--	bpf_reset_run_ctx(old_run_ctx);
- }
- 
- int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
-diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
-index 926b29d36883..6b8ad08fa54d 100644
---- a/net/ipv4/bpf_tcp_ops.c
-+++ b/net/ipv4/bpf_tcp_ops.c
-@@ -207,11 +207,11 @@ BPF_CALL_0(bpf_tcp_ops_get_retval)
- 	 * return value chained across the bpf_tcp_ops attached to the cgroup
- 	 * and is this program's saved_run_ctx.
- 	 */
--	if (bpf_in_async_cb() || WARN_ON_ONCE(!ctx->saved_run_ctx))
-+	if (bpf_in_async_cb() || WARN_ON_ONCE(!ctx->run_ctx.saved_run_ctx))
- 		return 0;
- 
--	return container_of(ctx->saved_run_ctx, struct bpf_tramp_run_ctx,
--			    run_ctx)->retval;
-+	return container_of(ctx->run_ctx.saved_run_ctx,
-+			    struct bpf_tramp_run_ctx, run_ctx)->retval;
- }
- 
- const struct bpf_func_proto bpf_tcp_ops_get_retval_proto = {
++
++	/* Both threads go on this CPU. B takes the signal with sigtimedwait(), so block it. */
++	c.cpu = sched_getcpu();
++	sigemptyset(&c.sigset);
++	sigaddset(&c.sigset, SIGUSR1);
++	if (!ASSERT_OK(pthread_sigmask(SIG_BLOCK, &c.sigset, &oldset), "sigmask"))
++		goto out;
++	if (ASSERT_OK(pthread_create(&tb, NULL, worker_b, &c), "pthread_b")) {
++		/* A's program needs tid_b to wake B */
++		while (!c.skel->bss->tid_b)
++			usleep(1000);
++		if (ASSERT_OK(pthread_create(&ta, NULL, worker_a, &c), "pthread_a"))
++			pthread_join(ta, NULL);
++		pthread_join(tb, NULL);
++	}
++	pthread_sigmask(SIG_SETMASK, &oldset, NULL);
++
++	/* B may not be allowed to become SCHED_FIFO */
++	if (c.err_b == -EPERM || c.err_b == -EACCES) {
++		test__skip();
++		goto out;
++	}
++	ASSERT_OK(c.err_a, "worker_a");
++	ASSERT_OK(c.err_b, "worker_b");
++	ASSERT_EQ(c.skel->bss->sig_err, 0, "sig_err");
++	if (t->expect == B_RUNS && !c.overlaps) {
++		/* B never preempted A inside the program, so nothing was tested */
++		test__skip();
++		goto out;
++	}
++	ASSERT_EQ(c.overlaps, t->expect == B_RUNS ? NR_ROUNDS : 0, "overlaps");
++	ASSERT_EQ(c.skel->bss->runs_a, NR_ROUNDS, "runs_a");
++	ASSERT_EQ(c.skel->bss->runs_b, NR_ROUNDS, "runs_b");
++	if (t->handler)
++		ASSERT_EQ(c.skel->bss->stack_corrupt, 0, "stack_corrupt");
++	fd = bpf_program__fd(bpf_object__find_program_by_name(c.skel->obj, t->prog));
++	err = bpf_prog_get_info_by_fd(fd, &info, &info_len);
++	if (!ASSERT_OK(err, "prog_info"))
++		goto out;
++	ASSERT_EQ(info.recursion_misses, 0, "recursion_misses");
++out:
++	trampoline_preempt__destroy(c.skel);
++}
++
++/*
++ * The program calls bpf_printk(), which fires the bpf_trace_printk tracepoint
++ * that it is attached to: the nested run must be rejected as recursion. With a
++ * hop, a second program runs in between, so the check has to look past the
++ * frame right below.
++ */
++static const struct recursion {
++	const char *name, *prog, *hop;
++	bool test_run;	/* Start the outer run with BPF_PROG_TEST_RUN of @prog */
++} recursions[] = {
++	{ "recursion_raw_tp", "recur_raw_tp" },
++	{ "recursion_two_hops", "recur_two_hops", "recur_hop" },
++	{ "recursion_test_run", "recur_raw_tp", .test_run = true },
++};
++
++static void run_recursion(const struct recursion *t)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	struct trampoline_preempt *skel = load_progs(t->prog, t->hop, "recur_trigger", NO_PERCPU);
++	struct bpf_prog_info info = {};
++	__u32 info_len = sizeof(info);
++	int err, fd, run_fd;
++
++	if (!skel)
++		return;
++	fd = bpf_program__fd(bpf_object__find_program_by_name(skel->obj, t->prog));
++	/* The outer run: of @prog itself, or of a program that fires its tracepoint */
++	run_fd = t->test_run ? fd : bpf_program__fd(skel->progs.recur_trigger);
++	skel->bss->recur_tid = syscall(SYS_gettid);
++	err = bpf_prog_test_run_opts(run_fd, &opts);
++	skel->bss->recur_tid = 0;
++	/* The outer run got in; the nested one was dropped and counted */
++	if (ASSERT_OK(err, "test_run")) {
++		ASSERT_EQ(skel->bss->recur_runs, 1, "recur_runs");
++		ASSERT_EQ(skel->bss->hop_runs, t->hop ? 1 : 0, "hop_runs");
++		err = bpf_prog_get_info_by_fd(fd, &info, &info_len);
++		if (ASSERT_OK(err, "prog_info"))
++			ASSERT_EQ(info.recursion_misses, 1, "recursion_misses");
++	}
++	trampoline_preempt__destroy(skel);
++}
++
++/*
++ * A marked program runs with preemption disabled, but softirqs still run on
++ * top of it. The program arms a timer on its CPU and stays inside while the
++ * timer fires. The callback hits the program's hook: that run must be
++ * rejected as recursion, not start inside the first one.
++ */
++static void run_timer_subtest(void)
++{
++	struct trampoline_preempt *skel = load_progs("timer_marked", "recur_trigger", NULL,
++						     NO_PERCPU);
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	struct bpf_prog_info info = {};
++	__u32 info_len = sizeof(info);
++	int err;
++
++	if (!skel)
++		return;
++	/* recur_trigger fires bpf_trace_printk once */
++	skel->bss->timer_tid = syscall(SYS_gettid);
++	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.recur_trigger), &opts);
++	skel->bss->timer_tid = 0;
++	if (!ASSERT_OK(err, "test_run"))
++		goto out;
++	/* The callback has to run on top of the program, not in a thread of its own */
++	if (!skel->bss->timer_fired_inside) {
++		test__skip();
++		goto out;
++	}
++	ASSERT_EQ(skel->bss->timer_overlaps, 0, "timer_overlaps");
++	err = bpf_prog_get_info_by_fd(bpf_program__fd(skel->progs.timer_marked), &info, &info_len);
++	if (ASSERT_OK(err, "prog_info"))
++		ASSERT_EQ(info.recursion_misses, 1, "recursion_misses");
++out:
++	trampoline_preempt__destroy(skel);
++}
++
++/*
++ * An extension runs under the recursion check of its target. A target that
++ * keeps no per-CPU state is checked per task, and a sleepable one runs
++ * preemptibly even if it does, so an extension that keeps such state can't be
++ * attached to either.
++ */
++static void run_ext_subtest(void)
++{
++	static const struct {
++		const char *prog, *tgt, *func;
++		int err;
++	} exts[] = {
++		/* no per-CPU state: attaches */
++		{ "ext_plain",		"ext_target",		"ext_target",		0 },
++		/* a per-CPU map lookup: rejected */
++		{ "ext_percpu",		"ext_target",		"ext_target",		-EINVAL },
++		/* a marked target runs with preemption disabled: attaches */
++		{ "ext_percpu",		"ext_target_percpu",	"ext_target_percpu",	0 },
++		/* a sleepable target runs preemptibly: only one without per-CPU state */
++		{ "ext_plain_sub",	"ext_target_s_percpu",	"ext_target_sub",	0 },
++		{ "ext_percpu_sub",	"ext_target_s_percpu",	"ext_target_sub",	-EINVAL },
++	};
++	struct trampoline_preempt *tgt_skel = NULL, *skel = NULL;
++	struct bpf_program *ext, *tgt, *p;
++	struct bpf_link *link;
++	int i, err, tgt_fd;
++
++	for (i = 0; i < ARRAY_SIZE(exts); i++) {
++		tgt_skel = trampoline_preempt__open();
++		if (!ASSERT_OK_PTR(tgt_skel, "open_tgt"))
++			goto out;
++		tgt = bpf_object__find_program_by_name(tgt_skel->obj, exts[i].tgt);
++		bpf_object__for_each_program(p, tgt_skel->obj)
++			bpf_program__set_autoload(p, p == tgt);
++		if (!ASSERT_OK(trampoline_preempt__load(tgt_skel), "load_tgt"))
++			goto out;
++		tgt_fd = bpf_program__fd(tgt);
++
++		skel = trampoline_preempt__open();
++		if (!ASSERT_OK_PTR(skel, "open_ext"))
++			goto out;
++		ext = bpf_object__find_program_by_name(skel->obj, exts[i].prog);
++		bpf_object__for_each_program(p, skel->obj)
++			bpf_program__set_autoload(p, p == ext);
++		err = bpf_program__set_attach_target(ext, tgt_fd, exts[i].func);
++		if (!ASSERT_OK(err, "set_attach_target"))
++			goto out;
++		if (!ASSERT_OK(trampoline_preempt__load(skel), "load_ext"))
++			goto out;
++
++		link = bpf_program__attach_freplace(ext, tgt_fd, exts[i].func);
++		ASSERT_EQ(libbpf_get_error(link), exts[i].err, exts[i].prog);
++		bpf_link__destroy(link);
++		trampoline_preempt__destroy(skel);
++		trampoline_preempt__destroy(tgt_skel);
++		skel = NULL;
++		tgt_skel = NULL;
++	}
++out:
++	trampoline_preempt__destroy(skel);
++	trampoline_preempt__destroy(tgt_skel);
++}
++
++/* Serial: pins threads to one CPU, and a timer callback must find nothing else there */
++void serial_test_trampoline_preempt(void)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(subtests); i++) {
++		if (test__start_subtest(subtests[i].name))
++			run_subtest(&subtests[i]);
++	}
++	for (i = 0; i < ARRAY_SIZE(recursions); i++) {
++		if (test__start_subtest(recursions[i].name))
++			run_recursion(&recursions[i]);
++	}
++	if (test__start_subtest("timer_cb"))
++		run_timer_subtest();
++	if (test__start_subtest("ext_attach"))
++		run_ext_subtest();
++}
+diff --git a/tools/testing/selftests/bpf/progs/trampoline_preempt.c b/tools/testing/selftests/bpf/progs/trampoline_preempt.c
+new file mode 100644
+index 000000000000..3b34641229c9
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/trampoline_preempt.c
+@@ -0,0 +1,382 @@
++// SPDX-License-Identifier: GPL-2.0
++#include "vmlinux.h"
++#include <asm/unistd.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++#include "bpf_compiler.h"
++#include <bpf_may_goto.h>
++
++/* The programs of prog_tests/trampoline_preempt.c. The comment there describes the test. */
++
++char _license[] SEC("license") = "GPL";
++
++struct task_struct *bpf_task_from_pid(s32 pid) __ksym;
++void bpf_task_release(struct task_struct *p) __ksym;
++int bpf_send_signal_task(struct task_struct *task, int sig, enum pid_type type, u64 value) __ksym;
++
++/* The target of the tail calls: empty for tail_call, the handler for two_dispatchers */
++struct {
++	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, __u32);
++	__type(value, __u32);
++} prog_array SEC(".maps");
++
++/* recur_two_hops deletes from it, which runs recur_hop */
++struct {
++	__uint(type, BPF_MAP_TYPE_HASH);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, int);
++} recur_map SEC(".maps");
++
++/* The per-CPU state: a map, a variable, a kernel variable for the helper, and the CPU id */
++struct {
++	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, __u64);
++} percpu_map SEC(".maps");
++
++__u64 percpu_var SEC(".percpu");
++__u32 cpu_id;
++extern const struct rq runqueues __ksym;
++
++/* The per-CPU state that a program touches. The test picks one before the load. */
++enum { NO_PERCPU, PERCPU_MAP, PERCPU_VAR, THIS_CPU_PTR, CPU_ID };
++const volatile int percpu;
++
++/* Set by the test */
++int tid_a, tid_b, sig, recur_tid;
++int loops;	/* 0, read at run time so that the may_goto loop is not optimized away */
++
++/* Read by the test */
++int runs_a, runs_b, sig_err, stack_corrupt, recur_runs, hop_runs;
++int a_inside;	/* A is inside the program: B reads it to see that it preempted A there */
++
++static void signal_worker_b(void)
++{
++	struct task_struct *task = bpf_task_from_pid(tid_b);
++
++	if (!task || bpf_send_signal_task(task, sig, PIDTYPE_PID, 0))
++		sig_err = 1;
++	if (task)
++		bpf_task_release(task);
++}
++
++/*
++ * The body of every program under test: count the run of A or of B. A also
++ * wakes B from here, so B preempts A inside the program and enters it too.
++ */
++static __always_inline int record_run(void)
++{
++	__u32 tid = (__u32)bpf_get_current_pid_tgid();
++	int zero = 0;
++
++	/* The verifier walks only the selected branch, so only that one marks the program */
++	switch (percpu) {
++	case PERCPU_MAP:
++		bpf_map_lookup_elem(&percpu_map, &zero);
++		break;
++	case PERCPU_VAR:
++		percpu_var++;
++		break;
++	case THIS_CPU_PTR:
++		bpf_this_cpu_ptr(&runqueues);
++		break;
++	case CPU_ID:
++		cpu_id = bpf_get_smp_processor_id();
++		break;
++	}
++
++	if (tid == tid_a) {
++		runs_a++;
++		/* volatile: both stores must stay, B reads a_inside between them */
++		*(volatile int *)&a_inside = 1;
++		signal_worker_b();
++		*(volatile int *)&a_inside = 0;
++	} else if (tid == tid_b) {
++		runs_b++;
++	}
++	return 0;
++}
++
++/* Both threads call prctl(PR_SET_NAME), which passes each of the hooks below */
++
++SEC("fentry/__set_task_comm")
++int BPF_PROG(on_fentry)
++{
++	return record_run();
++}
++
++SEC("fexit/__set_task_comm")
++int BPF_PROG(on_fexit)
++{
++	return record_run();
++}
++
++/* Returns 0: prctl() runs as usual */
++SEC("fmod_ret/" SYS_PREFIX "sys_prctl")
++int BPF_PROG(on_fmod_ret)
++{
++	return record_run();
++}
++
++SEC("fentry.s/" SYS_PREFIX "sys_prctl")
++int BPF_PROG(on_fentry_s)
++{
++	return record_run();
++}
++
++SEC("raw_tp/task_rename")
++int BPF_PROG(on_raw_tp)
++{
++	return record_run();
++}
++
++SEC("raw_tp.s/sys_enter")
++int BPF_PROG(on_raw_tp_s, struct pt_regs *regs, long id)
++{
++	return id == __NR_prctl ? record_run() : 0;
++}
++
++SEC("tp/syscalls/sys_enter_prctl")
++int on_tp_syscall(void *ctx)
++{
++	return record_run();
++}
++
++/* The prog array is empty, so the tail call does nothing */
++SEC("raw_tp/task_rename")
++int on_tail_call(void *ctx)
++{
++	bpf_tail_call(ctx, &prog_array, 0);
++	return record_run();
++}
++
++/* can_loop is a may_goto. With timed may_goto its time budget is per CPU. */
++SEC("raw_tp/task_rename")
++int on_may_goto(void *ctx)
++{
++	int i;
++
++	for (i = loops; i < 1 && can_loop; i++)
++		;
++	return record_run();
++}
++
++/* Two dispatchers tail-call one handler: A enters through dispatcher_a, B through dispatcher_b */
++SEC("raw_tp/task_rename")
++int dispatcher_a(void *ctx)
++{
++	if ((__u32)bpf_get_current_pid_tgid() == tid_a)
++		bpf_tail_call(ctx, &prog_array, 0);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++int BPF_PROG(dispatcher_b, struct pt_regs *regs, long id)
++{
++	if (id == __NR_prctl && (__u32)bpf_get_current_pid_tgid() == tid_b)
++		bpf_tail_call(ctx, &prog_array, 0);
++	return 0;
++}
++
++/* The handler keeps 64 bytes of stack across the point where B runs it too */
++SEC("raw_tp")
++int handler(void *ctx)
++{
++	__u32 tid = (__u32)bpf_get_current_pid_tgid();
++	volatile __u64 buf[8];
++
++	__pragma_loop_unroll
++	for (int i = 0; i < 8; i++)
++		buf[i] = ((__u64)tid << 32) | i;
++
++	record_run();
++
++	/* Don't trust a copy of tid that may have been spilled to the stack under test */
++	tid = (__u32)bpf_get_current_pid_tgid();
++	__pragma_loop_unroll
++	for (int i = 0; i < 8; i++)
++		if (buf[i] != (((__u64)tid << 32) | i))
++			stack_corrupt = 1;
++	return 0;
++}
++
++/* bpf_printk() fires the bpf_trace_printk tracepoint that the program is attached to */
++SEC("raw_tp/bpf_trace_printk")
++int recur_raw_tp(void *ctx)
++{
++	/* Other tasks print too: only the runs of the test's thread count */
++	if ((__u32)bpf_get_current_pid_tgid() != recur_tid)
++		return 0;
++	recur_runs++;
++	bpf_printk("recur");
++	return 0;
++}
++
++/* The test runs it with BPF_PROG_TEST_RUN to fire the tracepoint once */
++SEC("syscall")
++int recur_trigger(void *ctx)
++{
++	bpf_printk("trigger");
++	return 0;
++}
++
++/* The same through a second program: recur_two_hops -> recur_hop -> recur_two_hops */
++SEC("raw_tp/bpf_trace_printk")
++int recur_two_hops(void *ctx)
++{
++	int zero = 0;
++
++	if ((__u32)bpf_get_current_pid_tgid() != recur_tid)
++		return 0;
++	recur_runs++;
++	bpf_map_delete_elem(&recur_map, &zero);
++	return 0;
++}
++
++SEC("fentry/htab_map_delete_elem")
++int BPF_PROG(recur_hop, struct bpf_map *map)
++{
++	if (map != (struct bpf_map *)&recur_map || (__u32)bpf_get_current_pid_tgid() != recur_tid)
++		return 0;
++	hop_runs++;
++	bpf_printk("hop");
++	return 0;
++}
++
++/* For ext_attach: targets without and with per-CPU state, and extensions without and with it */
++SEC("raw_tp/task_rename")
++int ext_target(struct bpf_raw_tracepoint_args *ctx)
++{
++	return 0;
++}
++
++SEC("raw_tp/task_rename")
++int ext_target_percpu(struct bpf_raw_tracepoint_args *ctx)
++{
++	int zero = 0;
++
++	bpf_map_lookup_elem(&percpu_map, &zero);
++	return 0;
++}
++
++SEC("freplace")
++int ext_plain(struct bpf_raw_tracepoint_args *ctx)
++{
++	return 0;
++}
++
++SEC("freplace")
++int ext_percpu(struct bpf_raw_tracepoint_args *ctx)
++{
++	int zero = 0;
++
++	bpf_map_lookup_elem(&percpu_map, &zero);
++	return 0;
++}
++
++/*
++ * For ext_attach: a marked sleepable target. It runs preemptibly anyway, and
++ * an extension can only replace a global subprogram that runs under
++ * bpf_rcu_read_lock() there.
++ */
++void bpf_rcu_read_lock(void) __ksym;
++void bpf_rcu_read_unlock(void) __ksym;
++
++__noinline int ext_target_sub(int x)
++{
++	/* Without a side effect clang drops the call, and the subprogram with it */
++	asm volatile("");
++	return x;
++}
++
++SEC("raw_tp.s/sys_enter")
++int ext_target_s_percpu(void *ctx)
++{
++	int zero = 0;
++
++	bpf_map_lookup_elem(&percpu_map, &zero);
++	bpf_rcu_read_lock();
++	ext_target_sub(0);
++	bpf_rcu_read_unlock();
++	return 0;
++}
++
++SEC("freplace")
++int ext_plain_sub(int x)
++{
++	return 0;
++}
++
++SEC("freplace")
++int ext_percpu_sub(int x)
++{
++	int zero = 0;
++
++	bpf_map_lookup_elem(&percpu_map, &zero);
++	return 0;
++}
++
++/* For timer_cb */
++#define CLOCK_MONOTONIC		1
++
++struct timer_elem {
++	struct bpf_timer t;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, struct timer_elem);
++} timer_map SEC(".maps");
++
++int timer_tid, timer_inside, timer_overlaps, timer_fired, timer_fired_inside;
++
++/* Runs in a softirq on top of timer_marked and fires bpf_trace_printk */
++static int timer_cb(void *map, int *key, struct timer_elem *val)
++{
++	timer_fired_inside = *(volatile int *)&timer_inside;
++	bpf_printk("timer_cb");
++	*(volatile int *)&timer_fired = 1;
++	return 0;
++}
++
++/*
++ * Marked by the per-CPU map lookup, as in the case this covers, although
++ * bpf_trace_printk() runs the tracepoint with preemption disabled anyway. Its
++ * first run arms a timer on this CPU and waits for it. The callback runs in a
++ * softirq on top of that run and hits this program's hook again: its frame
++ * has to be linked on top of the first run for the check to see it.
++ */
++SEC("raw_tp/bpf_trace_printk")
++int timer_marked(void *ctx)
++{
++	struct timer_elem *e;
++	int zero = 0;
++
++	/* Other tasks print too: only the test's thread counts */
++	if ((__u32)bpf_get_current_pid_tgid() != timer_tid)
++		return 0;
++	bpf_map_lookup_elem(&percpu_map, &zero);
++	if (*(volatile int *)&timer_inside) {
++		timer_overlaps++;
++		return 0;
++	}
++	e = bpf_map_lookup_elem(&timer_map, &zero);
++	if (!e)
++		return 0;
++	*(volatile int *)&timer_inside = 1;
++	bpf_timer_init(&e->t, &timer_map, CLOCK_MONOTONIC);
++	bpf_timer_set_callback(&e->t, timer_cb);
++	bpf_timer_start(&e->t, 0, BPF_F_TIMER_CPU_PIN);
++	/* Wait for the callback; can_loop ends the wait if it never comes */
++	while (!*(volatile int *)&timer_fired && can_loop)
++		;
++	*(volatile int *)&timer_inside = 0;
++	return 0;
++}
 
 -- 
 2.43.0
