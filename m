@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117783;
-	b=QWqUQj6ZdmfeiUJYNb0SDtorr/3aQWFz3fHn+Sz5s0N8gcnL+6zPP+wvk9cNEx1ZE1/e
-	 Wcw2NtAZ0hlQpAiJw78ZUAXRW8VrKbV++dlmgPjQukcJjbtsQaM0Rn3sAV9T8YjrsUZac
-	 ubXUf5l3k7hQVhFPjzNSg0hZxGQ3F52nuL3mkAJqH/LPCLqAO17LUyhrihuX64AhEPOKJ
-	 w62RJUcB0btZ/EXqlx7m61pqRRI3P7vvgmrUTlujzvhxIOtrsHZHBgyiN5gogTwGqhvi2
-	 AWVJ/PQngcSvpRIk9FoDZ3P1CjsJwmK9mU1qSwM08ZMz6zIb9dnERoF69BjoG4RpaXQ==
+	t=1796119093;
+	b=UbFLQovy9Zd9fHq7RDbYvQKmkVmbVbdsHlvpmnrZgfO2k2idKxghyAFMpCTxJlc2x13r
+	 T2UsfL1cvvfDqzvgkD8EQiBSqtbIGcE8IDwBlZ7z8CIng1XtBCiY2YgyUH1GfE+7BjRl0
+	 bHSskYGXGl3apd/H6pH4KG8mQasXa0tAZNfkIVkOGUoJdh+D4WxVY+FO2i/gPYX2fL+qs
+	 22Kzzlw12dphxvtdk7y7RMnrFW9DApxg4gnQgIAUXlrMx2tr3htVlYqxsdjP4C77rBFWF
+	 ZF1D8R8H+DiLCLzIGxRLpkowwMhvMIHGsgnYjs6HydY2/U8VpSS3lK95LXIiLsqhokg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119093;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=nZoPgix9BoEUW2sVUOKf9Kun3DudI1Wp3XErclgp3NY=;
-	b=TctsbDTrLKCa6idSbcwiDDtat53Ay0XEA05cgqHyeCm8aG9h5UAFhvj7wU1wWr/i20X2
-	 cnr0sCa8oE+++GTbbI6T1i4qLoq06rufrAl8HAvs3zS+L1dh1CjgxTXlPxS9ZU93F16ei
-	 +hpMjFfSqGBNPSB4tKXRugi3Bf31QrlYTMzBASAXOOfmvZq0GSSVIPCSXa7PaRVheEClA
-	 bqWY3Yq04eAEb+Hc0CcgqLEb1AYo3eiXcvRtJfQDA60A2xgs5XIceoyOk7PTD2kdh6r1d
-	 j+Py+SZZVreqrCqxfuNLeu2VrLQMK7yXNTYZATE+LMUuDgyvw+jvPQ02WqVJq2fhdMA==
+	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
+	b=5TiRlTIG4mKYIkmtwV/ZSS45bNcEQq0by7TZ0dFa00+fpfrZOyTdiZ5QExq67fY8lVjX
+	 ud2pWQC1GBuCLhio1A9gNQ93GAuCJwnuRvpXkmhbfm+nxGHRYpTTpQ24JDIbCayGw7qxT
+	 QcnGMTy0ndotupmfRT8lkoZY2HgNjTOzgdd3o8F5ps5h9rhkC4IWmnixpd0Amgv78Uda+
+	 m/bOH8BZ4XsIVVBXHanbuw1j8EQnQ6LRTsdGX88XsQUxcyvHE/Q8kz5+WpTpFT3/+TzKm
+	 bEgHzwOwQp8owsVAOCcfXoyAK9eolK/Rbw0o5wz9t6ouVPwIY/goJdTDvJf55UtQaPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X17yszah;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/CUPp0O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D027D606A325;
-	Tue,  1 Dec 2026 09:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDCA606A339;
+	Tue,  1 Dec 2026 09:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X17yszah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7281F00893;
-	Tue,  1 Dec 2026 09:36:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/CUPp0O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 961DC1F0089B;
+	Tue,  1 Dec 2026 09:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117783;
-	bh=nZoPgix9BoEUW2sVUOKf9Kun3DudI1Wp3XErclgp3NY=;
+	s=k20260515; t=1796119093;
+	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=X17yszah+jbbgB3iFyvF7mWDeK3d80SXLafNu7VYBjldGKKG7D/z6d2svSudxm7DF
-	 oOSmE4KWmmGaxyB5anXCER5nud0+o58LogOk7m60gY6RDu0TnFklnnWIC/h2TnFnMM
-	 yxujkmjKl/O2vbUMN/wR7bERWwnMF2+mU8BCwxOCeaEzMCPDriZUrdx2Vas/52TWfW
-	 adtEMRvounLmRKUCQTfmhTTLJxugduiG4G9B0lG/cRQL5WfHZeohJ+EbO+fWLCAgWG
-	 bQl5vlAauB3dZl0OV6Z9d2IVYvOe9E/13l7rzmrx7kJG/BAKhLqpTqPoDzN4Gsi3Qt
-	 Pp5jJcU54XMxQ==
-Message-ID: <a076b822-fb42-446f-b327-9ce020da9151@kernel.org>
-Date: Tue, 1 Dec 2026 10:36:10 +0100
+	b=c/CUPp0OQR4ybga19fykdk6Og0zp191Jm9ztVXHKUQHEE+ICOJGi/gScCC2+/q/3s
+	 l3/jvH6OqCM/cscgNXOND4t64gwRA0c6eoFEE3qxvJuffvfGUb35rc2ZWAEPDJzSh1
+	 BSxkBnsbRpD6x2qG3T0Fiy12QlBnqhcV65qXO4wQ8ddtwiCMe/SkplgbdfhtmIRDqT
+	 dKiLu3uqcIzt7k9GclBsisxEKTLVjHolHtwjkCtD4iFZs6mIx4CCdiUy5psJIWqOum
+	 lc9VeefGJajitd6z0URhAS7rmUx7I23wjTKImdyPGnCQrgElXi+mgCjov93BM6jxQm
+	 btt7WDR+t7CQw==
+Message-ID: <32f27504-ca63-40e9-904c-1e4bec292184@kernel.org>
+Date: Tue, 1 Dec 2026 10:57:53 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -52,29 +52,36 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] uprobes: skip mappings not managed by core mm
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Oleg Nesterov <oleg@redhat.com>,
- Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
- <20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org>
- <undine-1796085720443049537-a738eade6c72ea69@undined.local>
+Subject: Re: [PATCH 05/11] mm: switch to runtime nodemask length
+To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
+ <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yury Norov <yury.norov@gmail.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-6-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -121,64 +128,18 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <undine-1796085720443049537-a738eade6c72ea69@undined.local>
+In-Reply-To: <20261127230128.111933-6-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 01:42, Masami Hiramatsu (Google) wrote:
-> On Sat, 28 Nov 2026 23:15:10 +0100, David Hildenbrand (Arm) <david@kernel.org> wrote:
->> Uprobe writes breakpoints and updates the reference counters of SDT
->> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
->> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
->> "struct page".
->>
->> However, valid_vma() and valid_ref_ctr_vma() never excluded such
->> mappings. For example, cramfs XIP file mappings use either
->> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
->> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
->> enabled before such a mapping appeared fails with -EFAULT as well,
->> leaking the uprobe.
->>
->> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
->> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
->> the VMA flags, assuming that a trap instruction in a VMA implies that we
->> installed a breakpoint there. But we never install breakpoints into
->> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
->> trap instruction at the offset of a uprobe, executing it in such a VMA
->> will find the uprobe, and instead of delivering SIGTRAP, we let the task
->> loop on that trap instruction forever.
->>
->> Let's fix it by only considering VMAs managed by core mm, using
->> vma_is_mm_managed().
->>
->> Move the existing VMA flag checks in valid_vma() into a new helper
->> valid_vma_flags(), and call vma_is_mm_managed() from there.
->>
->> Then, check valid_vma() also in find_active_uprobe_rcu(), and
->> valid_vma_flags() in find_active_uprobe_speculative(), essentially
->> reverting 83e3dc9a5d4d.
->>
->> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
->> valid_vma_flags() would be wrong as we don't need exec permissions.
->>
->> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
->> covers VM_IO mappings as well for anything we would probe. For example,
->> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
->>
->> This has low urgency and is likely not stable-worthy.
->>
->> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
->> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
->> Cc: Andrii Nakryiko <andrii@kernel.org>
->> Cc: Oleg Nesterov <oleg@redhat.com>
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On 11/28/26 00:01, Yury Norov wrote:
+> In preparation for switching nodemask API to runtime nr_node_ids,
+> update the boundary checking conditions.
 > 
-> Looks good to me.
-> 
-> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
 
-Thanks, I'll queue this once I have some more review on #2.
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
