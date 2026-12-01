@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114171;
-	b=sWLR6U/QaEZvNpAN+jP1tiXr5hSUmarQDQLxzM18CmIZSq8ruZ8ZcP48R8WlS6RLuzMN
-	 P5V6HdgwB0kPFUaqs7rKLIf3dqyJEJaIv32CmjNDPln7Q3ZskcWNcPiN9gS6p5/iS6aY3
-	 AI2Pyg5MZ0zK04ZeupIKl+fWSvH0vCpPm9InZc+nDYxDnK6UpBPbmfc20HYkNGmICyP0P
-	 K/LUjOZ42kGiyI9LU+Iz42yGs8K8U/KuUOS38ZUhXYsWN8Imbl6b7IAOGICy2Lnn5voFy
-	 s0wfXfR19wwimbvTjZxuoFYreYkANNv7YOxQUJ5yLOYJbV12y6B/5uiLHikcxeX6/bw==
+	t=1796114173;
+	b=nHpDCpLtUkGalwTFE/Y+FV2dKFiGRJzwoL+qeQdu896u7Ei4+kF/72n0KHAiCV3uAI0u
+	 kikd/KSB9KmgXMS/tOgJkeU7hY26XjVeaFCLdUvINoz9TE/BmR1OY+8hvoGHwWidDPp5m
+	 3BrLb9j2k0LXOVUEg53kBrKtgdr2QRJpsSi9td1e/4lNcQa6swwuG/0gbM7z8TMcTC2vj
+	 9QYRqLPiYrWgQyHdtqV2+swgCGUjbs1ggVKyayMZLMXNgDVGNY8WrAAYcrt1hU0FMnq6p
+	 Y+YIvbt9yl7Fg5q5piO/f39vKl3y7DTm4PEQchbL+KjzmnoVAe8t4HgjSxOVG5An/UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114173;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zwp9Wcy4/Zw+4E5p/c3IpdHI/1PtJ3tg02XvccDQrCM=;
-	b=L6NX9VSdvMXJHHzvMWpnXDcyN4AihFPzRFol50pujfq9H465BBPZrDytM+RfcrJqPM6f
-	 BBWsSq4iesP+DOv5sfkOWAbsyIfiON0vytRarewAowWuSgv4LbYaaq9+B90vbf/dgUe9e
-	 iLCyS7aWbhYnwpCYYS9vqxa/fLTYQf0PfrQ3j/IHGjQL8f0/+zVtsXCPYoVkOafVkqQFS
-	 hJKIpyVX3do/ZJQik6WrdA7PvdgM0j3/ASYVnPnxe9gogVRc8D2w5T6HNzYYQthcqYyOC
-	 PJrVF9BOmlndcwq80tWayxBj3OLOFFOh7PTePf4dSwvAUCIuStkK2BC1kvFRz40gylQ==
+	bh=sd049DX0U5efurdNPSlawEL3oFtfIn/xgFPJ99h68K0=;
+	b=up5xxflSt/UwXQS72zLe8GQKFLJrAwmuZkx2mVuLxsWZz61UjntYlxFk3kOOuard1M+E
+	 tBEb3ulgZWzutSHGGM6otRPcwoeC70WpYcDCIJOUReABRZi6daztX1uJzg6T86V5sNi4/
+	 686ItlI9tfvffIvqWBnUTuMCGhfVKUn+uod/O3rfHqW3BvWkw9Nq/ulXlNZZAji9L0PoZ
+	 z87GWUvjKUBW3VIk9DrVN3azsnrCpquk5WFoTy22E1ePxh0v430KS7l9GcbSqP2jmKvR+
+	 NFC8BSrMsTPgBigCPjdBCUdE66iaT0DES+Um/E3oy0ddTXVQN7Vkb/xOtCdHwPMKihA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa8jtMis;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJyxv+He;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CE0606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01D8606A325
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa8jtMis
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 158031F00899;
-	Tue,  1 Dec 2026 08:36:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJyxv+He
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BFA1F00898;
+	Tue,  1 Dec 2026 08:36:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114171;
-	bh=zwp9Wcy4/Zw+4E5p/c3IpdHI/1PtJ3tg02XvccDQrCM=;
+	s=k20260515; t=1796114172;
+	bh=sd049DX0U5efurdNPSlawEL3oFtfIn/xgFPJ99h68K0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wa8jtMisnFbwA58phnhwjTPIieiHN34sbN+veAzIe+iymTP5Hm2+PfHdiLZ25V7sE
-	 M6vpRE6+1P54VfwbAIJH48X3lrGlo/gdaAYyWlD8RuOf2tIq9oAl27j1XHWraWUzSp
-	 0eNH7r1666OU18QZYIoPKLvfXtRTN7XXaspi3ncFa4mP77rrcqMfQO9rTSlFpKWlPP
-	 LgOA9bZ5gHn7zsqhhyJ6jmeKxzZW+7wJnA28elnZy6HtYKy+BlpC4oWjbbivsNHFEE
-	 Ke4nbpTDEbLIl8jDZNraEOqozgaKpQdNj/rCq8WSK1JGbhfkddSEXdhb+sE3D2aZBh
-	 C+OtH+4KazPCA==
-Message-ID: <sashiko-outbox-242853@kernel.org>
+	b=PJyxv+HexuxQtoZg1BQodEQmtT619IpCxylrGjDMawYCUnZcRdW4d2ZNo/ey54GHT
+	 I/oYx9bM/ElOlpEhDguWZJ6rOC9OyrLcRUBJ/Y5RyrQTZ9MW1JI9RV4ioPxeXAlGWP
+	 SpTQrvlTxwIx6egvA8VLwGKOiYlxw0CBsJs5FIOxip0IDzc+vVgSTp1NSpMChvTHxK
+	 uotwBZeHJKFfyqi08u0PfpgLG8bXxEgVaCT1uxCF+ZUBxWEdGgVioRQ9xrZ+sem0nr
+	 ppXOGBU70TP64+MFaHHAtF8jDbFVd4U8C+Efs7kjw9h2ngDQQtvPRMlth5phDJcfWW
+	 HDhxVRftMja9Q==
+Message-ID: <sashiko-outbox-242854@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and
- MADV_VOLATILE/MADV_NONVOLATILE VMA handling
+Subject: Re: [RFC PATCH v1 2/4] mm: add PTE_MARKER_PURGED and TTU_PURGE for
+ purged volatile pages
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hirotaka Yamagata" <hiro@pisnp.net>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "Liam R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "David
@@ -53,12 +53,12 @@ Cc: "Liam R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, "John
  Stultz" <jstultz@google.com>, "Minchan Kim" <minchan@kernel.org>, "Alexandre
  Marciano Gimenez" <raging@google.com>, "Tatsuyuki Ishi" <ishitatsuyuki@google.com>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261130083407.2669584-2-hiro@pisnp.net>
+In-Reply-To: <20261130083407.2669584-3-hiro@pisnp.net>
 References: <20261130083407.2669584-1-hiro@pisnp.net>
- <20261130083407.2669584-2-hiro@pisnp.net>
+ <20261130083407.2669584-3-hiro@pisnp.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 08:36:09 +0000
+Date: Tue, 01 Dec 2026 08:36:11 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -68,75 +68,85 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] mm: missing MADV_VOLATILE UAPI definitions on alpha, mips,
-  parisc, xtensa
-- [Low] mm: madvise_behavior_valid() accepts MADV_VOLATILE on
-  !CONFIG_64BIT
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/rmap: missing vma_is_volatile() check under PTL in
+  try_to_unmap_one()
 --
 
-commit ab93af5a4c34f06ecde808f11b3ce153dea7ddf6
+commit 72bf3612b141f201ae09c715262c4297b55bbf46
 Author: Hirotaka Yamagata <hiro@pisnp.net>
 
-mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA handling
+mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
 
-This commit introduces the VM_VOLATILE VMA flag on 64-bit architectures and
-adds VMA handling for the MADV_VOLATILE and MADV_NONVOLATILE madvise()
-behaviors.
+This commit introduces the PTE_MARKER_PURGED marker and TTU_PURGE flag to
+record when volatile anonymous pages are discarded under memory pressure.
 
-Link: https://lore.kernel.org/1398806483-19122-1-git-send-email-john.stultz=
-@linaro.org
-
-> diff --git a/include/uapi/asm-generic/mman-common.h b/include/uapi/asm-ge=
-neric/mman-common.h
-> index ef1c27fa3c570..cfaa94aea62af 100644
-> --- a/include/uapi/asm-generic/mman-common.h
-> +++ b/include/uapi/asm-generic/mman-common.h
-> @@ -79,6 +79,9 @@
-> =20
->  #define MADV_COLLAPSE	25		/* Synchronous hugepage collapse */
-> =20
-> +#define MADV_VOLATILE	26		/* Mark pages as volatile */
-> +#define MADV_NONVOLATILE 27		/* Mark pages non-volatile, report if purge=
-d */
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index d1819fd699380..a3273a9a7d22d 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2359,6 +2359,20 @@ static bool try_to_unmap_one(struct folio *folio, =
+struct vm_area_struct *vma,
+>  			pteval =3D swp_entry_to_pte(make_hwpoison_entry(page));
+>  			dec_mm_counter(mm, mm_counter(folio));
+>  			set_pte_at(mm, address, pvmw.pte, pteval);
+> +		} else if (flags & TTU_PURGE) {
+> +			/*
+> +			 * Like swap-out, back off if the page may be pinned.
+> +			 * See folio_try_share_anon_rmap(): clear PTE first.
+> +			 */
+> +			if (PageAnonExclusive(page) &&
+> +			    folio_try_share_anon_rmap_pte(folio, page)) {
+> +				set_ptes(mm, address, pvmw.pte, pteval, nr_pages);
+> +				goto walk_abort;
+> +			}
+> +			pteval =3D make_purged_entry();
+> +			dec_mm_counter(mm, mm_counter(folio));
+> +			set_pte_at(mm, address, pvmw.pte, pteval);
 > +
->  #define MADV_GUARD_INSTALL 102		/* fatal signal on access to range */
->  #define MADV_GUARD_REMOVE 103		/* unguard range */
+>  		} else if (likely(pte_present(pteval)) && pte_unused(pteval) &&
+>  			   !userfaultfd_armed(vma)) {
+>  			/*
 
 [Severity: High]
-Should MADV_VOLATILE and MADV_NONVOLATILE also be defined in the
-arch-specific UAPI asm/mman.h headers for alpha, mips, parisc and xtensa?
+Can try_to_unmap_one() install a PTE_MARKER_PURGED entry into a VMA after
+madvise(MADV_NONVOLATILE) has already cleared VMA_VOLATILE_BIT and scanned
+its PTEs?
 
-Those four architectures define their MADV_* constants directly rather than
-including asm-generic/mman-common.h, while mm/madvise.c and mm/mvolatile.c
-reference MADV_VOLATILE and MADV_NONVOLATILE unconditionally, causing the
-build to fail on alpha, mips, parisc and xtensa.
+In the follow-up commit "mm/volatile: purge volatile anonymous folios
+during reclaim", __purge_volatile_folio() checks vma_is_volatile(vma)
+under the anon_vma read lock, drops that lock, and then calls
+try_to_unmap(folio, TTU_PURGE | TTU_SYNC).  Meanwhile, madvise_volatile()
+with MADV_NONVOLATILE clears VMA_VOLATILE_BIT without taking folio_lock
+(or anon_vma->root->rwsem when no VMA split or merge is needed) and walks
+the page tables under PTL:
 
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 96f2387b2f46d..d9d9d5a7221fa 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-[ ... ]
-> @@ -1548,6 +1549,8 @@ madvise_behavior_valid(int behavior)
->  	case MADV_KEEPONFORK:
->  	case MADV_GUARD_INSTALL:
->  	case MADV_GUARD_REMOVE:
-> +	case MADV_VOLATILE:
-> +	case MADV_NONVOLATILE:
->  #ifdef CONFIG_MEMORY_FAILURE
->  	case MADV_SOFT_OFFLINE:
->  	case MADV_HWPOISON:
+CPU0 (reclaim)                    CPU1 (MADV_NONVOLATILE)
+__purge_volatile_folio()
+  folio_lock_anon_vma_read()
+  vma_is_volatile(vma) =3D=3D true
+  anon_vma_unlock_read()
+                                  madvise_volatile()
+                                    vma_clear_flags(..., VMA_VOLATILE_BIT)
+                                    mvolatile_check_purged()
+                                      lock(ptl)
+                                      /* sees present PTE, returns 0 */
+                                      unlock(ptl)
+  try_to_unmap(..., TTU_PURGE)
+    try_to_unmap_one()
+      lock(pvmw.ptl)
+      set_pte_at(..., make_purged_entry())
+                                  /* later access to non-volatile VMA */
+                                  handle_pte_marker()  <-- unexpected SIGBUS
 
-[Severity: Low]
-Should MADV_VOLATILE and MADV_NONVOLATILE in madvise_behavior_valid() be
-guarded by #ifdef CONFIG_64BIT?
-
-On 32-bit kernels where volatile ranges are unsupported, do_madvise() checks
-if (error || !len_in) return error; before reaching the !CONFIG_64BIT
-madvise_volatile() stub, so a zero-length madvise(addr, 0, MADV_VOLATILE)
-call returns 0 instead of -EINVAL.
+Because try_to_unmap_one() does not recheck vma_is_volatile(vma) after
+acquiring pvmw.ptl, MADV_NONVOLATILE reports that no pages were purged
+while the page is discarded right afterward, causing later accesses to the
+non-volatile mapping to raise SIGBUS.  Checking !vma_is_volatile(vma) under
+pvmw.ptl in the TTU_PURGE branch (restoring the PTE and aborting the walk)
+would close the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130083407.2669=
-584-1-hiro@pisnp.net?part=3D1
+584-1-hiro@pisnp.net?part=3D2
