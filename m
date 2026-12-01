@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157473;
-	b=J69/W64t+bdd7JcO4l4hgLYB+JcrPKrzZuv5IJy6ovQI7ML07uTog9ouyQGBSgb+ktjP
-	 gwraVP56gtEBE8C/Q5V9jPS2kq87yn9FZwhDUvQly+uFJD15c9GsHxQONRoBpX8y+nOyw
-	 16uOZsO+OCIEDwBVNxlHJ9qkNw4pLkPZApaG0U7syITg7974SWmUnW1BKli84L9O7TFIn
-	 EBCWuR5PTe6g7n4MU3HN1Mw8hfqMtAqVWokKAtyKJRkBbc6dX70LxgZ+Q2hIebMRJ2Kpu
-	 XYX+da9QPfsBxDPPFlUVIwfP3U666lEw1MdT3BFAN6oRsXFw0ETprDeBWN9LEoPfQEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157473;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=p3vaVfbGI2W+Rcd1UOsRsI+EVHQhLzubJXzTNvZlxxs=;
-	b=fiTTIvGWWY4ScGoQMyMkl7Kc/9OTzZqKG3OZuWkyNg1m3PE2w2sDNBGrswLQSL+FNXsw
-	 4ttN+nA9rnPOM5WEUszRGnlBYudMxE6nFs0VfDjAd6rJCKveNVmtQNNaidCTPLpoVJdP4
-	 9G2ooaPuAddMKiKSGBvQjfGROipB7z68++JqJhNhuhLMIBwyN+LyC5ArMwPGZqXw5M7jr
-	 V28tzldzlqQUSqb1nNyPYFYatv6ZT6KvSf6h+WB1MZTOYnE6rYRRqFLyN16cOKk4tQSO2
-	 PLw28tsXgq5zaXLGNp/5I9OmaRG0xjMQ4jOmWC2wl+jHSjBiXxG/TEEuHiyIXbOujzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jpuZ0MTu;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796157615;
+	b=JvP0FB3ne1vCH/KqhYaNC+/TxXO/EGXltxz0eetyaH3hRxDb0c18MXmuFP66t0P1vvLG
+	 ZoCWAFFC/T8WKfl0Iu67WH4xLFKytYxeFxHGiCu6I4A+Stu7OeFEEQrROnq2OsQZsdp80
+	 P7VcEE9oEjTjIuc4yappQ7YVTkQnfhZWwU4OGq4Jrv3MmfgO4/XQMz1OlXul1W9PTcZ2h
+	 nKP575R/Xxxo7MGBtOJQmVruJ6XcHUC+LL+634PpAt7UZbHnR4cenMkHiubISo6maRUIm
+	 4BBfNh5WeI2Gm26lVCn2haE9DVCZ9eO3UWp4LcUzR1DiPI/DB+uMqW4eqMr+YI4UOng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157615;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
+	b=D+MziqQyVKZd6LEKK+gM/M4adva/Tj05466QJQt4gthmod2MkstyIwC9n8jjoaKhcHLh
+	 cBtqpUF24ow+jZ0+lbWuBpHkjtlAQ3rRNRnh1g2EEAb8lspETOwU/qnIYBSNWQcSlq7FB
+	 FqN/T8ANQ+HOxOhoM0bzt75jiNtx0QEckijjZ3yzLJY2WKCYm+3lkqlfbmcQqbsk3LVTB
+	 VOfqK/u94iRghqI+yHEkvLQIPcmQBS6xcnuIBLqxa1FzsVi85NhcJFeNWTaCKDbzG5+Uj
+	 n/2vwISxb1xn+wnEmGxKl9txT73+VqjLXo4DgikImNKOIQ8ov7u+cw7+kiYDLGp//Mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZOiFIbz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7020F606A320
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7020F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C90606A320
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:40:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77C90606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jpuZ0MTu
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 57DFEA802F;
-	Tue,  1 Dec 2026 20:37:51 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 981642000E;
-	Tue,  1 Dec 2026 20:37:49 +0000 (UTC)
-Date: Tue, 1 Dec 2026 15:37:48 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Linux Trace Kernel"
- <linux-trace-kernel@vger.kernel.org>
-Subject: Re: [PATCH] tracing: Free all event filters after RCU
- synchronization
-Message-ID: <20261201153748.4f6ba182@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-244183@kernel.org>
-References: <20261201151540.797d15a0@gandalf.local.home>
-	<sashiko-outbox-244183@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZOiFIbz
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so7811846f8f.1
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:40:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796157614; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GPbR+ImhGXoPMkpY4pyNkn6gXuyB1kG7BE0ld6sLdEcQBrZ7oKY8LHSJflWvov7tIY
+         g5Ws66BTJiGAtLZGk1ToLJre/dAadSjnxZU8p9Aax/qS5IOPBsZRfpFn9oEFadSu0/xA
+         muC3Zw8y4BtEiYblW/HExwUk1uuuecZN9P+ecS+VQnfgNl+Au3SE3/GBb5pAhYZj9J4v
+         CdbYzRrFN3lJGP1+APl8KonkRaizdBxtM4EIIYn/edd1NaM6KuBjfDWtBmqqDiRb3d1M
+         hoEfJ3OJ/lcssey9OAxr7WOXRKMPMwpwDyb3iNc1eVz7Le66Il44P9qQS2uuGYGtcks8
+         5jIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
+        fh=m7T8AXlSSmwZadNaWfQzKGHNOoFajqIAK2JNLCRZRV4=;
+        b=OIiKK+NkNa4BFmvO7IWZAMbnN52m7r0WcRXsftC9prQ1w92TQoG4Q/JmiebvniBaJ8
+         j6pTpBJl//VnYSLURbqVofPhlRf1FObwTqN81Q9R7bAWVjx05cUcm+xv3VsnsVgwtXkN
+         90Z5Etb9ZbB045Ck3y5+c9CZRqMGhsLjtItZqaNOuS1wefeI1+3FnDGXmGl+tgSUESmX
+         gs+aEK4KlXex/QQUJni11lvktRFHgDzNBjI53JJtyrjCk3tN0O/78faMnzeD68nmKMz8
+         TIjtrd4d0d1WxzOhbEhx/3CSRuJ3Onw7S0mbhB3Wr+HPe+3978pbdULY7qC8qb8or9Zn
+         H+cA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796157614; x=1796762414; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
+        b=EZOiFIbzsLCVmuNHjJ19EgoSB4cdKe4DYTJEIYz2dZG+mMMFXYFYnVD9UMVoK4iuY4
+         rITXu76EkvEpKJ7WKyyDBZuZsMARIu/2ALsoZdRvZUme7nNzFxU1pB0dg97v9XX/WOFe
+         VQgfBK/v0l0VljTjXQQsEPTfdUU0qWxvbX1gq06cqMdeUvQRwyG3CUrzX9RWbEDVoGvy
+         1j3vSWJnBZ2L1exzRwSxRPPioB0eK3ux85SBk9icuKPxodiCJg8vqibXdsklslQg2fP8
+         OD0iRmftEXZb/MBs7hf29uj7tRU1DjzQPeUr5Y6d8JYhfuVUxlBadeI+4DqAAxyS/Td4
+         uGhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796157614; x=1796762414;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
+        b=MVCsjchv5MO7BDw0m5IE3AFzz3rsbegLWQIYBKc2m9U2eBhlrTXwghmGaoBLiobKLj
+         ceTi9YF08N2qoeGDmU3Bu/J+51ST7LlZCbg4a3h0r4tx3EZrJMPrLo30+JTJZtk8GOGS
+         LviohAB96E1Im19c6RCuJ4z+w0FgEFiR6PaKqYuJQFJMqLHrFXZ4klj3XQTXb99ZBmNB
+         7kbTbCiUVrOJ7Strx7bvleZisgLXchxAUSIEJCh9aGViNZnlRFft/LmlOiWlRbhcfV5u
+         4UuXajo5565Scm2hbYlbqVfpRY533OLO6TWagtItHJyBDF92oHTiEmTv3RFXwTY5w/ug
+         NgUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFowaIkH47S/eNEjwoXkU+D9wlhgDFO2E3+3RdDQw/cDS09wx+xGYEVMTLjvuFqI0bsmtrbwZ2fr2Kin7ybhw6hlL0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/F4vfpM347MwSwU8AJXCCpns8PD7YSyGKCZTrSPn3GRoG0ZtSG
+	IE4g2fOT6YK6NoH2Xsuwd5nn2Q/X1Rj1ROh9FzZR4QZcxsuoAcxtrrJNHbEUBDbq02iey6O1ayL
+	/iG1h2ALFypC9zTGn+2xx2ZVUZtFG3ew=
+X-Gm-Gg: AZFdTZc74FOZii0mqxFmtHAU9h7+O/l3dtRBxjV2c3BMXkeMjU2/1qTEAt636HoFMZC
+	B1Qpg5TE2PF4CWlUeVSPXzO5HbRJbYWDYS1feJYyeXJ8YfdGJoHXr2/6va67FGBGaZdqRf9javA
+	w8VNDBCWo33wx99S6STjCDSSIECDQ15yLCIh0jDZMbzkNdhAguqK4yi1rOStWvEnO3cGFvZKujQ
+	dcJ9UiGoBbFnTmiY+EzV/F/4MX+Voweb8rws/1W7IYAr2kCimL4892Liz/7KTGENrHclLbD7hjF
+	e6/sseD0ZEwnvCcdIDWcgqP8NcfAkv+kKbrh170Ybg68EmjUk0xNN42+RJVu1OXzuF3z2vEpFxz
+	jdtTduECUO4g7jwMqfHxUf5jAjZjmOn1Np+UEjKSJTHLOSqqpowDgOodnfd16fOvRg0KjBba11b
+	LnyNWMml4MmLJIWvWv+fGRyE5Hctkc5d9LgZc=
+X-Received: by 2002:a05:6000:2c13:b0:491:fd47:5df3 with SMTP id
+ ffacd0b85a97d-4abab02d216mr72153527f8f.7.1796157613642; Tue, 01 Dec 2026
+ 12:40:13 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,113 +105,145 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 981642000E
-X-Stat-Signature: 89cihd9eakn96a3gahh75j4pwy41p9nr
-X-Rspamd-Server: rspamout02
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/O/N1yh/Oi0vcGPeV38FcyOjT+I2YcLek=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=p3vaVfbGI2W+Rcd1UOsRsI+EVHQhLzubJXzTNvZlxxs=; b=jpuZ0MTu+FMJM0G2DNePycYOcUsBvjjQcDt5gH9Ne1Hq2lh2NlRfnyt/pm9MvScSRHyDlZpNpTOHD4cQLY6JR254XVWiKLVPOlb+8ekwwWVu37VaKoF2gABUV8QSAkczalZM76vkgjYTGnwt0sGU5EWgiG+i9NZVlhSMjKPdnDI=
-X-HE-Tag: 1796157469-471309
-X-HE-Meta: U2FsdGVkX18LoLRelFQoOADmZE8bili0b5+jxmF4AAlsgOXsOz5mnATvKBH96l1/fXR4y2WYckV5e3kHoNRR++wSKZqLzzWlGBWRVRuaBAMDElq8o1HqDFF66LiRqkf1+Hh+/PMdAkbsLfK5FfDeE0wxe47HXxyP5su3VRSJU6D3ROakR4xEuaxO51xymefa81MJWVlScl7m7TG2dpwX7qsjV9/fpQqDq6nJxLAW1I8EActJgDRC8j1+xE3blUF4ACXppes86G417EqvxHj1dOrl1Ylr3v/ADzSuzB+3oAVIxFIV55U/UUUDllK1B6yPhr72dnwmsRjKSy/7KJ5OhtywWbNbpDP7
+References: <20261130122035.1586780-1-dwindsor@gmail.com>
+In-Reply-To: <20261130122035.1586780-1-dwindsor@gmail.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Tue, 1 Dec 2026 13:40:02 -0700
+X-Gm-Features: Aa3M54rdT2stOTbDPzB3xcwUcuHEhWC6BY8CJF21EA278Y9gvnFm__pnWi2lQQ8
+Message-ID: <CAEf4BzbBxNWrT+VNwXKFwgjqid9xWACxD1jzwE-=FyOJ9wHVOQ@mail.gmail.com>
+Subject: Re: [PATCH] uprobes/x86: Recognize user ENDBR64 without kernel IBT
+To: David Windsor <dwindsor@gmail.com>
+Cc: peterz@infradead.org, oleg@redhat.com, mhiramat@kernel.org, x86@kernel.org, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	hpa@zytor.com, andrii@kernel.org, jolsa@kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 01 Dec 2026 20:23:29 +0000
-sashiko-bot@kernel.org wrote:
+On Mon, Nov 30, 2026 at 5:20=E2=80=AFAM David Windsor <dwindsor@gmail.com> =
+wrote:
+>
+> When a uprobe is placed at the start of a function, the prologue has not
+> run yet and the return address is still at *regs->sp. To capture the
+> caller, the unwinder checks is_uprobe_at_func_entry(), which looks at
+> the probed instruction for a push %rbp or an endbr64.
+>
+> The endbr64 check uses is_endbr(). On a kernel built without
+> CONFIG_X86_KERNEL_IBT that is a stub returning false, so a uprobe on a
+> function starting with endbr64 is not treated as a function entry and
+> the caller is missing from the stack trace. Most binaries start their
+> functions with endbr64 since -fcf-protection=3Dbranch is on by default.
+>
+> Whether the user binary contains endbr64 has nothing to do with whether
+> the kernel was built with IBT. Compare the probed instruction against
+> gen_endbr() instead, and move gen_endbr() out of the HAS_KERNEL_IBT
+> block so it is available without kernel IBT. is_endbr() is unchanged.
+>
+> Fixes: cfa7f3d2c526 ("perf,x86: avoid missing caller address in stack tra=
+ces captured in uprobe")
+> Signed-off-by: David Windsor <dwindsor@gmail.com>
+> ---
+>  arch/x86/include/asm/ibt.h | 39 +++++++++++++++++++++++---------------
+>  arch/x86/kernel/uprobes.c  | 11 +++++++++--
+>  2 files changed, 33 insertions(+), 17 deletions(-)
+>
+> diff --git a/arch/x86/include/asm/ibt.h b/arch/x86/include/asm/ibt.h
+> index 5e45d6424722..c0cf481d50d5 100644
+> --- a/arch/x86/include/asm/ibt.h
+> +++ b/arch/x86/include/asm/ibt.h
+> @@ -17,6 +17,30 @@
+>   *
+>   * When all the above are satisfied, HAS_KERNEL_IBT will be 1, otherwise=
+ 0.
+>   */
+> +
+> +#ifndef __ASSEMBLER__
+> +
+> +/*
+> + * Not dependent on HAS_KERNEL_IBT: userspace can contain ENDBR64 regard=
+less
+> + * of whether the kernel itself is built with IBT.
+> + */
+> +static __always_inline __attribute_const__ u32 gen_endbr(void)
+> +{
+> +       u32 endbr;
+> +
+> +       /*
+> +        * Generate ENDBR64 in a way that is sure to not result in
+> +        * an ENDBR64 instruction as immediate.
+> +        */
+> +       asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
+> +             "not %[endbr]\n\t"
+> +              : [endbr] "=3D&r" (endbr) );
+> +
+> +       return endbr;
+> +}
+> +
+> +#endif /* __ASSEMBLER__ */
+> +
+>  #if defined(CONFIG_X86_KERNEL_IBT) && !defined(__DISABLE_EXPORTS)
+>
+>  #define HAS_KERNEL_IBT 1
+> @@ -41,21 +65,6 @@
+>         _ASM_PTR fname "\n\t"                           \
+>         ".popsection\n\t"
+>
+> -static __always_inline __attribute_const__ u32 gen_endbr(void)
+> -{
+> -       u32 endbr;
+> -
+> -       /*
+> -        * Generate ENDBR64 in a way that is sure to not result in
+> -        * an ENDBR64 instruction as immediate.
+> -        */
+> -       asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
+> -             "not %[endbr]\n\t"
+> -              : [endbr] "=3D&r" (endbr) );
+> -
+> -       return endbr;
+> -}
+> -
 
-
-> [ ... ]
-> > @@ -1495,47 +1464,33 @@ static void filter_free_subsystem_filters(struct trace_subsystem_dir *dir,  
-> [ ... ]
-> > -	list_for_each_entry(file, &tr->events, list) {
-> > -		if (file->system != dir || !file->filter)
-> > -			continue;
-> > -		__free_subsystem_filter(file);
-> > +		event_clear_filter(file);
-> >  	}
-> > -	__free_filter(filter);
-> > +
-> > +	delay_free_filter(filter_list);
-> >  }  
-> 
-> [Severity: Low]
-> Removing the fallback path in filter_free_subsystem_filters() leaves
-> __free_subsystem_filter() unused.  Should it be removed as well?
-
-Oh yes, thanks!
-
-
-> 
-> > @@ -2377,9 +2332,9 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
-> >  				char *filter_string)
-> >  {
-> >  	struct trace_event_file *file;
-> > -	struct filter_list *filter_item;
-> >  	struct event_filter *filter = NULL;
-> > -	struct filter_head *filter_list;
-> > +	struct event_filter *filter_list;
-> > +	struct event_filter *efilter;
-> >  	bool fail = true;
-> >  	int ret = -ENOMEM;
-> >  	int err;
-> > @@ -2413,18 +2368,16 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
-> >  			fail = false;
-> >  		}
-> >  
-> > -		filter_item = kzalloc_obj(*filter_item);
-> > -		if (!filter_item)
-> > -			goto fail_mem;
-> > -
-> > -		list_add_tail(&filter_item->list, &filter_list->list);
-> >  		/*
-> >  		 * Regardless of if this returned an error, we still
-> >  		 * replace the filter for the call.
-> >  		 */
-> > -		filter_item->filter = event_filter(file);
-> > +		efilter = event_filter(file);
-> >  		event_set_filter(file, filter);
-> >  		filter = NULL;
-> > +
-> > +		if (efilter)
-> > +			list_add_tail(&efilter->list, &filter_list->list);
-> >  	}  
-> 
-> [Severity: High]
-> Does free_filter_list() pass uninitialized filter_list->prog and
-> filter_list->filter_string pointers to free_prog() and kfree()?
-> 
-> process_system_preds() still allocates a dummy filter_list with
-> kmalloc_obj() and only initializes filter_list->list:
-
-Bah, I was thinking that kmalloc_obj() zeroed out the memory, but it's just
-a normal kmalloc. I need to switch that to a kzalloc_obj().
-
-> 
-> kernel/trace/trace_events_filter.c:process_system_preds() {
-> 	...
-> 	filter_list = kmalloc_obj(*filter_list);
-> 	if (!filter_list)
-> 		return -ENOMEM;
-> 
-> 	INIT_LIST_HEAD(&filter_list->list);
-> 	...
-> }
-> 
-> Because free_filter_list() now calls __free_filter(filter_list) on the
-> list head itself instead of kfree(filter_list), writing a subsystem filter
-> causes __free_filter() to dereference and free uninitialized heap memory
-> from filter_list->prog and filter_list->filter_string.
-> 
-> Could process_system_preds() initialize filter_list to NULL and use the
-> first non-NULL efilter as the list head, matching
-> filter_free_subsystem_filters()?
-> 
-
-Yes, and that's because I thought the temporary filter was zeroed out, but
-it wasn't.
-
-v2 on the way.
-
--- Steve
+would anything break if is_endbr() detect endb64 instruction even if
+!HAS_KERNEL_IBT?
 
 
+>  static __always_inline __attribute_const__ u32 gen_endbr_poison(void)
+>  {
+>         /*
+> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> index fc07bcd0f462..bbb71ec44c6a 100644
+> --- a/arch/x86/kernel/uprobes.c
+> +++ b/arch/x86/kernel/uprobes.c
+> @@ -15,9 +15,11 @@
+>  #include <linux/syscalls.h>
+>
+>  #include <linux/kdebug.h>
+> +#include <linux/unaligned.h>
+>  #include <asm/processor.h>
+>  #include <asm/insn.h>
+>  #include <asm/insn-eval.h>
+> +#include <asm/ibt.h>
+>  #include <asm/mmu_context.h>
+>  #include <asm/nops.h>
+>
+> @@ -1928,8 +1930,13 @@ bool is_uprobe_at_func_entry(struct pt_regs *regs)
+>         if (auprobe->insn[0] =3D=3D 0x55)
+>                 return true;
+>
+> -       /* endbr64 (64-bit only) */
+> -       if (user_64bit_mode(regs) && is_endbr((u32 *)auprobe->insn))
+> +       /*
+> +        * endbr64 (64-bit only). Compare against gen_endbr() rather than
+> +        * is_endbr(): the latter is a stub when CONFIG_X86_KERNEL_IBT is
+> +        * unset, but userspace can contain ENDBR64 regardless.
+> +        */
+> +       if (user_64bit_mode(regs) &&
+> +           get_unaligned((u32 *)auprobe->insn) =3D=3D gen_endbr())
+>                 return true;
+>
+>         return false;
+> --
+> 2.53.0
+>
