@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214797;
-	b=ANHSJnBFXpQP48iAuRF9LWmZmPq7qZrA8m+eAdRxxrP0m3L+1xsryVtPp4ari5V734+X
-	 liHRCXb4DZBPYcxhb0bbf0idEHofm6LhHTlySThmLGDUpLc1tm4njPDLl7Hxson5mTOwH
-	 gYzmi7VrgJ1h8eetiLRE+dneo9lK108l6ckjgPuKvNUGnvSHemj2iZ2IFGJko1UMId3OF
-	 xknVp1BESmFkbXB6gLOFK5tep32rPL4fOV2yETMvK97hqNCSZsH7A4pTr7nrdVb75sAqF
-	 zJSqO0U1oT8X3Fg1A4d5kL5UhPAaFs1pyho5Nkr1BzdlsCiK4mSkcOwwULIwvDeI5/A==
+	t=1796214807;
+	b=UPOHllhUN/yXY0AZsRzs76BGW3gfv798x9R5XcU4F+UG9ePWDPIihrfODiaI7apXIaaL
+	 jfh+d9fad2d+Z3+5OAzXWHYED15k9lnYHjIgf9CPXq95KBEsDyJBw2gO6YFk8Ku6N4CVp
+	 SpHyzWcWFH9oJZjq25Z5tYncNKe/82gKDUtVXsDsEeR5P1GsNL6m3PGFuZOYo7/Qo5Yvm
+	 bgWe0WzqcWGJ1VtM/esva6uykmJV9A7B19IC23f3pRYv9xAxnFbeqIIe0MhSZXVg+iqew
+	 DgM+UBYiOYY2JxnJLI90k7/0BoJOIXXz5Zfh/0ep/rT/XQGz35EdwI2rZBZsuhQRclA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BzNQQI1D5+/prt3FZViz8cN9KDKEaL//RI8MZEdpgUM=;
-	b=urvHrvvxjSl7Xn+lT8g1RfcmRZbq7QA2EKUmhzB7SojybuLb41jvhg1afo0nuqT8Qooa
-	 Xks9LUR3mDe40PgWH+YbM4ntEQbSCaFiD8MA/eHBJAYK6U0FtCUlTIQ0Lhk4zVn2YdDu7
-	 EGPpoirn2HbOR2LjtAOVHY8oi3eBSjEB8OB7fw/m4Zvj3m6wqvpXdJzYBToN+jrQdj61j
-	 NwA2QAzRycwy2mS0N4Cq0QFGaO7pIItCeBLSrWK0hR1ru68baRLGeiEgcxUYua/iq58IG
-	 CbBqdpaCE6MkKBZZYEWQ2Q7+ZxtJNP5FF1qzW7oXuAxYpsDaaMBqRBeB80x4Wu3ZTmg==
+	bh=93TPDdqRcEV+5etdT1S5rQBZmtnODAzCqjdzoOIMiEc=;
+	b=K/0WEKGfUTGYrWPa7oFi2bqOtfwm4Ov8RSgoqZopRrc6XJ/TZACSDIf0GAkCKDB0Nqcf
+	 zBJ9K90gNaqIip+FAat6cDTasDQPq+hfFRd3RJaTvI6HU+wRWZyzEtZtzx/1AicHIWj8f
+	 Jfovk8+wJzr+9iKLxvcnhfP+OtBd7EhXSiVCwxp3IzujP/zQ10eEnUIapuYkSn7YxyaNE
+	 ZUpKHjmjw07t6JJyefJKlJUZ3QT2WMg9IRLdMuFCzuzz1mm6B0CxYL+zHliIbQNser39J
+	 r9YtaIU3qzY+NZIJ+WD0E+1SeKVA7JWvsAzvQROiMahYRnuxvD+G8dOW9LUga5JrgvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfkjKi+2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YC/MY3jG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC06606A32A;
-	Wed,  2 Dec 2026 12:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9753F606A325;
+	Wed,  2 Dec 2026 12:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfkjKi+2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B941A1F00893;
-	Wed,  2 Dec 2026 12:33:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YC/MY3jG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 312D91F00897;
+	Wed,  2 Dec 2026 12:33:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214796;
-	bh=BzNQQI1D5+/prt3FZViz8cN9KDKEaL//RI8MZEdpgUM=;
+	s=k20260515; t=1796214807;
+	bh=93TPDdqRcEV+5etdT1S5rQBZmtnODAzCqjdzoOIMiEc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kfkjKi+2vzlVH8gio5nLHymzx2ivkSL2SkLA9kXwMeVHdu8hgJZsbNY56FObRsN5m
-	 7F3uzattRC4IHQ8ro+seieTnC+brb7dKPs1o6qtuKF3IYTektbVAvaPZFuC0yw/IGd
-	 h3gvAfJmH4I9GGgu+aaelw/fW3R/k+MDPKIWKYBwIT9wvfjxx/LBLfKc7bGxlLtv71
-	 X4hgN7k+bNiVtn29QcJG+tBvi+0IZOd2X3cbXHSzgi40KTql/or9ZB2B71E6uJ7/j/
-	 0IYXJNJpxzlI7q5xtFnwJXgPZlJCvguiFUc7U+b46crGLhPgyQRVq4fWP8DNn5yG/O
-	 eNiTzkoDSpFig==
+	b=YC/MY3jGP06qtx7LWqIdz0whqd6BKIebu1vfEMEin3u8GkL1yokEw/MmqjrE3XhV0
+	 /AArc6A68dwYiu5E8OPEM9IzKbF9DKbB3DJsPIHUNJhH3wBmotyn228px2JZ2cQHqO
+	 DpRo/sWfpgiroaMBi3jmOPo/oKa+UNx7EzjzsOHCtTOBvTZr5nkfb/5XVUk0mBEhlN
+	 opNhg5a+gIJd67rn2/Xm39mYy1U1gBBGKlORy5LlzKk+dPSA1wreGqCtlin3Qa96FD
+	 qkI1YCWSfki+Cg7kVUy3DpfVKvIh4AbgdXGaR1c0a7QzaiJXRYf/uLJ9h6T0LhfH0j
+	 aVmnVgGTN+xAA==
 From: Jiri Olsa <jolsa@kernel.org>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -52,9 +52,9 @@ Cc: bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Quentin Monnet <qmo@kernel.org>,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 15/31] bpf: Add get_func_arg[_cnt] support for kprobe multi functions
-Date: Wed,  2 Dec 2026 13:30:19 +0100
-Message-ID: <20261202123035.10335-16-jolsa@kernel.org>
+Subject: [PATCH RFC bpf-next 16/31] bpf: Add get_func_arg[_cnt] support for kprobe multi inlined functions
+Date: Wed,  2 Dec 2026 13:30:20 +0100
+Message-ID: <20261202123035.10335-17-jolsa@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
 References: <20261202123035.10335-1-jolsa@kernel.org>
@@ -69,433 +69,319 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Adding support for bpf_get_func_arg and bpf_get_func_arg_cnt helpers
-in kprobe multi programs.
+Adding bpf_get_func_arg and bpf_get_func_arg_cnt helpers support for
+inlined instances attached with BPF_F_KPROBE_MULTI_INLINE flag.
 
-The number of arguments is read from function's BTF during the attach
-and the argument value is read from ftrace_regs. The BTF lookup is done
-only for programs that call the helpers.
+The program attached to inlined instance gets pt_regs of the probed
+instruction, where the arguments are not in the argument registers.
+Their locations are described in inline BTF, so store the location
+prototype of each instance and use it in the helpers.
 
-The kprobe multi link does not need kernel BTF so far and that stays
-the same for programs that do not call the helpers. For programs that
-do, the number of arguments is zero for functions without BTF, the
-attach does not fail.
+The register value is read with regs_get_dwarf_register function, so
+the support is at the moment limited to x86_64.
 
-The arguments are not available in return probe and for inlined
-instances, the support for those is added in following change.
+The bpf_get_func_arg helper fails with:
+
+  -EINVAL     for argument index out of the number of arguments
+  -ENOENT     for argument without location (likely optimized out)
+  -EFAULT     if the argument can't be read from its location
+  -EOPNOTSUPP for unsupported location
 
 Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- include/linux/bpf.h            |   1 +
- include/uapi/linux/bpf.h       |  10 ++
- kernel/bpf/verifier.c          |   3 +
- kernel/trace/bpf_trace.c       | 179 +++++++++++++++++++++++++++++++--
- tools/include/uapi/linux/bpf.h |  10 ++
- 5 files changed, 192 insertions(+), 11 deletions(-)
+ include/uapi/linux/bpf.h       |  13 ++--
+ kernel/trace/bpf_trace.c       | 132 ++++++++++++++++++++++++++++++---
+ tools/include/uapi/linux/bpf.h |  13 ++--
+ 3 files changed, 137 insertions(+), 21 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 94560bd9dccc..0c700a08bb0c 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2073,6 +2073,7 @@ struct bpf_prog {
- 				enforce_expected_attach_type:1, /* Enforce expected_attach_type checking at attach time */
- 				call_get_stack:1, /* Do we call bpf_get_stack() or bpf_get_stackid() */
- 				call_get_func_ip:1, /* Do we call get_func_ip() */
-+				call_get_func_arg:1, /* Do we call get_func_arg[_cnt]() */
- 				call_session_cookie:1, /* Do we call bpf_session_cookie() */
- 				tstamp_type_access:1, /* Accessed __sk_buff->tstamp_type */
- 				sleepable:1;	/* BPF program is sleepable */
 diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
-index 3b97904851f4..863b911c4bc5 100644
+index 863b911c4bc5..eab777547afd 100644
 --- a/include/uapi/linux/bpf.h
 +++ b/include/uapi/linux/bpf.h
-@@ -5680,9 +5680,14 @@ union bpf_attr {
-  *		Get **n**-th argument register (zero based) of the traced function (for tracing programs)
+@@ -5681,13 +5681,16 @@ union bpf_attr {
   *		returned in **value**.
   *
-+ *		For kprobe multi programs get **n**-th argument (zero based) of
-+ *		the traced function.
-+ *
+  *		For kprobe multi programs get **n**-th argument (zero based) of
+- *		the traced function.
++ *		the traced function or of its inlined instance.
+  *
   *	Return
   *		0 on success.
   *		**-EINVAL** if n >= argument register count of traced function.
-+ *		**-EOPNOTSUPP** for kprobe multi programs executed in return
-+ *		probe or for inlined instances.
+- *		**-EOPNOTSUPP** for kprobe multi programs executed in return
+- *		probe or for inlined instances.
++ *		**-ENOENT** if the argument of inlined instance has no location.
++ *		**-EFAULT** if the argument of inlined instance can't be read.
++ *		**-EOPNOTSUPP** if the location of inlined instance argument is
++ *		not supported or for kprobe multi programs executed in return
++ *		probe.
   *
   * long bpf_get_func_ret(void *ctx, u64 *value)
   *	Description
-@@ -5698,8 +5703,13 @@ union bpf_attr {
-  *		Get number of registers of the traced function (for tracing programs) where
+@@ -5704,12 +5707,12 @@ union bpf_attr {
   *		function arguments are stored in these registers.
   *
-+ *		For kprobe multi programs get number of arguments of the traced
-+ *		function.
-+ *
+  *		For kprobe multi programs get number of arguments of the traced
+- *		function.
++ *		function or of its inlined instance.
+  *
   *	Return
   *		The number of argument registers of the traced function.
-+ *		0 for kprobe multi programs attached with
-+ *		**BPF_F_KPROBE_MULTI_RETURN** flag or for inlined instances.
+  *		0 for kprobe multi programs attached with
+- *		**BPF_F_KPROBE_MULTI_RETURN** flag or for inlined instances.
++ *		**BPF_F_KPROBE_MULTI_RETURN** flag.
   *
   * int bpf_get_retval(void)
   *	Description
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 18c59ae784eb..a2a8dffd44b6 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -13479,6 +13479,9 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
- 		env->prog->call_get_func_ip = true;
- 	}
- 
-+	if (func_id == BPF_FUNC_get_func_arg || func_id == BPF_FUNC_get_func_arg_cnt)
-+		env->prog->call_get_func_arg = true;
-+
- 	/* a call that only a speculative state reaches is dead code */
- 	if (func_id == BPF_FUNC_override_return && !env->cur_state->speculative)
- 		env->prog->kprobe_override = 1;
 diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 552a7420fb8c..f9b63cf5f66f 100644
+index f9b63cf5f66f..af7d258d7357 100644
 --- a/kernel/trace/bpf_trace.c
 +++ b/kernel/trace/bpf_trace.c
-@@ -1358,6 +1358,11 @@ static inline bool is_trace_fsession(const struct bpf_prog *prog)
- 		prog->expected_attach_type == BPF_TRACE_FSESSION_MULTI);
- }
- 
-+#ifdef CONFIG_FPROBE
-+static const struct bpf_func_proto bpf_get_func_arg_proto_kprobe_multi;
-+static const struct bpf_func_proto bpf_get_func_arg_cnt_proto_kprobe_multi;
-+#endif
-+
- static const struct bpf_func_proto *
- kprobe_prog_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- {
-@@ -1384,6 +1389,12 @@ kprobe_prog_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- 		if (is_uprobe_multi(prog))
- 			return &bpf_get_attach_cookie_proto_umulti;
- 		return &bpf_get_attach_cookie_proto_trace;
-+#ifdef CONFIG_FPROBE
-+	case BPF_FUNC_get_func_arg:
-+		return is_kprobe_multi(prog) ? &bpf_get_func_arg_proto_kprobe_multi : NULL;
-+	case BPF_FUNC_get_func_arg_cnt:
-+		return is_kprobe_multi(prog) ? &bpf_get_func_arg_cnt_proto_kprobe_multi : NULL;
-+#endif
- 	default:
- 		return bpf_tracing_func_proto(func_id, prog);
- 	}
-@@ -2394,6 +2405,7 @@ struct bpf_kprobe_multi_link {
- 	struct fprobe fp;
- 	unsigned long *addrs;
- 	u64 *cookies;
-+	u8 *args_cnt;
- 	u32 cnt;
- 	u32 mods_cnt;
- 	struct module **mods;
-@@ -2405,6 +2417,7 @@ struct bpf_kprobe_multi_run_ctx {
+@@ -2382,10 +2382,13 @@ struct bpf_kprobe_multi_link;
+ struct inline_site {
+ 	struct kprobe kp;
  	struct bpf_kprobe_multi_link *link;
- 	unsigned long entry_ip;
- 	struct inline_site *site;
-+	struct ftrace_regs *fregs;
++	const struct btf *btf;
++	const struct btf_type *loc_proto;
+ 	u64 cookie;
+ 	u32 sym_idx;
+ 	u32 func_id;
+ 	bool has_entry;
++	bool is_vmlinux;
+ 	bool traceable;
  };
  
- struct user_syms {
-@@ -2558,6 +2571,7 @@ static void bpf_kprobe_multi_link_dealloc(struct bpf_link *link)
- 	kvfree(kmulti_link->inlines.kps);
- 	kvfree(kmulti_link->addrs);
- 	kvfree(kmulti_link->cookies);
-+	kvfree(kmulti_link->args_cnt);
- 	kfree(kmulti_link->mods);
- 	kfree(kmulti_link);
- }
-@@ -2660,14 +2674,15 @@ static void bpf_kprobe_multi_cookie_swap(void *a, void *b, int size, const void
- {
- 	const struct bpf_kprobe_multi_link *link = priv;
- 	unsigned long *addr_a = a, *addr_b = b;
--	u64 *cookie_a, *cookie_b;
--
--	cookie_a = link->cookies + (addr_a - link->addrs);
--	cookie_b = link->cookies + (addr_b - link->addrs);
-+	u32 idx_a = addr_a - link->addrs;
-+	u32 idx_b = addr_b - link->addrs;
- 
--	/* swap addr_a/addr_b and cookie_a/cookie_b values */
-+	/* swap addr_a/addr_b and related cookie and args_cnt values */
- 	swap(*addr_a, *addr_b);
--	swap(*cookie_a, *cookie_b);
-+	if (link->cookies)
-+		swap(link->cookies[idx_a], link->cookies[idx_b]);
-+	if (link->args_cnt)
-+		swap(link->args_cnt[idx_a], link->args_cnt[idx_b]);
- }
- 
- static int bpf_kprobe_multi_addrs_cmp(const void *a, const void *b)
-@@ -2718,6 +2733,78 @@ static u64 bpf_kprobe_multi_entry_ip(struct bpf_run_ctx *ctx)
+@@ -2733,6 +2736,109 @@ static u64 bpf_kprobe_multi_entry_ip(struct bpf_run_ctx *ctx)
  	return run_ctx->entry_ip;
  }
  
 +/*
-+ * Get number of arguments of the function we got executed for
-+ * through its entry probe.
++ * Get @n-th argument of the inlined instance @site from its location
++ * described in inline BTF, @regs are registers of the probed instruction.
 + */
-+static int kprobe_multi_entry_args_cnt(struct bpf_kprobe_multi_run_ctx *run_ctx)
++static int inline_site_arg(const struct inline_site *site, struct pt_regs *regs,
++			   u32 n, u64 *value)
 +{
-+	struct bpf_kprobe_multi_link *link = run_ctx->link;
-+	unsigned long entry_ip = run_ctx->entry_ip;
-+	unsigned long *addr;
++	const struct btf_loc_param *p;
++	const struct btf_type *t;
++	u32 id, flags, vlen;
++	unsigned long regval;
++	u64 val, mem = 0;
++	int err;
 +
-+	if (!link->args_cnt)
-+		return -EOPNOTSUPP;
-+	addr = bsearch(&entry_ip, link->addrs, link->cnt, sizeof(entry_ip),
-+		       bpf_kprobe_multi_addrs_cmp);
-+	if (!addr)
-+		return -EOPNOTSUPP;
-+	return link->args_cnt[addr - link->addrs];
-+}
-+
-+BPF_CALL_3(bpf_get_func_arg_kprobe_multi, struct pt_regs *, regs, u32, n, u64 *, value)
-+{
-+	struct bpf_kprobe_multi_run_ctx *run_ctx;
-+	int cnt;
-+
-+	run_ctx = container_of(current->bpf_ctx, struct bpf_kprobe_multi_run_ctx,
-+			       session_ctx.run_ctx);
-+	/* Arguments of inlined instances are not supported. */
-+	if (run_ctx->site)
-+		return -EOPNOTSUPP;
-+	/* The arguments are not available in return probe. */
-+	if (run_ctx->session_ctx.is_return)
-+		return -EOPNOTSUPP;
-+
-+	cnt = kprobe_multi_entry_args_cnt(run_ctx);
-+	if (cnt < 0)
-+		return cnt;
-+	if (n >= cnt)
++	if (n >= btf_type_vlen(site->loc_proto))
 +		return -EINVAL;
-+	*value = ftrace_regs_get_argument(run_ctx->fregs, n);
++
++	/* There's no location for the argument, it's likely optimized out. */
++	id = btf_loc_proto_params(site->loc_proto)[n];
++	if (!id)
++		return -ENOENT;
++
++	/*
++	 * The location is BTF_KIND_LOC_PARAM type, its size is the size
++	 * of the argument and its flags say how to get the argument value
++	 * from the vlen number of 32-bit values that follow.
++	 */
++	t = btf_type_by_id(site->btf, id);
++	p = btf_loc_param(t);
++	vlen = btf_type_vlen(t);
++	flags = p->flags;
++
++	/* The value needs to fit in u64. */
++	if (t->size > sizeof(u64))
++		return -EOPNOTSUPP;
++
++	/*
++	 * The argument is constant, stored in the first value, 64-bit
++	 * constant is stored in two values in {lo, hi} order.
++	 */
++	if (flags & BTF_LOC_PARAM_CONST) {
++		val = p->values[0];
++		if (vlen > 1)
++			val |= (u64)p->values[1] << 32;
++		if (flags & BTF_LOC_PARAM_ADDR) {
++			/* The address is relative to the kernel image start. */
++			if (!site->is_vmlinux)
++				return -EOPNOTSUPP;
++			val += (unsigned long)_text;
++		} else if (flags & BTF_LOC_PARAM_SIGNED) {
++			/* Sign extend the constant from the argument size. */
++			val = sign_extend64(val, t->size * 8 - 1);
++		}
++		*value = val;
++		return 0;
++	}
++
++	/*
++	 * The rest of the locations is based on register, the first value
++	 * is its DWARF number.
++	 */
++
++	/* Value stored in two registers. */
++	if (flags == BTF_LOC_PARAM_REG && vlen > 1)
++		return -EOPNOTSUPP;
++
++	/*
++	 * Fails for registers we don't have value for, which includes
++	 * frame base register (BTF_LOC_PARAM_FBREG).
++	 */
++	err = regs_get_dwarf_register(regs, p->values[0], &regval);
++	if (err)
++		return err;
++	val = regval;
++
++	/*
++	 * The offset follows the register number, it's either signed
++	 * 32-bit value or 64-bit value in {lo, hi} order.
++	 */
++	if (flags & BTF_LOC_PARAM_OFFSET) {
++		if (vlen > 2)
++			val += (u64)p->values[2] << 32 | p->values[1];
++		else
++			val += (s32)p->values[1];
++	}
++
++	/*
++	 * Without dereference the argument is the register value (plus
++	 * offset) itself, otherwise it's address the argument is read from.
++	 */
++	if (flags & BTF_LOC_PARAM_DEREF) {
++		if (copy_from_kernel_nofault(&mem, (void *)(unsigned long)val, t->size))
++			return -EFAULT;
++		/* On big endian the argument was read to the high bytes of mem. */
++		if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
++			mem >>= (sizeof(mem) - t->size) * 8;
++		val = mem;
++	}
++
++	*value = val;
 +	return 0;
 +}
 +
-+static const struct bpf_func_proto bpf_get_func_arg_proto_kprobe_multi = {
-+	.func		= bpf_get_func_arg_kprobe_multi,
-+	.ret_type	= RET_INTEGER,
-+	.arg1_type	= ARG_PTR_TO_CTX,
-+	.arg2_type	= ARG_ANYTHING,
-+	.arg3_type	= ARG_PTR_TO_FIXED_SIZE_MEM | MEM_UNINIT | MEM_WRITE | MEM_ALIGNED,
-+	.arg3_size	= sizeof(u64),
-+};
-+
-+BPF_CALL_1(bpf_get_func_arg_cnt_kprobe_multi, struct pt_regs *, regs)
-+{
-+	struct bpf_kprobe_multi_run_ctx *run_ctx;
-+	int cnt;
-+
-+	run_ctx = container_of(current->bpf_ctx, struct bpf_kprobe_multi_run_ctx,
-+			       session_ctx.run_ctx);
-+	/* Arguments of inlined instances are not supported. */
-+	if (run_ctx->site)
-+		return 0;
-+
-+	cnt = kprobe_multi_entry_args_cnt(run_ctx);
-+	return cnt < 0 ? 0 : cnt;
-+}
-+
-+static const struct bpf_func_proto bpf_get_func_arg_cnt_proto_kprobe_multi = {
-+	.func		= bpf_get_func_arg_cnt_kprobe_multi,
-+	.ret_type	= RET_INTEGER,
-+	.arg1_type	= ARG_PTR_TO_CTX,
-+};
-+
- static __always_inline int
- kprobe_multi_link_prog_run(struct bpf_kprobe_multi_link *link,
- 			   struct inline_site *site,
-@@ -2732,6 +2819,7 @@ kprobe_multi_link_prog_run(struct bpf_kprobe_multi_link *link,
- 		.link = link,
- 		.entry_ip = entry_ip,
- 		.site = site,
-+		.fregs = fregs,
- 	};
- 	struct bpf_run_ctx *old_run_ctx;
- 	int err;
-@@ -2955,6 +3043,7 @@ struct inline_lookup {
- 	const char **syms;
- 	unsigned long *addrs;
- 	u64 *cookies;
-+	u8 *args_cnt;
- 	u32 syms_cnt;
- 
- 	/* Output */
-@@ -3068,6 +3157,49 @@ static int inline_lookup_modules(struct inline_lookup *lookup)
- }
- #endif
- 
-+/* Get number of arguments of the function from its BTF, zero if there's none. */
-+static u8 func_args_cnt(const char *name)
-+{
-+	const struct btf_type *t;
-+	struct btf *btf;
-+	u32 cnt = 0;
-+	s32 id;
-+
-+	id = bpf_find_btf_id(name, BTF_KIND_FUNC, &btf);
-+	if (id < 0)
-+		return 0;
-+	t = btf_type_by_id(btf, btf_type_by_id(btf, id)->type);
-+	if (btf_type_is_func_proto(t))
-+		cnt = btf_type_vlen(t);
-+	/* Do not count variable arguments. */
-+	if (cnt && !btf_params(t)[cnt - 1].type)
-+		cnt--;
-+	btf_put(btf);
-+	return min(cnt, U8_MAX);
-+}
-+
-+/*
-+ * Get number of arguments for @cnt functions in @addrs, the function
-+ * name is taken from @syms if it's provided, otherwise it's resolved
-+ * from the function address.
-+ */
-+static void kprobe_multi_args_cnt(u8 *args_cnt, const char **syms,
-+				  unsigned long *addrs, u32 cnt)
-+{
-+	char buf[KSYM_NAME_LEN];
-+	const char *name;
-+	u32 i;
-+
-+	for (i = 0; i < cnt; i++) {
-+		/* Function that has only inlined instances. */
-+		if (!addrs[i])
-+			continue;
-+		name = syms ? syms[i] : kallsyms_lookup(addrs[i], NULL, NULL, NULL, buf);
-+		if (name)
-+			args_cnt[i] = func_args_cnt(name);
-+	}
-+}
-+
  /*
-  * Sort instances by symbol name and address, so instances of each
-  * symbol are next to each other, and get rid of duplicates.
-@@ -3169,6 +3301,8 @@ static int inline_lookup_symbols(struct inline_lookup *lookup)
- 		addrs[j] = addrs[i];
- 		if (cookies)
- 			cookies[j] = cookies[i];
-+		if (lookup->args_cnt)
-+			lookup->args_cnt[j] = lookup->args_cnt[i];
- 		j++;
- 	}
+  * Get number of arguments of the function we got executed for
+  * through its entry probe.
+@@ -2759,9 +2865,8 @@ BPF_CALL_3(bpf_get_func_arg_kprobe_multi, struct pt_regs *, regs, u32, n, u64 *,
  
-@@ -3257,6 +3391,7 @@ int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	u32 flags, cnt, size;
- 	void __user *uaddrs;
- 	u64 *cookies = NULL;
-+	u8 *args_cnt = NULL;
- 	void __user *usyms;
- 	bool strict;
- 	int err;
-@@ -3335,11 +3470,26 @@ int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 		}
- 	}
+ 	run_ctx = container_of(current->bpf_ctx, struct bpf_kprobe_multi_run_ctx,
+ 			       session_ctx.run_ctx);
+-	/* Arguments of inlined instances are not supported. */
+ 	if (run_ctx->site)
+-		return -EOPNOTSUPP;
++		return inline_site_arg(run_ctx->site, regs, n, value);
+ 	/* The arguments are not available in return probe. */
+ 	if (run_ctx->session_ctx.is_return)
+ 		return -EOPNOTSUPP;
+@@ -2791,9 +2896,8 @@ BPF_CALL_1(bpf_get_func_arg_cnt_kprobe_multi, struct pt_regs *, regs)
  
-+	/*
-+	 * The number of arguments is needed only for programs that call
-+	 * bpf_get_func_arg[_cnt] helpers, the arguments are not available
-+	 * in return probe.
-+	 */
-+	if (prog->call_get_func_arg && !(flags & BPF_F_KPROBE_MULTI_RETURN)) {
-+		args_cnt = kvcalloc(cnt, sizeof(*args_cnt), GFP_KERNEL);
-+		if (!args_cnt) {
-+			err = -ENOMEM;
-+			goto error;
-+		}
-+	}
-+
- 	if (uaddrs) {
- 		if (copy_from_user(addrs, uaddrs, size)) {
- 			err = -EFAULT;
- 			goto error;
- 		}
-+		if (args_cnt)
-+			kprobe_multi_args_cnt(args_cnt, NULL, addrs, cnt);
- 	} else {
- 		struct multi_symbols_sort data = {
- 			.cookies = cookies,
-@@ -3358,6 +3508,9 @@ int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
+ 	run_ctx = container_of(current->bpf_ctx, struct bpf_kprobe_multi_run_ctx,
+ 			       session_ctx.run_ctx);
+-	/* Arguments of inlined instances are not supported. */
+ 	if (run_ctx->site)
+-		return 0;
++		return btf_type_vlen(run_ctx->site->loc_proto);
  
- 		err = ftrace_lookup_symbols(us.syms, cnt, addrs);
+ 	cnt = kprobe_multi_entry_args_cnt(run_ctx);
+ 	return cnt < 0 ? 0 : cnt;
+@@ -3057,8 +3161,9 @@ struct inline_lookup {
+ 	u32 cap;
+ };
  
-+		if (args_cnt && (!err || err == -ESRCH))
-+			kprobe_multi_args_cnt(args_cnt, us.syms, addrs, cnt);
-+
- 		/*
- 		 * With inline flag it's ok if the function is not found,
- 		 * as long as it has inlined instance. Unresolved functions
-@@ -3371,6 +3524,7 @@ int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 				.syms_cnt = cnt,
- 				.addrs    = addrs,
- 				.cookies  = cookies,
-+				.args_cnt = args_cnt,
- 			};
+-static int inline_lookup_add(struct inline_lookup *lookup, unsigned long addr,
+-			     u32 sym_idx, u32 func_id)
++static int inline_lookup_add(struct inline_lookup *lookup, const struct btf *btf,
++			     const struct btf_loc *loc, unsigned long addr,
++			     u32 sym_idx, bool is_vmlinux)
+ {
+ 	struct inline_site *sites;
+ 	u32 cap;
+@@ -3077,8 +3182,11 @@ static int inline_lookup_add(struct inline_lookup *lookup, unsigned long addr,
  
- 			err = inline_lookup_symbols(&lookup);
-@@ -3411,16 +3565,18 @@ int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 
- 	link->addrs = addrs;
- 	link->cookies = cookies;
-+	link->args_cnt = args_cnt;
- 	link->cnt = cnt;
- 	link->link.flags = flags;
- 	link->inlines = inlines;
- 
--	if (cookies) {
-+	if (cookies || args_cnt) {
- 		/*
--		 * Sorting addresses will trigger sorting cookies as well
--		 * (check bpf_kprobe_multi_cookie_swap). This way we can
--		 * find cookie based on the address in bpf_get_attach_cookie
--		 * helper.
-+		 * Sorting addresses will trigger sorting cookies and
-+		 * args_cnt as well (check bpf_kprobe_multi_cookie_swap).
-+		 * This way we can find cookie based on the address in
-+		 * bpf_get_attach_cookie helper and number of arguments
-+		 * in bpf_get_func_arg[_cnt] helpers.
- 		 */
- 		sort_r(addrs, cnt, sizeof(*addrs),
- 		       bpf_kprobe_multi_cookie_cmp,
-@@ -3463,6 +3619,7 @@ int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	kfree(link);
- 	kvfree(addrs);
- 	kvfree(cookies);
-+	kvfree(args_cnt);
- 	kvfree(inlines.sites);
- 	return err;
+ 	lookup->sites[lookup->cnt++] = (struct inline_site) {
+ 		.kp.addr = (kprobe_opcode_t *)addr,
++		.btf = btf,
++		.loc_proto = btf_type_by_id(btf, loc->loc_proto),
+ 		.sym_idx = sym_idx,
+-		.func_id = func_id,
++		.func_id = loc->func,
++		.is_vmlinux = is_vmlinux,
+ 	};
+ 	return 0;
  }
+@@ -3088,7 +3196,8 @@ static int inline_lookup_add(struct inline_lookup *lookup, unsigned long addr,
+  * the offsets of its locations are relative to @base address.
+  */
+ static int inline_lookup_locsec(struct inline_lookup *lookup, const struct btf *btf,
+-				const struct btf_type *locsec, unsigned long base)
++				const struct btf_type *locsec, unsigned long base,
++				bool is_vmlinux)
+ {
+ 	struct btf_loc *loc;
+ 	int idx, err;
+@@ -3098,7 +3207,7 @@ static int inline_lookup_locsec(struct inline_lookup *lookup, const struct btf *
+ 		idx = inline_sym_idx(btf, loc, lookup->syms, lookup->syms_cnt);
+ 		if (idx < 0)
+ 			continue;
+-		err = inline_lookup_add(lookup, base + loc->offset, idx, loc->func);
++		err = inline_lookup_add(lookup, btf, loc, base + loc->offset, idx, is_vmlinux);
+ 		if (err)
+ 			return err;
+ 	}
+@@ -3131,7 +3240,7 @@ static int inline_lookup_module(struct module *mod, const struct btf *btf, void
+ 		base = module_sect_addr(mod, name + strlen("inline"));
+ 		if (!base || !within_module_mem_type(base, mod, MOD_TEXT))
+ 			continue;
+-		err = inline_lookup_locsec(lookup, btf, t, base);
++		err = inline_lookup_locsec(lookup, btf, t, base, false);
+ 		if (err)
+ 			return err;
+ 	}
+@@ -3266,7 +3375,8 @@ static int inline_lookup_symbols(struct inline_lookup *lookup)
+ 	if (err)
+ 		goto error;
+ 
+-	err = inline_lookup_locsec(lookup, btf, btf_type_by_id(btf, id), (unsigned long)_stext);
++	err = inline_lookup_locsec(lookup, btf, btf_type_by_id(btf, id),
++				   (unsigned long)_stext, true);
+ 	if (err)
+ 		goto error;
+ 
 diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
-index 3b97904851f4..863b911c4bc5 100644
+index 863b911c4bc5..eab777547afd 100644
 --- a/tools/include/uapi/linux/bpf.h
 +++ b/tools/include/uapi/linux/bpf.h
-@@ -5680,9 +5680,14 @@ union bpf_attr {
-  *		Get **n**-th argument register (zero based) of the traced function (for tracing programs)
+@@ -5681,13 +5681,16 @@ union bpf_attr {
   *		returned in **value**.
   *
-+ *		For kprobe multi programs get **n**-th argument (zero based) of
-+ *		the traced function.
-+ *
+  *		For kprobe multi programs get **n**-th argument (zero based) of
+- *		the traced function.
++ *		the traced function or of its inlined instance.
+  *
   *	Return
   *		0 on success.
   *		**-EINVAL** if n >= argument register count of traced function.
-+ *		**-EOPNOTSUPP** for kprobe multi programs executed in return
-+ *		probe or for inlined instances.
+- *		**-EOPNOTSUPP** for kprobe multi programs executed in return
+- *		probe or for inlined instances.
++ *		**-ENOENT** if the argument of inlined instance has no location.
++ *		**-EFAULT** if the argument of inlined instance can't be read.
++ *		**-EOPNOTSUPP** if the location of inlined instance argument is
++ *		not supported or for kprobe multi programs executed in return
++ *		probe.
   *
   * long bpf_get_func_ret(void *ctx, u64 *value)
   *	Description
-@@ -5698,8 +5703,13 @@ union bpf_attr {
-  *		Get number of registers of the traced function (for tracing programs) where
+@@ -5704,12 +5707,12 @@ union bpf_attr {
   *		function arguments are stored in these registers.
   *
-+ *		For kprobe multi programs get number of arguments of the traced
-+ *		function.
-+ *
+  *		For kprobe multi programs get number of arguments of the traced
+- *		function.
++ *		function or of its inlined instance.
+  *
   *	Return
   *		The number of argument registers of the traced function.
-+ *		0 for kprobe multi programs attached with
-+ *		**BPF_F_KPROBE_MULTI_RETURN** flag or for inlined instances.
+  *		0 for kprobe multi programs attached with
+- *		**BPF_F_KPROBE_MULTI_RETURN** flag or for inlined instances.
++ *		**BPF_F_KPROBE_MULTI_RETURN** flag.
   *
   * int bpf_get_retval(void)
   *	Description
