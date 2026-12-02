@@ -1,57 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237144;
-	b=IHSSAeYhOhNwu8gWIWmFGmt2WD1Wt29zyYgme7OG9kde50ctQCwycp6m6TilcgNTZ0oF
-	 czzLJ5F8On5ciTHmzRFTQ7j07bQ82aSZMj6Ud0W4jzT7gxfGOzhTpVbqgaZC1/yTi194L
-	 pR6kboRD3D78tQTFCDPttxYYanxKHk3kOP5d9pXLtWd/rglpr7gBd7yVsBhhHDHQRbUc4
-	 uQ3EjWVC9v9jKBa4WJk5ErhdnicJSrWf2l8VxFeIm7E7copALoxG7OFwtACzGgIszl5Aw
-	 ILD6A6cTvPjEnkYdbn+z3mTENXeZa9tWO7QhpgNqh8oI0eD5zZSv7iyAtUZ0b+kbuqw==
+	t=1796238030;
+	b=Pn1RGGcAGsJI8WZ6ECedcQxcKpPNlaS6pBn0YzAh69HWQR0dbN/XS3xSN5yy97rbVbtp
+	 J+PriiqqQY/CQO+D513Lha2KN0/D6uAq8IkARh4ql2xVMePrXaS/etqE4uVyclEZTgQF8
+	 MGvbs606FS8lJvr+F5P+2RslAnwrTOBQ/Ysvh2sfiQSA3y4Ja07DCbBjv+cvDvwuk3osk
+	 w+CQLDxHTY3Pq1op5xCmeywg9+1FPwBb8AE+FVhuzQvotYapcBkiTyyERZnGmP/pTP4yA
+	 TLXIBKbSB2sqAOjloDBDsC21/OTws2Dg/G2hHB/PWk/tqgRqMjZHsddHHyN7v1a9fvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237144;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Dao2ji/4mCtnkxwlMZ6lHPkBFPUlTtgcJJbrJIKUMEY=;
-	b=lbSBaaKJKwVyc6Kn9i+nqrgfJLdY06i/0JUl6+M7IoVadizv63IlOZZaX5NRa8QtEprH
-	 Kb1ELWGs34mfhMG6mfPU7iKgr6eLnPAzyzwN2Q5w//dHcJq0Y6B5PdvAmmJwCRtXFAqnA
-	 /ARuxR5IclDXSWkpXZHiOQKpeVsZ/8w4zz/HyjXv3jvSwruL/ksS8wdNQneVMMxBh4LQt
-	 xIf7Le51AQv3OuCsMUHPctIdmi2fNThBmKlyjb1o61gINlnKNltm5SPe0KDLbTrG+vXPs
-	 6kbG+pim5D6ptE3TdAvAXYiaHgo7IyIZhG68B45R1jgnrjy4O4dz886SmLhmZ5dlc/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238030;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UoQdeQvFK/CQKA1FerFY8qfpk6Dol2UHcLr9pp66/0U=;
+	b=nRypuwgoqbSvU3ieIg0FI5PyifsSx/v7DZStgZHQXW4o0xUI7Tzpth1K/Ya8wtsSxjMl
+	 eU0OLNUh341F9YfXwTyzhmAxDFx+0VlVNwYsCyohQiFzwbsNpKNQNl+MKMWOwwQCWF2ap
+	 2e3UiSkt5M7msGODjuDMBmx4AjTXRVc+r7WzpsXswnZbBUMHSSAdp1KJiJH23TLavLKXK
+	 aIGJRW6tNURpKX4gGtpGuW6kjtrk/fTuqb0qC5h4qLw3g68jm+zMdPDE+x0gaiwqprD2J
+	 NW6HVigwnkdRZn79/HADjIexp+nHpvgU2BiRmgrv5qwwoKlJIHIB7K2UEKrqdgIX5Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="hE/zmPOS";
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P756KL4Q;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5EE606A6A9
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:45:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C5EE606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8424B606A33C
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8424B606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hE/zmPOS
-Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3748B140465;
-	Wed,  2 Dec 2026 18:45:37 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id 675EF2E;
-	Wed,  2 Dec 2026 18:45:35 +0000 (UTC)
-Date: Wed, 2 Dec 2026 13:45:34 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Antoine Tenart" <atenart@kernel.org>,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and
- event file removal
-Message-ID: <20261202134534.45108fef@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-246248@kernel.org>
-References: <20261202162333.168965-1-atenart@kernel.org>
-	<sashiko-outbox-246248@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P756KL4Q
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso72357075e9.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:00:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796238029; x=1796842829; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UoQdeQvFK/CQKA1FerFY8qfpk6Dol2UHcLr9pp66/0U=;
+        b=P756KL4QzrGsaoJDy0J58bn7gO6lalom3lcWG3P2AVbxgd067au+HhD073Iw/1pB/Y
+         wMceU1z7BPlzn5UWivUojioy9KnkI5i9qH2qouDriFKsapAyQC6ay12RxC4q8OiJbtTk
+         5OJRYDbhkK2RlNbrNOcH96K7CtR9I5n0Nv8VYiwXNjDm42axAOW9F+z4Ov9LFFDGnfHr
+         kQfHyM0IjWHEVHwC4gAGN18ZMZ3zM2H+GvC9HgGJSfbqkIc9AxqpCdkqrqR7jQDQ6MsC
+         i3Y/CvY3vxg5u9ta92uxDWTIzqYxky92OIJA+gLYRWMgFtMao5ea3JDqZ3xsANr4GTmP
+         wbNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238029; x=1796842829;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UoQdeQvFK/CQKA1FerFY8qfpk6Dol2UHcLr9pp66/0U=;
+        b=1LfQj4vgQ3kNJjQGWMx1o0CpB8mMo4hcFa2AMoSedQLSOAkFeDN+3kIX84f45eT1ot
+         lI3wRBLQmKGHeFeo3eZIkP6kUcwUqDNTjP+eC+PbMBoehCKtUh15BBBZOuuTOG+pEVKS
+         7ZteIoc+o/QBTGdV+ZMEXOdxOXHAbChJM3Hih4VhkLiSRrQHObWcT0dFO/v3q9y+4dzD
+         G2gOMzQC9uT5Z0iRTA9STx+yBpTE3yGXuqdKbBKVngoDJkikGPBTpIXICguhTCWmpJgB
+         70Cp0gutqDnhAPvyCl3a2hWdCpBzEb2QfhfjFvUPN4LCdsovjqRTHp5vLWkXQs41K76v
+         9gzg==
+X-Forwarded-Encrypted: i=1; AL+hErG8NgoPR8XEsiVbQDKC0icBok+cQnuthHrVJj9LY5I8fnLeowmoYYhZWApsNfiJz/2mgGffeo5pqOVpmxWTT9r5cGs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+k9h7fKRhsYyx9ntWULAjpphx6hpSr4trKN81PFjZrMCPmFHTX
+	2FsUMC62Bxb/eqhO9H0ObRACQxeF+Quqi7B58nmZfIuJfH86yzmXyscw
+X-Gm-Gg: AZFdTZfyWcHQ9cRcaiK5ufzKRWewCO32li7ghfTiVmtAiGBBt2BIcePjYql7kGZtUu8
+	pn/f0vHLUazsMXzJctyeB5dEojQQ2EPEdFU8LJ0LW43VY88hp6z5aaKYW32sNldKAILtTyHhFxP
+	ucNtVt/udLwm3y82rtlRXPh6rfbLsjRVI8X3sBi2dtzGDNJrJquA5GNUN8zEJ6OI9TTn0lerVL7
+	87J53r8p6mMD0g7ShDTbZ+UkVXF/pjVIVz/OKSFU9Uzddc4ZCZrhfGP9JnXgtMhulv8agzVKMFB
+	tN5t4T0y5Nl4WOAxQ1z4LCLBj/SWBZuYOkXdZPppBIFRowUgZg4cReoGAQQuG6CTU1/FM0qJbT8
+	9NZ4VtEv0TCG51xWAD+rcMyIja5xJJI3U25vkpcHGDer8ylgjIhIWDuBzA+jClZ0vfYlofF2TiW
+	JEZwdejY90rs2mUzZ95xBACq6gtDSXTSraNWef3A/PuPqId/TfynjIO8bwDPVvqGNZcXAp7AF5v
+	6l6C9Zcl4TgzBmZzRtzOb5MbRj4OZC9qI/IpeaUqyNg0NXKe4J6v45iAvdZLDmIn+w5KXV5aTk0
+	XTabGI2cUUEWUabL3dcuFlQuWGJWMywrCMbd/xMkvCPTw+smVbunqYSw5yn3+MSW
+X-Received: by 2002:a05:600c:46c4:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bb888106damr844364535e9.20.1796238028776;
+        Wed, 02 Dec 2026 11:00:28 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc9f80c59sm85003845e9.1.2026.12.02.11.00.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:00:28 -0800 (PST)
+Date: Wed, 2 Dec 2026 19:00:26 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, James Houghton
+ <jthoughton@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe
+ <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+ <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
+ Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
+ Nguyen <dinguyen@kernel.org>, Simon Schuster
+ <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
+ Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+Message-ID: <20261202190026.2b1de6dc@pumpkin>
+In-Reply-To: <e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+	<b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+	<20261202174146.2a41aabb@pumpkin>
+	<e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,112 +131,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 675EF2E
-X-Stat-Signature: gdp7uhi4barf3fttjocnou6fio7phr7i
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+F+9Hz8TVws1l4Oa6pv09FvMHl0no9nHw=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Dao2ji/4mCtnkxwlMZ6lHPkBFPUlTtgcJJbrJIKUMEY=; b=hE/zmPOS25MVncDg54UHfWi5M+x/BOJqO/gvctctJR17wRhnXi9mViCh1zeenKjwLuzw5PgtkkEkGKbKd8Cys/KqumQXuWKyszeHIGZj15pVKwXdvMwYcumamO95aLEh1EhRcxSKYRF+79CHkz1zUogPlTb6TA8mW2Db+fvegHQ=
-X-HE-Tag: 1796237135-850301
-X-HE-Meta: U2FsdGVkX1915tadiHKKqBnYkiVfKHx+DSPrUrI4A15RjCrHWfpEchmNfsXsY79vQ+YcLWmCrYwSMTXezFwuekeg4W6q5pnPnTviTkcUmyX2j1gfVrxrVV7xET2S8FsJh/rsfdBjC8rNcNzgsfS2ofeudMkgmOqGmeHh+kfreb2nkf3GgSd+UAq4zoPjmMC2W/s4yoOab/3P1twpWwE2TK8SWYLzO1yVJAXdwqPjKF6W4nITlkSPvQ62s7tPmlKQyQHRniLHrzkWBkcOoQmVu3bpxqmE+PZlhyW4AAqIbF6D0b96cvDDmnpA343hPiw+Dzlnnx1olAYGT7iWKOYVvpd/ANqSOg6y
 
-On Wed, 02 Dec 2026 16:45:48 +0000
-sashiko-bot@kernel.org wrote:
+On Wed, 2 Dec 2026 10:07:13 -0800
+Dave Hansen <dave.hansen@intel.com> wrote:
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] tracing/probes: UAF on file->filter and file->tr after
->   free_link_rcu()
-> --
+> On 12/2/26 09:41, David Laight wrote:
+> > On Wed, 2 Dec 2026 07:24:13 -0800 Dave Hansen <dave.hansen@intel.com> wrote:  
+> >> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:  
+> >>> Also about the masked user access path, the principle of that path is to
+> >>> be branch-less, the whole purpose was the remove the test/branch from
+> >>> access_ok(). With your new check it is not anymore branch-less    
+> >> Branches themselves are OK.  
+> > Sort of - unless they get mispredicted.  
 > 
-> commit e46b0b6beaf53f9316361be522e07400739512b0
-> Author: Antoine Tenart <atenart@kernel.org>
-> 
-> tracing/probes: fix race between probe execution and event file removal
-> 
-> This commit takes an event_file_get() reference on link->file in
-> trace_probe_add_file() and releases it via call_rcu() in
-> trace_probe_remove_file() so link->file is not freed while a probe handler
-> is still running.
-> 
-> > diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-> > index cff55dcae36f2..c249256dea80d 100644
-> > --- a/kernel/trace/trace_probe.c
-> > +++ b/kernel/trace/trace_probe.c
-> > @@ -2812,6 +2812,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
-> >  		return -ENOMEM;
-> >  
-> >  	link->file = file;
-> > +	event_file_get(file);
-> >  	INIT_LIST_HEAD(&link->list);
-> >  	list_add_tail_rcu(&link->list, &tp->event->files);
-> >  	trace_probe_set_flag(tp, TP_FLAG_TRACE);
-> > @@ -2831,6 +2832,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
-> >  	return NULL;
-> >  }
-> >  
-> > +static void free_link_rcu(struct rcu_head *rcu)
-> > +{
-> > +	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
-> > +
-> > +	event_file_put(link->file);
-> > +	kvfree(link);
-> > +}
-> > +
-> >  int trace_probe_remove_file(struct trace_probe *tp,
-> >  			    struct trace_event_file *file)
-> >  {
-> > @@ -2841,7 +2850,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
-> >  		return -ENOENT;
-> >  
-> >  	list_del_rcu(&link->list);
-> > -	kvfree_rcu_mightsleep(link);
-> > +	call_rcu(&link->rcu, free_link_rcu);  
-> 
-> [Severity: High]
-> Can an in-flight probe handler still hit a use-after-free on file->filter
-> or file->tr even with event_file_get() holding a reference on file?
-> 
-> event_file_get() only delays freeing the struct trace_event_file slab
-> object itself; it does not delay the teardown of sub-objects hanging off
-> file when trace_probe_remove_file() returns without waiting for an RCU
-> grace period.
-> 
-> CPU0                              CPU1
-> kretprobe_trace_func()
->   file = link->file
->                                   disable_trace_kprobe()
->                                     trace_probe_remove_file()
->                                       list_del_rcu(&link->list)
->                                       call_rcu(&link->rcu, free_link_rcu)
->                                   unregister_trace_kprobe()
->                                     unregister_kprobe_event()
->                                       ...
->                                         remove_event_file_dir()
->                                           free_event_filter(file->filter)
->                                           file->flags |= EVENT_FILE_FL_FREED
->                                           event_file_put(file)
->   __kretprobe_trace_func()
->     trace_event_buffer_commit()
->       __event_trigger_test_discard()
->         filter_match_preds(file->filter, ...)
->           <-- use-after-free on file->filter
-> 
-> remove_event_file_dir() frees file->filter synchronously before calling
-> event_file_put() and leaves EVENT_FILE_FL_FILTERED set in file->flags.
+> My point is that misprediction alone not the problem. You have to pair
+> misprediction with an attacker-influenced access. You can put all the
+> branches in the world in to a path, as long as the attacker's actual
+> access is neutered.
 
-I wonder if you had put a lore link to my suggestion if Sashiko would have
-know that we cover this.
+I was talking about execution cost not speculative execution issues.
+
+> Look at _inline_copy_from_user(). It's full of branches. But, it's safe
+> because all of the paths to raw_copy_from_user() (the potentially
+> exploitable access) have mitigations.
+
+I can only see one (x86-64) - and that should really be optimisable away.
+I think the code is basically:
+	addr = addr > KERNEL_BASE ? KERNEL_BASE : addr; /* cmov */
+	stac()
+	asm "rep movsb"	/* Aborts with rcx != 0 on a fatal fault */
+	clac()
+	if (len)
+		/* failed */
+In the non-fault case 'len' is %rcx from the 'rep movsb' and zero
+but the compiler can't optimise it away.
+	
+David
 
 > 
-> Similarly, during trace instance removal (__remove_instance() ->
-> event_trace_del_tracer()), tracepoint_synchronize_unregister() only waits
-> on tracepoint_srcu and rcu_tasks_trace rather than standard RCU, so
-> __remove_instance() can free tr->array_buffer.buffer and tr while an
-> in-flight probe handler is still accessing link->file->tr.
+> All of the paths that lead to "goto fail" are safe because they skip
+> raw_copy_from_user().
 > 
+> The can_do_masked_user_access() path is safe because it masks the
+> address (mitigation #1). The else{} side of that check is also safe. It
+> has one path leading to "goto fail" which doesn't do
+> raw_copy_from_user(). The other path has a speculation barrier in it,
+> which makes *that* path safe from bad speculation too (mitigation #2).
 
-Now this can be an issue where kprobes and tracing use two different
-synchronization methods. Kprobes uses RCU where as tracing uses RCU tasks.
-
--- Steve
