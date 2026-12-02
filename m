@@ -1,92 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225927;
-	b=cJM3brK8YFI4NetJHy0+an0zCTMnrlWqHpE07P11p9kCHQTwfQhzRv5zGlsjRYWjEhjE
-	 tTZYwydQVlffJ2bu1jd81E2Yac1h4y1S+vnal0rYlPIHJ8+bmx648sk2XL1tnC5+Ii02T
-	 K3D0un3RprrYqDLD9tnvjAiqdcVhQGf9OV51LQRqOJXesgyDX9G2ocqYmnid2zkDH3IWs
-	 3+aaDkNK9OCy5NifCDVZ+ISY9+iI4+FKCjFx7Qn7HusAFTeYasngRdO7H/Oml4870NiIc
-	 hcNlujM1zNYHg5q6xOj84jXv85wpaRc7tYaLWPtsW9XCpr60Wg1UFnZUheoFcz5NNhg==
+	t=1796227604;
+	b=W4mjf6TedzEhYY7VXaKOHSVD2+GcPsuuMujz59s3A4EBymweZEMYNoRnH7w9lLzRJPIZ
+	 toRK3EY5Jjc7sGPVVIL0InBGReFk6Pf8Rk8IdRo1vFxMuIpZeGU9UNnzhipsFUAKPF3su
+	 aFA1O2l2Dvu5EWX+/KMnuzUm7q8bNIE02aTtkfXL2gz/p4YyCGRsZKpniEdbi37qfrWWj
+	 cUYxR5tmiXmOgT803lp3hP107n3IaFLoXfS47W4sN0VfbBaEOgnXmIlpA6Ptq5ZdEUtia
+	 ZOPPyioGH76+9Oy5UjkPgyxXaORTg7H1/MwpQtzm22NWpO2qJQqEUqchs53bH8t6evg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225927;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fostsS8RWajumsOqEfAt9k6wsMmtU9XAcCGcD7z4Dt0=;
-	b=pgrBbVFoq0sRzesSmhbUHaVZNAePSBNEZG0YnXTMradEWegnmmwb/THHcrKAybBLgkb9
-	 v10fNHM/rlTuKkFyfGMagJZndw5BC0kY/3YQopI9KN2HZGr2eGQKjxUSd13W5wlvCbgX+
-	 3W1mnGfyVUUk4JdVhN4D9tRTY0zF0DuQOFdDxhc/rTuXepunzSG0YsZ8aRkIJH8mDoR5Q
-	 VlHMBOPNEB1g155EuBqZWHHAJFdf4O7kW/WrYSZ0e2g0v57avo9QoRr3uXL6zCX1A/143
-	 FI5uUhkzNG2Bgo2XqKmXv2ecKxLB97yTMz/Kfvka/uxzTuLCTUD2Hiz3TOSqQYDx3eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227604;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
+	b=MefkormvJi4n/a6AGwcGH2AcY2BeM1Jot3rfVzC5OXdC5imeNsI4qQGAD5f5Eud81KdX
+	 lXPPlSoslyNFvSsFRZHRktR8z/SzbnBVWp5ekxLaHrgU8smDfWii2SfXMVtllxuRumLBg
+	 keiuZmq+7/7MfBmPlJQRZwnLHwx2itQ1aP4z/8lusXWSl0OLf/ZuivDtVooieYfTkzJIs
+	 9pkK2LYuI/boO30rnNlZ16Yi1/Njl1CSSsxYaheP/cIzDZras7gOH5W9fLUTyGxn0kuzz
+	 P0T8Zmok6ZyWDuZAfgJWRD6pMQvmpJKHQQ01w7Nb4yY5E0m2Ah14xwzp8N8MMp2y7uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46;
-	arc=none smtp.remote-ip=95.215.58.40
-Received: from mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hWp/7PUF";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0A4606A683
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0A4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBE3606A31A;
+	Wed,  2 Dec 2026 16:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Rixp4i8VGXrqRuN6maU4Px5ONTi0DXwMur0osUJeAbE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796225925; v=1; x=1796830725;
- b=Dc+1ey46nIOh9cugxsksAWb519o+6B9xQmGA2lrRIuS/l8XX51PhAMWrQuW/8/fBuVnjTYR9
- 4aul48nc+lDNWZqSFXFwZQNdhYDbNmJtbZ/tx84WVtjDlnES1Z2GEmyL1Y3NO3aHoJMnfN5zV1e
- dYk53P3Am9RFRha9kmDN979I=
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f4ad8306cf21f47e;
-	Wed, 02 Dec 2026 15:38:44 +0000
-X-Mizu-Trace-ID: f4ad8306cf21f47e
-X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Shuah Khan <shuah@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 4/4] selftests/bpf: Test perf event and multi-probe link creation logs
-Date: Wed,  2 Dec 2026 23:37:39 +0800
-Message-ID: <20261202153739.57959-5-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202153739.57959-1-leon.hwang@linux.dev>
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6484F1F00896;
+	Wed,  2 Dec 2026 16:06:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796227604;
+	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hWp/7PUFtg6BHZ65SUbT4bOKeDRyd/1EcMeHjUJg6VPgjn4Sg/dRY1CuOlgbnWzpm
+	 NaXUUtBvtUHoHwDKR3wdPeRNvA7csSf+FQGStIaPpzIv+PYPOIOzOjM9E8AF4dVykS
+	 E6ejfL2h5yDVTLdeYIE0L2DndozTpD6pxA7FKjj6F3kE44G2FhUriUUKwrFaeFCEyg
+	 rMoDIV/0ZqOrjDeGdrJE8PCWzvd9QmpHSF/Owp0X0IXx1AHt7yU2c+QtSdrqdGwNsT
+	 ZByJh8k2bXq+2dDxM8mJNqHgJ6igcfhDA3diHYA+z3XaZEYr8T4v9PWJ2vP3oRKF/N
+	 hfYkYin5eVRlA==
+Message-ID: <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
+Date: Wed, 2 Dec 2026 17:06:30 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -96,103 +51,81 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+To: Dave Hansen <dave.hansen@intel.com>,
+ James Houghton <jthoughton@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
+ Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
+ Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+ <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Check the link creation log for a perf event program with an invalid
-target fd and a tracepoint program targeting a software perf event.
 
-Exercise kprobe multi attachment without symbols or addresses and
-uprobe multi attachment without a path. Check the errno, diagnostic
-text and reported log size for each failure.
 
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
----
- .../selftests/bpf/prog_tests/link_log.c       | 46 ++++++++++++++++---
- 1 file changed, 39 insertions(+), 7 deletions(-)
+Le 02/12/2026 à 16:24, Dave Hansen a écrit :
+> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+>> Also about the masked user access path, the principle of that path is to
+>> be branch-less, the whole purpose was the remove the test/branch from
+>> access_ok(). With your new check it is not anymore branch-less
+> 
+> Branches themselves are OK. The problem branches are around access
+> checks because they potentially allow transient execution paths to skip
+> the checking.
+> 
+> In this case, the new check forces a return before any accesses happen
+> or any bounds checks are done. If the new check was incorrectly
+> speculated, we'd just have transient execution doing what the
+> *architectural* path is allowed to do today.
+> 
+> I _think_ that's OK, at least from a spectre v1 perspective. But it
+> could definitely use some more eyeballs on it.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/link_log.c b/tools/testing/selftests/bpf/prog_tests/link_log.c
-index 8a05d6c48d9b..73a5e876ea2b 100644
---- a/tools/testing/selftests/bpf/prog_tests/link_log.c
-+++ b/tools/testing/selftests/bpf/prog_tests/link_log.c
-@@ -21,6 +21,15 @@ static const struct link_log_case {
- 	  { .iter.len = sizeof(union bpf_iter_link_info) }, -EINVAL, "iter_info_len" },
- 	{ "cgroup", BPF_PROG_TYPE_CGROUP_SKB, BPF_CGROUP_INET_EGRESS, NULL,
- 	  { .cgroup.expected_revision = 2 }, -ESTALE, "revision" },
-+	{ "perf_event", BPF_PROG_TYPE_PERF_EVENT, BPF_PERF_EVENT, NULL,
-+	  {}, -EBADF, "Invalid target_fd" },
-+	{ "tracepoint", BPF_PROG_TYPE_TRACEPOINT, BPF_PERF_EVENT, NULL,
-+	  {}, -EINVAL, "Prog type must be BPF_PROG_TYPE_PERF_EVENT" },
-+	{ "kprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_KPROBE_MULTI, NULL,
-+	  { .kprobe_multi.cnt = 1 }, -EINVAL, "Exactly one of kprobe_multi.addrs" },
-+	{ "uprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_UPROBE_MULTI, NULL,
-+	  { .uprobe_multi = { .cnt = 1, .offsets = (const unsigned long[]){ 0 } } },
-+	  -EINVAL, "uprobe_multi.path must be set" },
- };
- 
- static void run_test(const struct link_log_case *test)
-@@ -30,7 +39,8 @@ static void run_test(const struct link_log_case *test)
- 		BPF_EXIT_INSN(),
- 	};
- 	struct bpf_link_create_opts opts = test->opts;
--	int prog_fd, fd, btf_id, cg = -1;
-+	int prog_fd, fd, btf_id, target_fd;
-+	bool close_target_fd = false;
- 	LIBBPF_OPTS(bpf_prog_load_opts, load_opts,
- 		    .expected_attach_type = test->attach_type,
- 	);
-@@ -53,15 +63,37 @@ static void run_test(const struct link_log_case *test)
- 	if (!ASSERT_OK_FD(prog_fd, "bpf_prog_load"))
- 		return;
- 
--	if (test->type == BPF_PROG_TYPE_CGROUP_SKB) {
--		cg = test__join_cgroup("/link_log");
--		if (!ASSERT_OK_FD(cg, "join_cgroup"))
-+	switch (test->type) {
-+	case BPF_PROG_TYPE_CGROUP_SKB:
-+		target_fd = test__join_cgroup("/link_log");
-+		if (!ASSERT_OK_FD(target_fd, "join_cgroup"))
- 			goto out;
-+		close_target_fd = true;
-+		break;
-+	case BPF_PROG_TYPE_TRACEPOINT: {
-+		struct perf_event_attr attr = {
-+			.type = PERF_TYPE_SOFTWARE,
-+			.config = PERF_COUNT_SW_DUMMY,
-+			.size = sizeof(attr),
-+		};
-+
-+		target_fd = syscall(__NR_perf_event_open, &attr, 0, -1, -1, PERF_FLAG_FD_CLOEXEC);
-+		if (!ASSERT_OK_FD(target_fd, "perf_event_open"))
-+			goto out;
-+		close_target_fd = true;
-+		break;
-+	}
-+	case BPF_PROG_TYPE_PERF_EVENT:
-+		target_fd = -1;
-+		break;
-+	default:
-+		target_fd = 0;
-+		break;
- 	}
- 
- 	opts.sz = sizeof(opts);
- 	opts.log_opts = &log_opts;
--	fd = bpf_link_create(prog_fd, cg < 0 ? 0 : cg, test->attach_type, &opts);
-+	fd = bpf_link_create(prog_fd, target_fd, test->attach_type, &opts);
- 	if (fd >= 0)
- 		close(fd);
- 
-@@ -69,8 +101,8 @@ static void run_test(const struct link_log_case *test)
- 	ASSERT_HAS_SUBSTR(buf, test->msg, "log");
- 	ASSERT_EQ(log_opts.true_size, strlen(buf) + 1, "true_size");
- 
--	if (cg >= 0)
--		close(cg);
-+	if (close_target_fd)
-+		close(target_fd);
- out:
- 	close(prog_fd);
- }
--- 
-2.55.0
+Thanks for the explanation.
+
+> 
+> I do agree with you about the code size concerns.
+> 
+
+Behind the code size, my worry is that for a simple get_user() with is 
+more or less a simple memory read, we end up with 3 memory reads because 
+we first need to read paca->__current, then paca->__current->mm
+
+Other point, is current->mm == NULL the only problematic situation ? No 
+risk to have ->mm not NULL yet not the right one ? Isn't it this that 
+had to be fixed by commit 2520694e6048 ("KVM: Reject user accesses to 
+guest memory if current->mm != kvm->mm") ?
+
+Christophe
 
