@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216585;
-	b=lw++vy3xxzD6nLtyFQM5tBYVonM8YoGObLug5vtYvQj3nGaQkvuy2N6OMZGuaGYKh6pt
-	 8TzEr7yXUbIaTsy4ZkwyYjkg315ne1Ek9oC3Jx54tkhTNrcTzVS9RQa2bQqMODfPa0fUo
-	 94H/iYS1+3l6SqZgeopB9A7O9XOTYekWIoG1IppIu2XuuuC6qsP0fF4Pc7Fvls4ch3dSt
-	 snQ/LON8Ha0+tnWZg4LqoSzRdufWas4Q4n0HzHlHtY0H7NNJeJTyaKa7ByFzwmREKpvsP
-	 i9J7wDEF//4TIkmECgPAb6ilA7x7ct0AqL7xtCdLFsWRccEnNXOakTcdOct0GgzI6HA==
+	t=1796216809;
+	b=vP7dyvhgRFjZyfHDcrXkUUsltNB8DpsKPfAXqP5rPzOsiTJoJf4GhF1JAjGQ+wa2zQjz
+	 dq1N8xePhJ8uiDx6fQqb2XYvh1vXqN6kmTUR2PzxZhoVt7t6UKslKkEVhA0/5WLUM5Bo1
+	 nY2WjYtDdfgHzLUYud8wkXaGAIq+iLtKYkBrue08sg6OzdyZ3X8QuwDZK2vkYawxyWzR0
+	 0JkgC08mAzmX40Y1w2SfKFx3AAO/dtnm2L3zbzBDud2CjnkBWrYfTLsDxGXnojnE3LZmp
+	 RrUuPrAT5R9ebjVShXoFrKCjw8G4HlRPa7RlPLUMHmkhAstzpFMe+SoRE6FbagTTWYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216585;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=;
-	b=dCvdDZgkyAaj1uetCa+70gk1WkP74zuLdxlQmc5hK+yv+q2o7OhCTm30cpLPUj9CRFTc
-	 w2npBjkVG3dJ1/4iphfri2KpFKY27681IS9mnBHJonU48nTm4zbqGLI9DCiAnYxXj1Obk
-	 BesRmEV0burdwHeLlMlEJ1RGg4aE4KsSRlTFb0cMWxLtusuSLChrxZLmEe2FxPDH2Qlxa
-	 iENicTwI7sxY2OFIThj5HsSifYBAi9WPWVkekfKMo5XCPbOMrfkFX/O+ISBJKjMdBysx+
-	 uaL71sISPpW8IX7ywIKxgznDCebHujCrsZzACtT/9tCJDF2ZXxmip9YEmE+HRfxnkbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216809;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8EmeSPumKsz2VJbsR9lguHkXMYXH9IqNdr4HV0U1IKA=;
+	b=VJiy7bMFwdKuKXU/GoVyhPu0V5B8DsW48t0IgRENQsgVcG1uzIKov8w59xBqcDcUaAn6
+	 X34wFFYH4Sp4Qq00GRdTaMwCZ6hMnjAxZkOKodCr1AOI7gG6Xj0OLNrw9eEyegGIjwXf/
+	 7+lcSqr4nAMjx/BmzNoY8M+da4KZ9amDxAKFSv4Jlgz7CSVaDP2DYR3GZ+R8HHnZllfXk
+	 t1VrDSWfIUtsKMV6DKkQWaz82/bSnze4WAptTIRQmIN8ifWSh5fJ1z14Bb9zF0+33jDVo
+	 Mr9+3FyYj+ltYPsRi+YBdU/Gz2QcH9H+y+QWwdRzq1c1+AG+3FuqZ0uEO+uRomRRVEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R;
-	arc=none smtp.remote-ip=103.168.172.142
-Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkbR7Q+h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC6E606A33F
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC6E606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33414606A31A;
+	Wed,  2 Dec 2026 13:06:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 7056713800B9
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:03:04 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 08:03:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796216560;
-	 x=1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=
-	DrxqxdiZnilK1FP0mAQBHZGKlgYgweqhQn6Ra/EefmZxyRdArW4QkTEbamBg6VKD
-	UtKUn32ryP2c8JW8aZtEYv/VdjV0SZ2X7ysG8XbFnwyIOSUg1CQ/w/fvqIXvlKDG
-	SxNmS50JoRWOmTc/X//xoevjUB0s+nlmsMd8EBVUS1BRh7DksT34MRR+sR8KhFAB
-	OjcHs8qgMA8THVpwe5nY+o96LvV9z32NI2onpe+/CCozsXlIrzH5zGisnPtDFwCh
-	eH3mQBlE//9h6m0q/tnaGtMJ/m69FOmFjaRWjBd3BRaIFACoegSO0SDTggG8o9H/
-	8IHZE6xUDIFy7Gsj94HQvg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796216560; x=
-	1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=v
-	+AKyt3RqZPc+f+5l2d4pjV+aiH5hBMHhgmPLtvu231uKIOHg4slOcTNeTkH9FIu8
-	b+SM3tmSZnpKt3Ep4BCRxeOoODYdKOL/tz9dfxdAtWB5+Vf1bX7l/CiLvUfNXpjn
-	6CVnIUNoMF6OiDEBT8e+6roCpXtg5hzfzUhlRQSN/239TXxOPcpk1f1v0951Vq5Y
-	/1KyFZOfUXRjmLvjWYgFnXaN1zupWJJaGu6wBScy79FUMbr9VBooh3uS6rWDbXvE
-	4il1mf+aAX8Y4mYXBZyGZj6GsafK+5rw104ilcXA11vszsgm95fz3l4s1tZH/r72
-	8gNC/6AOUKArre/K/t3OQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796216560; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXRyYWNlLWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:L77nhARs5cFX4M15200FrxyHvlcPNOxs5XdHY0Gb60x7iPm
-	3BtrKhDmnqlY82INr0QAee1QqQhrb7rw29qGKYHPw0pidSseJtm+DU7VnXWTn/ri
-	KHrHieFA5gLuFIHVEyUMO/WpcDJzRbGaGq1NCc5hkuswXRLdm8Oj51SQZvj2mK39
-	vliQcexWeVElrxWKVBzuwLvxLpXaGsuDeLEpCmYlAgajoGHZ/HKXc34giINXU8xO
-	9RNxrWipvTDCRW31/kdOINVmg6QrnjAtaV9C8cxTB3xoFLKpzVrqfK60Rsip5LsO
-	L5mIFTNcgiunqQRPTwOzy8a92ZlVyNVd8cqRkqw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jCLoQLoV5MS6Nd4eYahFuc7OtU+ezT8n0HGoIeKAnIw=:m9RlZYhnmQfg6KfBh7/KkP96RGAP/CmkWNXlaOZ6EjA=;
-X-ME-Sender: <xms:4xYQayNbckU3AVmBOglDa_82Eq22SZBgsMIktwfVXxPK-32hd8-X2A>
-    <xme:4xYQa7wTZYniiV4ke37p6zgE9rzCCsZQhwJR-jE2N8Mo_DIEn1XjPc8dWVPonR0p1
-    DKJpRT-JOWxCnU-QvmcqeYpuh2wdLrbsOtnD33U0XYG2F4NEZTPxsQH>
-X-ME-Proxy-Cause: dmFkZTE6rcEl3VN3Sh7oFHz0l8U3C7nldpd1EAl+fQ3vs0OZn7tKs5ADtsxPCtsJrlFXh/
-    uu4YQR2I3vxboxosuASTQ5Sug04uc+2lxedqCMkivctIYEPbBQaP26vEeqyM3Tic5/XG0t
-    ouS5XAsMwdK/36nUgnpCVKwcfmNhcBndwdjFB/9WDLI04KjTn1C5fo/m/I9u921w2phGpv
-    4IYJcttnPR6X27UrGVFlwU9gyhiAAy0bjZZhwNdydjt3Dt/NuP5r23oTuTxVEPUP4yo/Y0
-    EMUKs1HTGxa4ucSaOoliX52Bn2+q/+1j9X4wSO/slHZZAcIuDbBI1qf3Mn43KrbFZvL+BS
-    AuYKT1xYeDoFrMDVNnRqvSLu8z420/g+DCcKHTWtqeJ8vJqmJdGZrD8D9Q94KYIJLnJEYN
-    N9J2CaSsqygg6dqBCzk66T+Y9dmV2J6iGuuoICYDKvJvxho0VCw+Z2hcfV835Icm0iHH7Q
-    bmXRbPcd11OhX0HoNR8Res4r37BCLXX0Xx8cDNjskSu6iR1afQp0Gdz3zZZZMKH+PgAdzE
-    gvrOxzVydVfhPtEPeYV/z22CVU7DwvQzJ0a4DZr5OqRGh6VuEkyrKMboOb6B15Y4HKPQno
-    EstLGJbYQf/WDvXdj6WHU+tvcfaejaoC+SLCWs7nBeB0vE32kiqXBn88An8A
-X-ME-Proxy: <xmx:6RYQa74YB1TC9NXATHassoP3YYdLIqfwjnqCQUWulOX8aqlvAiBpiA>
-    <xmx:6RYQa_Js3JFpdskpGlRWBgeXH81_r1oa7gL2hmpo8j2WwyHOrsKQEg>
-    <xmx:6RYQa7nGnA65yvnoVQ3P8TCoEsDNJvXNrhaF9wuNXEGCM6MxnU89tA>
-    <xmx:6RYQa9X8a0EtcfSq7_zzHC3ypStKPYXixrH2xoqvLRDeq7K2os4mvg>
-    <xmx:8BYQa4pLYL7V_axr4ux7uPhIWYaPTYAOpHt51ncqIaerSt0lLAYxmYQc>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E664732A0099; Wed,  2 Dec 2026 08:02:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkbR7Q+h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8329B1F00893;
+	Wed,  2 Dec 2026 13:06:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796216808;
+	bh=8EmeSPumKsz2VJbsR9lguHkXMYXH9IqNdr4HV0U1IKA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JkbR7Q+hExJ6kELcF42e3+H95QpNIhH5rxN1888Mal/SH+X4liseYT4u1S+dOoAIy
+	 iKDpBWtfyX5+5IsdpYURc1Zu1CzCUJB5MZEQeYoL/9gk7ukdxb4nQulmvfrzMkHoN7
+	 tCsjIRQwMUO2lqIKtkXZqo7izMEzftCru09yrN33/c9K0iNSjg0ljL20zVNgtn9Jhu
+	 HqVDn/b3sIIM8yrZkut2hFDVfSnEuEKOz5tcRGbqEELFhIyDCZNKXWvPowQ1yUBqpq
+	 UjMsvMhNNrWqsqQOkuvPGWNgQW8tPk2RzmLXVF93pD3gF7I4fiwh7BNIGajWwaAQxY
+	 zxpxAiRJQYtuw==
+Message-ID: <sashiko-outbox-245841@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC bpf-next 15/31] bpf: Add get_func_arg[_cnt] support
+ for kprobe multi functions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiri Olsa" <jolsa@kernel.org>
+Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261202123035.10335-16-jolsa@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <20261202123035.10335-16-jolsa@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 13:06:48 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -114,73 +60,141 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: Aosl1Dtb0UaR
-Date: Wed, 02 Dec 2026 14:01:46 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>,
- "James Houghton" <jthoughton@google.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
-In-Reply-To: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-7-jthoughton@google.com>
- <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
-Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing
- helpers
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026, at 05:07, Alexei Starovoitov wrote:
-> On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
->> +	/*
->> +	 * Tracing programs may run in any context, including kernel threads
->> +	 * and exiting tasks, which have no user memory to read. That's not a
->> +	 * kernel bug, so fail before the user copy helpers warn about it.
->> +	 */
->> +	if (unlikely(!current->mm))
->> +		ret = -EFAULT;
->> +	else
->> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
->
-> The nofault helpers exist for callers that run in any context.
-> v1 had the check inside the helpers. That was the right place.
-> Nack to v2.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] bpf: missing call_get_func_arg propagation for tail calls and
+  freplace
+- [Medium] bpf: unscoped bpf_find_btf_id() lookup in
+  kprobe_multi_args_cnt()
+--
 
-Looking through it all again, I agree with this now, as it simplifies
-the rules. If {copy_from,strncpy_from,strnlen}_user_nofault()
-silently fail on !current->mm, a couple of patches in this series
-are no longer needed, and James has checked the remaining users
-for correctness.
+commit 70cd82b71680ac2bf4eba159cfcb717936c5ada2
+Author: Jiri Olsa <jolsa@kernel.org>
 
-     Arnd
+bpf: Add get_func_arg[_cnt] support for kprobe multi functions
+
+This commit adds bpf_get_func_arg() and bpf_get_func_arg_cnt() helper
+support for kprobe multi programs by looking up each attached function's
+argument count in BTF at attach time and reading argument values from
+ftrace_regs at runtime.
+
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index dc2a533098ca1..a82ff5c709c7e 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+> @@ -13479,6 +13479,9 @@ static int check_helper_call(struct bpf_verifier_=
+env *env, struct bpf_insn *insn
+>  		env->prog->call_get_func_ip =3D true;
+>  	}
+> =20
+> +	if (func_id =3D=3D BPF_FUNC_get_func_arg || func_id =3D=3D BPF_FUNC_get=
+_func_arg_cnt)
+> +		env->prog->call_get_func_arg =3D true;
+> +
+>  	/* a call that only a speculative state reaches is dead code */
+>  	if (func_id =3D=3D BPF_FUNC_override_return && !env->cur_state->specula=
+tive)
+>  		env->prog->kprobe_override =3D 1;
+
+[Severity: Medium]
+Should call_get_func_arg also be set when a program uses BPF_FUNC_tail_call
+(and handled for BPF_PROG_TYPE_EXT freplace attachments)?
+
+In bpf_do_misc_fixups(), BPF_FUNC_tail_call conservatively sets
+prog->call_get_func_ip and prog->call_session_cookie on the root program,
+because a tail-called program can invoke those helpers at runtime:
+
+kernel/bpf/fixups.c:bpf_do_misc_fixups() {
+    ...
+			prog->cb_access =3D 1;
+			prog->call_get_func_ip =3D 1;
+			if (prog_type =3D=3D BPF_PROG_TYPE_TRACING &&
+			    (eatype =3D=3D BPF_TRACE_FSESSION || eatype =3D=3D BPF_TRACE_FSESSIO=
+N_MULTI))
+				prog->call_session_cookie =3D 1;
+    ...
+}
+
+Without setting prog->call_get_func_arg there as well, attaching a root
+kprobe_multi program that tail-calls (or is extended via freplace by) a
+program calling bpf_get_func_arg() or bpf_get_func_arg_cnt() leaves
+link->args_cnt NULL in bpf_kprobe_multi_link_attach(), so those helpers
+fail with -EOPNOTSUPP or return 0 at runtime.
+
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+> index 76db21880accb..3531d35d0ad72 100644
+> --- a/kernel/trace/bpf_trace.c
+> +++ b/kernel/trace/bpf_trace.c
+[ ... ]
+> @@ -3068,6 +3157,49 @@ static int inline_lookup_modules(struct inline_loo=
+kup *lookup)
+>  }
+>  #endif
+> =20
+> +/* Get number of arguments of the function from its BTF, zero if there's=
+ none. */
+> +static u8 func_args_cnt(const char *name)
+> +{
+> +	const struct btf_type *t;
+> +	struct btf *btf;
+> +	u32 cnt =3D 0;
+> +	s32 id;
+> +
+> +	id =3D bpf_find_btf_id(name, BTF_KIND_FUNC, &btf);
+> +	if (id < 0)
+> +		return 0;
+> +	t =3D btf_type_by_id(btf, btf_type_by_id(btf, id)->type);
+> +	if (btf_type_is_func_proto(t))
+> +		cnt =3D btf_type_vlen(t);
+> +	/* Do not count variable arguments. */
+> +	if (cnt && !btf_params(t)[cnt - 1].type)
+> +		cnt--;
+> +	btf_put(btf);
+> +	return min(cnt, U8_MAX);
+> +}
+> +
+> +/*
+> + * Get number of arguments for @cnt functions in @addrs, the function
+> + * name is taken from @syms if it's provided, otherwise it's resolved
+> + * from the function address.
+> + */
+> +static void kprobe_multi_args_cnt(u8 *args_cnt, const char **syms,
+> +				  unsigned long *addrs, u32 cnt)
+> +{
+> +	char buf[KSYM_NAME_LEN];
+> +	const char *name;
+> +	u32 i;
+> +
+> +	for (i =3D 0; i < cnt; i++) {
+> +		/* Function that has only inlined instances. */
+> +		if (!addrs[i])
+> +			continue;
+> +		name =3D syms ? syms[i] : kallsyms_lookup(addrs[i], NULL, NULL, NULL, =
+buf);
+> +		if (name)
+> +			args_cnt[i] =3D func_args_cnt(name);
+> +	}
+> +}
+
+[Severity: Medium]
+Can func_args_cnt() look up BTF by bare symbol name across all BTF objects
+instead of scoping the lookup to the BTF owning addrs[i]?
+
+Because bpf_find_btf_id() searches vmlinux BTF first and then walks every
+module BTF in btf_idr, a traced module function that shares a name with a
+static function in vmlinux or an earlier module resolves against the wrong
+BTF_KIND_FUNC entry and records the wrong argument count in args_cnt[i].
+
+In addition, for every attached address not present in vmlinux BTF (such as
+module symbols or compiler clones like .isra.0 and .constprop.0),
+bpf_find_btf_id() cycles spin_lock_bh(&btf_idr_lock) across all loaded
+module BTFs, and each btf_find_by_name_kind(mod_btf, ...) call recursively
+re-searches base_btf (vmlinux BTF) before checking the module BTF.  Looking
+up addrs[i]'s owning module (or vmlinux when it is a core kernel address)
+and searching only that BTF object would avoid both the wrong-symbol match
+and the O(N * M) module BTF scan during attach.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202123035.1033=
+5-1-jolsa@kernel.org?part=3D15
