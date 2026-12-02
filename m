@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223909;
-	b=JqfbUVAoaHBrp7RguKqpckA2fz1XGE9V+WLjSS6yuIcFR6GLrdbovf1qAlWlFlW4WD6j
-	 Mnp22C/E5TxLajTcWlG/lQsAFhcgooXr47Ed7xqFiCytBGk1bUbJItn7pkaVbwSsyEIpx
-	 qYqkLMuorRNud0Z0wdeepEvy5AGOG7LLlz1Peqk9/8sxcLb4ce4peUmGXe3rknnMPHD7A
-	 BN45KOHD509VUFYCOOi7BtBEmFJzqAuwXX8V6qUF24gNRIR+cA75bIQrAhyJ1bjGFiGyj
-	 ZOXD+SjsIGN4C9Zj55/BNnoyVstbEB1Lfc9wzge6JB6aLlKuhXARJ0XZBGZTJkSWtNw==
+	t=1796223919;
+	b=HZjX5W/D3KqsmBNEehRhjzMzJKqry1DeT+fc++TrmTNt8yq562rIVfHcy2ZcqYBx1o7i
+	 GdPYWZdmBbeqrGKw6205KwwLvv1aHlLs2Vt3D6Jxnof/UEFmgxajL3lMT7rd/Ut0S/4WO
+	 TUD5zdoOjWWzmSUglok2Wd4kQ/mDdVSRXja5iO63pSwoUS5v2ilL+zIG6QGD40O+iNOPg
+	 ZPTSUpjXhmQDAvpp2xYB77uw28v3/qW4IOjV5W1Eg4xUgBJ5OyV8tSfJyOed7TsHAUHUX
+	 +ZtQhwM+do87j9YcI3B5+lEXRDRmRwd3zM5mnmHKrlISSAEssNbzeOuBhjmqhE1dtWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223909;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
-	b=wLpSs+xqHw5xs/Y2M+/007gC9vl2imUbTzQ/lQOSBGp2KoYi2kI6MPZCx1pZG986R15I
-	 seiCsvpBh4tKJOUBhR9zRpYw54CU6bJ1cL/PhXTPgvifU0QHWIVBdp864QqCFmmrBxS0q
-	 5qP6NK/RZ6D8lIrMmCJiEK+Xrt52zWaj+OPNKTanWId2kV3aY/VZnINCQMB+YTEgofZAq
-	 5XtK/K4BcYNBYZtDAeJk8FaiqXm0TfV+0L+ZvpawvSaVWyzk04Z4by5x9RPA0TdUN6kw4
-	 NuE0dtyHlmv7ui56tLL+5NKu2fPbsqz+daGvMI9Dls8SmZLsP3YJPIZaJ1bv8NpQmLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223919;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3VmWmFI0gqTf5cwqAF31E2/39/IAfkPhP/s837wKXoo=;
+	b=pbkE6eoyBEAD3+CYUPWIAYkGccCYdXh0Clc/UZJG10N5ruKm/W3UiEHFeAx4WJj7jJvS
+	 TnRERKOt1uxCS4hTw6v9q12dDM7kVYMPuoEX9cJwA5A3+tndNL+iQrmV/QKI2WYv+8P9e
+	 Mdqb79CqsiTS4mfOQUtrMljahAbjxMPWT/LJ5wd0wtr059mK6w3s0OLGgAhNfJvE7/+GY
+	 nm32NU/Q1+G9354qlR8Nke0scOYD0LhXIQ9mVqmTUz9K9/J/SG8G+V+7lWGy3kdmwCTAZ
+	 rAyt3GJIepeE7ztao3fAhdBKNFFJUQhdFLs5OroAXCXohhUjd9tH1zJgz2arB0IiDMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EputLRll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA12606A322;
-	Wed,  2 Dec 2026 15:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9DB606A327;
+	Wed,  2 Dec 2026 15:05:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3500E1F00893;
-	Wed,  2 Dec 2026 15:04:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EputLRll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9F51F0092B;
+	Wed,  2 Dec 2026 15:05:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223908;
-	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ONb3FUWH1jNxbULVFXZZD0cPgZkB3i5SuLU4tuJbXOyZcyGtTCoZxH7B3oMko7XN3
-	 qVbnU0GaRJCRZh9JPXaB9meD1FskBdu83q5U1pqdw6wCqOMVEo9lrBOW9ieXNXO5Me
-	 L50d2useofWwNM86rgRBj7jRlLkJMgLDZZI98gTCCXMPsHIfyP8iB/einvP189GH2o
-	 jtPthSWxZ3ehqd+kgh2un8Yg8syyakoEQedxofMv5nXULF0scZ1ZtcCne3yHstdEU+
-	 f4Ijph3l981X+zKFqK8tHVX7s2n72xWHAtI9mdnEsES5a0BjQCxvNi7cRqDHQqcK6B
-	 C9CH8qfeFPP+g==
-Message-ID: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
-Date: Wed, 2 Dec 2026 16:04:50 +0100
+	s=k20260515; t=1796223919;
+	bh=3VmWmFI0gqTf5cwqAF31E2/39/IAfkPhP/s837wKXoo=;
+	h=From:To:Cc:Subject:Date;
+	b=EputLRll/N7ipU0X8/YdZbiyXU0mVE5W6LWQC8tfB5xgRin9+MTO4KZzEMc8uPmtD
+	 s7y9i/et7YH5SAEb1LzQz7Ng1c3+KHk38Q+qvBT5XMn3ruqePFfwhyiOqwGCFMhWPZ
+	 UBaqtYa+lKMkrWkkKPiPx0zYI0FWfGvBQPdyqwFFMeNilaqdJ2cHIpIkO8jz7OVnZA
+	 wl2BLu2OzYD20a3i40XkBml4a1IWY2s4AX8Uu7YwtGeihRgC/YGEFb6a3w0AiQC9Ny
+	 +b53163u4Z3lsU+Z+yVQ4GPq/QTjQLvWjrj48RPFbbaobBhW5lasN+57egfZ1rrF99
+	 t2BFiLwaAtCIQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH 0/3] tracing: Fix readonly backup instance blocking reads and autoremove races
+Date: Thu,  3 Dec 2026 00:05:14 +0900
+Message-ID:  <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+User-Agent: StGit/0.19
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -51,127 +59,50 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-To: James Houghton <jthoughton@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
- Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
- Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261202023920.595207-1-jthoughton@google.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Hi James,
+Hi,
 
-Le 02/12/2026 à 03:39, James Houghton a écrit :
-> Hi everyone,
-> 
-> This series comes out of a set of bugs that were found in KVM where the
-> kernel can sometimes write to a random process's user memory[1]. Sean's
-> KVM fixes for those have since been merged, e.g. commit 2520694e6048
-> ("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
-> They are still required with this series, as they also handle the case
-> where the VM is destroyed from another process, which this series can't
-> detect.
-> 
-> We hit one of the KVM bugs in production, and it was challenging to
-> debug. This series makes such bugs, where the kernel is doing uaccess
-> without an mm, much more obvious.
-> 
-> The beginning of this series includes fixes for similar bugs found
-> through static analysis with Claude Opus 5.5.
-> 
-> The main change in v2 is where the new check lives. Following Arnd's
-> suggestion[2], it is now in access_ok() itself, plus the masked user
-> access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
-> accessors, instead of in each generic copy helper. This covers more
-> (e.g. get_user(), put_user() and clear_user() on most architectures),
-> and makes most new user access code get the check automatically. See
-> "Changes in v2" below for the full list.
+This series fixes three issues in read-only backup trace instances
+introduced by commits 2c79da099aac ("tracing: Make the backup instance
+non-reusable") and eca33fdab47b ("tracing: Remove the backup instance
+automatically after read"):
 
-I'm a bit concerned with this change. It impacts hot pathes. All has 
-been done to get access_ok() as light as possible over the years, and 
-nowadays we are on the way of removing __get_user() with the argument 
-that access_ok() is so light that there is almost no difference between 
-get_user() and __get_user(). It looks like your series goes in the 
-opposite direction.
+1. Blocking pipe reads, splice(), and TRACE_MMAP_IOCTL_GET_READER on
+   empty read-only backup instances hang forever when
+   update_last_data_if_empty() returns false (e.g., an empty per-CPU
+   buffer while another CPU still has data, a partial commit page under
+   splice(), or reads after TRACE_ARRAY_FL_LAST_BOOT is cleared). Patch 1
+   returns EOF (or -ENODEV for the ioctl) on empty read-only instances
+   while preserving non-blocking -EAGAIN and trace_poll() behavior.
 
-Also about the masked user access path, the principle of that path is to 
-be branch-less, the whole purpose was the remove the test/branch from 
-access_ok(). With your new check it is not anymore branch-less
+2. __trace_array_get() rejects opens with -ENODEV as soon as
+   tr->free_on_close is set, breaking multi-fd consumers that still hold
+   open pipes while reading stats or truncating the trace file. Patch 2
+   tracks queued autoremove work in tr->autoremove_queued and rejects
+   opens only once autoremove is queued.
 
-For a very simple function like:
+3. __remove_instance() calls cancel_work_sync() on autoremove_work while
+   holding event_mutex and trace_types_lock, causing an ABBA deadlock or
+   UAF/ABA race when rmdir or trace_array_destroy() races with
+   autoremove. Patch 3 lets trace_array_autoremove() exclusively destroy
+   tr once queued, and makes external destroy/rmdir callers drop the
+   locks, flush autoremove_wq, and return -ENODEV.
 
-long mytest(long *ptr);
-long mytest(long *ptr)
-{
-	long val;
+Thank you,
 
-	if (get_user(val, ptr))
-		return 0;
+Masami Hiramatsu (Google) (3):
+  tracing: Return EOF instead of blocking on empty readonly instances
+  tracing: Reject backup instance opens only after autoremove is queued
+  tracing: Fix deadlock and UAF when rmdir races with backup autoremove
 
-	return val;
-}
+ kernel/trace/trace.c | 108 ++++++++++++++++++++++++++++++-------------
+ kernel/trace/trace.h |   4 ++
+ 2 files changed, 79 insertions(+), 33 deletions(-)
 
-Without your patch it is:
 
-00000000000030b0 <mytest>:
-     30b0:	39 20 ff ff 	li      r9,-1
-     30b4:	79 29 04 80 	clrldi  r9,r9,18
-     30b8:	7c 23 48 40 	cmpld   r3,r9
-     30bc:	41 c1 00 14 	bgt-    30d0 <mytest+0x20>
-     30c0:	e8 63 00 00 	ld      r3,0(r3)
-     30c4:	4e 80 00 20 	blr
-
-     30d0:	38 60 00 00 	li      r3,0
-     30d4:	4e 80 00 20 	blr
-
-With your patch it adds two memory reads to read paca->__current->mm:
-
-00000000000030e0 <mytest>:
-     30e0:	e9 2d 06 58 	ld      r9,1624(r13)
-     30e4:	e9 29 04 b0 	ld      r9,1200(r9)
-     30e8:	2c 29 00 00 	cmpdi   r9,0
-     30ec:	41 c2 00 24 	beq-    3110 <mytest+0x30>
-
-     30f0:	39 20 ff ff 	li      r9,-1
-     30f4:	79 29 04 80 	clrldi  r9,r9,18
-     30f8:	7c 23 48 40 	cmpld   r3,r9
-     30fc:	41 c1 00 18 	bgt-    3114 <mytest+0x34>
-     3100:	e8 63 00 00 	ld      r3,0(r3)
-     3104:	4e 80 00 20 	blr
-
-     3110:	0f e0 00 00 	twui    r0,0
-
-     3114:	38 60 00 00 	li      r3,0
-     3118:	4e 80 00 20 	blr
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.911.g883d8bcb20-goog
 
