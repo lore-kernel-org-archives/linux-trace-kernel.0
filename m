@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235364;
-	b=mxGfM8QUS3j/6vePAAsB3x08BEPdUFnFnLbO/WThhmitIITjMtXfaAUN6JecyHfUvJzx
-	 YRTC4LxWKsK210YBPM9CbLm4xhU1htN5+j19UUn+qJ0rzRqLl9ceECoY3yd7Xc3u/pSmz
-	 8dmezY6bEI/9TIADA/c+zqRGfijksxZn1GS3tK1IadDYz1m2Fz7D8PkmZhKpCuDflhPRo
-	 XzP2OvNBHdYeAuVITBKjfLSXUU6xNkEn0/7kyfG7qSc1UG4EY81ylBMZO7hE/WhqyLEx9
-	 t2aXKlNyx6/OWQiYRN9ln5AHr1IrYebHCPyvrwdY8ynF1aTGOzmSQhiUrQn36zAj1iA==
+	t=1796236517;
+	b=YyC27p0xOh1uf8Ag/azbXqHAxx4gCLTtf8hGLDfeciL1hYW0RCUAxIFTI711cgqWG8r+
+	 YMrgKQgVMRD7s1yXEMFLjs2S84Yccj4fWEvlUWu1TLZEs39YJqptl+dSUsLlBrK9KbK/z
+	 xGd3n9HRGK95kzKbU6459TTU2ezUy5ISRANQ2S+kQqIkf+OXb72unAaYj7GgcSg6vSHzo
+	 UKEUJTJZ7wBXZIeYv5dPxC4H2zA9J0yQ5FaRcPITEfwANzI/lVkxT+eOnoTrHF4mchIi9
+	 TAyVIef5q2wAaxq/azzTNYbEqBaQ+ENC9DlpP+2rxxvB4V6/c0zVvNCtFMmTllA4Dfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235364;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=N6lDfHyfgGCQYHBrlHR/ctymKt9xP7j0uDL6JjIVmCk=;
-	b=mfizbHKMidngjLemcFUFcpH7CUH9WIBANZMgTyDBMhfPJPu/Fh0lQsE+K5Ap/Q7ALCUN
-	 84CVgt8bzoms9B+88ZQQsMm1BE8KLlFI0ztuMzhF5+3ANHUQv5mUVE3jJgjqwdpSyLDCO
-	 kMdcz6vE+30MK1Hc6Qrp5SCFFabouAsU7XrXnQsQquXXQiXO9Vkq9j0c1U4s1DtjjCxRO
-	 Bl1tF0ioIPRV1WkEiZ4ugDaTNIsLX20cTcjZn6I3Sd6iQfkBUeoielgOjPRWDCDziX5cT
-	 +uO3KyAM8IsBh4E6wTeMwywDoPeL2RIo8XETw0B7OpTNofu7eSAK7LgN9H8PIwjkAXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236517;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=;
+	b=OZE5+F+wGg/D3yPYCiawzwON2GCZfz9eP/9hVk4YsmZ4mJK97mGpXKaWNi0tZ6CLJ8fs
+	 9rGqOrLhrJw3Q06BsVRKR4DaDie5ACDzQFgltLw8TBWD++m3wzTL47S0x/wg+Rf0L17dn
+	 E0cf6twopXhTmu13qfMZFUe/896bv2oQPhYCQ+leb3WdNy0Vqv0gZGdQOnLKrIpy6HCH5
+	 khoMsUlLrEMiotpzS0E9116IvPA94U8Y0ntShNV+kiG4x9NH3N5vAR4CmrfIZVlYo0fK9
+	 ETBJqwc8PcVOSmmipP6CDAtDLdmkcd3wodK1vjyxrL8CMGh24ugPd55y6HrDbJSCIlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PsJNEKvP;
-	arc=none smtp.remote-ip=91.218.175.220
-Received: from mta0.migadu.com (out-220.mta0.migadu.com [91.218.175.220])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A09606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:16:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99A09606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D95E606A6A2;
+	Wed,  2 Dec 2026 18:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D95E606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PsJNEKvP
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J65gvoWJzY+khUo/Ae/0mKjidkw1U5bLqS+/5Wnh6g8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796235360; v=1; x=1796840160;
- b=PsJNEKvPlaInIMZegQJ/OKbWo3yd9U9eFijG46XmAOpNkHOMlngIjb6eWpV5xRn/NHPHN0+8
- QnMK5KVwNIaeuplTPcu8F5o7w+EwfPm3JaEM7bErpvYhUIc9QzzDQeBGrQQWJ5Z4iUSki23qaYy
- C+EMJvGM6Pe3JRDJvJk/ojpk=
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ab011749c69b97f6;
-	Wed, 02 Dec 2026 18:16:00 +0000
-X-Mizu-Trace-ID: ab011749c69b97f6
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <085b03b4-ec33-4032-a50c-9774d4205d6e@linux.dev>
-Date: Thu, 3 Dec 2026 02:15:54 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW
+Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 858F2140461;
+	Wed,  2 Dec 2026 18:35:13 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id CEB3E20027;
+	Wed,  2 Dec 2026 18:35:11 +0000 (UTC)
+Date: Wed, 2 Dec 2026 13:35:10 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] tracing: Fix deadlock and UAF when rmdir races with
+ backup autoremove
+Message-ID: <20261202133510.4005dcf9@gandalf.local.home>
+In-Reply-To: <179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
+References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
+	<179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,286 +61,312 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] rv: Represent uninitialised and dying DA monitors
-To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
- Steven Rostedt <rostedt@goodmis.org>, Nam Cao <namcao@linutronix.de>,
- linux-trace-kernel@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>
-References: <20261201073453.56226-2-gmonaco@redhat.com>
-Content-Language: en-US
-From: Wen Yang <wen.yang@linux.dev>
-In-Reply-To: <20261201073453.56226-2-gmonaco@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: CEB3E20027
+X-Stat-Signature: 4g546ycf4j9kddihisqeeytqqgemqm98
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX197Qd5fgYuY514ia/aLnYQQ/QaIg24yhug=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=; b=p9e8QXFWUHIWCOfvgjFa0kzI2vPQ/tNVk73kn/oDOhRWLyqthzYkyz/h31tB3jqFlXA/sqmJLqV8yewv6W1mtjbBZV3dy8LpxfPSr8qVT2hccWn0LaQ6pYx7gYAmSxUnqDmSt2CcY6b2+8M+8rXz1x08Kl3IuVIzVcKZZCYFfNI=
+X-HE-Tag: 1796236511-724434
+X-HE-Meta: U2FsdGVkX1/qTUzM8nZbILtkwSHqmEKNQmgZawZv+iJ2lC8vlxj31wqwvzVCO5nR/VgL72oEIWjsfpst8PFGP8RaHkElG7+nUiR4pM59FT26GxZZQzVSYC9PIzvkpVtTmN8TP1qzZkDzKqIbx0gJIYvpilNmQ5LHEDtFkujpfkJeyObtVlkVnjnxqnHgyQJ23MZ3LHGMa7UM2bTvLveb3axJruqNpk6cNsD0psUwN8GtnL4HAxDrH5aniyIjynxE6/D60gcbnczjP0MddmiOeRcZgaZUuCk4FAWRih1KzgniMoI+l7ulezdxx7g9r9ahTJuyxcQK7vMXvw0WFg4ieLBNET+KX5vK
 
+On Thu,  3 Dec 2026 00:05:42 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-
-On 12/1/26 15:34, Gabriele Monaco wrote:
-> DA monitors overload the monitoring field to represent states that don't
-> belong to it. For example, it is used to understand whether a timer (HA)
-> was set up and hence needs cancelling.
-> Racing events may cause a monitor to reset it's monitoring flag while
-> concurrently a timer is started, so the monitoring flag loses meaning.
-> 
-> Add 2 new flags in the struct da_monitor without increasing it's size:
-> * started: the monitor was started at least once
-> * dead: the destruction of the monitor was started
-> 
-> These flags keep their status on reset and allow to understand when a
-> monitor needs a timer to be set-up, can cancel an already initialised
-> timer, or should stop starting/handling events to avoid races.
-> 
-> These flags don't avoid use after free issues by themselves, but coupled
-> with an RCU grace period before freeing monitors (where applicable), can
-> guarantee no resources are used after free.
-> 
-> Fixes: 700782ec8f65 ("rv: Add automatic cleanup handlers for per-task HA monitors")
-> Fixes: f5587d1b6ec9 ("rv: Add Hybrid Automata monitor type")
-> Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+> Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 > ---
+>  kernel/trace/trace.c |   78 +++++++++++++++++++++++++++++++++-----------------
+>  1 file changed, 51 insertions(+), 27 deletions(-)
 > 
-> This patch relates to the discussion raised in [1]
-> 
-> Cc: Karl Mehltretter <kmehltretter@gmail.com>
-> Cc: Wen Yang <wen.yang@linux.dev>
-> Cc: Nam Cao <namcao@linutronix.de>
-> 
-> [1] - https://lore.kernel.org/lkml/a2ae62be718eb7401d19a4fd3b70a8e54198ec54.camel@redhat.com
-> 
+> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+> index 5914b970b34e..f4aa6c06ee8a 100644
+> --- a/kernel/trace/trace.c
+> +++ b/kernel/trace/trace.c
+> @@ -574,11 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
+>  	tr->ring_buffer_expanded = true;
+>  }
+>  
+> +static int __trace_array_destroy(struct trace_array *this_tr,
+> +				 bool from_autoremove);
+> +
+>  static void trace_array_autoremove(struct work_struct *work)
+>  {
+>  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
+>  
+> -	trace_array_destroy(tr);
+> +	__trace_array_destroy(tr, true);
+>  }
+>  
+>  static struct workqueue_struct *autoremove_wq;
+> @@ -593,16 +596,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
+>  	}
+>  }
+>  
+> -static void trace_array_cancel_autoremove(struct trace_array *tr)
+> -{
+> -	/*
+> -	 * Since this can be called inside trace_array_autoremove(),
+> -	 * it has to avoid deadlock of the workqueue.
+> -	 */
+> -	if (work_pending(&tr->autoremove_work))
+> -		cancel_work_sync(&tr->autoremove_work);
+> -}
+> -
+>  static void trace_array_init_autoremove(struct trace_array *tr)
+>  {
+>  	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
+> @@ -8942,7 +8935,6 @@ static int __remove_instance(struct trace_array *tr)
+>  			set_tracer_flag(tr, 1ULL << i, 0);
+>  	}
+>  
+> -	trace_array_cancel_autoremove(tr);
+>  	tracing_set_nop(tr);
+>  	clear_ftrace_function_probes(tr);
+>  	event_trace_del_tracer(tr);
+> @@ -8972,39 +8964,71 @@ static int __remove_instance(struct trace_array *tr)
+>  	return 0;
+>  }
+>  
+> -int trace_array_destroy(struct trace_array *this_tr)
+> +static int __trace_array_destroy(struct trace_array *this_tr,
+> +				 bool from_autoremove)
 
-Hi Gabriele,
-
-Thanks, this is exactly what we need.
-We v9 series will rebase on top of it.
-
-One question: started now guards the timer instead of monitoring, which
-was published with release/acquire. Should it follow the same pattern?
-
-	...
-	smp_store_release(&da_mon->started, true);
-	return smp_load_acquire(&da_mon->started);
-
-Reviewed-by: Wen Yang <wen.yang@linux.dev>
-
---
-Best wishes,
-Wen
+Nit, but do not do the line break here. Without it, it's only 84
+characters. We live in the 21st century now and we can have lines up to 100
+characters.
 
 
->   include/linux/rv.h      |  2 ++
->   include/rv/da_monitor.h | 62 ++++++++++++++++++++++++++++++++---------
->   include/rv/ha_monitor.h |  8 ++++--
->   3 files changed, 56 insertions(+), 16 deletions(-)
-> 
-> diff --git a/include/linux/rv.h b/include/linux/rv.h
-> index 541ba404926a..23aca5d57eed 100644
-> --- a/include/linux/rv.h
-> +++ b/include/linux/rv.h
-> @@ -26,6 +26,8 @@
->    */
->   struct da_monitor {
->   	bool		monitoring;
-> +	bool		started;
-> +	bool		dead;
->   	unsigned int	curr_state;
->   };
->   
-> diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
-> index 4d479d2bb12d..6f0822fe31b6 100644
-> --- a/include/rv/da_monitor.h
-> +++ b/include/rv/da_monitor.h
-> @@ -105,6 +105,32 @@ static inline void da_monitor_reset_state(struct da_monitor *da_mon)
->   	smp_store_release(&da_mon->curr_state, model_get_initial_state());
->   }
->   
-> +/*
-> + * da_monitor_reset_init - reset a monitor and clear the startup flags
-> + */
-> +static inline void da_monitor_reset_init(struct da_monitor *da_mon)
-> +{
-> +	WRITE_ONCE(da_mon->started, false);
-> +	WRITE_ONCE(da_mon->dead, false);
-> +	da_monitor_reset_state(da_mon);
+>  {
+>  	struct trace_array *tr;
+> +	bool wait_autoremove = false;
+> +	int ret = -ENODEV;
+>  
+>  	if (!this_tr)
+>  		return -EINVAL;
+>  
+> -	guard(mutex)(&event_mutex);
+> -	guard(mutex)(&trace_types_lock);
+> -
+> +	scoped_guard(mutex, &event_mutex) {
+> +		scoped_guard(mutex, &trace_types_lock) {
+
+If you have two locks with the same scope, please only use one scoped_guard().
+
+	scoped_guard(mutex, &event_mutex) {
+		guard(mutex)(&trace_types_lock);
+
+It does the same thing without the extra indentation.
+
+
+> +			/* Making sure trace array exists before destroying it. */
+> +			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
+> +				if (tr != this_tr)
+> +					continue;
+> +				if (!from_autoremove && tr->autoremove_queued)
+> +					wait_autoremove = true;
+> +				else
+> +					ret = __remove_instance(tr);
+> +				break;
+> +			}
+> +		}
+> +	}
+>  
+> -	/* Making sure trace array exists before destroying it. */
+> -	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
+> -		if (tr == this_tr)
+> -			return __remove_instance(tr);
+> +	if (wait_autoremove) {
+> +		/*
+> +		 * Wait outside event_mutex and trace_types_lock for
+> +		 * trace_array_autoremove() to finish destroying this instance.
+> +		 */
+> +		flush_workqueue(autoremove_wq);
+>  	}
+>  
+> -	return -ENODEV;
+> +	return ret;
 > +}
 > +
-> +/*
-> + * da_monitor_started - returns true once da_monitor_start() ran
-> + */
-> +static inline bool da_monitor_started(struct da_monitor *da_mon)
+> +int trace_array_destroy(struct trace_array *this_tr)
 > +{
-> +	return READ_ONCE(da_mon->started);
-> +}
+> +	return __trace_array_destroy(this_tr, false);
+>  }
+>  EXPORT_SYMBOL_GPL(trace_array_destroy);
+>  
+>  static int instance_rmdir(const char *name)
+>  {
+>  	struct trace_array *tr;
+> +	bool wait_autoremove = false;
+> +	int ret = -ENODEV;
+>  
+> -	guard(mutex)(&event_mutex);
+> -	guard(mutex)(&trace_types_lock);
+> +	scoped_guard(mutex, &event_mutex) {
+> +		scoped_guard(mutex, &trace_types_lock) {
+
+Same here.
+
+
+> +			tr = trace_array_find(name);
+> +			if (!tr)
+> +				return -ENODEV;
+>  
+> -	tr = trace_array_find(name);
+> -	if (!tr)
+> -		return -ENODEV;
+> +			if (tr->autoremove_queued)
+> +				wait_autoremove = true;
+> +			else
+> +				ret = __remove_instance(tr);
+> +		}
+> +	}
+>  
+> -	return __remove_instance(tr);
+> +	if (wait_autoremove)
+> +		flush_workqueue(autoremove_wq);
 > +
-> +/*
-> + * da_monitor_dead - returns true once the monitor storage is being destroyed
-> + */
-> +static inline bool da_monitor_dead(struct da_monitor *da_mon)
-> +{
-> +	return READ_ONCE(da_mon->dead);
-> +}
-> +
->   /*
->    * da_monitor_reset - reset a monitor and setting it to init state
->    */
-> @@ -124,6 +150,7 @@ static inline void da_monitor_start(struct da_monitor *da_mon)
->   {
->   	da_mon->curr_state = model_get_initial_state();
->   	da_monitor_init_hook(da_mon);
-> +	WRITE_ONCE(da_mon->started, true);
->   	/* Pairs with smp_load_acquire in da_monitoring(). */
->   	smp_store_release(&da_mon->monitoring, 1);
->   }
-> @@ -165,6 +192,10 @@ static inline bool da_monitor_handling_event(struct da_monitor *da_mon)
->   	if (unlikely(!da_monitoring(da_mon)))
->   		return 0;
->   
-> +	/* storage is going away: a stale reader may still resolve it */
-> +	if (unlikely(da_monitor_dead(da_mon)))
-> +		return 0;
-> +
->   	return 1;
->   }
->   
-> @@ -204,11 +235,11 @@ static void da_monitor_reset_all(void)
->   }
->   
->   /*
-> - * da_monitor_reset_state_all - reset the single monitor
-> + * da_monitor_reset_init_all - reset the single monitor
->    */
-> -static inline void da_monitor_reset_state_all(void)
-> +static inline void da_monitor_reset_init_all(void)
->   {
-> -	__da_monitor_reset_all(da_monitor_reset_state);
-> +	__da_monitor_reset_all(da_monitor_reset_init);
->   }
->   
->   /*
-> @@ -216,7 +247,7 @@ static inline void da_monitor_reset_state_all(void)
->    */
->   static inline int da_monitor_init(void)
->   {
-> -	da_monitor_reset_state_all();
-> +	da_monitor_reset_init_all();
->   	return 0;
->   }
->   
-> @@ -274,11 +305,11 @@ static void da_monitor_reset_all(void)
->   }
->   
->   /*
-> - * da_monitor_reset_state_all - reset all CPUs' monitor
-> + * da_monitor_reset_init_all - reset all CPUs' monitor
->    */
-> -static inline void da_monitor_reset_state_all(void)
-> +static inline void da_monitor_reset_init_all(void)
->   {
-> -	__da_monitor_reset_all(da_monitor_reset_state);
-> +	__da_monitor_reset_all(da_monitor_reset_init);
->   }
->   
->   /*
-> @@ -286,7 +317,7 @@ static inline void da_monitor_reset_state_all(void)
->    */
->   static inline int da_monitor_init(void)
->   {
-> -	da_monitor_reset_state_all();
-> +	da_monitor_reset_init_all();
->   	return 0;
->   }
->   
-> @@ -363,9 +394,9 @@ static void da_monitor_reset_all(void)
->   	__da_monitor_reset_all(da_monitor_reset);
->   }
->   
-> -static inline void da_monitor_reset_state_all(void)
-> +static inline void da_monitor_reset_init_all(void)
->   {
-> -	__da_monitor_reset_all(da_monitor_reset_state);
-> +	__da_monitor_reset_all(da_monitor_reset_init);
->   }
->   
->   /*
-> @@ -384,7 +415,7 @@ static int da_monitor_init(void)
->   
->   	task_mon_slot = slot;
->   
-> -	da_monitor_reset_state_all();
-> +	da_monitor_reset_init_all();
->   	return 0;
->   }
->   
-> @@ -572,6 +603,7 @@ static inline void da_destroy_storage(da_id_type id)
->   
->   	if (!mon_storage)
->   		return;
-> +	WRITE_ONCE(mon_storage->rv.da_mon.dead, true);
->   	da_monitor_reset_hook(&mon_storage->rv.da_mon);
->   	hash_del_rcu(&mon_storage->node);
->   	kfree_rcu(mon_storage, rcu);
-> @@ -592,9 +624,9 @@ static void da_monitor_reset_all(void)
->   	__da_monitor_reset_all(da_monitor_reset);
->   }
->   
-> -static inline void da_monitor_reset_state_all(void)
-> +static inline void da_monitor_reset_init_all(void)
->   {
-> -	__da_monitor_reset_all(da_monitor_reset_state);
-> +	__da_monitor_reset_all(da_monitor_reset_init);
->   }
->   
->   static inline int da_monitor_init(void)
-> @@ -747,6 +779,8 @@ static inline bool __da_handle_start_event(struct da_monitor *da_mon,
->   {
->   	if (!da_monitor_enabled())
->   		return 0;
-> +	if (unlikely(da_monitor_dead(da_mon)))
-> +		return 0;
->   	if (unlikely(!da_monitoring(da_mon))) {
->   		da_monitor_start(da_mon);
->   		return 0;
-> @@ -762,6 +796,8 @@ static inline bool __da_handle_start_run_event(struct da_monitor *da_mon,
->   {
->   	if (!da_monitor_enabled())
->   		return 0;
-> +	if (unlikely(da_monitor_dead(da_mon)))
-> +		return 0;
->   	if (unlikely(!da_monitoring(da_mon)))
->   		da_monitor_start(da_mon);
->   
-> diff --git a/include/rv/ha_monitor.h b/include/rv/ha_monitor.h
-> index 0952a3f161c3..2ad3111142f1 100644
-> --- a/include/rv/ha_monitor.h
-> +++ b/include/rv/ha_monitor.h
-> @@ -186,7 +186,8 @@ static inline void ha_monitor_init_env(struct da_monitor *da_mon)
->   	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
->   
->   	ha_monitor_reset_all_stored(ha_mon);
-> -	ha_setup_timer(ha_mon);
-> +	if (!da_monitor_started(da_mon))
-> +		ha_setup_timer(ha_mon);
->   }
->   
->   /*
-> @@ -201,7 +202,7 @@ static inline void ha_monitor_reset_env(struct da_monitor *da_mon)
->   {
->   	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
->   
-> -	if (likely(da_monitoring(da_mon)))
-> +	if (likely(da_monitor_started(da_mon)))
->   		ha_cancel_timer(ha_mon);
->   }
->   
-> @@ -249,7 +250,8 @@ static void ha_handle_sched_process_exit(void *data, struct task_struct *p,
->   {
->   	struct da_monitor *da_mon = da_get_monitor(p);
->   
-> -	if (likely(da_monitoring(da_mon))) {
-> +	WRITE_ONCE(da_mon->dead, true);
-> +	if (likely(da_monitor_started(da_mon))) {
->   		da_monitor_reset(da_mon);
->   		ha_cancel_timer_sync(to_ha_monitor(da_mon));
->   	}
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> +	return ret;
+>  }
+>  
+>  static __init void create_trace_instances(struct dentry *d_tracer)
+
+Actually, instead of duplicating the logic, consolidate it to something
+like this. Not tested nor compiled, but I created this on top of this
+patch, so you can fold it into this commit.
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 842efb5efd22..35ee03a97617 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -574,14 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
+ 	tr->ring_buffer_expanded = true;
+ }
+ 
+-static int __trace_array_destroy(struct trace_array *this_tr,
++static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
+ 				 bool from_autoremove);
+ 
+ static void trace_array_autoremove(struct work_struct *work)
+ {
+ 	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
+ 
+-	__trace_array_destroy(tr, true);
++	__trace_array_destroy(tr, NULL, true);
+ }
+ 
+ static struct workqueue_struct *autoremove_wq;
+@@ -8946,71 +8946,63 @@ static int __remove_instance(struct trace_array *tr)
+ 	return 0;
+ }
+ 
+-static int __trace_array_destroy(struct trace_array *this_tr,
+-				 bool from_autoremove)
++static int try_remove_instance(struct trace_array *this_tr, const char *name,
++			       bool from_autoremove)
+ {
+ 	struct trace_array *tr;
+-	bool wait_autoremove = false;
+-	int ret = -ENODEV;
+ 
+-	if (!this_tr)
+-		return -EINVAL;
++	/* Making sure trace array exists before destroying it. */
++	guard(mutex)(&event_mutex);
++	guard(mutex)(&trace_types_lock);
+ 
+-	scoped_guard(mutex, &event_mutex) {
+-		scoped_guard(mutex, &trace_types_lock) {
+-			/* Making sure trace array exists before destroying it. */
+-			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
+-				if (tr != this_tr)
+-					continue;
+-				if (!from_autoremove && tr->autoremove_queued)
+-					wait_autoremove = true;
+-				else
+-					ret = __remove_instance(tr);
++	if (name) {
++		tr = trace_array_find(name);
++		if (!tr)
++			return -ENODEV;
++	} else {
++
++		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
++			if (tr == this_tr)
+ 				break;
+-			}
+ 		}
++		if (tr != this_tr)
++			return -ENODEV;
+ 	}
+ 
+-	if (wait_autoremove) {
+-		/*
+-		 * Wait outside event_mutex and trace_types_lock for
+-		 * trace_array_autoremove() to finish destroying this instance.
+-		 */
+-		flush_workqueue(autoremove_wq);
+-	}
++	if (!tr->autoremove_queued || from_autoremove)
++		return __remove_instance(tr);
+ 
+-	return ret;
++	/* Return positive to flush autoremove work queue */
++	return 1;
++}
++
++static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
++				 bool from_autoremove)
++{
++	struct trace_array *tr;
++	int ret;
++
++	if (!this_tr && !name)
++		return -EINVAL;
++
++	ret = try_remove_instance(this_tr, name, from_autoremove);
++	if (ret <= 0)
++		return ret;
++
++	flush_workqueue(autoremove_wq);
++
++	return 0;
+ }
+ 
+ int trace_array_destroy(struct trace_array *this_tr)
+ {
+-	return __trace_array_destroy(this_tr, false);
++	return __trace_array_destroy(this_tr, NULL, false);
+ }
+ EXPORT_SYMBOL_GPL(trace_array_destroy);
+ 
+ static int instance_rmdir(const char *name)
+ {
+-	struct trace_array *tr;
+-	bool wait_autoremove = false;
+-	int ret = -ENODEV;
+-
+-	scoped_guard(mutex, &event_mutex) {
+-		scoped_guard(mutex, &trace_types_lock) {
+-			tr = trace_array_find(name);
+-			if (!tr)
+-				return -ENODEV;
+-
+-			if (tr->autoremove_queued)
+-				wait_autoremove = true;
+-			else
+-				ret = __remove_instance(tr);
+-		}
+-	}
+-
+-	if (wait_autoremove)
+-		flush_workqueue(autoremove_wq);
+-
+-	return ret;
++	return __trace_array_destroy(NULL, name, false);
+ }
+ 
+ static __init void create_trace_instances(struct dentry *d_tracer)
