@@ -1,69 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231642;
-	b=SfrCnQs6ayabK5SbeM8yZMmc2DFAstfl5vkGF3jZykusvYMLZxfsHb+pr2z6oOZwzFCd
-	 QABvfi3k+Tv4nrk7bF6igcGQ9EK5EEzk3X855ZH6VrqboEqzY8NS5vY3+bzI4Qr46Z/3J
-	 Ozex6l4sWgeoCCEHmAjbqv0B8KTXjoObAK6fuCHrNntQS/F2CPxCut1NGxFAGZ2j41gRp
-	 BYH9rPZWhZR4z9TuerryeCMtOCDL/NARBh8cwv/IGu1W8uerxy9u0VBnJgq6Ftfad/Wgg
-	 sT6QWSW0ute/BUOQAI6vwcjsSkS9TMJIkQLKMZ0NT8LnNYIvWZnhElEijGtyoWMGMHw==
+	t=1796232170;
+	b=QqcOENZ9XcEWBoRbK3+dy7eBTWNw8a5cGsuVvn1qBks8Mwkt8d1g08uALPSGOkXkAKkK
+	 n1puf4byM9XQ9oXPogEHFGpCWeqocHDMLrdRv6MpuCOkQs0qrf4zIZdU+o/c1H7IQlBKV
+	 yq9S5OAS6a2tS6F8f28e2A0uHiAC2JRE/59yPcOWFbBdxqamQtiP/shfWhgv8WSWl16ly
+	 iJPLwfH2LhfQCocgu6TI8W00cGV+DBk5hLkg30Qi/vEP7CZ1XQ1PYo9AA2iw8dx33SZq9
+	 d6OpKXc37bLYoJBXrgCwb1EyaxXE7TQRSj3LcKVh/zYF1Fev4SqqQdIuF9DlS2Ti4JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231642;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=nlbRbNt73ukcS2aBfn0xu4L3eqQRRn5XiDrfzRjFWnc=;
-	b=UDC9fQsSxYxxLVJBpQoLSu2BuZTE+DDqHrnpC4eQr4vxM4MASPpbC1hU9YxL3tCP+Nmc
-	 KMs/Tu5yu7WaUBhVWVJKf6h5VxjXehxaPuawlbr8tIWgz+QUCSMDUrGkM8Su3ynM3jIeD
-	 efLz8d3t7uW+GSioPXTPJxebRubALec9y3Vw3R9rjNEkqyPMJu+gtYLcgN5qOOxfA/QbF
-	 c319sSr5abWSt9S8L6ursvUnpLgSVWIdEhbNCzc6I38q0dWPT+9hMR446/KjIERWtu0FT
-	 yWMvZ9INdWosE8Et6F5yKgg3h2ksGWT/c9/TS9cUrmna8jTob0z2uGOA6/ndSWP1fgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232170;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
+	 MIME-Version:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type;
+	bh=POn+ff0Tjgafu9Oh650dVaXeS9p6DAS//2DVI9WogNk=;
+	b=XlXd2VFy0Q3uqfFH1rGexNQTeP5PWp1hagCKXPtw+OR6GTlyWI04lvJQC8PVHfwXjmzd
+	 f3Ri7Z+pyjUEQANEwn924koqDEQI84bTPnuGM6yGUHNmNJn9EviqnuW5cae0fvnWSJmQ+
+	 VMV/6pgYjtPR+ly/P6gVXiHgXLPtJMz6gFytfmU5fu+3i90G7pgDBxmffoAnZFMDEKqp6
+	 hvlUd1yDVw1DgfnizdThDhCoXJUaXKCnmXoyXgNG1kRaxuaRzcuoixoNiEJwKEyBvF+QC
+	 lv+rqdA5kxFOqLaB0GvCnGeKBIbIg/MKP468D2C16gBks/2YTz8xUngQ2Cb2FE7eocA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=k8buvFrt;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PdL2Yqy2;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3F9606A31A;
-	Wed,  2 Dec 2026 17:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F3F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82887606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82887606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=k8buvFrt
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8FCFB1603E1;
-	Wed,  2 Dec 2026 17:13:57 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 7976B8000E;
-	Wed,  2 Dec 2026 17:13:51 +0000 (UTC)
-Date: Wed, 2 Dec 2026 12:13:50 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com,
- tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
- catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
- kernel-team@meta.com
-Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers
- notrace
-Message-ID: <20261202121350.181fb9fa@gandalf.local.home>
-In-Reply-To: <20261202135512.GB677025@noisy.programming.kicks-ass.net>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<20261201042201.3199928-2-song@kernel.org>
-	<20261201074353.GB2883950@noisy.programming.kicks-ass.net>
-	<20261201093642.57ab2300@gandalf.local.home>
-	<20261202135512.GB677025@noisy.programming.kicks-ass.net>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PdL2Yqy2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796232168;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=POn+ff0Tjgafu9Oh650dVaXeS9p6DAS//2DVI9WogNk=;
+	b=PdL2Yqy2OeuqT6hNEag5WyDK/HPh0hRGw+uTbl1clJxk/0CpqQZWw+S+sB2X9iTFriGrb3
+	zvWxzFRTQG/N36tfqigPRu/bgAZn7rtUG0ppmVxrqzOY1e8JF5vFdeVbARzAszA3cj6RJU
+	1PEp0K/uROWf/BR+wUN2etzC7scQQTc=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-614-imod7_QfPnawP5zTm-phkg-1; Wed, 2 Dec 2026 17:22:46 +0000
+X-MC-Unique: imod7_QfPnawP5zTm-phkg-1
+X-Mimecast-MFC-AGG-ID: imod7_QfPnawP5zTm-phkg_1796232165
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb67b2c00cso231435e9.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:22:45 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796232165; x=1796836965;
+        h=content-type:mime-version:user-agent:message-id:date:references
+         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=POn+ff0Tjgafu9Oh650dVaXeS9p6DAS//2DVI9WogNk=;
+        b=chZNRbAWqL3GrEbZNlUIulv3sEo6++o/IKJ0ZJP5AZgac/Mk54EHEEYpl38PQlJ0to
+         ezLjYKHPwDzOZuhbwqAonsh2YXws0huyh2s1hppKDiIga/d0dQYAXi0ha+ZMThng8I5v
+         YgzTOTNTDOHLliqp7//BJOFb0OdcccsCk7VzByj/0ggH8SIjTOOL7fFBB/tUCNDaYfPI
+         h4htV3pzVCG4V3Ej7fOZe5sw6OPGMhUgG/OL1A5KR3tm9LqNTvDPDP/KFj8iLSx3V+B3
+         LkRDteOgjv7VOecWVBu0HusNpxB6sxXwhxtGGcRSYK88evqhY2ZMZDhM39HHJlxirK93
+         hHog==
+X-Gm-Message-State: APuU4Z8QbgOvkZ9pZUxYBumRdDZ0N0hHyo+vjQ3exsfEAiCSEbrqjZ0m
+	FhoVqdmP5U0q4F+MvzsfwbSbYi8ohElxNIJZhtgb9x/vMI8KYWUKb1j6jaTZ9lUl/jV3h+0J/Nm
+	FJ10KKFt67W+NpxMKGigvjXn+heh5/dHNX4hm6v8jYFz7wGbUBsbrKZp1W3n8YVjdef3Pl6mNSA
+	==
+X-Gm-Gg: AZFdTZcdeMEIw+q8vJzZ0gUUIiLxxmSEmoOoExvQBaDDWmaqHb/FKvQYVAuqtRtZ528
+	o30PyYk+QDwtP1GkyLVoc36US9FnIslXje3HpEuVkpwkMLQfGpWwo4BemAPBRPSTTJWWvwjCo9v
+	I7QN6RoLJ3W/yKDwh4d/ixw+qYleDDXWZHUQ+1dainR56FAS48HpJ5CqcHICyiUsDlKXmvwQ25v
+	AiZ6LQLM7cMPtlRS3iTrQYl03WWY3kqkLQW3x8bBP9vcPdJzISlIOsHD9y4qzD0VeSf2R+r4tUB
+	fV75VtccTRX84nxXQiG6JIU9RDUJrhV1tpaxuMNRc7xptVe64NbcZ4iIu1gxZmLl4MzRAnaRfrD
+	fEEVsEmyFO2h6gSfo+MwKJrZoiqrvNprfBqbbUlEBtFSw/nF19MDD4hkcrQdk5H/Y7qv4+z/m53
+	rouJc=
+X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a59 with SMTP id 5b1f17b1804b1-4bbdb7730a3mr32645625e9.14.1796232164772;
+        Wed, 02 Dec 2026 09:22:44 -0800 (PST)
+X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a59 with SMTP id 5b1f17b1804b1-4bbdb7730a3mr32645175e9.14.1796232164403;
+        Wed, 02 Dec 2026 09:22:44 -0800 (PST)
+Received: from aconole-thinkpadt14gen4.rmtusnh.csb ([216.212.39.190])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00704ebsm1646865e9.13.2026.12.02.09.22.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:22:43 -0800 (PST)
+From: Aaron Conole <aconole@redhat.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-trace-kernel@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  netdev@vger.kernel.org,  Steven Rostedt <rostedt@goodmis.org>,  Masami
+ Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Ilya Maximets <i.maximets@ovn.org>,
+  Matthieu Baerts <matttbe@kernel.org>,  Eelco Chaudron
+ <echaudro@redhat.com>,  dev@openvswitch.org,  Adrian Moreno
+ <amorenoz@redhat.com>,  Antoine Tenart <atenart@kernel.org>,  Johannes
+ Berg <johannes.berg@intel.com>
+Subject: Re: [PATCH v8 3/4] net: dropreason: use new __print_sym() in tracing
+In-Reply-To: <20261119155133.355849-9-johannes@sipsolutions.net> (Johannes
+	Berg's message of "Thu, 19 Nov 2026 16:48:43 +0100")
+References: <20261119155133.355849-6-johannes@sipsolutions.net>
+	<20261119155133.355849-9-johannes@sipsolutions.net>
+Date: Wed, 02 Dec 2026 12:22:40 -0500
+Message-ID: <f7to6b3y4v3.fsf@aconole-thinkpadt14gen4.rmtusnh.csb>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -73,30 +112,28 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 7976B8000E
-X-Stat-Signature: twtc5psgs3yd3kbifntrm4qkzznnwkom
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+3yOBWEa57VQYWLOV+zBddGblcPyz4m7I=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=nlbRbNt73ukcS2aBfn0xu4L3eqQRRn5XiDrfzRjFWnc=; b=k8buvFrtvcZV+zW8nTqMPIIFQ0QomQTMHbhfwBuwNp+wrsOph/ZIQ7zWjlaE9OkiNaGoaHCtkpLoBhR8JRWqP9X9urspwElZrNGQLidRv9qZBUpfphSLm1OO0aPtROj0BbqxquwgWivuOy0nht6npQka+nUZo+kCACHtWBpyK6Y=
-X-HE-Tag: 1796231631-260872
-X-HE-Meta: U2FsdGVkX19BwEIfoWGr5SZACle1g/dXkA5MbhOxeP5F3b0V1b4ahFPaktPoQjTrNGDiwmY0h43FrxHP005esUWKzlw1SR2R6D1YhtqdqN8/cM6OMKqFrKnN4TrN429h0yE8m+vzQv0N1c6LnpwDV1H8aHaVhr4HlPxQla35hRP/2NiiETMai4BABvLuectMssi3WGnmAyWTtmEcVXK9KevkGDqB6vWVFISv9PycBioFObReWf3NhVdRq7T7glBqXigTcbC36GqdkDD4GBx9MUeIl1x7es4xqgqSMRE3qN/yeSRL28jvqyi5nLDBPJux0syLv1bFNVzng7ERLz2yRJnNieKHXq9oNyFD62HGOCy2POIU6yE8jsmXR6N0VKFj
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: Ce1iU-EKNnB86ZU6Ey908fT8Sri-BTOFBaBBgvTUKKM_1796232165
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain
 
-On Wed, 2 Dec 2026 14:55:12 +0100
-Peter Zijlstra <peterz@infradead.org> wrote:
+Johannes Berg <johannes@sipsolutions.net> writes:
 
-> noinstr is validated by objtool. Nothing tells me if notrace is correct
-> or not.
-> 
-> This patch adds a gazillion non-obvious notrace annotations that *will*
-> get lost/broken/etc. as code changes.
-> 
-> There is no correctness guarantee anywhere near here.
+> From: Johannes Berg <johannes.berg@intel.com>
+>
+> The __print_symbolic() could only ever print the core
+> drop reasons, since that's the way the infrastructure
+> works. Now that we have __print_sym() with all the
+> advantages mentioned in that commit, convert to that
+> and get all the drop reasons from all subsystems. As
+> we already have a list of them, that's really easy.
+>
+> This is a little bit of .text (~100 bytes in my build)
+> and saves a lot of .data (~17k).
+>
+> Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+> ---
 
-So basically we need something that makes notrace similar to noinstr that a
-static analyzer can check to makes sure something that is marked as
-__always_inline doesn't contain something that can be traced.
+For the OVS testsuite part:
 
--- Steve
+Reviewed-by: Aaron Conole <aconole@redhat.com>
