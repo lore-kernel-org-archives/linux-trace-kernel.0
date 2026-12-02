@@ -1,97 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174322;
-	b=nGkK7xikqtH2rwEVPaX6Lw0XA4zanJvirfE9IhU2ojgTAi+05p9ghuLgyO+2gMx8lhWN
-	 LU369j1+1+FhwT+LXKtlnZ84SnpIXRFE3Z2SIXmFPKXsUxszoXYH13EtzZDuDFqF+Ofy1
-	 3qF8O4q52cZK1EYgD0WZNMfVeTOioivmoGQtA0KmgA9a9otWLH6rqOREi2whUdvyq9bFS
-	 YVC/vqt86Zp7cAbJNm5ho9WX7Rx2+qmjRXhuca94gDOyoSgjr6QfVNbFcRYJL6QWjUiva
-	 /mRQNdW9EkzK/Q4S3V5F5NL65hozic+XCeIvNShohQ09KaORhcf3aud4o03EHwvovSw==
+	t=1796176707;
+	b=PM2WTYg3Bdt3jyAHhjvOGKfjGfuPOqmCsQo+cbRCagGDEmuXsnOQaSFm/4DXzD5GaRqV
+	 z4gd2r9tGwYW3cDB289LX8s+faHX7CguCSyml+q7OkGEeZWPZGrM7/i0w20ZxnQoj0Va6
+	 Xud2OUZFv3yhR1H3EliGyAxI6hFlj3j8W2YYNwRgrLAmhTpXgHRBX0d1YBhXI5rh1Mo7c
+	 MHxJsTVYE2U31WeVYpLPskzjU6RfjlNbeTQOcHk5U6RpG7A1JPViASQkY8uUATwzGvofp
+	 yfM/EDWFPV6g63CTk6Mo7QUqwZUjshGuZFJeNx/8U9UJ+6aQomj/bey2AWwrnGW24tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176707;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+ghyuaDJJD2TeNWsd5re9JoEC7jGQ1YHrL5EOeB+t1g=;
-	b=zbNY5YTw5DYAtq+Zr2c/0WtqcELo1lRQV+DbTu4t9O0uTgp+WPQjnjgGMh61PVjIHPnM
-	 h0MX/VzqOJY5UOQOMWCyAZW/QJVh0RYL3WLr58K9gJPvwUdi96uytjXc3k2B74forSmWO
-	 cH/sVJF2Jh6dkEI6/59ZPRHprdzMn7tY+WWWFbAPc2KT2cen73cfVrY61PdJ6qxlwC32T
-	 O/eOapsMQbokHSImtzyduenXB7cHCMvsy1RpxgnISN+qBGXqF6C+mYApVpgX705mS/Bwi
-	 y21kInpEpQBXkxpZ4XiOeZJ9A8FxdCOqZhqrKZ7WtBsZoYmgstOVMeOLKmRWNBLOsHQ==
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=7IVnEMyK2RrdG0ItosV2qrrOlm1GAPk81FljeLUHlhM=;
+	b=ejPWE2+oHixyDdcg7cZTzhuC6DwMtzKqTOgZyw+puxEIcr/QXqPTGabbnevEZUCa39jI
+	 DRiY+GrxyoMu2zMa2J2gxpalAvKN6jnyC9T2pcJXbFp5/+4rPwOzMHnYsO42B1VC8nAkx
+	 PFN1b1LnWUvMP203WWLH8h1MXFiQz7b9Ck7rDLBRxUydWd6wfEVnBm4eZsFCbfx/we1my
+	 1SsF71rE9jeYURY1pEsGqtDXKv0I064BQt4T6HkhqA0ViY+fHG/NrU+Do0F0raR+B6lp6
+	 xc+YCvn262WWi46SBBhMuZAZqEmkG8wtN4TZX6fR3E4qUHRJ945mEPgfWDd8lHKCeFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="HJ3/uIiW";
+	arc=none smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BA1606A322
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BA1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so115689535e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 17:18:31 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B17606A323
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B17606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=HJ3/uIiW
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-675617e81f9so14674793d50.3
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 17:58:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796174310; x=1796779110; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=chrisdown.name; s=google; t=1796176706; x=1796781506; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+ghyuaDJJD2TeNWsd5re9JoEC7jGQ1YHrL5EOeB+t1g=;
-        b=fGBLkoNDcwmPo90AAJ7u4CJHnfA2FX7fzmA3CTKKfKXTI+YoZEgH3yJYdj9Z3u8YM9
-         ETT4pOJm7oWM5gJj10+SnZGP579mUyHcWdreEdIqVLiQOOtFj9zLWylkzD0Rknv3q0HM
-         d1VRT+CP5ueugJfWnQpI9Zp01S+QphuceseXNtauWIMOE87mG05/yHx8fzS9w2cmXKCD
-         /Kv53fAF3g6wUabPn8Qc9LL3tJqFc7JxiHNnFU1BRYl5GyqhMNSDkqrn2LJdHx6kRJw9
-         OE2aggBWyfUsZZGgK7V25pjSTzQHAznFl1WWkE1/5DIdvLVsVGptSIP0Hrp/RWbWZV55
-         MweQ==
+        bh=7IVnEMyK2RrdG0ItosV2qrrOlm1GAPk81FljeLUHlhM=;
+        b=HJ3/uIiW8Hm3AGWD5Wa8iM6y70SDU0U2nf7AF2XP5fE327AOZHzwvCOWyEjuXgL7qA
+         +/9xeQzqfyMPv+3+/etbT/q0swasoQnviNh7+8cwbXi+XQLHzQt5Dt7uWQK+5Oe3WiSg
+         QrV5cFDDE2ZxbiZEwwy8hORuZ78//UkVw8WZk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796174310; x=1796779110;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796176706; x=1796781506;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+ghyuaDJJD2TeNWsd5re9JoEC7jGQ1YHrL5EOeB+t1g=;
-        b=VMKXxZEwUc3s1F/nKa93SIqWPKyjtTnipZMflnKL8IB4cBxrhC8sfcKcS0jzrtMm1h
-         1VnV01HKAROM07urHYUaWGtTN35t6STWeZP3mzbyHFkkwVM+qfgFHWNv6ltK8kq6ijZL
-         1dtmssV45s59gVFfjrdl+i859UG8GJA7WI75vNpf51pQraw5QXram+BKt83n8C2aspEl
-         IsT3fCSYL9in6CT1tQZu0U9Tg0ttlJpUtLQ+c40ZZuOfAhKh8Kqtsep/kEuoA4Y9RSoO
-         NcxvB3KIAHKIU27We7htkuuWCCkkwAisVUwjYWOwkZT+yH1VD88LxW+DpG95XRyhd9+T
-         N2Ig==
-X-Forwarded-Encrypted: i=1; AL+hErHfFbn12ZPOzQdY9F+W3YY2HIiIRPE6DV90X3dKZLi9V4JRefX8RWha9iL5oUpjj4Mb3anSUEEFR8cumLl5+bf2/9I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HS6Cxh+YvOGG7vzU6j1sH+Ew8RRtEfuzA/W9jRthNzphUXkAV
-	hcJ/Bgcdap42BopSTBsQO6FUAtYANbcIXHEveixlETWC9gXGrFKGYi7vB/qkpw==
-X-Gm-Gg: AZFdTZd4ZOAuC9md8V2Utrbo3GQZlKq1reZrU9zH7tbzAyb+GO+SwC4bhH0yqoK8f1I
-	s0jrtFMpy7rOM3WPIdp8gdDy5idth14itX6TlwMmgySyAQkckupqe47+oOOe/aEah/fdLjmYFht
-	HNguSDf9TOfr09todTE+BZSRZ3b8igCU89vA5KzS7LuxL1GgRJN/Xn0X+zur4sAqZ98drrWWdMv
-	FPjaGRd5alRGYffSZibR/NHFjZ752twCxuLIJJrYcwxcr1er1uqw+h7BeTcypTdkZMLXZ6Ny9aK
-	NLRhfG55W/C5RIHIlzbagmcwIZNDCTJ3YLp1IJT/0WV2cSWb1JmV+gxVp4Bo4mbwPIL7td+ON+7
-	ScI5gRD2WXvPdC+XCzde81WOo80G3hSxBLivzb0zbm7QAXVR1USzB7srhFEHk2TvGfGkf9n25Hs
-	UIFCNUQY8/S1heQ0SFH8+JgYX/+BmZEeOw1mF8zjsj76kM8aRxcJQnoxMQYGkZZ5a3lWXcyW6Zp
-	I/wCyUpevZCRY/xJbFHIwj1y2fpMfFaRBNUSYHFfpheUXJk2UCAFK3FNnIW/VizN3I2+oyedPa7
-	DpamVNUDWqVtDlhoBvBeVoURRmMwvn55f13zfXCT9GBMhftuOgsmEDSJ/lzU/itDXBU9TyICk/w
-	Njn/3TOVKGOV+yDYob2sDMDdB8wULnt0WrjuI0l98RwSwxaYz+jd9SDoBf8c88H+wE3GfrcSdF5
-	v2DCGohe96peJYcFT5G78fvyx1b63mpSq9D+bJcHnOnM39Fbo=
-X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id 5b1f17b1804b1-4bb88938d38mr793436345e9.30.1796174310300;
-        Tue, 01 Dec 2026 17:18:30 -0800 (PST)
-Received: from MacBook-Pro-von-Karl.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1052883905e9.2.2026.12.01.17.18.28
+        bh=7IVnEMyK2RrdG0ItosV2qrrOlm1GAPk81FljeLUHlhM=;
+        b=V7hDlNKGSH9Ou2lDWwpI7e8Tww/jpCAFVFwoSbSyVW9B1U7qZN+xt2FIN5rynuOWo0
+         HInse/gIhyUWg2M1YXK0+dHJSNa2f1s7XqeCLxxsyCj3bX/bXiBiTU8kMIzIn2H+3pWN
+         +gtC8kFQejuCQPEUhoV6kLkS77mYJGBLLFfwcxGJDvXlNdfI0pJPI56vh7yQbf2mr6np
+         d2GSHVoPp5WNUXE9MMzNWe8qhrKUjw7jGg9EgYQ0Ve+99vo1GB96PCAksLFnoEShfUQR
+         47O54gjWbgUNakk5PKPMThtKH23KWULd5WMhaovcbr8hxt7Od2y9Ws7GvkDW1GKCd4fF
+         nnxQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDn9e9yuDRn6YIn3wiN89ED6QdeSjgeHRdebMvIrVzG3UBFVlX47Mrc7fon309SSkAec0jo5aeweFdleHGItRF0Do=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MOhGUdYbORVCMUfssSBl/MLsOhFlre8jJk/YLt0qcC+l3Maqr
+	CcxMoH71QoFSBoKyGWkYgihdltKCohI43QflFDyi7Cq8iaXPVjky1bXquZZZVR9kkig=
+X-Gm-Gg: AZFdTZd0BIIz60kdKkvVOJIhpOxc+gU4yJFekgrP7Vn/DNmCzmQLrHr991MtDGsA8w1
+	e5p49KU/kKbfC7yE1lp2dSFM1RHgZzg44+o2XkJMc3XLmlkBr8WSUisyhOrOqe7EnW9VJH4Kc6d
+	efb6aNGzeLaPGl7lPONdun50Ry9GtGfe0klj92l6T3wQ+IuvkEWT1YqitbEhGlgzWwR08JomuMU
+	4Xss5rMkm55TVfqEf/SEeOjvh2TZ8mO+RHU50VG39p2McSlWP6bph4ckuNZMuz+laS8IoKxAACu
+	8ztEEtL9v1jG5hkP12qPEpVUR+FeDHSqcRAkAkBn3Ql0Gk0fOVSra0jhyZZdUWNyR6IlJwq5MmJ
+	UqnfBHdUpi+tRDZUaWs7In1g3AzqGh1CmhFy/6i6JY3IHjPGgYH3AtykIZjjgPLscY6z7Km13Pb
+	FvohxtV3WQ3ih06r9HWC/XSs8WxwvKLeQj2VAdNUeRWGoIwXt/6GJ8RvMCYPlMpToTcbq2e+2Gj
+	N4LiyorQdvGGEL4O0u3IYSGETVsMvpLNPfuAtQY2bnlI0QdWdR5lEwZbYLZoHNt2p5Y2tYOmgpV
+	NEUdkoSiBfWMAFA6F4FsfbA2Cb7E5tdGyKNsh3WQKcfjk8tjvFEuV/liENAaNolHqllGKRihVgS
+	2ofcpjXem1rxI5QrgluEnDWbZ7TpzrHtP2kp/MPWCxxFbwoWVp+aXR9paTERD4MfXCFxN6DBR/j
+	Y6MAhhFF0jQVwGAUxM87sTd0hMlTw1DpIqi8z6jgKmBRtpP6ISmoN4ceibcgB/Ww7l/leV/xjJM
+	jbCP6ZeGtyMRJiNQj3R8ow=
+X-Received: by 2002:a05:690e:408e:b0:67d:b16a:d97f with SMTP id 956f58d0204a3-67df43cf2e9mr19984330d50.16.1796176705692;
+        Tue, 01 Dec 2026 17:58:25 -0800 (PST)
+Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33b8352sm17207683d50.21.2026.12.01.17.58.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 17:18:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 02:18:28 +0100
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Song Liu <song@kernel.org>, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Keep preemption disabled until the recursion
- bit is cleared
-Message-ID: <aw9xHDH3z3yI3sRL@gmail.com>
-References: <20261113011333.20813-1-kmehltretter@gmail.com>
- <20261124111425.487a2ec8@gandalf.local.home>
- <awymd-hlDBuj_JRD@gmail.com>
- <20261130113108.293e4d1d@gandalf.local.home>
+        Tue, 01 Dec 2026 17:58:25 -0800 (PST)
+Date: Tue, 01 Dec 2026 17:58:23 -0800
+From: Chris Down <chris@chrisdown.name>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v2 0/8] mseal sysmap: Choose system mapping sealing at
+	boot
+In-Reply-To: <aw7kfyJGeLQft7Hj@gremlin>
+References: <cover.1793718940.git.chris@chrisdown.name>
+	<aw7kfyJGeLQft7Hj@gremlin>
+Message-ID: <aw97PxiftNHJG413@chrisdown.name>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -103,45 +132,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130113108.293e4d1d@gandalf.local.home>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Mon, Nov 30, 2026 at 11:31:08AM +0100, Steven Rostedt wrote:
-> > Would you rather drop the patch, or go with one of these?
-> > 
-> >   1. Send the partial fix above as v2 (keeps your check, fixes >99%,
-> >      leaves the two short interrupt windows).
-> >   2. Reorder as in my patch using small noinstr helpers for the count
-> >      updates (closes both windows, objtool checks noinstr on x86, loses
-> >      the runtime check, adds a helper call).
-> 
-> Why are disabling preemption before the checks anyway. It's not the checks
-> that are causing the issue, it's the setting of the bits themselves.
-> 
-> Why not this patch which disables preemption *before* setting the bits,
-> which should give you the same results?
-> 
+Hi Lorenzo,
 
-This is simpler and avoids the preempt_count updates on the rejection
-path and gives the same results.
+No problem, that's fine, and thanks for taking a look at it.
 
-That said, your triple-fault concern still applies here, since the
-recursion bit is still unset when preempt_disable_notrace() runs.
+I'll trim the series down to the core, with the cleanups and the
+selftest rework separately, so there is less to read when you get to it.
+No rush.
 
-I tested your patch on x86_64 (with and without VMAP_STACK) and arm64.
-With the transition bit disabled it matches my patch (~90% fewer
-recorded recursion sites) and the ftrace startup self-tests pass.
-
-On fault injection, a traced call right after preempt_disable_notrace()
-is still caught by the current ordering. Your version hangs with
-VMAP_STACK and triple-faults without it (under both TCG and KVM).
-Keeping the transition bit does not help.
-
-On the other hand, switching preempt_disable_notrace() to the real
-traced preempt_count_add() hangs the baseline too. Paths like
-preempt_schedule_notrace() already rely on it not being traced.
-
-So if you're fine relying on preempt_disable_notrace() staying
-non-instrumented, I'd rather go with your version.
-
-Thanks,
-Karl
+Cheers,
+Chris
