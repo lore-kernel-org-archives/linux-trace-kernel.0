@@ -1,49 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241607;
-	b=cRAJew5Tbtk/CTJ+CZOhI0/gEsYIIffaKrBrTXz93vEf5YAnAALhtWMUh6m5OpVZTq7Q
-	 5p24Gug/Ump0xj3lJSNGdxCADG4MazcY3/TdpQYDd4CQfPMV9ctoqiXuD52qbPZoKcP91
-	 Ksranv336ExlK1QP1V1zpwkaWyhwdNqRPLg9RTmBr2RBsdbG46xf+88EA2Va/Un7NyQ+S
-	 39R85DfXh0roHcE6u7oB4AN+nTrWO2Mq5fVx8SBnFwTPUecuusK0HvCduloAah4GkQ+88
-	 smCkM9TTklEqhLO6xCcLJoQ1JVIwSeCgPhYQLRW/b27TSyclpk+NvTAWsEl3qaI1DLA==
+	t=1796244639;
+	b=14uRsCVSUYXsB1xuwzIWP50WaRsUfc9EeaeFmGR+1K0A9UslBSOWGHjUH1mAToIGYIe6
+	 IGQYVNQUfa4t0KK6/BMsEqcJ1RsXqdiCTAZjf2zRe1BSNzTsz4BEqOBU2aA76EdniF8Rh
+	 STs+ljnuYAqDmYAKpmWsUpVZW1bGn+UrAuuyqqAMpMc445HIwkJRGAKKVgvi3Jj/peaxJ
+	 NDXazXA8ZpTHGPTm5V+vAd8JzieN3sktq5d7gaIe1cTIilpGz9iy3zEJNufVAprkWqYQb
+	 LxRpv44XkWOVtia/kFdLk8A097vb9CONVCwrHN79OW8Tve9NM2qyTc5yMs2+1lqmVyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241607;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
-	b=fbFuQmv/OM7diybdq0huUedsmjhqDNsMi4dP/iWtvsIukKVKNH/x6iF+UQIAKAqFIE44
-	 O3Ft3V3ipSYsUaHh+JZsYtPaA3bqA8N6Gs7ssM69ri35u1aqR18K0x4QXCdOC3ahh/E6A
-	 S8D5wmdLKWBbcDaKq3ribqSonogX0MF5QmW6X0Zxv5FE3JOpSyWhgUpGnSe7EmeNUiVwO
-	 r3WJj7VLpqkw9j5SZBQ/yNVHPUI0MQkD2G6Eaxuj3+Db1QDzTssERHIzHKU0k7LxF7/3w
-	 an2X+SEq3v+9FgoQkw2ePAZovA75BTtRD8Lapjk3QbrrFci9yeOXq/203B/Eo2Pie0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244639;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q4GbuTRWSbnEit2I4uIGBIQT8dwM9yHoH5nuf2l0qXE=;
+	b=TjMbfHuwrvPCqBjhDzjjQPscHouaICQXRFatR+TcZ2UopmrbhV0yy1JeY3jYed9T6zDB
+	 2iq7646TgLsLyOup8oMG+BTE1czDB8YNq4Q83rFG40zTOIr2dxd5SwUP4QU8jhJU+yukq
+	 B2YEFOLsZcEd79MUptszkuvkUxMYG8vQ/hdqcjxgSrk1klXk/Q0HKon6RGIEFLJZwXRSu
+	 oPaChTyDDH+KsVLwQQX/PdMF9tVW1b19w983JOcSMw2jycggp9gJUkH/7Fo8/SHuTST0T
+	 c1xLQCdjqyoy033a/vLNDp4odM2fIKVOEvdks3gUFvJCtfEbiV+x8cU1bhRTTVXnwmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e8R/6a9U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C4606A32D;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA2A606A322;
+	Wed,  2 Dec 2026 20:50:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448BE1F000C1;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8R/6a9U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE561F00919;
+	Wed,  2 Dec 2026 20:50:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241607;
-	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gA9gNwUYiylJ7Gg62skDEmzwuotkUyQDyMDd2ANniSv8XwP6ipEscbKUCm1fs/zrZ
-	 kPmI7rbdiIf8dumCxfI2DD7gDRhEzX8v2XPjUp5+lTQ0b76Hv+kwSjtGMIBMKWbZBs
-	 ngqHa8bBK1h8E2qCCC9cQUbqSoRf4TT65eS3kBdwi+0DKmbXj5can4sVkjokXb3ID1
-	 GG4R6cfEG2xqY4ncdGorBJHzAHoE5KMWM1f94l+cu7PunYc6LpovpcEe/KnoThBqaP
-	 ts3K8v3C44LQT8PVVc8EKKyhdsU/bOLgBa6bPDeoManLrWqE6i/+798LC/XgXuVRzG
-	 UgbIcbwMoVfjQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347243808236;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796244639;
+	bh=q4GbuTRWSbnEit2I4uIGBIQT8dwM9yHoH5nuf2l0qXE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e8R/6a9Uhu/6FJCbkk0CHSzs11yVcqkavLlbmjeGd65OTNGsyACTLslIKyeNfi0OI
+	 4FT62MXDPRFR2bhDWy5VM5+Mn6HmDDvKc3Ugn/4jj4smCM+5U6b0B2IXsBeEZMtH+Y
+	 hJVOxRzecP0QgJhzm5YSyTrH1OB80CLls8diNsxI/gmUpwikv59k3ZHp3nRfxdj1xc
+	 HCMicOt2SFhk0X7VD+8B6SVZnJuZqKtvG8SfH3cyoBTy2C+nBEMF05ym6soBEaCCXP
+	 1Rd4u7UYQLF6gi8+gf93A5kB2RronZU4MuvAH54Ld2k3un2OIwz7XEgz/oVQi/xucP
+	 +BbF/IhOulrgw==
+Date: Wed, 2 Dec 2026 20:50:25 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <axCEQ6dTrixtVh14@gremlin>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <aw1i4o4RrVpUg3L4@gremlin>
+ <aw1lKtNfLdFQpm9b@gremlin>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -53,55 +75,64 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next 0/4] bpf: Per-task recursion follow-ups for
- struct_ops and PREEMPT_RT
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179624160599.2156459.12272954690216623834.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 20:00:05 +0000
-References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-To: Mike Bazov <mike.bazov@gmail.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- john.fastabend@gmail.com, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- jp.kobryn@linux.dev, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw1lKtNfLdFQpm9b@gremlin>
 
-Hello:
+Yuri - you may have missed the below because it was sent as a follow up to
+original feedback, thanks.
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+On Mon, Nov 30, 2026 at 12:20:00PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Nov 30, 2026 at 11:51:02AM +0000, Lorenzo Stoakes (ARM) wrote:
+> > On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> > > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> > > nr_node_ids describes the runtime node ID usage.
+> > >
+> > > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> > > actual number of nodes is typically smaller. All nodemask functions
+> > > currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> > > on every traversing operation.
+> > >
+> > > This series switches the kernel to runtime length of nodemasks, which
+> > > also saves up to 8K of .text for minimal config, and accelerates basic
+> > > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+>
+> Also, in general, this cover letter is pretty incomplete.
+>
+> What is the motivation here? Is it purely cleanup? I mean I don't think
+> anybody's hitting perf hot paths because of this? Or did you encounter something
+> in a real workload that was impacted somehow?
+>
+> 8K of .text being saved is also surely neither here nor there also? I think if
+> it's a cleanup it should say so because 'saves 8K and speeds up operations
+> nobody cares about' isn't hugely motivating.
+>
+> What are the user-visible changes?
+>
+> Is MAX_NUMNODES retained and used for something else? How do the configs change?
+>
+> What testing did you do? I do worry about somebody somewhere making assumptions
+> about MAX_NR_NODES that this potentially breaks.
+>
+> Also can hot-onlining CPUs or weird CXL stuff break anything here? Do the locks
+> suffice etc.?
+>
+> Asking claude to dig in it seems like it doesn't touch anything like that, also
+> probably worth saying that in the cover letter too.
+>
+> >
+> > Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
+> > looking to take anything non-fixy further this cycle ([0]).
+> >
+> > David, what do you reckon?
+> >
+> > --
+> > Cheers, Lorenzo
+> >
+> > [0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+>
+> --
+> Cheers, Lorenzo
 
-On Wed, 02 Dec 2026 15:15:12 +0200 you wrote:
-> Two follow-ups to "bpf: Check recursion per task for preemptible
-> programs", per Alexei's review [1].
-> 
-> Patch 1 fixes an existing hole: a struct_ops program with a private
-> stack can be the target of a tail call, which enters it past the
-> trampoline and its recursion check. The caller is a struct_ops program
-> of the same op without a private stack, so it has no recursion check,
-> and two tasks on one CPU can run the target on the same private stack.
-> Such a program is now refused as a prog array element.
-> 
-> [...]
-
-Here is the summary with links:
-  - [bpf-next,1/4] bpf: Refuse struct_ops programs with a private stack in prog arrays
-    https://git.kernel.org/bpf/bpf-next/c/75f2b26fb752
-  - [bpf-next,2/4] bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
-    https://git.kernel.org/bpf/bpf-next/c/f496dc0c687c
-  - [bpf-next,3/4] selftests/bpf: Test private-stack struct_ops progs in prog arrays
-    https://git.kernel.org/bpf/bpf-next/c/17ab7b5f7cd1
-  - [bpf-next,4/4] selftests/bpf: Expect marked programs to drop B on PREEMPT_RT
-    https://git.kernel.org/bpf/bpf-next/c/d682d1b10033
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+--
+Cheers, Lorenzo
