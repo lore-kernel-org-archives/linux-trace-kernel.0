@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232717;
-	b=XcNcHmyimpAsRuOPrqOboARMP9sNpuv2DL5aJwIy6FyT/V1d4wqGChUe+e+jArjJSDZw
-	 radJolSWd+AJ05/Y3QA+Emtvyu0XtTvBSZOx3DAROEpWxP5Nv38hAlXcFeTyp5wtbovgh
-	 Ds0i6qJ7a28CD94cu+xbD+gg6Mh7eAu1SMazM4U0YBkTwyspoIj7YyrRXod0C5Cij02FY
-	 cH+P5bv/YmAvHh5WzoGqSRtqj17p87C1aYj6qWePBogXBNRmc3PWaSIwvE8pGNJDuAusE
-	 bzLbXkyW97nZsJyYYNardHLVnd5uWrsBB0b+1iAjvwt6/hgxASkBkxjuAi8jP4R0bTw==
+	t=1796233072;
+	b=SNYN7CYJ/Vre8sRMNnRRD+JLieDDlDVi3mkbKhRvZETggLi/UmGCXkePk5UOduWXHUIf
+	 0uHmEyCdFM6PG1ZVNu1knnI2yZaTJmxLbJBQqe2PYqAgc+bzylDMGQdnGPL0kR5u523tH
+	 S1kb4Vq/M4Fubk1khRuWKfGpfXE7G1QjqJMjbSjRk8XSE2jAFrnm7744PbjTNJbcQDRJX
+	 ZwD5BIgwpl6ZZFO9bZJxppkmf9MTAsgnUGvbryvfdRfzOUgRPtO4u6DB217XkyI3SuYbl
+	 NrRUefM3o7A7SDnYRYc2YEhjU8rNkIJa4FGFsIemKNtcR1hzEhz78zLeoPlFOcdSQuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232717;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=UijTFoYO6WG/5odHRU6jIqBrMdbFPzeslfb1k8Bzb1M=;
-	b=GmzwJGqT91T7UsTyhrO5XlOVAnrPGYTj/C3nFSN7amgyvDSYXaRHKFQLZowhqcnvI67u
-	 dr+iw3KtvaofXo6sMCNigpw7r7AP9KauNVNOLHtu2jJS1lOPHRyMH5iDR3k+4gHU5gOgO
-	 1id7UqyxqaiVGfWt2wce7Bt7IexYcw+E0dsxIkgPZCA8q68mNM/NntSf0RK6P4Y994/WU
-	 3aeYRlHYpsFFAjxRq1ZxAiU0nHtSaFI1lEZg+L5T4Y7eN7a56nSKSX7gxt91PSk0ENKrN
-	 gM3wuWRt3nS7B28yy+QnFMI7yKiod6qdLAXFSyu0Mkv8Jr/HH3zcqKaokP26Pf/qe0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+	b=WYOB4AWFVthDIXr0ZI8mONidFzTkkSnM1bVms4C+nbL8yKvqLOZCmRzLn57FCB7EL8dy
+	 KZCHzInSv0Ary2sTV47e/5CNkTfCtN/OR1Swdn3ehCXCq26vJvu3a/EZUz3bfeBXHJpIu
+	 CwA4UeOlk06l6mzQGK/m9fimymJAhZx2a8Yot7dTsMTJj4ZfwFMh4zlNTb0L+mvi4s4d6
+	 5eUVbYpcSmuc3GL2DkgOflYugnI6F2+Z8WvX2+2e+ry4Zb+4vAZQwxs7Ji7VPLDRmd8WM
+	 7EKtZqo+q9W+5iwJzWr2ap12Cxfq1wfmcoKOvHrjhiikoH09TWmHSmUfbm9M9O8LgBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WING3AmE;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VwxSFcXR;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6916D606A323;
-	Wed,  2 Dec 2026 17:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6916D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF492606A325
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF492606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WING3AmE
-Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id EF4E0140430;
-	Wed,  2 Dec 2026 17:31:54 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id 367DA2E;
-	Wed,  2 Dec 2026 17:31:53 +0000 (UTC)
-Date: Wed, 2 Dec 2026 12:31:51 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] tracing: Return EOF instead of blocking on empty
- readonly instances
-Message-ID: <20261202123151.3a21c561@gandalf.local.home>
-In-Reply-To: <179622392524.9100.16116215155087290630.stgit@mhiramat.c.googlers.com>
-References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
-	<179622392524.9100.16116215155087290630.stgit@mhiramat.c.googlers.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VwxSFcXR
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-844a8bf7e25so7464774a34.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:37:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796233069; x=1796837869; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+        b=VwxSFcXRc7QiivAHeYTmkESO8e98AWG35c6iBUgwKCkxmbSFIrEnWacZOu1Y4B36hW
+         eSv3om0RgVjzSP7mgIz6vTQB5QXy4qVOKhSROrGUYKTs9v5vrd8ogu2DB+Dwy9wMwWat
+         Brj6+pTyqQjp6eBr5JNdeznSmSKZ3n7zdYD5M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796233069; x=1796837869;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+        b=1+Cq+UobdIvd5OxvzPoOctHYxPRePkykcZHqrKh/WWWhGWleLo/2V8AcWXf1arK8aQ
+         G+zTPVrCwfKhBlMs68EEkWFQIASltTFuM45NdGYnjTL9/eMPlOjw8J3O1CwmgO1x9ysT
+         lsVpoFp+npgtPMsfrX5R9mD82Uj6E911Bxm5aljeJUlJO9tiJPzW2aKhM3cMrhHy9T5Y
+         w5besOqy6MFyDf+taLEXeuz0Qvx3Ic+ub+aVflyZbWZ10xhH1A0KtXOctRBNHz9Ootf6
+         tzyrr37yOX3sdDA0KnppVCpjpMjk9zSSkm13UYmv2SlRfZsuBoN1k6D2mu0YkaqBzN7o
+         w8dQ==
+X-Forwarded-Encrypted: i=1; AL+hErEN8GkHLOI93DdIvhEdd9Asw9wMBwk/RG0GmPOO1tBW7HGB10xBQo1VAOvFRJYX+FhtXHpP3wH3pn49e6taRaVZqH4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8C3jzwkuxo/WgoyPLQYylBDKoJ1nhB91+y/Bp701N/L29gMmjd
+	p5sXdkVFyOjtDkF1RkO40wdzU7xPHA7uUGNK1OKXKfKxV2eSy6tnghsXWk/RZllKbbk=
+X-Gm-Gg: AZFdTZcs9QFqnJY33dn/Vu4x4QjuoXCl8VJCtG60BJ9T7q9m2qBhZjuV7XrRf7cxaCs
+	VWZtSNNhAe8lql2TExIVcBsYf8iStWi/+HOI1g4cxov8wGmH1Zq5VyUfw6TlHKZa7tBIanrGioT
+	BoJ6G2+GjhyoZ3Ptj+GH3oa/uH+qtILlHgcJ89Q1c1JpFyBddipGRDRKCXO4hHmAl2lD0QmmJHf
+	hvat7FQ0mq/+/inml1xO2v0c0gUM9IRDTTPnuWzATPs5nK6bKdWZsca9O4PyuQypcczDhfx8nxk
+	9c8NxsX+BxjO4xvuDuvHgQCxUEj2O6LabbRa8cuCcN3TilrSgMruGDIfa5YONEi5U275itOLMs6
+	y/cl/TJk9yAAtvmg/0vBAgOfHiSdYLFcdNsizfjU6a1PUzDtoON44XMNgCUhAtrzGd4C4jjRlAi
+	zwzioXRGX7V6QsKKiWb7UImqg6JnSKzrCJ6mJ2B2/UaevzhvVeB6xUIrv7dkcnKX0FTi10BxRyr
+	nf9wVAnAnlTpdQCBl9ZeTicKubSXimGEsect/cFuli8YlVMQD7dKoDAQ4RFM/cbw7lr8BFGcesU
+	5nUsUHyq4q6oyj/JqYSGLzMQgBFqW2dWriChe9w=
+X-Received: by 2002:a05:6830:2309:b0:7f6:ec23:7956 with SMTP id 46e09a7af769-863152f7039mr44215653a34.2.1796233069627;
+        Wed, 02 Dec 2026 09:37:49 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316910337sm28533173a34.23.2026.12.02.09.37.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 09:37:49 -0800 (PST)
+Message-ID: <7f316b69-1910-4ec6-87df-0be4db05e362@linuxfoundation.org>
+Date: Wed, 2 Dec 2026 10:37:33 -0700
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,82 +89,44 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM
+ from config
+To: Steven Rostedt <rostedt@goodmis.org>,
+ "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>
+References: <179547315291.329986.16935545207857031949.stgit@devnote2>
+ <20261124091833.3c3d705d@gandalf.local.home>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261124091833.3c3d705d@gandalf.local.home>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 367DA2E
-X-Stat-Signature: 7p7gq8d8feiz8r3f5gzm3i7h9sqn7yk8
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+QdLeMU5YlykYtHbFmav4qOGslAyq+Z7c=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=UijTFoYO6WG/5odHRU6jIqBrMdbFPzeslfb1k8Bzb1M=; b=WING3AmErpuLXhnJkdkG394UehP23doqL3fJ/RLHVQKczk0T+HOQ3csMADIJiCXGp570bQRnLIG66kjAWzO/zW6wWckfLt9NZr2cQcOFFKSjkN6lqb1gG9itt9pWr7Byr1mTb7/BDtiuPtPAKeDTMCh/XhPz3ucMjJhheQQP0so=
-X-HE-Tag: 1796232713-835297
-X-HE-Meta: U2FsdGVkX1/p6syXXxIXz0Hzhq0rS97Xd2rNEaOvR5ubLYqt5pIjSYw0V54qX8nnq/EJtKFVmISI5GLMMS9AZMQtKK2wK0fnD+Hm4+kevp3IR6e+hM3NWdhGdN0MctMs0ciY8dL/+O+L/2LIQq74klyBcY7F+5Z+LcIODft9XsrSaDOdWBr5hSTiUm6HaSpTIPvdbxg85wHptUMIF/bUZGrxfxUap2hD1H/sHMIzmtUfqiEkjRY5xzEj9t8isQ6z0KnuCm5w/Gg67DadLBOvqBprxLvY67WJt2GLOEIq84Rk7fh6BheER59hF0dlM4Vc7VnYE7K1oB/IjT+w1BVjKiM4PUftSrRL
 
-On Thu,  3 Dec 2026 00:05:25 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-
-> ---
->  kernel/trace/trace.c |   18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
+On 11/24/26 07:18, Steven Rostedt wrote:
+> On Tue, 24 Nov 2026 07:32:32 +0900
+> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 > 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index fa65ef8d7fbe..1a355f919fdb 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -5373,6 +5373,10 @@ static int tracing_wait_pipe(struct file *filp)
->  			return -EAGAIN;
->  		}
->  
-> +		/* Readonly instances can never receive new events. */
-> +		if (trace_array_is_readonly(iter->tr))
-> +			return 0;
-> +
->  		/*
->  		 * We block until we read something and tracing is disabled.
->  		 * We still block if tracing is disabled, but we have never
-> @@ -7162,6 +7166,9 @@ ssize_t tracing_buffers_read(struct file *filp, char __user *ubuf,
->  			if ((filp->f_flags & O_NONBLOCK))
->  				return -EAGAIN;
->  
+>> From: Masami Hiramatsu <mhiramat@kernel.org>
+>>
+>> CONFIG_RESERVE_MEM does NEVER exist in Kconfig. The reserve_mem= boot
+>> parameter and reserve_mem_find_by_name() are built unconditionally in
+>> mm/memblock.c, and persistent ring buffer instances via trace_instance=
+>> do not require a separate Kconfig option either.
+>>
+>> Remove the non-existent CONFIG_RESERVE_MEM=y entry from the ftrace
+>> selftest config fragment and the boottime test README.
+>>
+>> Fixes: e666e6528359 ("selftests/ftrace: Add generic boot tracing test framework")
+>> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> 
+> Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+> 
+Masami, are you taking this through your tree or do you want me to
+pick this up?
 
-If the buffer is read only, even if the flag has NONBLOCK set, I think it
-should still return zero. As it will not get more data, right?
-
-
-> +			if (trace_array_is_readonly(iter->tr))
-> +				return 0;
-> +
->  			ret = wait_on_pipe(iter, 0);
->  			if (ret)
->  				return ret;
-> @@ -7375,8 +7382,12 @@ ssize_t tracing_buffers_splice_read(struct file *file, loff_t *ppos,
->  		if (woken)
->  			goto out;
->  
-> -		ret = -EAGAIN;
-> -		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK))
-> +		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK)) {
-> +			ret = -EAGAIN;
-> +			goto out;
-> +		}
-> +
-> +		if (trace_array_is_readonly(iter->tr))
->  			goto out;
-
-It would make this change better, as the check could be before the ret = -EGAIN.
-
--- Steve
-
->  
->  		ret = wait_on_pipe(iter, iter->snapshot ? 0 : iter->tr->buffer_percent);
-> @@ -7407,7 +7418,8 @@ static long tracing_buffers_ioctl(struct file *file, unsigned int cmd, unsigned
->  	int err;
->  
->  	if (cmd == TRACE_MMAP_IOCTL_GET_READER) {
-> -		if (!(file->f_flags & O_NONBLOCK)) {
-> +		if (!(file->f_flags & O_NONBLOCK) &&
-> +		    !trace_array_is_readonly(iter->tr)) {
->  			err = ring_buffer_wait(iter->array_buffer->buffer,
->  					       iter->cpu_file,
->  					       iter->tr->buffer_percent,
-
+thanks,
+-- Shuah
