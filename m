@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219465;
-	b=B+s04kP76GngXw6s6TKCVtIXBgwun32Osa6jXBOLnjFcNz1opXWlLtZWldi/ufohqWU6
-	 WK6FyfLKLoS6scAOFn4hXRN72JK79aAbTkc0Mb4HWp7YLTp7USEMVQ3Z13jp3h+KeQHyT
-	 Gs1NaF6ltZ3xxt+e83IMJ2DNVEPQHO6G2xQFZHXqegT+6wU7GyW81rVRE58Nw/myLdZLu
-	 e0rzj4PGyqaIUBqHhvmsIc3Ibs43EEdzL++GVSC+/WJnXuauFcv1d8AZjn7TnZTxSz5Ph
-	 LVa5ld/tbPpCJiPrEqBggDzH4YgVj0mGaK1ISa/Oq9SOUWhlZf6XC7EZK3dYmsrnfwg==
+	t=1796219723;
+	b=XVLWI/BMs4KF5xmNWu+SV+O7du3H6vUHY/W+X4+bHZrjq1u4jkFRGe1QL5htFxJbMuGP
+	 Ab+KWUN29Go2df8F7QHHPERQQ+J4++nPDQJ40lKotn07T4HlarbCRJBw+xFWCtpZM0bIw
+	 j7bTdEHqqvrgqnnlpWJb/SqprGuU3aQRI00fyaBaefIIwEezXYiIy1f7okCBz+gp4HTyS
+	 /fu+lNxKuydcCKwlmvlbLqxJA7MAnxeQAC1y+JTnerJr3ENUHDI3AvzjizDiZs3NFnIqu
+	 Pxuf5A+0/Iuxl2QpQcggNUjvwdUXXcQBf5yXySf05Kihv3j1egX/5I+Wi2g6suJNpFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219465;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=f84LLutg8FoA6/K3Xu4qCxzaRNh8yt/CMXiMoUMcap8=;
-	b=r5YdJ69xzjnG9OjTduy5Fbr36H0p7nBqeCOImmmebz0COIPAEWrI+WWc7rQ8+6ZX0V0L
-	 DpB3Mttr0xbywRLQJBTgx6qZB8PSKeYs3Mg2yFlDfoPUkOqURa6SPAAPqyN5LlCZgDahN
-	 GwCvLkzgkcyk8TreOH59e4B3lw2UG1mpLBLmY4K82JBIwrzvGoU2kWRlvZWXo41nDFzBL
-	 ECJi9XHgyjfZQo7EKQNq8LdGcIpJ9qDJVxInEiF4+PmBuMlJVeTUXXzZHia676zhUN+g9
-	 6AQtMqc2axNuuD5qVRIAV90U0jUPTcYB7BLzouMW6FVzEk0h+x3+u79ScmPUSfvmrPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219723;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=D/8pkoOwCDsRx1rMQiVkKBPHQ7nmWFDXof2gw5rd9M4=;
+	b=VoNogKPnP2NKwDG7RUcCe5BC5vM5IZhErKiuby+iSX1S9XrVfFiRYSufgfvse+bJpOzC
+	 eXORS4Q6D/2EldVDW5vow7O+FaTRcYb1Vx8cUBxJzFK7gcb+TCp5Z7gdJgiA3HA9+ZaOp
+	 OPtqpkuRGS2jCHLgxYWkM8GQmgUXt6T8EfOFxMet3gl7+trCufrfY5G12XYZwhZS7M/qK
+	 9nt26Iyc+FerGNl1j4zuIR2FwEzhQB6Yzv9Gx2h/TTZXgKvFR4jsq+/z3Vs/O2Mk6VnG9
+	 DPyFTnMajZEBolwA4jSTU5Ia8x1F9cNZUj8TRWJzDRPcpmXfyNouOef3O3Z1URSCNgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=gdzh1r7Y;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bv3rnLNc;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29271606A327;
-	Wed,  2 Dec 2026 13:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29271606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F24606A322;
+	Wed,  2 Dec 2026 13:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2F24606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=gdzh1r7Y
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C126E8021B;
-	Wed,  2 Dec 2026 13:51:01 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id E90AC8000F;
-	Wed,  2 Dec 2026 13:50:58 +0000 (UTC)
-Date: Wed, 2 Dec 2026 08:50:57 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>, Vincent Donnefort
- <vdonnefort@google.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Catalin Marinas
- <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on
- panic
-Message-ID: <20261202085057.5a08a448@gandalf.local.home>
-In-Reply-To: <20261202053440.2609843-1-mhiramat@kernel.org>
-References: <20261202053440.2609843-1-mhiramat@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bv3rnLNc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=D/8pkoOwCDsRx1rMQiVkKBPHQ7nmWFDXof2gw5rd9M4=; b=bv3rnLNc4+rdr9XdBJrPXuZWZB
+	PYOa2wsVBonwirnCaGfTETqkaVaMlOi4DYLVYrCbu7iw2Zom68aCvVv0i4YM+gztrfFRDlpdCjdx5
+	by3JTuBgW+k4cIVd8otMjokMnMK6NeGvLZt+8CTIAu+nt5keal0mvci3t2Nio4TTIYnrr00Lkh0zs
+	dBIXu4N8eU2x+FXwC3WngwhDq+dUpLrZeR5j/gN223LtV7nJU/ONmen197/JXfsmgosW5R9f6+p8j
+	O3rKpaWLV2OqqYMvoQXXt3ZBCQ4vrnBegK0XGJvQdDk52h/2z8zNpniPqZIpGCV8Bv1yNGyKJmqoI
+	5IoV/eiA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYknh-0000000GRtr-17EA;
+	Wed, 02 Dec 2026 13:55:13 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id B3EF6300428; Wed, 02 Dec 2026 14:55:12 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:55:12 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com,
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers notrace
+Message-ID: <20261202135512.GB677025@noisy.programming.kicks-ass.net>
+References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-2-song@kernel.org>
+ <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+ <20261201093642.57ab2300@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -65,57 +78,47 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 9wwed88c8bpg4rueo7jr48shdiqq1nuo
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: E90AC8000F
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/1udk6w4rN04wRPiZeniqfFLOiRMzSk94=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=f84LLutg8FoA6/K3Xu4qCxzaRNh8yt/CMXiMoUMcap8=; b=gdzh1r7YX+mVra60D7Qiv3NMv4+gwPz8bkiDh2d1oAYuxmv/wc5grLgfRPRq3cNp1zMRHsmDw+wIY7Xnfy8tH3cUyr0kQnoibt7w62Uk0JoOm6KQ4fqXn+CE/IESaheT1wu1oB3EVeJaaqw8t9bi+gMLBLFVuPABS3H+xVoZu6c=
-X-HE-Tag: 1796219458-585848
-X-HE-Meta: U2FsdGVkX18+H8STYGoI+foHPHQKhaSccqakdR1WoGanAFrsEP78JKtI9+yfnRB1yuqEqDp4FqMhtpwrE5LkRd1smBNxu5OJ9q0Cpfb+FSO9CSZNpYiA8tsam+uJcZ0S4UfU8yO0XexoVQn10Fp/0gH6BRpxrFr0bJmNROGYD+HdrGCCY58zaOBJirXd7yIsYf6RXuGbmZos+/Ja63EgRPfhbD20xwslGW3n0MnewTwnp5mW/OlFEQUMCgjLfR2DOIqB3hisnrR+0RFBNBQGve7Kcqsgwy6TtPUPVlGymXXdjY1Aq3+jJ496VSity03WsWXYLJG/wsB1oSN5rIMD+1xTCyONmAbzO9r+C1SUt4mxZNdjwnT84pMyJuujr75Mja2Z2OPXTTnoYyeB6UrFxg==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201093642.57ab2300@gandalf.local.home>
 
-On Wed,  2 Dec 2026 14:34:40 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On Tue, Dec 01, 2026 at 09:36:42AM -0500, Steven Rostedt wrote:
+> On Tue, 1 Dec 2026 08:43:53 +0100
+> Peter Zijlstra <peterz@infradead.org> wrote:
+> 
+> > On Mon, Nov 30, 2026 at 08:21:40PM -0800, Song Liu wrote:
+> > > The native implementations of several pv_ops are static inline functions
+> > > in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL the
+> > > compiler emits an out-of-line copy of each one, and pv_ops calls go to
+> > > that copy. Today these copies are not traced only because the inline
+> > > macro implies notrace.
+> > > 
+> > > Some callers of these helpers must not be traced:
+> > > restore_processor_state() is notrace and runs during resume,
+> > > __switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
+> > > and arch/x86/kernel/tsc.c, which call several of them, are built
+> > > without -pg.
+> > > 
+> > > Mark these helpers notrace explicitly, like native_write_msr() and
+> > > native_write_msr_safe() already are, so they stay untraced if inline no
+> > > longer implies notrace. No functional change.  
+> > 
+> > I must say.. I hate this with a passion. This is unmaintainable garbage.
+> 
+> Can you elaborate more? What exactly do you hate? It's not much different
+> than the noinstr code. That is, basically everything that should be noinstr
+> should also be notrace. notrace may have a little bigger scope than noinstr
+> but not by much.
+> 
+> Note, if you really want something inlined, use "__always_inline" which
+> will never be traced. But "inline" itself is leaving it up to the compiler
+> to decide. Like noinstr, this means if you really do not want something
+> traced, you need to use __always_inline or explicitly state notrace.
 
-> Persistent ring buffers (configured via reserve_mem= and
-> trace_instance=...@...) are mapped as write-back (WB) cached memory.
-> While x86-TSO keeps caches coherent across CPUs during normal
-> operation, it does not guarantee that dirty cache lines are written back
-> to DRAM before a hard reset triggered on panic (for example,
-> emergency_restart() via acpi_reboot() writing to port 0xcf9, where
-> neither stop_this_cpu() on normal WB memory nor acpi_reboot() flushes
-> CPU caches).
-> 
-> Currently arch/x86/include/asm/Kbuild falls back to
-> asm-generic/ring_buffer.h, leaving arch_ring_buffer_flush_range() as a
-> no-op on x86. On real x86 hardware, a panic-triggered reboot therefore
-> loses dirty cache lines in L1/L2/LLC for the persistent ring buffer: on
-> the next boot, rb_validate_buffer() either detects inconsistent pages
-> ("Ring buffer meta [N] invalid buffer page") and discards the affected
-> CPU buffer, or validates up to a stale commit pointer in DRAM and
-> silently drops the last several milliseconds of trace events immediately
-> preceding the panic.
-> 
-> Implement arch_ring_buffer_flush_range() for x86 using
-> clflush_cache_range() (chunked by SZ_2G to accommodate unsigned long
-> ranges against clflush_cache_range()'s unsigned int size parameter),
-> falling back to wbinvd() if X86_FEATURE_CLFLUSH is not available.
-> Because CLFLUSH/CLFLUSHOPT broadcast across the cache coherence domain
-> and require no IPIs, locks, or sleeping, the panicking CPU can safely
-> write back dirty lines from all halted CPUs in panic/NMI context.
-> 
-> Tested on an x86_64 Intel system with repeated sysrq-c panic reboots:
-> without this change, 0/5 runs preserved a trace_marker written
-> immediately before panic and 1-4 CPUs per reboot reported invalid buffer
-> pages; with this change, 5/5 runs preserved the final pre-panic
-> trace_marker with 0 invalid buffer pages across all 8 CPUs.
-> 
-> Fixes: a494d3c8d539 ("ring-buffer: Flush and stop persistent ring buffer on panic")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+noinstr is validated by objtool. Nothing tells me if notrace is correct
+or not.
 
-Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+This patch adds a gazillion non-obvious notrace annotations that *will*
+get lost/broken/etc. as code changes.
 
--- Steve
+There is no correctness guarantee anywhere near here.
