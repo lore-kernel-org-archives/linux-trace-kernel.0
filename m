@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223919;
-	b=HZjX5W/D3KqsmBNEehRhjzMzJKqry1DeT+fc++TrmTNt8yq562rIVfHcy2ZcqYBx1o7i
-	 GdPYWZdmBbeqrGKw6205KwwLvv1aHlLs2Vt3D6Jxnof/UEFmgxajL3lMT7rd/Ut0S/4WO
-	 TUD5zdoOjWWzmSUglok2Wd4kQ/mDdVSRXja5iO63pSwoUS5v2ilL+zIG6QGD40O+iNOPg
-	 ZPTSUpjXhmQDAvpp2xYB77uw28v3/qW4IOjV5W1Eg4xUgBJ5OyV8tSfJyOed7TsHAUHUX
-	 +ZtQhwM+do87j9YcI3B5+lEXRDRmRwd3zM5mnmHKrlISSAEssNbzeOuBhjmqhE1dtWQ==
+	t=1796223928;
+	b=gQ0Oy3wH1mdcRNlZH19nXcCQgro3TrHm2K0Wuwv+wFkCXKSh3O+TKV8nfJ8tKyO+6EMq
+	 /QfCoOTiiM482+eLldJBndbaFqYty1xe6V0UY3TIKkFSJhRbcCkvnt3rFuzTdkF+KIwFH
+	 5FSBu3fBA9dxoHaJfrIVuFwkqN+Gxvq12G+aUMZxe+0Cdwo84IhgIhNPFawfuIriS0b9r
+	 YZ3pJgIGrsaWyOLx7JNrQwCN+fU1cFhqVp0Jbq/TO3ktOqSjd7sSXJqPtZ4voZrDtWhWe
+	 5NcJkC7C3EPjIE36iRmVcZ632uP8xoXMpPgxJVzYmHws9IvwOQgJfDY9v+pH2VGHYAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223928;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3VmWmFI0gqTf5cwqAF31E2/39/IAfkPhP/s837wKXoo=;
-	b=pbkE6eoyBEAD3+CYUPWIAYkGccCYdXh0Clc/UZJG10N5ruKm/W3UiEHFeAx4WJj7jJvS
-	 TnRERKOt1uxCS4hTw6v9q12dDM7kVYMPuoEX9cJwA5A3+tndNL+iQrmV/QKI2WYv+8P9e
-	 Mdqb79CqsiTS4mfOQUtrMljahAbjxMPWT/LJ5wd0wtr059mK6w3s0OLGgAhNfJvE7/+GY
-	 nm32NU/Q1+G9354qlR8Nke0scOYD0LhXIQ9mVqmTUz9K9/J/SG8G+V+7lWGy3kdmwCTAZ
-	 rAyt3GJIepeE7ztao3fAhdBKNFFJUQhdFLs5OroAXCXohhUjd9tH1zJgz2arB0IiDMQ==
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=D6hE+0OrdYegXK9W0crZpt7qAr0OMrUMamz+UziO9Q4=;
+	b=SlETIfv3sYY+l0xqoUVVQVAOTZRodODilVtuBxZZkeoamqpTWJxh22Z26z2GzwGRpGuI
+	 Sc8L0UVwx1QzA2gCdnlQ0uhSsz0W70fMrpdxsD+RVLlJdYaNILQtxOYhALY2MYRPhgHIu
+	 hSV/+Qc8QxXl6yCJoKlEsKykr6rSkF2iYpB0BQt8O4I8+fUhP7zO2b0MaOkgs74p8GSMA
+	 4jpsBTPes9/RL3mSEPK57Bi110bK9j3/gk2yxVXDmbVVDV/BloLk1mqfAYei/8dZCC7bB
+	 qkzOzzqfmKbXO3JhEK7Y/3rRQ4JyWUGa+OvHmcb0LYR0hOiTGjASOClrZ8FMg0AGjWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EputLRll;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAQyX+Bt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9DB606A327;
-	Wed,  2 Dec 2026 15:05:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8D5606A334;
+	Wed,  2 Dec 2026 15:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EputLRll
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9F51F0092B;
-	Wed,  2 Dec 2026 15:05:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAQyX+Bt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F761F00897;
+	Wed,  2 Dec 2026 15:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223919;
-	bh=3VmWmFI0gqTf5cwqAF31E2/39/IAfkPhP/s837wKXoo=;
-	h=From:To:Cc:Subject:Date;
-	b=EputLRll/N7ipU0X8/YdZbiyXU0mVE5W6LWQC8tfB5xgRin9+MTO4KZzEMc8uPmtD
-	 s7y9i/et7YH5SAEb1LzQz7Ng1c3+KHk38Q+qvBT5XMn3ruqePFfwhyiOqwGCFMhWPZ
-	 UBaqtYa+lKMkrWkkKPiPx0zYI0FWfGvBQPdyqwFFMeNilaqdJ2cHIpIkO8jz7OVnZA
-	 wl2BLu2OzYD20a3i40XkBml4a1IWY2s4AX8Uu7YwtGeihRgC/YGEFb6a3w0AiQC9Ny
-	 +b53163u4Z3lsU+Z+yVQ4GPq/QTjQLvWjrj48RPFbbaobBhW5lasN+57egfZ1rrF99
-	 t2BFiLwaAtCIQ==
+	s=k20260515; t=1796223927;
+	bh=D6hE+0OrdYegXK9W0crZpt7qAr0OMrUMamz+UziO9Q4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UAQyX+BtyLGgYnNYhlXpOejLkPkWSaZm7/Ey7t5aRkRAZPMCfIp7Adz2TKw/L6jP+
+	 NeyMqEZ1T1Abh5xrl0IPiadgzl8qS2YYGXi0LabRl75dUr9CgAfOTlrknzeI5X3dL2
+	 NpQQIhPk3dgCSu1HIdH0W1DJM4163luOMw64bY6ak2sVyvTh3CqJP14X4JWLf2W2VQ
+	 gELyg/ztGVtnIMiXb3YBCiyLO+vEAKTMBSYX7ICQvCZjqBTcYkWstHeSw1iYZ46mMG
+	 Ky1irmud2vLxzCnLah11FfLQDlh8rxyzJNoZa29Ranconwdk2psO2ReZ9Y69TUQB45
+	 0wPkwPKIj+ILQ==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH 0/3] tracing: Fix readonly backup instance blocking reads and autoremove races
-Date: Thu,  3 Dec 2026 00:05:14 +0900
-Message-ID:  <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
+Subject: [PATCH 1/3] tracing: Return EOF instead of blocking on empty readonly instances
+Date: Thu,  3 Dec 2026 00:05:25 +0900
+Message-ID:  <179622392524.9100.16116215155087290630.stgit@mhiramat.c.googlers.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To:  <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
+References:  <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
 User-Agent: StGit/0.19
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -62,47 +65,89 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-This series fixes three issues in read-only backup trace instances
-introduced by commits 2c79da099aac ("tracing: Make the backup instance
-non-reusable") and eca33fdab47b ("tracing: Remove the backup instance
-automatically after read"):
+Commit 2c79da099aac ("tracing: Make the backup instance non-reusable")
+marked backup instances with TRACE_ARRAY_FL_RDONLY so that no new events
+can ever be written to them.
 
-1. Blocking pipe reads, splice(), and TRACE_MMAP_IOCTL_GET_READER on
-   empty read-only backup instances hang forever when
-   update_last_data_if_empty() returns false (e.g., an empty per-CPU
-   buffer while another CPU still has data, a partial commit page under
-   splice(), or reads after TRACE_ARRAY_FL_LAST_BOOT is cleared). Patch 1
-   returns EOF (or -ENODEV for the ioctl) on empty read-only instances
-   while preserving non-blocking -EAGAIN and trace_poll() behavior.
+However, blocking pipe readers still enter wait_on_pipe() (or
+ring_buffer_wait()) and hang indefinitely when no data is available to
+read and update_last_data_if_empty() returns false. This happens in
+several cases:
 
-2. __trace_array_get() rejects opens with -ENODEV as soon as
-   tr->free_on_close is set, breaking multi-fd consumers that still hold
-   open pipes while reading stats or truncating the trace file. Patch 2
-   tracks queued autoremove work in tr->autoremove_queued and rejects
-   opens only once autoremove is queued.
+- Reading a per-CPU trace_pipe or trace_pipe_raw on a CPU whose buffer
+  is empty while another CPU still holds previous-boot data.
+- Calling splice() on trace_pipe or trace_pipe_raw when the CPU buffer
+  is empty or only contains a partial commit page (which cannot be
+  spliced as a full sub-buffer).
+- Reading an empty readonly instance after TRACE_ARRAY_FL_LAST_BOOT has
+  already been cleared (for example, while another file descriptor still
+  keeps the backup instance alive).
+- Issuing a blocking TRACE_MMAP_IOCTL_GET_READER ioctl on a readonly
+  trace_pipe_raw file.
 
-3. __remove_instance() calls cancel_work_sync() on autoremove_work while
-   holding event_mutex and trace_types_lock, causing an ABBA deadlock or
-   UAF/ABA race when rmdir or trace_array_destroy() races with
-   autoremove. Patch 3 lets trace_array_autoremove() exclusively destroy
-   tr once queued, and makes external destroy/rmdir callers drop the
-   locks, flush autoremove_wq, and return -ENODEV.
+Check trace_array_is_readonly() before entering the blocking wait in the
+pipe read, splice, and mmap reader ioctl paths so they return EOF
+(or -ENODEV for the ioctl) instead of hanging. Keep non-blocking -EAGAIN
+and trace_poll() behavior unchanged to avoid breaking non-blocking
+readers or causing poll() spin loops.
 
-Thank you,
+Fixes: 2c79da099aac ("tracing: Make the backup instance non-reusable")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+ kernel/trace/trace.c |   18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Masami Hiramatsu (Google) (3):
-  tracing: Return EOF instead of blocking on empty readonly instances
-  tracing: Reject backup instance opens only after autoremove is queued
-  tracing: Fix deadlock and UAF when rmdir races with backup autoremove
-
- kernel/trace/trace.c | 108 ++++++++++++++++++++++++++++++-------------
- kernel/trace/trace.h |   4 ++
- 2 files changed, 79 insertions(+), 33 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.56.1.911.g883d8bcb20-goog
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index fa65ef8d7fbe..1a355f919fdb 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -5373,6 +5373,10 @@ static int tracing_wait_pipe(struct file *filp)
+ 			return -EAGAIN;
+ 		}
+ 
++		/* Readonly instances can never receive new events. */
++		if (trace_array_is_readonly(iter->tr))
++			return 0;
++
+ 		/*
+ 		 * We block until we read something and tracing is disabled.
+ 		 * We still block if tracing is disabled, but we have never
+@@ -7162,6 +7166,9 @@ ssize_t tracing_buffers_read(struct file *filp, char __user *ubuf,
+ 			if ((filp->f_flags & O_NONBLOCK))
+ 				return -EAGAIN;
+ 
++			if (trace_array_is_readonly(iter->tr))
++				return 0;
++
+ 			ret = wait_on_pipe(iter, 0);
+ 			if (ret)
+ 				return ret;
+@@ -7375,8 +7382,12 @@ ssize_t tracing_buffers_splice_read(struct file *file, loff_t *ppos,
+ 		if (woken)
+ 			goto out;
+ 
+-		ret = -EAGAIN;
+-		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK))
++		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK)) {
++			ret = -EAGAIN;
++			goto out;
++		}
++
++		if (trace_array_is_readonly(iter->tr))
+ 			goto out;
+ 
+ 		ret = wait_on_pipe(iter, iter->snapshot ? 0 : iter->tr->buffer_percent);
+@@ -7407,7 +7418,8 @@ static long tracing_buffers_ioctl(struct file *file, unsigned int cmd, unsigned
+ 	int err;
+ 
+ 	if (cmd == TRACE_MMAP_IOCTL_GET_READER) {
+-		if (!(file->f_flags & O_NONBLOCK)) {
++		if (!(file->f_flags & O_NONBLOCK) &&
++		    !trace_array_is_readonly(iter->tr)) {
+ 			err = ring_buffer_wait(iter->array_buffer->buffer,
+ 					       iter->cpu_file,
+ 					       iter->tr->buffer_percent,
 
