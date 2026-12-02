@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212677;
-	b=J2aZG7Lh6vwGAHpekaDNJBmMKfFEv0Y0fSd1S9amhU6ORVYUnJU++5F2j35KkmubJxA6
-	 5TUrepInm+8ms0girtjZz5dmHZeDZar0EgOn8vsZNeqy6zc6bcbdtbTCk3DW0OUTLt4br
-	 PkgXYxgXd7VoiHNvyZ95EIlbGg1DnDVEUbRhA+4y+t4iFIYukOK1fvAL9Wpu6iSOE3ibO
-	 F2nFYecMTRSS/aR6yTM3Kawv7UPVJbDno0CI8lrYFCWN/NdJWT/513RNKL0LIQdgYbFF9
-	 aDUn9zfGuQ1JxShSQf8/FRHa4X+kTE35kviMHf2OIgLwIO8/KsI/mIY+rqnCPgjj8og==
+	t=1796213186;
+	b=je6DX8JhHGM4yfql+1wEeGGCLAx55naxldeEOUtzNBeOJ6HbB2uvlfbjXbIsKkVpuJUu
+	 BgvDV1UbUAWoc1xMQvgb1/5nu6G7VEt2el/e1n1k8XuTJMSP57/cd53DdRReTLH//WPia
+	 BxAxmdt7GbbebkBNgfYwhCu4KlAkbKIK5gPCGXhql4gNzuwmCSdPDlJT9RaYEsLvXlVxb
+	 H0GFau/kmP8BMijzqGI2oKNZM/KmjJPZOBYQFNDFEQcYxEGA9zXdgWI5NmsGxE+j8p+Vn
+	 CaBjd6OWyx1Ndwz48wn/OfZeKA1nukU+MTb7oWwiTWaMHt520GoxKq6kV/yu1J5yRcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213186;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=GWsy+PUsp8vxv+2fkU45mFlmJ+m3uZlGDGh1lvTCVoA=;
-	b=ql8vfKTqD3wH44wn+8FdYxlmsKP83ubFVxsUykQmrgdtcW9zQIet6SObq5Re+hsvhhC7
-	 egxDqQeqCAETnQkmHzK8FH8BC6WE9gfxYx7qZlPDXr3c7Ii4eDTmJa476TwEiD1iqH9J9
-	 5gRKaf3oYnFcjSZ7OHGzEh1Ac5adVAADjZYmygCcpFDidmN6V5A1BNKA/Xj/lbIOMnvSU
-	 oaB/JB9BT0BJP93hFLBHIkvr0rXQVVts9mxkDSmOC9272ZfZvO00dGLaBzJDVHn7CCmxT
-	 MB0IZdxNBSUOTZzX0pLpjFS0vm80TslQFzS7GOHLHN1rMwVDGvRYXMxfgDOaumMEXvw==
+	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
+	b=D3aP6VBV2w1O8too7l+ChTtJtreCIAdIHkNlfZDr2IjOK6vWlYU1dLMx9oYNfvQ+b1cj
+	 Jg0Z2gs0DM0k3WLZHhkgDEAyN3Ukh2piQrmVy8s7BBvF1w9rcjiHmPPf/uZ892NslhVcA
+	 X8DbEbvXGszwYTDHuzgAUKhrYiU9JaDleK/K97Gus5kQ5pg+FK6itIEpoYlro6fNqQF3q
+	 5xjzpdlXfKLrTCJSzc07vd0qFnrUwJq6AgxTBke2t5vItRJzjPurIi4LzwkAA9trPoHxG
+	 /Dk52AHy151s10jk+JDeK9ydjU2yp27Glr588AsLlvP4FIfwGMetZ/JQXVIPZ8cqcyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NeksnabE;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Uq9Sy6/x";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF4E606A333
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:57:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDF4E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B45606A336
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04B45606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NeksnabE
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uq9Sy6/x
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 1AD061A18D8;
-	Wed,  2 Dec 2026 11:57:55 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E95F04E41841;
+	Wed,  2 Dec 2026 12:06:23 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D13846075F;
-	Wed,  2 Dec 2026 11:57:54 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EB73511EA17C3;
-	Wed, 02 Dec 2026 12:57:36 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B0A4D6075F;
+	Wed,  2 Dec 2026 12:06:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 977F411EA0F0C;
+	Wed, 02 Dec 2026 13:05:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796212668; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796213176; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=GWsy+PUsp8vxv+2fkU45mFlmJ+m3uZlGDGh1lvTCVoA=;
-	b=NeksnabEsCXg6c5dha49oaHx7NT/78hL0AhsLDHOUsmeB+TNz7kvJN14oDhn3YsXllk35c
-	jfuJkwtPkodCXJA7/Z2dzZFdWWOdmblT++iKgrCYO+7DIM0izseGPv3R3oroNklH/9pWi8
-	WZw17OtzN5ltsZLLGiW8KRbAW8usn/CjAG3XiUdVnbc4go9GCy0E4tFT42nfEMVRWehGUC
-	YpUYMAEY2e6zQopdjfr24KuMuWDVnreu7qYn7Np1fug1L5CTR1/283tz/Oi/uaVGCdNKW6
-	N5+DOlXJOlT+Isux6bbfV9tvG+MZ7nq+H6PFyyI1NbeC4w4Y//GnuSJaR+kYDQ==
+	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
+	b=Uq9Sy6/xxagTmrxtXuvPfAaka8IUPUAuIjDHWeO77Qit1tfDXvBQ/rNlJxBZNgpN5SSx+u
+	rgLqnRJoNWOKrb8WlJWfUmAspEELhnGKqpkurASwKNtIi0FLLas+TOFqxsfqAdtmedw4eS
+	Cen/0OC0jVkjOwaTLzTMO9dayVIzyLccfQt9MTFOI9yBMLDjJmxpgT1UwlJI0ainFfUkAn
+	/E4jG9Fp3UuwgW925KVZxGGPNVgoPlL0CO0GZELJ9MJcuiSd1f55mp8886BjhiLm0TzZ1l
+	K38yTY5kIYB6KIy8/BsJRgXkzGtpIgvbsDnaoK+WMWCg0BGt0FgupmluS264Ng==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Bough Chen <haibo.chen@oss.nxp.com>
 Cc: sashiko-reviews@lists.linux.dev,  Mark Brown <broonie@kernel.org>,
@@ -81,16 +81,16 @@ Cc: sashiko-reviews@lists.linux.dev,  Mark Brown <broonie@kernel.org>,
   linux-stm32@st-md-mailman.stormreply.com,  linux-mtd@lists.infradead.org,
   linux-trace-kernel@vger.kernel.org,  Frank.Li@kernel.org,
   neil.armstrong@linaro.org
-Subject: Re: [PATCH RFC v2 18/35] spi: nxp-fspi: Consume dummy cycles directly
-In-Reply-To: <20261130113125.v73uwhnmr2p65crc@shlinux89> (Bough Chen's message
-	of "Mon, 30 Nov 2026 19:31:25 +0800")
+Subject: Re: [PATCH RFC v2 22/35] spi: nxp-xspi: Reject mixed DTR modes
+In-Reply-To: <20261130132047.igchvhjuku6hp3bq@shlinux89> (Bough Chen's message
+	of "Mon, 30 Nov 2026 21:20:47 +0800")
 References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<20261127-macronix-upstreaming-spi-mem-cycles-v2-18-5c93f5e5d630@bootlin.com>
-	<sashiko-outbox-237610@kernel.org>
-	<20261130113125.v73uwhnmr2p65crc@shlinux89>
+	<20261127-macronix-upstreaming-spi-mem-cycles-v2-22-5c93f5e5d630@bootlin.com>
+	<sashiko-outbox-237651@kernel.org>
+	<20261130132047.igchvhjuku6hp3bq@shlinux89>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 02 Dec 2026 12:57:36 +0100
-Message-ID: <87pkvjnbdb.fsf@bootlin.com>
+Date: Wed, 02 Dec 2026 13:05:58 +0100
+Message-ID: <87jylrnazd.fsf@bootlin.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -104,92 +104,84 @@ Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Last-TLS-Session-Version: TLSv1.3
 
-On 30/11/2026 at 19:31:25 +08, Bough Chen <haibo.chen@oss.nxp.com> wrote:
+On 30/11/2026 at 21:20:47 +08, Bough Chen <haibo.chen@oss.nxp.com> wrote:
 
-> On Fri, Nov 27, 2026 at 02:50:31PM +0000, sashiko-bot@kernel.org wrote:
+> On Fri, Nov 27, 2026 at 02:58:51PM +0000, sashiko-bot@kernel.org wrote:
 >> Thank you for your contribution! Sashiko AI review found 1 potential
 >> issue to consider:
->> - [High] spi: nxp-fspi: LUT_DUMMY_DDR operand halved in
->>   nxp_fspi_prepare_lut()
+>> - [Medium] spi: nxp-xspi: inconsistent DTR detection in
+>>   nxp_xspi_supports_op()
 >> --
 >>=20
->> commit 1599225157c651da7c372805ec30cf72cfe8b69c
+>> commit ce8d7a3ff5fbe9ec51a6d3a172d4b7891aaf62c1
 >> Author: Miquel Raynal <miquel.raynal@bootlin.com>
 >>=20
->> spi: nxp-fspi: Consume dummy cycles directly
+>> spi: nxp-xspi: Reject mixed DTR modes
 >>=20
->> This commit enables the dummy_cycles capability in the NXP FlexSPI driver
->> and replaces the dummy byte-to-cycle conversions with op->dummy.ncycles.
+>> This commit updates nxp_xspi_supports_op() to reject SPI memory operatio=
+ns
+>> that mix DTR and SDR phases.
 >>=20
->> > diff --git a/drivers/spi/spi-nxp-fspi.c b/drivers/spi/spi-nxp-fspi.c
->> > index 66cb58f95fdb1..e6fdded67a00e 100644
->> > --- a/drivers/spi/spi-nxp-fspi.c
->> > +++ b/drivers/spi/spi-nxp-fspi.c
->> [ ... ]
->> > @@ -567,8 +567,7 @@ static bool nxp_fspi_supports_op(struct spi_mem *m=
-em,
->> >  		return false;
+>> > diff --git a/drivers/spi/spi-nxp-xspi.c b/drivers/spi/spi-nxp-xspi.c
+>> > index ccd00c744d186..f2a847b5fd27d 100644
+>> > --- a/drivers/spi/spi-nxp-xspi.c
+>> > +++ b/drivers/spi/spi-nxp-xspi.c
+>> > @@ -385,8 +385,18 @@ static bool nxp_xspi_supports_op(struct spi_mem *=
+mem,
+>> >  				 const struct spi_mem_op *op)
+>> >  {
+>> >  	struct nxp_xspi *xspi =3D spi_controller_get_devdata(mem->spi->contr=
+oller);
+>> > +	bool all_true, all_false;
+>> >  	int ret;
 >> >=20=20
->> >  	/* Max 64 dummy clock cycles supported */
->> > -	if (op->dummy.buswidth &&
->> > -	    (op->dummy.nbytes * 8 / op->dummy.buswidth > 64))
->> > +	if (op->dummy.ncycles > 64)
->> >  		return false;
->> >=20=20
->> >  	/* Max data length, check controller limits and alignment */
->> > @@ -652,16 +651,15 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi=
- *f,
->> >  		lutidx++;
->> >  	}
->> >=20=20
->> > -	/* dummy bytes, if needed */
->> > -	if (op->dummy.nbytes) {
->> > +	/* dummy cycles, if needed */
->> > +	if (op->dummy.ncycles) {
->> >  		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_D=
-DR : LUT_DUMMY,
->> >  		/*
->> >  		 * Due to FlexSPI controller limitation number of PAD for dummy
->> >  		 * buswidth needs to be programmed as equal to data buswidth.
->> >  		 */
->> >  					      LUT_PAD(op->data.buswidth),
->> > -					      op->dummy.nbytes * 8 /
->> > -					      op->dummy.buswidth);
->> > +					      op->dummy.ncycles);
->> >  		lutidx++;
->> >  	}
+>> > +	all_true =3D op->cmd.dtr &&
+>> > +		   (!op->addr.nbytes || op->addr.dtr) &&
+>> > +		   (!op->data.nbytes || op->data.dtr);
+>> > +
+>> > +	all_false =3D !op->cmd.dtr && !op->addr.dtr && !op->data.dtr;
+>> > +
+>> > +	if (!all_true && !all_false)
+>> > +		return false;
 >>=20
->> [Severity: High]
->> Does passing op->dummy.ncycles directly to LUT_DUMMY_DDR halve the dummy
->> cycles programmed in DTR mode?
+>> [Severity: Medium]
+>> Does this DTR check match how nxp_xspi_select_mem() detects DTR operatio=
+ns
+>> and how the dummy phase is validated?
 >>=20
->> In DTR mode, FlexSPI runs the serial root clock at 2x the flash SCLK rate
->> and LUT_DUMMY_DDR counts DDR half-cycles (2 * ncycles).  Previously, DTR
->> callers doubled op->dummy.nbytes to account for two transfers per clock,
->> and op->dummy.nbytes * 8 / op->dummy.buswidth intentionally did not divi=
-de
->> by 2, yielding 2 * ncycles.  With .dummy_cycles set,
->> spi_mem_dummy_bytes_to_cycles() divides by 2 * op->dummy.buswidth when
->> op->dummy.dtr is true (and direct ncycles callers pass full SCLK cycles),
->> so nxp_fspi_prepare_lut() now programs half the required LUT_DUMMY_DDR
->> operand and breaks DTR flash reads.
+>> In nxp_xspi_select_mem(), op_is_dtr requires dtr to be set on all four
+>> phases unconditionally:
+>>=20
+>> drivers/spi/spi-nxp-xspi.c:nxp_xspi_select_mem() {
+>>     ...
+>> 	/* xspi only support one DTR mode: 8D-8D-8D */
+>> 	bool op_is_dtr =3D op->cmd.dtr && op->addr.dtr && op->dummy.dtr && op->=
+data.dtr;
+>>     ...
+>> }
+>>=20
+>> Standard Octal DTR templates that omit an address, dummy, or data phase
+>> (such as SPINAND_PROG_LOAD_8D_8D_8D_OP or SPINAND_WR_EN_8D_0_0_OP) leave
+>> dtr as false on the unused phase via SPI_MEM_OP_NO_DUMMY,
+>> SPI_MEM_OP_NO_ADDR, or SPI_MEM_OP_NO_DATA.  Those operations pass
+>> all_true here, and nxp_xspi_prepare_lut() emits DDR LUT instructions for
+>> the active phases, but nxp_xspi_select_mem() evaluates op_is_dtr as false
+>> and calls nxp_xspi_disable_ddr().
 >
-> Correct, I double check the RM, the value here in LUT should be 2 * op->d=
-ummy.ncycles.
+> This is a really good catch. I double check the spi nor, for spi nor WR_E=
+N,
+> it is 8D-0D-0D-0D, add.dtr, dummy.dtr and data.dtr are all true.
+> xspi and fspi do not run any OCT DTR spi-nand before, so the bool op_is_d=
+tr
+> maybe not correct.
+> Can we just change the spi nand to align with spi nor?
 
-I will correct it.
-
-> But the value here do not impact the sample result, because current flexs=
-pi use external
-> DQS to sample the data for OCT DTR mode.
-
-I sent a DQS series, maybe you would like to have a look and enable the
-DQS capability for you controllers there. As of today there is no
-official handling of DQS, so chips may or may not enable it. This series
-clarifies it.
-
-https://lore.kernel.org/linux-spi/179554764437.947306.7383226666322227871.b=
-4-ty@b4/
+While I agree there is a problem, I don't really like this proposal. If
+there is (for exemple) no address phase, I do not expect any settings to
+be set for this phase. Forcing DTR=3Dtrue there seems the wrong way to
+tackle the problem. Either the driver shall be fixed (for not evaluating
+op_is_dtr as false) or supports_op() shall return false in some well
+crafted conditions.
 
 Thanks,
 Miqu=C3=A8l
