@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214725;
-	b=MeaXuYwP/JrqoBezhAsRcvIIDXyMMco0YnRdHA7kdcFNbXMLCI4xZNiLQ1eLhVO3iqK0
-	 oSydjFkYW6gsnDbm0RZkD2fhU2RuVN5CLc63zLKQ038K5HkJITJozei9XdpL+9Q5QIAo7
-	 TS64kPGmnNmWXhS2UUQOi2eu8jPvrV+e/Afr53kzMnHwKgFugGFLF949jj7jTAHDROt6U
-	 d7TwmZ+SuzfRFtQMN1d1gSCvyPvc5WGMu/dtGkv+aF8UVW7fMAFxUI0i6oFbmRzf1UaNt
-	 aoh/9iXa0hwKv5I+dK67sqyMTQkSyimbWZYucElDiaR5h8SX/xDk0dR7qguf5I8J1kA==
+	t=1796214735;
+	b=m7bnRa8tDotlReRCChOJeD7kU2s/7ad9kng+w6XJTEnycoyXJwoEiyOmzWXx8eVi3MA6
+	 BUtxNYgVPLyy7YySwehzNLZpZo+JuVZU3crEWzFt30ytfqcLHpfRqmJ+ju1ki0BL+cVpE
+	 VwmfW7ktEh6UoXp/3wz9Y4ixYB8IzXmNb46W0wsfKQ3coIgdzQqe+A7+o40DSt1hSprSf
+	 QV45LbAYmfu6sPNLTJAz5OwTC8FLoHUGQ1xmUf6MtNvOmJ9rDGTjLKUyOmsa30WiwdG/3
+	 HjgbPdCXoUcxJttPigPKN1xbmO93Jy0zPyyGBWs/349rB+Wq+HeR49dWiWVXw/etohw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=en4rG6uJEfKF29nz+6nVW9TQKHkRBzX7SYPguij7QMw=;
-	b=kLwRJjTRlFDxZHCCIiUij40GKrNHrdxZ5kkG+LssaFW+5oRgta8zsjj8uvURGMZnHZVy
-	 BsiZD482y5ByfCAyQ4jr8rJSQVdi3D/ZSNTujdUOKz5BCPpDr0TxO1w+t1t6MIl3KXcV0
-	 8X2ijBF3Hx/IJfiAmmIfblXZMJwiI5qINikpGcc5aOos6ODiOJfguPguNaNMS8JV0lbaW
-	 lm0sgrnoF++G9iX2b7o408k9RceZqTTwIxsWgR++RUMcmSfdbUBYkVu6rWT++3O0k9mP8
-	 vjcCvV+dHjAcc2k8KfN9SXq6SPIqhku2EhuUOZJg41dYa9pWf+PUJTW/77qevmmCmLw==
+	bh=ivK5jrV4abFYC5RZKi+pYhtZpFwc0VnfusN1iICWEmg=;
+	b=4pCTWOiKZUEmGJ1VCRwttosYuZZSeIvUSGTYuNeAUZGEpIOAtVaGRzPqUVdrgqLBgDK7
+	 5UumE6RVgIDtzadgx1chdhvPNum1xOO6ETWeTyEkc6dac0QkxEprVx7VuNTxPcisZl6+b
+	 FNFiD6Wr7JXjVaNm/xYX91aRaZ2k49yMXjYfQQNGmOZbpk+pmUwGyq2oqeT8cGwZiLPgW
+	 HDyqaoLeJwteSZccf9EXMIx0Cj/jCVus8EQdD/3POEHXj8qfHPTJ802BsvBACKAVM4SqE
+	 QokP2qzWm0vUuCwI6wnuQOpcNAAQ+vgwa/9Wh6y3RtfYffli2+uxnxWXU33ULr1dViQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLHazLBp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oz4ZFGYR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792B3606A330;
-	Wed,  2 Dec 2026 12:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9910A606A322;
+	Wed,  2 Dec 2026 12:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLHazLBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D411F000C1;
-	Wed,  2 Dec 2026 12:32:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oz4ZFGYR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349841F00896;
+	Wed,  2 Dec 2026 12:32:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214725;
-	bh=en4rG6uJEfKF29nz+6nVW9TQKHkRBzX7SYPguij7QMw=;
+	s=k20260515; t=1796214735;
+	bh=ivK5jrV4abFYC5RZKi+pYhtZpFwc0VnfusN1iICWEmg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iLHazLBpQIatGacwcnG9qzTdtbWfq/55PrUqUWgB9HbKlv4/aimquvIkck614sxZM
-	 eJUO8doZDe6smxLZ3F0TDIGvfxfuYAPExmh+mnSnJBBddE7Aj2YN8Rr+XItKZvAisS
-	 ew9ea1EhY3NzVhOBsvjWG2QYQteUzF2flDia4AEn9+/CAhVr7jA4hsOeFqMC85scyX
-	 EmAen90guE65FtQ3k2XbOhYWiC6rLRaig/bYkgOeC5huZB/9oazM13GAc8Gi8y/XIl
-	 OCC853GayvyEOegr4zDVPI3oPFI5q+fIIPp9XDqvBL518SmGzjQLE8/KlDaIprWyRi
-	 82gZPeMHhemOg==
+	b=Oz4ZFGYRU3/cAlUQfVy6FEN9HknoawrETpQ8mGl2Co8lY3JHvHHOClIzl6GSBp0Eb
+	 ntwOmlRXD4YTNql6IRueTc+DCisHbuRt4Ig1mamMIuRBbAHUm3D2al3LuZyJSQGdIu
+	 /HP9fXRCnazzyj71VeiYNuvkOfJwQD5rgJ56vRZguc7QELCsvDUOIsMNLPCCKb9xP5
+	 5of4UIjXFFqV65Ui1VRA5iVN0ZnfuKuXdgjnwDHLUJrfnGKzz2Iil0qa2jyvJnebqV
+	 MVpUutOQyM2P00jBxKFiMapRv47uKPxlUedeUX6uBw30DXJNDFaXhob+j8aiO0iAZU
+	 UoIk2edWqOLcw==
 From: Jiri Olsa <jolsa@kernel.org>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -52,9 +52,9 @@ Cc: bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Quentin Monnet <qmo@kernel.org>,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 08/31] bpf: Add cookie support for kprobe multi inlined functions
-Date: Wed,  2 Dec 2026 13:30:12 +0100
-Message-ID: <20261202123035.10335-9-jolsa@kernel.org>
+Subject: [PATCH RFC bpf-next 09/31] bpf: Add link info support for kprobe multi inlined functions
+Date: Wed,  2 Dec 2026 13:30:13 +0100
+Message-ID: <20261202123035.10335-10-jolsa@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
 References: <20261202123035.10335-1-jolsa@kernel.org>
@@ -69,147 +69,184 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support to use cookies together with BPF_F_KPROBE_MULTI_INLINE
-flag.
+The kprobe multi link info shows just the functions attached with
+fprobe, the inlined instances are not visible.
 
-Each inlined instance carries the cookie configured for its function
-and the instance is passed to the program through the run context,
-so bpf_get_attach_cookie returns the cookie of the instance's function.
+Adding new fields to struct bpf_link_info for the attached inlined
+instances:
 
-When instances of several functions share the same address (nested
-inlines), the handler of each kprobe is called separately, so each
-instance runs the program with its own cookie.
+  inline_addrs   - addresses of the inlined instances
+  inline_cookies - cookies of the inlined instances
+  inline_ids     - BTF ids of the inlined functions
+  inline_count   - number of the inlined instances
+  inline_skipped - number of instances that could not be attached
 
-Functions without the entry are removed from the addrs array, so
-remove them from the cookies array as well to keep both arrays
-in sync.
+The BTF id is needed to get the function name, because instances of
+two functions can share the same address.
+
+The arrays have the same semantics as the addrs/cookies arrays, with
+inline_count as in/out value.
+
+Also adding the missed count of the inlined instances to the missed
+value in the link info.
 
 Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ include/uapi/linux/bpf.h       |  5 +++
+ kernel/trace/bpf_trace.c       | 70 ++++++++++++++++++++++++++++++++--
+ tools/include/uapi/linux/bpf.h |  5 +++
+ 3 files changed, 76 insertions(+), 4 deletions(-)
 
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+index 96e6a629f0c0..eee02f62f98b 100644
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -6979,6 +6979,11 @@ struct bpf_link_info {
+ 			__u32 flags;
+ 			__u64 missed;
+ 			__aligned_u64 cookies;
++			__aligned_u64 inline_addrs;
++			__aligned_u64 inline_cookies;
++			__aligned_u64 inline_ids;
++			__u32 inline_count; /* in/out: kprobe_multi inlined instances count */
++			__u32 inline_skipped;
+ 		} kprobe_multi;
+ 		struct {
+ 			__aligned_u64 path;
 diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 89388a140b48..15430d72c2a0 100644
+index 15430d72c2a0..2151ae84b18f 100644
 --- a/kernel/trace/bpf_trace.c
 +++ b/kernel/trace/bpf_trace.c
-@@ -2371,6 +2371,7 @@ struct bpf_kprobe_multi_link;
- struct inline_site {
- 	struct kprobe kp;
+@@ -2373,6 +2373,7 @@ struct inline_site {
  	struct bpf_kprobe_multi_link *link;
-+	u64 cookie;
+ 	u64 cookie;
  	u32 sym_idx;
++	u32 func_id;
  	bool has_entry;
  	bool traceable;
-@@ -2402,6 +2403,7 @@ struct bpf_kprobe_multi_run_ctx {
- 	struct bpf_session_run_ctx session_ctx;
- 	struct bpf_kprobe_multi_link *link;
- 	unsigned long entry_ip;
-+	struct inline_site *site;
+ };
+@@ -2494,6 +2495,60 @@ static void bpf_kprobe_multi_link_release(struct bpf_link *link)
+ 	kprobe_multi_put_modules(kmulti_link->mods, kmulti_link->mods_cnt);
+ }
+ 
++static unsigned long inline_sites_missed(const struct inline_sites *inlines)
++{
++	unsigned long missed = 0;
++	u32 i;
++
++	for (i = 0; i < inlines->cnt; i++)
++		missed += inlines->kps[i]->nmissed;
++	return missed;
++}
++
++/*
++ * Fill addresses, cookies and function BTF ids of attached inlined
++ * instances, with the same semantics as for the link functions.
++ */
++static int inline_sites_fill_link_info(const struct inline_sites *inlines,
++				       struct bpf_link_info *info)
++{
++	u64 __user *ucookies = u64_to_user_ptr(info->kprobe_multi.inline_cookies);
++	u64 __user *uaddrs = u64_to_user_ptr(info->kprobe_multi.inline_addrs);
++	u32 __user *uids = u64_to_user_ptr(info->kprobe_multi.inline_ids);
++	bool show = kallsyms_show_value(current_cred());
++	u32 ucount = info->kprobe_multi.inline_count;
++	const struct inline_site *site;
++	int err = 0;
++	u32 i;
++
++	if (!uaddrs ^ !ucount)
++		return -EINVAL;
++	if ((ucookies || uids) && !ucount)
++		return -EINVAL;
++
++	info->kprobe_multi.inline_count = inlines->cnt;
++	info->kprobe_multi.inline_skipped = inlines->sites_cnt - inlines->cnt;
++
++	if (!uaddrs)
++		return 0;
++	if (ucount < inlines->cnt)
++		err = -ENOSPC;
++	else
++		ucount = inlines->cnt;
++
++	for (i = 0; i < ucount; i++) {
++		site = container_of(inlines->kps[i], struct inline_site, kp);
++
++		if (put_user(show ? (unsigned long)site->kp.addr : 0, uaddrs + i))
++			return -EFAULT;
++		if (ucookies && put_user(site->cookie, ucookies + i))
++			return -EFAULT;
++		if (uids && put_user(site->func_id, uids + i))
++			return -EFAULT;
++	}
++	return err;
++}
++
+ static void bpf_kprobe_multi_link_dealloc(struct bpf_link *link)
+ {
+ 	struct bpf_kprobe_multi_link *kmulti_link;
+@@ -2524,10 +2579,15 @@ static int bpf_kprobe_multi_link_fill_link_info(const struct bpf_link *link,
+ 	kmulti_link = container_of(link, struct bpf_kprobe_multi_link, link);
+ 	info->kprobe_multi.count = kmulti_link->cnt;
+ 	info->kprobe_multi.flags = kmulti_link->link.flags;
+-	info->kprobe_multi.missed = kmulti_link->fp.nmissed;
++	info->kprobe_multi.missed = kmulti_link->fp.nmissed +
++				    inline_sites_missed(&kmulti_link->inlines);
++
++	err = inline_sites_fill_link_info(&kmulti_link->inlines, info);
++	if (err && err != -ENOSPC)
++		return err;
+ 
+ 	if (!uaddrs)
+-		return 0;
++		return err;
+ 	if (ucount < kmulti_link->cnt)
+ 		err = -ENOSPC;
+ 	else
+@@ -2904,7 +2964,8 @@ struct inline_lookup {
+ 	u32 cap;
  };
  
- struct user_syms {
-@@ -2629,6 +2631,8 @@ static u64 bpf_kprobe_multi_cookie(struct bpf_run_ctx *ctx)
- 		return 0;
- 	run_ctx = container_of(current->bpf_ctx, struct bpf_kprobe_multi_run_ctx,
- 			       session_ctx.run_ctx);
-+	if (run_ctx->site)
-+		return run_ctx->site->cookie;
- 	link = run_ctx->link;
- 	if (!link->cookies)
- 		return 0;
-@@ -2652,6 +2656,7 @@ static u64 bpf_kprobe_multi_entry_ip(struct bpf_run_ctx *ctx)
- 
- static __always_inline int
- kprobe_multi_link_prog_run(struct bpf_kprobe_multi_link *link,
-+			   struct inline_site *site,
- 			   unsigned long entry_ip, struct ftrace_regs *fregs,
- 			   struct pt_regs *regs, bool is_return, void *data)
+-static int inline_lookup_add(struct inline_lookup *lookup, unsigned long addr, u32 sym_idx)
++static int inline_lookup_add(struct inline_lookup *lookup, unsigned long addr,
++			     u32 sym_idx, u32 func_id)
  {
-@@ -2662,6 +2667,7 @@ kprobe_multi_link_prog_run(struct bpf_kprobe_multi_link *link,
- 		},
- 		.link = link,
- 		.entry_ip = entry_ip,
-+		.site = site,
+ 	struct inline_site *sites;
+ 	u32 cap;
+@@ -2924,6 +2985,7 @@ static int inline_lookup_add(struct inline_lookup *lookup, unsigned long addr, u
+ 	lookup->sites[lookup->cnt++] = (struct inline_site) {
+ 		.kp.addr = (kprobe_opcode_t *)addr,
+ 		.sym_idx = sym_idx,
++		.func_id = func_id,
  	};
- 	struct bpf_run_ctx *old_run_ctx;
- 	int err;
-@@ -2704,7 +2710,7 @@ kprobe_multi_link_handler(struct fprobe *fp, unsigned long fentry_ip,
- 	int err;
- 
- 	link = container_of(fp, struct bpf_kprobe_multi_link, fp);
--	err = kprobe_multi_link_prog_run(link, ftrace_get_entry_ip(fentry_ip),
-+	err = kprobe_multi_link_prog_run(link, NULL, ftrace_get_entry_ip(fentry_ip),
- 					 fregs, NULL, false, data);
- 	return is_kprobe_session(link->link.prog) ? err : 0;
- }
-@@ -2717,7 +2723,7 @@ kprobe_multi_link_exit_handler(struct fprobe *fp, unsigned long fentry_ip,
- 	struct bpf_kprobe_multi_link *link;
- 
- 	link = container_of(fp, struct bpf_kprobe_multi_link, fp);
--	kprobe_multi_link_prog_run(link, ftrace_get_entry_ip(fentry_ip),
-+	kprobe_multi_link_prog_run(link, NULL, ftrace_get_entry_ip(fentry_ip),
- 				   fregs, NULL, true, data);
- }
- 
-@@ -2727,7 +2733,7 @@ kprobe_multi_inline_handler(struct kprobe *kp, struct pt_regs *regs)
- 	struct inline_site *site;
- 
- 	site = container_of(kp, struct inline_site, kp);
--	kprobe_multi_link_prog_run(site->link, (unsigned long)kp->addr,
-+	kprobe_multi_link_prog_run(site->link, site, (unsigned long)kp->addr,
- 				   NULL, regs, false, NULL);
  	return 0;
  }
-@@ -2885,6 +2891,7 @@ struct inline_lookup {
- 	/* Input: functions to look for, @syms is alphabetically sorted. */
- 	const char **syms;
- 	unsigned long *addrs;
-+	u64 *cookies;
- 	u32 syms_cnt;
- 
- 	/* Output */
-@@ -2988,6 +2995,7 @@ static int inline_lookup_symbols(struct inline_lookup *lookup)
- 	struct inline_sites *inlines = lookup->inlines;
- 	unsigned long *addrs = lookup->addrs;
- 	u32 i, j, k, n, cnt = lookup->syms_cnt;
-+	u64 *cookies = lookup->cookies;
- 	struct inline_site *sites;
- 	struct btf *btf;
- 	int err;
-@@ -3015,13 +3023,14 @@ static int inline_lookup_symbols(struct inline_lookup *lookup)
- 		sites[i].kp.pre_handler = kprobe_multi_inline_handler;
- 		/* Registered disabled and enabled all at once. */
- 		sites[i].kp.flags = KPROBE_FLAG_DISABLED;
-+		sites[i].cookie = cookies ? cookies[sites[i].sym_idx] : 0;
- 		sites[i].has_entry = !!addrs[sites[i].sym_idx];
- 		sites[i].traceable = inline_site_traceable((unsigned long)sites[i].kp.addr);
+@@ -2943,7 +3005,7 @@ static int inline_lookup_locsec(struct inline_lookup *lookup, const struct btf *
+ 		idx = inline_sym_idx(btf, loc, lookup->syms, lookup->syms_cnt);
+ 		if (idx < 0)
+ 			continue;
+-		err = inline_lookup_add(lookup, base + loc->offset, idx);
++		err = inline_lookup_add(lookup, base + loc->offset, idx, loc->func);
+ 		if (err)
+ 			return err;
  	}
- 
- 	/*
- 	 * Each symbol needs to have either entry or inlined instance,
--	 * keep only symbols with entry in @addrs array.
-+	 * keep only symbols with entry in @addrs and @cookies arrays.
- 	 * The instances are sorted by symbol name, so we walk them together.
- 	 */
- 	for (i = 0, j = 0, k = 0; i < cnt; i++) {
-@@ -3034,6 +3043,8 @@ static int inline_lookup_symbols(struct inline_lookup *lookup)
- 			goto error;
- 		}
- 		addrs[j] = addrs[i];
-+		if (cookies)
-+			cookies[j] = cookies[i];
- 		j++;
- 	}
- 
-@@ -3224,6 +3235,7 @@ int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 				.syms     = us.syms,
- 				.syms_cnt = cnt,
- 				.addrs    = addrs,
-+				.cookies  = cookies,
- 			};
- 
- 			err = inline_lookup_symbols(&lookup);
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+index 96e6a629f0c0..eee02f62f98b 100644
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -6979,6 +6979,11 @@ struct bpf_link_info {
+ 			__u32 flags;
+ 			__u64 missed;
+ 			__aligned_u64 cookies;
++			__aligned_u64 inline_addrs;
++			__aligned_u64 inline_cookies;
++			__aligned_u64 inline_ids;
++			__u32 inline_count; /* in/out: kprobe_multi inlined instances count */
++			__u32 inline_skipped;
+ 		} kprobe_multi;
+ 		struct {
+ 			__aligned_u64 path;
 -- 
 2.56.1
 
