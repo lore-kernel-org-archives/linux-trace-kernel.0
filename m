@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177484;
-	b=IswcAL3YuHQr7h0ArhT+hzlSYObjLPvNi3I5BZl+dDFT/Z1jnpO6WJhApGKwlZItX0mJ
-	 Mg3h8KPTobu0FjrVWLjaYRVqGFIx4knEUoQvUwxr+t0//3uwG3V7SpIRTRcz1kwEzFD5Q
-	 dcsYWCIoxAvbZG1gvHXFGLbCJH978nTeUwfhZ25aGfvFY68Lzo6uBOLrWEMQCVSgLOoXv
-	 FZJrdgfeq3BNKPKR53J/rS49p8pcy1Jb9hC4EMwdPvCz7HcU6Wi6A61x5GLb9kGeBS9Yu
-	 vpNQOuq5aFXbkDfe8Zgih9jCUpImQ4SRgoMz1B+E6pUfQ4GEiTZY/vYMA8pyjfW3Mdw==
+	t=1796179166;
+	b=x5rYOVYoj/3LUKmPj/7gu/XvyaQ0dRlIXb/yv0/C3dcNpm1HQ/mXJ6u+c1o2l5flbnB9
+	 YZMU8ilhqgU7WRAE2epNvLgTqac7bRoUmQKjBEIkr7abqH4eCBInviDFgN3R4w8EmhPEx
+	 kGcgLpbZNuCHr3zUpWthX+2+8W2HIJwqfvLak7sSyojdBJJqrrX7HyG0/xynY9Xw3bo+S
+	 18XO0i1nq3u767rMSgZJoKCTzddGtbQRvVO59HWIZ5CKICBP03NNHnV2+DcgARcjdyfgd
+	 3uHjopbZsso2+ToOM/dVxi9CSO+gyqWMd9RKYoXQ4zkG8Bu//b8FHDg+p5wfai6rrrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eaLrtAVoEdhx1KkO+saOfNlbgYPvpveU/C2lV7jFIfo=;
-	b=vEguOfe8gGmTJfpkap2CUBsTx9Ko66rJC4wLEbo6ehF+VJOYY1AUb7zhK/Y8mK6XIvvT
-	 XDbs51KqHiy7NAYJ3pEHk9dBMOOHbwjstVB19PJ4Y2o4PjreM6mmG52pN75+mNgvC2Dh6
-	 fM57s1ngUotNtdubbhi8wXNHf8nDWC1JjZDU1alV4XLmADprtIvQsGK7lNINVB5DJZvGo
-	 cPmGEXnkQoPdSY5WDYyeLkwtjXc4nNlhKwyzd0XPCZ0vktR+NPOGmM6c9qduB/+qEPfyH
-	 6wZTcOqiy5dXnCU6b//o02PTBIvFZs2576n//0GSXIJXUAT7VoJVyi1YB3eXgpzU6zQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+	b=tzgk4GZWocPEMMoVwyIZj5exBHa+RpgQDP58Dr+KfyY8tvZRloN784IEcos/dYCpyHh5
+	 8rQIRaBxG/h5Jzse7VjDc9i3w4d52NRi5TcsrXu09rTuOE4ReMzn/j4KQSjCkgyj3VXPj
+	 zyXVDsXyOrS6BWwkvekGPc4kRbErBTEWU/49Krv0U/9YMDym9SHAuz5MnyKcwtJxxRRtY
+	 FVkznCTA7sx4BFtzb+KxP6gg+HuA0zgJ2yHPmdwCvOFuw8Z960JJGd4olXQUJZb7sQiKf
+	 etzV5xpEk0HjYH2UOXSd5wr4OaSx3cLFcQ/n9bU/CZzimHSr/KUA0X0cU/tCjLK4IkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gFKd7k/n";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hZVJ40F8;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6863C606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:11:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6863C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E666606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E666606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gFKd7k/n
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2140161f8f.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:11:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hZVJ40F8
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so104613085ad.0
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796177483; x=1796782283; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eaLrtAVoEdhx1KkO+saOfNlbgYPvpveU/C2lV7jFIfo=;
-        b=gFKd7k/nJtNsy4hkqb3NbUpH2R1r0KZHudfrqae3Bzb8PpFs7jIdT6bzRaaklk/xXA
-         UUa7B0vXc+lwblhMXScTAzGqhCiAJSv6lzCSPJNwp1jOs6GKm0nPzY3Tm6v5VyZYB3lp
-         rAOWMREhL7ZvRThghB4VkBbwvfh6ec5SDOQ/rqFojgWcEW3/b1GoDOGKnq1FBzH/3dSu
-         Q13R8r9gxWqVU3xfIKxDC0AlNO3H8RUYoJplDyrsHiye4rSiujWi9ATMNQtORZ+WZx6u
-         YI+HfqkdvuOLKoCH8GjzwCu+s30aOfrAIHKMYwwfHwjc9ugn5L0rQSZTwj3BXilK6GjL
-         HuqA==
+        d=google.com; s=20260707; t=1796179164; x=1796783964; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+        b=hZVJ40F88L0AADgAmdTgwrBQ9J+zHRt0dmZ1dmvPAKWBLmVLbTUJbawFaaJt4tFa9x
+         v/TTvCnUR25v1parAkCyjXaUSHUF/fwdla4NybLwZENacKAmRjWE5qzA/Q9W/3rHCpfR
+         qbZsJfu8s78zfTVkc4PHQ/VRmgWv7HjWj2GvEvmxetm80kBNlpm7oSvbx0ov9j157fpW
+         ZgoKYdrzfSS40CO1Gc5TjgYcStxpbT4LwBf2hik04N+HeuR2Xtdu7pi9KflakdiXcets
+         J37o2Q7wzIHEuz8G+OySMcMIs8vsE37JUWAvK4eJgGlguPnGz0bJTWY9E5d5G1bC2Obr
+         UMcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796177483; x=1796782283;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eaLrtAVoEdhx1KkO+saOfNlbgYPvpveU/C2lV7jFIfo=;
-        b=lJdAdZJiN7V6x4Qzj7O0tScsQJ5HI2MJ0IkgmakOq7JXpjlG347wrzlNiXLp9Xrzw6
-         +lwu0bj6RQhGQdzz+2V2EPpJMaj7uxOqApR4RXzmREpG6tBkkjmrWop/Ner4+SQ7oitE
-         17V9geZNFeKAub7Enn5CTE+zd5mUX7/KCWfQFAr/oLiUNOY/N5yPECZYbUiuljy5MKlK
-         PaJFjAvOr2LoHBDdbiR9QMQxLK/DxexI3U+SXIt5BE7IFd6PHQLXvvx1W87CoGIyy8SD
-         06LlOtLhvC7xRoqgHQu2TL+uS7jy9Mby7xNxw+onnJCSVotFZctdAnhT03f3b+JyAbcl
-         1NLA==
-X-Forwarded-Encrypted: i=1; AL+hErHqSk5i2BnA35W6UNCkLczko/xRqcSlKIugEzCDPOAz9PsEN1lGxtRY14NA4ijQ2RwXhhiw3WaViT5jcYw/Dbjj8GI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lsukNeJnHs8XO54vjntTYe63BqOteqH8R2+zD8CnqNgFqgZoI
-	QcVSAB2YE8rh7NAUv5fOyyVb9Z2eXRwbeyrRwaODE7PXoe0II5oNUj5+
-X-Gm-Gg: AZFdTZdmEMvhYXt07gpeZmjbp2ciPXH2ApEFDh73wc1/xY/336VX6HPZsJTZqp2gTBw
-	6WrZHtCoDaGGpWZbb6ntCZOfxW00rb6cr/ZhDO0UuT9PiGsEObArtfCe4l4cDoq040eWK09xbxt
-	+YiGvTVjUm1G05PSTavi0JLhoLftNN109G339qJ6ZDfsRQfXXfRAmWTUs317LcWT99cMVsu+i7g
-	OlMTug8ichRGXF5TaWRWxrQLBsxIN9FeLsyHi08KdL+yF6IapdHRyUy6bAwYgr7m+/mSVGoUCBi
-	At4w/lcRBxJgvgCcV6Ue+N6SPh6Tn5Y46li15ibr0mld5+eyfVpJuvS469hVpn5D0CJpBd5pa9f
-	u+0dyVtxASjmr+aW4atcKdp8TJ7DltgjWBfbi2lximqd862z77oCqzSvlehlw2jIszTGE+7ba45
-	ulGFXs4w/u/TQNXc9u5Qw1XfVxhgI6rNBT7lcc1c+C3YafGprOGQ88hvFEzCPf3Pk/9mWaR6zRi
-	HgkDZ9lEo7PE0RDId+DOWWbdkm/36okG0mxcvio2IDv0dust81F9KX1OuSP5vl0T9FM1zcOse35
-	P6bnf6UF+T3HU1jlFhNICxtSbQDdWhsSNmhtjiEYaQHRvzyHCOfb61INBq1Wan3YdKxn6sqKGd6
-	g/H/VvllHC2o1MQwK6rJXP9F2JYz0C3oBsaX5dyER7l/8hH7oXREg/B/Xh3q7JM2tTBIMImu2WM
-	0qqVwWrPrEJn8hezBzL6MHs+PxmRbhzRnuVjJWygTxRuEAVatz6cSgZA==
-X-Received: by 2002:a05:600c:1d0a:b0:4bb:840c:72f2 with SMTP id 5b1f17b1804b1-4bb889323a1mr754774655e9.25.1796177482787;
-        Tue, 01 Dec 2026 18:11:22 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm748115915e9.1.2026.12.01.18.11.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 18:11:22 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Gabriele Monaco <gmonaco@redhat.com>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nam Cao <namcao@linutronix.de>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rv: opid: Allow self-wakeups with interrupts enabled
-Date: Wed,  2 Dec 2026 03:11:08 +0100
-Message-Id: <20261202021108.32564-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+        d=1e100.net; s=20260707; t=1796179164; x=1796783964;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+        b=iJgLVdvqKsIPShg96ofYnTQc6cCI+tmFLY452H2J5QSrYMeW8cRtkkz3q2GnohK+ko
+         Yg4dxMl1DDkAAv/7GACNIDizFdI5fA96VXtqc8Mo8vzc32Fe5BX6hKab5zhuQ6fCGZ5Q
+         38BUYPpI6hWB3FsJlfXmjiGLXN+3/tLhqWyZ/M5WrQHqoP6k8EfetomiQXcEa9AAHGGG
+         4Ap/BOrED+50aD9QsWuvhmiG0xu98EvsDbsKcdlNlM6o6OqmTAg1Z2D+vtG7ZXxMQLV8
+         WTWnD1nDBt+X2SGiDccxOusKa4XQWRjCgQmW+WsSI/SaLPuhBKZiQxODTL/oRg+MwoUM
+         4frA==
+X-Forwarded-Encrypted: i=1; AL+hErGiGwKUeLVT9X2aeJuc98t3ektlcyQ/Lura1c30POJS6a7SZBauOIeQF8Rv6K2W+OYlCw2S0udVzZ45saE8h7GK5lY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+r1EjwDnopqfEH4brFJpVPbxQCtbsfK2QkgNsKzdSiCwxdJsg0
+	iLgDsmHYZiBjJ5vCNWKgtN7AH0M4CLgRqtLP3p0BJ+eOW94pDr/mR0axGVhPUuq7g4QdoMm5qLu
+	QDC2ICj1qH/7GY3p09vQxAg==
+X-Received: from plfn18.prod.google.com ([2002:a17:902:e552:b0:2f0:424a:82c6])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:19cb:b0:2ed:2afa:9221 with SMTP id d9443c01a7336-2f03f1707f5mr410930735ad.27.1796179163990;
+ Tue, 01 Dec 2026 18:39:23 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:07 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,197 +75,317 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202023920.595207-1-jthoughton@google.com>
+Subject: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On non-PREEMPT_RT kernels without threadirqs, the opid monitor reports
-a false positive when a task wakes itself from an inline softirq:
+Hi everyone,
 
-  rv: monitor opid does not allow event sched_waking on state any with env irq_off=0,preempt_off=1
+This series comes out of a set of bugs that were found in KVM where the
+kernel can sometimes write to a random process's user memory[1]. Sean's
+KVM fixes for those have since been merged, e.g. commit 2520694e6048
+("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+They are still required with this series, as they also handle the case
+where the VM is destroyed from another process, which this series can't
+detect.
 
-For example, schedule_timeout() arms a non-TIMER_IRQSAFE timer for
-current and calls schedule(). If the timer expires inline on IRQ exit
-before the task switches out, expire_timers() enables interrupts and
-calls process_timeout() -> wake_up_process(current). The p == current
-fast path in try_to_wake_up() skips pi_lock and only disables
-preemption, so trace_sched_waking() runs with interrupts enabled.
+We hit one of the KVM bugs in production, and it was challenging to
+debug. This series makes such bugs, where the kernel is doing uaccess
+without an mm, much more obvious.
 
-Commit 2b406fdb3338 ("rv: Convert the opid monitor to a hybrid
-automaton") enabled opid by default on non-PREEMPT_RT kernels but kept
-the irq_off == 1 guard for all wakeups.
+The beginning of this series includes fixes for similar bugs found
+through static analysis with Claude Opus 5.5.
 
-Split self-wakeups into a separate sched_waking_current event that only
-requires preemption to be disabled, leaving the existing guards for
-other wakeups and sched_need_resched unchanged. Update the model,
-documentation, and KUnit test.
+The main change in v2 is where the new check lives. Following Arnd's
+suggestion[2], it is now in access_ok() itself, plus the masked user
+access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
+accessors, instead of in each generic copy helper. This covers more
+(e.g. get_user(), put_user() and clear_user() on most architectures),
+and makes most new user access code get the check automatically. See
+"Changes in v2" below for the full list.
 
-Fixes: 2b406fdb3338 ("rv: Convert the opid monitor to a hybrid automaton")
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
----
-Tested on x86_64 v7.4-rc3 with an AF_UNIX SO_RCVTIMEO workload (6/6
-unpatched vs 0/6 patched, 0/3 with threadirqs) and rv_test_opid on
-non-RT and PREEMPT_RT. Accepted IRQs-enabled sched_waking_current
-events were observed in the trace on patched runs.
+I've also taken the liberty of dropping the "RFC" label from this
+series. :)
 
-Restricting opid back to PREEMPT_RT would be an alternative, though the
-p == current fast path does not require IRQs disabled regardless.
+The Cc list is wide because the fixes at the start of the series touch
+several subsystems: xtensa/nios2 (patch 1), btrfs (patch 2), BPF
+(patches 3 and 6), tracing (patches 4 and 7), perf (patch 5) and
+powerpc (patch 8). They're included because the new warning in patches
+10-12 would otherwise fire on those paths. The core uaccess change is in
+patches 9-12.
 
-Assisted by an LLM.
+== Introduction ==
 
- Documentation/trace/rv/monitor_sched.rst   | 11 +++++--
- kernel/trace/rv/monitors/opid/opid.c       | 11 ++++++-
- kernel/trace/rv/monitors/opid/opid.h       |  4 ++-
- kernel/trace/rv/monitors/opid/opid_kunit.c | 37 ++++++++++++++++++++++
- tools/verification/models/sched/opid.dot   |  2 +-
- 5 files changed, 59 insertions(+), 6 deletions(-)
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm(), e.g. when the last
+reference to a file is dropped at exit and its release handler runs
+from exit_task_work(). For example, KVM's nVMX code could write to guest
+memory while a vCPU was being freed during VM destruction[1], and other
+drivers may have similar bugs.
 
-diff --git a/Documentation/trace/rv/monitor_sched.rst b/Documentation/trace/rv/monitor_sched.rst
-index d3ba7ed..aa50efa 100644
---- a/Documentation/trace/rv/monitor_sched.rst
-+++ b/Documentation/trace/rv/monitor_sched.rst
-@@ -344,9 +344,13 @@ can be triggered also by preemption, but cannot occur after the task got to
- Monitor opid
- ------------
- 
--The operations with preemption and irq disabled (opid) monitor ensures
--operations like ``wakeup`` and ``need_resched`` occur with interrupts and
--preemption disabled.
-+The operations with preemption and irq disabled (opid) monitor checks
-+the interrupt and preemption state during ``wakeup`` and ``need_resched``
-+operations.
-+Wakeups of tasks other than ``current`` require both interrupts and
-+preemption to be disabled. Self-wakeups do not take ``pi_lock`` and only
-+require preemption to be disabled, for instance when a timer expires in a
-+softirq running on interrupt exit. This is the ``sched_waking_current`` event.
- ``need_resched`` can be set by some RCU internals functions, in which case it
- doesn't match a task wakeup and might occur with only interrupts disabled.
- The interrupt and preemption status are validated by the hybrid automaton
-@@ -357,6 +361,7 @@ constraints when processing the events::
-    v
-  #=========#   sched_need_resched;irq_off == 1
-  H         H   sched_waking;irq_off == 1 && preempt_off == 1
-+ H         H   sched_waking_current;preempt_off == 1
-  H   any   H ------------------------------------------------+
-  H         H                                                 |
-  H         H <-----------------------------------------------+
-diff --git a/kernel/trace/rv/monitors/opid/opid.c b/kernel/trace/rv/monitors/opid/opid.c
-index 9ae619f..cd450eb 100644
---- a/kernel/trace/rv/monitors/opid/opid.c
-+++ b/kernel/trace/rv/monitors/opid/opid.c
-@@ -40,6 +40,8 @@ static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
- 	else if (curr_state == any_opid && event == sched_waking_opid)
- 		res = ha_get_env(ha_mon, irq_off_opid, time_ns) == 1ull &&
- 		      ha_get_env(ha_mon, preempt_off_opid, time_ns) == 1ull;
-+	else if (curr_state == any_opid && event == sched_waking_current_opid)
-+		res = ha_get_env(ha_mon, preempt_off_opid, time_ns) == 1ull;
- 	return res;
- }
- 
-@@ -60,7 +62,14 @@ static void handle_sched_need_resched(void *data, struct task_struct *tsk, int c
- 
- static void handle_sched_waking(void *data, struct task_struct *p)
- {
--	da_handle_start_run_event(sched_waking_opid);
-+	/*
-+	 * try_to_wake_up() wakes current without taking pi_lock, so interrupts
-+	 * can be enabled, e.g. when a timer expires in a softirq on irq exit.
-+	 */
-+	if (p == current)
-+		da_handle_start_run_event(sched_waking_current_opid);
-+	else
-+		da_handle_start_run_event(sched_waking_opid);
- }
- 
- static int enable_opid(void)
-diff --git a/kernel/trace/rv/monitors/opid/opid.h b/kernel/trace/rv/monitors/opid/opid.h
-index fb0aa4c..b8e9704 100644
---- a/kernel/trace/rv/monitors/opid/opid.h
-+++ b/kernel/trace/rv/monitors/opid/opid.h
-@@ -17,6 +17,7 @@ enum states_opid {
- enum events_opid {
- 	sched_need_resched_opid,
- 	sched_waking_opid,
-+	sched_waking_current_opid,
- 	event_max_opid,
- };
- 
-@@ -45,13 +46,14 @@ static const struct automaton_opid automaton_opid = {
- 	.event_names = {
- 		"sched_need_resched",
- 		"sched_waking",
-+		"sched_waking_current",
- 	},
- 	.env_names = {
- 		"irq_off",
- 		"preempt_off",
- 	},
- 	.function = {
--		{           any_opid,           any_opid },
-+		{           any_opid,           any_opid,           any_opid },
- 	},
- 	.initial_state = any_opid,
- 	.final_states = { 1 },
-diff --git a/kernel/trace/rv/monitors/opid/opid_kunit.c b/kernel/trace/rv/monitors/opid/opid_kunit.c
-index 3cb087a..dcaea97 100644
---- a/kernel/trace/rv/monitors/opid/opid_kunit.c
-+++ b/kernel/trace/rv/monitors/opid/opid_kunit.c
-@@ -21,6 +21,43 @@ static void rv_test_opid(struct kunit *test)
- 	RV_KUNIT_EXPECT_REACTION_HERE(test, ctx)
- 		rv_opid_ops.handle_sched_waking(NULL, NULL);
- 
-+	/* Wakeup of another task with only preemption disabled */
-+	RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
-+		scoped_guard(preempt)
-+			rv_opid_ops.handle_sched_waking(NULL, NULL);
-+	}
-+
-+	/* Preemption is only checked with CONFIG_PREEMPTION */
-+	if (IS_ENABLED(CONFIG_PREEMPTION)) {
-+		/* Wakeup of another task with only interrupts disabled */
-+		RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
-+			scoped_guard(irq)
-+				rv_opid_ops.handle_sched_waking(NULL, NULL);
-+		}
-+
-+		/* Wakeup of current with only interrupts disabled */
-+		RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
-+			scoped_guard(irq)
-+				rv_opid_ops.handle_sched_waking(NULL, current);
-+		}
-+
-+		/* Wakeup of current with preemption and interrupts enabled */
-+		RV_KUNIT_EXPECT_REACTION_HERE(test, ctx)
-+			rv_opid_ops.handle_sched_waking(NULL, current);
-+	}
-+
-+	/* Wakeup of current with only preemption disabled */
-+	scoped_guard(preempt)
-+		rv_opid_ops.handle_sched_waking(NULL, current);
-+	RV_KUNIT_EXPECT_NO_REACTION(test, ctx);
-+
-+	/* Wakeup of current with preemption and interrupts disabled */
-+	scoped_guard(preempt) {
-+		scoped_guard(irq)
-+			rv_opid_ops.handle_sched_waking(NULL, current);
-+	}
-+	RV_KUNIT_EXPECT_NO_REACTION(test, ctx);
-+
- 	/* Need resched with interrupts enabled */
- 	RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
- 		scoped_guard(preempt)
-diff --git a/tools/verification/models/sched/opid.dot b/tools/verification/models/sched/opid.dot
-index 511051f..35fbd6c 100644
---- a/tools/verification/models/sched/opid.dot
-+++ b/tools/verification/models/sched/opid.dot
-@@ -5,7 +5,7 @@ digraph state_automaton {
- 	{node [shape = doublecircle] "any"};
- 	"__init_any" -> "any";
- 	"any" [label = "any", color = green3];
--	"any" -> "any" [ label = "sched_need_resched;irq_off == 1\nsched_waking;irq_off == 1 && preempt_off == 1" ];
-+	"any" -> "any" [ label = "sched_need_resched;irq_off == 1\nsched_waking;irq_off == 1 && preempt_off == 1\nsched_waking_current;preempt_off == 1" ];
- 	{ rank = min ;
- 		"__init_any";
- 		"any";
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the access silently reads or
+writes another task's memory.
+
+== Fixes ==
+
+Patches 1-8 fix or prepare places that would access user memory without
+an mm, or that would otherwise trigger the new warning:
+
+ - Patch 1 makes xtensa and nios2 implement 8-byte __get_user() and
+   __put_user() with raw_copy_{from,to}_user(), so that the generic
+   kernel nofault accessors, which use them on kernel addresses, don't
+   hit the new check.
+
+ - Patch 2 fixes btrfs's io_uring encoded read completion, which copies
+   to the submitter's user memory even when io_uring runs it canceled
+   from a kworker, e.g. after the submitter exited. (The equivalent
+   scsi_bsg fix from v1 has been merged.)
+
+ - Patch 3 makes the sleepable BPF user copy helpers fail when
+   current->mm is NULL, e.g. for bpf_wq callbacks or lsm.s programs
+   running from kernel threads or exiting tasks.
+
+ - Patches 4 and 5 make stack_trace_save_user() (ftrace's
+   userstacktrace option) and get_perf_callchain() (bpf_get_task_stack()
+   on the current task) use is_user_task(), so that they don't unwind
+   the user stack of PID 1 before exec, usermode helpers before exec,
+   or tasks that have gone through exit_mm().
+
+ - Patches 6-8 make the users of the user nofault helpers that run in
+   whatever context they're attached to (BPF tracing helpers, probe
+   events, event filters, synthetic events and powerpc's BHRB decoding)
+   check for an mm themselves. A missing mm there isn't a kernel bug, so
+   these must not trigger the new warning. Patch 9 documents that
+   requirement in the nofault helpers; their other users run in process
+   context, where a missing mm would be a bug, and now get the warning.
+
+== The New WARN ==
+
+The rest of the series makes user accesses WARN_ON_ONCE() and refuse the
+access when current->mm is NULL:
+
+ - Patch 10 adds the check to access_ok(): the generic version, and the
+   arm64 and riscv ones. __access_ok() stays a plain range check, for
+   callers like copy_from_user_nofault() that handle a missing mm
+   themselves. This covers copy_{to,from}_user() where masked user
+   access isn't used, user_access_begin() and everything built on it,
+   and get_user(), put_user() and clear_user() on the architectures that
+   use access_ok() for them.
+
+ - Patch 11 adds the check to the callers of mask_user_address() and
+   masked_user_*_access_begin() (x86-64 and powerpc), which don't call
+   access_ok(). There are about a dozen of them.
+
+ - Patch 12 adds the check to the unchecked accessors,
+   __copy_{from,to}_user() and __copy_{from,to}_user_inatomic(), which
+   rely on an access_ok() done beforehand, possibly from a different
+   context. This is the path KVM's guest memory accessors took. I'm
+   preparing a separate series that removes these accessors, as Arnd
+   suggested, after which these checks can go away. I've uploaded a
+   draft here[3].
+
+With defconfig + KVM, patches 10-12 grow vmlinux by +11,702 B (+0.027%)
+on x86_64 and +65,428 B (+0.15%) on arm64. v1's last patch, which moved
+the warning out of line, is dropped: it would save ~25 KB of __bug_table
+on arm64 (but add ~4 KB of text, and ~3 KB overall on x86_64), at the
+cost of warning only once system-wide, and of fuzzers like syzkaller
+reporting every such bug as a warning in the same helper, instead of
+in its caller.
+
+What's still not covered: x86's get_user()/put_user(), which do their
+own range check in assembly, a few architecture-specific paths that call
+__access_ok() directly (e.g. on alpha and sparc32), and arch code that
+calls __get_user()/__put_user() without access_ok(), mostly trap
+handlers for user-mode faults. I haven't found any of those that can run
+without an mm.
+
+The check also cannot catch a valid mm that isn't the one the caller
+expects, e.g. when a file's release or ioctl handlers run in a
+different process than the one that created it. Code that keeps user
+addresses belonging to a specific mm still has to compare current->mm
+against that mm itself, as KVM now does[1].
+
+== Performance ==
+
+I measured the overhead of the new check with syscall microbenchmarks
+on a two-socket Haswell server (Xeon E5-2696 v3, PTI enabled). I
+compared v7.4-rc5 with and without this series. Each benchmark runs in
+a tight loop pinned to one CPU, 10 times. The numbers are the median
+kernel-mode cycles and instructions per operation, from
+perf stat -e cycles:k,instructions:k:
+
+                                  v7.4-rc5        + this series
+  benchmark                     cycles  insns    cycles    insns
+  getppid() (no user access)      1293    266     -0.9%       +0
+  read(/dev/zero, 1B)             1434    501     -1.0%       +5
+  read(/dev/zero, 64B)            1442    509     -1.4%       +5
+  pipe write + read, 8B           3165   1627     -1.2%       +8
+  fstat()                         1547    705     +1.7%       +3
+  uname()                         1439    484     +0.6%       +3
+  getrusage()                     1928   1283     -0.5%       +3
+  rt_sigaction()                  1348    492     +0.7%       +7
+  poll(), 64 fds                  6816   8000     +1.1%      +11
+  readv(/dev/zero), 16 x 8B       1913   1921     +1.7%     +100
+  signal delivery + sigreturn     7038   4329     -0.2%      +21
+  pipe ping-pong, 2 tasks/CPU    14634  12985     -0.2%      +19
+
+The check adds about 3-5 instructions per user access (loading
+current->mm, testing it and a branch that isn't taken), so the
+readv() case, which makes 16+ small user accesses, adds about 100. I
+couldn't measure any change in cycles: the deltas range from -1.4% to
++1.7%, with no consistent sign, and are within the run-to-run spread
+(0.3-5%). Wall time didn't change measurably either.
+
+For comparison, I also measured making the x86 lazy TLB mode eager,
+i.e. making enter_lazy_tlb() switch to init_mm, so that a task without
+an mm couldn't reach any user mapping at all. I tested it with and
+without an exception for the idle task, and counted system-wide so
+that work done in the idle task and in kernel threads is included:
+
+                                  v7.4-rc5        eager       eager,
+  benchmark                     cycles  insns                idle lazy
+  pipe ping-pong, 2 CPUs         28814  18794    +5.8%/+408   0.0%/+26
+  1us nanosleep() loop           13775   8616   +10.0%/+244   +3.5%/+51
+
+Each time a CPU goes idle and wakes up, the eager switch costs about
+200 instructions and 900-1400 cycles, even though with PTI the CR3
+write on kernel entry is already paid. Keeping the idle task lazy
+recovers almost all of that. Switching to and from a kworker costs a
+similar amount per switch, but that was too small to resolve with a
+schedule_on_each_cpu() benchmark (under 1% of the ~180k cycles per
+operation). Without PTI, the eager switch would cost relatively more.
+
+== Testing ==
+
+Build-tested on x86_64 (defconfig + KVM, defconfig without
+IA32_EMULATION, and allnoconfig), i386 (defconfig), arm64 (defconfig and
+allnoconfig), riscv (defconfig), powerpc (ppc64_defconfig with KVM HV),
+arm (multi_v7_defconfig), s390 (defconfig) and loongarch (defconfig).
+
+As in v1, I have a reproducer only for the bug that patch 3 fixes: a
+bpf_wq callback calling bpf_copy_from_user(), which triggers the new
+warning without the patch, and fails with -EFAULT with it. I ran it on
+v1; the code in patch 3 hasn't changed since. The other fixes are only
+build-tested. Let me know if you'd like to see reproducers for them.
+
+I've been fuzzing this version with syzkaller on x86_64 (syzbot's
+upstream KASAN config, nested VMX enabled) for about four days in
+total, before and after rebasing onto v7.4-rc5 (over 35 million
+programs). syzkaller hasn't triggered the new warning, i.e. it hasn't
+found any other path that accesses user memory without an mm, despite
+the check now being in access_ok().
+
+== Changes in v2 ==
+
+ - Move the check into access_ok(), the masked user access paths and the
+   unchecked accessors, instead of the generic copy helpers, which also
+   covers user_access_begin() without a separate check (Arnd).
+ - Instead of making the user nofault helpers fail quietly without an
+   mm, check for it in their callers that can run in any context (BPF,
+   tracing, powerpc BHRB decoding), and document the requirement, so
+   the remaining process-context users still warn (Arnd).
+ - Drop the scsi_bsg fix, which has been merged as
+   commit 2b2bb55990cf ("scsi: bsg: Don't copy sense data to user memory
+   when canceled").
+ - Add Jens's Reviewed-by to "btrfs: Don't copy encoded read data to
+   user memory when canceled".
+ - Add "xtensa, nios2: Don't use __copy_{from,to}_user() in
+   __{get,put}_user()" (reported by the BPF CI AI review[4]).
+ - Fix the examples in the changelog of "bpf: Fail sleepable user copy
+   helpers when current->mm is NULL" (BPF CI AI review).
+ - Fix the Fixes: tag of "stacktrace: Don't unwind the user stack
+   without an mm".
+ - Clarify the changelog of "perf/core: Don't unwind the user stack
+   without an mm" (Peter).
+ - Drop "uaccess: Move the NULL mm warning out of line", which mostly
+   saved __bug_table space on arm64, so that each offending call site
+   warns, and is reported, separately.
+ - Rebase onto v7.4-rc5.
+
+v1: https://lore.kernel.org/all/20261026215226.3713941-1-jthoughton@google.com/
+
+Please let me know what you think. Thank you!
+
+[1] https://lore.kernel.org/kvm/20261001202234.3794060-1-seanjc@google.com
+[2] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.fastmail.com/
+[3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
+[4] https://lore.kernel.org/lkml/b9959bd7711dee7a83a07b012b5967980d178c95eae90adeebebcb6040fc526f@mail.kernel.org/
+
+James Houghton (12):
+  xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+  btrfs: Don't copy encoded read data to user memory when canceled
+  bpf: Fail sleepable user copy helpers when current->mm is NULL
+  stacktrace: Don't unwind the user stack without an mm
+  perf/core: Don't unwind the user stack without an mm
+  bpf: Don't read user memory without an mm in tracing helpers
+  tracing: Don't read user memory without an mm
+  powerpc/perf: Don't read user memory without an mm in BHRB decoding
+  uaccess: Document that the user nofault helpers need an mm
+  uaccess: Refuse and warn in access_ok() when current->mm is NULL
+  uaccess: Refuse and warn on masked user accesses without an mm
+  uaccess: Refuse and warn on unchecked user accesses without an mm
+
+ arch/arm64/include/asm/uaccess.h   |  7 ++++++
+ arch/nios2/include/asm/uaccess.h   |  2 +-
+ arch/powerpc/include/asm/futex.h   |  4 ++++
+ arch/powerpc/lib/pmem.c            |  2 ++
+ arch/powerpc/perf/core-book3s.c    |  7 ++++++
+ arch/riscv/include/asm/uaccess.h   |  3 ++-
+ arch/x86/include/asm/uaccess_64.h  |  6 ++++++
+ arch/x86/lib/usercopy_64.c         |  2 ++
+ arch/xtensa/include/asm/uaccess.h  |  4 ++--
+ fs/btrfs/ioctl.c                   | 10 +++++++++
+ include/asm-generic/access_ok.h    | 10 ++++++++-
+ include/linux/uaccess.h            | 34 ++++++++++++++++++++++++------
+ include/linux/uaccess_mm.h         | 33 +++++++++++++++++++++++++++++
+ kernel/bpf/helpers.c               | 28 ++++++++++++++++++++----
+ kernel/events/callchain.c          | 12 +++++++----
+ kernel/stacktrace.c                |  8 +++++--
+ kernel/trace/bpf_trace.c           | 28 +++++++++++++++++++++---
+ kernel/trace/trace_events_filter.c |  8 +++++++
+ kernel/trace/trace_events_synth.c  | 15 ++++++++++---
+ kernel/trace/trace_probe_kernel.h  | 16 +++++++++++++-
+ lib/iov_iter.c                     |  3 +++
+ lib/strncpy_from_user.c            |  3 +++
+ lib/strnlen_user.c                 |  3 +++
+ mm/maccess.c                       | 16 ++++++++++++++
+ 24 files changed, 235 insertions(+), 29 deletions(-)
+ create mode 100644 include/linux/uaccess_mm.h
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.39.5 (Apple Git-154)
+2.56.1.911.g883d8bcb20-goog
 
