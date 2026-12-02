@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225914;
-	b=Ki5IXMavm7q5tsE3MmFrS++f65d39nkAJTrDPDc9jAG4r7sK8I6xOli56aPtuRP8JlZ+
-	 aQId5O/3KwCPHPGz2rxYPq8zbqquWDbwmSFuSbgC7iTQn+s+YhIbQz7sdVkH1hiZNKpG/
-	 5yY36zYrr2AU+dtQhkEOAqdctoZ29+jMOcELoRixdBtpcZoNCV77KROm9NVF3HoSlc9xO
-	 xmglBm39GfVbKmcV1d+/taoyE0yO0lV4TwQZYGJLAM8NCpA7naNXe57LdVcb/N/CJDi20
-	 SFjmuDl/Eo5LVGhxBlbPDe65P1LqExl1+1cB4kKExm0GeVHAu8UTe+y6RRaGKKwEchA==
+	t=1796225927;
+	b=cJM3brK8YFI4NetJHy0+an0zCTMnrlWqHpE07P11p9kCHQTwfQhzRv5zGlsjRYWjEhjE
+	 tTZYwydQVlffJ2bu1jd81E2Yac1h4y1S+vnal0rYlPIHJ8+bmx648sk2XL1tnC5+Ii02T
+	 K3D0un3RprrYqDLD9tnvjAiqdcVhQGf9OV51LQRqOJXesgyDX9G2ocqYmnid2zkDH3IWs
+	 3+aaDkNK9OCy5NifCDVZ+ISY9+iI4+FKCjFx7Qn7HusAFTeYasngRdO7H/Oml4870NiIc
+	 hcNlujM1zNYHg5q6xOj84jXv85wpaRc7tYaLWPtsW9XCpr60Wg1UFnZUheoFcz5NNhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225927;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=esUX2qovnrqem5zBuMjub+QkrfctfbO+pt12he6JBJo=;
-	b=Kxvayc7BnDUPnw7yTY4sb+/8x6a/5aeIiBZX87MZJg7NJw2t58u69nmmF+CCHoD9ffhd
-	 vZ9yxitjTAQ98iu57Zx4YA6RFfam26h0hnF/In9GHoSrltjfHHr65yNzu4qwT9ZAlwjfo
-	 heC/UxL7vnkcZFn7KTrTsYyr85lsvEu7y1aLBSI3SbHiCF/2bW73/Vvx1C1rjYj0jL4h4
-	 XfeiWvNSyDynWz74bt0HUfcv9b3DX6hWhKKjo1zKfNEZLkV3nKb5uWSd5P99Xhpb6lacF
-	 R1hWWoxscrALMt87eANeCV9FHQ5a/XZSmdu3vCHdEt+YCXuJezsXuGbVEeII+dLynmw==
+	bh=fostsS8RWajumsOqEfAt9k6wsMmtU9XAcCGcD7z4Dt0=;
+	b=pgrBbVFoq0sRzesSmhbUHaVZNAePSBNEZG0YnXTMradEWegnmmwb/THHcrKAybBLgkb9
+	 v10fNHM/rlTuKkFyfGMagJZndw5BC0kY/3YQopI9KN2HZGr2eGQKjxUSd13W5wlvCbgX+
+	 3W1mnGfyVUUk4JdVhN4D9tRTY0zF0DuQOFdDxhc/rTuXepunzSG0YsZ8aRkIJH8mDoR5Q
+	 VlHMBOPNEB1g155EuBqZWHHAJFdf4O7kW/WrYSZ0e2g0v57avo9QoRr3uXL6zCX1A/143
+	 FI5uUhkzNG2Bgo2XqKmXv2ecKxLB97yTMz/Kfvka/uxzTuLCTUD2Hiz3TOSqQYDx3eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rsbjJerw;
-	arc=none smtp.remote-ip=91.218.175.192
-Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46;
+	arc=none smtp.remote-ip=95.215.58.40
+Received: from mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FFBF606A329
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FFBF606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0A4606A683
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0A4606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rsbjJerw
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZrrEC7Ihig+uRALHBA1L8I+NeT8LWSw1a3n9Lyv0K6M=;
+DKIM-Signature: a=rsa-sha256; bh=Rixp4i8VGXrqRuN6maU4Px5ONTi0DXwMur0osUJeAbE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796225912; v=1; x=1796830712;
- b=rsbjJerwao3d/Bsv7E6F0Ur60JNDk4yLF7zehOECmuV42gRfLyUVk+T9Q5xW0mvqHmk0ETww
- NhWOd9/KE/FdDRD2FIlcsTu9C4/CTh5QG+fyyiF3NdHmyMdKuUSIkjZVJc06G/wVNtNb70AMt9s
- xuAC89Cz61O7VafNZjVqQDqY=
+ t=1796225925; v=1; x=1796830725;
+ b=Dc+1ey46nIOh9cugxsksAWb519o+6B9xQmGA2lrRIuS/l8XX51PhAMWrQuW/8/fBuVnjTYR9
+ 4aul48nc+lDNWZqSFXFwZQNdhYDbNmJtbZ/tx84WVtjDlnES1Z2GEmyL1Y3NO3aHoJMnfN5zV1e
+ dYk53P3Am9RFRha9kmDN979I=
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dddfbdf704c04d8c;
-	Wed, 02 Dec 2026 15:38:31 +0000
-X-Mizu-Trace-ID: dddfbdf704c04d8c
+Received: by smtp.migadu.com with ESMTPS id f4ad8306cf21f47e;
+	Wed, 02 Dec 2026 15:38:44 +0000
+X-Mizu-Trace-ID: f4ad8306cf21f47e
 X-Migadu-Flow: FLOW_OUT
 From: Leon Hwang <leon.hwang@linux.dev>
 To: bpf@vger.kernel.org
@@ -81,9 +81,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 3/4] bpf: Add log support for uprobe_multi link_create
-Date: Wed,  2 Dec 2026 23:37:38 +0800
-Message-ID: <20261202153739.57959-4-leon.hwang@linux.dev>
+Subject: [PATCH bpf-next 4/4] selftests/bpf: Test perf event and multi-probe link creation logs
+Date: Wed,  2 Dec 2026 23:37:39 +0800
+Message-ID: <20261202153739.57959-5-leon.hwang@linux.dev>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261202153739.57959-1-leon.hwang@linux.dev>
 References: <20261202153739.57959-1-leon.hwang@linux.dev>
@@ -98,248 +98,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF_LINK_CREATE returns -EFAULT when it cannot read an offset, reference
-counter offset, or cookie. Userspace cannot tell which array or entry
-caused the failure from errno alone.
+Check the link creation log for a perf event program with an invalid
+target fd and a tracepoint program targeting a software perf event.
 
-Pass the link_create log through the uprobe multi and session attach
-path. Report invalid target path arguments and identify the failing
-entry when reading probe attributes or registering a uprobe.
+Exercise kprobe multi attachment without symbols or addresses and
+uprobe multi attachment without a path. Check the errno, diagnostic
+text and reported log size for each failure.
 
 Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
 ---
- include/linux/trace_events.h |  6 ++-
- kernel/bpf/syscall.c         |  2 +-
- kernel/trace/bpf_trace.c     | 77 ++++++++++++++++++++++++++++--------
- 3 files changed, 66 insertions(+), 19 deletions(-)
+ .../selftests/bpf/prog_tests/link_log.c       | 46 ++++++++++++++++---
+ 1 file changed, 39 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index e855ca8a10f1..6e46a2a75e4c 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -798,7 +798,8 @@ int bpf_get_perf_event_info(const struct perf_event *event, u32 *prog_id,
- 			    unsigned long *missed);
- int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 				 struct bpf_verifier_log *log);
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog);
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log);
- int bpf_tracing_multi_attach(struct bpf_prog *prog, const union bpf_attr *attr,
- 			     struct bpf_verifier_log *log);
- #else
-@@ -856,7 +857,8 @@ bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 	return -EOPNOTSUPP;
- }
- static inline int
--bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+			     struct bpf_verifier_log *log)
- {
- 	return -EOPNOTSUPP;
- }
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 25f4a0c9c9c1..152044e5fb62 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -6045,7 +6045,7 @@ static int link_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_a
- 			ret = bpf_kprobe_multi_link_attach(attr, prog, log);
- 		else if (attr->link_create.attach_type == BPF_TRACE_UPROBE_MULTI ||
- 			 attr->link_create.attach_type == BPF_TRACE_UPROBE_SESSION)
--			ret = bpf_uprobe_multi_link_attach(attr, prog);
-+			ret = bpf_uprobe_multi_link_attach(attr, prog, log);
- 		break;
- 	default:
- 		bpf_log(log, "Invalid prog type.\n");
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 9ab7ceaed014..79e85c940f55 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3282,23 +3282,30 @@ static u64 bpf_uprobe_multi_cookie(struct bpf_run_ctx *ctx)
- 	return run_ctx->uprobe->cookie;
- }
+diff --git a/tools/testing/selftests/bpf/prog_tests/link_log.c b/tools/testing/selftests/bpf/prog_tests/link_log.c
+index 8a05d6c48d9b..73a5e876ea2b 100644
+--- a/tools/testing/selftests/bpf/prog_tests/link_log.c
++++ b/tools/testing/selftests/bpf/prog_tests/link_log.c
+@@ -21,6 +21,15 @@ static const struct link_log_case {
+ 	  { .iter.len = sizeof(union bpf_iter_link_info) }, -EINVAL, "iter_info_len" },
+ 	{ "cgroup", BPF_PROG_TYPE_CGROUP_SKB, BPF_CGROUP_INET_EGRESS, NULL,
+ 	  { .cgroup.expected_revision = 2 }, -ESTALE, "revision" },
++	{ "perf_event", BPF_PROG_TYPE_PERF_EVENT, BPF_PERF_EVENT, NULL,
++	  {}, -EBADF, "Invalid target_fd" },
++	{ "tracepoint", BPF_PROG_TYPE_TRACEPOINT, BPF_PERF_EVENT, NULL,
++	  {}, -EINVAL, "Prog type must be BPF_PROG_TYPE_PERF_EVENT" },
++	{ "kprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_KPROBE_MULTI, NULL,
++	  { .kprobe_multi.cnt = 1 }, -EINVAL, "Exactly one of kprobe_multi.addrs" },
++	{ "uprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_UPROBE_MULTI, NULL,
++	  { .uprobe_multi = { .cnt = 1, .offsets = (const unsigned long[]){ 0 } } },
++	  -EINVAL, "uprobe_multi.path must be set" },
+ };
  
--static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *path)
-+static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *path,
-+				     struct bpf_verifier_log *log)
- {
- 	void __user *upath = u64_to_user_ptr(attr->link_create.uprobe_multi.path);
- 	u32 path_fd = attr->link_create.uprobe_multi.path_fd;
- 	u32 flags = attr->link_create.uprobe_multi.flags;
-+	int ret;
+ static void run_test(const struct link_log_case *test)
+@@ -30,7 +39,8 @@ static void run_test(const struct link_log_case *test)
+ 		BPF_EXIT_INSN(),
+ 	};
+ 	struct bpf_link_create_opts opts = test->opts;
+-	int prog_fd, fd, btf_id, cg = -1;
++	int prog_fd, fd, btf_id, target_fd;
++	bool close_target_fd = false;
+ 	LIBBPF_OPTS(bpf_prog_load_opts, load_opts,
+ 		    .expected_attach_type = test->attach_type,
+ 	);
+@@ -53,15 +63,37 @@ static void run_test(const struct link_log_case *test)
+ 	if (!ASSERT_OK_FD(prog_fd, "bpf_prog_load"))
+ 		return;
  
- 	if (flags & BPF_F_UPROBE_MULTI_PATH_FD) {
- 		/*
- 		 * When BPF_F_UPROBE_MULTI_PATH_FD is set, the executable is
- 		 * identified by path_fd, upath must be NULL.
- 		 */
--		if (upath)
-+		if (upath) {
-+			bpf_log(log,
-+				"uprobe_multi.path must not be set when BPF_F_UPROBE_MULTI_PATH_FD is set.\n");
- 			return -EINVAL;
-+		}
- 
- 		CLASS(fd, f)(path_fd);
--		if (fd_empty(f))
-+		if (fd_empty(f)) {
-+			bpf_log(log, "Invalid uprobe_multi.path_fd.\n");
- 			return -EBADF;
-+		}
- 		*path = fd_file(f)->f_path;
- 		path_get(path);
- 		return 0;
-@@ -3308,13 +3315,23 @@ static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *pa
- 	 * When BPF_F_UPROBE_MULTI_PATH_FD is not set, the path is resolved
- 	 * relative to the cwd (AT_FDCWD) or absolute using the upath string.
- 	 */
--	if (!upath || path_fd)
-+	if (!upath) {
-+		bpf_log(log, "uprobe_multi.path must be set.\n");
- 		return -EINVAL;
+-	if (test->type == BPF_PROG_TYPE_CGROUP_SKB) {
+-		cg = test__join_cgroup("/link_log");
+-		if (!ASSERT_OK_FD(cg, "join_cgroup"))
++	switch (test->type) {
++	case BPF_PROG_TYPE_CGROUP_SKB:
++		target_fd = test__join_cgroup("/link_log");
++		if (!ASSERT_OK_FD(target_fd, "join_cgroup"))
+ 			goto out;
++		close_target_fd = true;
++		break;
++	case BPF_PROG_TYPE_TRACEPOINT: {
++		struct perf_event_attr attr = {
++			.type = PERF_TYPE_SOFTWARE,
++			.config = PERF_COUNT_SW_DUMMY,
++			.size = sizeof(attr),
++		};
++
++		target_fd = syscall(__NR_perf_event_open, &attr, 0, -1, -1, PERF_FLAG_FD_CLOEXEC);
++		if (!ASSERT_OK_FD(target_fd, "perf_event_open"))
++			goto out;
++		close_target_fd = true;
++		break;
 +	}
-+	if (path_fd) {
-+		bpf_log(log, "uprobe_multi.path_fd must not be set.\n");
-+		return -EINVAL;
-+	}
- 
--	return user_path_at(AT_FDCWD, upath, LOOKUP_FOLLOW, path);
-+	ret = user_path_at(AT_FDCWD, upath, LOOKUP_FOLLOW, path);
-+	if (ret)
-+		bpf_log(log, "Lookup path failed.\n");
-+	return ret;
- }
- 
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log)
- {
- 	struct bpf_uprobe_multi_link *link = NULL;
- 	unsigned long __user *uref_ctr_offsets;
-@@ -3329,19 +3346,26 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	pid_t pid;
- 	int err;
- 
--	/* no support for 32bit archs yet */
--	if (sizeof(u64) != sizeof(void *))
-+	if (sizeof(u64) != sizeof(void *)) {
-+		bpf_log(log, "No support for 32bit archs yet.\n");
- 		return -EOPNOTSUPP;
-+	}
- 
--	if (attr->link_create.flags)
-+	if (attr->link_create.flags) {
-+		bpf_log(log, "flags must be zero.\n");
- 		return -EINVAL;
-+	}
- 
--	if (!is_uprobe_multi(prog))
-+	if (!is_uprobe_multi(prog)) {
-+		bpf_log(log, "expected_attach_type must be uprobe_multi or uprobe_session.\n");
- 		return -EINVAL;
-+	}
- 
- 	flags = attr->link_create.uprobe_multi.flags;
--	if (flags & ~(BPF_F_UPROBE_MULTI_RETURN | BPF_F_UPROBE_MULTI_PATH_FD))
-+	if (flags & ~(BPF_F_UPROBE_MULTI_RETURN | BPF_F_UPROBE_MULTI_PATH_FD)) {
-+		bpf_log(log, "Invalid uprobe_multi.flags.\n");
- 		return -EINVAL;
-+	}
- 
- 	/*
- 	 * offsets and cnt are mandatory,
-@@ -3353,8 +3377,11 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 
- 	if (!uoffsets || !cnt || pid < 0)
- 		return -EINVAL;
--	if (cnt > MAX_UPROBE_MULTI_CNT)
-+	if (cnt > MAX_UPROBE_MULTI_CNT) {
-+		bpf_log(log, "uprobe_multi.cnt %u is larger than limit %u.\n",
-+			cnt, MAX_UPROBE_MULTI_CNT);
- 		return -E2BIG;
-+	}
- 
- 	uref_ctr_offsets = u64_to_user_ptr(attr->link_create.uprobe_multi.ref_ctr_offsets);
- 	ucookies = u64_to_user_ptr(attr->link_create.uprobe_multi.cookies);
-@@ -3365,15 +3392,25 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	 * fails before anything is looked up or allocated.
- 	 */
- 	size = sizeof(*uoffsets) * cnt;
--	if (!access_ok(uoffsets, size) || !access_ok(uref_ctr_offsets, size) ||
--	    !access_ok(ucookies, size))
-+	if (!access_ok(uoffsets, size)) {
-+		bpf_log(log, "offsets access check failed.\n");
- 		return -EFAULT;
-+	}
-+	if (!access_ok(uref_ctr_offsets, size)) {
-+		bpf_log(log, "ref_ctr_offsets access check failed.\n");
-+		return -EFAULT;
-+	}
-+	if (!access_ok(ucookies, size)) {
-+		bpf_log(log, "cookies access check failed.\n");
-+		return -EFAULT;
-+	}
- 
--	err = bpf_uprobe_multi_get_path(attr, &path);
-+	err = bpf_uprobe_multi_get_path(attr, &path, log);
- 	if (err)
- 		return err;
- 
- 	if (!d_is_reg(path.dentry)) {
-+		bpf_log(log, "Invalid path.\n");
- 		err = -EBADF;
- 		goto error_path_put;
++	case BPF_PROG_TYPE_PERF_EVENT:
++		target_fd = -1;
++		break;
++	default:
++		target_fd = 0;
++		break;
  	}
-@@ -3383,6 +3420,7 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 		task = get_pid_task(find_vpid(pid), PIDTYPE_TGID);
- 		rcu_read_unlock();
- 		if (!task) {
-+			bpf_log(log, "Invalid uprobe_multi.pid.\n");
- 			err = -ESRCH;
- 			goto error_path_put;
- 		}
-@@ -3398,18 +3436,22 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
  
- 	for (i = 0; i < cnt; i++) {
- 		if (get_user(uprobes[i].offset, uoffsets + i)) {
-+			bpf_log(log, "Read offsets[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
- 		if (uprobes[i].offset < 0) {
-+			bpf_log(log, "offsets[%u] must not be negative.\n", i);
- 			err = -EINVAL;
- 			goto error_free;
- 		}
- 		if (uref_ctr_offsets && get_user(uprobes[i].ref_ctr_offset, uref_ctr_offsets + i)) {
-+			bpf_log(log, "Read ref_ctr_offsets[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
- 		if (ucookies && get_user(uprobes[i].cookie, ucookies + i)) {
-+			bpf_log(log, "Read cookies[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
-@@ -3441,6 +3483,7 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 						    uprobes[i].ref_ctr_offset,
- 						    &uprobes[i].consumer);
- 		if (IS_ERR(uprobes[i].uprobe)) {
-+			bpf_log(log, "Register uprobes[%u] failed.\n", i);
- 			err = PTR_ERR(uprobes[i].uprobe);
- 			link->cnt = i;
- 			goto error_unregister;
-@@ -3466,8 +3509,10 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	return err;
+ 	opts.sz = sizeof(opts);
+ 	opts.log_opts = &log_opts;
+-	fd = bpf_link_create(prog_fd, cg < 0 ? 0 : cg, test->attach_type, &opts);
++	fd = bpf_link_create(prog_fd, target_fd, test->attach_type, &opts);
+ 	if (fd >= 0)
+ 		close(fd);
+ 
+@@ -69,8 +101,8 @@ static void run_test(const struct link_log_case *test)
+ 	ASSERT_HAS_SUBSTR(buf, test->msg, "log");
+ 	ASSERT_EQ(log_opts.true_size, strlen(buf) + 1, "true_size");
+ 
+-	if (cg >= 0)
+-		close(cg);
++	if (close_target_fd)
++		close(target_fd);
+ out:
+ 	close(prog_fd);
  }
- #else /* !CONFIG_UPROBES */
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log)
- {
-+	bpf_log(log, "This kernel does not support uprobes.\n");
- 	return -EOPNOTSUPP;
- }
- static u64 bpf_uprobe_multi_cookie(struct bpf_run_ctx *ctx)
 -- 
 2.55.0
 
