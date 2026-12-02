@@ -1,63 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214957;
-	b=TBfHs08MWPibXD88WHbNiawLT61t6yDL5VqonTyh46JoflUc7lHt/pAS4Rw5rI3cQVWH
-	 Gn4HaytBNnGm968TMVP30OrwVrS3MyCahKLKjXjs1xzNMZ1jPzdw4DUxliTVwhqWEKLJg
-	 3Zzy/Fdlvy1BFx6bc2+c6ZN6Dv4CxWz1i+jFNtJ46xYtOk7YPSzKotPuF0npGVnQG/gnS
-	 3lOdCOHtB8kpswr3ExozTD4xMfWTN8p0yOKgUBSh8mI5nXv4klo+qNUBGIuxQ+vimNgJh
-	 7ToUbwMMseQYKTOvlKWjASr2MIaY8WbB2gnxrswYNsx0HqWtGiGxEsl6Ix+sC4li2rA==
+	t=1796214961;
+	b=r+HmmhfCmfGljbJL+RjA4HHBqM1PfHpz14Cz84PoiWCC2dqV/hpwdUa4QLTvwcKZv3fm
+	 o8m118dlCth57B+G5cbwWsDkqjRVZIHP80oKqMNDA/2iTqo5quLaMUCQS+7t6bGVdSWJb
+	 0GqWkF2g1dTyXp8UQmnzWj7Q40kC6TRrcomVET/Gy3eIP9Tp+MtghL90w+9kW9dokUI0G
+	 ixKvJ+Dpkhr/gkKMVn+i6cKZXcso/tM3G2t5ckO1uBUuvaso4whh+5k7t4b8w0g9aRlxW
+	 YLKwio1ImeuOzGgMGW5ECEjzm1fHFul72HmiLPzuxOsL3XkGBZN1VnxAkrYdpNmiYcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214957;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iSjc4yyMMD6RE+2Bq+wAq2A0IDIYSiBH7hxgIbQhGeo=;
-	b=WHZ6aeekGjvCrVHBDHbDi+uIngRx6AHbqMBC81v3AxiBpr3vdvKtzvyc8tQ2WAkUWRVl
-	 b1mUEeEn6dT6BG4TawuyfaPLzanwMXsjfsLxlIjSlytJZVGhlvyOfvI+lQkc6dAgZL62G
-	 1R/uCFT57Kn7y2O4qJSUC7y2XHbfGaO0eNGXINcj2yWIZ5/zTNy/EkhEebCp19Y/cDWAd
-	 9hWORZpTIgzkosE5fgfofoBHSxC5sJ0981pJFsYNcAeOA4S1OQdv08ZOFrxAJ3bKsxRYB
-	 IDPsLN/rPKp06QMXr8vARfV3/x0mKxHHGfwpaPeFpvE7gqMjzoXzqbW5lfbMicPBkog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214961;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
+	b=gAufrgeq8KF406rBrCO9HzCz6M/P3GaoyJhQXujOIdgY2+bh0rkh1PUbt1quu5nwkWx5
+	 g+AJ9lBgab2IftcgxNGXzwip/E1UAq4qtRsDpKbzGoF9aK3N671qHViXKZhRDyNCpQBib
+	 v77R+YJuh138qtWkV0/RWMtaasWzs5QIH9v+E95/y/3A2RCXndHrRAt0parHFj/r1w2Xv
+	 0n5KIBKT6rcBquI0zqQiWZ82rBKGf5fnWSirNqrvnRK41g3jfitPhlbMbDCnHAu/nu8fD
+	 xz1aqnaom8cjoh+1pmRpx4tKIZQ+C/2tEawM9BgvXof7GHNOMr2x5jCZ0srtwscyIHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmnANDlc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JD5PJfZ9;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B209606A31A;
-	Wed,  2 Dec 2026 12:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7321D606A335
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7321D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmnANDlc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673F21F000C1;
-	Wed,  2 Dec 2026 12:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214957;
-	bh=iSjc4yyMMD6RE+2Bq+wAq2A0IDIYSiBH7hxgIbQhGeo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VmnANDlceJDwlVOiOkHYDmYYEF6+oInrzSNd2/patmcglP4A+Reo9yJJMRFCBzqlj
-	 lMu7E4bKtM1suw/fpLoIGlcj9BkPt6XaOwCFKbDiBkuus8Nk9Cg3bBmGW8qn8DjpMS
-	 XmurrZAykCpixGt6LGyv+GrdsDJCzoBQmq2zTb5ekVMuVTP1Nz8huRHmqirIeLIDBJ
-	 /uFqGG0V7aN/YI7fatHRhA4/5Z57rW1CAfUc0DOJMS+NMHRUZ/jZNjDCqcGeIuiLBg
-	 UzC9YufqYAX9Gqn7Viks+b9+OqZmWN2ibKu9p6Tw6GvpqBwGpfVMgECPAXMpJz4uqV
-	 qGnika+hH/eiA==
-From: Jiri Olsa <jolsa@kernel.org>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>,
-	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 31/31] selftests/bpf: Add kprobe multi inline link info test
-Date: Wed,  2 Dec 2026 13:30:35 +0100
-Message-ID: <20261202123035.10335-32-jolsa@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JD5PJfZ9
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso131880545e9.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:36:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796214959; x=1796819759; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
+        b=JD5PJfZ9KsZi0Sbl3P3u2HvkEz8/6YPoVS84ohEJYRuNbBWkqIanJizfQBW/Xlegxr
+         y5cPXD5DTL2/bGCu7mRyOTw6ukIuET0UCoV//AeSchcpOdTj/TpQYMDGkmGsQcwyxfoC
+         9MfKm9MeMXzE8gexvaXXgxW65aUTNXJoBSrJqqyP/0nEjY0i7/eU9FRTH2PMwZ9bzOiB
+         Pl5l4iROhoKtbU139HWoGpaXvRmOq2lMNeKPk/rhO7+uofHYoyMNo+bt4Ll40T5nSwsW
+         hHPV8rzupYmR58dU9mNB13cFuVBbv3IzDZsnr65dP63wqMPUDfcYqj6O+LcWUZ+KgjQ3
+         pyGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796214959; x=1796819759;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
+        b=ieenQv8o9nFnzUz/FJQ9IGIQeiVAbjyF7BJ2AaIV8/HS/7jUC9JcB1hqcTznrqSHo4
+         Nfv1Ioo86srzwrrQUfzme9eB2j8BJ+syHOUOGZQEtGVLmqWYZohLkMGsHiBgGmyu/SB4
+         8YGMxSW6bgR80NNyIGuUm45dh2JTbJHQSxBoU3vWNitQhRCIBXmk+iQmTlQbTWvo7M9V
+         d4WLrpI+Tg86m1A8bzxrY8s7j/1GADuhPBwi6rZ03d5cTwdf49qbcsvpNrccOMTNRybQ
+         KLBA86up1S4Z2A26B2WZcMeiGwvBBeqFEiEmlq1wYYMgIZiNtn9KeLL+Ts+D/NurKqwB
+         l+0w==
+X-Forwarded-Encrypted: i=1; AL+hErEdZIS8tTJ+jv1zrd+78sYdMoBzVvNx9UMlS5belvC4DfZx9qDDujJiPeNkSvtNwYZuJktjhcfez1KNEVo0SWhmoXY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZS9W4MRbm1BCrxCqMmX5s1KBRYjdmFmVmKmgQMGBnXvam54hj
+	Ffmh61lZkKJrRTJDmZ4/Bjvhb9PWlGKN3H/cAonbPGauDncHL5ZjGAIP
+X-Gm-Gg: AZFdTZcxwsCB+K/DnMsnvHFKB2yMWLCbWeJ7t6SlVbSPcsea6fWvqo0Bo/Xrp9tCSRN
+	WA2qCicUGItaxBqofLK3cQiWqvX+ZaOk7X2BvuDibWJnKQAFonWyoV8GMorlSgzD9S1ckNJ4T0Z
+	Dj7w1pO+i2CPiLZ25LGsnCMVc2m7LghnXjL9N3uZOCjl3Ol38JZcAsWkpKwGgUER6gDZ8D0Nkur
+	mR0i+OCVcG7rwM6ETGI4isI6MCGXQlXqhbXn8EGATbUnaab+zFGHj1W+es/zubaipTkgbCGKcG6
+	oaLj7jTbVN03SK+ZVRBN1r+rtwLljbxeWnA2qt7OkwztFC+BeedEuZOzi3G8oWpjIvw1Ul+/lfG
+	x79SFSvKm5gvUn//fELRYvz9VOQctiubV85w6EyTYc6N+zjX7zD+/BvtTHYBnnn911c925AbYME
+	pq+RU/rnIDpflz83xTNlG8eY9EacqZnoMjQZz+oNMM35OYQPM4wRJM0OWCG2SnK88e66dsDfthw
+	Xn+sQ+e0XyxzmHmx3+Dg17JM0/f7dyqEljsJUXXliAzIv9oYDB6InJBek4LsdrCpJTG5G1hvhoM
+	NJB7d0TdBMHNirmMYmePZTk2hQKoPv8x7edU9TV6EjCy784eIX4fe3A9HuQgrNZx
+X-Received: by 2002:a05:600d:6512:20b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bbbe79013bmr188265085e9.29.1796214958765;
+        Wed, 02 Dec 2026 04:35:58 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm1023496995e9.12.2026.12.02.04.35.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:35:58 -0800 (PST)
+Date: Wed, 2 Dec 2026 12:35:52 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
+ Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
+ Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
+ <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user
+ accesses without an mm
+Message-ID: <20261202123552.32c99eef@pumpkin>
+In-Reply-To: <20261202023920.595207-12-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-12-jthoughton@google.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -67,291 +124,207 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Adding fill_link_info tests for kprobe multi link with inlined
-instances attached:
+On Wed,  2 Dec 2026 02:39:18 +0000
+James Houghton <jthoughton@google.com> wrote:
 
-  - kprobe_multi_inline_link_info checks the addresses, cookies and
-    BTF ids of the inlined instances and the number of attached and
-    skipped instances
-  - kprobe_multi_inline_invalid_ubuff checks the errors returned for
-    wrong setup of the inline link info fields
+> With masked user access (x86-64 and powerpc), mask_user_address() and
+> masked_user_*_access_begin() take the place of access_ok(), so the
+> NULL current->mm check that the previous patch added to access_ok()
+> doesn't cover these paths.
 
-Signed-off-by: Jiri Olsa <jolsa@kernel.org>
----
- .../selftests/bpf/prog_tests/fill_link_info.c | 251 ++++++++++++++++++
- 1 file changed, 251 insertions(+)
+Ugg...
+This adds a conditional branch to hot code paths that are pretty much
+carefully arranged to not contain one.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/fill_link_info.c b/tools/testing/selftests/bpf/prog_tests/fill_link_info.c
-index 0918321c8e63..e4ad210b40b8 100644
---- a/tools/testing/selftests/bpf/prog_tests/fill_link_info.c
-+++ b/tools/testing/selftests/bpf/prog_tests/fill_link_info.c
-@@ -413,6 +413,253 @@ static void test_kprobe_multi_fill_link_info(struct test_fill_link_info *skel,
- 	bpf_link__destroy(link);
- }
- 
-+/*
-+ * The first function is attached on its entry, the rest through inlined
-+ * instances: outer is inlined in one caller, inner in two and partial has
-+ * one instance that is attached and one that can't be attached and is
-+ * skipped.
-+ */
-+static const char *kmulti_inline_syms[] = {
-+	"bpf_fentry_test1",
-+	"bpf_kprobe_multi_inline_outer",
-+	"bpf_kprobe_multi_inline_inner",
-+	"bpf_kprobe_multi_inline_partial",
-+};
-+static __u64 kmulti_inline_cookies[] = { 1, 2, 3, 4 };
-+static int kmulti_inline_cnts[] = { 0, 1, 2, 1 };
-+#define KMULTI_INLINE_CNT 4
-+
-+/*
-+ * Check the inline.text LOCSEC of @btf has inlined instance of function
-+ * with BTF id @id on address @addr.
-+ */
-+static bool kmulti_inline_has_loc(const struct btf *btf, __u32 id, __u64 addr)
-+{
-+	/* LOCSEC offsets are relative to the .text section base. */
-+	__u64 base = ksym_get_addr("_stext");
-+	const struct btf_type *t;
-+	struct btf_loc *loc;
-+	int i, n, locsec;
-+
-+	locsec = btf__find_by_name_kind(btf, "inline.text", BTF_KIND_LOCSEC);
-+	if (!ASSERT_GT(locsec, 0, "inline_locsec"))
-+		return false;
-+
-+	t = btf__type_by_id(btf, locsec);
-+	n = btf_vlen(t);
-+	for (i = 0, loc = btf_locsec_locs(t); i < n; i++, loc++) {
-+		if (loc->func == id && base + loc->offset == addr)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static int verify_kmulti_inline_link_info(int fd, const struct btf *btf)
-+{
-+	__u64 inline_addrs[KMULTI_INLINE_CNT], inline_cookies[KMULTI_INLINE_CNT];
-+	int cnts[ARRAY_SIZE(kmulti_inline_syms)] = {}, i, j, err;
-+	__u32 inline_ids[KMULTI_INLINE_CNT];
-+	const struct btf_type *t;
-+	struct bpf_link_info info;
-+	__u32 len = sizeof(info);
-+	__u64 addr = 0, cookie = 0;
-+	struct ksym *ksym;
-+	const char *name;
-+
-+	memset(&info, 0, sizeof(info));
-+
-+again:
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	if (!ASSERT_OK(err, "get_link_info"))
-+		return -1;
-+
-+	if (!ASSERT_EQ(info.type, BPF_LINK_TYPE_KPROBE_MULTI, "kmulti_type"))
-+		return -1;
-+
-+	ASSERT_EQ(info.kprobe_multi.flags, BPF_F_KPROBE_MULTI_INLINE, "kmulti_flags");
-+
-+	/* Function with entry probe is not counted in inlined instances. */
-+	if (!ASSERT_EQ(info.kprobe_multi.count, 1, "func_cnt") ||
-+	    !ASSERT_EQ(info.kprobe_multi.inline_count, KMULTI_INLINE_CNT, "inline_cnt"))
-+		return -1;
-+
-+	/* Instances that could not be attached are counted as skipped. */
-+	ASSERT_EQ(info.kprobe_multi.inline_skipped, 1, "inline_skipped");
-+
-+	if (!info.kprobe_multi.addrs) {
-+		info.kprobe_multi.addrs = ptr_to_u64(&addr);
-+		info.kprobe_multi.cookies = ptr_to_u64(&cookie);
-+		info.kprobe_multi.inline_addrs = ptr_to_u64(inline_addrs);
-+		info.kprobe_multi.inline_cookies = ptr_to_u64(inline_cookies);
-+		info.kprobe_multi.inline_ids = ptr_to_u64(inline_ids);
-+		goto again;
-+	}
-+
-+	ASSERT_EQ(addr, ksym_get_addr(kmulti_inline_syms[0]), "kmulti_addr");
-+	ASSERT_EQ(cookie, kmulti_inline_cookies[0], "kmulti_cookie");
-+
-+	for (i = 0; i < KMULTI_INLINE_CNT; i++) {
-+		/* The id is BTF id of the inlined function .. */
-+		t = btf__type_by_id(btf, inline_ids[i]);
-+		if (!ASSERT_OK_PTR(t, "inline_id"))
-+			continue;
-+		name = btf__name_by_offset(btf, t->name_off);
-+
-+		/* .. the instance has cookie of that function .. */
-+		for (j = 0; j < ARRAY_SIZE(kmulti_inline_syms); j++) {
-+			if (!strcmp(name, kmulti_inline_syms[j]))
-+				break;
-+		}
-+		if (!ASSERT_LT(j, ARRAY_SIZE(kmulti_inline_syms), "inline_func"))
-+			continue;
-+		ASSERT_EQ(inline_cookies[i], kmulti_inline_cookies[j], "inline_cookie");
-+		cnts[j]++;
-+
-+		/* .. and its address is the one from inline BTF, inside the caller. */
-+		ASSERT_TRUE(kmulti_inline_has_loc(btf, inline_ids[i], inline_addrs[i]),
-+			    "inline_addr");
-+		ksym = ksym_search(inline_addrs[i]);
-+		if (!ASSERT_OK_PTR(ksym, "ksym_search"))
-+			continue;
-+		ASSERT_OK(strncmp(ksym->name, "bpf_kprobe_multi_inline_test", 28), "inline_caller");
-+	}
-+
-+	for (j = 0; j < ARRAY_SIZE(kmulti_inline_syms); j++)
-+		ASSERT_EQ(cnts[j], kmulti_inline_cnts[j], "inline_func_cnt");
-+	return 0;
-+}
-+
-+static void verify_kmulti_inline_invalid_user_buffer(int fd)
-+{
-+	__u64 addrs[KMULTI_INLINE_CNT + 1], cookies[KMULTI_INLINE_CNT];
-+	__u32 ids[KMULTI_INLINE_CNT];
-+	struct bpf_link_info info;
-+	__u32 len = sizeof(info);
-+	int err, i;
-+
-+	/* Wrong info setup (inline_addrs == NULL and inline_count != 0) -> EINVAL */
-+	memset(&info, 0, sizeof(info));
-+	info.kprobe_multi.inline_count = KMULTI_INLINE_CNT;
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -EINVAL, "no_addr");
-+
-+	/* Wrong info setup (inline_addrs != NULL and inline_count == 0) -> EINVAL */
-+	memset(&info, 0, sizeof(info));
-+	info.kprobe_multi.inline_addrs = ptr_to_u64(addrs);
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -EINVAL, "no_cnt");
-+
-+	/* Wrong info setup (inline_cookies != NULL and inline_count == 0) -> EINVAL */
-+	memset(&info, 0, sizeof(info));
-+	info.kprobe_multi.inline_cookies = ptr_to_u64(cookies);
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -EINVAL, "cookies_no_cnt");
-+
-+	/* Wrong info setup (inline_ids != NULL and inline_count == 0) -> EINVAL */
-+	memset(&info, 0, sizeof(info));
-+	info.kprobe_multi.inline_ids = ptr_to_u64(ids);
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -EINVAL, "ids_no_cnt");
-+
-+	/* Smaller than actual count provided -> ENOSPC */
-+	memset(&info, 0, sizeof(info));
-+	memset(addrs, 0, sizeof(addrs));
-+	info.kprobe_multi.inline_addrs = ptr_to_u64(addrs);
-+	info.kprobe_multi.inline_count = KMULTI_INLINE_CNT - 1;
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -ENOSPC, "smaller_cnt");
-+	for (i = 0; i < KMULTI_INLINE_CNT - 1; i++)
-+		ASSERT_NEQ(addrs[i], 0, "inline_addrs");
-+	/* check that the last entry is not populated */
-+	ASSERT_EQ(addrs[i], 0, "inline_addrs");
-+
-+	/* Bigger than actual count provided -> OK */
-+	memset(&info, 0, sizeof(info));
-+	memset(addrs, 0, sizeof(addrs));
-+	info.kprobe_multi.inline_addrs = ptr_to_u64(addrs);
-+	info.kprobe_multi.inline_count = KMULTI_INLINE_CNT + 1;
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, 0, "bigger_cnt");
-+	ASSERT_EQ(info.kprobe_multi.inline_count, KMULTI_INLINE_CNT, "bigger_cnt_inline_cnt");
-+	for (i = 0; i < KMULTI_INLINE_CNT; i++)
-+		ASSERT_NEQ(addrs[i], 0, "inline_addrs");
-+	ASSERT_EQ(addrs[i], 0, "inline_addrs");
-+
-+	/* Invalid inline_addrs pointer -> EFAULT */
-+	memset(&info, 0, sizeof(info));
-+	info.kprobe_multi.inline_addrs = 0x1;
-+	info.kprobe_multi.inline_count = KMULTI_INLINE_CNT;
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -EFAULT, "invalid_buff_addrs");
-+
-+	/* Invalid inline_cookies pointer -> EFAULT */
-+	memset(&info, 0, sizeof(info));
-+	info.kprobe_multi.inline_addrs = ptr_to_u64(addrs);
-+	info.kprobe_multi.inline_cookies = 0x1;
-+	info.kprobe_multi.inline_count = KMULTI_INLINE_CNT;
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -EFAULT, "invalid_buff_cookies");
-+
-+	/* Invalid inline_ids pointer -> EFAULT */
-+	memset(&info, 0, sizeof(info));
-+	info.kprobe_multi.inline_addrs = ptr_to_u64(addrs);
-+	info.kprobe_multi.inline_ids = 0x1;
-+	info.kprobe_multi.inline_count = KMULTI_INLINE_CNT;
-+	err = bpf_link_get_info_by_fd(fd, &info, &len);
-+	ASSERT_EQ(err, -EFAULT, "invalid_buff_ids");
-+}
-+
-+static void test_kprobe_multi_inline_fill_link_info(struct test_fill_link_info *skel,
-+						    bool invalid)
-+{
-+	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts);
-+	struct btf *vmlinux_btf, *inline_btf = NULL;
-+	struct bpf_link *link;
-+	int link_fd, err;
-+
-+	/* Attaching to inlined functions is supported only on x86_64. */
-+#ifndef __x86_64__
-+	test__skip();
-+	return;
-+#endif
-+
-+	vmlinux_btf = btf__load_vmlinux_btf();
-+	if (!ASSERT_OK_PTR(vmlinux_btf, "vmlinux_btf"))
-+		return;
-+
-+	inline_btf = btf__parse_split("/sys/kernel/btf/vmlinux.inline", vmlinux_btf);
-+	err = libbpf_get_error(inline_btf);
-+	if (err) {
-+		inline_btf = NULL;
-+		/* pahole may not have inline BTF feature support. */
-+		if (err == -ENOENT)
-+			test__skip();
-+		else
-+			ASSERT_OK(err, "parse_inline_btf");
-+		goto out;
-+	}
-+
-+	opts.syms = kmulti_inline_syms;
-+	opts.cookies = kmulti_inline_cookies;
-+	opts.cnt = ARRAY_SIZE(kmulti_inline_syms);
-+	opts.inlined = true;
-+	link = bpf_program__attach_kprobe_multi_opts(skel->progs.kmulti_run, NULL, &opts);
-+	if (!ASSERT_OK_PTR(link, "attach_kprobe_multi_inline"))
-+		goto out;
-+
-+	link_fd = bpf_link__fd(link);
-+	if (!invalid) {
-+		err = verify_kmulti_inline_link_info(link_fd, inline_btf);
-+		ASSERT_OK(err, "verify_kmulti_inline_link_info");
-+	} else {
-+		verify_kmulti_inline_invalid_user_buffer(link_fd);
-+	}
-+	bpf_link__destroy(link);
-+out:
-+	btf__free(inline_btf);
-+	btf__free(vmlinux_btf);
-+}
-+
- static int tmulti_target_cmp(const void *a, const void *b)
- {
- 	const struct tmulti_target *ta = a;
-@@ -874,6 +1121,10 @@ void test_fill_link_info(void)
- 	}
- 	if (test__start_subtest("kprobe_multi_invalid_ubuff"))
- 		test_kprobe_multi_fill_link_info(skel, true, true, true);
-+	if (test__start_subtest("kprobe_multi_inline_link_info"))
-+		test_kprobe_multi_inline_fill_link_info(skel, false);
-+	if (test__start_subtest("kprobe_multi_inline_invalid_ubuff"))
-+		test_kprobe_multi_inline_fill_link_info(skel, true);
- 
- 	if (test__start_subtest("tracing_multi_link_info")) {
- 		test_tracing_multi_fill_link_info(skel, false, false);
--- 
-2.56.1
+The WARN_ON_ONCE() also add inline bloat (more so on some architectures
+than others).
+(The same is true for the previous patch.)
+
+Adding tests to the unusual call paths is one thing, but not to the
+normal paths which always run in the context of a system call for a
+normal user process.
+
+David
+
+> 
+> Check for a NULL current->mm explicitly in their callers, and fail
+> without attempting the access if there is none:
+> 
+>  - _inline_copy_from_user(), i.e. copy_from_user().
+>  - The generic copy_from_user_inatomic_nontemporal().
+>  - copy_from_user_iter(), used by the user-backed iov_iters.
+>  - strncpy_from_user() and strnlen_user().
+>  - __scoped_user_access_begin(), i.e. scoped_user_*_access() and
+>    get_user_inline()/put_user_inline().
+>  - x86's copy_from_user_inatomic_nontemporal() and
+>    copy_user_flushcache().
+>  - powerpc's futex operations and copy_from_user_flushcache().
+> 
+> These are all the callers of the masking helpers. In the generic
+> paths, the check is only needed when masking is used, as the other
+> branch calls access_ok().
+> 
+> Signed-off-by: James Houghton <jthoughton@google.com>
+> ---
+>  arch/powerpc/include/asm/futex.h  |  4 ++++
+>  arch/powerpc/lib/pmem.c           |  2 ++
+>  arch/x86/include/asm/uaccess_64.h |  2 ++
+>  arch/x86/lib/usercopy_64.c        |  2 ++
+>  include/linux/uaccess.h           | 16 ++++++++++++----
+>  lib/iov_iter.c                    |  3 +++
+>  lib/strncpy_from_user.c           |  3 +++
+>  lib/strnlen_user.c                |  3 +++
+>  8 files changed, 31 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/powerpc/include/asm/futex.h b/arch/powerpc/include/asm/futex.h
+> index 8cf3b2e97e17..412e74006328 100644
+> --- a/arch/powerpc/include/asm/futex.h
+> +++ b/arch/powerpc/include/asm/futex.h
+> @@ -33,6 +33,8 @@ static inline int arch_futex_atomic_op_inuser(int op, int oparg, int *oval,
+>  {
+>  	int oldval = 0, ret;
+>  
+> +	if (uaccess_without_mm())
+> +		return -EFAULT;
+>  	uaddr = masked_user_access_begin(uaddr);
+>  
+>  	switch (op) {
+> @@ -68,6 +70,8 @@ futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
+>  	int ret = 0;
+>  	u32 prev;
+>  
+> +	if (uaccess_without_mm())
+> +		return -EFAULT;
+>  	uaddr = masked_user_access_begin(uaddr);
+>  
+>          __asm__ __volatile__ (
+> diff --git a/arch/powerpc/lib/pmem.c b/arch/powerpc/lib/pmem.c
+> index 0f0f2d851ac6..9a20f12629c0 100644
+> --- a/arch/powerpc/lib/pmem.c
+> +++ b/arch/powerpc/lib/pmem.c
+> @@ -71,6 +71,8 @@ size_t copy_from_user_flushcache(void *dest, const void __user *src,
+>  {
+>  	unsigned long not_copied, start = (unsigned long) dest;
+>  
+> +	if (uaccess_without_mm())
+> +		return size;
+>  	src = mask_user_address(src);
+>  	not_copied = __copy_from_user(dest, src, size);
+>  	clean_pmem_range(start, start + size);
+> diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
+> index 5ef55e67f112..9be404c080a5 100644
+> --- a/arch/x86/include/asm/uaccess_64.h
+> +++ b/arch/x86/include/asm/uaccess_64.h
+> @@ -158,6 +158,8 @@ copy_from_user_inatomic_nontemporal(void *dst, const void __user *src,
+>  {
+>  	long ret;
+>  	kasan_check_write(dst, size);
+> +	if (uaccess_without_mm())
+> +		return size;
+>  	src = mask_user_address(src);
+>  	stac();
+>  	ret = copy_to_nontemporal(dst, (__force const void *)src, size);
+> diff --git a/arch/x86/lib/usercopy_64.c b/arch/x86/lib/usercopy_64.c
+> index c47d8cd0e243..df845d00d774 100644
+> --- a/arch/x86/lib/usercopy_64.c
+> +++ b/arch/x86/lib/usercopy_64.c
+> @@ -48,6 +48,8 @@ size_t copy_user_flushcache(void *dst, const void __user *src, size_t size)
+>  	unsigned long flushed, dest = (unsigned long) dst;
+>  	unsigned long rc;
+>  
+> +	if (uaccess_without_mm())
+> +		return size;
+>  	src = masked_user_access_begin(src);
+>  	rc = copy_to_nontemporal(dst, (__force const void *)src, size);
+>  	user_access_end();
+> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+> index 6801afaabbc7..ff7132cdda65 100644
+> --- a/include/linux/uaccess.h
+> +++ b/include/linux/uaccess.h
+> @@ -170,9 +170,12 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
+>  	might_fault();
+>  	if (should_fail_usercopy())
+>  		goto fail;
+> -	if (can_do_masked_user_access())
+> +	if (can_do_masked_user_access()) {
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			goto fail;
+>  		from = mask_user_address(from);
+> -	else {
+> +	} else {
+>  		if (!access_ok(from, n))
+>  			goto fail;
+>  		/*
+> @@ -331,11 +334,14 @@ static inline __must_check unsigned long
+>  copy_from_user_inatomic_nontemporal(void *to, const void __user *from,
+>  				  unsigned long n)
+>  {
+> -	if (can_do_masked_user_access())
+> +	if (can_do_masked_user_access()) {
+> +		if (uaccess_without_mm())
+> +			return n;
+>  		from = mask_user_address(from);
+> -	else
+> +	} else {
+>  		if (!access_ok(from, n))
+>  			return n;
+> +	}
+>  	return __copy_from_user_inatomic(to, from, n);
+>  }
+>  
+> @@ -751,6 +757,8 @@ static __always_inline void __scoped_user_rw_access_end(const void *p)
+>  	typeof(uptr) __retptr;						\
+>  									\
+>  	if (can_do_masked_user_access()) {				\
+> +		if (uaccess_without_mm())				\
+> +			goto elbl;					\
+>  		__retptr = masked_user_##mode##_access_begin(uptr);	\
+>  	} else {							\
+>  		__retptr = uptr;					\
+> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> index af005ef5cb82..0bce317e2961 100644
+> --- a/lib/iov_iter.c
+> +++ b/lib/iov_iter.c
+> @@ -50,6 +50,9 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
+>  	if (should_fail_usercopy())
+>  		return len;
+>  	if (can_do_masked_user_access()) {
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			return res;
+>  		iter_from = mask_user_address(iter_from);
+>  	} else {
+>  		if (!access_ok(iter_from, len))
+> diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
+> index 5bb752ff7c61..ee8cbd21b3f5 100644
+> --- a/lib/strncpy_from_user.c
+> +++ b/lib/strncpy_from_user.c
+> @@ -126,6 +126,9 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
+>  	if (can_do_masked_user_access()) {
+>  		long retval;
+>  
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			return -EFAULT;
+>  		src = masked_user_read_access_begin(src);
+>  		retval = do_strncpy_from_user(dst, src, count, count);
+>  		user_read_access_end();
+> diff --git a/lib/strnlen_user.c b/lib/strnlen_user.c
+> index 4a6574b67f82..7eebac5a4134 100644
+> --- a/lib/strnlen_user.c
+> +++ b/lib/strnlen_user.c
+> @@ -99,6 +99,9 @@ long strnlen_user(const char __user *str, long count)
+>  	if (can_do_masked_user_access()) {
+>  		long retval;
+>  
+> +		/* Masking doesn't go through access_ok(), so check here. */
+> +		if (uaccess_without_mm())
+> +			return 0;
+>  		str = masked_user_read_access_begin(str);
+>  		retval = do_strnlen_user(str, count, count);
+>  		user_read_access_end();
 
