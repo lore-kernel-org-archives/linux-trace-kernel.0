@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179168;
-	b=Gygs9fXSV/jKb2aby8I4CCADQUigyo6KCLjW4Yo7N/Dk2vgMNASlMxf1yE3Mmv4ZA0wy
-	 VE/PdQ6dzAM3AzWYhT08R9QQyOjoUa1jqPFqjJIAqWeQG5lBA6h84y4Xqc+xb6JKL5Ufd
-	 cInXYAACCg3BEwYylV1P8Tbu8x1sM0FTA9LWmMZO9jUnVGv5/2vd32NS4JuB2BCr3CEdN
-	 zITZ6cIOpY8fEgnBNLL+YmcDsgZ2xWkTZQZRJ2lG6SOGzxXznY+eLX4UpNkvBgUBEniHf
-	 lsXRkHnwr5oieTlcvbattRehD+OOS0/EGNnNJdHGI1u88NCn6orxPnmEXE3TEKc/GIA==
+	t=1796179170;
+	b=olbM1fvjohzcQIzR2VEsPy83Nf1GZEOcLvkN2eWPUs7/nWCIHF/4lFDpcgDh+ux4o/2B
+	 bM9/Re5b1kI1+IMnHTKfXKnVAJICRrUHGihYrPpdJJZPmv/z9yXrXphwvCS4LPJwPWakS
+	 GLsaD3NbiZTX/cNF8aAEhD0q3kl2/617piklKfC+45oNWCQI561oaGnPHsTpHSV6r+l+O
+	 iq9UW9id3gT51rbvC5mpw1FKTs6NofRxU5x6v+A3hw0CK0dGgA5CikTApwXjTMS9U+EFI
+	 i8EppXfsY703Zpy/TDvntvLDeW+PliwdgQT1VxpKTDs705bnf8l2yK4PGbMWiqbaEOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=wSTFtUE24Bc7c0zFVcvQ2gVaU1kLVtZrN9dTT4Nts9A=;
-	b=seySdkYcOBqJJc+xiUGrY89Fvq7BI1iGAJGgeVDlduwQhiiTCqvIbuEeAFt64BoGXn8s
-	 bLtiUW37NRuSYf0uM2v2PUjNwbVFEtpPaHboX8mRN9QpiL6T9D8himaiz10tlNinHyZW9
-	 H2QuQ9EBkBsviG/1UwGxxeabXIg8F9d5yhaRjj92HyDdmrDeJV/aWgwn4e/BGPvijrOfd
-	 GwWgej5a5qN3susk5KFpQNgUwzTd7p4A0cwO6ZiV7j7sP1dUm0XtRBoH1208HkH5bX03p
-	 0kkDcJ+F4/UPcsYFycsYm96PGRn4QbXhMOvzmVS1ls/GcgbZOtLwS29EbGIqF/FwSIA==
+	bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+	b=NJVo9GzKWSr+LRC4m2Rkfx5fc/5fqtT5zL1FGLEDbCKxHRNkfL+7y/id6l9oi9mqATLB
+	 WAnrMClmHhpygrhCrDCTSORNqGhMHx3nioUVh79oVIXU7Wusm7ymYd9YJLDvLRtjiDWMB
+	 3Gm1q3HXWmf8ay7uSwdDFai9SDY9hivaen/1dCBLfWdGaETegiErid7jktqegBZFeCsBN
+	 PfgloDrWW8L92m+wEFzXI9zg68xMryoo9wfsfklwX8ZeMHsHXC/DynbKhoV1evbSR3XBd
+	 jtH86eZoxeCwhJK4Vf7bEYXYCsmUQF6gL+/C9AQcx2FTiL7mIdgbAP6atw3pZM3QCww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RUVhDoTa;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kEv1hb89;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFD9606A329
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFD9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941E4606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 941E4606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RUVhDoTa
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f074b87307so89585465ad.2
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kEv1hb89
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3ae19907a31so12436242a91.0
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179167; x=1796783967; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796179169; x=1796783969; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wSTFtUE24Bc7c0zFVcvQ2gVaU1kLVtZrN9dTT4Nts9A=;
-        b=RUVhDoTa0w8EhuLd/y/ZhCymz9P6DVWIG2juOSNj85nNgmBpI/nOKerH6pRUQi8SXl
-         owDZ1TSrmr62gKOi2opL79ury7q/b8SphMazyrFw28PIUbqEDGzV/xqxQmtIZFWy6LDY
-         Bijnq/dBPe9jHw3qajETEgQeEwL9RE4NEb4vf+nZGqpcgBq7K4tdVRBMR8ZGSWs32vF9
-         4HlmGdwIvH83fB07J1VAwgd5PTmrooLzrJRO338csRKmYsn83GWRUHGCBcImhqLMoBm6
-         /cJH55PVkS0cxfSxWocbqMM08SbH66am6HwXTDClGryXSeEpED5w4nf9655xxjG7AbQv
-         eL7A==
+        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+        b=kEv1hb896QzyA4eKxU1WvnOtzonCkmLbyv6pXol1jmybxkmVPfarplHii3MjdlDD9h
+         1QsgYP7Qr2k3qIGhNC2wZHxrxSwcpusYG8n0jbDDijqG/w4cYuvmyLkvnMrRY26suRj0
+         +OOT9xU+O0MLZi0uWgW+imTjOg9vASdzRGjszEeRurkoqO5aonwk9VG9LhZLxBby8C75
+         +cLuXp178ob7WkKc1zhZ9bYIgCQhNfOMbHp4SjF5sgXYelL5rs67h+RrtesriGY6mhPD
+         b206QzccbOWZCsVRNF34jc7hlE2dCibU8tmojvo/HxEdFJP99cUSSKaLCbJdn3Q76pMu
+         Q9dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179167; x=1796783967;
+        d=1e100.net; s=20260707; t=1796179169; x=1796783969;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wSTFtUE24Bc7c0zFVcvQ2gVaU1kLVtZrN9dTT4Nts9A=;
-        b=U8i1vVQ9fJ76+aBmfm9w76jYLr5oaB53wztgIhpjyccS2pMW4i1RlKs1shOiBtGfpN
-         EnQ2oIQk8HD0pC8hNrM1SSy/+tZEjkEB7SLv+ZTV7AGk8BIlb59XoDIWxvjbh2BzQXfR
-         GNVmM18zyLiFwkihuQJdVM4c86Hc2C0As6BB0ifyLSFo4hCLnJkHwJBYERL/eEv1Iy9z
-         WcdDtEMIOSOcIpX0ZvO8znaX34Zg+5vMJZ7imbDE1exW9wHm+Y12Yj4mYzuEvjHRaKtn
-         kNoPGhuZ5pguCc7oCkdQNxVDwMdpdjGZOt/vtrYmpVnSLiHFQYx1rIwYGzmlTOabOCr/
-         v4oA==
-X-Forwarded-Encrypted: i=1; AL+hErELoFXBTK9Lh3QZ+owlLzVb4mS2WUpiQjDKKgtbB7SdfU/ZCK2hWYW9IQ0t6NFcu2/uev2anS7O6a4oGryEAAAfjvo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z944ruvV1GKTgmzP3uTqVM8fZ4g/2Sbl04Y5vz5d0BVWFlQ4GNe
-	mKPZsslqkkOd7D07YcWBp84F1S3BUUrj3XRaEOaE/cKaje1B5xFeZTiw5Q+ikwD5FtziwYQPYOg
-	FgVf+RacU0aVX7le4ciJ9Eg==
-X-Received: from plco2.prod.google.com ([2002:a17:902:e282:b0:2f1:6daa:948f])
+        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+        b=X2GvRDeC6eijDNwZ+dBNYs2gIsIVKQUV/m5k5teYaOv1jLu1FEqg58JiHDG8kc6+eP
+         2IYRSquS+RF0tGDSgAEXk92yki5KMcAys+NizJwT75MJKf+9HwmoSxT7It7YjnuTEGz4
+         vog7h7ZzN0pYl+amkZHWO56Q3XG+GP7E/FvYUNCd9Smqnlv8A3ZTjJOFMclYY4wFvHEI
+         Fn88NFXAclbik+Ke9YRp2sOeIJty8B/aFI5hUNVMvwBBvTqOFtpFGUKGG0kAhzMlsL4n
+         sbroDZ31YhhrQf/f3fwzzQLbN3J2JsVumhXCIEkOTOw2TarEFGPVqV8uuJjNpVdoKDrq
+         QCcw==
+X-Forwarded-Encrypted: i=1; AL+hErG5sQFTqUgZl1fUs4mZGCoONv8OMx/Y8/61vSjNtXnbxUHVKBaC6L2KcPJL+rW4srtzMLtCwaDi4Z58H6stowe1CIs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9hCYNyFrHZMSmKDX1ap2eDQjI8yfZiCALWwAmTxvijVCFHEG7X
+	dSmGWL9IjSPohNZnfV4b9pT8ZrzpnEugFYqIzKFuy/OoX/lHc7NzfIjNjy9n6GcpbL5fEXc6rfD
+	+ETuSHOugZ9EZYbmNkdYiLw==
+X-Received: from pjbov16.prod.google.com ([2002:a17:90b:2590:b0:3b4:c0b:389d])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:32ce:b0:2ef:d0b0:c386 with SMTP id d9443c01a7336-2f03f170cb6mr439510155ad.32.1796179166968;
- Tue, 01 Dec 2026 18:39:26 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:08 +0000
+ 2002:a17:90b:3e81:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3b41c7bc57cmr25880218a91.6.1796179168402;
+ Tue, 01 Dec 2026 18:39:28 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:09 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-2-jthoughton@google.com>
-Subject: [PATCH v2 01/12] xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+Message-ID: <20261202023920.595207-3-jthoughton@google.com>
+Subject: [PATCH v2 02/12] btrfs: Don't copy encoded read data to user memory
+ when canceled
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -110,87 +111,49 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Architectures that don't define __get_kernel_nofault() or
-arch_get_kernel_nofault() use the generic fallback in
-include/linux/uaccess.h, which accesses *kernel* addresses with
-__get_user() and __put_user(). That relies on __get_user() and
-__put_user() being raw accessors, i.e. plain fixup-protected loads and
-stores with no extra checks that only make sense for user memory.
+btrfs_uring_read_finished() copies the data of an io_uring encoded read
+to the submitter's buffers with copy_page_to_iter(). It runs as io_uring
+task work, but io_uring may also run it with tw.cancel set from other
+contexts when the submitting task can't run it: from a kworker when the
+submitting task has exited (io_tctx_fallback_work()), or from
+io_cancel_local_task_work() when a DEFER_TASKRUN ring is torn down.
 
-xtensa and nios2 use this fallback, but don't quite meet that: on
-xtensa, 8-byte __get_user() and __put_user() are implemented with
-__copy_from_user() and __copy_to_user(), and on nios2, __put_user() of
-any size other than 1, 2 or 4 bytes (i.e. 8-byte puts) uses
-__copy_to_user(). __copy_{from,to}_user() do more than a plain copy: they
-inject failures with CONFIG_FAULT_INJECTION_USERCOPY, check the kernel
-object size with CONFIG_HARDENED_USERCOPY, and, with a later patch in
-this series, refuse and warn on user accesses when current->mm is NULL.
+In a kworker, current->mm is NULL, and the copy does not reliably fail:
+the user half of the address space belongs to whatever mm happens to be
+lazily loaded, if any, so the data may be written into an unrelated
+process.
 
-As neither architecture selects HAVE_EFFICIENT_UNALIGNED_ACCESS,
-copy_from_kernel_nofault() and copy_to_kernel_nofault() use 8-byte
-accesses when both pointers are 8-byte aligned, so kernel nofault
-accesses (used e.g. by d_path() and print_worker_info()) end up in
-__copy_{from,to}_user() on kernel addresses. With the NULL mm check,
-copy_from_kernel_nofault() would then fail on valid kernel memory when
-called from kernel threads.
+Don't copy the data when the task work is canceled, and complete the
+command with -ECANCELED.
 
-Use raw_copy_{from,to}_user() instead, as asm-generic's
-__get_user_fn()/__put_user_fn() do, and as nios2 already does for 8-byte
-gets (__get_user_8()). This only drops the extra checks and KASAN/KCSAN
-instrumentation for 8-byte accesses, making them consistent with the 1,
-2 and 4-byte cases, which are plain inline asm.
-
-The fallback itself is fine and is still needed: it's used by alpha,
-arc, csky, hexagon, microblaze, nios2, openrisc, sh, sparc and xtensa.
-Of those, only xtensa and nios2 have __get_user()/__put_user() that
-aren't raw. The others use either asm-generic's, which call
-raw_copy_{from,to}_user(), or inline asm for all sizes. The remaining
-architectures (arm, arm64, loongarch, m68k, mips, parisc, powerpc,
-riscv, s390, um and x86) define their own __get_kernel_nofault() or
-arch_get_kernel_nofault(), which don't use __get_user()/__put_user() or
-__copy_{from,to}_user().
-
+Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
+Reviewed-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/nios2/include/asm/uaccess.h  | 2 +-
- arch/xtensa/include/asm/uaccess.h | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ fs/btrfs/ioctl.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/nios2/include/asm/uaccess.h b/arch/nios2/include/asm/uaccess.h
-index 5e6e05cc6efc..f20f11bd21dc 100644
---- a/arch/nios2/include/asm/uaccess.h
-+++ b/arch/nios2/include/asm/uaccess.h
-@@ -161,7 +161,7 @@ do {									\
- 	default:							\
- 		/* XXX: This looks wrong... */				\
- 		__pu_err = 0;						\
--		if (__copy_to_user(__pu_ptr, &(__pu_val),		\
-+		if (raw_copy_to_user(__pu_ptr, &(__pu_val),		\
- 			sizeof(*__pu_ptr)))				\
- 			__pu_err = -EFAULT;				\
- 		break;							\
-diff --git a/arch/xtensa/include/asm/uaccess.h b/arch/xtensa/include/asm/uaccess.h
-index 6538a29a2bbd..30c8805d1c83 100644
---- a/arch/xtensa/include/asm/uaccess.h
-+++ b/arch/xtensa/include/asm/uaccess.h
-@@ -76,7 +76,7 @@ do {									\
- 	case 4: __put_user_asm(x, ptr, retval, 4, "s32i", __cb); break;	\
- 	case 8: {							\
- 		     __typeof__(*ptr) __v64 = x;			\
--		     retval = __copy_to_user(ptr, &__v64, 8) ? -EFAULT : 0;	\
-+		     retval = raw_copy_to_user(ptr, &__v64, 8) ? -EFAULT : 0;	\
- 		     break;						\
- 	        }							\
- 	default: __put_user_bad();					\
-@@ -176,7 +176,7 @@ do {									\
- 	case 4: __get_user_asm(x, ptr, retval, 4, "l32i", __cb);  break;\
- 	case 8: {							\
- 		u64 __x;						\
--		if (unlikely(__copy_from_user(&__x, ptr, 8))) {		\
-+		if (unlikely(raw_copy_from_user(&__x, ptr, 8))) {	\
- 			retval = -EFAULT;				\
- 			(x) = (__typeof__(*(ptr)))0;			\
- 		} else {						\
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index ba239d0d1a6d..51ac911c8afd 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -4633,6 +4633,16 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
+ 		goto out;
+ 	}
+ 
++	/*
++	 * If the request is being canceled, e.g. because the submitting task
++	 * has exited, this may run from a kworker or in a different task, so
++	 * don't copy the data to the submitter's buffers.
++	 */
++	if (unlikely(tw.cancel)) {
++		ret = -ECANCELED;
++		goto out;
++	}
++
+ 	if (priv->compressed) {
+ 		index = 0;
+ 		page_offset = 0;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
