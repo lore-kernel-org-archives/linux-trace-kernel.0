@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215831;
-	b=dGIUwRr69IIHCgkKquCJMIDfKiRRDnVGXNTp0oUKETOEjmFsqyOf0WfTTvd5m0z/voam
-	 o5gpoqty5U95kKKRl4oQlaHItKN2CMVTgVXfbVLnxBDfQn4rmV5FNA/hdrKx9u59sA3Dg
-	 v41UqCRf/x0ipR+oza0orsbl0L/2THgli85WeamSrpprhsebc9R1u34fzCUrbf+XTMqcs
-	 oYZGPoCvy/EwEDHfYEl8rr+wUKKZFp5ZgiRJrAa98Cv17d9qlv3SfYLnZQNgSGoJrjKbi
-	 Fk8ywostWQXlyPpjknjJ1MdYFfeg+GWB1iGQE4EaU6r7b1LL9Jah7IXEYzQnDw9abdw==
+	t=1796215887;
+	b=Os0PTgnPgya+jyqDUzSGOr4rCf27RscijNwA+/G2e1crMDC/YwBhXJMaiUOCZ830IMKB
+	 nRrf6EgXovPjw7dP9nxLE5rLobtqPQ2lzJeBhf9yTJR3wGNz+oPcKYRcSxuZugNrphCkV
+	 xQnQ/XDxQ5l7wztDBgo5xQWk/w4I5b3TT3q9CHpJakxBE4fVVG1Nba/cXUESt/dBj2EO4
+	 N43mnt/3JS75wkdtJ+sD1UX/DQEutOfWDjDn5yDj3fDhN1YpjWdqhLMUBEQEvoFRqKQ7M
+	 3hdehxNNLJ0pyTSrfK1PMNyqOKSIMqFg7/EfgzQzQbcxLRgp3DIBL4KFhtcJ8FXhwEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215887;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SOk5UfpFi8+D0W6asgTg4KIavx8ZAYMxSAszJlYpPmg=;
-	b=OXF2tpaQer3JvjoHbhDrcIAK4dXk88h60iZFje985QhVs7DbdjRgjexBtN0xGFWd3nL/
-	 aRfaa5Vfxat+7MWBBB/V+yO35L8tsktbcW3fslHRHpM9sAu6t0XnDJ1yS9iBPgwsnIjDy
-	 XgYgt/SWpv5/NiSiGJSFE7yXfCcDFid+Ghf81oZPL/PJKYTlx73C5j/6QpXP7vMoTjE7d
-	 g3OOo81fVzA3Mbklnf8E+F7EKjTN2h532Sybql9dH3r5lJ2vF15iHDcxBkN9p0xVg5GYC
-	 B+RySEwpdFssiUXMkXFDduYqlKRihQO+twM/IH+0QVr1mWlNYmjbULrtMVbKkwzSk+w==
+	bh=Uv9TsD9cR8yxaqKQeYT5tlzcC5OtfB87KjXC8CW2uqk=;
+	b=4P2BRoKUmi/iQPb0ROftdjyg0U9oeuaP51tyXBavMTq5SBw3ts+UigPsudI/+3kRS3kL
+	 4OZjQCVCbWcAa7mdbTW/ldb00OJTOPeRQEUTeOiFE+dtcVOpXo+AFzwPJbznBxv5x2jgE
+	 r5hh+I0x3gEQnEOhS4r+XR5l10MQyaYe4w1OqjOr6Zh8zu6NqYZbGk9L1nINoIBFuipCA
+	 6ao4SeJ0VP1NAhcM68rSuWKNzvr8rKGtKrPqV4sjMQspC5mmgbrjXKE0xNPWRVWkXIYa7
+	 dVmGd+QYAlxaQd0RN25ifeCQsx3PY/shJUh5Mi0T15etBoR5cH3c4ZDUsSFDa2aEIHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPsr4XbC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcdPGwJh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D283606A322;
-	Wed,  2 Dec 2026 12:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ACE6606A31A;
+	Wed,  2 Dec 2026 12:51:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPsr4XbC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FEF1F0089B;
-	Wed,  2 Dec 2026 12:50:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcdPGwJh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6F61F00899;
+	Wed,  2 Dec 2026 12:51:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796215831;
-	bh=SOk5UfpFi8+D0W6asgTg4KIavx8ZAYMxSAszJlYpPmg=;
+	s=k20260515; t=1796215887;
+	bh=Uv9TsD9cR8yxaqKQeYT5tlzcC5OtfB87KjXC8CW2uqk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fPsr4XbCJGyAW94M/MW89t9KnQdR91FcgUY9gS5B67xPExc+iLpNqm6LqXxkEqta8
-	 4ZiAgABxa5UTi7fVVO7H8zYia9vLuy8h0df9BL7DVP6tYusSvpCjeJy06N9ePM1oHY
-	 C2gntcSr0V1rg1M2qLzQRYGyBIQuDcyqBQjS+xp5u55g/LheDhxIAA1apvD5m3mWoJ
-	 hkOZ+Lze+OaEED9TjWg1merEyEOz8nHT0nxX6kUpuWp/mgl8p7cZhVhBuuh+M3pSG7
-	 R49/6bm/vnC9fxN2CevDV5ocl5gl0XfUT2JJRSPY9l7V2mjRuvaLwexawnRX0E6vqc
-	 GxxKWA1LS4Rxg==
-Message-ID: <sashiko-outbox-245805@kernel.org>
+	b=YcdPGwJhYE72ND93S0gGrDw7zA/OylPFjIcG4tdGb83m49ANLWGEcEeb6Lk441hUb
+	 Cw1t9wQUMYxGVTIAFIuCU/33pmPFItjH+SVQHjFL6zO0YoB016KEv68pkMpeglS02d
+	 MVibluBHMN0PsuV/UyRqk4LdOFoKmd4jaffXqibZ+o3aVGp6roMddj4UWJPwhOhy5C
+	 HL/EjumoSHqeLNSwe7+AHDf6n7wlqFRO9jM497liJdbBRE/L+ZVhl+pI+wtRa5NP/d
+	 uVQwMD7RmPpC0eJYLvRUvAVPkz721ng7YXa2qTL0r6upuBWzElvOeDYprArIp0xj1t
+	 ml97FkVCCciog==
+Message-ID: <sashiko-outbox-245808@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC bpf-next 23/31] selftests/bpf: Add kprobe multi
- inline attach test
+Subject: Re: [PATCH RFC bpf-next 18/31] bpf: Add inlined functions for
+ kprobe multi inline tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiri Olsa" <jolsa@kernel.org>
 Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261202123035.10335-24-jolsa@kernel.org>
+In-Reply-To: <20261202123035.10335-19-jolsa@kernel.org>
 References: <20261202123035.10335-1-jolsa@kernel.org>
- <20261202123035.10335-24-jolsa@kernel.org>
+ <20261202123035.10335-19-jolsa@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:50:30 +0000
+Date: Wed, 02 Dec 2026 12:51:26 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,65 +63,73 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/bpf: premature test__skip() in test_inline_subtests()
+- [Medium] bpf: raw asm nop in test_run.c breaks build on archs without
+  nop mnemonic
 --
 
-commit 3b66f425ce4402b3110a2ac73ffbb4d519bd10dd
+commit 5d987286743a14e6df613a09586a18d8317f8a98
 Author: Jiri Olsa <jolsa@kernel.org>
 
-selftests/bpf: Add kprobe multi inline attach test
+bpf: Add inlined functions for kprobe multi inline tests
 
-This commit adds the inline_attach subtest to kprobe_multi_test to verify
-attaching to inlined functions with BPF_F_KPROBE_MULTI_INLINE, checking
-hit counts and function cookies before and after detach.
+This commit adds always-inlined helper functions and their callers in
+net/bpf/test_run.c for kprobe multi inline testing via BPF tracing
+test_run.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c b=
-/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-> index 651123cd8602d..e54db60427c33 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-
+> diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
+> index cc3236e3c0c45..4a50775904123 100644
+> --- a/net/bpf/test_run.c
+> +++ b/net/bpf/test_run.c
 [ ... ]
-
-> @@ -703,6 +714,207 @@ static void test_attach_probe_dup_sym(void)
-
-[ ... ]
-
-> +/* Run all the tests for attaching to inlined functions. */
-> +static void test_inline_subtests(void)
+> @@ -558,6 +559,81 @@ noinline int bpf_fentry_test10(const void *a)
+>  	return (long)a;
+>  }
+> =20
+> +/*
+> + * Inlined functions for kprobe multi inline tests, the outer function
+> + * starts with the inner one, so their inlined instances in
+> + * bpf_kprobe_multi_inline_test1 share the address.
+> + */
+> +static __always_inline int bpf_kprobe_multi_inline_inner(int a)
 > +{
-> +	if (!inline_attach_supported()) {
-> +		test__skip();
-> +		return;
-> +	}
+> +	/*
+> +	 * Keep an instruction in the inline site, there's no argument
+> +	 * setup, so it's the first instruction of the outer function
+> +	 * inline site as well.
+> +	 */
+> +	asm volatile("nop");
+> +	return a + 1;
+> +}
+[ ... ]
+> +static __always_inline int bpf_kprobe_multi_inline_partial(int a)
+> +{
+> +	asm volatile("nop");
+> +	return a + 1;
+> +}
 > +
-> +	if (test__start_subtest("inline_attach"))
-> +		test_inline_attach();
-> +
-> +	free_inline_btf();
+> +static __always_inline int bpf_kprobe_multi_inline_nokprobe(int a)
+> +{
+> +	asm volatile("nop");
+> +	return a + 2;
+> +}
+[ ... ]
+> +/* Inlined function with arguments for kprobe multi inline args test. */
+> +static __always_inline long bpf_kprobe_multi_inline_args(int a, long b, =
+void *c)
+> +{
+> +	asm volatile("nop");
+> +	return a + b + (long)c;
 > +}
 
-[ ... ]
+[Severity: Medium]
+Will raw asm volatile("nop") break the build on architectures whose
+assembler does not have a bare "nop" mnemonic?
 
-> @@ -748,5 +960,6 @@ void test_kprobe_multi_test(void)
->  		test_attach_write_ctx();
->  	if (test__start_subtest("dup_sym"))
->  		test_attach_probe_dup_sym();
-> +	test_inline_subtests();
->  	RUN_TESTS(kprobe_multi_verifier);
->  }
-
-[Severity: Low]
-Does calling test__skip() before test__start_subtest("inline_attach") on
-non-x86_64 architectures mark the preceding dup_sym subtest as skipped?
-
-test__start_subtest() only finalizes the previous subtest when the next
-subtest starts, so env.subtest_state still points to dup_sym when
-test_inline_subtests() runs, causing test__skip() to set
-dup_sym's skipped flag while never registering inline_attach.  Checking
-inline_attach_supported() inside test_inline_attach() (after
-test__start_subtest("inline_attach")) would skip the intended subtest.
+net/bpf/test_run.c is compiled on all architectures when
+CONFIG_BPF_SYSCALL=3Dy, and OpenRISC uses "l.nop" and rejects bare "nop"
+as an unrecognized instruction.  Using the nop() macro from
+<asm/barrier.h> keeps this portable across architectures.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202123035.1033=
-5-1-jolsa@kernel.org?part=3D23
+5-1-jolsa@kernel.org?part=3D18
