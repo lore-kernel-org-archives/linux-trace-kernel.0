@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214838;
-	b=lOhO1eCx/4lJYaEKlZ0KXOnJYL6IcHarvQ2oZ75JYsFPLJSuSVm/jyTmG3WozTh3Hx2p
-	 gR1Lz7pjr3cOerXdUG4mJ3bClJLvZuRCG6DOYyV+ck5Tofl6Bq1cKr6auVxTWxXBBuhF4
-	 T/GPVd8uvOODCrLXngdwyDMQdiPLeb4P0U1oKH2CZh6n7U7sSx9f5zBk8cGwCYVN1af89
-	 3NM4OfvuDY+bSTtN5m0xnzNgvTXe2K254P+NefespMmLjPI8OR7vA2bOAw69E+Pv6U/B+
-	 k2Z9xa+XeZownpfh58A/MYRNDJyk6xZtHhc1JIEFv9Qxr+pV52nv2L+Qj3/XapmBfcQ==
+	t=1796214848;
+	b=nLWQmIOeqmj+M68myLthv3KFq69oCgf4gTsWhXrTWsEUl1wIkWNniT1hLLQ4B8ko4eIh
+	 /8sfm1v7C7/ftI8y1RkopxSDhYSUXbxWm0A1N6E0ggyIntmRO3X7L+tOuuAm08LePsLrD
+	 ms68RTqA9kSvrazquBOyED4QHOyBjnl2Xxn4AF+bNf3Z5H2EbaKVPslTpvba2EqNCgVLL
+	 1OCkL6WBXNudRTi73B2J/a+mvnMC6Ki3estUn5rCG0J6NRsZPsuh0q2uUCGVbPdcbmOHz
+	 6bOiHawJq7JEVo/3opAemD6Mph2nxohd6Zpqsch9k0DQbM5YEICcwkC3PXXVPBuhpVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214848;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bCNdm7uRKvqWGCysDAZNkde/HQXDiSIQsgbsShahRsw=;
-	b=OAb384xWIAWj9cx1P1MND8Pw7grtAawl+uDNPQ2hpM9nbR1XiY82gnFX1b/rvqcyPpCG
-	 AtUEo8LOvZ1NJqhLc5BT13Nb7Gn/VyVEr8ge7FRTzNwewlXcSTE8gOdvzB5DDf3Imx86K
-	 rQRP2kAmi66KXSg61PZfIFH+LaEzac2miTgogx8PTNx4ojDTuJ6B+D102ITfqkhRxggik
-	 nFfgWYqScho2mEgzxJa7nJBCVyX97E+YD/T8FIF4A+klCFuXawtXg3+cmYRiNpPKhbS8x
-	 S+fg0IbHFysHqgz+vighK9gHWFpBcnNIJW93KBCrlFb0seOqTv24O0bX7b+JUXXV0Bg==
+	bh=Tuo4HSyLm0RBUW9Zn7orHJO/eHXh1HN+vUZbE5016ag=;
+	b=M59Jcknk1a/Px7U5Fy9nEflWoe38aaBoUaMJBhx2TOOVwj1ouSVY/XjWeiUtuL6CjnDF
+	 C7YUzXMFGML5FvbD9OY4Ecr8XC7d3OkTsPoAq1u4R46+ijgMXwO8X8DsV9lBFYCV355H7
+	 HXEAqjxYA3w+OFU+bo8PAv2k/e1385CQeJeRn8BIHhfMCRxONgbgQl3QzOUGrXuhza4mQ
+	 2LUsFOdSfXashn/6zGFMhdJeMKcTqMk5m4HndqRpTbROEQ1yXJlZ1TIFiOWEN5vbPM8YK
+	 qSQ43Aj0XdNjuT0dMhEdYCpYzCM2dVmKoSjavjtRwf5//0M6CtUcU0O+yWx6CCrkPlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bO1dFdeF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnAjCCaY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB49C606A323;
-	Wed,  2 Dec 2026 12:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96250606A31A;
+	Wed,  2 Dec 2026 12:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bO1dFdeF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 884CE1F00893;
-	Wed,  2 Dec 2026 12:33:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnAjCCaY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 288F91F000C1;
+	Wed,  2 Dec 2026 12:34:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214838;
-	bh=bCNdm7uRKvqWGCysDAZNkde/HQXDiSIQsgbsShahRsw=;
+	s=k20260515; t=1796214847;
+	bh=Tuo4HSyLm0RBUW9Zn7orHJO/eHXh1HN+vUZbE5016ag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bO1dFdeFL/u+SQvzYtkIBDiuR18ywtZt6dgROXUxX8BINdcMcgV9AODNRUT6SrVUs
-	 j/+5uYIbNS6Tfoins0hSPMrYkA58HDcG1YnX5cpuMzjkuct/dIKjVWICY5w7mEao5E
-	 +Yr/+xBba/piTJ5fCf0qvxX5JD5lpHb8KUeUUFPb/KT0JLIQ9+GX1PAkjxk2LAycmk
-	 KgTxzsJ7VcuKTOxICt9Sm01hkdvVqCF/22ChoyzWdWHt2l4YwNRjUgpMDomHNT/i0Q
-	 v4xms3itdGDNogoMSSbiO7dKkn9gTzym6bROeMUO/RjaSzhJ+19MSDtrfdauQQMtOY
-	 iY2QbHxfPfTOw==
+	b=TnAjCCaYc3YgRab7Ny1h7zwU+IOa8QaeYgblUtssZcsQi65bNeNz0zYJx6XNUUs+H
+	 yF7/yf3p8AxMVA4KvzViXQi8csWy4KXOwfjkvRLWYPucloB6lRpfx6fP3xUtzYjVah
+	 ghMwEIG11DE3sURqWVmfoee7SGKkHRnoZQzP7R0kA/0a6N7QiTWh3No17NHxOeLFTP
+	 CrCvx0IUFEtpGIvKMh89tbkwn9ihgYE4+d5kbil4Exg6A/8tajCeJelLQewx3WqnZ1
+	 F7KoYpZ6ZAxgYxRDZtOGLAcfa/erG6Fh7CONax5Dp+NNxpBjI6BWv9NZY7lWr2rdqc
+	 LXoBw6Lmch8FA==
 From: Jiri Olsa <jolsa@kernel.org>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -52,9 +52,9 @@ Cc: bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Quentin Monnet <qmo@kernel.org>,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 19/31] libbpf: Add inline options to bpf_kprobe_multi_opts
-Date: Wed,  2 Dec 2026 13:30:23 +0100
-Message-ID: <20261202123035.10335-20-jolsa@kernel.org>
+Subject: [PATCH RFC bpf-next 20/31] libbpf: Print kernel log for failed kprobe multi attach
+Date: Wed,  2 Dec 2026 13:30:24 +0100
+Message-ID: <20261202123035.10335-21-jolsa@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
 References: <20261202123035.10335-1-jolsa@kernel.org>
@@ -69,96 +69,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add inlined and inlined_strict options to struct bpf_kprobe_multi_opts
-to attach the link with BPF_F_KPROBE_MULTI_INLINE[_STRICT] flags.
+The kernel explains the failure of kprobe multi link attach in the
+link_create log, but libbpf does not ask for it, so the user gets
+just the error code.
 
-The inlined instances are resolved by kernel from function names,
-so the options work only with syms array or with pattern without
-wildcards.
+Pass the log buffer to bpf_link_create in
+bpf_program__attach_kprobe_multi_opts and print the kernel message
+when the attach fails, like:
+
+  libbpf: prog 'test': failed to attach: -ENOENT
+  libbpf: prog 'test': Function foo has no entry and no inlined instance.
+
+The log is passed only if kernel supports the syscall common
+attributes, so there's no change for older kernels.
 
 Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- tools/lib/bpf/libbpf.c | 18 +++++++++++++++++-
- tools/lib/bpf/libbpf.h |  6 +++++-
- 2 files changed, 22 insertions(+), 2 deletions(-)
+ tools/lib/bpf/libbpf.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 61a388868373..885383def114 100644
+index 885383def114..cc6898e97337 100644
 --- a/tools/lib/bpf/libbpf.c
 +++ b/tools/lib/bpf/libbpf.c
-@@ -13159,7 +13159,7 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
- 	struct bpf_link *link = NULL;
+@@ -13160,8 +13160,10 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
  	const unsigned long *addrs;
  	int err, link_fd, prog_fd;
--	bool retprobe, session, unique_match;
-+	bool retprobe, session, unique_match, inlined, inlined_strict;
+ 	bool retprobe, session, unique_match, inlined, inlined_strict;
++	LIBBPF_OPTS(bpf_log_opts, log_opts);
  	const __u64 *cookies;
  	const char **syms;
++	char log_buf[4096];
  	size_t cnt;
-@@ -13179,6 +13179,8 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
- 	cnt     = OPTS_GET(opts, cnt, false);
- 	cookies = OPTS_GET(opts, cookies, false);
- 	unique_match = OPTS_GET(opts, unique_match, false);
-+	inlined = OPTS_GET(opts, inlined, false);
-+	inlined_strict = OPTS_GET(opts, inlined_strict, false);
  
- 	if (!pattern && !addrs && !syms)
- 		return libbpf_err_ptr(-EINVAL);
-@@ -13190,6 +13192,14 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
- 		return libbpf_err_ptr(-EINVAL);
- 	if (addrs && syms)
- 		return libbpf_err_ptr(-EINVAL);
-+	/*
-+	 * Inlined instances are resolved by kernel from function names,
-+	 * so we can't use addresses or pattern resolved to addresses.
-+	 */
-+	if (inlined && (addrs || unique_match || (pattern && strpbrk(pattern, "*?"))))
-+		return libbpf_err_ptr(-EINVAL);
-+	if (inlined_strict && !inlined)
-+		return libbpf_err_ptr(-EINVAL);
+ 	if (!OPTS_VALID(opts, bpf_kprobe_multi_opts))
+@@ -13249,6 +13251,13 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 	if (inlined_strict)
+ 		lopts.kprobe_multi.flags |= BPF_F_KPROBE_MULTI_INLINE_STRICT;
  
- 	/*
- 	 * Exact function name (no wildcards) without unique_match:
-@@ -13224,6 +13234,8 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
- 
- 	if (retprobe && session)
- 		return libbpf_err_ptr(-EINVAL);
-+	if (inlined && (retprobe || session))
-+		return libbpf_err_ptr(-EINVAL);
- 
- 	attach_type = session ? BPF_TRACE_KPROBE_SESSION : BPF_TRACE_KPROBE_MULTI;
- 
-@@ -13232,6 +13244,10 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
- 	lopts.kprobe_multi.cookies = cookies;
- 	lopts.kprobe_multi.cnt = cnt;
- 	lopts.kprobe_multi.flags = retprobe ? BPF_F_KPROBE_MULTI_RETURN : 0;
-+	if (inlined)
-+		lopts.kprobe_multi.flags |= BPF_F_KPROBE_MULTI_INLINE;
-+	if (inlined_strict)
-+		lopts.kprobe_multi.flags |= BPF_F_KPROBE_MULTI_INLINE_STRICT;
- 
++	/* Get the reason of the attach failure from kernel if it's supported. */
++	log_buf[0] = '\0';
++	log_opts.buf = log_buf;
++	log_opts.size = sizeof(log_buf);
++	log_opts.level = 1;
++	lopts.log_opts = &log_opts;
++
  	link = calloc(1, sizeof(*link));
  	if (!link) {
-diff --git a/tools/lib/bpf/libbpf.h b/tools/lib/bpf/libbpf.h
-index 56300be81016..286512037a68 100644
---- a/tools/lib/bpf/libbpf.h
-+++ b/tools/lib/bpf/libbpf.h
-@@ -648,10 +648,14 @@ struct bpf_kprobe_multi_opts {
- 	bool session;
- 	/* enforce unique match */
- 	bool unique_match;
-+	/* attach also to inlined instances of functions */
-+	bool inlined;
-+	/* fail if any inlined instance can't be attached, needs inlined */
-+	bool inlined_strict;
- 	size_t :0;
- };
- 
--#define bpf_kprobe_multi_opts__last_field unique_match
-+#define bpf_kprobe_multi_opts__last_field inlined_strict
- 
- LIBBPF_API struct bpf_link *
- bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 		err = -ENOMEM;
+@@ -13269,6 +13278,8 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 			err = -ENOENT;
+ 		pr_warn("prog '%s': failed to attach: %s\n",
+ 			prog->name, errstr(err));
++		if (log_buf[0])
++			pr_warn("prog '%s': %s\n", prog->name, log_buf);
+ 		goto error;
+ 	}
+ 	link->fd = link_fd;
 -- 
 2.56.1
 
