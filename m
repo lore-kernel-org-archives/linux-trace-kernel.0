@@ -1,102 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229835;
-	b=KkUS4fJVZLLMiSihs1N9F4hmpUIrvQunyvN2fot40lSO1wnAeEhZF3RIaTo8ZcIWrsYN
-	 8OubnSxIUNroFCNSxGvuupeXRZPcdkDItjakJWFzZGlaBvxSL/eS7C+qVEXSBOkCtRTY5
-	 qNR4sHSN0eQf/5/mHMHjT0dIIpzRHwLOPSNhsYrChQnryPtMn2cvndZCLHmXn4REr/gVk
-	 +Hs403CxmzL75SONI6fuont6qgjeqvXVzy1jHYr+f8MyXDVvYbWUUGvznYXzz+OgdfcKa
-	 o174bWVyNBSOrQCKa4qEKeIAsU+08VK1OA91nNWGx0f6PiJhseWHc2pBQ86Vx9hdWMA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-	b=aBns5HK2DYJQcQYsnVLJf69PamxW3ifOacS3QkFDYX1XrHBD04lEF3PLBQEG8SR/mVeg
-	 ZFpVQsNS/pY/pk3pmmTfKmSXnWDdKy398CbWk99QIGvw5roSgMQM9RpcaNoC/MI0+JorA
-	 PqfBIUC1RoFb5oT+fFh3Rs0orlMQZ6hQESvT9lXeXmOL6ebJAPHughURyIVkIXOoU5Dkk
-	 jf/QUp9QMYLYooYWq2+g1SgvzVuS34cIFfLGF7KBpLguxMfYKbUqO8w9vvhqUsD0dWWAj
-	 4q1dYk0xyoUXWVN/yqte8p6WFDbrCkYLSSyUzyG1onzfbGBew10jhr0/lsGpJk1OBaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MQXqIfgW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796229949;
+	b=3c6vE8E2OmX8ri8OJCLTSSM29baALBasDRMdL5T7mWJngDHGgfjLX8qhuGfhPlw0KjUO
+	 qiIV2WRqTZO8WMBFpOvnXBiuwZxSLED+PHyVBCMbpTjX8Cj0P9q0iIK1//aBPQmLOD4I+
+	 J+wqYYSlqCcbIyGLgEaRjUqcYu+7/yeAlbrI1p1MoVBZl6DpEtCaTJ4e7KJnSPtB/H5Jl
+	 FGAhdHSvkXZA9awt7Gxg0z1D+68yiehqBnqnQ7F7qTLVlZIgePwJRCeux2m7Z0qg9HwcV
+	 DrbvUh0tGu9aoVhlyk4r72MoRqRB0YFScwOw7/NFmBEBJOt/ZfKa5TYRO0usWvM+opQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229949;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=h0vkmdG2LxNAgKiV/fz3vwX6PE9PV/qYVlDOE6vdExY=;
+	b=FB0n1NjhWFvE21Fr6DMZSKJ0FoMwED6+e4clPbxFVRp7um7LB1+3L4+2sEf2Anf69FFr
+	 udt7YVe54Z+QrFvHgoIyxM/U8lY0MvhELypXDdje32n/sQb0HJpiY9rrmmbDYFqu2fmNh
+	 qqLK6Hy2F8x0xjf++djGP/JK6wnZYsTZSeyjq1N3u0Fb7UsD4xGQmNdvojDsvt3uQE07x
+	 x+40C2Xid6OUNZGLJPmjF8Ulq8LONRBi1dJqKPl/qkDYQHJYScXDKbW2KFHwWfrKkicix
+	 eqaWpESl657q0o+GQU0b5QVLtH3j0pcQE+b4taF7QA2GF/y75t9fWi+nZrnpyMRwBww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D16WkGnz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECDF606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:43:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AECDF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968B5606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MQXqIfgW
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c51d158acc6so911415866b.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:43:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229833; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z8XwwNld9UajrYvz3zF0jlywZQaph2f3jQ5uO+0jXWbmK1+kLivLUVKzH4R0HEjDJb
-         KfXdko+TWcHyj0gaeEGbnG4rrFPoLTTjRbRGCouErj4xcBWGZVSJcckGN+jVAAniRhlV
-         BA4w2/+uHHn44hJ2QzeZp31iD5mLfbyKFimF6R8qfeYFji11iLTEMDXHSa0Gvvxs2O37
-         J4wmxFjJcwXjsiJO/Ya6m2gnvOSn7IhHMnGfT0kj6xV+yuq3Vf+IYdWQnfcsvEONnNG9
-         uQA7XzRvtv2CPQu/woDj5T5pgqZpvxdpf8dY+W2SYdKl3RBUUg7rjZJxCnZsIqg2p1Aw
-         DNuw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-        fh=xCd27aKWS8rMxQ4q1GwOdbb7B92V4Ljo9U2kNrTfBBg=;
-        b=RdFS7cWxmC/kz8kWu+ZjVE+egidCN7/ai9ptnKZ0OkI6q7gwFFrz5PlZ3iIZHErltu
-         SfuHxtKAtpOUbc66dsciQ6DYMVxzF+igdyXbuK/vswLeTY7Lh6TEu7oSPC5fu5nKXQM/
-         cgRSSHmgjcVjIjZjcjv5icuMb9ly64bTKmZW35MoVmccsuZsnkxJwo1BTSwqNaZHP2PB
-         vzNkV7vHAnl1bJznb5MIul1HVYr1I0mpnZq9T/AcTEP2aTbA/pUKEJzav+IJeEUAKYCS
-         duOqM++hBP/uoxG/SkZyw5tous2qqQNlyrD38boDwHgQ+CHYqTFZPY3jd3xfl1EsQ0LU
-         dVbA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796229833; x=1796834633; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-        b=MQXqIfgWuVCMmX6uSlsi+8JKzunrfoNeTgWeBGBhpFXgei234XPrJVy1CP6B8XtocU
-         evX4lvF55kBVw0Un+FTE8wjhfKliChswcuYXepDz1Poqy+fk1T0dYGqIzUji12OawT/p
-         EXvhiI3iTtSYsRxZIUTBJ4e5nXDOVOdosAX52MLV5dJWaj/YfMBdBDDEyL0IzB0HZemu
-         vkPKEpVVmQOBimsr92D7ck8fs/Nn06PaT0D3Nj9ImROoE45pZp/TADYPzq4LkT9aA2+X
-         6XXH9mZSrn/6LqsS/XdvDuRiEjRwsz9T87ry5OAPxg+q7B+zGZBm3jY2B9C+2TeRdNGy
-         ulMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229833; x=1796834633;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C7npIrRJtCWOEQihtWsQLcFY+N4n28dIaw386EG7HHI=;
-        b=ka9Jr3AlU/3tnaibw1uzC+pRfxGBRkJmxhmUgnIHf3uj1eY1iXGBD3Ev8ajVtjzQ9D
-         7kphnK5oMjsSekD3trTxawC8Esm57duHDHDXE9pfMreErU3gtxDD1/EiNKpM8Hd4X9HP
-         yxz10ci4n2meK8T2XyFoaz8+77mGAtpaEaTro3xHoqzYgOpML/XSaBGKCulDM/yR4haL
-         ZpmugUmA2aCxMg0xRr+LawcZLzwuWOgy8FYD1bOTL7DNMI99+QvlPWfmKoAbTzKPv90s
-         xbyDQCPGWpXAkdJL/IDqyzM9HrVO6n1lJDuIKJej0mnSPJH2U7vc50IRc8OijGTFBLWp
-         VPWQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1I3SORfNO5yfTWCQZgTKmZUP8Kclqu7Koc6+GWke25MonhNUIJt90YmKIf02rYuVe3rl2DkMybLfh9cER5gZV7bA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/SgaAXEJ6nexfTC5mGT3ZT6KPfsg7LkU4lFeKkRwB1FmJ04UD
-	Lh87XK1re+ciVgg/sxADH2PQZY898E10udH0sBXhVQAMKgOpAziRlr6Ce1iK7OUrttZ475cQZF8
-	aelpoKbhmzbtoRek/dQYcsbT8nmPVGMm+ELJ6VG1X
-X-Gm-Gg: AZFdTZfNX9oUHNqbU8R+77SUb4uxtazuej+Q4otrzYogf3h0rekFj5z/1IPRmpiw7/4
-	tM8PXfYNNXcXKW5g16CyQwQYjOXMImyKwVghjzbCzPnrOhsVgZd+dy4Th/J44MrvkLxj39UpsMK
-	AbA1TrGhZGlnNPKQ9osBqeq6eRXkG/1IfLW7SLWSllhNgxZ2rjDfd5wgyn8hsRoG61QBjs4EVx1
-	o03eVY4V7TEAB01nt9iIcsEAHW0UvmhOCcHUe8Aett2CoObg9SNz3csiBdxbtBkNCDeIKp7VWG5
-	HIdE2K/jJW6IpRpGSfjrHGSi2AXdxNgaqlvPAAQOe8e1x/RvDDs+z3aH1JJi9VH3lUUD+bp5NCi
-	G2j3l71UFUYnBbYKDVL/HqRmX8r3ORwOezfbRBT1OG6Hk1RAkl+7tZH6SqtxDQgE5Yw+ocr5+4r
-	uD4aMFGsthu9A1AGJ/OObGh3bcs3sZb9gPEdVnNRHVkeiFLZBhKLeUco5mpB8nvkmb5nAd8S6UR
-	lMv+9sH
-X-Received: by 2002:a17:907:4d0:b0:c51:f6:216a with SMTP id
- a640c23a62f3a-c513aaa8eebmr2651987166b.37.1796229832652; Wed, 02 Dec 2026
- 08:43:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D16WkGnz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72CB1F00899;
+	Wed,  2 Dec 2026 16:45:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229949;
+	bh=h0vkmdG2LxNAgKiV/fz3vwX6PE9PV/qYVlDOE6vdExY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D16WkGnzlaTQbJa2kx80TggBU1C5yozYd0SGh0sJTBnfdklCvlCuSscENo28WCQlI
+	 /EO/cal3mkcgAYQEFIrHnTHDs26lzH8g/Cjk0+4hWnUvhCvISCXW4zvywYMs9E95dG
+	 X8nxsc1Tb2mLwQSVHHWIwtA4vsDXcTmVOgb9lL5TEINI4nJma9CEIaDB7kUlP5EIi3
+	 oE7aXTXLrb2YOFSQqgNZqQlDJD4IJA1NIkl+h7ww6ZUAeDM8zOax2ckS/Wh5P7jvSk
+	 EVoFBwZD6uE9BR35g+coShYiy0/loVixdHuXL5a4K2g7Zv9kFi3IUMQ212XFMz/vQ5
+	 YT1dOUGONqBIA==
+Message-ID: <sashiko-outbox-246248@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and
+ event file removal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Antoine Tenart" <atenart@kernel.org>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261202162333.168965-1-atenart@kernel.org>
+References: <20261202162333.168965-1-atenart@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 16:45:48 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -105,88 +59,99 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-8-jthoughton@google.com> <20261202083259.6a20484c@gandalf.local.home>
-In-Reply-To: <20261202083259.6a20484c@gandalf.local.home>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 11:43:15 -0500
-X-Gm-Features: Aa3M54oUhvU1418s_h0NkGLyoe9wE-NiCxtOMeC4Ks4BoZGFIIGqNqv-nmQ3RAA
-Message-ID: <CADrL8HWgLMrWAVF9R+7g1HhRLW63H2fybQBtvJaCXVQDdaYBdQ@mail.gmail.com>
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 8:33=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org>=
- wrote:
->
-> On Wed,  2 Dec 2026 02:39:14 +0000
-> James Houghton <jthoughton@google.com> wrote:
->
-> >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> > -             if ((unsigned long)str_val < TASK_SIZE)
-> > -                     ret =3D strncpy_from_user_nofault(str_field, (con=
-st void __user *)str_val, STR_VAR_LEN_MAX);
-> > -             else
-> > +             if ((unsigned long)str_val < TASK_SIZE) {
-> > +                     /*
-> > +                      * Synthetic events may fire in any context, incl=
-uding
-> > +                      * kernel threads, which have no user memory to r=
-ead.
-> > +                      */
-> > +                     if (unlikely(!current->mm))
-> > +                             ret =3D -EFAULT;
-> > +                     else
-> > +                             ret =3D strncpy_from_user_nofault(str_fie=
-ld,
-> > +                                             (const void __user *)str_=
-val,
-> > +                                             STR_VAR_LEN_MAX);
-> > +             } else
-> >  #endif
->
-> Instead of adding all these crazy checks, and then we need to play
-> whack-a-mole when we add a new one that triggers the warning, can't you a=
-dd
-> a helper function for this?
->
->         strncpy_from_user_trace_nofault()?
->
-> Where it can be used by places that do not care if there's an current->mm=
- or not.
->
-> If you are reading user space for tracing purposes, it may be done from a
-> kernel thread too, and that's not a bug. It should simply return -EFAULT.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] tracing/probes: UAF on file->filter and file->tr after
+  free_link_rcu()
+--
 
-Hi Steve,
+commit e46b0b6beaf53f9316361be522e07400739512b0
+Author: Antoine Tenart <atenart@kernel.org>
 
-Thanks for the feedback! Yes adding strncpy_from_user_trace_nofault()
-would be much better, but I think I'm going to drop this patch anyway
-given the feedback on got on patch 6[1].
+tracing/probes: fix race between probe execution and event file removal
 
-[1] https://lore.kernel.org/kvm/a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fa=
-stmail.com/
+This commit takes an event_file_get() reference on link->file in
+trace_probe_add_file() and releases it via call_rcu() in
+trace_probe_remove_file() so link->file is not freed while a probe handler
+is still running.
+
+> diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+> index cff55dcae36f2..c249256dea80d 100644
+> --- a/kernel/trace/trace_probe.c
+> +++ b/kernel/trace/trace_probe.c
+> @@ -2812,6 +2812,7 @@ int trace_probe_add_file(struct trace_probe *tp, st=
+ruct trace_event_file *file)
+>  		return -ENOMEM;
+> =20
+>  	link->file =3D file;
+> +	event_file_get(file);
+>  	INIT_LIST_HEAD(&link->list);
+>  	list_add_tail_rcu(&link->list, &tp->event->files);
+>  	trace_probe_set_flag(tp, TP_FLAG_TRACE);
+> @@ -2831,6 +2832,14 @@ struct event_file_link *trace_probe_get_file_link(=
+struct trace_probe *tp,
+>  	return NULL;
+>  }
+> =20
+> +static void free_link_rcu(struct rcu_head *rcu)
+> +{
+> +	struct event_file_link *link =3D container_of(rcu, struct event_file_li=
+nk, rcu);
+> +
+> +	event_file_put(link->file);
+> +	kvfree(link);
+> +}
+> +
+>  int trace_probe_remove_file(struct trace_probe *tp,
+>  			    struct trace_event_file *file)
+>  {
+> @@ -2841,7 +2850,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
+>  		return -ENOENT;
+> =20
+>  	list_del_rcu(&link->list);
+> -	kvfree_rcu_mightsleep(link);
+> +	call_rcu(&link->rcu, free_link_rcu);
+
+[Severity: High]
+Can an in-flight probe handler still hit a use-after-free on file->filter
+or file->tr even with event_file_get() holding a reference on file?
+
+event_file_get() only delays freeing the struct trace_event_file slab
+object itself; it does not delay the teardown of sub-objects hanging off
+file when trace_probe_remove_file() returns without waiting for an RCU
+grace period.
+
+CPU0                              CPU1
+kretprobe_trace_func()
+  file =3D link->file
+                                  disable_trace_kprobe()
+                                    trace_probe_remove_file()
+                                      list_del_rcu(&link->list)
+                                      call_rcu(&link->rcu, free_link_rcu)
+                                  unregister_trace_kprobe()
+                                    unregister_kprobe_event()
+                                      ...
+                                        remove_event_file_dir()
+                                          free_event_filter(file->filter)
+                                          file->flags |=3D EVENT_FILE_FL_FR=
+EED
+                                          event_file_put(file)
+  __kretprobe_trace_func()
+    trace_event_buffer_commit()
+      __event_trigger_test_discard()
+        filter_match_preds(file->filter, ...)
+          <-- use-after-free on file->filter
+
+remove_event_file_dir() frees file->filter synchronously before calling
+event_file_put() and leaves EVENT_FILE_FL_FILTERED set in file->flags.
+
+Similarly, during trace instance removal (__remove_instance() ->
+event_trace_del_tracer()), tracepoint_synchronize_unregister() only waits
+on tracepoint_srcu and rcu_tasks_trace rather than standard RCU, so
+__remove_instance() can free tr->array_buffer.buffer and tr while an
+in-flight probe handler is still accessing link->file->tr.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202162333.1689=
+65-1-atenart@kernel.org?part=3D1
