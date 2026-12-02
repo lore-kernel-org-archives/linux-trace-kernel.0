@@ -1,75 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245471;
-	b=ZmQ0oDQiOchFxIBlHRpk/Ys8nsqL6QVSM+GJZJuWWWBPgJCi33lyaBW4Tlh4VqAEeEa9
-	 CQW8yiNP0CgGFGJ8+t5rxWXRehQ8Um7uokYePZFla9VlxmFXIPOlrnPZxaSgQRaR9k3R7
-	 iqnUXAm55V1Ek+J1s0z/Rv6/gtKZ+wQkAOmf2Nkk3iNbjLgXNLuKXzQcCpI/pWWD8V4QI
-	 wMcBvXc4RQa2QUp97EAOEJ7r2Eczofig6AQ7uPjq/+tI8SHpS9s5ctuKd7JNh/bdwQvn9
-	 tbkMiimpgWIlEb6RvWiGAvVYWAaiMu31OlStPlGxdwjXPS3rOx3yPmMXPMMwYItRBiQ==
+	t=1796245475;
+	b=xUdP2QWskXT6k0qH/6/t6CzM2UBwyytCafPVvnBW6DIvEITAWLJz5AsvXxUJ5P7rgJq+
+	 b+VNO0vcHqblTqnaALHMNVd0okG/7y5dkK7VOsQZLtN4zNLrLYp67/fNxsjVnHpdhVD2M
+	 zr08x85X8MDNa4uHR0IQcpwbp71MgBLEugDIXqEonVwPBrrTVZMCFcckD4nJ7ON5Qj62n
+	 rauLVFZW6P2ad18eVN/Kp1EJb3mmmHtLaI/O6GBzPnMIQJtjtvPimPflKaiOPEt5Gl5tG
+	 t40XbM24KmkuSkgFETm4mjP+ufG0ynI7fzQf23ANWVzxBx1NoyrRCcpyatb36XcWHWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245471;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
-	b=ShFWdo2TjEBedzEnQhfL3FMQ5yei6zLfqOyuFx0LifhYrLglIViZHM2EmdpGYo3AN+zK
-	 9PPGgFweMAf15gjBUC847HmC8AnIvt5ydqeSbSpi25W/pgujzc6RwxABVe+5VY4/9fV6B
-	 am9YRoosGPsIv7kjlzJLjAtSXVX5xKePeXPydoOGRpVSh332MhPQd4geKqypbpIjC+V0t
-	 8zwxu6nzL9Gin7HHP3637IUuvnc3BYsJcIuquNPYZLBOUClRcY8ZkT1SH+dSY3LGfVaQu
-	 4qc47lzQ9mMNC/yGqAMrYz58ptBb8/Rrk+3eyGMt3FBYO4kGUOT8a0sZZ/48TUyRk7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245475;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2Awvk9QuZ7PsNcvCuda7iR7fjHekUm2P+vdokTVO3+o=;
+	b=z6c5E6A8e+swyPaH6QNRGlMiUpPx8Ztj6tdxSdmHACCD9RiVvBFVFNdNzSvtfK+O40Tv
+	 i7LgVjESpp2E/jU9QdiPrRS7xlZ3WYb7pozKNkGiliVYEh3QMuJSsQttcP52dNcpNfMhl
+	 v+7UwS5WP4F7sEMxfcH26lZdFP3GelX5UfJ4Y2z6S7JpvyXzTfPicOr4dAsOUpCPlp4dw
+	 PHECJMGu2EDyVzhCyNG0tYDZ+HV5o6zSXVav8XOlkZz4QS0/NoVNtvF2+o/VYMSZM3DVy
+	 8Hwy0LokP3ZV/N6FxgL2ztx5DFC177UsitrDMvlPU2OVZ4PrQdnk0GTzNNgidHbmo/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBmSsxfF;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vs91V22h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8C0606A6AC
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D8C0606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8440460A2626;
+	Wed,  2 Dec 2026 21:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBmSsxfF
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8626dd59f73so12668758a34.1
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796245470; x=1796850270; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
-        b=MBmSsxfFpwbm2aiO84xDMNlwi49lsrX0M34Mjll1TFECpB4FmSWOfWUpcZMAAsHjBS
-         QEcKLmPbKkEx5VhyRhumSOEMknl32647iFEfZ0wXBD3D+Ll0oO8Rr36+rAUw8BuRuZXb
-         8k6N8wJFDPL6zXDSTh9ciFIGX2JGEwTJ0Oj4lH0so+H3j2Zl85EiWBbiDbCsyNG1lm2/
-         E250OLqOSyQgsB+fshiRFnbcrbajzOQATFC3GGjd0CKmH8avwE2wQMcorGWDrib9lF2r
-         uFFXhYwuXYR12qnVJSqhzVHRcRKFCPYKM8iy/qPmKzkSTEFZgM6kVwBQYL+lZO1mckvA
-         lrww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245470; x=1796850270;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
-        b=A2l9snVtMdNANZH+NGOin/6T8DtAVGZw2kd7It0dwv2eKXS7JvmaGWjfYfA/1QfU3B
-         /QICsIJp6LnJ/onp4A/3BtacXNE/oiWjEegU//sKttihWvwATJ61L1YusEY5AMYfu9Qr
-         kQdpncaksFcrOovteH0EAaSQAM72x5dotDHz0GtCPensbVEv78Rpu7bQsm9bDLI/cgGn
-         CnVM7u/JqGhZY/mW2Jwa7keG4by+iSWN+nH2URGNqsi1UiIc6oRaU+RD6qAa8yK2T8GF
-         JOTu13ioEiOUuQd4SruK5K34u44uAOF4Z30evMBfaZmzGuHiRv4ZIZOwarT+xqchTvKY
-         bSGw==
-X-Forwarded-Encrypted: i=1; AL+hErH9S11PeRmpLkr2vAUR7yd2dD7Fc6sBgz2Su0F9cGn0hnE5Q6vBhQVxdhR8evVPQrqJBBf8arqgZdkNWU7uQlYoGKc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MzemZhSmE4SA+RgN/ahzMzzP+l7VCswcYKJrQMxYD/l8p8Y6X
-	so2xyqzKGwPnsb2yQ0q4Y4UnIwK/zxD6+KUq6CZzw6pNvQlnOSwnqD6TOv3o9Xkls6M6VRucjYp
-	AtHEbyaObvw==
-X-Received: from jahl18-n2.prod.google.com ([2002:a05:6638:8c12:20b0:619:b583:7fd])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:50a1:b0:55b:f8cc:aef1
- with SMTP id 5614622812f47-57a0a930345mr41085290b6e.15.1796245469513; Wed, 02
- Dec 2026 13:04:29 -0800 (PST)
-Date: Wed,  2 Dec 2026 13:03:56 -0800
-In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vs91V22h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B341F0092B;
+	Wed,  2 Dec 2026 21:04:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796245475;
+	bh=2Awvk9QuZ7PsNcvCuda7iR7fjHekUm2P+vdokTVO3+o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Vs91V22hACaABxkCcP/PcFF0q41ep5AGYrHoDVgQ2x24Z7iL+9PKED3NRFqxlOXvT
+	 4Tw06ih18UPQ5p1Fnxpgjw+j6LefE0GHfCaQlXwnZBMr2cS5tx8KXP/S11+yGqeJxi
+	 V6wEwBRfn+Rcn4VbEZtT4jPSgfyzrFKaT68gL/GFYswWXGQz0bqqe7gPLxpHh374/N
+	 QABcIyUJsyfeYrVY3zUQR3wvZr+uKCIZljGNSC7cN5bkf+V7TDsMyNVS8g8m62bOBo
+	 hb813B33sjV7qGXTc7pxJ5RL9wPoKPt+rKDuaiDsWqkgJ8i9e7dnbtwl9+xxOi3+Rk
+	 7D4Ackn4VwX5Q==
+Date: Wed, 2 Dec 2026 21:04:24 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
+	selinux@vger.kernel.org
+Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
+ the anon page offset
+Message-ID: <axCFJKIR6Ff-AvFw@gremlin>
+References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
+ <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+ <aw77YIEHrFcxsS7Z@gremlin>
+ <51d348b4-fa35-404a-842e-4e1c34e63a2f@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -78,119 +72,221 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202210415.517651-1-bgardon@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202210415.517651-7-bgardon@google.com>
-Subject: [PATCH bpf-next v4 06/17] sched/psi: add a tracepoint to psi_avgs_work()
-From: Ben Gardon <bgardon@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>
-Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
-	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ben Gardon <bgardon@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Ingo Molnar <mingo@redhat.com>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, 
-	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
-	K Prateek Nayak <kprateek.nayak@amd.com>, linux-trace-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <51d348b4-fa35-404a-842e-4e1c34e63a2f@kernel.org>
 
-From: Roman Gushchin <roman.gushchin@linux.dev>
+On Tue, Dec 01, 2026 at 09:07:59PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/1/26 19:25, Lorenzo Stoakes (ARM) wrote:
+> > On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
+> >> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
+> >> first PFN of the range in CoW mappings, such that __vm_normal_page() can
+> >> reliably identify CoW'ed anon folios without arch support for pte_special.
+> >>
+> >> However, vm_pgoff is also exposed to user space as the file offset,
+> >> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
+> >> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
+> >> reports PFNs to CAP_SYS_ADMIN.
+> >>
+> >> Consequently, such mappings can leak physical addresses to user space. In
+> >> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
+> >> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
+> >> mapping of /sys/fs/selinux/status can leak PFNs that way.
+> >>
+> >> We don't want to expose the PFNs of mapped pages to user space.
+> >>
+> >> Now that we have the anon page offset per VMA, let's fix it by storing
+> >> the PFN in there instead. That value is never exported to user space.
+> >>
+> >> We already handle the anon page offset properly during VMA splits etc.
+> >> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
+> >> which includes any PFNMAP mappings.
+> >
+> > Hmm, I think unmergeable is not the right criteria here, and is in any case a
+> > really confusing predicate to use, this has nothing to do with VMA merging.
+>
+> It's documents that way in the comment:
+>
+> "update its anonymous pgoff to match the new location to increase its chance of
+> merging."
+>
+> Only merging really requires it.
 
-Add a bare tracepoint to psi_avgs_work() to allow BPF programs to
-monitor memory pressure.
+I mean it's a bit of a stupid comment really, it doesn't 'increase' the chances
+of a merge it is the only way you might possibly get one.
 
-Add include/trace/events/psi.h to the PSI entry in MAINTAINERS.
+But really it's about keeping anon pgoff consistent.
 
-Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
-Co-developed-by: Ben Gardon <bgardon@google.com>
-Signed-off-by: Ben Gardon <bgardon@google.com>
----
-v3 -> v4:
-- Switched from TRACE_EVENT() to bare DECLARE_TRACE() (psi_avgs_work_tp)
-  so no pointer-only tracefs event ABI is exported.
-- Added include/trace/events/psi.h to the PSI entry in MAINTAINERS.
+And since we do propagate and update (and on dump, report) it, it's good to keep
+that consistency where we can.
 
-v3: https://lore.kernel.org/all/20260127024421.494929-14-roman.gushchin@linux.dev/
+But yeah I see the logic.
 
- MAINTAINERS                |  1 +
- include/trace/events/psi.h | 19 +++++++++++++++++++
- kernel/sched/psi.c         |  6 ++++++
- 3 files changed, 26 insertions(+)
- create mode 100644 include/trace/events/psi.h
+I think it's better in general to minimise what gets special treatment htough.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d4ef52c5594b..8bb61211b7f0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -22397,6 +22397,7 @@ M:	Suren Baghdasaryan <surenb@google.com>
- R:	Peter Zijlstra <peterz@infradead.org>
- S:	Maintained
- F:	include/linux/psi*
-+F:	include/trace/events/psi.h
- F:	kernel/sched/psi.c
- 
- PROPELLER BUILD
-diff --git a/include/trace/events/psi.h b/include/trace/events/psi.h
-new file mode 100644
-index 000000000000..838dc95c3401
---- /dev/null
-+++ b/include/trace/events/psi.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM psi
-+
-+#if !defined(_TRACE_PSI_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_PSI_H
-+
-+#include <linux/tracepoint.h>
-+
-+struct psi_group;
-+
-+DECLARE_TRACE(psi_avgs_work,
-+	TP_PROTO(struct psi_group *group),
-+	TP_ARGS(group));
-+
-+#endif /* _TRACE_PSI_H */
-+
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
-diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
-index 7c5381423334..d89c40902492 100644
---- a/kernel/sched/psi.c
-+++ b/kernel/sched/psi.c
-@@ -141,6 +141,10 @@
- #include <linux/psi.h>
- #include "sched.h"
- 
-+#define CREATE_TRACE_POINTS
-+#include <trace/events/psi.h>
-+#undef CREATE_TRACE_POINTS
-+
- static int psi_bug __read_mostly;
- 
- DEFINE_STATIC_KEY_FALSE(psi_disabled);
-@@ -607,6 +611,8 @@ static void psi_avgs_work(struct work_struct *work)
- 				group->avg_next_update - now) + 1);
- 	}
- 
-+	trace_psi_avgs_work_tp(group);
-+
- 	mutex_unlock(&group->avgs_lock);
- }
- 
--- 
-2.56.1.911.g883d8bcb20-goog
+>
+> >
+> > vma_is_mm_managed() I think would be better to use? It means mixed maps won't
+> > get their anon offset updated but it's meaningless for those anyway.
+>
+> I can do that.
+>
+> >
+> >>
+> >> This has medium urgency. Do not CC stable, as backports would be tricky
+> >> either way and not worth it.
+> >>
+> >> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
+> >> Reported-by: Chris Mason <mason@kernel.org>
+> >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> >
+> > Oh David :)) what hast thou done to my baby?
+>
+> Hey, I took good care of your ugly (anonymous) baby, I swear!
 
+If I'm the father it can't be ;)
+
+>
+> [...]
+>
+> >>   *
+> >> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
+> >> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
+> >> + * first PFN in the range.
+> >
+> > unmergeable -> non-mm-managed. But it feels like a bit overwrought to talk about
+> > it there.
+> >
+> > I mean faulted VMAs of other kinds do not change them and that's not listed as
+> > an 'edge case' really.
+> >
+> > So I'd prefer to just drop that bit.
+>
+> Whatever you prefer, it nicely matched the comment update in vma_start_pgoff().
+>
+> But I'd keep the second part:
+>
+> Edge cases: CoW MAP_PRIVATE-pfnmap regions have it set to the first PFN in
+> the range.
+
+Thanks and, yeah sorry maybe wasn't clear, do keep that 2nd part!
+
+>
+> ?
+> >
+> >> + *
+> >>   * Returns: The anonymous page offset of the start of @vma.
+> >>   */
+> >>  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
+> >> diff --git a/mm/memory.c b/mm/memory.c
+> >> index 90fc7c3951247..82e1ec8e44e74 100644
+> >> --- a/mm/memory.c
+> >> +++ b/mm/memory.c
+> >> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
+> >>   *
+> >>   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
+> >>   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
+> >> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
+> >> - * mapping will always honor the rule
+> >> + * set, and the anonymous page offset will point to the first PFN mapped: thus
+> >> + * every special mapping will always honor the rule
+> >>   *
+> >> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
+> >> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
+> >> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
+> >>   *
+> >>   * And for normal mappings this is false.
+> >>   *
+> >> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
+> >>  				if (!pfn_valid(pfn))
+> >>  					return NULL;
+> >>  			} else {
+> >> -				const pgoff_t index = linear_page_index(vma, addr);
+> >> -
+> >>  				/* Only CoW'ed anon folios are "normal". */
+> >> -				if (pfn == index)
+> >> -					return NULL;
+> >>  				if (!vma_is_cow_mapping(vma))
+> >>  					return NULL;
+> >> +				if (pfn == linear_anon_page_index(vma, addr))
+> >> +					return NULL;
+> >
+> > My word :))
+> >
+> > Not sure if it'd be better as a helper at this point actually? Like:
+> >
+> > static bool vma_is_cowed_pfnmap(const struct vm_area_struct *vma,
+> > 		unsigned long pfn, unsigned long addr)
+> > {
+> > 	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
+> >
+> > 	if (!vma_is_cow_mapping(vma))
+> > 		return false;
+> > 	/* See vma_set_cowed_pfnmap(). */
+> > 	return pfn == linear_anon_page_index(vma, addr);
+> > }
+>
+> Not sure.
+>
+> There is like a single user and we definetly don't want any more? I mean,
+> __vm_normal_page() is all about exactly that.
+
+Yeah, maybe could be a __xxx() function? Or as you suggest
+
+The motivation here is to abstract 'how do we see if a PFN map is CoWed' from
+the (hideous) mechanism basically.
+
+>
+>
+> We could wrap the linear_anon_page_index() into vma_cow_pfnmap_pfn() [see below].
+
+Sounds good to me!
+
+>
+> [...]
+>
+> >>
+> >> -	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
+> >> -			      pfn, &vma->vm_pgoff);
+> >> -	if (err)
+> >> -		return err;
+> >> -
+> >> +	if (is_cow) {
+> >> +		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
+> >> +					     vma->vm_end);
+> >> +		if (err)
+> >> +			return err;
+> >> +		vma_set_anon_pgoff(vma, pfn);
+> >
+> > I think it would be nice to abstract this rather than to open-code the
+> > implementation like:
+> >
+> > static void vma_set_cowed_pfnmap(struct vm_area_struct *vma, unsigned long pfn)
+>
+> cowed_pfnmap ... nothing is cowed yet. it's a cow pfnmap mapping.
+
+Lol I'd moan about you and names but actually I knew this was a bad name when I
+typed it and it was like 'screw it he'll get the gist and think of something
+better maybe' lol.
+
+>
+> And we are setting the first pfn. Hm ...
+>
+> vma_set_cow_pfnmap_pfn ? (vma_set_remap_pfn is too generic IMHO)
+
+And there we are, much better thanks :)
+
+>
+> Thanks for the review!
+
+NP. Now I should rest probably, lol.
+
+>
+> --
+> Cheers,
+>
+> David
+
+--
+Cheers, Lorenzo
