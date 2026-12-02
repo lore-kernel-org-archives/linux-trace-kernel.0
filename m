@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221249;
-	b=X5atVMIKJTfvVw054BDRO1GfKLuGlo0d56wpGBEjog0B4h041sEQuQUapnTf7OhugFgN
-	 7IZyFGEaiinVS9XM6bxnzwhtX7yFX4ImaYv9sX3KBbrr0sYqCYKK6UIXneXzVrle95Sc0
-	 A9YFnFj2nx0i7YCcOsW8SfIUzGyM130TV65d/cG3sSl1UdsEJAqhGApSmHUY6nyZr6Vjx
-	 xrog3Jo71c92XJf0oSEUshQb/J0UHhC0LmuQx/V0rfumFxzJajw6LZQmtlgS8I4gLwdoH
-	 l1hJFRRBIJHlxXbKl7edJJT++OeqcZePlRaGVu+c69qjXb/ttPOm/y2b+yEsQhUYYwg==
+	t=1796223909;
+	b=JqfbUVAoaHBrp7RguKqpckA2fz1XGE9V+WLjSS6yuIcFR6GLrdbovf1qAlWlFlW4WD6j
+	 Mnp22C/E5TxLajTcWlG/lQsAFhcgooXr47Ed7xqFiCytBGk1bUbJItn7pkaVbwSsyEIpx
+	 qYqkLMuorRNud0Z0wdeepEvy5AGOG7LLlz1Peqk9/8sxcLb4ce4peUmGXe3rknnMPHD7A
+	 BN45KOHD509VUFYCOOi7BtBEmFJzqAuwXX8V6qUF24gNRIR+cA75bIQrAhyJ1bjGFiGyj
+	 ZOXD+SjsIGN4C9Zj55/BNnoyVstbEB1Lfc9wzge6JB6aLlKuhXARJ0XZBGZTJkSWtNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221249;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=B2/jpO8Dwqrc5yuv3v+oS1bGVrBFhPgwT2+0PpBZitU=;
-	b=G1B7E5VzBrxlctdgClsqPgFyMwsbDsmz7tXa70/q3fj8OOlKYHOV2VqfziRrFheV6j80
-	 f7+m3MCDsYx9Po+xraqs4NL+3CABOD5DvtDbbgh1Pi6SD1LlRNtzLHPohkmC5e847JvBn
-	 PYiUwfXva+jGIhR3qF8vT2fiL+zQgiUFHRVUqWAr/GR17AXdZLbENu44a+YSS/NNyb5er
-	 9aV2UzQ3+K9LO6Qp9+ExGy1PtwlFCjU7yGNY2v4024m976Ywe6JscRncX9jiKsgDPGLsO
-	 4JcsWJeD5qXFQDCgHTUq7HiaFYJYVmFT3N14bz8Ch0evF2Hdk9WmC91npo0o8c6/v5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223909;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
+	b=wLpSs+xqHw5xs/Y2M+/007gC9vl2imUbTzQ/lQOSBGp2KoYi2kI6MPZCx1pZG986R15I
+	 seiCsvpBh4tKJOUBhR9zRpYw54CU6bJ1cL/PhXTPgvifU0QHWIVBdp864QqCFmmrBxS0q
+	 5qP6NK/RZ6D8lIrMmCJiEK+Xrt52zWaj+OPNKTanWId2kV3aY/VZnINCQMB+YTEgofZAq
+	 5XtK/K4BcYNBYZtDAeJk8FaiqXm0TfV+0L+ZvpawvSaVWyzk04Z4by5x9RPA0TdUN6kw4
+	 NuE0dtyHlmv7ui56tLL+5NKu2fPbsqz+daGvMI9Dls8SmZLsP3YJPIZaJ1bv8NpQmLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5Mwnd3yz;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91B9606A323;
-	Wed,  2 Dec 2026 14:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C91B9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA12606A322;
+	Wed,  2 Dec 2026 15:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5Mwnd3yz
-Received: from omf11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 94B661402E8;
-	Wed,  2 Dec 2026 14:20:41 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf11.hostedemail.com (Postfix) with ESMTPA id 39C712002A;
-	Wed,  2 Dec 2026 14:20:39 +0000 (UTC)
-Date: Wed, 2 Dec 2026 09:20:38 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind
- a rethook
-Message-ID: <20261202092038.11dda9bc@gandalf.local.home>
-In-Reply-To: <20261202091811.47c419ff@gandalf.local.home>
-References: <20261202001852.71375-1-evanfengff@gmail.com>
-	<20261202091811.47c419ff@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3500E1F00893;
+	Wed,  2 Dec 2026 15:04:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796223908;
+	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ONb3FUWH1jNxbULVFXZZD0cPgZkB3i5SuLU4tuJbXOyZcyGtTCoZxH7B3oMko7XN3
+	 qVbnU0GaRJCRZh9JPXaB9meD1FskBdu83q5U1pqdw6wCqOMVEo9lrBOW9ieXNXO5Me
+	 L50d2useofWwNM86rgRBj7jRlLkJMgLDZZI98gTCCXMPsHIfyP8iB/einvP189GH2o
+	 jtPthSWxZ3ehqd+kgh2un8Yg8syyakoEQedxofMv5nXULF0scZ1ZtcCne3yHstdEU+
+	 f4Ijph3l981X+zKFqK8tHVX7s2n72xWHAtI9mdnEsES5a0BjQCxvNi7cRqDHQqcK6B
+	 C9CH8qfeFPP+g==
+Message-ID: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+Date: Wed, 2 Dec 2026 16:04:50 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -65,64 +51,127 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: pzuun47godbew8g8myyicfdroo6qehme
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 39C712002A
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18ZPMw2bQ2px30ps76dvssKXhdD8m7PVuU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=B2/jpO8Dwqrc5yuv3v+oS1bGVrBFhPgwT2+0PpBZitU=; b=5Mwnd3yzPIfXArrUf/po/ntJJcb/CgF9O1QllRsIFJmNBfscKKeu34vsBzCO8HXLg2U2V/W6KCz0TzuGWYUR8kMnNpCYtI9IGBW0Y420eB7NQDqvo9r2a4w0MbYqVDToW1TlEaBrsxmVwdRTcKZ5EVP1CvceefjpY67VVvzWBvM=
-X-HE-Tag: 1796221239-118724
-X-HE-Meta: U2FsdGVkX18IAHM6Uz/n+rcTz4taDscAASigHNef1ThPb+ima7DcZWZBvg53gqEtAXz0lXgDgN9ughx+XFJkuURMXpuW7jgeRY1+hyl8NxPrrlf/uLMXx/BLyaYsnqjfuDc9xEa/30bwmA1sIC0db6mBUlIOU+X/Yfr8B1O945H+RbovyMobjIZdsojUyUzzJz4SUYaldetp9vhBosILQGZG3tDn8CL/j7YEnNGdDLRWdouX34JAyZiJS4KdMW4meVQYY65Qj1AFc1GAuBSMyFn/1tt2wCcvnvkD3snrIZ/UqOyi+moTSeR1XIWSV1zVHvGS+RDW9c4wHZaQxu0Bn9o0DQHwEQQojUs1pkxFHdtGiGPEmS2GiPoAvus0dRrw
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+To: James Houghton <jthoughton@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
+ Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
+ Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 09:18:11 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+Hi James,
 
-> Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+Le 02/12/2026 à 03:39, James Houghton a écrit :
+> Hi everyone,
 > 
-> This should go via the x86 tree.
+> This series comes out of a set of bugs that were found in KVM where the
+> kernel can sometimes write to a random process's user memory[1]. Sean's
+> KVM fixes for those have since been merged, e.g. commit 2520694e6048
+> ("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+> They are still required with this series, as they also handle the case
+> where the VM is destroyed from another process, which this series can't
+> detect.
+> 
+> We hit one of the KVM bugs in production, and it was challenging to
+> debug. This series makes such bugs, where the kernel is doing uaccess
+> without an mm, much more obvious.
+> 
+> The beginning of this series includes fixes for similar bugs found
+> through static analysis with Claude Opus 5.5.
+> 
+> The main change in v2 is where the new check lives. Following Arnd's
+> suggestion[2], it is now in access_ok() itself, plus the masked user
+> access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
+> accessors, instead of in each generic copy helper. This covers more
+> (e.g. get_user(), put_user() and clear_user() on most architectures),
+> and makes most new user access code get the check automatically. See
+> "Changes in v2" below for the full list.
 
-Also if the x86 maintainers would like to see the impact of this patch:
+I'm a bit concerned with this change. It impacts hot pathes. All has 
+been done to get access_ok() as light as possible over the years, and 
+nowadays we are on the way of removing __get_user() with the argument 
+that access_ok() is so light that there is almost no difference between 
+get_user() and __get_user(). It looks like your series goes in the 
+opposite direction.
 
- ~# echo 'r:myexit do_exit ' > /sys/kernel/tracing/dynamic_events
- ~# trace-cmd start -e myexit -e sched_switch -R stacktrace
- ~# trace-cmd start -B foo -p function_graph -l do_exit
+Also about the masked user access path, the principle of that path is to 
+be branch-less, the whole purpose was the remove the test/branch from 
+access_ok(). With your new check it is not anymore branch-less
 
-Which produces:
+For a very simple function like:
 
- ~# trace-cmd show
-[..]
-             sed-35746   [003] d..2. 257700.284656: sched_switch: prev_comm=sed prev_pid=35746 prev_prio=120 prev_state=R+ ==> next_comm=rcu_preempt next_pid=16 next_prio=120
-             sed-35746   [003] d..2. 257700.284668: <stack trace>
- => trace_event_raw_event_sched_switch
- => __traceiter_sched_switch
- => __schedule
- => preempt_schedule
- => preempt_schedule_thunk
- => _raw_spin_unlock_irqrestore
- => sched_move_task
- => do_exit
- => return_to_handler
+long mytest(long *ptr);
+long mytest(long *ptr)
+{
+	long val;
 
-The above stops at "return_to_handler". With this patch applied:
+	if (get_user(val, ptr))
+		return 0;
+
+	return val;
+}
+
+Without your patch it is:
+
+00000000000030b0 <mytest>:
+     30b0:	39 20 ff ff 	li      r9,-1
+     30b4:	79 29 04 80 	clrldi  r9,r9,18
+     30b8:	7c 23 48 40 	cmpld   r3,r9
+     30bc:	41 c1 00 14 	bgt-    30d0 <mytest+0x20>
+     30c0:	e8 63 00 00 	ld      r3,0(r3)
+     30c4:	4e 80 00 20 	blr
+
+     30d0:	38 60 00 00 	li      r3,0
+     30d4:	4e 80 00 20 	blr
+
+With your patch it adds two memory reads to read paca->__current->mm:
+
+00000000000030e0 <mytest>:
+     30e0:	e9 2d 06 58 	ld      r9,1624(r13)
+     30e4:	e9 29 04 b0 	ld      r9,1200(r9)
+     30e8:	2c 29 00 00 	cmpdi   r9,0
+     30ec:	41 c2 00 24 	beq-    3110 <mytest+0x30>
+
+     30f0:	39 20 ff ff 	li      r9,-1
+     30f4:	79 29 04 80 	clrldi  r9,r9,18
+     30f8:	7c 23 48 40 	cmpld   r3,r9
+     30fc:	41 c1 00 18 	bgt-    3114 <mytest+0x34>
+     3100:	e8 63 00 00 	ld      r3,0(r3)
+     3104:	4e 80 00 20 	blr
+
+     3110:	0f e0 00 00 	twui    r0,0
+
+     3114:	38 60 00 00 	li      r3,0
+     3118:	4e 80 00 20 	blr
 
 
-             sed-1101    [002] d..2.   217.519332: sched_switch: prev_comm=sed prev_pid=1101 prev_prio=120 prev_state=R+ ==> next_comm=ksoftirqd/2 next_pid=29 next_prio=120
-             sed-1101    [002] d..2.   217.519354: <stack trace>
- => trace_event_raw_event_sched_switch
- => __traceiter_sched_switch
- => __schedule
- => preempt_schedule
- => preempt_schedule_thunk
- => _raw_spin_unlock_irqrestore
- => sched_move_task
- => do_exit
- => do_group_exit
- => __x64_sys_exit_group
- => x64_sys_call
- => do_syscall_64
- => entry_SYSCALL_64_after_hwframe
-
-
--- Steve
