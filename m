@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216428;
-	b=Syf8GlXO0YRO12OF7PXvPL41p3KOTD9B5+kO4G7NbTRKwtygfANSQwwIyiD1z5/homfu
-	 Fc0NtnA5W9QZgnz4wwdymf5VVlbIiZ2foAmj+xWQxbdwvJGfkyLcbagD1ILgZV/yA8Vae
-	 m+uKZu2CANaDfczRmyOQwQ498Iy9r5i4IxkDkcDFD4K74W/IBXCbsfCv5/C5vOATfJB6a
-	 7uPukvoUhGxbDySbfQ8lt/5hJ87s428/4sthRV++XtNbHpV87rBj88UuCuPicfUdwLf8I
-	 qImC8BbPz/fCyYvPYIeJNGnChu8Y2+xuNs2jngIlmwACbybhtIwnahI4GwAiaM3ac/g==
+	t=1796216585;
+	b=lw++vy3xxzD6nLtyFQM5tBYVonM8YoGObLug5vtYvQj3nGaQkvuy2N6OMZGuaGYKh6pt
+	 8TzEr7yXUbIaTsy4ZkwyYjkg315ne1Ek9oC3Jx54tkhTNrcTzVS9RQa2bQqMODfPa0fUo
+	 94H/iYS1+3l6SqZgeopB9A7O9XOTYekWIoG1IppIu2XuuuC6qsP0fF4Pc7Fvls4ch3dSt
+	 snQ/LON8Ha0+tnWZg4LqoSzRdufWas4Q4n0HzHlHtY0H7NNJeJTyaKa7ByFzwmREKpvsP
+	 i9J7wDEF//4TIkmECgPAb6ilA7x7ct0AqL7xtCdLFsWRccEnNXOakTcdOct0GgzI6HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216428;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=S0y/sL1cdHfnWLDC72Vfi5hkNdWKhxPLGljb/q/rTnU=;
-	b=dPohTz/KawWCQMenKAmnKQ5QIQJ3R0hpP4GEJwR/ysyM6bPU3WpXFlKpj3h5QJoexGT1
-	 YiM03DHwa4f3cBAkyK4wpjtiwY1NndDk/PwQpbiBjH4O+wU8ClsSNODAA3ZxFWxAuIi3a
-	 ddvVG2L+3oollJaGk0vlHo1NOs6ARXyNO1+6NPs/wc3rWqbhaflUv5KIXgRSXv04KTFpc
-	 LHeUgkXqzjbEQM8SV3j+Bvb5q3hi850+xmLjfEpSclpzcxraWPbxEE1n9gBJ6ZFvuM+si
-	 pDw9+7WgI3tLGgOGNaOEjZJawRL+QUCrjgvER2evG5lWzAWohR0loJ5Z/V2CFp1iv+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216585;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=;
+	b=dCvdDZgkyAaj1uetCa+70gk1WkP74zuLdxlQmc5hK+yv+q2o7OhCTm30cpLPUj9CRFTc
+	 w2npBjkVG3dJ1/4iphfri2KpFKY27681IS9mnBHJonU48nTm4zbqGLI9DCiAnYxXj1Obk
+	 BesRmEV0burdwHeLlMlEJ1RGg4aE4KsSRlTFb0cMWxLtusuSLChrxZLmEe2FxPDH2Qlxa
+	 iENicTwI7sxY2OFIThj5HsSifYBAi9WPWVkekfKMo5XCPbOMrfkFX/O+ISBJKjMdBysx+
+	 uaL71sISPpW8IX7ywIKxgznDCebHujCrsZzACtT/9tCJDF2ZXxmip9YEmE+HRfxnkbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktjUg0Fp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076E8606A322;
-	Wed,  2 Dec 2026 13:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC6E606A33F
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC6E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktjUg0Fp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBB81F000C1;
-	Wed,  2 Dec 2026 13:00:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796216427;
-	bh=S0y/sL1cdHfnWLDC72Vfi5hkNdWKhxPLGljb/q/rTnU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ktjUg0FpfJrRCxQNj7XABvzq7DuZGAtfSQE5uGIVMpADuQgxKp3JAG1yhKP2OBQ/Z
-	 4dXOtq5XzFA8Jn8EblkuEjPW+I/5tnVeQjqMHOvOPx1uHGyd92eT56SlCC9f0Pbizc
-	 7lHHIOj7dUe0TXvCDPCPMVLmwAbFgw+mSCeAFrOLB3radpTOiE+E4H32od858Am8kT
-	 nMXGhWj1v+bGZFzRmeAKRIfaeNk6QgvRMFp6W0eXV6NLjkGZj86tJ6COkidU5+OSZJ
-	 It+SvdNHNJh/SZXoRjArs0kwnWuyrggvAMd35dKqtQrVeYi4udPa23Y/2rLnNNE5eu
-	 c6ATw1ul9wpyA==
-Message-ID: <sashiko-outbox-245833@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC bpf-next 21/31] bpftool: Display inlined functions
- for kprobe multi link
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiri Olsa" <jolsa@kernel.org>
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261202123035.10335-22-jolsa@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org>
- <20261202123035.10335-22-jolsa@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 13:00:27 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 7056713800B9
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:03:04 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 08:03:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796216560;
+	 x=1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=
+	DrxqxdiZnilK1FP0mAQBHZGKlgYgweqhQn6Ra/EefmZxyRdArW4QkTEbamBg6VKD
+	UtKUn32ryP2c8JW8aZtEYv/VdjV0SZ2X7ysG8XbFnwyIOSUg1CQ/w/fvqIXvlKDG
+	SxNmS50JoRWOmTc/X//xoevjUB0s+nlmsMd8EBVUS1BRh7DksT34MRR+sR8KhFAB
+	OjcHs8qgMA8THVpwe5nY+o96LvV9z32NI2onpe+/CCozsXlIrzH5zGisnPtDFwCh
+	eH3mQBlE//9h6m0q/tnaGtMJ/m69FOmFjaRWjBd3BRaIFACoegSO0SDTggG8o9H/
+	8IHZE6xUDIFy7Gsj94HQvg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796216560; x=
+	1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=v
+	+AKyt3RqZPc+f+5l2d4pjV+aiH5hBMHhgmPLtvu231uKIOHg4slOcTNeTkH9FIu8
+	b+SM3tmSZnpKt3Ep4BCRxeOoODYdKOL/tz9dfxdAtWB5+Vf1bX7l/CiLvUfNXpjn
+	6CVnIUNoMF6OiDEBT8e+6roCpXtg5hzfzUhlRQSN/239TXxOPcpk1f1v0951Vq5Y
+	/1KyFZOfUXRjmLvjWYgFnXaN1zupWJJaGu6wBScy79FUMbr9VBooh3uS6rWDbXvE
+	4il1mf+aAX8Y4mYXBZyGZj6GsafK+5rw104ilcXA11vszsgm95fz3l4s1tZH/r72
+	8gNC/6AOUKArre/K/t3OQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796216560; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LXRyYWNlLWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:L77nhARs5cFX4M15200FrxyHvlcPNOxs5XdHY0Gb60x7iPm
+	3BtrKhDmnqlY82INr0QAee1QqQhrb7rw29qGKYHPw0pidSseJtm+DU7VnXWTn/ri
+	KHrHieFA5gLuFIHVEyUMO/WpcDJzRbGaGq1NCc5hkuswXRLdm8Oj51SQZvj2mK39
+	vliQcexWeVElrxWKVBzuwLvxLpXaGsuDeLEpCmYlAgajoGHZ/HKXc34giINXU8xO
+	9RNxrWipvTDCRW31/kdOINVmg6QrnjAtaV9C8cxTB3xoFLKpzVrqfK60Rsip5LsO
+	L5mIFTNcgiunqQRPTwOzy8a92ZlVyNVd8cqRkqw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jCLoQLoV5MS6Nd4eYahFuc7OtU+ezT8n0HGoIeKAnIw=:m9RlZYhnmQfg6KfBh7/KkP96RGAP/CmkWNXlaOZ6EjA=;
+X-ME-Sender: <xms:4xYQayNbckU3AVmBOglDa_82Eq22SZBgsMIktwfVXxPK-32hd8-X2A>
+    <xme:4xYQa7wTZYniiV4ke37p6zgE9rzCCsZQhwJR-jE2N8Mo_DIEn1XjPc8dWVPonR0p1
+    DKJpRT-JOWxCnU-QvmcqeYpuh2wdLrbsOtnD33U0XYG2F4NEZTPxsQH>
+X-ME-Proxy-Cause: dmFkZTE6rcEl3VN3Sh7oFHz0l8U3C7nldpd1EAl+fQ3vs0OZn7tKs5ADtsxPCtsJrlFXh/
+    uu4YQR2I3vxboxosuASTQ5Sug04uc+2lxedqCMkivctIYEPbBQaP26vEeqyM3Tic5/XG0t
+    ouS5XAsMwdK/36nUgnpCVKwcfmNhcBndwdjFB/9WDLI04KjTn1C5fo/m/I9u921w2phGpv
+    4IYJcttnPR6X27UrGVFlwU9gyhiAAy0bjZZhwNdydjt3Dt/NuP5r23oTuTxVEPUP4yo/Y0
+    EMUKs1HTGxa4ucSaOoliX52Bn2+q/+1j9X4wSO/slHZZAcIuDbBI1qf3Mn43KrbFZvL+BS
+    AuYKT1xYeDoFrMDVNnRqvSLu8z420/g+DCcKHTWtqeJ8vJqmJdGZrD8D9Q94KYIJLnJEYN
+    N9J2CaSsqygg6dqBCzk66T+Y9dmV2J6iGuuoICYDKvJvxho0VCw+Z2hcfV835Icm0iHH7Q
+    bmXRbPcd11OhX0HoNR8Res4r37BCLXX0Xx8cDNjskSu6iR1afQp0Gdz3zZZZMKH+PgAdzE
+    gvrOxzVydVfhPtEPeYV/z22CVU7DwvQzJ0a4DZr5OqRGh6VuEkyrKMboOb6B15Y4HKPQno
+    EstLGJbYQf/WDvXdj6WHU+tvcfaejaoC+SLCWs7nBeB0vE32kiqXBn88An8A
+X-ME-Proxy: <xmx:6RYQa74YB1TC9NXATHassoP3YYdLIqfwjnqCQUWulOX8aqlvAiBpiA>
+    <xmx:6RYQa_Js3JFpdskpGlRWBgeXH81_r1oa7gL2hmpo8j2WwyHOrsKQEg>
+    <xmx:6RYQa7nGnA65yvnoVQ3P8TCoEsDNJvXNrhaF9wuNXEGCM6MxnU89tA>
+    <xmx:6RYQa9X8a0EtcfSq7_zzHC3ypStKPYXixrH2xoqvLRDeq7K2os4mvg>
+    <xmx:8BYQa4pLYL7V_axr4ux7uPhIWYaPTYAOpHt51ncqIaerSt0lLAYxmYQc>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E664732A0099; Wed,  2 Dec 2026 08:02:26 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,136 +114,73 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: Aosl1Dtb0UaR
+Date: Wed, 02 Dec 2026 14:01:46 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>,
+ "James Houghton" <jthoughton@google.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
+In-Reply-To: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-7-jthoughton@google.com>
+ <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing
+ helpers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] bpftool: broken binary search in find_kernel_sym_by_range()
-  due to 32-bit sort
-- [Low] bpftool: memory leak in do_show_link() when second link info
-  query fails
---
+On Wed, Dec 2, 2026, at 05:07, Alexei Starovoitov wrote:
+> On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
+>> +	/*
+>> +	 * Tracing programs may run in any context, including kernel threads
+>> +	 * and exiting tasks, which have no user memory to read. That's not a
+>> +	 * kernel bug, so fail before the user copy helpers warn about it.
+>> +	 */
+>> +	if (unlikely(!current->mm))
+>> +		ret = -EFAULT;
+>> +	else
+>> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
+>
+> The nofault helpers exist for callers that run in any context.
+> v1 had the check inside the helpers. That was the right place.
+> Nack to v2.
 
-commit 40ced4c64011e2e50d8f3a0de0d6ac7287df545e
-Author: Jiri Olsa <jolsa@kernel.org>
+Looking through it all again, I agree with this now, as it simplifies
+the rules. If {copy_from,strncpy_from,strnlen}_user_nofault()
+silently fail on !current->mm, a couple of patches in this series
+are no longer needed, and James has checked the remaining users
+for correctness.
 
-bpftool: Display inlined functions for kprobe multi link
-
-This commit updates bpftool to display inline flags and attached inlined
-function instances for kprobe_multi links in both plain and JSON output.
-
-> diff --git a/tools/bpf/bpftool/link.c b/tools/bpf/bpftool/link.c
-> index 5cffa2d283b47..19daac789a4ca 100644
-> --- a/tools/bpf/bpftool/link.c
-> +++ b/tools/bpf/bpftool/link.c
-[ ... ]
-> @@ -322,33 +361,156 @@ symbol_matches_target(__u64 sym_addr, __u64 target=
-_addr, bool is_ibt_enabled)
->  	return false;
->  }
-> =20
-> +/* Inlined instances are placed inside functions, find the one covering =
-@addr. */
-> +static struct kernel_sym *find_kernel_sym_by_range(__u64 addr)
-> +{
-> +	__u32 lo =3D 0, hi =3D dd.sym_count, mid;
-> +
-> +	if (!addr)
-> +		return NULL;
-> +
-> +	while (lo < hi) {
-> +		mid =3D lo + (hi - lo) / 2;
-> +		if (dd.sym_mapping[mid].address <=3D addr)
-> +			lo =3D mid + 1;
-> +		else
-> +			hi =3D mid;
-> +	}
-> +	return lo ? &dd.sym_mapping[lo - 1] : NULL;
-> +}
-
-[Severity: Medium]
-Can find_kernel_sym_by_range() return a per-cpu symbol instead of the
-enclosing function because dd.sym_mapping is not sorted in 64-bit unsigned
-order?
-
-kernel_syms_load() sorts dd.sym_mapping with kernel_syms_cmp(), which
-truncates the 64-bit unsigned long address difference to a 32-bit signed
-int:
-
-tools/bpf/bpftool/xlated_dumper.c:kernel_syms_cmp() {
-	return ((struct kernel_sym *)sym_a)->address -
-	       ((struct kernel_sym *)sym_b)->address;
-}
-
-On 64-bit SMP systems such as x86_64, per-cpu symbols in /proc/kallsyms
-have small positive offsets (e.g. 0x1000), while kernel and module text
-symbols sit at 0xffffffff80000000 and above, where bit 31 is set.  Because
-truncating (per_cpu_addr - text_addr) to int yields a positive value,
-qsort() places the per-cpu symbols at the tail of dd.sym_mapping after
-text symbols.  When find_kernel_sym_by_range() binary-searches
-dd.sym_mapping with 64-bit unsigned comparisons for an inlined address in
-a module or in the upper half of the table, mid probes into those trailing
-per-cpu entries, sees dd.sym_mapping[mid].address <=3D addr, and advances lo
-to the end of the array, reporting a bogus caller, offset, module, and
-inline BTF lookup.
-
-[ ... ]
-> @@ -1172,24 +1414,36 @@ static int do_show_link(int fd)
->  		goto again;
->  	}
->  	if (info.type =3D=3D BPF_LINK_TYPE_KPROBE_MULTI &&
-> -	    !info.kprobe_multi.addrs) {
-> +	    !info.kprobe_multi.addrs && !info.kprobe_multi.inline_addrs) {
-> +		__u32 inline_count =3D info.kprobe_multi.inline_count;
-> +
->  		count =3D info.kprobe_multi.count;
->  		if (count) {
->  			addrs =3D calloc(count, sizeof(__u64));
-> -			if (!addrs) {
-> -				p_err("mem alloc failed");
-> -				close(fd);
-> -				return -ENOMEM;
-> -			}
-> -			info.kprobe_multi.addrs =3D ptr_to_u64(addrs);
->  			cookies =3D calloc(count, sizeof(__u64));
-> -			if (!cookies) {
-> -				p_err("mem alloc failed");
-> -				free(addrs);
-> -				close(fd);
-> -				return -ENOMEM;
-> -			}
-> +		}
-> +		if (inline_count) {
-> +			inline_addrs =3D calloc(inline_count, sizeof(__u64));
-> +			inline_cookies =3D calloc(inline_count, sizeof(__u64));
-> +			inline_ids =3D calloc(inline_count, sizeof(__u32));
-> +		}
-> +		if ((count && (!addrs || !cookies)) ||
-> +		    (inline_count && (!inline_addrs || !inline_cookies || !inline_ids)=
-)) {
-> +			p_err("mem alloc failed");
-> +			free(inline_ids);
-> +			free(inline_cookies);
-> +			free(inline_addrs);
-> +			free(cookies);
-> +			free(addrs);
-> +			close(fd);
-> +			return -ENOMEM;
-> +		}
-> +		if (count || inline_count) {
-> +			info.kprobe_multi.addrs =3D ptr_to_u64(addrs);
->  			info.kprobe_multi.cookies =3D ptr_to_u64(cookies);
-> +			info.kprobe_multi.inline_addrs =3D ptr_to_u64(inline_addrs);
-> +			info.kprobe_multi.inline_cookies =3D ptr_to_u64(inline_cookies);
-> +			info.kprobe_multi.inline_ids =3D ptr_to_u64(inline_ids);
->  			goto again;
->  		}
->  	}
-
-[Severity: Low]
-If the second bpf_link_get_info_by_fd() call after "goto again" fails,
-does do_show_link() return early without freeing inline_addrs,
-inline_cookies, inline_ids, addrs, and cookies?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202123035.1033=
-5-1-jolsa@kernel.org?part=3D21
+     Arnd
