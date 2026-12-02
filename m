@@ -1,45 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228792;
-	b=Pqc42GnbKXRkUsfU2NeyAfOL5PNUvO7p69Gm8PkhnZTxuRvfDBWtXVW+Q/AeXv5RQN14
-	 v1IEHmc+ohFK65l8TwwA3AJmRR10umfFTlE/7G1Zj5Kz0JuxWFQK+EwpUx4wqqnSxWQX1
-	 6yKQoSJbHjyKcyv5ZvYXjRl03kKK0pTE+ldPfIIVqPs+4k43bAY/v7HQoasg6JDppTgny
-	 a1GAvd4KxFkGdg15Zahwq6BXrDfou2c49poQQDV2xy68y3mARgLuouwqr62XhMvaIwohy
-	 INKeymPmEtzFACvZI4iC5Y0+YJ2S4GGrjV1jQfZSB/06paiQU4qLQ/tK8wyUg1tlwXg==
+	t=1796228855;
+	b=K/NRMqelj1JSVyNaWK+amlU1O6VSIjmT5oHXD0d2kA1KY6AeN6nzmakXDCFb6eh1u01j
+	 PqTSK1CGuD7mGWL581kc0D+Y6dNucXEnLlsVCEpX97ED03ArDNJyYiFchtzM24T8xCqRv
+	 NZLBZd6kdZ3Y/JmeKa3eVvY8iJBPe4iREe7+V+MMjJuagYY293FS8Q3DWFb4NL5nDKSVg
+	 YFoI3KMfT9KwA3wFrbWdNdzmTnTdTllMnMCnwcjIw+x/yEoj3+kUisTbrB6HQVkAUhAlP
+	 LR+z8Z23gTz+oVNPQF4TbVZ1P+HT2scmuX6KG4BVbvw5QOZYHAwkoobt1iXwdUuyC2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228792;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=PbED3ecEmKsw8sf+j1BIgn+XHyTph0Vfaz/jGnZhDcc=;
-	b=SgRr3G6yQ9eMfDzymAZFr+rqMrr0pWyNyurjlutjm2+FAz1c0+L76ARDMjfEFzNkwhwC
-	 Kw0y0qTO3pHV7/gyLhI2yhIHTvkz9ZDeEqNAVNS2UN6iF9+bkvQ+OfTsoHHnxjthyI33O
-	 l2KB/gKmhT28QxZe2YZpLBt897kHdQBhgemxoAPQB66PiduXcuYOe38rnYXNDaiYNPfKL
-	 n/yx1g27h0plfPLEgwe52Q0z0LSEFh6tde7cttE4FF6ERwEkwAd9758A5bKAMUsCpoE1H
-	 ZLZU78237QrhGyVygh7ycgpXoMovIi1ZAsrQ13rlDJRhOA65xfUMP+36wQ4G7SnmLwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228855;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=f59geWIj6R1jsLSwTmEgqyjs2Gt67ndT3i9QlHCAPW4=;
+	b=vjEuOU/h1ZPZ8HEf6Bb6VgClYwzVxkimHSw+6UJ6cL6EShzLwlAmbhsBjjdZO/6XEPeN
+	 jWBqwTqcXEz2HJnDq/2sMokY5S3WTm7Nwh/R2ddA7uTxBleC1y+m6YkMvnWu17JFa9Ta6
+	 /GO/iuvL3RmXgQdKu3rYgw9kcaTWIypLyEnm/U/kRfZ7DvXPKxb1EyI7H1OQnGgw6Ud5A
+	 AK0knRQPimmu0Vf+xy05UT55HwpdpekyvHVIXp3BOUVq+2lgeORa6js7bHO8RkfZ0h04t
+	 5FbgYIv8kxpmaNEmfoC/PychadCxghRSfrGBKjev1QDVqJS13StOegQeUTwzsYRjmKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5fnzW6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYUqj0y2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91296606A31A;
-	Wed,  2 Dec 2026 16:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19389606A31A;
+	Wed,  2 Dec 2026 16:27:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5fnzW6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD801F00896;
-	Wed,  2 Dec 2026 16:26:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYUqj0y2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 295341F000C1;
+	Wed,  2 Dec 2026 16:27:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228791;
-	bh=PbED3ecEmKsw8sf+j1BIgn+XHyTph0Vfaz/jGnZhDcc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=X5fnzW6dP2YGKZMsXUll5ev1mYnWUtGJpJdp1ts4oQ3+rKTCQOwmMq+np4Ii4yk5g
-	 9zmAV+E95NaRLxBIYR4OUSqxk69xxA5f4DAgpFwWtXh5QhPxj0M3hwCT7jtAnjXSCu
-	 VdxuwLWs2OEs7G3RoNP1Hy16bsOjLV4qS7/XAaUBYgw+QX122Ymk/3s2RGVqxhBf15
-	 5Wlc827hxWMYKMirIoEoC+VLty+6bktukghb9J0Ux6K/qt6OJHk2wliPwn6OnSweSZ
-	 M9P2EjQCNfUPLeywYJ/WMayiBze9NLJzbX8wr5oWkQYN2wFybMhr9feeF2BPgo5a0g
-	 Moo6+PM0eVS+g==
-Content-Type: multipart/mixed; boundary="===============8390180443241473998=="
+	s=k20260515; t=1796228854;
+	bh=f59geWIj6R1jsLSwTmEgqyjs2Gt67ndT3i9QlHCAPW4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CYUqj0y2Qi3oBiNs1Mwn5Bu62fodFXzcdejZaI/DTiZ33w6nW+fVJL2zlG73lXP/h
+	 CCZ3RCmyzCfVtYnFhW/D7wXm7K8E6D8ChDTVXlF+8uufg55UdazbOs1E0q4KwxNkOy
+	 9QMFnp+33MsN/JhTvG6K5G/CdoQxXgiKNOqw5vFcpElWFph+bM7oaMWUCBGG6Sk2yB
+	 nxTyrgk0xUsWLlOGlIK4bJBRqBA01XsGh16epc60ZC30zuNbKKy9Nj9QAUI3eifzKn
+	 hkzDqDRc5b2741OXxMtC4Yubg02MD3Y5ttQtcW6RKfrKnH0r2jAgbTMmN5Fv1JAvFQ
+	 xUm5jSdrx7kcA==
+Date: Wed, 2 Dec 2026 17:27:32 +0100
+From: Antoine Tenart <atenart@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, 
+	Linux Trace Kernel <linux-trace-kernel@vger.kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>
+Subject: Re: [PATCH v2] tracing: Free all event filters after RCU
+ synchronization
+Message-ID: <axBGi_HcpTHAUknd@toolbx>
+References: <20261201155010.3f9d268d@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -49,100 +58,361 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c337d3ac5126d187486c19146c935d46cd96770a78377adee9bbcc82e5b4816e@mail.kernel.org>
-In-Reply-To: <20261202153739.57959-2-leon.hwang@linux.dev>
-References: <20261202153739.57959-2-leon.hwang@linux.dev>
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-From: bot+bpf-ci@kernel.org
-To: leon.hwang@linux.dev,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org,mark.rutland@arm.com,alexander.shishkin@linux.intel.com,irogers@google.com,adrian.hunter@intel.com,james.clark@linaro.org,kpsingh@kernel.org,matt@bobrowski.net,shuah@kernel.org,leon.hwang@linux.dev,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 16:26:28 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201155010.3f9d268d@gandalf.local.home>
 
---===============8390180443241473998==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Tue, Dec 01, 2026 at 03:50:10PM -0500, Steven Rostedt wrote:
+> From: Steven Rostedt <rostedt@goodmis.org>
+> 
+> The global functions free_event_filter() and ftrace_profile_free_filter()
+> do not wait the full tracepoint synchronization needed before freeing a
+> filter. That is, if a tracepoint was activated and disabled, there could
+> still be an in-flight reading of the tracepoint that accesses the filter.
+> If the filter is freed before that RCU synchronization, it could cause a
+> use-after-free bug.
+> 
+> Most of the filter freeing code uses a delay_free_filter() call or uses a
+> try_delay_free_filter() to wait for the synchronization period to finish
+> before freeing the filters.
+> 
+> The try_delay_free_filter() allocates a temporary list object to use to
+> hold the filters to attach to the RCU and work queue callbacks. If the
+> allocation fails, it simply calls the trace RCU synchronization needed in
+> the function (causing the caller to wait).
+> 
+> Since filters are only created when used there's no reason to create a
+> separate descriptor to hold the RCU and work queue fields. Just add them
+> to the struct event_filter structure and then use the filter itself to
+> add it to the RCU lists for freeing. This means that the
+> try_delay_free_filter() call will always succeed.
+> 
+> Instead of having a separate item and list head descriptor for the freeing
+> of the filters, the event_filter itself is used. For freeing a list of
+> filters, use the first one as the list_head and attach the rest to that
+> filter and send that first one to the RCU function callbacks.
+> 
+> The try_delay_free_filter() is replaced with a free_filter_init() that
+> will initialize the filter->list to be an empty list and send it through
+> the delay logic.
+> 
+> Now update the free_event_filter() and the ftrace_profile_free_filter()
+> functions to use the new free_filter_init() so that their filters wait the
+> necessary duration before being freed. This also removes a lot of code and
+> makes it simpler.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: a9d0aab5eb33 ("tracing: Fix regression of filter waiting a long time on RCU synchronization")
+> Reported-by: Antoine Tenart <atenart@kernel.org>
+> Link: https://lore.kernel.org/linux-trace-kernel/20261126132830.14992-1-atenart@kernel.org/
+> Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 
-> bpf: Add log support for perf link_create
+With both this and
+https://lore.kernel.org/linux-trace-kernel/20261202162333.168965-1-atenart@kernel.org/T/
+I could not reproduce the race anymore.
 
-TL;DR: bpf_log() under bpf_event_mutex in perf_event_attach_bpf_prog() may
-fault on the user log buffer, possibly causing an ABBA deadlock with mmap_lock
-or stalling all perf BPF attaches; log after unlocking.
+Tested-by: Antoine Tenart <atenart@kernel.org>
 
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-> --- a/kernel/trace/bpf_trace.c
-> +++ b/kernel/trace/bpf_trace.c
+Thanks!
 
-[ ... ]
-
->  	mutex_lock(&bpf_event_mutex);
->
-> -	if (event->prog)
-> +	if (event->prog) {
-> +		bpf_log(log, "Target perf event already has a program attached.\n");
->  		goto unlock;
-> +	}
->
->  	old_array = bpf_event_rcu_dereference(event->tp_event->prog_array);
->  	if (old_array &&
->  	    bpf_prog_array_length(old_array) >= BPF_TRACE_MAX_PROGS) {
-> +		bpf_log(log, "Too many programs (limit %d).\n", BPF_TRACE_MAX_PROGS);
->  		ret = -E2BIG;
->  		goto unlock;
+> ---
+> Changes since v1: https://patch.msgid.link/20261201151540.797d15a0@gandalf.local.home
+> 
+> - Remove newly unused function __free_subsystem_filter() (Sashiko)
+> 
+> - Initialize the temporary filter_list variable with kzalloc_obj() (Sashiko)
+> 
+>  kernel/trace/trace.h               |   5 +
+>  kernel/trace/trace_events_filter.c | 153 +++++++++--------------------
+>  2 files changed, 54 insertions(+), 104 deletions(-)
+> 
+> diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+> index ff08474d6e79..0e63332a664c 100644
+> --- a/kernel/trace/trace.h
+> +++ b/kernel/trace/trace.h
+> @@ -1589,6 +1589,11 @@ struct prog_entry;
+>  struct event_filter {
+>  	struct prog_entry __rcu	*prog;
+>  	char			*filter_string;
+> +	struct list_head	list;
+> +	union {
+> +		struct rcu_head		rcu;
+> +		struct rcu_work		rwork;
+> +	};
+>  };
+>  
+>  struct event_subsystem {
+> diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+> index 588215f7252f..9f3040f9a62a 100644
+> --- a/kernel/trace/trace_events_filter.c
+> +++ b/kernel/trace/trace_events_filter.c
+> @@ -1370,11 +1370,6 @@ static void __free_filter(struct event_filter *filter)
+>  	kfree(filter);
+>  }
+>  
+> -void free_event_filter(struct event_filter *filter)
+> -{
+> -	__free_filter(filter);
+> -}
+> -
+>  static inline void __remove_filter(struct trace_event_file *file)
+>  {
+>  	filter_disable(file);
+> @@ -1393,45 +1388,31 @@ static void filter_free_subsystem_preds(struct trace_subsystem_dir *dir,
 >  	}
->
->  	ret = bpf_prog_array_copy(old_array, NULL, prog, bpf_cookie, &new_array);
-> +	if (ret == -EEXIST)
-> +		bpf_log(log, "Program already attached to this trace event.\n");
->  	if (ret < 0)
->  		goto unlock;
-
-Can these bpf_log() calls run safely under bpf_event_mutex?
-
-On the BPF_LINK_CREATE path the log is a user log, so bpf_log() ends up in
-bpf_verifier_vlog(), which calls copy_to_user() on log->ubuf.  That can
-fault, and might_fault() tells lockdep about current->mm->mmap_lock.  This
-records a bpf_event_mutex -> mmap_lock dependency.
-
-The opposite order already exists:
-
-perf_mmap_close()                         [mmap_lock held via remove_vma()]
-  put_event()                             [last reference]
-    _free_event()
-      perf_event_free_bpf_prog()
-        perf_event_detach_bpf_prog()
-          mutex_lock(&bpf_event_mutex);
-
-Can this produce an ABBA deadlock between mmap_lock and bpf_event_mutex
-when the log page has to be faulted in?  It looks like the same inversion
-that commit 3a38bb98d9ab ("bpf/tracing: fix a deadlock in
-perf_event_detach_bpf_prog") fixed by moving copy_to_user() out of
-bpf_event_mutex in perf_event_query_prog_array(), which still copies to
-user only after mutex_unlock(&bpf_event_mutex).
-
-The failing checks are easy to reach from userspace.  Calling
-BPF_LINK_CREATE twice on the same tracepoint, kprobe or uprobe perf fd hits
-the event->prog branch, and attaching the same program through a second
-perf event on the same trace event returns -EEXIST from
-bpf_prog_array_copy().
-
-Also, since bpf_event_mutex is global, could a slow or never-completing
-fault on the log buffer (for example a FUSE-backed mapping) block every
-perf-based BPF attach, detach and PERF_EVENT_IOC_QUERY_BPF on the system?
-
-The bpf_log() calls made under ctx->mutex in __perf_event_set_bpf_prog()
-and perf_event_set_bpf_handler(), and the kprobe_override message before
-mutex_lock(), look fine.
-
-Would it work to record the failure reason inside the critical section (for
-example in a const char *msg) and call bpf_log() after
-mutex_unlock(&bpf_event_mutex)?  No later commit in the series changes
-perf_event_attach_bpf_prog().
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46921726766
---===============8390180443241473998==--
+>  }
+>  
+> -struct filter_list {
+> -	struct list_head	list;
+> -	struct event_filter	*filter;
+> -};
+> -
+> -struct filter_head {
+> -	struct list_head	list;
+> -	union {
+> -		struct rcu_head		rcu;
+> -		struct rcu_work		rwork;
+> -	};
+> -};
+> -
+> -static void free_filter_list(struct filter_head *filter_list)
+> +static void free_filter_list(struct event_filter *filter_list)
+>  {
+> -	struct filter_list *filter_item, *tmp;
+> +	struct event_filter *filter_item, *tmp;
+>  
+>  	list_for_each_entry_safe(filter_item, tmp, &filter_list->list, list) {
+> -		__free_filter(filter_item->filter);
+>  		list_del(&filter_item->list);
+> -		kfree(filter_item);
+> +		__free_filter(filter_item);
+>  	}
+> -	kfree(filter_list);
+> +	__free_filter(filter_list);
+>  }
+>  
+>  static void free_filter_list_work(struct work_struct *work)
+>  {
+> -	struct filter_head *filter_list;
+> +	struct event_filter *filter_list;
+>  
+> -	filter_list = container_of(to_rcu_work(work), struct filter_head, rwork);
+> +	filter_list = container_of(to_rcu_work(work), struct event_filter, rwork);
+>  	free_filter_list(filter_list);
+>  }
+>  
+>  static void free_filter_list_tasks(struct rcu_head *rhp)
+>  {
+> -	struct filter_head *filter_list = container_of(rhp, struct filter_head, rcu);
+> +	struct event_filter *filter = container_of(rhp, struct event_filter, rcu);
+>  
+> -	INIT_RCU_WORK(&filter_list->rwork, free_filter_list_work);
+> -	queue_rcu_work(system_dfl_wq, &filter_list->rwork);
+> +	INIT_RCU_WORK(&filter->rwork, free_filter_list_work);
+> +	queue_rcu_work(system_dfl_wq, &filter->rwork);
+>  }
+>  
+>  /*
+> @@ -1440,43 +1421,25 @@ static void free_filter_list_tasks(struct rcu_head *rhp)
+>   * Instead of waiting for it, simply call these via the call_rcu*()
+>   * variants.
+>   */
+> -static void delay_free_filter(struct filter_head *head)
+> +static void delay_free_filter(struct event_filter *filter)
+>  {
+> -	call_rcu_tasks_trace(&head->rcu, free_filter_list_tasks);
+> +	if (!filter)
+> +		return;
+> +	call_rcu_tasks_trace(&filter->rcu, free_filter_list_tasks);
+>  }
+>  
+> -static void try_delay_free_filter(struct event_filter *filter)
+> +static void free_filter_init(struct event_filter *filter)
+>  {
+> -	struct filter_head *head;
+> -	struct filter_list *item;
+> -
+> -	head = kmalloc_obj(*head);
+> -	if (!head)
+> -		goto free_now;
+> -
+> -	INIT_LIST_HEAD(&head->list);
+> -
+> -	item = kmalloc_obj(*item);
+> -	if (!item) {
+> -		kfree(head);
+> -		goto free_now;
+> -	}
+> -
+> -	item->filter = filter;
+> -	list_add_tail(&item->list, &head->list);
+> -	delay_free_filter(head);
+> -	return;
+> +	if (!filter)
+> +		return;
+>  
+> - free_now:
+> -	/* Make sure the filter is not being used */
+> -	tracepoint_synchronize_unregister();
+> -	__free_filter(filter);
+> +	INIT_LIST_HEAD(&filter->list);
+> +	delay_free_filter(filter);
+>  }
+>  
+> -static inline void __free_subsystem_filter(struct trace_event_file *file)
+> +void free_event_filter(struct event_filter *filter)
+>  {
+> -	__free_filter(event_filter(file));
+> -	file->filter = NULL;
+> +	free_filter_init(filter);
+>  }
+>  
+>  static inline void event_set_filter(struct trace_event_file *file,
+> @@ -1495,47 +1458,33 @@ static void filter_free_subsystem_filters(struct trace_subsystem_dir *dir,
+>  					  struct event_filter *filter)
+>  {
+>  	struct trace_event_file *file;
+> -	struct filter_head *head;
+> -	struct filter_list *item;
+> -
+> -	head = kmalloc_obj(*head);
+> -	if (!head)
+> -		goto free_now;
+> +	struct event_filter *filter_list = NULL;
+> +	struct event_filter *efilter;
+>  
+> -	INIT_LIST_HEAD(&head->list);
+> +	if (filter) {
+> +		filter_list = filter;
+> +		INIT_LIST_HEAD(&filter->list);
+> +	}
+>  
+>  	list_for_each_entry(file, &tr->events, list) {
+>  		if (file->system != dir)
+>  			continue;
+> -		item = kmalloc_obj(*item);
+> -		if (!item)
+> -			goto free_now;
+> -		item->filter = event_filter(file);
+> -		list_add_tail(&item->list, &head->list);
+> -		event_clear_filter(file);
+> -	}
+> -
+> -	item = kmalloc_obj(*item);
+> -	if (!item)
+> -		goto free_now;
+> -
+> -	item->filter = filter;
+> -	list_add_tail(&item->list, &head->list);
+>  
+> -	delay_free_filter(head);
+> -	return;
+> - free_now:
+> -	tracepoint_synchronize_unregister();
+> +		efilter = event_filter(file);
+> +		if (!efilter)
+> +			continue;
+>  
+> -	if (head)
+> -		free_filter_list(head);
+> +		if (!filter_list) {
+> +			filter_list = efilter;
+> +			INIT_LIST_HEAD(&efilter->list);
+> +		} else {
+> +			list_add_tail(&efilter->list, &filter_list->list);
+> +		}
+>  
+> -	list_for_each_entry(file, &tr->events, list) {
+> -		if (file->system != dir || !file->filter)
+> -			continue;
+> -		__free_subsystem_filter(file);
+> +		event_clear_filter(file);
+>  	}
+> -	__free_filter(filter);
+> +
+> +	delay_free_filter(filter_list);
+>  }
+>  
+>  int filter_assign_type(const char *type)
+> @@ -2377,14 +2326,14 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+>  				char *filter_string)
+>  {
+>  	struct trace_event_file *file;
+> -	struct filter_list *filter_item;
+>  	struct event_filter *filter = NULL;
+> -	struct filter_head *filter_list;
+> +	struct event_filter *filter_list;
+> +	struct event_filter *efilter;
+>  	bool fail = true;
+>  	int ret = -ENOMEM;
+>  	int err;
+>  
+> -	filter_list = kmalloc_obj(*filter_list);
+> +	filter_list = kzalloc_obj(*filter_list);
+>  	if (!filter_list)
+>  		return -ENOMEM;
+>  
+> @@ -2413,18 +2362,16 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+>  			fail = false;
+>  		}
+>  
+> -		filter_item = kzalloc_obj(*filter_item);
+> -		if (!filter_item)
+> -			goto fail_mem;
+> -
+> -		list_add_tail(&filter_item->list, &filter_list->list);
+>  		/*
+>  		 * Regardless of if this returned an error, we still
+>  		 * replace the filter for the call.
+>  		 */
+> -		filter_item->filter = event_filter(file);
+> +		efilter = event_filter(file);
+>  		event_set_filter(file, filter);
+>  		filter = NULL;
+> +
+> +		if (efilter)
+> +			list_add_tail(&efilter->list, &filter_list->list);
+>  	}
+>  
+>  	if (fail)
+> @@ -2623,7 +2570,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
+>  
+>  		event_clear_filter(file);
+>  
+> -		try_delay_free_filter(filter);
+> +		free_filter_init(filter);
+>  
+>  		return 0;
+>  	}
+> @@ -2646,9 +2593,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
+>  			filter_disable(file);
+>  
+>  		event_set_filter(file, filter);
+> -
+> -		if (tmp)
+> -			try_delay_free_filter(tmp);
+> +		free_filter_init(tmp);
+>  	}
+>  
+>  	return err;
+> @@ -2702,7 +2647,7 @@ void ftrace_profile_free_filter(struct perf_event *event)
+>  	struct event_filter *filter = event->filter;
+>  
+>  	event->filter = NULL;
+> -	__free_filter(filter);
+> +	free_filter_init(filter);
+>  }
+>  
+>  struct function_filter_data {
+> @@ -3145,7 +3090,7 @@ static __init int ftrace_test_event_filter(void)
+>  
+>  		mutex_unlock(&event_mutex);
+>  
+> -		__free_filter(filter);
+> +		free_filter_init(filter);
+>  
+>  		if (test_pred_visited) {
+>  			printk(KERN_INFO
+> -- 
+> 2.53.0
+> 
