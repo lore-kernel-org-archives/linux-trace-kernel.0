@@ -1,101 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170740;
-	b=29iQ6Tv3O+Dc1VBX8XrAOf/nYJMS+KNfiNHTJkqnz4Wjx6ox0i6s9xJmIXiVSaWaQhue
-	 WPquWHGXIsjUIWFP0C+BeCW9JpngYZWFfNIafmVmf+tq9bplea8Wr5Fl0NeKDNbgT53Zb
-	 TuWPiPz39te/ke6RchLPxVCHvLV5H5OfZXwtvvOC8W/yrBDsNIUPj4tdEr/aewFSGEpWv
-	 I8bpUORd/xe/1CHynd3xe2JxYC2X5f5T8Lq+g47nSipar8OQcZUWLzNodNmrsrcOwddgi
-	 vwu7WhmcoAz5oW8dHog8zgXKMfwj6WiRBWcW7XQNXGgtd4SvEiQdcxFpCD0P0PAiDRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7bOkrj0Sb2XtjVLjv++X4TYgssspWZuw3ZbOJC8/EXY=;
-	b=QvMjyWIPvw8o+c8VF9Fchlt4uenuEc5HTZpvRVMuL9vdNr++UuImHMQcwa2gjBnELtUP
-	 XoFcUtJeen0mQ8ZezQgnJdOMaeUfSmDQF/kk7sn2GN1gc/481FdZ3tu75DqbqLnFXhoEo
-	 hebO7NhCUz/SLQRiuZnl3hQIcmm7mW1gWizL61UswuYfwai5mqYgGjslXed3sF/yA8+PV
-	 hWoMw2Xt8hdBeJvDkdKAFHH6tc844+vcGbvTWuVo2BxVHG8UiS5vS7Ra1jc0kgkBWOXg+
-	 /U9mHqGOIuBUIAZgSTvS+45wtQXYFYjKifjq9KlhsFhaS73cuZlBkAgQfDcLTujQMNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ8wXngQ;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796171728;
+	b=kW1E7q9jYMSTXFWr+j0ZZfU9iXXz50D4oyJ/Nle5G7YfdpDDlaWIhiSGPgAFq9nSRTSS
+	 l/NEH/WMsIkm8Uij0+L4lWwoBFqLLB9v2u+PdxzKn633AQSMWJKjs36B2V8rhOu/7U3Ey
+	 mGDWHXDHwMGl7dKWHr9FeHlOVFSPM/vZlEDJV0CiTnNA+D2IqsXm/K5lRVnYTcfXfBHNz
+	 dKJtRJD+Zqz8YYYn7YmiCenggGKq4k4LD5nYB+Te2XWyhzZ/yJxhiUFIMoRhw0RCKKV1V
+	 IV8e4fFjZpfTd/YsA4mOeszNJQpc5ZxNS/zgU5BYGRBQTf7H9QXfH+q95g96uSGMJFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171728;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Subject:
+	 Message-ID:References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+	b=p5/rUA32L0xsP0Y4mG1PYn17Y2uQkl7l+D+MqqhpduqDuIV/Q1qMTtz0acB8C8CTWPpd
+	 Axlxg/UoCz94zEfRSfIchom0lEk83tW6y9a6wvvz1ZY/W9eHk4mwQS+gsCKeETLNDZ7Tx
+	 ZCOxTmOsW0DPESsSjcup+Kd2By07hodVTPxKid5FLsEMzam9RJOpIHOHzou1Z18wG8TNR
+	 f5z2ypayWrO7ErWS2CxnhCRjPlQLtzF8yRLxWoCRSk+Ok7rO4QKEdvpXz83ta2CispEld
+	 eUdDuwvbnat0FhGp9oyxx/8kMtdlfm1k2P2Z8YtBG9YLkDNgzEblIoVvZ+x03nFKwbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a2CEm0kr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.42
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010042.outbound.protection.outlook.com [52.101.56.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92D2606A320
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E92D2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282C9606A31A;
+	Wed,  2 Dec 2026 00:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282C9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ8wXngQ
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-9496473b511so1464783685a.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:18:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796170739; x=1796775539; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7bOkrj0Sb2XtjVLjv++X4TYgssspWZuw3ZbOJC8/EXY=;
-        b=aJ8wXngQzUfsxyGiRYuRnV2RZPEbTQ8Saa1TJGD3NXWtFW5UnTcWTDcL6qfaM+3WCa
-         lHekoT3y/IL9HMUo4+p8PiAR/2FpnzGsDrZocpLuWbhySn9NE/HEj5vr2rmFkCAiO9gx
-         E5v5C2P+WhtAuTEFXT56FUBfiaHu3Ino9wBPklmOWA5Md7BPZyRmfrc8c0QFvEFKML29
-         KypZeSk4SXZHJPC27n+975NfseWSQ5CdDa40UcFhlkoqBqhoR5NwxZYAJwiCkykWElta
-         hO7fLeW6e0hRq/RQ7xeu0mFqUr/ZOuBp+un15PcFkksxRuQq8ZoLDWU9oKIN85AaR0yH
-         f2HA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170739; x=1796775539;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7bOkrj0Sb2XtjVLjv++X4TYgssspWZuw3ZbOJC8/EXY=;
-        b=WIfMmscHkKW9e4tfrAFiVZ0MJtTSSMEfXYY+XVS6lBS3sfWColDB+sGmPWbYpBIgDw
-         n1FdIiOI8BcBcrueXZ6r1fiedHCALvamY6YxKu/dFqzhYAJTa4yBNcFTAugAd7D/g03y
-         XR5srQ1Or8fuZyrKTAACqFkrVQJUviWj2oAddUd1w+tQc+KEUl4ZuJCoLg+CFo2+2wJB
-         3S/D2wDiLucWNFZyTCzIw0IM94bso5JoqgD4JI90a4m5n30BWfyxkT05DmKFJ/LH2qr0
-         Sa6gVBecp5wEKsda7t2kHt1SFlWnTE9Dh8CZhW+n0I/PGB10PVfQsfr75DmqexGbEexL
-         M1Gw==
-X-Forwarded-Encrypted: i=1; AL+hErGCbZJLEl7yVuD0iXJWzMG8K7De5G0OLIaqojkxZPLY7XptgFp3Xv15mog8FOrzOd4CHC+CKdNyYcGlOcGPE/d34CE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3ukQWoPI/BZ7MnNdUWPmteq/y5XuLurEATShEcIgbmztS+uMN
-	X4aB6MRBViwvowjugb/KgPJgvJiU27BQaChN3sYEMRpJKdZe0w8SfdOK
-X-Gm-Gg: AZFdTZc+O0kqc65IaZH3xtkHjnyr1VD4VE838obZg6xcrDrEBDHQwp0AEkNCj7Cdnb5
-	sAv1zXTQHGwj2T/wJw+r/0f8dnMic79OA0NHbICMlvWHUvXZjmvFVl5yj33EK21xizyLESk4+l3
-	LCcWPyi6e5dd/phSCAmqRkjsB+fvwIDHKXZomTpjaBTZhtw7/IWbj0M2oV/wYsR3sG4OOjiYwBR
-	SvG0Z4KNJsEIG6h2LCLN4xJtt6zy38UqM6EGweM2OzLVgt6UEixEm60tbVvaPORoyrhtuxRvZm5
-	HtNhnDQD5cTH//wOgtEzAYgo++SpUa5RZIr3uLxCO+BiC4W274IbU55DDB1l7cQgANp0dfl8kdO
-	vT+OvfJuIzsg450M3W6dG80Q0XxzVQRUqO0wZ65Mgg278n204XRTKkSL4aPf+gMcjC5NuDeZXXE
-	41E/QZBoK5/XFX3ax5DfvYeYFUrsn1SAb8XLB3ijnxPryzbpLi0fe9TA6ANUHSwLjsqy6n7QTU0
-	PlNV2aN1jrKbnq12lCK/nndZjN7WLFMm00xtCKFQjtaWwbPu4wQwtMpo5dXJGFdwgFXi+nxdSw8
-	q/OfIfJqj6bsZT4sbRpVd8ff1GRoe9+//TGrMnRfncDtG9Htjpnb4xy6TXJ1gQnewSEUo3mq9sf
-	icZZ74ZkecTWzlqFTz8p5w+jIhrPv0DmgrHwffA==
-X-Received: by 2002:a05:620a:84c8:b0:949:6c43:5381 with SMTP id af79cd13be357-949ba8193cemr6293541585a.1.1796170738714;
-        Tue, 01 Dec 2026 16:18:58 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca98d9d6sm2750985885a.18.2026.12.01.16.18.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 16:18:58 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a2CEm0kr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=L1YXpA5XJSuiGdHaRiRlhlLGUXOCxA9LRo4XiijEwZ1aFEfeO0FphgnplBjA6UXCDtHmujOSCmCrBkf5vWN1jGkXakfnXEnFVfv1S2oAmZxvGaQvC6hEPTKI6JsoupJLOSjEyXh/1D4vXIci9gxTGBZlmdPQop00wL+0hOrHIdgGpCeFGNd+uU2huPA6LtEo+2jHajM+XDLNRNM4R1vyMvWDFfY5iVr60lzxHJCasJJDwnxGY59xXNhQruj71Gnt2msaULkGocjW+aNGRsI2rzbz39bLNRdkBOewfSlUWvL8nqcVMCH7yKtC/utRx6Q8DHBNknNK/b0OTmfOUfXp5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+ b=rARbyIukiif/kEduMpX5eTnyYgASdX8YHYcJGGQF4seex3KEKtmx0eUpcZhCE8iWKC9cZfah3N4xl3wQAC6GpMHcKMZlmqhQxrM31FYtct8N02KbIx3ZZGVIX+lBfyx4qNTZLxJMw/DBDGU0/PHiI1Arn+VjJeNxTwPtXyVcdprgWC510p4wzWdrAoacNpm0jEM+z4ApZsbNtyj7KhEuj4oA0AaYtAG3/DFTuJrS01fA+YvNsqUWGjR7dw2bqUPHiFqAH+kdmMNauEaavz+Y5RO420tzjnSDkJNiEPrDR8MOZR/OTGwlLTDndBsgS7+5cCfUbkJ7u05fnPxzygBC/g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+ b=a2CEm0krGp2XmYPf9iHRKAN7Y3Jjxg4q4P/xybKq0JJ369+qFODVq6x2sXs0uJxqV5lB1AeOIv69q3B6rIewDAJQ5Z9tKJ9Sys+a0CwwK69mSHt1v4rL8hMAqXVouG89l2FozJO4RGwBYjl3EnrR2yDADDfq/Yys+4rwqvhKeViPPJfO6PHUkv3STC/D05tztQEBbb1NlzbzZ4M6ibfivuMqEhpZ8AqN2qud0vZR0KwwmkXDTJTDmKCmdZ9lke29gwhbj1PYNQGxiAQdtIEwT3h9h5YpR63d+SqXhXO6Bi2Gc3S5WwCfcHxWaovsAgGduCoI92963QQWNW35Lovyjw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by SJ2PR12MB8718.namprd12.prod.outlook.com (2603:10b6:a03:540::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 00:35:13 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 00:35:13 +0000
+Date: Tue, 1 Dec 2026 19:35:10 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	David Hildenbrand <david@kernel.org>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Kairui Song <kasong@tencent.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v2] x86/unwind: Recover the fgraph return address behind a rethook
-Date: Tue,  1 Dec 2026 16:18:52 -0800
-Message-Id: <20261202001852.71375-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw9nvmVZ1ZDTc-lF@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
+ <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
+X-ClientProxiedBy: SJ0PR05CA0129.namprd05.prod.outlook.com
+ (2603:10b6:a03:33d::14) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -105,72 +124,109 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ2PR12MB8718:EE_
+X-MS-Office365-Filtering-Correlation-Id: ebfda386-059c-43b5-0376-08df500c20b4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|10070799003|1800799024|23010399003|366016|11063799006|4143699003|261009223027099003|6133799003|22082099003|18002099003|921020|56012099006|10067099003|261022075727099003|261102123227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	GOrJ5rbM6Dy32s0Iri4kKWVx4ORVhsMxyaVxP6rXHbKveAUfkaGXQXSxGw5CzAPE0CwWFJSqCy0F3Ed/C1ZxcbCmueXqT72BorHVweNuLOIJalLGJnTo3oZ7aYdo4UiGnYPLUhkzf0Q9h1I1HI2gVHMr014Iau7ZW2pBzWRmxUvUZPaqtOW95j4QbSHCHS7orI8zH2BLCLshX7q1xsU9rl+i+Iz9mVRp1KPt4tF4LfcZSzaNLgyJRdMrr788J/MRC1HwAorlK2mAF0Z12XXHF2LRsrOw5tie0mF86u3JFaeBh7bpJTW4IGVSXSFGEblYGp6xPDET8naL00FeQ3N0ZaAH2Gib5O0f+Zgjnu6SYC9NVxRT/0kf40EF4LHe9OHUyLbcBGIUl25knjJWhkmgSMw72ubYWJUIJB5GTEomK0IpK09AgT3Gv5V4VsrDFwpgjKJHILNiAi9RgA+z2S7zlXnGHIlWqEK557TjV06C3AOsDtAHz0S2UKo3RmzLVLjzQrlXAVfp90VMR+Bc0p08k6jAPyPGZaxduLUBQ6l3RZ1SVUzmlbUmT8MndzC/9mEbFi1BafuiOfPVpsljmlrj7l8Ngv8AyNi58qyx638+p4qQ9RTFQHBYjO2j7cHQoYbQOMB7cMd2Lf9G27sib0T8yeHbuNCIvOFsWxURf8EHmEwA0ETZVTJcMFQ2k3qiSAZc33j4ROKkNoG9a/zxfpneDQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(261009223027099003)(6133799003)(22082099003)(18002099003)(921020)(56012099006)(10067099003)(261022075727099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?9xVZ7iTvBCWiiHnZYizNY0+YBH89AwTshF+ETusBlGJDUCiWpHD1dvSOQ540?=
+ =?us-ascii?Q?163cbEq3Sso0Gcwan25LPSBgw3fMxCw8wwMvXSqtWxL6P3iG/nJzDUbjqCtr?=
+ =?us-ascii?Q?JzTw2dE5DitGoC6CBirTHz5OKTxog0Nr6EExW72zICRJhIyUvHgj9TcNILFn?=
+ =?us-ascii?Q?tX5DX7hVPsvBaGItzesh/9nzc1qWxIX/s12rIEed/IhClNLLzIlqHCry0zcf?=
+ =?us-ascii?Q?MENUamZRDa72mjVsEt++SMxKjafovQqk2Y5DKnR6wl+JcvVXyCSIqyUWC+wd?=
+ =?us-ascii?Q?CVGy0XuQXP5tPglLI6j21qVZBKjU8bFFToTh6oro8LBYdvvjEwMvScXJEics?=
+ =?us-ascii?Q?9pMd4DLj4Kdc5O9CZWLwR6tfehY779iUGEhu/mqs6rP+zms81CCbSHfuPB/s?=
+ =?us-ascii?Q?wLSsECV50p//EOXkfrmc1QOT+p42MZoqkZTQCezEyqO8kVHrzX4P7DlvAQ88?=
+ =?us-ascii?Q?oVb3Wzqw3KvxMYLULxBsNxDEEEujsfGFAPIKI3upDkYA1WaVkrcE1GK8UZRx?=
+ =?us-ascii?Q?aK6yxH5ngGgCMhYQSfdtHdg5PEcpxjtFJoDbli2Zx/TJuyXvAWcAI/NpUY3O?=
+ =?us-ascii?Q?Nm1vzmVr0RKZL+/zt6JKeFL7q3lOpyon0831mjD5JkkJF4EMqLi7kupIUyjQ?=
+ =?us-ascii?Q?2ulzOB3jLg3kG8CY0C6889hKIpj8rl/5l426+oABngxbdcRpyVsuSrNkZp5O?=
+ =?us-ascii?Q?ll/DLiUv74m1aThgE4DjlOvdHwga2kpVpdtaKqs359IdQv2dqk/cQG2fRddG?=
+ =?us-ascii?Q?CxKwQdKy7mhw8kOvTZlMRnTA6kM1zKrag/Q679TicrpaxOPYPSZLTpY5UkUf?=
+ =?us-ascii?Q?1Tq95BwHQgaRWQMMTUTLALfSYPVkbD1lmnDXkP48U5Zhm7B3epTEXC47Kc3f?=
+ =?us-ascii?Q?fn0k0E9lKOfGPER73w3ybmyjSeloKxI8lwVnF2WG9DNfWilQVmocXlBpetlt?=
+ =?us-ascii?Q?UWT3jEyNIO5u5TTabis9L1tL6ATOctKRklXtN0FlLi+yiIc7GV9catp/xG2Y?=
+ =?us-ascii?Q?Cm06NBibX63GKzDwGPVwH2NSCv9nSqHCsEJ9ZAdQEHqc29F3TDiW8Ko/mNDH?=
+ =?us-ascii?Q?OwXv22HDurJHVSMXlWfPHaCSKaTzOXgLFmQf6AKLMnaz1Qsa1yvngfFUwPUb?=
+ =?us-ascii?Q?qwJJ2wUawI0Nl2tK9n9s8EqBIWhekaCPGNWq+e5oNfeDfpVTU2G0fzP6MUox?=
+ =?us-ascii?Q?uOCxc7/XqrCYRRRxu6yeY1EU4ojqRPN5VZVRoJkp2SauVo7vwfuM8mBAIRm4?=
+ =?us-ascii?Q?3F6O9kUlEaR51E8bOoEAJLB9aUivrsZ1Ry5uVdSaZ+LKBttud1/YDc1Oj3q0?=
+ =?us-ascii?Q?EZhCkJU8arwT0eQjy7zaQF0adMIPauKOHRF/FlydPS5jUcGRbZM17FxDzxBR?=
+ =?us-ascii?Q?xYkMscqK5VvClUVKk4yrNvPE15Ovx/mKozrcB5OBMIcdhdRvPKYVxdQUpmqF?=
+ =?us-ascii?Q?h8IqDVhZqQJepWwLebp1MuVgwvj+ZBy+fkPHdD9n1xuyC8lRRyX+vJSdyCtC?=
+ =?us-ascii?Q?w2x7XYfSYjbG8BCWHwaiiJRjjj07gNDQ6ThIIIjTDaqsvzAKVgo9fzyUoTxk?=
+ =?us-ascii?Q?HJiosjDQwvFphxUSGbOBKtE2yRVS0bRYs5JxSg7ar9kw6AYcG1s1NySgLoFM?=
+ =?us-ascii?Q?ZOcayQZPyBiZniIQPCgwHQb53+9MztUgF4Wzp8jThTDqZtwijI1iW0AW0/Xy?=
+ =?us-ascii?Q?cU0n6VPvDmeh8GJxmy0qD2rEPG4RQoII7kpe3gpiL1UDicv9W4Sl8aQlrVe0?=
+ =?us-ascii?Q?RQbqngv67mUozb7sGjIvEZChV/Sx+dW3o+hcuxEBvs1bq5Uc+ns/?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ebfda386-059c-43b5-0376-08df500c20b4
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 00:35:13.3008
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hhY8gHp5Z//r32PXL+/RKDAeolL5mRRfMyJpYbTnAaA7v7XZqgiB3o3hTA1DJ42cVljRFA4HTiJL4hvkuEjlsg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8718
 
-unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
-unwind_recover_rethook() for the original return address. That works
-when the function graph tracer hooks the return of a function after a
-kretprobe did: the stack has return_to_handler(), the shadow stack of
-fgraph has arch_rethook_trampoline() and the rethook node has the
-original address.
+On Mon, Nov 30, 2026 at 11:18:11AM -0800, Joshua Hahn wrote:
+> On Mon, Nov 30, 2026 at 08:48:24AM -0800, Joshua Hahn wrote:
+> > On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> > > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> > > nr_node_ids describes the runtime node ID usage.
+> > > 
+> > > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> > > actual number of nodes is typically smaller. All nodemask functions
+> > > currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> > > on every traversing operation.
+> > > 
+> > > This series switches the kernel to runtime length of nodemasks, which
+> > > also saves up to 8K of .text for minimal config, and accelerates basic
+> > > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+> > 
+> > Hi Yury,
+> > 
+> > Thanks for the series. I think it looks good and a 4x speedup on the
+> > nodemask operations is pretty awesome. I had a question that was a bit
+> > orthogonal to this series, I wanted your opinion on right-sizing
+> > MAX_NUMNODES.
+> > 
+> > Something that's been bugging me is how much memory is wasted by
+> > statically allocating MAX_NUMNODES sized arrays, e.g:
+> > 
+> > - mm/page_alloc.c: node_load[MAX_NUMNODES]
+> > - mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
+> > - mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
+> >                     hugetlb_cma_size_in_node[MAX_NUMNODES]
+> > 		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
+> > ... etc ...
+> > 
+> > In addition to the script to build the configs to match the local
+> > configs... I was wondering if you've thought about this side of the
+> > problem too. To be honest I'm not sure if there is much we can do, but
+> > I thought I would just bring it up : -)
+> 
+> On reflecting on this over lunch...
+> 
+> I did a quick check and it turns out that the static overhead associated
+> with wastage coming from MAX_NUMNODES >> nr_node_ids isn't really that
+> big. I do believe the real cost comes in the nodemask iterations, which
+> you handle here.
 
-When the kretprobe hooks the return last, the stack has
-arch_rethook_trampoline() and the rethook node has return_to_handler().
-Nothing translates that address, so the stack trace ends there:
+That's ~8K of compile time and 4M of runtime overhead for me. Compare
+it to your L1/2 i- and d-cache sizes to estimate if it's big enough for
+you.
 
-  => rw_verify_area
-  => vfs_read
-  => return_to_handler
+Check my reply to Andrew for more numbers:
 
-This happens when the kretprobe is registered before the function_graph
-tracer or an fprobe exit handler is enabled for the same function. It
-also happens in the other order when the function is reached by a tail
-call from a traced function, like ksys_read(): the rethook node then
-has the return_to_handler() of the caller.
-
-Translate the address found in the rethook node with
-ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
-gives the rethook trampoline again. Do it in unwind_recover_rethook(),
-so that the unwinding from pt_regs gets it, too.
-
-Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
-v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
-
-QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
-Found and written with the help of an AI coding assistant.
-
- arch/x86/include/asm/unwind.h | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
-index 7cede4dc21f0..b12e1556085c 100644
---- a/arch/x86/include/asm/unwind.h
-+++ b/arch/x86/include/asm/unwind.h
-@@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
- 				     unsigned long addr, unsigned long *addr_p)
- {
- #ifdef CONFIG_RETHOOK
--	if (is_rethook_trampoline(addr))
--		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
-+	/*
-+	 * The rethook and the hook of ftrace_graph can sit on top of each
-+	 * other in any order, and more than once after a tail call. Stop
-+	 * after 10 rounds in case a lookup keeps giving the trampoline.
-+	 */
-+	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
-+		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
- 					     &state->kr_cur);
-+		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
-+					     addr, addr_p);
-+	}
- #endif
- 	return addr;
- }
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
--- 
-2.39.3 (Apple Git-146)
-
+https://lore.kernel.org/all/aw8XThqaTZg_yJWR@yury/
