@@ -1,120 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232541;
-	b=htbph0kSp0Ns0z/afIKgPeshDi+iRUnuGd4BNxIuP3AiA0IabLuwtf5Sd0xXx8DUN2Ix
-	 +416RIdeEqYRtz+OnratuMlCfRPKidWHdbRl94Bkbpr4Ph+BE437NomcP8N7k3VBWC0s4
-	 3hmZFiVCKPDIXg4+o/fILhBQQmlR3lm8T3rqMDmysNbtkprfbwPvfMUa5qjQFMhJBVtI5
-	 qoRhgM9SeQEsrkVtyXCnHEz3TruQmh31NofAsvoi8x/ROgbwex0Fve1JOYCW/1E22CKf5
-	 1EvYR4KUFZ11NWtIw7Jb1/ZSP2nAEel7Xhfu/hmxfMPV9oUsgcIM9vMtCOQ81kfCWXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232541;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796232559;
+	b=dyOi85jbfo8n75mx2HzqNKSTNsAR/i/ujAj4KUY95nTvqD6P1EFZCBuLCr99PU++hoNL
+	 F5+SdTTRcKZXecme9gaCau3aBoYW2QtcF7b8sFxmt9BFOVALEcW0sLQk2RVXIaVwCTmuJ
+	 hJEUVq/Dv4LC+Ie+/sY5gOuWuIPAksL2efewBf2FzYRS9Xav0ediP2/KkO1XCYEd/Sfl9
+	 m8IQUo0Bwq6GQXyUadWJcde4akbToa7S7MbwdmQSUuFD05ESaruHu9uchi2AdsxpmfuS8
+	 hbjqXItocIVh+UWapXPc72nItIZnZnqUYUOG+zkE+ZTzi0sXK0N2h9wBSDpS1vA5qiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232559;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-	b=cWbnkyRgifSYsBnB83pL7Ot52eZr72XOvuz5OXPnPFVJVSLwPVNGPsn0QM5HmzSBmsFl
-	 nH+0JTDRAOBfvvsrsEoyqhxciHintLHILFo7JuPL1/gVnPF0hly05AHr6/kEnD22kavcE
-	 Y/4htJWfo4F40jPIJqTCvdtFH8976lc8HXwouusWaGYboSIwCyHJvMoU1zSfDeYR3n29N
-	 3/utMZrt+VO5pS6E90gAl7ilPibkN/C9AvnyRg1bxoAmpsHeVpbqfKmHkcd6QIlH+EQ32
-	 IuwZaZ9u3ZkT+FrHZHmRRhoVFEMU8mBZrENHnPmslGIoBTr4XIy9uT9UmDjiUTFWJbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
+	b=jTTAF4DglDFYfxBp0hH6T724HoljhXM9gEJt4RVh3YTnFcZuzy7TfWiabkLDHlpkMyUR
+	 4maAZLOIVbTkYIo8JrEPfOK3FY8Y4f3TfvQwj7UU8jiQpmzuXNk4yji/NW3dhbU4l132K
+	 G+cmi2unY+zrBceMXmvoH/5urJHbTxyRLNK8vPr7PdayR0QzXVdnJVIHlxUuztHbM4ulA
+	 sh6n8UuDobjQKxPsOPwmNEtZ6bgvaaka6zJSntqy348Mz8XsY4h6/L692aesw503xOILJ
+	 a2tKbDASFIo9wBOZFIskMeK91XfMJcpzYY1Cn7d2ZuzwOCNTjBZU+U6ELjTnWdw68Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZe+Z9Qr;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GpbUUtS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12AB606A32F
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B12AB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3B5606A338
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D3B5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZe+Z9Qr
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so116090375e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:29:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GpbUUtS
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so119712145e9.2
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:29:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796232558; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SpiJpRtASM+oBQ4yhHqiFTFAIjXcYDIWh4wNbb6X9m/RpODhYtmesngfziJHV6QNB0
+         oX7XsvY1kMg9tKq+A6XmYTb+jxE1mHrndstsaUF4y9mwijTtFDG10CenGQw6d4hH2iKR
+         BJNIoJakzFinHyh6OGkHBemUzr7ZWWqC9MtLeZWic5ez2wP63uYHFsih8gTjTS8IdHN1
+         zpr2/eZ7RqmVD+IVBnpU0kc8hHVOt44TmN1tchgTcv4ya+kgAJ+dLIuxkPkoM+EEwW4j
+         Gy8J1GmnV7uyEkKJIuAZat4m7UkVx3KTzKT3KM8gvcKpJC1HzKqmr/B+NE2oyn1Inl/s
+         ywyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
+        fh=iPuHCOCCucEE0+YfdAEPHf8qj1lkYibSrUlNafO70Xs=;
+        b=J45EJT0hcZAor47g/E4VlieHAy9FslQ6wb13L0eGkxFTSEZ5P9yOTRJA9vdcr8Uovq
+         ZtXieEjWWfOR9NqzOCCPCsyeOclLNoUmzBeBZ3WhItq2ZFkBAavixWwO2pOdOOuu3+PC
+         QBlhdBa4jvzj10Vd1kleEkwBQdyAM/qwAwyHdvHhD/D/B4n6XI3sHqOp2yL1DXFKD2TH
+         5Mzivse2qAwsHlY5bpVvztTP16ePKuuAMBwDAi9wVrV/s2ZcvqjEL8cdsLNBS3bGcbfb
+         j3+lmNZWG17ZTaxa+6F8ti01ChJbgbJUwK2fyU+xja9vr00pEMnV3xTkAlDRcreXoeqc
+         oLJw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232539; x=1796837339; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796232558; x=1796837358; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-        b=lZe+Z9QrfWMHDz2WR08hVnH7JqNFQBSaVWmKMhfJhsKIklw8TzYpI0MNSM52p2OkGr
-         vjUgqybW9YTWiNtb1+K3F1002QiZuNRUrWv/wxwg+0t9D7ojQSgvHrZh8Cz/OVPu6mNf
-         QPFM0YhEuHljGo3GOjOKGlTn/r66k61qFDzm75mDOZEUy5MX8xbHxHM71NEpBbM6jbv8
-         Vn73VUrG4mh0khOSqTSFyArRDrrncN8vPBJRqV5w53eB2ME0dL/xUbDlyMpDyLdGajcS
-         FBNUghLtxXCIgyPBlSFzPBsqmLpBZyyxl2HuZrrM6+H715WH3OP6M6RS02YJE52LMH2h
-         jZXA==
+        bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
+        b=0GpbUUtS0apjQGDSPBYrHzrhIC2J6OH3QLJx0wBg8eSGitmeC0qF4nDyedXedxRoA3
+         0RylEyJXLsd053OOuM/rXVEg5Sgdud9xf5A+qysDp+yj4icX/63u280VoGUG4FU/5U3b
+         ixD5scNlOQfj3ZFGv0jtyyCx96UVvggD8lnxlCoyOIBnQh+U+FXTv9ohBVwtNldsALxJ
+         GUn1bMVgIA6asBthAevVs6IFIgBGZjAdYSzW82mOKTkJmyAV0zIcN0p+SAunn7Wlz/Ef
+         icHnf/PMLanLrTEqmZO1lJLloL+zXWncL4CJs3ItME5wIjffHFZNnMko24j3DCSZcqZX
+         enAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232539; x=1796837339;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796232558; x=1796837358;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-        b=PaPjqJbhimhpylEo2wDPK42rkNKJuDZ1teCC7LXs1aeqAHtNPZFUxPJbVUTuBJtiwR
-         LBR313czVna2FHsrsC5yDZqzO3ZT0y6RGz07aUzHY07kj6SNaRxIiAp5fiPYXwCr1RG3
-         20qFEYFqWCyq+ChXUj+kqkgrJGTKZvBKEmApPgeBpkCd76QSjxfitCiLxZ67xQyklxUn
-         Kh2rUUItKP/Xx4nLGPiYT5b2sx6zPWxBbSIm/bbveG8XMmpqPTUDb0BbKlaZm5QK5V4p
-         wL7PiEiHW3/XpctkMYlL46q48H3fPB5ouM7J0yYaEKnwHZ/m8DRdIsXxAzee5mDemO9/
-         cCHA==
-X-Forwarded-Encrypted: i=1; AL+hErH3JBaLozl2dUBEbEa9xzjH2l5JiFliMkR7+6F/UiLgz+kUUlxTFEffCNw64wfHdYJe1H2wBX7ARQ5o0Ia2LQimqTg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/PL5Bmvgkk30C4lZ24KgRo3hC9KynSk0GhhdhO5M2HoG6EQB0p
-	tQFy6w5cIVUWPOUWgAgIjDVxIIrg9C/ZUhdStTMxQPURG+OdYzLbCvQ7
-X-Gm-Gg: AZFdTZfqbYqe4/4tQuXoMSNWGTD72yF6E+tiyHID2AShorugpERM7eh7m3xb7uciDrj
-	0xXSAVGcIjTZw6J0GvVRpcIWA1xhqxyJEgxZhE9dnM6lonY3n3GYlCdm6JnoD9zS31qUIaROIWU
-	RgzTDi3EdEwmRSzhVe5U6jnZp6ohlvUI7xLOD5O7EqGMlS8ovRrx3If35j2CBYSFSFeXTRwec8X
-	T6UdJtvyKfxMzgP+W+64DEGlTekTilEsTx/1qOJRLNX4VF3+Ddi3iox5E27OPfqoMzj159htS4f
-	GBoo4PBKQ8uba+5AyFbsj/B2ZNvrFo3jfyE4RsGALAOYcWQoS9KqnIeB1vt0yT8kCl3aj6TMG8w
-	NMkIK0gnQvI3ZAj3Jwi1jz9y1MZ/7WZnzgTL977Y4lXe23ZNEWwLrtYt8/NaOK+3fuoLYL1n6Cu
-	zhB7YAvj2ZZpLGx5S7kghlRYnemP3HrOvC0BjEWH/QiXpDN0xQLJluavV+Z8uMtVswzq2pFGv/A
-	jSd0mgK2zy14niMoYdbpccxmC33+qruIN4Zmk0m+vh0ICjs6boGpRaH0SLSABYwsPA9L6Gl3xnn
-	JlSkIrclisX7q3aSJrUWcIg1qB2Grhoyil47j8sktbE+Lq7sKxOMuI6J0J0u2nZ3
-X-Received: by 2002:a05:600c:1389:b0:4bb:6519:477e with SMTP id 5b1f17b1804b1-4bb88813b35mr834255755e9.17.1796232538885;
-        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm1882605e9.10.2026.12.02.09.28.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:28:52 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: James Houghton <jthoughton@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Arnd
- Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo
- Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens
- Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
- <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
- Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-Message-ID: <20261202172852.4b1c5227@pumpkin>
-In-Reply-To: <20261202083259.6a20484c@gandalf.local.home>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-8-jthoughton@google.com>
-	<20261202083259.6a20484c@gandalf.local.home>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
+        b=v9RBzBEX2xG7MRC2D9acm3cfgnL507AslxsyNawoDiVEBfnIUpalrjqlgh+TPb5Y9R
+         UqfVNjTzJv0Cl7LJFerNIeCX4fy4E8AEYGtU4Mq9/tXjfxB1GY1Ff33wBnG7GrU5zvZZ
+         eZz9CEFX2+zmdPkng1PvcFA+l1tM70RFgahl/JHzFQuDK0SWO1I4XCN77N8FKd+nwVI+
+         BcOztgfxZqBhRTMHfr+n721cwY8geHdSJ3iNLqEyc5ZilxnIcVzfpXCDIuc4kmd6dPAw
+         uQ7iePpjHWlw8wjtzo1KlTcSW1QT8Pmj6TkFDB39KNO+9EV+TSn2JnBIlqinDZFcwK0U
+         e5Sw==
+X-Forwarded-Encrypted: i=1; AL+hErH2P4yqqsXXtRLoX9u2lvkNX7vte6fgBZiXkdLLPs1QEMB9WsniosNiNNR1VOvBsS3M9Hfdc+r85cuzfu3jiv0wImA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95/FzO0JAyFy/K17if0yzmlFYVYswdHGI6BGlJebtl0k6RgzDs
+	RLruKGmyZymfVepKIXDxWUv8AEeXtnAmsf4dXa2ZeFcttT8vggRWWsLuXNJOlHZGiVzDxiww+os
+	LllCKcQs5JHYb2LON46tMEWA3KO9mtCA=
+X-Gm-Gg: AZFdTZcuBMgqQWOePObbdItGhSyaxgP9veTR5v2o3u25sMNMZbG10KJLF10fYUwtpwA
+	mOg4iEvu6i5uYXrAO6TKC3cbdve6xJRXYFbUlJfS6s2j6ohj8PmaDaMe17a6w9zOQDp/iuzVrGP
+	4OH3ajwfkWM9MvAbkzGVwhv4NL/KKWpNsO2O9LUQHk/1YKX+/Q9ROkLPpgjnHwq3CCpqHfQFoiK
+	zPV/DwglBb1Ha2Ki5iZiMAY5kTJvdTaMTJStceJvdT5BnHjoRJhA2maN3r6cHFNonnENTKeJc4e
+	X2+GoUoqymrQAM/+JpL+3VC1JZpNBMrQjltljYAgc4nKZKCmzEgMWMbnZ5xdQ+lEFGjryEPXpV3
+	6MYxUg9ew/oxyQpMXmsJhcaKKJKiVMPklcx9/T/J3z9nff+9UM0mntcmA3JlA1s59JtBmf58rpZ
+	UxXUMEtVGgjBpv6CQI0J7ELH2kIEKFT68taA==
+X-Received: by 2002:a05:600c:1911:b0:4a1:7c56:d4e2 with SMTP id
+ 5b1f17b1804b1-4bb8880cf84mr829346725e9.16.1796232557457; Wed, 02 Dec 2026
+ 09:29:17 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -124,62 +105,126 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261117-bpf-preempt-v2-r2-v3-0-586376ec3672@sentinelone.com>
+ <DN38312WXPDJ.2KLUTCWSDFL3P@gmail.com> <CAEf4BzavErcSOZhGobqEo68d+2bCnJ8vFxxT_vqb+oQw1j1d7g@mail.gmail.com>
+ <DN3X5OIRXSWR.2Y70DWFMPDXQF@gmail.com>
+In-Reply-To: <DN3X5OIRXSWR.2Y70DWFMPDXQF@gmail.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Wed, 2 Dec 2026 10:29:06 -0700
+X-Gm-Features: Aa3M54oB36u53Vz_MV6p8bT9gcNgoqx3tSSGcMf65Y73pPWsb-z62ZlOR4E_Q4k
+Message-ID: <CAEf4Bza2on4t-L8KnbK0hr5HjRgTJOZxnBY-roD+DMWJHzxOyw@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v3 0/4] bpf: Check recursion per task for
+ preemptible programs
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: mikeba@sentinelone.com, bpf@vger.kernel.org, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2 Dec 2026 08:32:59 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+On Tue, Nov 24, 2026 at 7:00=E2=80=AFPM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Tue, Nov 24, 2026 at 01:47 PM Andrii Nakryiko <andrii.nakryiko@gmail.c=
+om> wrote:
+> >> +       for (ctx =3D old_ctx; ctx; ctx =3D ctx->saved_run_ctx) {
+> >
+> > do you mind checking if unlikely() around ctx improves performance?
+>
+> Mike,
+> pls try it on respin.
+>
+> > So basically to opt out from this behavior BPF program would need to
+> > stop using any per-CPU maps and just implement its own poor man's
+> > per-CPU storage?
+>
+> poor mans's per-cpu with bpf_get_smp_processor_id() shouldn't work
+> as an opt-out. See section 6.
+>
+> > And even using SEC(".percpu") would still be detected
+> > as per-CPU usage, right?
+>
+> This one is pretty much brand new, so there is no data to make
+> a decision. I can see arguments both ways.
+>
+> > Should we give a way to opt-out of this protection explicitly while
+> > still using per-CPU maps?
+>
+> After looking at the data, I think we shouldn't allow it.
+>
+> An opt-out is for a prog that protects its per-cpu data on its own.
+> In the v1 thread your example was stack_trace_scratch in wprof.
+> It doesn't work. wprof is broken today, without this series.
+> An event gets args or a stack of another task. wprof 8dd41e18 on
+> bpf-next, corrupt events / all events:
+>
+>   -U                             what's wrong  lazy      full
+>   -----------------------------  ------------  --------  ---------
+>   u:func (arg:0, arg:1:str)      args          1928/16M  9111/17M
+>   u:func (..., stack)            stack         683/15M   3419/15M
+>   raw_tp:sys_enter (arg:id) and  args          3491/48M  16673/44M
+>   tp:syscalls:sys_enter_openat
+>
+> utrace_scratch has no protection.
 
-> On Wed,  2 Dec 2026 02:39:14 +0000
-> James Houghton <jthoughton@google.com> wrote:
-> 
-> >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> > -		if ((unsigned long)str_val < TASK_SIZE)
-> > -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
-> > -		else
-> > +		if ((unsigned long)str_val < TASK_SIZE) {
-> > +			/*
-> > +			 * Synthetic events may fire in any context, including
-> > +			 * kernel threads, which have no user memory to read.
-> > +			 */
-> > +			if (unlikely(!current->mm))
-> > +				ret = -EFAULT;
-> > +			else
-> > +				ret = strncpy_from_user_nofault(str_field,
-> > +						(const void __user *)str_val,
-> > +						STR_VAR_LEN_MAX);
-> > +		} else
-> >  #endif  
-> 
-> Instead of adding all these crazy checks, and then we need to play
-> whack-a-mole when we add a new one that triggers the warning, can't you add
-> a helper function for this?
-> 
-> 	strncpy_from_user_trace_nofault()?
-> 
-> Where it can be used by places that do not care if there's an current->mm or not.
-> 
-> If you are reading user space for tracing purposes, it may be done from a
-> kernel thread too, and that's not a bug. It should simply return -EFAULT.
+now it is with the work I mention below
 
-Is there anywhere where it is valid to call strncpy_from_user_nofault()
-when current->mm is NULL?
-So the check could be moved inside.
-Unlike access_ok() (and friends) this is a slow function and no one will
-notice the extra check.
+> stack_trace_cur handles nesting, but not preemption:
+>
+>   task A                task B                task C
+>   idx 0, st_cnt =3D 1
+>   preempted
+>                         idx 1, st_cnt =3D 2
+>                         preempted
+>   put, st_cnt =3D 1
+>                                               idx 1    <- slot of B
+>
 
-Thinks more...
+Took a bit longer with holidays and travel to finalize and polish, but
+I've switched this to the bitset-based approach, see
+https://github.com/anakryiko/wprof/pull/170/ if you are curious.
 
-I'd also have thought that kernel threads won't have anything mapped for
-user addresses, so the access will fault, the fault handler will see the
-flag that 'nofault' sets (or itself check current->mm) and return -EFAULT
-instead of trying to fault-in the missing page.
-So the extra check only affects threads that have mapped user addresses but
-don't have current->mm.
+The was one bit of interesting "regression" in terms of verification
+complexity (from [1]):
 
-David
+  slot =3D (old & 1) ? scratch_slot_get_slow(mask, old, depth) : zero;
+  if (slot < 0)
+    return NULL;
 
-> 
-> -- Steve
-> 
+  hdr =3D bpf_map_lookup_elem(map, &slot);
 
+If I change "zero" above to actual "0", it causes 3x more verification
+instructions (which for the task switch handler gets me over 1mln),
+because verifier starts tracking zero const value as special branch
+everywhere, with eliding NULL check after map lookup, etc. zero global
+var mitigates that.
+
+If you get a chance, ask your AI to check if there are still holes in
+that logic, thanks!
+
+  [1] https://github.com/anakryiko/wprof/pull/170/changes#diff-8b068f1af394=
+25e57cf43ea5f26b4dd320f0ccd1e93990c13cdb9513cfa986b3R592
+
+> With -S offcpu task C is wprof_task_switch. Then the utrace event has
+> a record of kind ST_OFFCPU.
+> uprobes have no protection. That's what an opt-out gives to raw_tp, tp
+> and fentry progs:
+>
+>   -U, lazy                 today     preempt off  opt-out
+>   -----------------------  --------  -----------  --------
+>   raw_tp only, args        0         0            2849/45M
+>   raw_tp only, stack       0         0            4081/27M
+>   raw_tp and tp, args      3491/48M  0            3166/54M
+>
+> The series doesn't touch uprobes, so wprof needs its own fix for them.
+> The default mode of wprof, without -U, is fine.
+>
+
+[...]
