@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213186;
-	b=je6DX8JhHGM4yfql+1wEeGGCLAx55naxldeEOUtzNBeOJ6HbB2uvlfbjXbIsKkVpuJUu
-	 BgvDV1UbUAWoc1xMQvgb1/5nu6G7VEt2el/e1n1k8XuTJMSP57/cd53DdRReTLH//WPia
-	 BxAxmdt7GbbebkBNgfYwhCu4KlAkbKIK5gPCGXhql4gNzuwmCSdPDlJT9RaYEsLvXlVxb
-	 H0GFau/kmP8BMijzqGI2oKNZM/KmjJPZOBYQFNDFEQcYxEGA9zXdgWI5NmsGxE+j8p+Vn
-	 CaBjd6OWyx1Ndwz48wn/OfZeKA1nukU+MTb7oWwiTWaMHt520GoxKq6kV/yu1J5yRcQ==
+	t=1796214641;
+	b=S+iO3+Jz/xnTuz5xagY+R2xM8gV1S12MG+LY6QU4Tx7MN3P6840Ti77SZOVKCFOu9i9H
+	 FqRsII1u22qwfhyc8Bu29qfrmr0EZnMfurugNn5c9T02aTqKkDRoM8qsEizsTsgHZUGCR
+	 4u/mr8XHxui4VdTBJ+/Fb9umu0DDwxifDJryUyerRbavBq/5jVOlROI2rp0xVEKIJI/zU
+	 UXeGToCWqDt17WXArwMRP6jSqFXX5YgVE0EbynG35pdktNV8Xdilhe0RjAt32P9TmvbR5
+	 FRAiIw8tMwz0HCpBuTIeyu4Zc5N9TzkOfjx5sRkML9prSueHD4G2ASlWSxce4n4MC8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213186;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
-	b=D3aP6VBV2w1O8too7l+ChTtJtreCIAdIHkNlfZDr2IjOK6vWlYU1dLMx9oYNfvQ+b1cj
-	 Jg0Z2gs0DM0k3WLZHhkgDEAyN3Ukh2piQrmVy8s7BBvF1w9rcjiHmPPf/uZ892NslhVcA
-	 X8DbEbvXGszwYTDHuzgAUKhrYiU9JaDleK/K97Gus5kQ5pg+FK6itIEpoYlro6fNqQF3q
-	 5xjzpdlXfKLrTCJSzc07vd0qFnrUwJq6AgxTBke2t5vItRJzjPurIi4LzwkAA9trPoHxG
-	 /Dk52AHy151s10jk+JDeK9ydjU2yp27Glr588AsLlvP4FIfwGMetZ/JQXVIPZ8cqcyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214641;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tPZgUp1gEplow464PDDZ5sX32iZTVLvv6PDwXY3l2RU=;
+	b=QwTVsVpfHWJ1LxVSD5q2FainZQ3tTPzdMkpQDcX8pwWPhKSelAMRBpdsle1WFuYb7R0L
+	 9PPPqMBCIIKJtFAPL1ik6LrxbFuGK/Pn67okXPPvFP5j5GNSMZabZ9SYotesnppe56QH1
+	 OV1G9H+BNrD+X+F3J9OgOH6GG/7WZxFUqnS19Gtr6qGMMi5HIRzgseKekNv9RvuFTYsVx
+	 2EY72pKHQCz5G16NQ662fH5LV3CN5QCAADlwqW4p8sUwDBoxUT1hSumHXPSzkm68KpI59
+	 eK9wBcQn825n+38yAtkFFp6Bl2dKEzGs9LXy8//+VlehilCGl+s3b5yaSwsXF4HuDGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Uq9Sy6/x";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuxwAKCs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B45606A336
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04B45606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F50606A32D;
+	Wed,  2 Dec 2026 12:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uq9Sy6/x
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E95F04E41841;
-	Wed,  2 Dec 2026 12:06:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B0A4D6075F;
-	Wed,  2 Dec 2026 12:06:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 977F411EA0F0C;
-	Wed, 02 Dec 2026 13:05:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796213176; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
-	b=Uq9Sy6/xxagTmrxtXuvPfAaka8IUPUAuIjDHWeO77Qit1tfDXvBQ/rNlJxBZNgpN5SSx+u
-	rgLqnRJoNWOKrb8WlJWfUmAspEELhnGKqpkurASwKNtIi0FLLas+TOFqxsfqAdtmedw4eS
-	Cen/0OC0jVkjOwaTLzTMO9dayVIzyLccfQt9MTFOI9yBMLDjJmxpgT1UwlJI0ainFfUkAn
-	/E4jG9Fp3UuwgW925KVZxGGPNVgoPlL0CO0GZELJ9MJcuiSd1f55mp8886BjhiLm0TzZ1l
-	K38yTY5kIYB6KIy8/BsJRgXkzGtpIgvbsDnaoK+WMWCg0BGt0FgupmluS264Ng==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Bough Chen <haibo.chen@oss.nxp.com>
-Cc: sashiko-reviews@lists.linux.dev,  Mark Brown <broonie@kernel.org>,
-  Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-stm32@st-md-mailman.stormreply.com,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  Frank.Li@kernel.org,
-  neil.armstrong@linaro.org
-Subject: Re: [PATCH RFC v2 22/35] spi: nxp-xspi: Reject mixed DTR modes
-In-Reply-To: <20261130132047.igchvhjuku6hp3bq@shlinux89> (Bough Chen's message
-	of "Mon, 30 Nov 2026 21:20:47 +0800")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<20261127-macronix-upstreaming-spi-mem-cycles-v2-22-5c93f5e5d630@bootlin.com>
-	<sashiko-outbox-237651@kernel.org>
-	<20261130132047.igchvhjuku6hp3bq@shlinux89>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 02 Dec 2026 13:05:58 +0100
-Message-ID: <87jylrnazd.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuxwAKCs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335931F00924;
+	Wed,  2 Dec 2026 12:30:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796214641;
+	bh=tPZgUp1gEplow464PDDZ5sX32iZTVLvv6PDwXY3l2RU=;
+	h=From:To:Cc:Subject:Date;
+	b=SuxwAKCsR3YFH/ftkDgc74/itK5BWYaa/fV6khnHB7IRF4kvBMcRwGt9wr1ZjXGgK
+	 hEAaiVW1m1SBxCcefs5dJ401o5W8fh5M8Lr9jj/QXVUvQzlj7PhbfMs9dcbUc90xRD
+	 tE0C/i5g+M2G1vtl9WYcOx1UBFGtqhTVkbYa5q+QDcaiNvTHS28EGO0lQJ9Te1A1fv
+	 IL3H5mG8kGLacaisryzFbLkhODAB5Fg5LSlCW5zBWA6BRmBtnCMmJrTXr3nS7Lfl3u
+	 iCf6UjOM15z9C65QHKI6OFCoxHHYUiRUBlQY11eBzSRdkRtQru0gwkUHTm3jyP7TgM
+	 QrdNIcmqyuwqg==
+From: Jiri Olsa <jolsa@kernel.org>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>,
+	Alan Maguire <almagui@kernel.org>
+Subject: [PATCH RFC bpf-next 00/31] bpf: Attach kprobe multi link to inlined functions
+Date: Wed,  2 Dec 2026 13:30:04 +0100
+Message-ID: <20261202123035.10335-1-jolsa@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -100,88 +65,131 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 30/11/2026 at 21:20:47 +08, Bough Chen <haibo.chen@oss.nxp.com> wrote:
+hi,
+the kprobe multi link attaches only the out-of-line copy of the
+function, so inlined instances are not traced and a function inlined
+in all its callers can't be attached at all.
 
-> On Fri, Nov 27, 2026 at 02:58:51PM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Medium] spi: nxp-xspi: inconsistent DTR detection in
->>   nxp_xspi_supports_op()
->> --
->>=20
->> commit ce8d7a3ff5fbe9ec51a6d3a172d4b7891aaf62c1
->> Author: Miquel Raynal <miquel.raynal@bootlin.com>
->>=20
->> spi: nxp-xspi: Reject mixed DTR modes
->>=20
->> This commit updates nxp_xspi_supports_op() to reject SPI memory operatio=
-ns
->> that mix DTR and SDR phases.
->>=20
->> > diff --git a/drivers/spi/spi-nxp-xspi.c b/drivers/spi/spi-nxp-xspi.c
->> > index ccd00c744d186..f2a847b5fd27d 100644
->> > --- a/drivers/spi/spi-nxp-xspi.c
->> > +++ b/drivers/spi/spi-nxp-xspi.c
->> > @@ -385,8 +385,18 @@ static bool nxp_xspi_supports_op(struct spi_mem *=
-mem,
->> >  				 const struct spi_mem_op *op)
->> >  {
->> >  	struct nxp_xspi *xspi =3D spi_controller_get_devdata(mem->spi->contr=
-oller);
->> > +	bool all_true, all_false;
->> >  	int ret;
->> >=20=20
->> > +	all_true =3D op->cmd.dtr &&
->> > +		   (!op->addr.nbytes || op->addr.dtr) &&
->> > +		   (!op->data.nbytes || op->data.dtr);
->> > +
->> > +	all_false =3D !op->cmd.dtr && !op->addr.dtr && !op->data.dtr;
->> > +
->> > +	if (!all_true && !all_false)
->> > +		return false;
->>=20
->> [Severity: Medium]
->> Does this DTR check match how nxp_xspi_select_mem() detects DTR operatio=
-ns
->> and how the dummy phase is validated?
->>=20
->> In nxp_xspi_select_mem(), op_is_dtr requires dtr to be set on all four
->> phases unconditionally:
->>=20
->> drivers/spi/spi-nxp-xspi.c:nxp_xspi_select_mem() {
->>     ...
->> 	/* xspi only support one DTR mode: 8D-8D-8D */
->> 	bool op_is_dtr =3D op->cmd.dtr && op->addr.dtr && op->dummy.dtr && op->=
-data.dtr;
->>     ...
->> }
->>=20
->> Standard Octal DTR templates that omit an address, dummy, or data phase
->> (such as SPINAND_PROG_LOAD_8D_8D_8D_OP or SPINAND_WR_EN_8D_0_0_OP) leave
->> dtr as false on the unused phase via SPI_MEM_OP_NO_DUMMY,
->> SPI_MEM_OP_NO_ADDR, or SPI_MEM_OP_NO_DATA.  Those operations pass
->> all_true here, and nxp_xspi_prepare_lut() emits DDR LUT instructions for
->> the active phases, but nxp_xspi_select_mem() evaluates op_is_dtr as false
->> and calls nxp_xspi_disable_ddr().
->
-> This is a really good catch. I double check the spi nor, for spi nor WR_E=
-N,
-> it is 8D-0D-0D-0D, add.dtr, dummy.dtr and data.dtr are all true.
-> xspi and fspi do not run any OCT DTR spi-nand before, so the bool op_is_d=
-tr
-> maybe not correct.
-> Can we just change the spi nand to align with spi nor?
+This patchset adds BPF_F_KPROBE_MULTI_INLINE flag that attaches also
+the inlined instances of the functions in the syms array. The
+instances are resolved from inline BTF (CONFIG_DEBUG_INFO_BTF_INLINE)
+of vmlinux and modules and each gets its own kprobe.
 
-While I agree there is a problem, I don't really like this proposal. If
-there is (for exemple) no address phase, I do not expect any settings to
-be set for this phase. Forcing DTR=3Dtrue there seems the wrong way to
-tackle the problem. Either the driver shall be fixed (for not evaluating
-op_is_dtr as false) or supports_op() shall return false in some well
-crafted conditions.
+Only instances inlined in traceable functions (with ftrace location)
+are attached, instances in notrace functions are likely not safe to
+probe. Those and the instances that kprobes refuse are skipped, or
+fail the attach with BPF_F_KPROBE_MULTI_INLINE_STRICT flag.
 
-Thanks,
-Miqu=C3=A8l
+The program attached to inlined instance can use cookies,
+bpf_get_func_ip and bpf_get_func_arg[_cnt] helpers. The instances
+are visible in link info, fdinfo and bpftool.
+
+The BPF_F_KPROBE_MULTI_INLINE flag can't be used with return probe,
+session program, addrs array or bpf_override_return. The support is
+x86_64 only for now.
+
+  - patches 1-5:   x86 ptrace, kprobes, module and BTF preparation
+  - patches 6-16:  kprobe multi inline attach
+  - patches 17-19: libbpf and bpftool support
+  - patches 20-30: selftests
+
+The kprobe_multi_bench_attach test in KVM guest, 67295 vmlinux
+functions:
+
+                       instances   attach    detach
+  without inline               -   0.324s    0.154s
+  with inline              19947   6.443s    0.361s
+
+
+The speed of the inline attach depends on several kprobe changes.
+Two of them are part of this series:
+  
+  kprobes: Make the kprobe hash table size configurable
+  kprobes: Add enable_kprobes to enable multiple kprobes at once
+
+and two were posted separately:
+  
+  [1] jump_label/x86: Avoid decoding instructions for jump entry size
+  [2] x86/kprobes: Use ftrace_location_range in __recover_probed_insn
+
+I think there's still space for kprobe changes that would make the
+attach faster, especially the follow up fixes for [3]. I'm sending
+this as RFC to get feedback on the interface, while I work on the
+kprobe attach speedup.
+
+thanks,
+jirka
+
+
+[1] https://lore.kernel.org/lkml/20261117195506.23759-1-jolsa@kernel.org/
+[2] https://lore.kernel.org/lkml/20261122200239.1481088-3-jolsa@kernel.org/
+[3] https://lore.kernel.org/bpf/20261109194916.1089703-1-jolsa@kernel.org/
+
+
+Assisted-by: LLM
+---
+Jiri Olsa (31):
+      x86/ptrace: Add regs_get_dwarf_register function
+      kprobes: Make the kprobe hash table size configurable
+      kprobes: Add enable_kprobes to enable multiple kprobes at once
+      module: Add module_sect_addr function
+      bpf: Add bpf_get_btf_vmlinux_inline function
+      bpf: Use goto labels for error path in bpf_kprobe_multi_link_attach
+      bpf: Add support to attach inlined functions with kprobe multi link
+      bpf: Add cookie support for kprobe multi inlined functions
+      bpf: Add link info support for kprobe multi inlined functions
+      bpf: Add fdinfo support for kprobe multi inlined functions
+      bpf: Add btf_for_each_module_inline function
+      bpf: Change get_modules_for_addrs to use struct modules_array
+      tbpf: Add support to attach inlined functions in modules with kprobe multi link
+      bpf: Add BPF_F_KPROBE_MULTI_INLINE_STRICT flag for kprobe multi link
+      bpf: Add get_func_arg[_cnt] support for kprobe multi functions
+      bpf: Add get_func_arg[_cnt] support for kprobe multi inlined functions
+      bpf: Add log messages for kprobe multi inline attach
+      bpf: Add inlined functions for kprobe multi inline tests
+      libbpf: Add inline options to bpf_kprobe_multi_opts
+      libbpf: Print kernel log for failed kprobe multi attach
+      bpftool: Display inlined functions for kprobe multi link
+      selftests/bpf: Add inlined functions to bpf_testmod
+      selftests/bpf: Add kprobe multi inline attach test
+      selftests/bpf: Add kprobe multi inline mixed test
+      selftests/bpf: Add kprobe multi inline skip test
+      selftests/bpf: Add kprobe multi inline fails test
+      selftests/bpf: Add kprobe multi inline module test
+      selftests/bpf: Add kprobe multi inline strict test
+      selftests/bpf: Add kprobe multi inline args test
+      selftests/bpf: Add kprobe multi inline bench attach test
+      selftests/bpf: Add kprobe multi inline link info test
+
+ arch/Kconfig                                               |  23 ++
+ arch/x86/Kconfig                                           |   1 +
+ arch/x86/include/asm/ptrace.h                              |   8 +
+ arch/x86/kernel/kprobes/core.c                             |  13 +
+ arch/x86/kernel/ptrace.c                                   |  42 +++
+ include/linux/bpf.h                                        |   2 +
+ include/linux/btf.h                                        |  17 +
+ include/linux/kprobes.h                                    |   7 +
+ include/linux/module.h                                     |   9 +
+ include/linux/ptrace.h                                     |  10 +
+ include/linux/trace_events.h                               |   7 +-
+ include/uapi/linux/bpf.h                                   |  29 +-
+ kernel/bpf/btf.c                                           | 157 ++++++++-
+ kernel/bpf/syscall.c                                       |   2 +-
+ kernel/bpf/sysfs_btf.c                                     |   2 +-
+ kernel/bpf/verifier.c                                      |   3 +
+ kernel/kprobes.c                                           |  92 ++++-
+ kernel/module/sysfs.c                                      |  20 ++
+ kernel/trace/bpf_trace.c                                   | 921 ++++++++++++++++++++++++++++++++++++++++++++++---
+ net/bpf/test_run.c                                         |  83 ++++-
+ tools/bpf/bpftool/link.c                                   | 348 ++++++++++++++++---
+ tools/include/uapi/linux/bpf.h                             |  29 +-
+ tools/lib/bpf/libbpf.c                                     |  29 +-
+ tools/lib/bpf/libbpf.h                                     |   6 +-
+ tools/testing/selftests/bpf/prog_tests/fill_link_info.c    | 251 ++++++++++++++
+ tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c | 963 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/testing/selftests/bpf/progs/kprobe_multi_inline.c    |  79 +++++
+ tools/testing/selftests/bpf/test_kmods/bpf_testmod.c       |  28 ++
+ 28 files changed, 3058 insertions(+), 123 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
