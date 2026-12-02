@@ -1,71 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244639;
-	b=14uRsCVSUYXsB1xuwzIWP50WaRsUfc9EeaeFmGR+1K0A9UslBSOWGHjUH1mAToIGYIe6
-	 IGQYVNQUfa4t0KK6/BMsEqcJ1RsXqdiCTAZjf2zRe1BSNzTsz4BEqOBU2aA76EdniF8Rh
-	 STs+ljnuYAqDmYAKpmWsUpVZW1bGn+UrAuuyqqAMpMc445HIwkJRGAKKVgvi3Jj/peaxJ
-	 NDXazXA8ZpTHGPTm5V+vAd8JzieN3sktq5d7gaIe1cTIilpGz9iy3zEJNufVAprkWqYQb
-	 LxRpv44XkWOVtia/kFdLk8A097vb9CONVCwrHN79OW8Tve9NM2qyTc5yMs2+1lqmVyA==
+	t=1796245471;
+	b=ZmQ0oDQiOchFxIBlHRpk/Ys8nsqL6QVSM+GJZJuWWWBPgJCi33lyaBW4Tlh4VqAEeEa9
+	 CQW8yiNP0CgGFGJ8+t5rxWXRehQ8Um7uokYePZFla9VlxmFXIPOlrnPZxaSgQRaR9k3R7
+	 iqnUXAm55V1Ek+J1s0z/Rv6/gtKZ+wQkAOmf2Nkk3iNbjLgXNLuKXzQcCpI/pWWD8V4QI
+	 wMcBvXc4RQa2QUp97EAOEJ7r2Eczofig6AQ7uPjq/+tI8SHpS9s5ctuKd7JNh/bdwQvn9
+	 tbkMiimpgWIlEb6RvWiGAvVYWAaiMu31OlStPlGxdwjXPS3rOx3yPmMXPMMwYItRBiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244639;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q4GbuTRWSbnEit2I4uIGBIQT8dwM9yHoH5nuf2l0qXE=;
-	b=TjMbfHuwrvPCqBjhDzjjQPscHouaICQXRFatR+TcZ2UopmrbhV0yy1JeY3jYed9T6zDB
-	 2iq7646TgLsLyOup8oMG+BTE1czDB8YNq4Q83rFG40zTOIr2dxd5SwUP4QU8jhJU+yukq
-	 B2YEFOLsZcEd79MUptszkuvkUxMYG8vQ/hdqcjxgSrk1klXk/Q0HKon6RGIEFLJZwXRSu
-	 oPaChTyDDH+KsVLwQQX/PdMF9tVW1b19w983JOcSMw2jycggp9gJUkH/7Fo8/SHuTST0T
-	 c1xLQCdjqyoy033a/vLNDp4odM2fIKVOEvdks3gUFvJCtfEbiV+x8cU1bhRTTVXnwmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245471;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
+	b=ShFWdo2TjEBedzEnQhfL3FMQ5yei6zLfqOyuFx0LifhYrLglIViZHM2EmdpGYo3AN+zK
+	 9PPGgFweMAf15gjBUC847HmC8AnIvt5ydqeSbSpi25W/pgujzc6RwxABVe+5VY4/9fV6B
+	 am9YRoosGPsIv7kjlzJLjAtSXVX5xKePeXPydoOGRpVSh332MhPQd4geKqypbpIjC+V0t
+	 8zwxu6nzL9Gin7HHP3637IUuvnc3BYsJcIuquNPYZLBOUClRcY8ZkT1SH+dSY3LGfVaQu
+	 4qc47lzQ9mMNC/yGqAMrYz58ptBb8/Rrk+3eyGMt3FBYO4kGUOT8a0sZZ/48TUyRk7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e8R/6a9U";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBmSsxfF;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA2A606A322;
-	Wed,  2 Dec 2026 20:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8C0606A6AC
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D8C0606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8R/6a9U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE561F00919;
-	Wed,  2 Dec 2026 20:50:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796244639;
-	bh=q4GbuTRWSbnEit2I4uIGBIQT8dwM9yHoH5nuf2l0qXE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e8R/6a9Uhu/6FJCbkk0CHSzs11yVcqkavLlbmjeGd65OTNGsyACTLslIKyeNfi0OI
-	 4FT62MXDPRFR2bhDWy5VM5+Mn6HmDDvKc3Ugn/4jj4smCM+5U6b0B2IXsBeEZMtH+Y
-	 hJVOxRzecP0QgJhzm5YSyTrH1OB80CLls8diNsxI/gmUpwikv59k3ZHp3nRfxdj1xc
-	 HCMicOt2SFhk0X7VD+8B6SVZnJuZqKtvG8SfH3cyoBTy2C+nBEMF05ym6soBEaCCXP
-	 1Rd4u7UYQLF6gi8+gf93A5kB2RronZU4MuvAH54Ld2k3un2OIwz7XEgz/oVQi/xucP
-	 +BbF/IhOulrgw==
-Date: Wed, 2 Dec 2026 20:50:25 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <axCEQ6dTrixtVh14@gremlin>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw1i4o4RrVpUg3L4@gremlin>
- <aw1lKtNfLdFQpm9b@gremlin>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBmSsxfF
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8626dd59f73so12668758a34.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796245470; x=1796850270; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
+        b=MBmSsxfFpwbm2aiO84xDMNlwi49lsrX0M34Mjll1TFECpB4FmSWOfWUpcZMAAsHjBS
+         QEcKLmPbKkEx5VhyRhumSOEMknl32647iFEfZ0wXBD3D+Ll0oO8Rr36+rAUw8BuRuZXb
+         8k6N8wJFDPL6zXDSTh9ciFIGX2JGEwTJ0Oj4lH0so+H3j2Zl85EiWBbiDbCsyNG1lm2/
+         E250OLqOSyQgsB+fshiRFnbcrbajzOQATFC3GGjd0CKmH8avwE2wQMcorGWDrib9lF2r
+         uFFXhYwuXYR12qnVJSqhzVHRcRKFCPYKM8iy/qPmKzkSTEFZgM6kVwBQYL+lZO1mckvA
+         lrww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245470; x=1796850270;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
+        b=A2l9snVtMdNANZH+NGOin/6T8DtAVGZw2kd7It0dwv2eKXS7JvmaGWjfYfA/1QfU3B
+         /QICsIJp6LnJ/onp4A/3BtacXNE/oiWjEegU//sKttihWvwATJ61L1YusEY5AMYfu9Qr
+         kQdpncaksFcrOovteH0EAaSQAM72x5dotDHz0GtCPensbVEv78Rpu7bQsm9bDLI/cgGn
+         CnVM7u/JqGhZY/mW2Jwa7keG4by+iSWN+nH2URGNqsi1UiIc6oRaU+RD6qAa8yK2T8GF
+         JOTu13ioEiOUuQd4SruK5K34u44uAOF4Z30evMBfaZmzGuHiRv4ZIZOwarT+xqchTvKY
+         bSGw==
+X-Forwarded-Encrypted: i=1; AL+hErH9S11PeRmpLkr2vAUR7yd2dD7Fc6sBgz2Su0F9cGn0hnE5Q6vBhQVxdhR8evVPQrqJBBf8arqgZdkNWU7uQlYoGKc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9MzemZhSmE4SA+RgN/ahzMzzP+l7VCswcYKJrQMxYD/l8p8Y6X
+	so2xyqzKGwPnsb2yQ0q4Y4UnIwK/zxD6+KUq6CZzw6pNvQlnOSwnqD6TOv3o9Xkls6M6VRucjYp
+	AtHEbyaObvw==
+X-Received: from jahl18-n2.prod.google.com ([2002:a05:6638:8c12:20b0:619:b583:7fd])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:50a1:b0:55b:f8cc:aef1
+ with SMTP id 5614622812f47-57a0a930345mr41085290b6e.15.1796245469513; Wed, 02
+ Dec 2026 13:04:29 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:03:56 -0800
+In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -74,65 +78,119 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw1lKtNfLdFQpm9b@gremlin>
+Mime-Version: 1.0
+References: <20261202210415.517651-1-bgardon@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202210415.517651-7-bgardon@google.com>
+Subject: [PATCH bpf-next v4 06/17] sched/psi: add a tracepoint to psi_avgs_work()
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
+	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ben Gardon <bgardon@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, 
+	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+	K Prateek Nayak <kprateek.nayak@amd.com>, linux-trace-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Yuri - you may have missed the below because it was sent as a follow up to
-original feedback, thanks.
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-On Mon, Nov 30, 2026 at 12:20:00PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Nov 30, 2026 at 11:51:02AM +0000, Lorenzo Stoakes (ARM) wrote:
-> > On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> > > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > > nr_node_ids describes the runtime node ID usage.
-> > >
-> > > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> > > actual number of nodes is typically smaller. All nodemask functions
-> > > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > > on every traversing operation.
-> > >
-> > > This series switches the kernel to runtime length of nodemasks, which
-> > > also saves up to 8K of .text for minimal config, and accelerates basic
-> > > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
->
-> Also, in general, this cover letter is pretty incomplete.
->
-> What is the motivation here? Is it purely cleanup? I mean I don't think
-> anybody's hitting perf hot paths because of this? Or did you encounter something
-> in a real workload that was impacted somehow?
->
-> 8K of .text being saved is also surely neither here nor there also? I think if
-> it's a cleanup it should say so because 'saves 8K and speeds up operations
-> nobody cares about' isn't hugely motivating.
->
-> What are the user-visible changes?
->
-> Is MAX_NUMNODES retained and used for something else? How do the configs change?
->
-> What testing did you do? I do worry about somebody somewhere making assumptions
-> about MAX_NR_NODES that this potentially breaks.
->
-> Also can hot-onlining CPUs or weird CXL stuff break anything here? Do the locks
-> suffice etc.?
->
-> Asking claude to dig in it seems like it doesn't touch anything like that, also
-> probably worth saying that in the cover letter too.
->
-> >
-> > Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
-> > looking to take anything non-fixy further this cycle ([0]).
-> >
-> > David, what do you reckon?
-> >
-> > --
-> > Cheers, Lorenzo
-> >
-> > [0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
->
-> --
-> Cheers, Lorenzo
+Add a bare tracepoint to psi_avgs_work() to allow BPF programs to
+monitor memory pressure.
 
---
-Cheers, Lorenzo
+Add include/trace/events/psi.h to the PSI entry in MAINTAINERS.
+
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Co-developed-by: Ben Gardon <bgardon@google.com>
+Signed-off-by: Ben Gardon <bgardon@google.com>
+---
+v3 -> v4:
+- Switched from TRACE_EVENT() to bare DECLARE_TRACE() (psi_avgs_work_tp)
+  so no pointer-only tracefs event ABI is exported.
+- Added include/trace/events/psi.h to the PSI entry in MAINTAINERS.
+
+v3: https://lore.kernel.org/all/20260127024421.494929-14-roman.gushchin@linux.dev/
+
+ MAINTAINERS                |  1 +
+ include/trace/events/psi.h | 19 +++++++++++++++++++
+ kernel/sched/psi.c         |  6 ++++++
+ 3 files changed, 26 insertions(+)
+ create mode 100644 include/trace/events/psi.h
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d4ef52c5594b..8bb61211b7f0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22397,6 +22397,7 @@ M:	Suren Baghdasaryan <surenb@google.com>
+ R:	Peter Zijlstra <peterz@infradead.org>
+ S:	Maintained
+ F:	include/linux/psi*
++F:	include/trace/events/psi.h
+ F:	kernel/sched/psi.c
+ 
+ PROPELLER BUILD
+diff --git a/include/trace/events/psi.h b/include/trace/events/psi.h
+new file mode 100644
+index 000000000000..838dc95c3401
+--- /dev/null
++++ b/include/trace/events/psi.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM psi
++
++#if !defined(_TRACE_PSI_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_PSI_H
++
++#include <linux/tracepoint.h>
++
++struct psi_group;
++
++DECLARE_TRACE(psi_avgs_work,
++	TP_PROTO(struct psi_group *group),
++	TP_ARGS(group));
++
++#endif /* _TRACE_PSI_H */
++
++/* This part must be outside protection */
++#include <trace/define_trace.h>
+diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
+index 7c5381423334..d89c40902492 100644
+--- a/kernel/sched/psi.c
++++ b/kernel/sched/psi.c
+@@ -141,6 +141,10 @@
+ #include <linux/psi.h>
+ #include "sched.h"
+ 
++#define CREATE_TRACE_POINTS
++#include <trace/events/psi.h>
++#undef CREATE_TRACE_POINTS
++
+ static int psi_bug __read_mostly;
+ 
+ DEFINE_STATIC_KEY_FALSE(psi_disabled);
+@@ -607,6 +611,8 @@ static void psi_avgs_work(struct work_struct *work)
+ 				group->avg_next_update - now) + 1);
+ 	}
+ 
++	trace_psi_avgs_work_tp(group);
++
+ 	mutex_unlock(&group->avgs_lock);
+ }
+ 
+-- 
+2.56.1.911.g883d8bcb20-goog
+
