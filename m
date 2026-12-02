@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214829;
-	b=XwaozJ7Q83JxtnAp0y4Xt3K/uaq3atwNrvCeVcvFLouCrkU7fE1BWwfYkq3+vVAj0hAU
-	 Y40r8/dlpt8gPnbi/uG7NOZMMRwHjUNu08JIf5fmLG2hLpEgcR+1z49VbZxCybX6QnBPQ
-	 /Ku5wVTdqgyqh34UiX3RSvReTr2funrfiBgkfUryUHkPJHGbqb+3RVBWezwg6LFnqM3XL
-	 IY4RjtU5Lo+DVestwgF7AgNdTUPpbLe/JgY9ulLtSS4tlbt+rj252PLLIOQw+Ps4X5kDS
-	 CzMDM+N1OQciL2wpVjdXUxeUM9pYuJvo2DBGGHZoc8epNAoYiC24QJcykiziQTeX7sQ==
+	t=1796214838;
+	b=lOhO1eCx/4lJYaEKlZ0KXOnJYL6IcHarvQ2oZ75JYsFPLJSuSVm/jyTmG3WozTh3Hx2p
+	 gR1Lz7pjr3cOerXdUG4mJ3bClJLvZuRCG6DOYyV+ck5Tofl6Bq1cKr6auVxTWxXBBuhF4
+	 T/GPVd8uvOODCrLXngdwyDMQdiPLeb4P0U1oKH2CZh6n7U7sSx9f5zBk8cGwCYVN1af89
+	 3NM4OfvuDY+bSTtN5m0xnzNgvTXe2K254P+NefespMmLjPI8OR7vA2bOAw69E+Pv6U/B+
+	 k2Z9xa+XeZownpfh58A/MYRNDJyk6xZtHhc1JIEFv9Qxr+pV52nv2L+Qj3/XapmBfcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YlB6KTdJhrvN/wZ40aUGcDDOLbN+R3qyjbrO/ClQdEY=;
-	b=ImNpEEDi/2yYj8Yd7j45QviMXcNbRwcX0gx+Lw8DUKfpIoWU2HpJaKIwevy/n5XoUcj4
-	 CcTUy5u6Hy9b5LQrQjLM9uc7yaK+Pa3S3h5tgg5pkAwcZadprwG7YFma5SegB9EngBL2b
-	 kubdFcYwpYEgVLgX059qQWpVPHgqWxGTAhwUupDOuEvLkJllVD9NLSWGB9VGN0/zAd03X
-	 8cfEpwN9zMg+wMozDNmEk7gbTjItmeC91YJIrLekjxvfHIIZhDfH05VMnmAQ+vVZz04vg
-	 Rl7ETcGTxNyc0MyCc9CTSjF8TDgIedhfZg/5y3kQR1mVPjmhTxUeDS+t+Hm+Zord2Hg==
+	bh=bCNdm7uRKvqWGCysDAZNkde/HQXDiSIQsgbsShahRsw=;
+	b=OAb384xWIAWj9cx1P1MND8Pw7grtAawl+uDNPQ2hpM9nbR1XiY82gnFX1b/rvqcyPpCG
+	 AtUEo8LOvZ1NJqhLc5BT13Nb7Gn/VyVEr8ge7FRTzNwewlXcSTE8gOdvzB5DDf3Imx86K
+	 rQRP2kAmi66KXSg61PZfIFH+LaEzac2miTgogx8PTNx4ojDTuJ6B+D102ITfqkhRxggik
+	 nFfgWYqScho2mEgzxJa7nJBCVyX97E+YD/T8FIF4A+klCFuXawtXg3+cmYRiNpPKhbS8x
+	 S+fg0IbHFysHqgz+vighK9gHWFpBcnNIJW93KBCrlFb0seOqTv24O0bX7b+JUXXV0Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZECOBvrd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bO1dFdeF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01063606A325;
-	Wed,  2 Dec 2026 12:33:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB49C606A323;
+	Wed,  2 Dec 2026 12:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZECOBvrd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46F861F000C1;
-	Wed,  2 Dec 2026 12:33:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bO1dFdeF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 884CE1F00893;
+	Wed,  2 Dec 2026 12:33:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214828;
-	bh=YlB6KTdJhrvN/wZ40aUGcDDOLbN+R3qyjbrO/ClQdEY=;
+	s=k20260515; t=1796214838;
+	bh=bCNdm7uRKvqWGCysDAZNkde/HQXDiSIQsgbsShahRsw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZECOBvrdF0TIE835cUT4NKbSuYUWSr3BN06dYnQUcxLzAdB4SfjUHERpTyhax7kBW
-	 FGL+jRXN/btAoP4Rpwt8Wj7gPSiyf4b6UqAXbAJ1vBlhpcRvZDHH6ps+fMFRvC+DoG
-	 uYcWhyUf4vVp1JVL4Rtt3PLyMp93AXOnNCtfIXZj54fsR8dq9sDsGp6O05jmnETjPx
-	 ePkXvjo8Dr1yQihE8Ttdpcn87Fz1gaq1ypBk5rGL8XJHmVEFcJX0tYZkHzJdL/2Cms
-	 rTFZ1jsyo7P/WENfjF2ibWYmx3e11V7G8ZjL0v1wQhO2cHWDsNMW0J2EQ10MS9tunz
-	 CvjMa7irT5Kdg==
+	b=bO1dFdeFL/u+SQvzYtkIBDiuR18ywtZt6dgROXUxX8BINdcMcgV9AODNRUT6SrVUs
+	 j/+5uYIbNS6Tfoins0hSPMrYkA58HDcG1YnX5cpuMzjkuct/dIKjVWICY5w7mEao5E
+	 +Yr/+xBba/piTJ5fCf0qvxX5JD5lpHb8KUeUUFPb/KT0JLIQ9+GX1PAkjxk2LAycmk
+	 KgTxzsJ7VcuKTOxICt9Sm01hkdvVqCF/22ChoyzWdWHt2l4YwNRjUgpMDomHNT/i0Q
+	 v4xms3itdGDNogoMSSbiO7dKkn9gTzym6bROeMUO/RjaSzhJ+19MSDtrfdauQQMtOY
+	 iY2QbHxfPfTOw==
 From: Jiri Olsa <jolsa@kernel.org>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -52,9 +52,9 @@ Cc: bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Quentin Monnet <qmo@kernel.org>,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 18/31] bpf: Add inlined functions for kprobe multi inline tests
-Date: Wed,  2 Dec 2026 13:30:22 +0100
-Message-ID: <20261202123035.10335-19-jolsa@kernel.org>
+Subject: [PATCH RFC bpf-next 19/31] libbpf: Add inline options to bpf_kprobe_multi_opts
+Date: Wed,  2 Dec 2026 13:30:23 +0100
+Message-ID: <20261202123035.10335-20-jolsa@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
 References: <20261202123035.10335-1-jolsa@kernel.org>
@@ -69,125 +69,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add always inlined functions and their callers for kprobe multi
-inline tests, the callers are triggered through the tracing test_run.
+Add inlined and inlined_strict options to struct bpf_kprobe_multi_opts
+to attach the link with BPF_F_KPROBE_MULTI_INLINE[_STRICT] flags.
 
-The bpf_kprobe_multi_inline_test4 caller is marked with
-NOKPROBE_SYMBOL, so inlined instances in it can't be attached.
+The inlined instances are resolved by kernel from function names,
+so the options work only with syms array or with pattern without
+wildcards.
 
 Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- net/bpf/test_run.c | 83 +++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 82 insertions(+), 1 deletion(-)
+ tools/lib/bpf/libbpf.c | 18 +++++++++++++++++-
+ tools/lib/bpf/libbpf.h |  6 +++++-
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
-index cc3236e3c0c4..4a5077590412 100644
---- a/net/bpf/test_run.c
-+++ b/net/bpf/test_run.c
-@@ -6,6 +6,7 @@
- #include <linux/btf_ids.h>
- #include <linux/slab.h>
- #include <linux/init.h>
-+#include <linux/kprobes.h>
- #include <linux/vmalloc.h>
- #include <linux/etherdevice.h>
- #include <linux/filter.h>
-@@ -558,6 +559,81 @@ noinline int bpf_fentry_test10(const void *a)
- 	return (long)a;
- }
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 61a388868373..885383def114 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -13159,7 +13159,7 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 	struct bpf_link *link = NULL;
+ 	const unsigned long *addrs;
+ 	int err, link_fd, prog_fd;
+-	bool retprobe, session, unique_match;
++	bool retprobe, session, unique_match, inlined, inlined_strict;
+ 	const __u64 *cookies;
+ 	const char **syms;
+ 	size_t cnt;
+@@ -13179,6 +13179,8 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 	cnt     = OPTS_GET(opts, cnt, false);
+ 	cookies = OPTS_GET(opts, cookies, false);
+ 	unique_match = OPTS_GET(opts, unique_match, false);
++	inlined = OPTS_GET(opts, inlined, false);
++	inlined_strict = OPTS_GET(opts, inlined_strict, false);
  
-+/*
-+ * Inlined functions for kprobe multi inline tests, the outer function
-+ * starts with the inner one, so their inlined instances in
-+ * bpf_kprobe_multi_inline_test1 share the address.
-+ */
-+static __always_inline int bpf_kprobe_multi_inline_inner(int a)
-+{
+ 	if (!pattern && !addrs && !syms)
+ 		return libbpf_err_ptr(-EINVAL);
+@@ -13190,6 +13192,14 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 		return libbpf_err_ptr(-EINVAL);
+ 	if (addrs && syms)
+ 		return libbpf_err_ptr(-EINVAL);
 +	/*
-+	 * Keep an instruction in the inline site, there's no argument
-+	 * setup, so it's the first instruction of the outer function
-+	 * inline site as well.
++	 * Inlined instances are resolved by kernel from function names,
++	 * so we can't use addresses or pattern resolved to addresses.
 +	 */
-+	asm volatile("nop");
-+	return a + 1;
-+}
-+
-+static __always_inline int bpf_kprobe_multi_inline_outer(int a)
-+{
-+	return bpf_kprobe_multi_inline_inner(a) + 1;
-+}
-+
-+noinline int bpf_kprobe_multi_inline_test1(int a)
-+{
-+	return bpf_kprobe_multi_inline_outer(a);
-+}
-+
-+noinline int bpf_kprobe_multi_inline_test2(int a)
-+{
-+	return bpf_kprobe_multi_inline_inner(a);
-+}
-+
-+/*
-+ * Inlined functions with instances that can't be attached, because
-+ * kprobes are not allowed in bpf_kprobe_multi_inline_test4:
-+ *
-+ *   bpf_kprobe_multi_inline_partial  - one instance can be attached
-+ *                                      (test3) and one can't (test4)
-+ *   bpf_kprobe_multi_inline_nokprobe - no instance can be attached
-+ */
-+static __always_inline int bpf_kprobe_multi_inline_partial(int a)
-+{
-+	asm volatile("nop");
-+	return a + 1;
-+}
-+
-+static __always_inline int bpf_kprobe_multi_inline_nokprobe(int a)
-+{
-+	asm volatile("nop");
-+	return a + 2;
-+}
-+
-+noinline int bpf_kprobe_multi_inline_test3(int a)
-+{
-+	return bpf_kprobe_multi_inline_partial(a);
-+}
-+
-+noinline int bpf_kprobe_multi_inline_test4(int a)
-+{
-+	return bpf_kprobe_multi_inline_partial(a) +
-+	       bpf_kprobe_multi_inline_nokprobe(a);
-+}
-+NOKPROBE_SYMBOL(bpf_kprobe_multi_inline_test4);
-+
-+/* Inlined function with arguments for kprobe multi inline args test. */
-+static __always_inline long bpf_kprobe_multi_inline_args(int a, long b, void *c)
-+{
-+	asm volatile("nop");
-+	return a + b + (long)c;
-+}
-+
-+noinline long bpf_kprobe_multi_inline_test5(int a, long b, void *c)
-+{
-+	return bpf_kprobe_multi_inline_args(a, b, c);
-+}
-+
- noinline void bpf_fentry_test_sinfo(struct skb_shared_info *sinfo)
- {
- }
-@@ -710,7 +786,12 @@ int bpf_prog_test_run_tracing(struct bpf_prog *prog,
- 		    bpf_fentry_test7((struct bpf_fentry_test_t *)0) != 0 ||
- 		    bpf_fentry_test8(&arg) != 0 ||
- 		    bpf_fentry_test9(&retval) != 0 ||
--		    bpf_fentry_test10((void *)0) != 0)
-+		    bpf_fentry_test10((void *)0) != 0 ||
-+		    bpf_kprobe_multi_inline_test1(1) != 3 ||
-+		    bpf_kprobe_multi_inline_test2(1) != 2 ||
-+		    bpf_kprobe_multi_inline_test3(1) != 2 ||
-+		    bpf_kprobe_multi_inline_test4(1) != 5 ||
-+		    bpf_kprobe_multi_inline_test5(1, 2, (void *)3) != 6)
- 			goto out;
- 		break;
- 	case BPF_MODIFY_RETURN:
++	if (inlined && (addrs || unique_match || (pattern && strpbrk(pattern, "*?"))))
++		return libbpf_err_ptr(-EINVAL);
++	if (inlined_strict && !inlined)
++		return libbpf_err_ptr(-EINVAL);
+ 
+ 	/*
+ 	 * Exact function name (no wildcards) without unique_match:
+@@ -13224,6 +13234,8 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 
+ 	if (retprobe && session)
+ 		return libbpf_err_ptr(-EINVAL);
++	if (inlined && (retprobe || session))
++		return libbpf_err_ptr(-EINVAL);
+ 
+ 	attach_type = session ? BPF_TRACE_KPROBE_SESSION : BPF_TRACE_KPROBE_MULTI;
+ 
+@@ -13232,6 +13244,10 @@ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
+ 	lopts.kprobe_multi.cookies = cookies;
+ 	lopts.kprobe_multi.cnt = cnt;
+ 	lopts.kprobe_multi.flags = retprobe ? BPF_F_KPROBE_MULTI_RETURN : 0;
++	if (inlined)
++		lopts.kprobe_multi.flags |= BPF_F_KPROBE_MULTI_INLINE;
++	if (inlined_strict)
++		lopts.kprobe_multi.flags |= BPF_F_KPROBE_MULTI_INLINE_STRICT;
+ 
+ 	link = calloc(1, sizeof(*link));
+ 	if (!link) {
+diff --git a/tools/lib/bpf/libbpf.h b/tools/lib/bpf/libbpf.h
+index 56300be81016..286512037a68 100644
+--- a/tools/lib/bpf/libbpf.h
++++ b/tools/lib/bpf/libbpf.h
+@@ -648,10 +648,14 @@ struct bpf_kprobe_multi_opts {
+ 	bool session;
+ 	/* enforce unique match */
+ 	bool unique_match;
++	/* attach also to inlined instances of functions */
++	bool inlined;
++	/* fail if any inlined instance can't be attached, needs inlined */
++	bool inlined_strict;
+ 	size_t :0;
+ };
+ 
+-#define bpf_kprobe_multi_opts__last_field unique_match
++#define bpf_kprobe_multi_opts__last_field inlined_strict
+ 
+ LIBBPF_API struct bpf_link *
+ bpf_program__attach_kprobe_multi_opts(const struct bpf_program *prog,
 -- 
 2.56.1
 
