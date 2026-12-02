@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214898;
-	b=flIGXD63E8VrlsMl+cf9CHe4Yjn+cULz/VcMcl5r5C8uXZnOaiH4vsG1zx3G4Fynu1hc
-	 osPT9yjApxAbrBpwGsIw2JznD6/UVI0Lfntnzwnk2ivBlvqiIcxk38+D1+UzVN4oR0Xel
-	 mICO040nk//+h/c1uKM4mMjhr4E9h4vL/tQLsiBLN9m2v6RQRd1t2aWMqSrdLapDVolGZ
-	 CQNM13uoND0bt5Chjc4yp/mE5MDHq06Cbt/OxvHfuo8vvkuF26PD41x5rqgUN118yjGes
-	 QKli7Z+bGvEms5Vqb5kJRswtertxj49z0ovLMJBcq6BSclVa04/A7JB8sWK+ZPNZWEw==
+	t=1796214907;
+	b=foEcK5IIZg36WaDWMnYY7ODHyB+Ly01mcVR2Z/s+XSn+g7Z/u9tVxempzElmILtXXXxB
+	 OwyqrARbZAl5ClIiO4enQJsYkPrevCOCQ1AgHTIqBOMgRoF8J14Q+5pzZPrDK/+1OpbUE
+	 WlQQ76UTOfFoSzNplcX4U2OSVy62Vx1bS1V1YE7uUMDnZ9DhHhtzgmVSNAMg70HErmUT2
+	 WuQckR/dtbigbrAaunk3ZdZ62Mrpylj0W/4LhYpMEFobDX1HQp9HSJ0fF+ZLrd/YJx4WZ
+	 p2xGtR0190sTwlCs1qbo4BYa3pGRTjAu3YYq0CNEWXQX8R30FvRqDxeJlzUeNJ7WEwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214907;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8SA1+COIanHMlNpUnK4BtGMOcAdk+9gQUNjzIg3w8u8=;
-	b=sIWhPqMU/7urBtRYLTtx58f0mWD0lCu+VXN+q5rCKsW3OUoipN+DzZkW5WrQM22C+CMI
-	 wMidhsbhY4WMAV1PEqshAObQSXgBa6ruZ+z/6TUxDWknoCbxCifPSuD4QfDhmJIM+xUOC
-	 ETjtTpzFRbM6MeDVOyISuUMYgG5l/GeNtTPtiVzN0zFnNf7ZidOBv2A852IEUreW1noHe
-	 otc6Vnq+vThIAcs2kq0eVcSdhUMaG9TZe/Q6dMVa7Eb/pxrY3NTN/h3agwVZyKlU7whY9
-	 b2o2dORrm0L4rVbmwU+FOrckjW1EWU1E3eikSom/EZV0s+BmIfw1Y4c2tynRMtEPy4Q==
+	bh=B7S1nBz1W0gv0cTdrLW+nlYO41V0pUcxbUNzAUpDwnQ=;
+	b=QAP4PEjrTVmZOjWopdaUT9Q9vOTikC/xK2c/LHhcUrGZYSjU1YpkAqhGHEVEdgWC15s9
+	 pDteB/fLjXQfmebnmjEAzeVqlJzflc/ETqKIf4JjydsgmtrmKIyIm/5zpFfeGwZZt/Pw5
+	 jmgLUgiUlLD/xpfXJGj36zeBGdTbYCYOg2hjG/rbia5i1iH0RJxEaMw3zqTs8HTWjFaHc
+	 mPpVuGtdEgDAq2IytinHOWwrkQjg2KJgsJJ+RqfBvMqbsS4beM1Nt0B6DTjoFSO57PiJx
+	 qMQY1v2D4Pjo3CbjiEI5EQL94KQ0IGovmZsELj9vYXGsh/N3lKhLRc8xtI5JmxS/IEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y22uOY1w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QwknX5qB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553B1606A322;
-	Wed,  2 Dec 2026 12:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91602606A31A;
+	Wed,  2 Dec 2026 12:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y22uOY1w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AF681F00896;
-	Wed,  2 Dec 2026 12:34:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QwknX5qB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F641F000C1;
+	Wed,  2 Dec 2026 12:35:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214897;
-	bh=8SA1+COIanHMlNpUnK4BtGMOcAdk+9gQUNjzIg3w8u8=;
+	s=k20260515; t=1796214907;
+	bh=B7S1nBz1W0gv0cTdrLW+nlYO41V0pUcxbUNzAUpDwnQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y22uOY1whzQrmo0hPjlxQSn6bkKbM8dAV2a9KZ5wPnNEi1OPgTl8CDY2eRPOh4Ane
-	 MAyQHmbsKB6Rrzmk61te+lWwZxCdHgXzDvpyZ737HmMQjkr4aXXxdC1Cj1YNeU3QBr
-	 sFNWtX6e0oKICbBt4L7dQkhBWFbVJOfhNZ+1rCzirOR7wjWjPt8f0LD9aK4EotfKYa
-	 fqxOShvNcWl9//rJroOAhuhxu+ydRmybMT3Ld5Wt5tKfPoxcTdq8cFMvwF7tK26TPF
-	 o30IVFSvHUyiZjgEBsAO4Ur04Z36f5Hm3tAW/O+cj92Euiym+V9RNx6DGTz8GMuX1p
-	 2Niv2UzeI7KSA==
+	b=QwknX5qBIC9iSYzCUkVLAHG4qVQb4i8Umd5hCEYDe6aM2nYh8fgQFiZaysfrwuVM3
+	 W57gl+jc9a5KYL4urGHd+IJZVp3+cohoYVoFIioR3p5iYuSIX1O2EjccXhjkPdhXrc
+	 v5/Fjg1WE3Agi1wnLJTMW9zXWnWtk0o9UFnNFjSu4YRiFSECuw1ASGr1wjhFbxJEz6
+	 k0i0OGkrd/hUMLNW3Eu9ijKKKEVPa7LEEQOy/bd5Ws9KxsfvSl/SoIdVsuzLAHopHT
+	 p22WREeYiOmtp5mPCjON5RlCQ/KyHZ+ucV/MlZ9lf0gGkRvoi13AtKN2qrVj9gVt8l
+	 y39PJPgp3/UYw==
 From: Jiri Olsa <jolsa@kernel.org>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -52,9 +52,9 @@ Cc: bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Quentin Monnet <qmo@kernel.org>,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 25/31] selftests/bpf: Add kprobe multi inline skip test
-Date: Wed,  2 Dec 2026 13:30:29 +0100
-Message-ID: <20261202123035.10335-26-jolsa@kernel.org>
+Subject: [PATCH RFC bpf-next 26/31] selftests/bpf: Add kprobe multi inline fails test
+Date: Wed,  2 Dec 2026 13:30:30 +0100
+Message-ID: <20261202123035.10335-27-jolsa@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
 References: <20261202123035.10335-1-jolsa@kernel.org>
@@ -69,128 +69,190 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add inline_skip test that attaches function with one inlined
-instance that can be attached and one that can't, and checks the
-second one is skipped.
+Add inline_fails test for attach failures of kprobe multi link with
+BPF_F_KPROBE_MULTI_INLINE flag: used with addrs, with return probe,
+with session program, with wildcard pattern and for function that
+has nothing to attach.
 
-Also check the attach fails for function that has no entry and its
-only inlined instance can't be attached.
+Most of the setups are rejected by libbpf already, so they are
+tested also through bpf_link_create to check the kernel error and
+the message in the link_create log.
 
 Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- .../bpf/prog_tests/kprobe_multi_test.c        | 102 ++++++++++++++++++
- 1 file changed, 102 insertions(+)
+ .../bpf/prog_tests/kprobe_multi_test.c        | 168 ++++++++++++++++++
+ .../selftests/bpf/progs/kprobe_multi_inline.c |   6 +
+ 2 files changed, 174 insertions(+)
 
 diff --git a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-index 1ff918dd100f..f6556bd9f2d0 100644
+index f6556bd9f2d0..3f5d5b5198e6 100644
 --- a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
 +++ b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-@@ -487,6 +487,33 @@ static void test_unique_match(void)
- 	kprobe_multi__destroy(skel);
- }
- 
-+/*
-+ * Get value of the @name counter from fdinfo of kprobe multi link.
-+ *
-+ * The same counters are available also in link info, but we want to
-+ * have fdinfo tested as well and link info has its own test in
-+ * fill_link_info.c.
-+ */
-+static long get_fdinfo_cnt(int link_fd, const char *name)
-+{
-+	char path[64], buf[256], fmt[64];
-+	long cnt = -1;
-+	FILE *f;
-+
-+	snprintf(path, sizeof(path), "/proc/self/fdinfo/%d", link_fd);
-+	f = fopen(path, "r");
-+	if (!ASSERT_OK_PTR(f, "open_fdinfo"))
-+		return -1;
-+
-+	snprintf(fmt, sizeof(fmt), "%s:\t%%ld", name);
-+	while (fgets(buf, sizeof(buf), f)) {
-+		if (sscanf(buf, fmt, &cnt) == 1)
-+			break;
-+	}
-+	fclose(f);
-+	return cnt;
-+}
-+
- static void do_bench_test(struct kprobe_multi_empty *skel, struct bpf_kprobe_multi_opts *opts)
- {
- 	long attach_start_ns, attach_end_ns;
-@@ -949,6 +976,79 @@ static void test_inline_mixed(void)
+@@ -1049,6 +1049,172 @@ static void test_inline_skip(void)
  	kprobe_multi_inline__destroy(skel);
  }
  
-+/* Inlined instances that can't be attached are skipped. */
-+static void test_inline_skip(void)
++/*
++ * Make sure the link create fails with @error and kernel explains
++ * the failure with @msg in the log.
++ */
++static bool inline_link_fails(int prog_fd, enum bpf_attach_type type,
++			      struct bpf_link_create_opts *lopts,
++			      int error, const char *msg)
++{
++	LIBBPF_OPTS(bpf_log_opts, log_opts);
++	char log_buf[4096] = {};
++	int saved_error, link_fd;
++
++	log_opts.buf = log_buf;
++	log_opts.size = sizeof(log_buf);
++	log_opts.level = 1;
++	lopts->log_opts = &log_opts;
++
++	link_fd = bpf_link_create(prog_fd, 0, type, lopts);
++	saved_error = -errno;
++	if (!ASSERT_LT(link_fd, 0, "link_create")) {
++		close(link_fd);
++		return false;
++	}
++	ASSERT_EQ(saved_error, error, "link_create_error");
++	ASSERT_HAS_SUBSTR(log_buf, msg, "link_create_log");
++	return true;
++}
++
++/*
++ * Most of the invalid inline setups are rejected by libbpf before
++ * it gets to the kernel, so each setup is tested twice:
++ *
++ *   - through bpf_program__attach_kprobe_multi_opts to test the libbpf check,
++ *   - through bpf_link_create (inline_link_fails) to test the kernel check
++ *     together with the failure message in the kernel log, which libbpf
++ *     does not pass to the caller.
++ */
++static void test_inline_fails(void)
 +{
 +	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts);
-+	const char *syms[1] = { "bpf_kprobe_multi_inline_partial" };
-+	const char *nosyms[1] = { "bpf_kprobe_multi_inline_nokprobe" };
++	LIBBPF_OPTS(bpf_link_create_opts, lopts);
 +	struct kprobe_multi_inline *skel = NULL;
-+	unsigned long sites[INLINE_MAX];
-+	__u64 cookies[1] = { 8 };
-+	int cnt, i, saved_error, link_fd;
-+	struct ksym *ksym;
-+	bool attached;
++	const char *syms[1] = { "bpf_kprobe_multi_inline_inner" };
++	const char *nosyms[1] = { "bpf_kprobe_multi_inline_nonexistent" };
++	const char *nokprobe[1] = { "bpf_kprobe_multi_inline_nokprobe" };
++	unsigned long inner[INLINE_MAX], addrs[1];
++	int saved_error, prog_fd;
 +
-+	cnt = get_inline_sites(syms[0], sites, INLINE_MAX);
-+	if (cnt == -ENOENT) {
++	if (get_inline_sites(syms[0], inner, INLINE_MAX) == -ENOENT) {
 +		test__skip();
 +		return;
 +	}
 +
-+	/* One instance in function that kprobes can attach and one that can't. */
-+	if (!ASSERT_EQ(cnt, 2, "inline_sites_cnt"))
++	addrs[0] = ksym_get_addr("bpf_fentry_test1");
++	if (!ASSERT_NEQ(addrs[0], 0, "bpf_fentry_test1_addr"))
 +		return;
 +
 +	skel = kprobe_multi_inline__open_and_load();
 +	if (!ASSERT_OK_PTR(skel, "kprobe_multi_inline__open_and_load"))
 +		return;
 +
-+	skel->bss->pid = getpid();
++	prog_fd = bpf_program__fd(skel->progs.test_kprobe_inline);
 +
-+	opts.syms = syms;
-+	opts.cookies = cookies;
-+	opts.cnt = ARRAY_SIZE(syms);
++	/* fail_1 - inlined with addrs */
++	opts.addrs = addrs;
++	opts.cnt = 1;
 +	opts.inlined = true;
 +
 +	skel->links.test_kprobe_inline =
 +		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
-+	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline, "attach_kprobe_multi_opts"))
++	saved_error = -errno;
++	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "fail_1"))
++		goto cleanup;
++	ASSERT_EQ(saved_error, -EINVAL, "fail_1_error");
++
++	lopts.kprobe_multi.addrs = addrs;
++	lopts.kprobe_multi.cnt = 1;
++	lopts.kprobe_multi.flags = BPF_F_KPROBE_MULTI_INLINE;
++
++	if (!inline_link_fails(prog_fd, BPF_TRACE_KPROBE_MULTI, &lopts, -EINVAL,
++			       "Inlined functions need to be specified with kprobe_multi.syms."))
 +		goto cleanup;
 +
-+	link_fd = bpf_link__fd(skel->links.test_kprobe_inline);
-+	ASSERT_EQ(get_fdinfo_cnt(link_fd, "kprobe_inline_cnt"), 1, "kprobe_inline_cnt");
-+	ASSERT_EQ(get_fdinfo_cnt(link_fd, "kprobe_inline_skipped"), 1, "kprobe_inline_skipped");
-+
-+	inline_trigger(skel);
-+
-+	/* Only the instance outside of the nokprobe function is hit. */
-+	ASSERT_EQ(skel->bss->hits_cnt, 1, "hits_cnt");
-+
-+	for (i = 0; i < cnt; i++) {
-+		ksym = ksym_search(sites[i]);
-+		if (!ASSERT_OK_PTR(ksym, "ksym_search"))
-+			continue;
-+		attached = !strcmp(ksym->name, "bpf_kprobe_multi_inline_test3");
-+		ASSERT_EQ(inline_hits(skel, sites[i], 8), attached ? 1 : 0, "inline_site_hit");
-+	}
-+
-+	kprobe_multi_inline__detach(skel);
-+
-+	/* Function with no entry and all inlined instances skipped fails to attach. */
-+	opts.syms = nosyms;
-+	opts.cookies = NULL;
++	/* fail_2 - inlined with return probe */
++	LIBBPF_OPTS_RESET(opts,
++		.syms = syms,
++		.cnt = 1,
++		.inlined = true,
++		.retprobe = true,
++	);
 +
 +	skel->links.test_kprobe_inline =
 +		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
 +	saved_error = -errno;
-+	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "attach_nokprobe"))
++	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "fail_2"))
 +		goto cleanup;
-+	ASSERT_EQ(saved_error, -EINVAL, "attach_nokprobe_error");
++	ASSERT_EQ(saved_error, -EINVAL, "fail_2_error");
++
++	LIBBPF_OPTS_RESET(lopts,
++		.kprobe_multi.syms = syms,
++		.kprobe_multi.cnt = 1,
++		.kprobe_multi.flags = BPF_F_KPROBE_MULTI_INLINE | BPF_F_KPROBE_MULTI_RETURN,
++	);
++
++	if (!inline_link_fails(prog_fd, BPF_TRACE_KPROBE_MULTI, &lopts, -EINVAL,
++			       "Inlined functions can't be attached with return probe."))
++		goto cleanup;
++
++	/* fail_3 - inlined with session program */
++	lopts.kprobe_multi.flags = BPF_F_KPROBE_MULTI_INLINE;
++
++	if (!inline_link_fails(bpf_program__fd(skel->progs.test_session_inline),
++			       BPF_TRACE_KPROBE_SESSION, &lopts, -EINVAL,
++			       "Inlined functions can't be attached with session or override "
++			       "program."))
++		goto cleanup;
++
++	/* fail_4 - inlined with wildcard pattern */
++	LIBBPF_OPTS_RESET(opts,
++		.inlined = true,
++	);
++
++	skel->links.test_kprobe_inline =
++		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline,
++						      "bpf_kprobe_multi_inline_*", &opts);
++	saved_error = -errno;
++	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "fail_4"))
++		goto cleanup;
++	ASSERT_EQ(saved_error, -EINVAL, "fail_4_error");
++
++	/* fail_5 - function with no entry and no inlined instance */
++	LIBBPF_OPTS_RESET(opts,
++		.syms = nosyms,
++		.cnt = 1,
++		.inlined = true,
++	);
++
++	skel->links.test_kprobe_inline =
++		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
++	saved_error = -errno;
++	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "fail_5"))
++		goto cleanup;
++	ASSERT_EQ(saved_error, -ENOENT, "fail_5_error");
++
++	LIBBPF_OPTS_RESET(lopts,
++		.kprobe_multi.syms = nosyms,
++		.kprobe_multi.cnt = 1,
++		.kprobe_multi.flags = BPF_F_KPROBE_MULTI_INLINE,
++	);
++
++	if (!inline_link_fails(prog_fd, BPF_TRACE_KPROBE_MULTI, &lopts, -ESRCH,
++			       "Function bpf_kprobe_multi_inline_nonexistent has no entry and "
++			       "no inlined instance."))
++		goto cleanup;
++
++	/* fail_6 - function with no entry and no inlined instance that can be attached */
++	lopts.kprobe_multi.syms = nokprobe;
++
++	inline_link_fails(prog_fd, BPF_TRACE_KPROBE_MULTI, &lopts, -EINVAL,
++			  "Function bpf_kprobe_multi_inline_nokprobe has no entry and none of its "
++			  "inlined instances can be attached, bpf_kprobe_multi_inline_test4+");
 +
 +cleanup:
 +	kprobe_multi_inline__destroy(skel);
@@ -199,15 +261,29 @@ index 1ff918dd100f..f6556bd9f2d0 100644
  /* Run all the tests for attaching to inlined functions. */
  static void test_inline_subtests(void)
  {
-@@ -961,6 +1061,8 @@ static void test_inline_subtests(void)
- 		test_inline_attach();
- 	if (test__start_subtest("inline_mixed"))
+@@ -1063,6 +1229,8 @@ static void test_inline_subtests(void)
  		test_inline_mixed();
-+	if (test__start_subtest("inline_skip"))
-+		test_inline_skip();
+ 	if (test__start_subtest("inline_skip"))
+ 		test_inline_skip();
++	if (test__start_subtest("inline_fails"))
++		test_inline_fails();
  
  	free_inline_btf();
  }
+diff --git a/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c b/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
+index f23f79f540fd..f2b428292544 100644
+--- a/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
++++ b/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
+@@ -39,3 +39,9 @@ int test_kprobe_inline(struct pt_regs *ctx)
+ 	hits_cnt = idx + 1;
+ 	return 0;
+ }
++
++SEC("kprobe.session")
++int test_session_inline(struct pt_regs *ctx)
++{
++	return 0;
++}
 -- 
 2.56.1
 
