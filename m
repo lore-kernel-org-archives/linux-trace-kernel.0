@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238747;
-	b=DkZRTTKcEIRx2121hE7iY+fQJ9lnL2SebTpwmKJb53MwaHFYxatieiBUEIus/wsgatNC
-	 K8QRcqJVCHYQRw+poTQ6g0hB3fbKyxxO1OyNOf3Ji6PDjTVjrtSEoFmZJNRTusrpUF6SD
-	 1eQrL5crRdjtkZ4ysDSPVPOv8so8CFNQtTlmdWiLgdUeuGn/R3gxj6VPGVussrIwjZMjs
-	 ZGe6Rr2X0aSzQczbWhZztM8/Ha8m2qALz/TWI8pV4avFizR0AeJ+FxXJ1rVvn6GuCrqlx
-	 SRmz66iNlEL2W0mTzMjK/9M8+3vWHYytoNNMK7ibjigdDqqpAW4/UH+ccxIOr87zbhA==
+	t=1796241607;
+	b=cRAJew5Tbtk/CTJ+CZOhI0/gEsYIIffaKrBrTXz93vEf5YAnAALhtWMUh6m5OpVZTq7Q
+	 5p24Gug/Ump0xj3lJSNGdxCADG4MazcY3/TdpQYDd4CQfPMV9ctoqiXuD52qbPZoKcP91
+	 Ksranv336ExlK1QP1V1zpwkaWyhwdNqRPLg9RTmBr2RBsdbG46xf+88EA2Va/Un7NyQ+S
+	 39R85DfXh0roHcE6u7oB4AN+nTrWO2Mq5fVx8SBnFwTPUecuusK0HvCduloAah4GkQ+88
+	 smCkM9TTklEqhLO6xCcLJoQ1JVIwSeCgPhYQLRW/b27TSyclpk+NvTAWsEl3qaI1DLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238747;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MD82S1+FRuyfe5k6uZcW7ZIvveJ+CbPOBcICnpssa9I=;
-	b=Lvtpvhhj8qrVGRvm2KPsxJaThOJr0Qv+kupePto/49tHgyHYh7LHtMgwe0mUJlMdpAKt
-	 a1nxWuVI57wyqW25nmLgvHW0Ep2Qg2wORXP1zLASPV1TyFS2kwLpHwNFTyn1Z42Ed5e3C
-	 AP6Mdbxi6b+sC5y5r2I8XXnBXS6w2rw+xhK5NG2NA8qsdNNG/wW+BmMalniWitYWYNKxs
-	 7/v7haplycRD4Eghu2manv/+/bRbpVFaCWXiJ1la6gN0vkrOkvTlRFkropWKcPTyFDRsm
-	 3MwyJ/SiXkyAfyXs87JJ4U4rlQjTH/I4xY1kjZSfqyFKvLT+Cd/qI8hhGMdGYJ9mgNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
+	b=fbFuQmv/OM7diybdq0huUedsmjhqDNsMi4dP/iWtvsIukKVKNH/x6iF+UQIAKAqFIE44
+	 O3Ft3V3ipSYsUaHh+JZsYtPaA3bqA8N6Gs7ssM69ri35u1aqR18K0x4QXCdOC3ahh/E6A
+	 S8D5wmdLKWBbcDaKq3ribqSonogX0MF5QmW6X0Zxv5FE3JOpSyWhgUpGnSe7EmeNUiVwO
+	 r3WJj7VLpqkw9j5SZBQ/yNVHPUI0MQkD2G6Eaxuj3+Db1QDzTssERHIzHKU0k7LxF7/3w
+	 an2X+SEq3v+9FgoQkw2ePAZovA75BTtRD8Lapjk3QbrrFci9yeOXq/203B/Eo2Pie0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGOzByQ2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327FE606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C4606A32D;
+	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGOzByQ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2A21F008A0
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:12:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448BE1F000C1;
+	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238742;
-	bh=MD82S1+FRuyfe5k6uZcW7ZIvveJ+CbPOBcICnpssa9I=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XGOzByQ2WiH8pS5JfN2LimaYtTLNer23eDcSH+4sFpC/hAR8k8BbklbieJLirbXYe
-	 diHw+8J3ExxbPmsyp3qFFab/sE1+eeHOHWeJJt/BGAbOgNPgmfVmq22CR51TJGq7Zw
-	 97iR1nANQxhBO3bh3eRpRx7dKjM0tjtULrCQQUKSRkk1V65SGoZQ3McsCEF1JpNDNm
-	 JQEZNlx8zU7TdLU4XvROSdFXRrhz6HviLt/gzdqlWVw06pdpDdJD3G+iFJiG8ekoD/
-	 6+QkyX6NzpgN2Nir3DW+aKAzbPF2PqTsnGqxbpSBs9x/oiv/trQLvT/uetPv3D5vp9
-	 olKSyDYrfR+PA==
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-949dcf80821so968972785a.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:12:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHJzV8OUtCzX+L9WkL09nF3maAUs6XkOxHEbY8H1CHMx8MbT1zmVeFZ6bk/GOO/4kUfePy2XRJmT2mX+nmAJEPKPkQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9izK+trLLhe866hks17UxJgXQIyTA7wcdKGJ9Z/lajATUuvpsV
-	cHwl1UZj+zEGCvcMjGLb5GXaSjmdog+c0k0p0DC7Q+VSoq/9WB4PS14iyScTuze6AqkT3YI8pcX
-	Z/Ta7nJ7fyWhU4xTKGGc4vzUZJwLGHlQ=
-X-Received: by 2002:a05:620a:29c5:b0:947:7857:bb7c with SMTP id
- af79cd13be357-949ba9e257emr7316034085a.33.1796238740973; Wed, 02 Dec 2026
- 11:12:20 -0800 (PST)
+	s=k20260515; t=1796241607;
+	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=gA9gNwUYiylJ7Gg62skDEmzwuotkUyQDyMDd2ANniSv8XwP6ipEscbKUCm1fs/zrZ
+	 kPmI7rbdiIf8dumCxfI2DD7gDRhEzX8v2XPjUp5+lTQ0b76Hv+kwSjtGMIBMKWbZBs
+	 ngqHa8bBK1h8E2qCCC9cQUbqSoRf4TT65eS3kBdwi+0DKmbXj5can4sVkjokXb3ID1
+	 GG4R6cfEG2xqY4ncdGorBJHzAHoE5KMWM1f94l+cu7PunYc6LpovpcEe/KnoThBqaP
+	 ts3K8v3C44LQT8PVVc8EKKyhdsU/bOLgBa6bPDeoManLrWqE6i/+798LC/XgXuVRzG
+	 UgbIcbwMoVfjQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347243808236;
+	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,82 +53,55 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
-In-Reply-To: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Wed, 2 Dec 2026 11:12:09 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pI0o_OcGvkUgmuiuAITeRz_AxzB-OfeF7wAhHhaWl_Mkp97eXkiWBh-v0
-Message-ID: <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
-	mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, 
-	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, 
-	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
-	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	ojeda@kernel.org, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next 0/4] bpf: Per-task recursion follow-ups for
+ struct_ops and PREEMPT_RT
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179624160599.2156459.12272954690216623834.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 20:00:05 +0000
+References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+To: Mike Bazov <mike.bazov@gmail.com>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ john.fastabend@gmail.com, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ jp.kobryn@linux.dev, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Hi Masami,
+Hello:
 
-Thanks for your review!
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-On Wed, Dec 2, 2026 at 6:49=E2=80=AFAM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
-[...]
->
-> In my view, ftrace operates on the following assumption: it is always
-> safe to call a standard `static inline` helper function from within a
-> function marked `notrace` (or from within the ftrace recursion-
-> protection path in code compiled for instrumentation).
+On Wed, 02 Dec 2026 15:15:12 +0200 you wrote:
+> Two follow-ups to "bpf: Check recursion per task for preemptible
+> programs", per Alexei's review [1].
+> 
+> Patch 1 fixes an existing hole: a struct_ops program with a private
+> stack can be the target of a tail call, which enters it past the
+> trampoline and its recursion check. The caller is a struct_ops program
+> of the same op without a private stack, so it has no recursion check,
+> and two tasks on one CPU can run the target on the same private stack.
+> Such a program is now refused as a prog array element.
+> 
+> [...]
 
-Hmm.. Do we really have the protection today? For example, on x86,
-__switch_to is marked with __notrace_funcgraph. But __switch_to
-calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xtra
-is actually traceable.  Is this a problem?
+Here is the summary with links:
+  - [bpf-next,1/4] bpf: Refuse struct_ops programs with a private stack in prog arrays
+    https://git.kernel.org/bpf/bpf-next/c/75f2b26fb752
+  - [bpf-next,2/4] bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
+    https://git.kernel.org/bpf/bpf-next/c/f496dc0c687c
+  - [bpf-next,3/4] selftests/bpf: Test private-stack struct_ops progs in prog arrays
+    https://git.kernel.org/bpf/bpf-next/c/17ab7b5f7cd1
+  - [bpf-next,4/4] selftests/bpf: Expect marked programs to drop B on PREEMPT_RT
+    https://git.kernel.org/bpf/bpf-next/c/d682d1b10033
 
-> If the `notrace` designation were removed from an inline function, that
-> function - should it be generated as standalone code rather than being
-> inlined - would become subject to tracing. This could trigger recursion
-> within ftrace or fgraph. If this occurs before the recursion-protection
-> flag is set, it could even lead to infinite recursion.
->
-> In v3, there are still some problems here:
->
-> - Patch 12 marks tracing_gen_ctx() and tracing_gen_ctx_flags() notrace,
->   but arch_local_save_flags() and arch_irqs_disabled_flags() that they
->   call remain plain static inline on arm, csky, loongarch, mips, and
->   parisc.
-> - trace_test_and_set_recursion() reads current_thread_info() before
->   setting current->trace_recursion, yet current_thread_info() in
->   arch/microblaze/include/asm/thread_info.h is still plain static inline.
-> - Patch 14 marks is_kernel_text() notrace for core_kernel_text() (called
->   by the MIPS function graph tracer), but in_gate_area_no_mm() that it
->   calls remains plain static inline.
->
-> More importantly, there is a structural maintainability problem.
-> It is impossible to know in advance whether a `static inline` helper
-> function will actually be inlined or generated as standalone code.
-> Unlike `noinstr` on x86, there is no compile-time check tool
-> (such as objtool) detecting - across different architectures -
-> calls from a function marked `notrace` to a function that is
-> traceable.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-To clarify, the motivation is not to trace functions marked with
-"inline". We observed the issue when we want to livepatch a
-function marked with "inline". If the function is actually inlined
-by the compiler, we will livepatch the callers of it, which works
-as-is. However, if the compiler decides not to inline this function,
-we need extra work for the livepatch (basically apply a bunch of
-s/inline/__always_inline/). This is not too difficult or too much
-work. However, I still don't think "inline" means "if not inlined,
-still not traceable/livepatchable".
 
-Thanks,
-Song
