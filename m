@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236517;
-	b=YyC27p0xOh1uf8Ag/azbXqHAxx4gCLTtf8hGLDfeciL1hYW0RCUAxIFTI711cgqWG8r+
-	 YMrgKQgVMRD7s1yXEMFLjs2S84Yccj4fWEvlUWu1TLZEs39YJqptl+dSUsLlBrK9KbK/z
-	 xGd3n9HRGK95kzKbU6459TTU2ezUy5ISRANQ2S+kQqIkf+OXb72unAaYj7GgcSg6vSHzo
-	 UKEUJTJZ7wBXZIeYv5dPxC4H2zA9J0yQ5FaRcPITEfwANzI/lVkxT+eOnoTrHF4mchIi9
-	 TAyVIef5q2wAaxq/azzTNYbEqBaQ+ENC9DlpP+2rxxvB4V6/c0zVvNCtFMmTllA4Dfg==
+	t=1796237144;
+	b=IHSSAeYhOhNwu8gWIWmFGmt2WD1Wt29zyYgme7OG9kde50ctQCwycp6m6TilcgNTZ0oF
+	 czzLJ5F8On5ciTHmzRFTQ7j07bQ82aSZMj6Ud0W4jzT7gxfGOzhTpVbqgaZC1/yTi194L
+	 pR6kboRD3D78tQTFCDPttxYYanxKHk3kOP5d9pXLtWd/rglpr7gBd7yVsBhhHDHQRbUc4
+	 uQ3EjWVC9v9jKBa4WJk5ErhdnicJSrWf2l8VxFeIm7E7copALoxG7OFwtACzGgIszl5Aw
+	 ILD6A6cTvPjEnkYdbn+z3mTENXeZa9tWO7QhpgNqh8oI0eD5zZSv7iyAtUZ0b+kbuqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237144;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
 	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=;
-	b=OZE5+F+wGg/D3yPYCiawzwON2GCZfz9eP/9hVk4YsmZ4mJK97mGpXKaWNi0tZ6CLJ8fs
-	 9rGqOrLhrJw3Q06BsVRKR4DaDie5ACDzQFgltLw8TBWD++m3wzTL47S0x/wg+Rf0L17dn
-	 E0cf6twopXhTmu13qfMZFUe/896bv2oQPhYCQ+leb3WdNy0Vqv0gZGdQOnLKrIpy6HCH5
-	 khoMsUlLrEMiotpzS0E9116IvPA94U8Y0ntShNV+kiG4x9NH3N5vAR4CmrfIZVlYo0fK9
-	 ETBJqwc8PcVOSmmipP6CDAtDLdmkcd3wodK1vjyxrL8CMGh24ugPd55y6HrDbJSCIlQ==
+	bh=Dao2ji/4mCtnkxwlMZ6lHPkBFPUlTtgcJJbrJIKUMEY=;
+	b=lbSBaaKJKwVyc6Kn9i+nqrgfJLdY06i/0JUl6+M7IoVadizv63IlOZZaX5NRa8QtEprH
+	 Kb1ELWGs34mfhMG6mfPU7iKgr6eLnPAzyzwN2Q5w//dHcJq0Y6B5PdvAmmJwCRtXFAqnA
+	 /ARuxR5IclDXSWkpXZHiOQKpeVsZ/8w4zz/HyjXv3jvSwruL/ksS8wdNQneVMMxBh4LQt
+	 xIf7Le51AQv3OuCsMUHPctIdmi2fNThBmKlyjb1o61gINlnKNltm5SPe0KDLbTrG+vXPs
+	 6kbG+pim5D6ptE3TdAvAXYiaHgo7IyIZhG68B45R1jgnrjy4O4dz886SmLhmZ5dlc/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="hE/zmPOS";
 	arc=none smtp.remote-ip=216.40.44.14
 Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D95E606A6A2;
-	Wed,  2 Dec 2026 18:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D95E606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5EE606A6A9
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C5EE606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW
-Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 858F2140461;
-	Wed,  2 Dec 2026 18:35:13 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id CEB3E20027;
-	Wed,  2 Dec 2026 18:35:11 +0000 (UTC)
-Date: Wed, 2 Dec 2026 13:35:10 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hE/zmPOS
+Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3748B140465;
+	Wed,  2 Dec 2026 18:45:37 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id 675EF2E;
+	Wed,  2 Dec 2026 18:45:35 +0000 (UTC)
+Date: Wed, 2 Dec 2026 13:45:34 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] tracing: Fix deadlock and UAF when rmdir races with
- backup autoremove
-Message-ID: <20261202133510.4005dcf9@gandalf.local.home>
-In-Reply-To: <179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
-References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
-	<179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, "Antoine Tenart" <atenart@kernel.org>,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and
+ event file removal
+Message-ID: <20261202134534.45108fef@gandalf.local.home>
+In-Reply-To: <sashiko-outbox-246248@kernel.org>
+References: <20261202162333.168965-1-atenart@kernel.org>
+	<sashiko-outbox-246248@kernel.org>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -64,309 +64,111 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: CEB3E20027
-X-Stat-Signature: 4g546ycf4j9kddihisqeeytqqgemqm98
+X-Rspamd-Queue-Id: 675EF2E
+X-Stat-Signature: gdp7uhi4barf3fttjocnou6fio7phr7i
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX197Qd5fgYuY514ia/aLnYQQ/QaIg24yhug=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=; b=p9e8QXFWUHIWCOfvgjFa0kzI2vPQ/tNVk73kn/oDOhRWLyqthzYkyz/h31tB3jqFlXA/sqmJLqV8yewv6W1mtjbBZV3dy8LpxfPSr8qVT2hccWn0LaQ6pYx7gYAmSxUnqDmSt2CcY6b2+8M+8rXz1x08Kl3IuVIzVcKZZCYFfNI=
-X-HE-Tag: 1796236511-724434
-X-HE-Meta: U2FsdGVkX1/qTUzM8nZbILtkwSHqmEKNQmgZawZv+iJ2lC8vlxj31wqwvzVCO5nR/VgL72oEIWjsfpst8PFGP8RaHkElG7+nUiR4pM59FT26GxZZQzVSYC9PIzvkpVtTmN8TP1qzZkDzKqIbx0gJIYvpilNmQ5LHEDtFkujpfkJeyObtVlkVnjnxqnHgyQJ23MZ3LHGMa7UM2bTvLveb3axJruqNpk6cNsD0psUwN8GtnL4HAxDrH5aniyIjynxE6/D60gcbnczjP0MddmiOeRcZgaZUuCk4FAWRih1KzgniMoI+l7ulezdxx7g9r9ahTJuyxcQK7vMXvw0WFg4ieLBNET+KX5vK
+X-Session-ID: U2FsdGVkX1+F+9Hz8TVws1l4Oa6pv09FvMHl0no9nHw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Dao2ji/4mCtnkxwlMZ6lHPkBFPUlTtgcJJbrJIKUMEY=; b=hE/zmPOS25MVncDg54UHfWi5M+x/BOJqO/gvctctJR17wRhnXi9mViCh1zeenKjwLuzw5PgtkkEkGKbKd8Cys/KqumQXuWKyszeHIGZj15pVKwXdvMwYcumamO95aLEh1EhRcxSKYRF+79CHkz1zUogPlTb6TA8mW2Db+fvegHQ=
+X-HE-Tag: 1796237135-850301
+X-HE-Meta: U2FsdGVkX1915tadiHKKqBnYkiVfKHx+DSPrUrI4A15RjCrHWfpEchmNfsXsY79vQ+YcLWmCrYwSMTXezFwuekeg4W6q5pnPnTviTkcUmyX2j1gfVrxrVV7xET2S8FsJh/rsfdBjC8rNcNzgsfS2ofeudMkgmOqGmeHh+kfreb2nkf3GgSd+UAq4zoPjmMC2W/s4yoOab/3P1twpWwE2TK8SWYLzO1yVJAXdwqPjKF6W4nITlkSPvQ62s7tPmlKQyQHRniLHrzkWBkcOoQmVu3bpxqmE+PZlhyW4AAqIbF6D0b96cvDDmnpA343hPiw+Dzlnnx1olAYGT7iWKOYVvpd/ANqSOg6y
 
-On Thu,  3 Dec 2026 00:05:42 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On Wed, 02 Dec 2026 16:45:48 +0000
+sashiko-bot@kernel.org wrote:
 
-> Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> ---
->  kernel/trace/trace.c |   78 +++++++++++++++++++++++++++++++++-----------------
->  1 file changed, 51 insertions(+), 27 deletions(-)
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] tracing/probes: UAF on file->filter and file->tr after
+>   free_link_rcu()
+> --
 > 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index 5914b970b34e..f4aa6c06ee8a 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -574,11 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
->  	tr->ring_buffer_expanded = true;
->  }
->  
-> +static int __trace_array_destroy(struct trace_array *this_tr,
-> +				 bool from_autoremove);
-> +
->  static void trace_array_autoremove(struct work_struct *work)
->  {
->  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
->  
-> -	trace_array_destroy(tr);
-> +	__trace_array_destroy(tr, true);
->  }
->  
->  static struct workqueue_struct *autoremove_wq;
-> @@ -593,16 +596,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
->  	}
->  }
->  
-> -static void trace_array_cancel_autoremove(struct trace_array *tr)
-> -{
-> -	/*
-> -	 * Since this can be called inside trace_array_autoremove(),
-> -	 * it has to avoid deadlock of the workqueue.
-> -	 */
-> -	if (work_pending(&tr->autoremove_work))
-> -		cancel_work_sync(&tr->autoremove_work);
-> -}
-> -
->  static void trace_array_init_autoremove(struct trace_array *tr)
->  {
->  	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
-> @@ -8942,7 +8935,6 @@ static int __remove_instance(struct trace_array *tr)
->  			set_tracer_flag(tr, 1ULL << i, 0);
->  	}
->  
-> -	trace_array_cancel_autoremove(tr);
->  	tracing_set_nop(tr);
->  	clear_ftrace_function_probes(tr);
->  	event_trace_del_tracer(tr);
-> @@ -8972,39 +8964,71 @@ static int __remove_instance(struct trace_array *tr)
->  	return 0;
->  }
->  
-> -int trace_array_destroy(struct trace_array *this_tr)
-> +static int __trace_array_destroy(struct trace_array *this_tr,
-> +				 bool from_autoremove)
+> commit e46b0b6beaf53f9316361be522e07400739512b0
+> Author: Antoine Tenart <atenart@kernel.org>
+> 
+> tracing/probes: fix race between probe execution and event file removal
+> 
+> This commit takes an event_file_get() reference on link->file in
+> trace_probe_add_file() and releases it via call_rcu() in
+> trace_probe_remove_file() so link->file is not freed while a probe handler
+> is still running.
+> 
+> > diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+> > index cff55dcae36f2..c249256dea80d 100644
+> > --- a/kernel/trace/trace_probe.c
+> > +++ b/kernel/trace/trace_probe.c
+> > @@ -2812,6 +2812,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
+> >  		return -ENOMEM;
+> >  
+> >  	link->file = file;
+> > +	event_file_get(file);
+> >  	INIT_LIST_HEAD(&link->list);
+> >  	list_add_tail_rcu(&link->list, &tp->event->files);
+> >  	trace_probe_set_flag(tp, TP_FLAG_TRACE);
+> > @@ -2831,6 +2832,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
+> >  	return NULL;
+> >  }
+> >  
+> > +static void free_link_rcu(struct rcu_head *rcu)
+> > +{
+> > +	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
+> > +
+> > +	event_file_put(link->file);
+> > +	kvfree(link);
+> > +}
+> > +
+> >  int trace_probe_remove_file(struct trace_probe *tp,
+> >  			    struct trace_event_file *file)
+> >  {
+> > @@ -2841,7 +2850,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
+> >  		return -ENOENT;
+> >  
+> >  	list_del_rcu(&link->list);
+> > -	kvfree_rcu_mightsleep(link);
+> > +	call_rcu(&link->rcu, free_link_rcu);  
+> 
+> [Severity: High]
+> Can an in-flight probe handler still hit a use-after-free on file->filter
+> or file->tr even with event_file_get() holding a reference on file?
+> 
+> event_file_get() only delays freeing the struct trace_event_file slab
+> object itself; it does not delay the teardown of sub-objects hanging off
+> file when trace_probe_remove_file() returns without waiting for an RCU
+> grace period.
+> 
+> CPU0                              CPU1
+> kretprobe_trace_func()
+>   file = link->file
+>                                   disable_trace_kprobe()
+>                                     trace_probe_remove_file()
+>                                       list_del_rcu(&link->list)
+>                                       call_rcu(&link->rcu, free_link_rcu)
+>                                   unregister_trace_kprobe()
+>                                     unregister_kprobe_event()
+>                                       ...
+>                                         remove_event_file_dir()
+>                                           free_event_filter(file->filter)
+>                                           file->flags |= EVENT_FILE_FL_FREED
+>                                           event_file_put(file)
+>   __kretprobe_trace_func()
+>     trace_event_buffer_commit()
+>       __event_trigger_test_discard()
+>         filter_match_preds(file->filter, ...)
+>           <-- use-after-free on file->filter
+> 
+> remove_event_file_dir() frees file->filter synchronously before calling
+> event_file_put() and leaves EVENT_FILE_FL_FILTERED set in file->flags.
 
-Nit, but do not do the line break here. Without it, it's only 84
-characters. We live in the 21st century now and we can have lines up to 100
-characters.
+I wonder if you had put a lore link to my suggestion if Sashiko would have
+know that we cover this.
 
+> 
+> Similarly, during trace instance removal (__remove_instance() ->
+> event_trace_del_tracer()), tracepoint_synchronize_unregister() only waits
+> on tracepoint_srcu and rcu_tasks_trace rather than standard RCU, so
+> __remove_instance() can free tr->array_buffer.buffer and tr while an
+> in-flight probe handler is still accessing link->file->tr.
+> 
 
->  {
->  	struct trace_array *tr;
-> +	bool wait_autoremove = false;
-> +	int ret = -ENODEV;
->  
->  	if (!this_tr)
->  		return -EINVAL;
->  
-> -	guard(mutex)(&event_mutex);
-> -	guard(mutex)(&trace_types_lock);
-> -
-> +	scoped_guard(mutex, &event_mutex) {
-> +		scoped_guard(mutex, &trace_types_lock) {
+Now this can be an issue where kprobes and tracing use two different
+synchronization methods. Kprobes uses RCU where as tracing uses RCU tasks.
 
-If you have two locks with the same scope, please only use one scoped_guard().
-
-	scoped_guard(mutex, &event_mutex) {
-		guard(mutex)(&trace_types_lock);
-
-It does the same thing without the extra indentation.
-
-
-> +			/* Making sure trace array exists before destroying it. */
-> +			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> +				if (tr != this_tr)
-> +					continue;
-> +				if (!from_autoremove && tr->autoremove_queued)
-> +					wait_autoremove = true;
-> +				else
-> +					ret = __remove_instance(tr);
-> +				break;
-> +			}
-> +		}
-> +	}
->  
-> -	/* Making sure trace array exists before destroying it. */
-> -	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> -		if (tr == this_tr)
-> -			return __remove_instance(tr);
-> +	if (wait_autoremove) {
-> +		/*
-> +		 * Wait outside event_mutex and trace_types_lock for
-> +		 * trace_array_autoremove() to finish destroying this instance.
-> +		 */
-> +		flush_workqueue(autoremove_wq);
->  	}
->  
-> -	return -ENODEV;
-> +	return ret;
-> +}
-> +
-> +int trace_array_destroy(struct trace_array *this_tr)
-> +{
-> +	return __trace_array_destroy(this_tr, false);
->  }
->  EXPORT_SYMBOL_GPL(trace_array_destroy);
->  
->  static int instance_rmdir(const char *name)
->  {
->  	struct trace_array *tr;
-> +	bool wait_autoremove = false;
-> +	int ret = -ENODEV;
->  
-> -	guard(mutex)(&event_mutex);
-> -	guard(mutex)(&trace_types_lock);
-> +	scoped_guard(mutex, &event_mutex) {
-> +		scoped_guard(mutex, &trace_types_lock) {
-
-Same here.
-
-
-> +			tr = trace_array_find(name);
-> +			if (!tr)
-> +				return -ENODEV;
->  
-> -	tr = trace_array_find(name);
-> -	if (!tr)
-> -		return -ENODEV;
-> +			if (tr->autoremove_queued)
-> +				wait_autoremove = true;
-> +			else
-> +				ret = __remove_instance(tr);
-> +		}
-> +	}
->  
-> -	return __remove_instance(tr);
-> +	if (wait_autoremove)
-> +		flush_workqueue(autoremove_wq);
-> +
-> +	return ret;
->  }
->  
->  static __init void create_trace_instances(struct dentry *d_tracer)
-
-Actually, instead of duplicating the logic, consolidate it to something
-like this. Not tested nor compiled, but I created this on top of this
-patch, so you can fold it into this commit.
-
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 842efb5efd22..35ee03a97617 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -574,14 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
- 	tr->ring_buffer_expanded = true;
- }
- 
--static int __trace_array_destroy(struct trace_array *this_tr,
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
- 				 bool from_autoremove);
- 
- static void trace_array_autoremove(struct work_struct *work)
- {
- 	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
- 
--	__trace_array_destroy(tr, true);
-+	__trace_array_destroy(tr, NULL, true);
- }
- 
- static struct workqueue_struct *autoremove_wq;
-@@ -8946,71 +8946,63 @@ static int __remove_instance(struct trace_array *tr)
- 	return 0;
- }
- 
--static int __trace_array_destroy(struct trace_array *this_tr,
--				 bool from_autoremove)
-+static int try_remove_instance(struct trace_array *this_tr, const char *name,
-+			       bool from_autoremove)
- {
- 	struct trace_array *tr;
--	bool wait_autoremove = false;
--	int ret = -ENODEV;
- 
--	if (!this_tr)
--		return -EINVAL;
-+	/* Making sure trace array exists before destroying it. */
-+	guard(mutex)(&event_mutex);
-+	guard(mutex)(&trace_types_lock);
- 
--	scoped_guard(mutex, &event_mutex) {
--		scoped_guard(mutex, &trace_types_lock) {
--			/* Making sure trace array exists before destroying it. */
--			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
--				if (tr != this_tr)
--					continue;
--				if (!from_autoremove && tr->autoremove_queued)
--					wait_autoremove = true;
--				else
--					ret = __remove_instance(tr);
-+	if (name) {
-+		tr = trace_array_find(name);
-+		if (!tr)
-+			return -ENODEV;
-+	} else {
-+
-+		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-+			if (tr == this_tr)
- 				break;
--			}
- 		}
-+		if (tr != this_tr)
-+			return -ENODEV;
- 	}
- 
--	if (wait_autoremove) {
--		/*
--		 * Wait outside event_mutex and trace_types_lock for
--		 * trace_array_autoremove() to finish destroying this instance.
--		 */
--		flush_workqueue(autoremove_wq);
--	}
-+	if (!tr->autoremove_queued || from_autoremove)
-+		return __remove_instance(tr);
- 
--	return ret;
-+	/* Return positive to flush autoremove work queue */
-+	return 1;
-+}
-+
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove)
-+{
-+	struct trace_array *tr;
-+	int ret;
-+
-+	if (!this_tr && !name)
-+		return -EINVAL;
-+
-+	ret = try_remove_instance(this_tr, name, from_autoremove);
-+	if (ret <= 0)
-+		return ret;
-+
-+	flush_workqueue(autoremove_wq);
-+
-+	return 0;
- }
- 
- int trace_array_destroy(struct trace_array *this_tr)
- {
--	return __trace_array_destroy(this_tr, false);
-+	return __trace_array_destroy(this_tr, NULL, false);
- }
- EXPORT_SYMBOL_GPL(trace_array_destroy);
- 
- static int instance_rmdir(const char *name)
- {
--	struct trace_array *tr;
--	bool wait_autoremove = false;
--	int ret = -ENODEV;
--
--	scoped_guard(mutex, &event_mutex) {
--		scoped_guard(mutex, &trace_types_lock) {
--			tr = trace_array_find(name);
--			if (!tr)
--				return -ENODEV;
--
--			if (tr->autoremove_queued)
--				wait_autoremove = true;
--			else
--				ret = __remove_instance(tr);
--		}
--	}
--
--	if (wait_autoremove)
--		flush_workqueue(autoremove_wq);
--
--	return ret;
-+	return __trace_array_destroy(NULL, name, false);
- }
- 
- static __init void create_trace_instances(struct dentry *d_tracer)
+-- Steve
