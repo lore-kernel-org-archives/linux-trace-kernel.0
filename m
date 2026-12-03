@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324433;
-	b=UcXy5nhuqKzfwVgdrfSFg3Tjrpukk3QtbQ3hLduDnneAy1Hfj6HnHadDqGgvpzvsdGwX
-	 uiY6JG1ZU3Eq4YFz6KGnI2PJi/WRKjHZEc08x3H75mZADpiXwOYTSjdfTaMLlOhSp2ACb
-	 /5jzz6TnAprmoI03BpwITMuobo4ZIX/ZD/HHYjO3y2Ob0V3PeEElhp8l1HRmrhrcPzspT
-	 II46sdBD2sAp1YNgH0kUHacnZ+xda02A49J24t8HnDPtOmcyFLY4HzfwuMNfvBnWVOGbV
-	 J8xs0k2MB+4yxUY+dMJUkzWeIgHIVfGtHgowsEXY4XRM/AKfdWhoL5AhoL2pY53P9jg==
+	t=1796324434;
+	b=GCBIrpItkBSYmoOeb0q/gpLCUfLUl6HFsYBBuWb0tYYir9Z3sm61OXSnVDTLrCs+FRyO
+	 cb23Tmrg/dmh7NP9enabrv8xfigm7RgUKwSLcm67+M8DOtYfZwnZf5On/W+uu+apdGw43
+	 L6kiGMZzPulkLSE7VzOn+WePatXsj4AtfXsPTNJZ5VKOvtars2kMq3rnAd9zm0JVua8EG
+	 Op6DmLc50yIBtMEddOuVSFTVVfJrkNTdLRSUnMdckXB1f5MOYuCLfopw0hzCbhl6XM3EH
+	 X/1AqE7OdPlA1REGHeCUaG9IlFTCnxbasUy51yJIzIbItrk00vDc0DWYetry3ng0IsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324434;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=qeoH7FNDk8qlmZN+fcdlMtpcwqB335DyFR6EfJaJXkA=;
-	b=xLQ+DY2VSSnq/VKN5v6F/mB/W8RP4/LdS7xkX0sUVdKGtGczIOKiXHJzlLeFcAwE03vK
-	 h09QregjwlDH1Yy+d8ZbBKp9R7o4alHFSjwV97gcoPWn+tqJnvd7SgLF2+rFcKC5ogw96
-	 DdHMqIEy7R8WN/60H/ozWOKcXwVfnxzHVM7+5Nf5Liggt5k7Izn2gBvUag8rOQWLZJH0h
-	 i/n70CAdt1E6m2FAAiIeagwbLDMbGavNf92ppxbNg7Aky+mcciAWvL8mq/VwkDVVAzKYX
-	 6SnX7KZb6Mbjqm/mfJ/nx7fq4JYGkargL9Xlx0EBbZEJ0mIhvoKJ55JUu7tFr+Zj2jg==
+	bh=1DVpIcAxfkpANDpijMu69GpW+YLqrs8GmPc6GGLPJQs=;
+	b=sd/8GZTFzuWvZqwsTHkFjBgjcd54LbkBngTBX6Z98ZXcTFP+5y0OsI8hKPlc3plWVIZx
+	 CD+HnuQYw0hldD3HAhZ0wrBgE5igTCuwKQBrxYD8IfOdjd+jolxpBS1pDF9Uc47+wY0UE
+	 fN9JwF7RRpwqyPgIcR7eG/2XlytifjAhvBEqpOp1xDU32wEDnqmEsdz137l+hSvboqDjD
+	 JXvC/hZw243Ki2uwRYu3x5k5/mERB7dnm+LDIFo9NemtCLNd0DTIkOEv+0TbFZtDzrAFj
+	 j2NwyiMl8XYbj27xnfTXFQz5XKezkriX/VHH9gmwxn6wqk5sQk+UOt1i2dO5izhLi9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epq3fJhq;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KSijA10s;
+	arc=none smtp.remote-ip=209.85.221.72
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCEFB606A6A3
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCEFB606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D1A60A5BD4
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6D1A60A5BD4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=epq3fJhq
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bba856092dso757665e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KSijA10s
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e00f3929bso813889f8f.0
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324431; x=1796929231; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796324432; x=1796929232; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qeoH7FNDk8qlmZN+fcdlMtpcwqB335DyFR6EfJaJXkA=;
-        b=epq3fJhqvW/zIbVnY/G7G8v0diiYEVgh0KsP2YRvCeRCFvldRfZ8Y4MrXy53vzwEB3
-         nV/Fjo7rd679aZ+VgXgJi9yJLZxeN19q3UaFmAGYQZab2Wk+AeHAfPCIjmicHJZ0LhEQ
-         Hi1Y8gKsVDrkInlweqeyD+ypYyB3IvR2sIN1zJENaNmC7CeBeV59D7NKKD08gcsjcK8T
-         niH70ph/PG21kefWdWIaf/1UE7megR6kW2The/9wCeAuM8Xn4Z14Z+PDkPPvbixD61Xf
-         RobkwsUrqoEAurGOkAG/91w0BYr1VT65LvbToJfYPZw4tOT5a7vTgtBL9kb+TUZEfNbS
-         PeFg==
+        bh=1DVpIcAxfkpANDpijMu69GpW+YLqrs8GmPc6GGLPJQs=;
+        b=KSijA10sTadDlMHZEYdTuArehu7MxXvwHVNpyMne3+JasE4mDdBDZVr9CnwNcd0iyM
+         8A8seKasOdwRbJbY7Ue0owfOcxVollybLyKiE43SjIe+J7dF9Yn0O2PVCHi1SGKhn/YE
+         JSOt0nNtvY1cfhgE3wPXATfEW43HRxtXZr78D6x5H8QzqTTxSMkCo9lm2uu/5mD62Kqx
+         cNKo8j6U9Y1ZbGAZDnJg/c4v2SqGtPNgAz4wDgwviDKJ9Pd1QrbfNfRxxSUqjTAZ1cfK
+         TMABiWeTk0TMrqICN0B2wgiRLbkMViUFFdMCjade/LcfLuJwm2qBlJmkSwHNBQYSvU1N
+         joaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324431; x=1796929231;
+        d=1e100.net; s=20260707; t=1796324432; x=1796929232;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qeoH7FNDk8qlmZN+fcdlMtpcwqB335DyFR6EfJaJXkA=;
-        b=EcsvdBmcoRLuYBRQEuc7hcFqMJDPcAz0tlMiBMReiL9A3uc2+KIpiEKre6XB2taux+
-         V4DtgTs6yyMaxLdGCJglD3mYODOEoc4s+ni0ZLP5ByHENDROteiZgOaSDuP/eri4DDxn
-         H45g8wAypTDlofKPf6Dx2gTcBC+wV2ZBp85kAPi421XFKMpaq6XEXDrPiZQ01O6RzeOq
-         nOO63zrJVEj3+W+cG27vsAR+lPn6kElygnI8cNzrvNKDAcp8pfR+0nl0dQCIbvIbYtkL
-         mvwg2+K3RZ+mucAU8sEPXi4XlFw8+hZnNB6mBvovs/wT7UZVDMIkh+HpCKTgDBi8e0hO
-         Nstw==
-X-Forwarded-Encrypted: i=1; AL+hErEWeXOxy8hnhlAFF9u+6aQ2LAvsU9qXKF/uXGEZVisXo3DPx6b+4Ir5Dq05wCefIGURhmHUmSYlpqE4KQRWtdeEJMQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ETXIlNWMow/q37Qve9YoU3TerizaI2ontlBsS/w8W2CgKJ9Xs
-	wy4iIQAFhSo+MCPbRf9NGJIcUxrjaDsLS0N65NWb/i5ZiQOqK3NAVezetzlwEg0dQO0bjTKwV9U
-	KQnumcIYbZ6SypAluJ7v1TA==
-X-Received: from wmbd24.prod.google.com ([2002:a05:600c:58d8:b0:4bb:73d5:ab38])
+        bh=1DVpIcAxfkpANDpijMu69GpW+YLqrs8GmPc6GGLPJQs=;
+        b=eceAfca3PYJXssyBi1Ffq+91P5egM9N+OsJK8exsoisocCJ4HXT83v17TqLrN52VME
+         5gQ1ejgk5dAmVXFuH77qBQmxp1jP3dA9OZhk6NGRdzlAfccef2GloOdKHsdjdd6d5WTp
+         wy26x5iqDewRcSHge7MW9RKm1mEd9DBnfQdaTwH5pKyn3nCXwUMBwxoPhqGK5y9tKFem
+         ab7EybZ0CJDYgyoekkRKhxosUEjkem7+qmXg/p6daQ9a5hR3j+84UPA/osl7y+Pyamp5
+         dPGrfyaI3AnLHN+OKYRGbEPqY/JDaj4cxbnptyobVdzENbq+HO3W5sXrkuKPI9jolY5T
+         hu3w==
+X-Forwarded-Encrypted: i=1; AL+hErGtynrKOVcOrxU17TZmXYJQYr8RxCFUKux8GVu+lQHJVDTF91QbbJI7lFfXbnHRTxP2TLX3gdbyx4GS7fpd0DJQdFE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9syqTJl2BE3bE0Mv1Nnb8bwVp9MP3bTHYB2yOudrJrXQ+S4Agx
+	Iiod0RBBE00fDoX0CeImLXXeKGTYMJu5m/jk8ce0Go2gVwOxABaBkzGGYanXMqXCVgNa9z9eVAi
+	SJRQI2dL7FmqH+s7SmyAg6A==
+X-Received: from wmg16.prod.google.com ([2002:a05:600c:22d0:b0:4ae:2747:b6c5])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a11:b0:4bb:69f2:87f7 with SMTP id 5b1f17b1804b1-4bb88812c92mr916483365e9.18.1796324431045;
- Thu, 03 Dec 2026 11:00:31 -0800 (PST)
-Date: Thu,  3 Dec 2026 19:00:03 +0000
+ 2002:a05:600c:8b31:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bbe1972225mr54461055e9.6.1796324432081;
+ Thu, 03 Dec 2026 11:00:32 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:00:04 +0000
 In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-16-vdonnefort@google.com>
-Subject: [PATCH v10 15/19] tracing/remotes: selftests: Add a test for the
- dump_on_panic tracefs file
+Message-ID: <20261203190007.2431041-17-vdonnefort@google.com>
+Subject: [PATCH v10 16/19] tracing/remotes: Add poll_ms tracefs file
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -91,103 +90,76 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Exercise the newly introduced dump_on_panic tracefs file that turns on
-or off the trace remote buffer dump on system panic.
+Add a tracefs file to configure the trace remote polling period. Keep
+the default value to 100ms.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- .../remotes/00hypervisor/dump_on_panic.tc     | 11 ++++
- .../ftrace/test.d/remotes/dump_on_panic.tc    | 50 +++++++++++++++++++
- .../selftests/ftrace/test.d/remotes/functions |  1 +
- 3 files changed, 62 insertions(+)
- create mode 100644 tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc
- create mode 100644 tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
+ kernel/trace/trace_remote.c | 44 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc b/tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc
-new file mode 100644
-index 000000000000..1b6bf21c5d9c
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/remotes/00hypervisor/dump_on_panic.tc
-@@ -0,0 +1,11 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: Test hypervisor trace dump_on_panic
-+# requires: remotes/hypervisor/write_event remotes/hypervisor/dump_on_panic
-+
-+SOURCE_REMOTE_TEST=1
-+. $TEST_DIR/remotes/dump_on_panic.tc
-+
-+set -e
-+setup_remote "hypervisor"
-+test_dump_on_panic
-diff --git a/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
-new file mode 100644
-index 000000000000..ff5ca29fb1b5
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
-@@ -0,0 +1,50 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: Test trace remote dump_on_panic
-+# requires: remotes/test remotes/test/dump_on_panic
-+
-+. $TEST_DIR/remotes/functions
-+
-+test_dump_on_panic()
+diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
+index a317a417207d..7a79e43dcd46 100644
+--- a/kernel/trace/trace_remote.c
++++ b/kernel/trace/trace_remote.c
+@@ -1137,6 +1137,46 @@ static int dump_on_panic_show(struct seq_file *s, void *unused)
+ }
+ DEFINE_TRACE_REMOTE_ATTRIBUTE(dump_on_panic);
+ 
++static ssize_t poll_ms_write(struct file *filp, const char __user *ubuf, size_t cnt, loff_t *ppos)
 +{
-+    #
-+    # Toggle when the buffer is loaded
-+    #
-+    assert_loaded
-+    echo 1 > dump_on_panic
-+    echo 0 > dump_on_panic
++	struct seq_file *seq = filp->private_data;
++	struct trace_remote *remote = seq->private;
++	unsigned int val;
++	int ret;
 +
-+    #
-+    # Toggle when the buffer is unloaded
-+    #
-+    echo 0 > tracing_on
-+    assert_unloaded
-+    echo 1 > dump_on_panic
-+    echo 0 > dump_on_panic
++	ret = kstrtouint_from_user(ubuf, cnt, 10, &val);
++	if (ret)
++		return ret;
 +
-+    #
-+    # Load and unload buffer while dump_on_panic is enabled
-+    #
-+    echo 0 > tracing_on
-+    assert_unloaded
++	if (!val)
++		return -EINVAL;
 +
-+    echo 1 > dump_on_panic
-+    echo 1 > tracing_on
-+    echo 0 > tracing_on
++	guard(mutex)(&remote->lock);
 +
-+    [ -z "$TRIGGER_PANIC" ] && return
++	if (val == remote->poll_ms)
++		return cnt;
 +
-+    echo 1 > tracing_on
++	if (remote->poll_cnt)
++		cancel_delayed_work_sync(&remote->poll_work);
 +
-+    for i in $(seq 1 32); do
-+        echo $i > write_event
-+    done
++	WRITE_ONCE(remote->poll_ms, val);
 +
-+    echo c > /proc/sysrq-trigger
++	if (remote->poll_cnt)
++		schedule_delayed_work(&remote->poll_work, msecs_to_jiffies(val));
++
++	return cnt;
 +}
 +
-+if [ -z "$SOURCE_REMOTE_TEST" ]; then
-+    set -e
-+    setup_remote_test
-+    test_dump_on_panic
-+fi
-diff --git a/tools/testing/selftests/ftrace/test.d/remotes/functions b/tools/testing/selftests/ftrace/test.d/remotes/functions
-index c368dea2ac4e..f0225af23714 100644
---- a/tools/testing/selftests/ftrace/test.d/remotes/functions
-+++ b/tools/testing/selftests/ftrace/test.d/remotes/functions
-@@ -9,6 +9,7 @@ setup_remote()
- 	cd remotes/$name/
- 	echo 0 > tracing_on
- 	[ -f dmesg ] && echo 0 > dmesg
-+	[ -f dump_on_panic ] && echo 0 > dump_on_panic
- 	clear_trace
- 	echo 7 > buffer_size_kb
- 	echo 0 > events/enable
++static int poll_ms_show(struct seq_file *s, void *unused)
++{
++	struct trace_remote *remote = s->private;
++
++	seq_printf(s, "%u\n", READ_ONCE(remote->poll_ms));
++
++	return 0;
++}
++DEFINE_TRACE_REMOTE_ATTRIBUTE(poll_ms);
++
+ static int trace_remote_init_tracefs(const char *name, struct trace_remote *remote)
+ {
+ 	struct dentry *remote_d, *percpu_d, *d;
+@@ -1169,6 +1209,10 @@ static int trace_remote_init_tracefs(const char *name, struct trace_remote *remo
+ 	if (!d)
+ 		goto err;
+ 
++	d = trace_create_file("poll_ms", TRACEFS_MODE_WRITE, remote_d, remote, &poll_ms_fops);
++	if (!d)
++		goto err;
++
+ 	d = trace_create_file("buffer_size_kb", TRACEFS_MODE_WRITE, remote_d, remote,
+ 			      &buffer_size_kb_fops);
+ 	if (!d)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
