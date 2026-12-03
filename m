@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325552;
-	b=YVtaib8Z5Cgl0lSlsBhuTlZKm6UJznvCIkA/UdL6G6wSJXHWVR0mel3/XlPunTWs3Jcx
-	 6l8/42ahkVuolxh3NN9fe/A7E6eFb/u+g+V9NW6A4+ormVRgzMgV8VXe9iXhPf/Qoa43a
-	 WHbw3HGYOXYbbu7rreDmeqj+pl/F503rxuduhkEqqlau7HLN8VFy/haU2JZvKRVYpp5qm
-	 bgLkN+e2oWdpi1nyru/w5gwKY9ESuMRw4aId2bMk0KrvcSmrCADP5AI1V3aJuxN9t0zGa
-	 cfh+hvJSDMpwK1y5ifFhBLtgfvOzXmF/MaLBb93rqJWYPFRzAzUlp97oaqhsFxYE2WQ==
+	t=1796325617;
+	b=ogVyqAOqDAvoylrP01zWcdyr9AQXCm3yKT/Qe6uzCINHRmnmPrzGlQ4nOUQWdMvZ62++
+	 9P/3kdM6u+2UEpSvFDMyqsH0UdIFFNixTOIRtTAj72qiFxwCfffmAW+y4UAyho2qhG9yn
+	 I9EOQ4MF7IuX63pPvMG2TWBV//PXgbV/n6RwM69R7Dtrm2arEiMTFGRj1+GsTK8jEkBf/
+	 tVVhuz20UjhNbYvD0XoW8IWzEWNX7aX44nehuPWrbWr8L4qhiXKGkS0HzM4dJOz73DCUA
+	 PTS3CAOp3kP4C6TU0jF6Qq/PwF8PLfG0rLpWHEGKMlAHiJe5v27K0ubZdLFSQFoK64Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325617;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/eNc+WAn0vj48UjiOhvhso1a+cWIYr4aP3NQBakoZTs=;
-	b=fMYCQc7KQ6MStHHXbt3hOxbAMeSCv/tknVyCQ0qzIRmga0gkOLOEdWo+WSnS+kh4pSuH
-	 CdIQAq5XCgvkgVPRY8s9TY2t2jrz6oEtqVLWCgttt9hJDlWpeSREXdGHUE0+zW2zrFTsq
-	 aiE6LIdAXedVnfZ6aC2CAdDe4JbmC5PwS9UD6h7ihLXLMIxXHnrStm68SNcEU0BvhCZvY
-	 gyTACi8gIow3XmXpFfS4TrevuCCid/zqAklR1Sx6PIfaYYzH6Rd569tqjud+28+Z81ion
-	 4rcP+ztpweN9TYi/3253E4jsqgLLhRYNwlvzpMqI6i3ihpOHwePQ/BhP/xVf+QBAblQ==
+	bh=sWw3QCwotAONRDBIjXe4fNweIPXSU6IJJet8Yk6r5ls=;
+	b=csrhuqV/2uNW7wXpRe+pEq37hwGkSJAmdf94LpqxKGWW+um7cvS2ofTX48V7iyTaIluC
+	 Kc6WhKBFgfDsXGwvPS209qWUTYdht+Yta91DoQ3sm1jwoptWtx0uSgRfnmm1HPXHwYmpo
+	 gnd1L1rU8hbsWC0hAuh5bSh8uhigc5BhQmFJ8qS5QuKgTskD/YjAlYJcbJbTnnnJTGI6G
+	 tXqM4QSJloZFCKwmr/VPOZ6jpTp9iyaELOpEaVTljG6DOZd6sV/Y2A8B6Nty5Osuk/abS
+	 /LjjqqoqdokAMyiC2Zn5x0IriJ8FWxbYGxr2mWdZMBHl2Mf2c2NIVFQipqJZgC3L3zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mayJtWHt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNHH8eAt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B45606A68A
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45199606A6A9
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mayJtWHt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D091F00934;
-	Thu,  3 Dec 2026 19:19:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNHH8eAt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19751F000C2;
+	Thu,  3 Dec 2026 19:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325551;
-	bh=/eNc+WAn0vj48UjiOhvhso1a+cWIYr4aP3NQBakoZTs=;
+	s=k20260515; t=1796325617;
+	bh=sWw3QCwotAONRDBIjXe4fNweIPXSU6IJJet8Yk6r5ls=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mayJtWHtbCrjYhIAmjw7JgUXPLUPswREdgWY5k/C3fElOcLxqEeNJcmzHV8jc6mUZ
-	 NnIMmJ+3BqkL/IrtCKcVau22OKV3qpVTHKD5cMkzA9SqJ1O+G6HJIqRAjXfw9U9IsF
-	 O17KV5YFOO8+Ec93BENZ72n3CtkizfjaoWqk9cwy/a3HQqL7ff4Is2+NALymvunsrI
-	 CPQYOi4GblLQdwDwvGGIVmQcJadRs6Pdij56pZE5TAQqVfCVm1nfwzlgbsQujwByAE
-	 aphXtk54ri3fMk9CJKqFUrZCba6PQ+FJBcHYernzALlaAaipI8Hpzo61JcSfXpId7c
-	 4i7PWCmR/uXZQ==
-Message-ID: <sashiko-outbox-248482@kernel.org>
+	b=CNHH8eAtE4mJiwL5mFMTb1bVVXVfw855bomfel4EQWIY0XnhYy07o60sb0NNFnHmr
+	 dJhaKiPDlqKdKDUxVzGCJwA3S+gWuLbjzCafHxqYEuZcQxGgINnj/XG/UGDDbJbo7M
+	 SGaAftGQJHAbd8YS96193g/+iZDF7AZv3HjRMqnWBRJZ/xgweTbBaIYLUC+TL1D5eC
+	 QTT4uSIaupdDWWIlWBNRwWDQ3XJhX6JvsSqUfqzu7STWDFqvyI45QtXHloEtTW45P4
+	 BnAcVCBaZD0TAQkqnQOaT8tV9Yns/AG6YZWfN9KmGjaz6UTzzwYeN42CHxaXi59p8E
+	 0M6noYXNXEJcg==
+Message-ID: <sashiko-outbox-248484@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 05/19] tracing/remotes: Annotate remote shared
- fields with READ_ONCE/WRITE_ONCE
+Subject: Re: [PATCH v10 01/19] tracing/remotes: Gate tracefs files opening
+ on trace remote registration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203190007.2431041-6-vdonnefort@google.com>
+In-Reply-To: <20261203190007.2431041-2-vdonnefort@google.com>
 References: <20261203190007.2431041-1-vdonnefort@google.com>
- <20261203190007.2431041-6-vdonnefort@google.com>
+ <20261203190007.2431041-2-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:19:11 +0000
+Date: Thu, 03 Dec 2026 19:20:16 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,88 +60,84 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] tracing/remotes: lockless buffer_size_kb_show() allows torn
-  size/loaded read
-- [Low] tracing/remotes: missing Fixes trailers for KCSAN data-race fix
-- [Low] tracing/remotes: commit message references non-existent cmdline
-  functions
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tracing/remotes: tracing_get_cpu() called before
+  trace_remote_tracefs_open()
 --
 
-commit 6afbe9caaf6fa33968dcee9edeb2e0fa7ef30968
+commit 8ead848c067f282b9a0361b5444e3d70cd4be5f4
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-> tracing/remotes: Annotate remote shared fields with READ_ONCE/WRITE_ONCE
->
-> tracing_on_show(), remote_event_enable_show(), and buffer_size_kb_show()
-> read remote->tracing_on, evt->enabled, remote->trace_buffer_size, and
-> remote->trace_buffer without holding remote->lock, while the
-> corresponding write, load/unload, and cmdline functions modify them
-> under the lock.
+tracing/remotes: Gate tracefs files opening on trace remote registration
 
-[Severity: Low]
-Are there any cmdline functions in kernel/trace/trace_remote.c at this
-commit?  They are only introduced later in the series in commit
-"tracing/remotes: Add trace_remote cmdline options", so mentioning them
-here leaves a stale reference in git history.
-
-> While this is unlikely to cause issues in practice, annotate these
-> accesses with READ_ONCE() and WRITE_ONCE() to keep KCSAN happy.
->
-> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-
-[Severity: Low]
-Since this fixes KCSAN data races on the lockless tracefs show
-callbacks, should it include:
-
-  Fixes: 96e43537af54 ("tracing: Introduce trace remotes")
-  Fixes: 072529158e60 ("tracing: Add events to trace remotes")
+This commit tracks registered trace remotes in a global list protected
+by trace_remotes_lock and gates tracefs file opens on the remote being
+present in that list.
 
 > diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-> index 6e514e78392f4..d85f00b6a60bc 100644
+> index 2d5bc423efca5..e8cbbd01964df 100644
 > --- a/kernel/trace/trace_remote.c
 > +++ b/kernel/trace/trace_remote.c
 
 [ ... ]
 
-> @@ -290,7 +291,7 @@ static int buffer_size_kb_show(struct seq_file *s, vo=
-id *unused)
->  {
->  	struct trace_remote *remote =3D s->private;
+> @@ -593,6 +651,11 @@ static int trace_pipe_open(struct inode *inode, stru=
+ct file *filp)
+>  	struct trace_remote *remote =3D inode->i_private;
+>  	struct trace_remote_iterator *iter;
+>  	int cpu =3D tracing_get_cpu(inode);
+> +	int ret;
+> +
+> +	ret =3D trace_remote_tracefs_open(inode, filp);
+> +	if (ret)
+> +		return ret;
 > =20
-> -	seq_printf(s, "%lu (%s)\n", remote->trace_buffer_size >> 10,
-> +	seq_printf(s, "%lu (%s)\n", READ_ONCE(remote->trace_buffer_size) >> 10,
->  		   trace_remote_loaded(remote) ? "loaded" : "unloaded");
+>  	guard(mutex)(&remote->lock);
+
+[ ... ]
+
+> @@ -734,22 +797,26 @@ static int trace_open(struct inode *inode, struct f=
+ile *filp)
+>  	int cpu =3D tracing_get_cpu(inode);
+>  	int ret;
 > =20
->  	return 0;
+> +	ret =3D trace_remote_tracefs_open(inode, filp);
+> +	if (ret)
+> +		return ret;
 
-[Severity: Low]
-Can buffer_size_kb_show() still report a torn size and loaded state
-here?
+[Severity: Medium]
+Can tracing_get_cpu() read an uninitialized inode->i_cdev in
+trace_pipe_open() and trace_open()?
 
-buffer_size_kb_write() only allows changing remote->trace_buffer_size
-while the buffer is unloaded under remote->lock, but
-buffer_size_kb_show() reads trace_buffer_size and trace_buffer with two
-separate lockless READ_ONCE() calls:
+trace_create_cpu_file() publishes the tracefs dentry via
+trace_create_file() before writing d_inode(ret)->i_cdev.  As noted on
+tracing_get_cpu() in kernel/trace/trace.h, callers should only read
+i_cdev after the registration lock ensures it is initialized.
 
-CPU0                              CPU1
-buffer_size_kb_show()
-  READ_ONCE(trace_buffer_size)
-  /* reads 7 KiB */
-                                  buffer_size_kb_write()
-                                    /* writes 64 KiB */
-                                  tracing_on_write()
-                                    trace_remote_load()
-                                      /* loads 64 KiB buffer */
-  trace_remote_loaded()
-  /* prints "7 (loaded)" */  <-- torn snapshot
+CPU0                                CPU1
+trace_remote_register()
+  trace_create_cpu_file()
+    trace_create_file()
+                                    trace_pipe_open()
+                                      tracing_get_cpu(inode)
+                                        <-- reads NULL i_cdev
+    d_inode(ret)->i_cdev =3D cpu + 1
+  lock(&trace_remotes_lock)
+  list_add(&remote->node, ...)
+  unlock(&trace_remotes_lock)
+                                      trace_remote_tracefs_open()
+                                        lock(&trace_remotes_lock)
+                                        ... returns 0
 
-Taking guard(mutex)(&remote->lock) in tracing_on_show(),
-buffer_size_kb_show(), and remote_event_enable_show() -- as
-remote_events_dir_enable_read() already does -- would prevent the torn
-snapshot and avoid scattering READ_ONCE()/WRITE_ONCE() across writers.
+When tracing_get_cpu() observes a NULL i_cdev, it returns
+RING_BUFFER_ALL_CPUS.  A concurrent open of per_cpu/cpuN/trace or
+trace_pipe during trace_remote_register() can then silently create an
+all-CPU iterator and read or consume events from every CPU.
+
+Moving the tracing_get_cpu(inode) call after trace_remote_tracefs_open()
+succeeds ensures trace_remotes_lock orders the read after i_cdev is set.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
-041-1-vdonnefort@google.com?part=3D5
+041-1-vdonnefort@google.com?part=3D1
