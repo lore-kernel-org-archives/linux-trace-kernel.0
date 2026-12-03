@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316967;
-	b=LFXo8jVhoVLeNS0BLdAgppJBVAL5oGiQppXAXuVhaXvy8YSLyLRuTHiQ3rU02CyacC2h
-	 KMCKW78XqWGd4FAU27m3arQkgbgyJUHtMXq0JcsTnZPMh4MjD99M60KDyhTCNmAr0lrP3
-	 eadrUB21xTQNsoJ6ZshSqR3ETrlv72+/7w8R0acuuBUciuwhRBHP17yunFTRNyHOyYU/l
-	 ablIG7nlca9eJlWJSFihylGo1o+uByB56IBVd9AEnJ9RYEcGmoocxZlaXhNDTV0Pk81Ei
-	 4s9FGu0faYdkAt6+0yUVKVM0UOcKovzb228gmQv4qrvNx4aLouhOuTev3ECbwKy4kbg==
+	t=1796317009;
+	b=tS3qMzzmQISIcHAM9/Z7BtokZwGlqAAyTp0K4OMmuMeUdahV8UO08m0NW05TM66MF8D1
+	 p7EuQPc8OCKL8nP8WGbTWiIZdCB7LaQTg41qMK/QRqGEdJoHqOqWtXpnfDInGDDcvbp1Y
+	 njhZ1m02y9IsOG5HjnsY29MqmCxM2Lw3iMRxsBRRHVmwMYUgf5gbmyb/8gAALXzGrsnIm
+	 FZqDuVeJaYPr2OUOi6PY4odNNpnNykg+LsZHJfbSSkiiKkTdFDpvKD0djzy6gnPFNAA3g
+	 AZ+MBdo7c0/FhHAm22P1RTbFkTIC6/65AjtYO+VK8n3dh7xX6Keq4RmI5L8fRCrf6uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317009;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9UwCWCZVCFBz4j2PdfuUbBH8jEgYc9a4SLjNYICaCsY=;
-	b=34HvJZkekR8zlyXbmH6UvjQaXmUBiOwIu2+Im94xD8RDOL6Zvm5oir0i/y3dl4RB1W7K
-	 DqW4V0luuCaQl4s9Uma4zr+bQU3yiYDcXDqZTIooU03QGt7OTcywlWz0YlZDE7rCtw4aS
-	 OrDCzp7N8bx0qZhQSAMnYdpCXUv/XAW8gVGGUje7rSb35QVrHXoKTGt+CQDeGSqNeRoBf
-	 aembXZ8ZYVqm8LgVljuqyn48mJhwE8kdD1RQv2Bu7DE5V2nWzmvtl/Z0u9tKTE6bJWieS
-	 fA1IbEOLbNxjc4L1Lzt8cCmfdtRp47MlZd5qyH6T1DHGRNGifkAUGKCf4Qq3ubJ4UGw==
+	bh=SKkapTYAqxOxlAck9eikTZrbTjhLOcEYxxQDkaJ39Ck=;
+	b=bzGfjM+vmbWjB3lMTzp9jKrZ2uTaWq0x+3XBac9jrmLNFKSIb4sf1YsdAC5WvCk008GR
+	 kRhcoKFtSRUizE+WU9k4SHCICIJXzVRD+/O6p6YsMzXXccfCNCOFnU2nH9gqRxJIIApwL
+	 bYqX4YwarVL0BAQ/J8rf/6RTplS67zUV05cx1EK3YxfSmbQA1bBPK3ycUvVWsa+Opx6aV
+	 suVXU9Ejr22zscoefE0dU8Z/nt4Shgyl+T7b986RgSKAt/9O+SX3gphTOViinP5wJTUnq
+	 OG6gtvukwOT5SqODzkNUtcwTgpnE5YrxCd7UaBRVb4WHjEbrQfbhaXJ9Epc/s5sfpeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Xa1Pdfql;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=hihYw0ta;
-	arc=none smtp.remote-ip=125.209.209.51
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=iIhQwqwR;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=jD8sOj3y;
+	arc=none smtp.remote-ip=125.209.209.18
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ADC606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15ADC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14EC606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B14EC606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Xa1Pdfql;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=hihYw0ta
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=iIhQwqwR;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=jD8sOj3y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316964;
-	bh=o57xv250x4ierP7qOZYJre7zyd/Jpj+vw+trpRpJ7xA=;
+	s=s20171120; t=1796317007;
+	bh=aKDPMxVXSkSbwwH/57TLwCqJHRbqKnVApoU3CbnT9fI=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=Xa1PdfqlVdauFKvzCJbSI+9N/QJoIeuX45nEBbC5ErgFK2C6VVEuOt3vzNuM2EnZF
-	 S07VeHmFw1btOzMyQGhCLPY6N2s3Vdrd+oWnrGZC///5nQvLOhp3XA5XI0UZFhQ/M7
-	 Fte3STGmvQILcHqQ8Cps6zSkAzQfocf8GDHWoGBuf7qQma+R9p+kDY/ZEWlDaErCXX
-	 94JQztvCb9yN2oSfPqGPkaWKqhakyjlTs5yw0dLFUBLJVd1vSUkZjLk/KVb8ssJnPQ
-	 oA+CvQQl/wTp9lY/S+J8YV3liATzFH1Qz1H9T36v0qKXlNk6MoEMnHJKwtAum0/IfC
-	 3ULQWf9EC1LTQ==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id TlilPezrQiaBj1lTBpyWeQ
+	b=iIhQwqwR8GZBOZMiBLz7wfY1DtnU/klygKUS1mgrJ3y/usa2dPOlenKScJrDneaYD
+	 a6gq1/hRWLsCEkyqTd75h8kwtOUDrspZdacc1kdiq0hD5Wa3V1qfTUWLHQu3pe+RVH
+	 RCG7IgwLoNiiPj5J8DlzlK1Nvd3BaaNFxI1JyG+1GPLOWAlHUmEJknnZ+qB8XeMHwd
+	 iKTjZAC4/UUybj2RtetT9SMoPjmT2mAJIfb1apAiOUnH538AUJPsRxkeoObkx295zC
+	 yJPd791nJZjHwcqpuh9HDcjLs584o2k+3YE3SNJZl4XlSXywKIM+pike8ac/CTXFDt
+	 LnzJM1ooHSSaw==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id oplz7PNQQ-uHNtIwLoCuwg
   for <linux-trace-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:56:04 -0000
+  Thu, 03 Dec 2026 16:56:47 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316964; bh=o57xv250x4ierP7qOZYJre7zyd/Jpj+vw+trpRpJ7xA=;
+	t=1796317007; bh=aKDPMxVXSkSbwwH/57TLwCqJHRbqKnVApoU3CbnT9fI=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=hihYw0taYqYDOjR+TiDbXEl9P26jq23shFo875t4S1s6grh+18ZTxpHvMJpCPipUB
-	 XnUwvnYYKetnUxMD5OAcV9qImpyDz/HL8ju7F/lQUW6CYE1fB89MMvdFpuMxShBq/v
-	 9RqHNsmM2P5eAWrMxEzOP0L3JscuGtdvV1v86UdqK4ULN5bmUSyJ7OFWHtCccMHseA
-	 YwydJsRJEgMi+Odn+V48mukHqta4wtB3wVJefo7IPZror927Bq6eTft3Q0o/aLvxj/
-	 +PGq/mkm7064OblpaIHbo0McjhygEqkdNOrlhNPABpFK1UrBZl0hRrnI9TNJBVWXKb
-	 R+eHWAjTPXRiA==
-X-Session-ID: 5wlsOEcUReWCrcnmOjg0gA
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: Iqn/KoMlFqJZ+HmqFoEd+6E=
+	b=jD8sOj3yhwUhOJAmjYw4DXLulI5Dt+2DS1DToEB9C1gWNSIRCeux2eF5f4OpM1li4
+	 YZhGngth7Zh4kDUrXqjjUovGp80jFIRbJvnsOd6Ef0BEe9dtw738KKXukBW7/aa2me
+	 O+Vm3uDOkbib5xuVZCc637uINsH8Lgj76G/0r4JscdCliKKQuMOc/wee4i25cKZcDn
+	 2ix/MFen0zKzBh/gvBDebYTNwt2xk5DYDTFWtAic6rlgPelwDMuAC+p/iBtf6XJyl7
+	 1xFPcvMnL2w0sUfHnJm9futSsq74lDWkZt+NyWAPZvAzXEtIfP2tn+oxn98g+3Tk0A
+	 2fAfx5ylQqm+g==
+X-Session-ID: -R-45Xe4QMG8C-uvjE2cXg
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IqK/KoMlFqJZ+HmrKAMd+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 5wlsOEcUReWCrcnmOjg0gA
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id -R-45Xe4QMG8C-uvjE2cXg
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:56:03 -0000
+  Thu, 03 Dec 2026 16:56:46 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Steven Rostedt <rostedt@goodmis.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Tom Zanussi <zanussi@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] tracing: compare named histogram expressions recursively
-Date: Fri,  4 Dec 2026 01:56:03 +0900
-Message-ID: <179620737571.2194197.15463715908322121429@skku.edu>
+Subject: [PATCH] tracing: unwind trigger state when event enable fails
+Date: Fri,  4 Dec 2026 01:56:46 +0900
+Message-ID: <179620737571.2194197.8563884881260690416@skku.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -91,137 +90,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Named histogram matching checks only the outer hist_field properties.
-Different expressions with compatible wrapper fields can therefore share
-the first trigger expression tree, which can read beyond records of the
-second event.
+trace_event_trigger_enable_disable() increments the trigger and soft-mode
+references before enabling the event. If event registration fails, it
+returns the error while leaving those references and the corresponding
+flags set.
 
-Compare the complete operand trees before sharing named histogram data.
+Trigger registration callers remove the failed trigger from their lists,
+so later cleanup cannot balance the leaked state. A callback can remain
+registered after its trace instance and event file are freed.
 
-Fixes: 5463bfda327b ("tracing: Add support for named hist triggers")
+Undo the soft enable, clear the recorded and trigger-mode flags, and drop
+the trigger reference before returning an enable error.
+
+Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 The issue was found by an LLM-guided test generator that we are
 developing as a research prototype.
 
-The reproducer creates a large synthetic event, installs an x+1 named
-histogram on it, and attaches a same-name id+2 histogram to sys_enter.
-Firing the second event then evaluates the first event's expression tree
-against the shorter syscall record. Access to tracefs requires root in
-the initial namespace.
+The reproducers use fault injection or an invalid uprobe offset to make
+event callback registration fail after the trigger references have been
+taken. They then remove the trace instance and invoke the affected
+tracepoint or uprobe. Access to tracefs and fault injection requires root
+in the initial namespace.
 
-The decoded trace is:
+Two representative decoded traces are:
 
-  BUG: KASAN: use-after-free in hist_fn_call
+  BUG: KASAN: slab-use-after-free in __uprobe_trace_func
   Read of size 8
-  hist_fn_call (kernel/trace/trace_events_hist.c:480
-                kernel/trace/trace_events_hist.c:4426)
-  hist_fn_call (kernel/trace/trace_events_hist.c:333
-                kernel/trace/trace_events_hist.c:4446)
-  event_hist_trigger (kernel/trace/trace_events_hist.c:5462)
-  event_triggers_call (kernel/trace/trace_events_trigger.c:154
-                       kernel/trace/trace_events_trigger.c:209)
-  trace_event_buffer_commit (kernel/trace/trace.h:1735
-                             kernel/trace/trace.c:2033)
-  trace_event_raw_event_sys_enter (include/trace/events/syscalls.h:18)
+  __uprobe_trace_func (kernel/trace/trace_uprobe.c:1045)
+  uprobe_dispatcher (kernel/trace/trace_uprobe.c:1084
+                     kernel/trace/trace_uprobe.c:1574)
+  handler_chain (kernel/events/uprobes.c:2562)
 
-The patch was tested on v7.4-rc5, rebased onto tracing commit
-175e5f3eddc6 ("tracing: Use test_bit() in event_enable_count_probe()"),
-and built there.
+  BUG: KASAN: slab-use-after-free in trace_event_raw_event_task_rename
+  Read of size 8
+  trace_event_raw_event_task_rename (include/linux/trace_events.h:767
+                                     include/trace/events/task.h:34)
+  __set_task_comm (include/trace/events/task.h:34 fs/exec.c:1102)
+  __do_sys_prctl (kernel/sys.c:2611)
 
- kernel/trace/trace_events_hist.c | 65 +++++++++++++++++++++++---------
- 1 file changed, 47 insertions(+), 18 deletions(-)
+The same leaked callback also reproduced in
+trace_event_raw_event_sched_process_fork(). The patch was tested on
+v7.4-rc5 and rebased onto tracing commit 175e5f3eddc6 ("tracing: Use
+test_bit() in event_enable_count_probe()").
 
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..63d06f39a5cb 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6474,6 +6474,51 @@ static bool compatible_field(struct ftrace_event_field *field,
- 	return true;
- }
- 
-+static bool compatible_optional_string(const char *str, const char *test_str)
-+{
-+	if (!str || !test_str)
-+		return str == test_str;
-+
-+	return strcmp(str, test_str) == 0;
-+}
-+
-+static bool compatible_hist_field(struct hist_field *field,
-+				  struct hist_field *test_field)
-+{
-+	unsigned int i;
-+
-+	if (field->flags != test_field->flags ||
-+	    field->fn_num != test_field->fn_num ||
-+	    !compatible_field(field->field, test_field->field) ||
-+	    field->offset != test_field->offset ||
-+	    field->size != test_field->size ||
-+	    field->is_signed != test_field->is_signed ||
-+	    field->buckets != test_field->buckets ||
-+	    field->operator != test_field->operator ||
-+	    field->constant != test_field->constant ||
-+	    !compatible_optional_string(field->type, test_field->type) ||
-+	    !compatible_optional_string(field->name, test_field->name) ||
-+	    !compatible_optional_string(field->var.name,
-+					test_field->var.name) ||
-+	    !compatible_optional_string(field->system, test_field->system) ||
-+	    !compatible_optional_string(field->event_name,
-+					test_field->event_name))
-+		return false;
-+
-+	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-+		if (!field->operands[i] || !test_field->operands[i]) {
-+			if (field->operands[i] != test_field->operands[i])
-+				return false;
-+			continue;
+ kernel/trace/trace_events_trigger.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index a2487ad7fef8..f6ad7e5caf30 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -610,6 +610,13 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
+ 			return ret;
+ 		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
+ 		ret = trace_event_enable_disable(file, 1, 1);
++		if (ret) {
++			trace_event_enable_disable(file, 0, 1);
++			clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
++			clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
++			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
++			atomic_dec(&file->tm_ref);
 +		}
-+		if (!compatible_hist_field(field->operands[i],
-+					   test_field->operands[i]))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool hist_trigger_match(struct event_trigger_data *data,
- 			       struct event_trigger_data *data_test,
- 			       struct event_trigger_data *named_data,
-@@ -6481,7 +6526,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- {
- 	struct tracing_map_sort_key *sort_key, *sort_key_test;
- 	struct hist_trigger_data *hist_data, *hist_data_test;
--	struct hist_field *key_field, *key_field_test;
- 	unsigned int i;
- 
- 	if (named_data && (named_data != data_test) &&
-@@ -6506,23 +6550,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- 	}
- 
- 	for_each_hist_field(i, hist_data) {
--		key_field = hist_data->fields[i];
--		key_field_test = hist_data_test->fields[i];
--
--		if (key_field->flags != key_field_test->flags)
--			return false;
--		if (!compatible_field(key_field->field, key_field_test->field))
--			return false;
--		if (key_field->offset != key_field_test->offset)
--			return false;
--		if (key_field->size != key_field_test->size)
--			return false;
--		if (key_field->is_signed != key_field_test->is_signed)
--			return false;
--		if (!!key_field->var.name != !!key_field_test->var.name)
--			return false;
--		if (key_field->var.name &&
--		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-+		if (!compatible_hist_field(hist_data->fields[i],
-+					   hist_data_test->fields[i]))
- 			return false;
- 	}
- 
+ 	} else {
+ 		if (atomic_dec_return(&file->tm_ref) > 0)
+ 			return ret;
 -- 
 2.43.0
 
