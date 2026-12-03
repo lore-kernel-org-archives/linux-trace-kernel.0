@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326784;
-	b=xRiL8/g3C4Kf0SmL8ybuuKBDHBjZpQv0edCj4C27eukh5ykqvPcyzct06Q+/hSKA9t/R
-	 v0swBtK7mbVxlTCtNxVXcOB8t1fR6G1vlDGONB3/2Rk7mAin/VPSi56rGIwfSboYCFWFR
-	 feQ5kt6Fv9b+llT/RMg39i9q6kWQooXkwfsz7TvjEDn9Fi7DJffz48DpWBk11VDPdFVFa
-	 N55zwzIm3RAuPEinQL6J02YJyy2EE/z3bmgJbIxYw5213/+FBu9uJDrl1Nq6xP7j67dvm
-	 R4uDCjtf2a5Vi2R+5sOU3QwcSsR2M9eeqZPp46bJjdJWtmvuyFehwk3YcMmGl90CNRA==
+	t=1796326829;
+	b=CIxX+qAMzxN+UgIvgLls/uRG+KSZwJZa22dROru/FRiLnlKucsIdfIBD7Ib/hK74NTgh
+	 0g2MKJgJON5S3bFzR4CC/w96xhCm7wmhBfvNMZKOigW4hlZp5t5RWkajqH8nHFhvu6F0a
+	 CjQZtMXA9Fq+aOGgdG/NOV7Y1XyS3ZOnlfbgcJ6EMIfAv8RICZuDJ9kdyDJjaHbb2orGr
+	 Dof2B2rJrFZO5ry5uwaC6Uvbx+ungNJVuXd5zW3MqbmafupTygNt5Rb5my7F5zSZoW077
+	 t4yJfebqJDF3o9NPxU/rw1TB3+4oZg8jpvXEXPKUNByhU3hRZsX/fsbKWZPaK5/XqEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326829;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ofANmqTDY7fN3FTwDSfz43ETIJnCHAoUSu0H+DcCmMo=;
-	b=s9dtlYNQqAb0uar7/mb0V0ISP5KeunjLoo/Nm9j8cxN8r11jlAabxMAjGJAp+ggRlIL7
-	 uh3pQpNKN7/RTyPU/HguhXWJMz+lYGctAGnM2vWB9kg2DX2+Gl8dRgqrx274tGyYU9hWl
-	 UMyGlieMI55V/XymNc0k4SoqB/0nx2eL1EzHs0CnMp3NdwttHKmmzNrr5ypK91kxJN1Vw
-	 5sgP/j2mNvRn1RweTbxZvsNR2msOVgRbrrfcErbvzcq50JOCnf9k/6ACh7asyADmkyIuw
-	 nd5UmEekbbSv4sO7qv6uG32Wd07X92ZyMGVZYpk83DRAgjFmaIdw+EBJN+lgIDcEI2g==
+	bh=N7/MgIuD9ald+E09K4Sy9Q6ZZRgBlC/4IhOtvQvQ2V0=;
+	b=PZzNPSsgbc54nT0Cyg0HwvcmBliBt32cZrblrnbf7OX6m+tn6I3WJI7ucKwkcRYsquHM
+	 r/2gtDsV4U85tFu6itmtGnKOeB9BJMotA75utMREej8GzvdRv5dO8lWSpYWAg58p6X2+l
+	 +sRqrtTArFhJtHKx9EGszqT5qiErAdgBXjyGeqGWNdzElpf2qmpQK+0U6M+xGH2qWBosd
+	 IdGx5trTNjCBDPMwgWlDwOaL/3apcP+Xl4Kaokg0WJHjYblMaIWVYJ5DFRhkVeBHGsbTZ
+	 hVJ3xvHHSs1DrBQxpdTJPqu/plmUOsJlU9OVqrPS0uRQlHUMilnoh7vey7LkpFgxPMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTeFu1i9;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AaS6Gb/b";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2597F60A3808
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:39:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2597F60A3808
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7493A60A3808
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:40:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7493A60A3808
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTeFu1i9
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so248850a12.1
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:39:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AaS6Gb/b
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so1015365e9.3
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:40:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796326782; x=1796931582; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796326827; x=1796931627; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ofANmqTDY7fN3FTwDSfz43ETIJnCHAoUSu0H+DcCmMo=;
-        b=NTeFu1i9dSXSDV5SbRtqfaiTgBjEqI+X9JRE6Eghq7bOyTrvad9mnGF1QzfaA+2p7s
-         LTf8JySniyrra3RYYEMiEkFqPt9/yeS8xNg4t7GfNoiha4tuUuXNOcROCnWpnNaNuOJd
-         2wox5ONl6U2vJnXb3b2mG3eR7DZrTiuY6jFimVHbpGklmS++MsBXCmXgD12ViYCSsNE9
-         flUnfRHK1F19Z2e25Ds/fEc+I73JZyRLlcM5GPHZ22tKUKlNFkT5jQ2qkBU2xgiZPUNF
-         9f57j51+oJ7XH3heKZWaVRJ5MN53mt262jJ2rZUdFkP3+uEKSVmplJbML451kaKb0b8C
-         JsFQ==
+        bh=N7/MgIuD9ald+E09K4Sy9Q6ZZRgBlC/4IhOtvQvQ2V0=;
+        b=AaS6Gb/b6YVr9+a0wHVIrNHumTfyjh/YeRsTULbyZaDZ0HLTIWM2jtWQQg+zzglcmC
+         PJlcJi6yyLZJ6d0kCiG6fEJIzcIqs+G2kKd5JXSQX7Egpih5jvlqJ9cjHOdESo3qg5ye
+         OpcGA5aAPAM8juLoFGWOKvzKN3YtZZyWvCMwFu0aFMVuUy2lqluNHszx3KJPsvR+l0CN
+         7FgjL0NfGZEvq5vRcBs6CDmHgwRfFhts1ZPxDS9tJy0AY9p6/B9nwS73n6VnZt4NA2Tg
+         bDvYcN0ir0ZNAKwEXyfIl/wp+VMHobVdh6m+wXrjnsCzGNZU+TlAILcxvo+w2Roii6S3
+         ES4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326782; x=1796931582;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ofANmqTDY7fN3FTwDSfz43ETIJnCHAoUSu0H+DcCmMo=;
-        b=hbqPGBVM1kjkqcJG5ZCsE7c0KMyskzX4NI9VhEhVmFko9nBa60+0aCwZxYdBmKxZ0z
-         t1DAFSM7osnVQgFzShV6F8v0FWNWNoD58OLOkEd8d2wtSLbDA48d6YBt6mneN6+Vd+0C
-         O0jEBecCRXEyviSc4J/UWKY2AdyLagebgsKNxBU53olY4FdAsOT1nj6uDJUBhfhc4kyr
-         nvMqPCfKXRwOPtuk0lKVV6kAYTkamJAcMKw6DX0Wvv4+gjNPnw5JZXrILeortKUZxbk6
-         5wxjeCTIwgvLvSzxaUmgAn8QaaLZF3ZuM3FJ5kPzDvQI417A9npazA6vDQvMR0F5EOVr
-         sItg==
-X-Forwarded-Encrypted: i=1; AL+hErGocmhI0+jPBonTVyW1BbYVG0Sjo/Ndynr2BnnMWuNTTttAagxyTNE6q26i35UZcGT6KugsCgWH63VkcHgSZJU/DUY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9z+BvQvRyVYJybNtWiiGy96kwbhYvj8kzlaM2KHW1piNC9eY7L
-	DC6DoTSIsRseh236KIMgs8Ibc8AFVSwGfUoqYJWTYMYnsFxRDk5/08jJ6C8lFvLET8Y=
-X-Gm-Gg: AZFdTZcIw0C2x/K5A5UnNdmY+aA88fN7pnJ0hvGZIvL1E4fFLiwhJK0mYDR/FDGLGv+
-	zSIBWGNYN9cv5BMHE0e4c4CYH2Y5f6TaWNC2lIxFZOxQ/szd7PWtEFEsc1VYZ/nZZiMK2Ht++2V
-	vBl32NtfbH9XUQvw5WO79FjUt+VCm0zsU1CQ6KcefMhjLo7J7I6gRWy8iJkm1RxIGXQkWAfsGQ3
-	adyy5OkS8qUfI4jRmT8ajqLFMmdanJfv/wfauw3ruIdPJ0/6YUFoDCC4X1ZYGi5TZ0TXRkFmo/j
-	bQG0LfglJg3eDsLYuBcQ8s42Lqnjt5xaZNVKpSwilkJu28WFlMrF+ZoAFi8Mf713V9o5/QGrmHR
-	MuTLejZ3w+Mh7+KXTPPQOYrWQrTrXqQcbNr1Aa2WBucsr4kztm8O9qHCzXSZCpRSw6XE7oy/Qvz
-	5MqaGhBthNh6+Ldq/UAe0FOZUkhah2kGMXKyZpm/7oMOCCYr+dg+jIIINYA6JMBSyhCi4i8laBG
-	lSzrW+Fdw6UyDn50FeEGwsLTEznL2cBAqlt0eGaEJW3TDN3GQfhnGoR4jD/PbBEK42dhaLx/haj
-	p4U+bzdIMeiJxy5Owp20h25i/O1AqWKDlWkKAO9KRBTz2acglrX9NAlqFvE6PTSeCxaIs5dvfJ9
-	008jMrSu6PPngF9yNeg==
-X-Received: by 2002:a05:600c:3b0e:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bbe1990930mr62134635e9.13.1796326384609;
-        Thu, 03 Dec 2026 11:33:04 -0800 (PST)
-Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe9ff9774sm1329085e9.0.2026.12.03.11.33.03
+        d=1e100.net; s=20260707; t=1796326827; x=1796931627;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N7/MgIuD9ald+E09K4Sy9Q6ZZRgBlC/4IhOtvQvQ2V0=;
+        b=ztF6ZHdnBxlcp2OxvVF16k4VclnlFVlTr/j+MPacpZpljQYFyt/Fjgb/Bzq2wtctzL
+         DRWQ3zzu++8l6lBHzom4hAa5BVHgYPtfXea/geQu5ZduvTwfLF2ajf8lMgV2MEz112UX
+         gRxgMzIYO/1TxxibAQ4FQ5a/Bu3zG8p2LLPQc+FLQ3T6isxaT4F3LXfS7vJUfK4qIq55
+         LrHreLRd5Sia0fhVGhT4LdS3L/DCuLXxgQ4g8kRhb2BfdV6eZA/KXizRgL1b/B3tmf9M
+         uXrR5OQbK00JJ6pvZ6yNAec0RNlOPbH+7dj5LFpZu+clx82E/Ejj79mqV3+MEUgMQDJT
+         fjrw==
+X-Forwarded-Encrypted: i=1; AL+hErHrYHlYfsJFb1tQzh3OMagUg62dzZwOcEVziB2gbICdaVQakThHnqyjVIYubLlYTBNyRuRt6I300nvvo7NY12Olg3M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uWmhMLOUdQKWkcC7EO30POw9falCo37+MTUT+yd5Hyuo9fd/R
+	ulgPbEWpSuINtcbDruzJWMe/Jk0kgSyIu277raMnwF3t/U9VDEKm2RB8
+X-Gm-Gg: AZFdTZf0a7FIhCEgx5FeLrR+9idFvwPjYr8jvd2pyte5pOzj4Po5H0wUnDbkH2vF9kH
+	gH3Iybjp37iSoZ6gST/vbOxevw1k7i1JvfKN+a53Ro6xU8+/mMFn4Wd0/NQewGcizHwptYvS2Db
+	pdkE7zbB/AjmnAw+4G0AJ6EUcxEevcIXWSChavvZhr/fb7Vvpfzwhk/w2VIl3UWxUUviXSkjYcw
+	Dz4vgi804uL9a06hm5GnFriWZmsQIa17ZPoPaMqW/0halPKg9o1dC1M20UOl5T69yK1rmQvGeMb
+	y0The8aSZy6pC6cdqkRsVWyP9eA1tz3WIFlrc3/YBJKXKu+67IAwCrNJGYbWX5omt7FQg0CQcwf
+	BgmZCAyhMTWJT1a+epLfrEyGlkE1tTR++39HyKofPsdjuJZa4xjSe0PL/gYY13HPdK++oAu1+hU
+	wrTlIGShfPEMH6GNn6+6CV+J2U/8PVixAztnKjRisFyrX0KJtnT5YATNqbu/oXRTfCiS9TyDXn0
+	QdOKqAuyur2MbjNNXuI0vUXbHRGjG6B9HBq0Mwp3++q3n9FF7pTBLTa3BJ1WgG1xBKVuw35Iq2I
+	dHEjclOoxv9hm1HInoQZW7wbV1yU0UKWnCgB
+X-Received: by 2002:a05:600d:6510:10b0:4a1:811c:8078 with SMTP id 5b1f17b1804b1-4bb8881de57mr636341915e9.26.1796326826841;
+        Thu, 03 Dec 2026 11:40:26 -0800 (PST)
+Received: from localhost ([2a02:1210:8229:bc00:bc39:4d85:7ac0:a6f7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm792255e9.2.2026.12.03.11.40.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:33:04 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: chenhuacai@kernel.org
-Cc: kernel@xen0n.name,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	guodongtai@kylinos.cn,
-	lianyangyang@kylinos.cn,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
+        Thu, 03 Dec 2026 11:40:26 -0800 (PST)
+From: =?UTF-8?q?Bj=C3=B6rn=20B=C3=A4rtschi?= <linuxsatellite@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Chaitanya Kulkarni <chaitanyak@nvidia.com>,
 	linux-trace-kernel@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] LoongArch: cleanup dead static ftrace files
-Date: Thu,  3 Dec 2026 19:33:02 +0000
-Message-ID: <20261203193302.2572186-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-kernel@vger.kernel.org,
+	syzbot+c54ded83396afee31eb1@syzkaller.appspotmail.com,
+	syzbot+8672dcb9d10011c0a160@syzkaller.appspotmail.com
+Subject: [PATCH] blktrace: propagate tracepoint registration errors instead of warning
+Date: Thu,  3 Dec 2026 20:40:13 +0100
+Message-ID: <20261203194013.1458370-1-linuxsatellite@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -105,231 +103,266 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux v6.17 removed static ftrace for architectures that support dynamic
-ftrace in commit 9b4d5d330fcd ("ftrace: Make DYNAMIC_FTRACE always enabled
-for architectures that support it"). Now, the DYNAMIC_FTRACE config option
-can not be disabled when FUNCTION_TRACER=y, which makes ftrace.c and
-mcount.S dead code.
+blk_register_tracepoints() registers 18 tracepoint probes and only does
+WARN_ON(ret) when a registration fails. The tracepoint core already warns
+about every failure other than -ENOMEM, so the WARN_ON() in blktrace can
+only trigger on an allocation failure, which is a legitimate runtime
+error rather than a kernel bug. syzbot hits it with fault injection:
 
-Let's remove these dead files, and their impossible Makefile branch.
+  WARNING: kernel/trace/blktrace.c:1330 at blk_register_tracepoints+0x33c/0x440
+  Call Trace:
+   get_probe_ref kernel/trace/blktrace.c:493 [inline]
+   blk_trace_setup_queue+0x269/0x300 kernel/trace/blktrace.c:1897
+   sysfs_blk_trace_attr_store+0x6e2/0xa20 kernel/trace/blktrace.c:2092
 
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Besides the warning, the failure is ignored: the setup reports success
+while some of the probes are missing, and when tracing is disabled again,
+blk_unregister_tracepoints() also tries to remove the probes that were
+never added, which triggers a second warning in the tracepoint core:
+
+  WARNING: kernel/tracepoint.c:369 at tracepoint_probe_unregister+0x85f/0xcd0
+
+Unwind the already registered probes when a registration fails and return
+the error. Make get_probe_ref() propagate it and drop the reference it
+took, and take the probe reference before the trace is published:
+in blk_trace_setup_prepare(), whose error path already frees the
+blk_trace, and in blk_trace_setup_queue(). The blktrace setup then fails
+with -ENOMEM instead of silently running with missing tracepoints.
+
+Tested in QEMU on a loop device with fault injection (fail-nth with
+failslab/fail_page_alloc ignore-gfp-wait=N) on the sysfs, BLKTRACESETUP
+and BLKTRACESETUP2 paths: before the change both warnings trigger and
+the setup succeeds with missing probes; after it, the setup fails with
+-ENOMEM, no warnings are printed, and the blk tracer still records
+events afterwards. With two loop devices, failed setups on the second
+one leave tracing on the first intact, and the probe reference count
+returns to zero afterwards. syzbot's own C reproducers (/dev/sg,
+BLKTRACESETUP2) were not run.
+
+Triage, reproduction, the patch and this changelog were done with an AI
+coding assistant (Claude Opus 5.5). I reviewed the change and re-ran the
+tests above.
+
+Fixes: 5f3ea37c7716 ("blktrace: port to tracepoints")
+Reported-by: syzbot+c54ded83396afee31eb1@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=c54ded83396afee31eb1
+Reported-by: syzbot+8672dcb9d10011c0a160@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8672dcb9d10011c0a160
+Signed-off-by: Björn Bärtschi <linuxsatellite@gmail.com>
 ---
- arch/loongarch/kernel/Makefile |   9 +--
- arch/loongarch/kernel/ftrace.c |  73 ------------------------
- arch/loongarch/kernel/mcount.S | 101 ---------------------------------
- 3 files changed, 2 insertions(+), 181 deletions(-)
- delete mode 100644 arch/loongarch/kernel/ftrace.c
- delete mode 100644 arch/loongarch/kernel/mcount.S
+A similar change was proposed in 2023 [1] and stalled on the concern that
+it adds a lot of code. Since then it turned out that ignoring the error
+is not only a spurious warning: the setup succeeds with probes missing,
+and disabling the trace afterwards trips a second warning in the
+tracepoint core. The unwind follows tracing_sched_register() in
+kernel/trace/trace_sched_switch.c; taking the probe reference in
+blk_trace_setup_prepare() keeps the three ioctl callers unchanged.
 
-diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makefile
-index 6260c15adaba..afc2c3dc0f1e 100644
---- a/arch/loongarch/kernel/Makefile
-+++ b/arch/loongarch/kernel/Makefile
-@@ -27,13 +27,8 @@ CFLAGS_traps.o		+= $(call cc-disable-warning, override-init)
- CFLAGS_perf_event.o	+= $(call cc-disable-warning, override-init)
+This touches a context line next to Johannes' ioprio series [2]
+(bt->flags in blk_trace_setup_finalize()); trivial to rebase either way.
+
+[1] https://lore.kernel.org/all/20230328094605.480557-1-zhengyejian1@huawei.com/
+[2] https://lore.kernel.org/all/20261203092748.1960101-1-johannes.thumshirn@wdc.com/
+
+ kernel/trace/blktrace.c | 119 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 94 insertions(+), 25 deletions(-)
+
+diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
+index 8cd2520b4c99..76af7fd67074 100644
+--- a/kernel/trace/blktrace.c
++++ b/kernel/trace/blktrace.c
+@@ -60,7 +60,7 @@ static struct tracer_flags blk_tracer_flags = {
+ static DEFINE_MUTEX(blk_probe_mutex);
+ static int blk_probes_ref;
  
- ifdef CONFIG_FUNCTION_TRACER
--  ifndef CONFIG_DYNAMIC_FTRACE
--    obj-y += mcount.o ftrace.o
--    CFLAGS_REMOVE_ftrace.o = $(CC_FLAGS_FTRACE)
--  else
--    obj-y += mcount_dyn.o ftrace_dyn.o
--    CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
--  endif
-+  obj-y += mcount_dyn.o ftrace_dyn.o
-+  CFLAGS_REMOVE_ftrace_dyn.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_inst.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_time.o = $(CC_FLAGS_FTRACE)
-   CFLAGS_REMOVE_perf_event.o = $(CC_FLAGS_FTRACE)
-diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrace.c
-deleted file mode 100644
-index 8c3ec1bc7aad..000000000000
---- a/arch/loongarch/kernel/ftrace.c
-+++ /dev/null
-@@ -1,73 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- * Copyright (C) 2022 Loongson Technology Corporation Limited
-- */
--
--#include <linux/init.h>
--#include <linux/ftrace.h>
--#include <linux/syscalls.h>
--#include <linux/uaccess.h>
--
--#include <asm/asm.h>
--#include <asm/asm-offsets.h>
--#include <asm/cacheflush.h>
--#include <asm/inst.h>
--#include <asm/loongarch.h>
--#include <asm/syscall.h>
--
--#include <asm-generic/sections.h>
--
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--
--/*
-- * As `call _mcount` follows LoongArch psABI, ra-saved operation and
-- * stack operation can be found before this insn.
-- */
--
--static int ftrace_get_parent_ra_addr(unsigned long insn_addr, int *ra_off)
--{
--	int limit = 32;
--	union loongarch_instruction *insn;
--
--	insn = (union loongarch_instruction *)insn_addr;
--
--	do {
--		insn--;
--		limit--;
--
--		if (is_ra_save_ins(insn))
--			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
--
--	} while (!is_stack_alloc_ins(insn) && limit);
--
--	if (!limit)
--		return -EINVAL;
--
--	return 0;
--}
--
--void prepare_ftrace_return(unsigned long self_addr,
--		unsigned long callsite_sp, unsigned long old)
--{
--	int ra_off;
--	unsigned long return_hooker = (unsigned long)&return_to_handler;
--
--	if (unlikely(ftrace_graph_is_dead()))
--		return;
--
--	if (unlikely(atomic_read(&current->tracing_graph_pause)))
--		return;
--
--	if (ftrace_get_parent_ra_addr(self_addr, &ra_off))
--		goto out;
--
--	if (!function_graph_enter(old, self_addr, 0, NULL))
--		*(unsigned long *)(callsite_sp + ra_off) = return_hooker;
--
--	return;
--
--out:
--	ftrace_graph_stop();
--	WARN_ON(1);
--}
--#endif	/* CONFIG_FUNCTION_GRAPH_TRACER */
-diff --git a/arch/loongarch/kernel/mcount.S b/arch/loongarch/kernel/mcount.S
-deleted file mode 100644
-index b6850503e061..000000000000
---- a/arch/loongarch/kernel/mcount.S
-+++ /dev/null
-@@ -1,101 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * LoongArch specific _mcount support
-- *
-- * Copyright (C) 2022 Loongson Technology Corporation Limited
-- */
--
--#include <linux/export.h>
--#include <asm/ftrace.h>
--#include <asm/regdef.h>
--#include <asm/stackframe.h>
--
--	.text
--
--#define MCOUNT_S0_OFFSET	(0)
--#define MCOUNT_RA_OFFSET	(SZREG)
--#define MCOUNT_STACK_SIZE	(2 * SZREG)
--
--	.macro MCOUNT_SAVE_REGS
--	PTR_ADDI	sp, sp, -MCOUNT_STACK_SIZE
--	PTR_S		s0, sp, MCOUNT_S0_OFFSET
--	PTR_S		ra, sp, MCOUNT_RA_OFFSET
--	move		s0, a0
--	.endm
--
--	.macro MCOUNT_RESTORE_REGS
--	move		a0, s0
--	PTR_L		ra, sp, MCOUNT_RA_OFFSET
--	PTR_L		s0, sp, MCOUNT_S0_OFFSET
--	PTR_ADDI	sp, sp, MCOUNT_STACK_SIZE
--	.endm
--
--SYM_FUNC_START(_mcount)
--	la.pcrel	t1, ftrace_stub
--	la.pcrel	t2, ftrace_trace_function	/* Prepare t2 for (1) */
--	PTR_L		t2, t2, 0
--	beq		t1, t2, fgraph_trace
--
--	MCOUNT_SAVE_REGS
--
--	move		a0, ra				/* arg0: self return address */
--	move		a1, s0				/* arg1: parent's return address */
--	jirl		ra, t2, 0			/* (1) call *ftrace_trace_function */
--
--	MCOUNT_RESTORE_REGS
--
--fgraph_trace:
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--	la.pcrel	t1, ftrace_stub
--	la.pcrel	t3, ftrace_graph_return
--	PTR_L		t3, t3, 0
--	bne		t1, t3, ftrace_graph_caller
--	la.pcrel	t1, ftrace_graph_entry_stub
--	la.pcrel	t3, ftrace_graph_entry
--	PTR_L		t3, t3, 0
--	bne		t1, t3, ftrace_graph_caller
--#endif
--
--SYM_INNER_LABEL(ftrace_stub, SYM_L_GLOBAL)
--	jr		ra
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--SYM_INNER_LABEL(ftrace_graph_func, SYM_L_GLOBAL)
--	bl		ftrace_stub
--#endif
--SYM_FUNC_END(_mcount)
--EXPORT_SYMBOL(_mcount)
--
--#ifdef CONFIG_FUNCTION_GRAPH_TRACER
--SYM_FUNC_START(ftrace_graph_caller)
--	MCOUNT_SAVE_REGS
--
--	PTR_ADDI	a0, ra, -4			/* arg0: Callsite self return addr */
--	PTR_ADDI	a1, sp, MCOUNT_STACK_SIZE	/* arg1: Callsite sp */
--	move		a2, s0				/* arg2: Callsite parent ra */
--	bl		prepare_ftrace_return
--
--	MCOUNT_RESTORE_REGS
--	jr		ra
--SYM_FUNC_END(ftrace_graph_caller)
--
--SYM_FUNC_START(return_to_handler)
--	/* Save return value regs */
--	PTR_ADDI	sp, sp, -PT_SIZE
--	PTR_S		a0, sp, PT_R4
--	PTR_S		a1, sp, PT_R5
--	PTR_S		zero, sp, PT_R22
--
--	move		a0, sp
--	bl		ftrace_return_to_handler
--
--	/* Restore the real parent address: a0 -> ra */
--	move		ra, a0
--
--	/* Restore return value regs */
--	PTR_L		a0, sp, PT_R4
--	PTR_L		a1, sp, PT_R5
--	PTR_ADDI	sp, sp, PT_SIZE
--
--	jr		ra
--SYM_FUNC_END(return_to_handler)
--#endif /* CONFIG_FUNCTION_GRAPH_TRACER */
+-static void blk_register_tracepoints(void);
++static int blk_register_tracepoints(void);
+ static void blk_unregister_tracepoints(void);
+ 
+ static void record_blktrace_event(struct blk_io_trace *t, pid_t pid, int cpu,
+@@ -485,12 +485,18 @@ static void blk_trace_free(struct request_queue *q, struct blk_trace *bt)
+ 	kfree(bt);
+ }
+ 
+-static void get_probe_ref(void)
++static int get_probe_ref(void)
+ {
++	int ret = 0;
++
+ 	mutex_lock(&blk_probe_mutex);
+-	if (++blk_probes_ref == 1)
+-		blk_register_tracepoints();
++	if (++blk_probes_ref == 1) {
++		ret = blk_register_tracepoints();
++		if (ret)
++			blk_probes_ref--;
++	}
+ 	mutex_unlock(&blk_probe_mutex);
++	return ret;
+ }
+ 
+ static void put_probe_ref(void)
+@@ -719,6 +725,10 @@ static struct blk_trace *blk_trace_setup_prepare(struct request_queue *q,
+ 
+ 	blk_trace_setup_lba(bt, bdev);
+ 
++	ret = get_probe_ref();
++	if (ret)
++		goto err;
++
+ 	return bt;
+ 
+ err:
+@@ -756,7 +766,6 @@ static void blk_trace_setup_finalize(struct request_queue *q,
+ 	bt->trace_state = Blktrace_setup;
+ 
+ 	rcu_assign_pointer(q->blk_trace, bt);
+-	get_probe_ref();
+ }
+ 
+ int blk_trace_setup(struct request_queue *q, char *name, dev_t dev,
+@@ -1324,49 +1333,106 @@ void blk_add_driver_data(struct request *rq, void *data, size_t len)
+ }
+ EXPORT_SYMBOL_GPL(blk_add_driver_data);
+ 
+-static void blk_register_tracepoints(void)
++static int blk_register_tracepoints(void)
+ {
+ 	int ret;
+ 
+ 	ret = register_trace_block_rq_insert(blk_add_trace_rq_insert, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		return ret;
+ 	ret = register_trace_block_rq_issue(blk_add_trace_rq_issue, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_rq_insert;
+ 	ret = register_trace_block_rq_merge(blk_add_trace_rq_merge, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_rq_issue;
+ 	ret = register_trace_block_rq_requeue(blk_add_trace_rq_requeue, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_rq_merge;
+ 	ret = register_trace_block_rq_complete(blk_add_trace_rq_complete, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_rq_requeue;
+ 	ret = register_trace_block_bio_complete(blk_add_trace_bio_complete, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_rq_complete;
+ 	ret = register_trace_block_bio_backmerge(blk_add_trace_bio_backmerge, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_bio_complete;
+ 	ret = register_trace_block_bio_frontmerge(blk_add_trace_bio_frontmerge, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_bio_backmerge;
+ 	ret = register_trace_block_bio_queue(blk_add_trace_bio_queue, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_bio_frontmerge;
+ 	ret = register_trace_block_getrq(blk_add_trace_getrq, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_bio_queue;
+ 	ret = register_trace_blk_zone_append_update_request_bio(
+ 		blk_add_trace_zone_update_request, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_getrq;
+ 	ret = register_trace_disk_zone_wplug_add_bio(blk_add_trace_zone_plug,
+ 						     NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_blk_zone_append_update_request_bio;
+ 	ret = register_trace_blk_zone_wplug_bio(blk_add_trace_zone_unplug,
+ 						NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_disk_zone_wplug_add_bio;
+ 	ret = register_trace_block_plug(blk_add_trace_plug, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_blk_zone_wplug_bio;
+ 	ret = register_trace_block_unplug(blk_add_trace_unplug, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_plug;
+ 	ret = register_trace_block_split(blk_add_trace_split, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_unplug;
+ 	ret = register_trace_block_bio_remap(blk_add_trace_bio_remap, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_split;
+ 	ret = register_trace_block_rq_remap(blk_add_trace_rq_remap, NULL);
+-	WARN_ON(ret);
++	if (ret)
++		goto unreg_block_bio_remap;
++	return 0;
++
++unreg_block_bio_remap:
++	unregister_trace_block_bio_remap(blk_add_trace_bio_remap, NULL);
++unreg_block_split:
++	unregister_trace_block_split(blk_add_trace_split, NULL);
++unreg_block_unplug:
++	unregister_trace_block_unplug(blk_add_trace_unplug, NULL);
++unreg_block_plug:
++	unregister_trace_block_plug(blk_add_trace_plug, NULL);
++unreg_blk_zone_wplug_bio:
++	unregister_trace_blk_zone_wplug_bio(blk_add_trace_zone_unplug, NULL);
++unreg_disk_zone_wplug_add_bio:
++	unregister_trace_disk_zone_wplug_add_bio(blk_add_trace_zone_plug, NULL);
++unreg_blk_zone_append_update_request_bio:
++	unregister_trace_blk_zone_append_update_request_bio(
++		blk_add_trace_zone_update_request, NULL);
++unreg_block_getrq:
++	unregister_trace_block_getrq(blk_add_trace_getrq, NULL);
++unreg_block_bio_queue:
++	unregister_trace_block_bio_queue(blk_add_trace_bio_queue, NULL);
++unreg_block_bio_frontmerge:
++	unregister_trace_block_bio_frontmerge(blk_add_trace_bio_frontmerge, NULL);
++unreg_block_bio_backmerge:
++	unregister_trace_block_bio_backmerge(blk_add_trace_bio_backmerge, NULL);
++unreg_block_bio_complete:
++	unregister_trace_block_bio_complete(blk_add_trace_bio_complete, NULL);
++unreg_block_rq_complete:
++	unregister_trace_block_rq_complete(blk_add_trace_rq_complete, NULL);
++unreg_block_rq_requeue:
++	unregister_trace_block_rq_requeue(blk_add_trace_rq_requeue, NULL);
++unreg_block_rq_merge:
++	unregister_trace_block_rq_merge(blk_add_trace_rq_merge, NULL);
++unreg_block_rq_issue:
++	unregister_trace_block_rq_issue(blk_add_trace_rq_issue, NULL);
++unreg_block_rq_insert:
++	unregister_trace_block_rq_insert(blk_add_trace_rq_insert, NULL);
++	tracepoint_synchronize_unregister();
++	return ret;
+ }
+ 
+ static void blk_unregister_tracepoints(void)
+@@ -1916,8 +1982,11 @@ static int blk_trace_setup_queue(struct request_queue *q,
+ 
+ 	blk_trace_setup_lba(bt, bdev);
+ 
++	ret = get_probe_ref();
++	if (ret)
++		goto free_bt;
++
+ 	rcu_assign_pointer(q->blk_trace, bt);
+-	get_probe_ref();
+ 	return 0;
+ 
+ free_bt:
 -- 
-2.56.1
+2.43.0
 
