@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325617;
-	b=ogVyqAOqDAvoylrP01zWcdyr9AQXCm3yKT/Qe6uzCINHRmnmPrzGlQ4nOUQWdMvZ62++
-	 9P/3kdM6u+2UEpSvFDMyqsH0UdIFFNixTOIRtTAj72qiFxwCfffmAW+y4UAyho2qhG9yn
-	 I9EOQ4MF7IuX63pPvMG2TWBV//PXgbV/n6RwM69R7Dtrm2arEiMTFGRj1+GsTK8jEkBf/
-	 tVVhuz20UjhNbYvD0XoW8IWzEWNX7aX44nehuPWrbWr8L4qhiXKGkS0HzM4dJOz73DCUA
-	 PTS3CAOp3kP4C6TU0jF6Qq/PwF8PLfG0rLpWHEGKMlAHiJe5v27K0ubZdLFSQFoK64Q==
+	t=1796325842;
+	b=okVqbI7EQLmXgwY5tDO5icuoYS8VKj0di359/TBZA/nC4nqq8YARNR1hfCs9DrHgC5rM
+	 RscIIQgnarBXbYovh/pl25lJB7cvjcQNRZCcYSwIBDJkx7xfXsUgUZWVdWR/UMXjC2/Tu
+	 cfLTj0GLYFYaY0F3qy53cxkPsOR8eiwUBv5k+oiGvo6gbQ7K6KLdm94WZKhiATDVtZdUr
+	 aXCxIgYJ0UsvwffUpLNxlyGl9mAYbCl8kMvqyAahJRx4GGZCei1qUZbb1QZ3OtgrjrqTZ
+	 azfXccKhzWSDxmA34seF3l10hvfX9+QnJzECKKcWSe72h5YOLyqfrDM9rkjwI61tdxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325842;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sWw3QCwotAONRDBIjXe4fNweIPXSU6IJJet8Yk6r5ls=;
-	b=csrhuqV/2uNW7wXpRe+pEq37hwGkSJAmdf94LpqxKGWW+um7cvS2ofTX48V7iyTaIluC
-	 Kc6WhKBFgfDsXGwvPS209qWUTYdht+Yta91DoQ3sm1jwoptWtx0uSgRfnmm1HPXHwYmpo
-	 gnd1L1rU8hbsWC0hAuh5bSh8uhigc5BhQmFJ8qS5QuKgTskD/YjAlYJcbJbTnnnJTGI6G
-	 tXqM4QSJloZFCKwmr/VPOZ6jpTp9iyaELOpEaVTljG6DOZd6sV/Y2A8B6Nty5Osuk/abS
-	 /LjjqqoqdokAMyiC2Zn5x0IriJ8FWxbYGxr2mWdZMBHl2Mf2c2NIVFQipqJZgC3L3zA==
+	bh=L7SLdvlLzMtUSNyDHxpZYVgH9H+dWu0kZ/E3GNfEyKg=;
+	b=ZJTi7+dACnhrKKRO0s6YSqI8JzUIYBJ9ZK7JEaNQ+k120Bs8GRv33w0E8zzM7Pgku6HA
+	 AkMzE0d8gWN8JaUa8zbKgb35SWywnkDW9LnBuQbVQowQW8IhI6QQlYnjsV3JAVCytWg/x
+	 1+ww+hfNxJ4xzwzrA3nDGCg3CS22OEtG9QCsgU2T0k3cs1b6Gz0U/NjNSRQrgqR6cYsrC
+	 znoKsWNAnZHaO4B/sHJJ48spA8LtiWAXkNq4u8Nkjxz8T/y6rk+O6qrxo54dNb2nSYShx
+	 1YfyZxvclATlIgxQ8jyiUmti5rEztp8V254/8xUFRHKZTIK28JfamfS1LzREJbmFdxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNHH8eAt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MsHPV/5e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45199606A6A9
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:20:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4789B606A686
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNHH8eAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19751F000C2;
-	Thu,  3 Dec 2026 19:20:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsHPV/5e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C72101F000C2;
+	Thu,  3 Dec 2026 19:24:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325617;
-	bh=sWw3QCwotAONRDBIjXe4fNweIPXSU6IJJet8Yk6r5ls=;
+	s=k20260515; t=1796325841;
+	bh=L7SLdvlLzMtUSNyDHxpZYVgH9H+dWu0kZ/E3GNfEyKg=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=CNHH8eAtE4mJiwL5mFMTb1bVVXVfw855bomfel4EQWIY0XnhYy07o60sb0NNFnHmr
-	 dJhaKiPDlqKdKDUxVzGCJwA3S+gWuLbjzCafHxqYEuZcQxGgINnj/XG/UGDDbJbo7M
-	 SGaAftGQJHAbd8YS96193g/+iZDF7AZv3HjRMqnWBRJZ/xgweTbBaIYLUC+TL1D5eC
-	 QTT4uSIaupdDWWIlWBNRwWDQ3XJhX6JvsSqUfqzu7STWDFqvyI45QtXHloEtTW45P4
-	 BnAcVCBaZD0TAQkqnQOaT8tV9Yns/AG6YZWfN9KmGjaz6UTzzwYeN42CHxaXi59p8E
-	 0M6noYXNXEJcg==
-Message-ID: <sashiko-outbox-248484@kernel.org>
+	b=MsHPV/5eCmoKrxLsWcQfeOMFUXO7sF2WF7HVDX1xRUOvby3SSu0we8G146Q28TaUW
+	 u98QEHikoXib50h0pfN3FpDGnMPrYukDBfQtna6pfxlGVIErv2JcZAGllbyh2+TTki
+	 BLZbUg0nR+173q4g8YoTLi+BuXH8B+GSTfS93mGw7Mtij1ijdt5qNrr6CXoxTALbAm
+	 tKlfvuyXGf0hZBLJu5luNrpqpDufilc2JHhOkpMWZFteDWrxUoZAgfwfHCK/k2x+Ov
+	 8zD1yUXC3iGEJaQuWVdtyrsCqaLFmdPVV7Jv4dyCjs09sSO/YoDjUDmD1FZMpFnmLi
+	 XFPr731o1xKcw==
+Message-ID: <sashiko-outbox-248494@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 01/19] tracing/remotes: Gate tracefs files opening
- on trace remote registration
+Subject: Re: [PATCH v10 02/19] tracing/remotes: Release tracefs,eventfs on
+ registration failure
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203190007.2431041-2-vdonnefort@google.com>
+In-Reply-To: <20261203190007.2431041-3-vdonnefort@google.com>
 References: <20261203190007.2431041-1-vdonnefort@google.com>
- <20261203190007.2431041-2-vdonnefort@google.com>
+ <20261203190007.2431041-3-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:20:16 +0000
+Date: Thu, 03 Dec 2026 19:24:01 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,82 +62,30 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tracing/remotes: tracing_get_cpu() called before
-  trace_remote_tracefs_open()
+- [Low] tracing/remotes: missing Fixes trailers for
+  trace_remote_register() leaks
 --
 
-commit 8ead848c067f282b9a0361b5444e3d70cd4be5f4
+commit ec7aa1b83ec0316a5a0746c15a8cf3428cf168b9
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-tracing/remotes: Gate tracefs files opening on trace remote registration
+> tracing/remotes: Release tracefs,eventfs on registration failure
+>
+> In trace_remote_register(), if registration of events or the init
+> callback fails, the created tracefs and eventfs directories are leaked.
+>
+> Release the entire eventfs and tracefs hierarchy on trace_remote
+> registration failure.
+>
+> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 
-This commit tracks registered trace remotes in a global list protected
-by trace_remotes_lock and gates tracefs file opens on the remote being
-present in that list.
+[Severity: Low]
+This fixes resource leaks on the trace_remote_register() and
+trace_remote_init_eventfs() error paths.  Should this include:
 
-> diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-> index 2d5bc423efca5..e8cbbd01964df 100644
-> --- a/kernel/trace/trace_remote.c
-> +++ b/kernel/trace/trace_remote.c
-
-[ ... ]
-
-> @@ -593,6 +651,11 @@ static int trace_pipe_open(struct inode *inode, stru=
-ct file *filp)
->  	struct trace_remote *remote =3D inode->i_private;
->  	struct trace_remote_iterator *iter;
->  	int cpu =3D tracing_get_cpu(inode);
-> +	int ret;
-> +
-> +	ret =3D trace_remote_tracefs_open(inode, filp);
-> +	if (ret)
-> +		return ret;
-> =20
->  	guard(mutex)(&remote->lock);
-
-[ ... ]
-
-> @@ -734,22 +797,26 @@ static int trace_open(struct inode *inode, struct f=
-ile *filp)
->  	int cpu =3D tracing_get_cpu(inode);
->  	int ret;
-> =20
-> +	ret =3D trace_remote_tracefs_open(inode, filp);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can tracing_get_cpu() read an uninitialized inode->i_cdev in
-trace_pipe_open() and trace_open()?
-
-trace_create_cpu_file() publishes the tracefs dentry via
-trace_create_file() before writing d_inode(ret)->i_cdev.  As noted on
-tracing_get_cpu() in kernel/trace/trace.h, callers should only read
-i_cdev after the registration lock ensures it is initialized.
-
-CPU0                                CPU1
-trace_remote_register()
-  trace_create_cpu_file()
-    trace_create_file()
-                                    trace_pipe_open()
-                                      tracing_get_cpu(inode)
-                                        <-- reads NULL i_cdev
-    d_inode(ret)->i_cdev =3D cpu + 1
-  lock(&trace_remotes_lock)
-  list_add(&remote->node, ...)
-  unlock(&trace_remotes_lock)
-                                      trace_remote_tracefs_open()
-                                        lock(&trace_remotes_lock)
-                                        ... returns 0
-
-When tracing_get_cpu() observes a NULL i_cdev, it returns
-RING_BUFFER_ALL_CPUS.  A concurrent open of per_cpu/cpuN/trace or
-trace_pipe during trace_remote_register() can then silently create an
-all-CPU iterator and read or consume events from every CPU.
-
-Moving the tracing_get_cpu(inode) call after trace_remote_tracefs_open()
-succeeds ensures trace_remotes_lock orders the read after i_cdev is set.
+  Fixes: 072529158e60 ("tracing: Add events to trace remotes")
+  Fixes: bf2ba0f8ca1a ("tracing: Add init callback to trace remotes")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
-041-1-vdonnefort@google.com?part=3D1
+041-1-vdonnefort@google.com?part=3D2
