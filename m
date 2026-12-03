@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316924;
-	b=P+LMvpuLtDfV5P8Q5DIbbnmc3Gy0FvqsNNvOz4os6t8WTi5Tc09eX2RSSAWgC7/uC76e
-	 vYIF0qzFlEuANC1rnNQkgMwJgwSwhP91TOVks4rzaApPb8j11+kCUbUd6xtyxKyDd96Nb
-	 qZvzghgs0mV9rvB3nOdAzqewgkYeCFZmSBsDZZ8Wi1yBYM1VEAfpGmzZFEUlEwj0fDvch
-	 k8FhjJUoNb+3xMH+eGg0gZNiuBVT+JaFLPNAgDpfCDihS566U0BuoDtV1k/ruKlAWT6yq
-	 kpryMBICmppUGG2ZgFtblCzOBy3Emvk71a/g+AkejXsPmW/QqSw5cXfSC+EgC8wtMtA==
+	t=1796316967;
+	b=LFXo8jVhoVLeNS0BLdAgppJBVAL5oGiQppXAXuVhaXvy8YSLyLRuTHiQ3rU02CyacC2h
+	 KMCKW78XqWGd4FAU27m3arQkgbgyJUHtMXq0JcsTnZPMh4MjD99M60KDyhTCNmAr0lrP3
+	 eadrUB21xTQNsoJ6ZshSqR3ETrlv72+/7w8R0acuuBUciuwhRBHP17yunFTRNyHOyYU/l
+	 ablIG7nlca9eJlWJSFihylGo1o+uByB56IBVd9AEnJ9RYEcGmoocxZlaXhNDTV0Pk81Ei
+	 4s9FGu0faYdkAt6+0yUVKVM0UOcKovzb228gmQv4qrvNx4aLouhOuTev3ECbwKy4kbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316967;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3lOsIL7u5+LF49x63+CWTp9UakBoN+Mr+rj61Pcb51k=;
-	b=pueKH3XEcVkDVDl56TeLOLMfyimep3GkUNHS1J17a04PU3zrjBZCLW9BEMyxaWzpOZ85
-	 fa7rMval9hRTDp+LrQhUiClTUkmObP+nv0Kwh6x78RrN1XXEYroYuxMWRtTGWNaYAW3oX
-	 4h4maqUd00wlR3jbm8lmlTlGKeFns40s/aB4anG4YP8ZsS4v8KJ0cfPTHPdBt2bAsOghv
-	 ZKxBtNgrQbC/Di5Lp55QY7iGWw5hPQJIvmDQDx/pQK1MVfrJCvcznoSyKumHdP8/7RDLy
-	 3TBm6PGAZe+6BTMpMbBWvktk6QSuLkGI3EtwxinUqn48zko91N6ItU0CLRVXvPOZ9FQ==
+	bh=9UwCWCZVCFBz4j2PdfuUbBH8jEgYc9a4SLjNYICaCsY=;
+	b=34HvJZkekR8zlyXbmH6UvjQaXmUBiOwIu2+Im94xD8RDOL6Zvm5oir0i/y3dl4RB1W7K
+	 DqW4V0luuCaQl4s9Uma4zr+bQU3yiYDcXDqZTIooU03QGt7OTcywlWz0YlZDE7rCtw4aS
+	 OrDCzp7N8bx0qZhQSAMnYdpCXUv/XAW8gVGGUje7rSb35QVrHXoKTGt+CQDeGSqNeRoBf
+	 aembXZ8ZYVqm8LgVljuqyn48mJhwE8kdD1RQv2Bu7DE5V2nWzmvtl/Z0u9tKTE6bJWieS
+	 fA1IbEOLbNxjc4L1Lzt8cCmfdtRp47MlZd5qyH6T1DHGRNGifkAUGKCf4Qq3ubJ4UGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hEPlsYMb;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZWjbbfSR;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Xa1Pdfql;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=hihYw0ta;
 	arc=none smtp.remote-ip=125.209.209.51
 Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E47F606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E47F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ADC606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:56:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15ADC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=hEPlsYMb;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZWjbbfSR
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Xa1Pdfql;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=hihYw0ta
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316921;
-	bh=sQlCYb935UZeY8kpATJMK7XNj+0pomSstHCza6AcYQw=;
+	s=s20171120; t=1796316964;
+	bh=o57xv250x4ierP7qOZYJre7zyd/Jpj+vw+trpRpJ7xA=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=hEPlsYMborROAry1XNVzPJEcbkwzmjPlD0yMch8eUx0k4vMSIU1pOmH+CsdR+YgbK
-	 NBiuhYdErJmXk8Ep6co+FiLbgDPxw0ftb1P9P9V6eT8dGMsy9LDeJe3CfalnKrlPFL
-	 U4xsTLw/TDmCwjgllPoosmbLXmrb40ZCPic3Jha8ssxD/RmHzhlCFC+mmlEMfWK2oJ
-	 AXUKtzNMP/flyybobSyM42eaVxhsOuFvPUu830btg9qpSD4dDrWWKWEXt/jl4px2Rb
-	 WJ7EZuVHSAz4Yf0xdBhslhQWqkFznpvO+izOVgWG8cUJI3sQpleQITt4kSEf7tHVca
-	 oDocgJXsvCKAQ==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id PMv68a3bQjKTeJQEGnUbxQ
+	b=Xa1PdfqlVdauFKvzCJbSI+9N/QJoIeuX45nEBbC5ErgFK2C6VVEuOt3vzNuM2EnZF
+	 S07VeHmFw1btOzMyQGhCLPY6N2s3Vdrd+oWnrGZC///5nQvLOhp3XA5XI0UZFhQ/M7
+	 Fte3STGmvQILcHqQ8Cps6zSkAzQfocf8GDHWoGBuf7qQma+R9p+kDY/ZEWlDaErCXX
+	 94JQztvCb9yN2oSfPqGPkaWKqhakyjlTs5yw0dLFUBLJVd1vSUkZjLk/KVb8ssJnPQ
+	 oA+CvQQl/wTp9lY/S+J8YV3liATzFH1Qz1H9T36v0qKXlNk6MoEMnHJKwtAum0/IfC
+	 3ULQWf9EC1LTQ==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id TlilPezrQiaBj1lTBpyWeQ
   for <linux-trace-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:55:21 -0000
+  Thu, 03 Dec 2026 16:56:04 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316921; bh=sQlCYb935UZeY8kpATJMK7XNj+0pomSstHCza6AcYQw=;
+	t=1796316964; bh=o57xv250x4ierP7qOZYJre7zyd/Jpj+vw+trpRpJ7xA=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=ZWjbbfSRuKCcEAV5FZyH2+tsO6Ev1enC95hCIqFQ1ZHlXoEQ2Fk+4+mEW8k+tFCsj
-	 YiSMR7rsJipgtLPcmxLZDGeF2atS9z4IwwfJ/si493hwmnYiSWwsWYJ4KROQ0AQUhO
-	 ViRmq0YpH/JNR0fZ6keSUtOtN9OTYQJrnhYl83adNmMU5HbtvpAMC7WvHzL1QgGwp/
-	 tfxkiuUPvobDykOtrzKOt/9B6/OJKvOsrDL75LCvj904jGZKbl7EWxWZ6PVpcHaqNF
-	 7s62sP0UaasctP2Z0PpnArL58G+IyNh66fz0TND9Ry0e2FhHM05X9pJFrjw1kiWK0R
-	 lfLcf+EPMXEBw==
-X-Session-ID: o7B8QjtNRtqzdptBZ6aztg
+	b=hihYw0taYqYDOjR+TiDbXEl9P26jq23shFo875t4S1s6grh+18ZTxpHvMJpCPipUB
+	 XnUwvnYYKetnUxMD5OAcV9qImpyDz/HL8ju7F/lQUW6CYE1fB89MMvdFpuMxShBq/v
+	 9RqHNsmM2P5eAWrMxEzOP0L3JscuGtdvV1v86UdqK4ULN5bmUSyJ7OFWHtCccMHseA
+	 YwydJsRJEgMi+Odn+V48mukHqta4wtB3wVJefo7IPZror927Bq6eTft3Q0o/aLvxj/
+	 +PGq/mkm7064OblpaIHbo0McjhygEqkdNOrlhNPABpFK1UrBZl0hRrnI9TNJBVWXKb
+	 R+eHWAjTPXRiA==
+X-Session-ID: 5wlsOEcUReWCrcnmOjg0gA
 X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IZK/KoMlFqJZ+HmwKoEd+6E=
+X-Works-Smtp-Source: Iqn/KoMlFqJZ+HmqFoEd+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id o7B8QjtNRtqzdptBZ6aztg
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 5wlsOEcUReWCrcnmOjg0gA
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:55:21 -0000
+  Thu, 03 Dec 2026 16:56:03 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Steven Rostedt <rostedt@goodmis.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Masami Hiramatsu <mhiramat@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] tracing: scope named triggers to a trace instance
-Date: Fri,  4 Dec 2026 01:55:20 +0900
-Message-ID: <179620737571.2194197.4278377734144085291@skku.edu>
+Subject: [PATCH] tracing: compare named histogram expressions recursively
+Date: Fri,  4 Dec 2026 01:56:03 +0900
+Message-ID: <179620737571.2194197.15463715908322121429@skku.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -91,13 +91,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Named histogram triggers are tracked on a single global list, so two trace
-instances can attach to the same named trigger data. Removing the owner
-instance then frees trace event state that the other instance still
-references.
+Named histogram matching checks only the outer hist_field properties.
+Different expressions with compatible wrapper fields can therefore share
+the first trigger expression tree, which can read beyond records of the
+second event.
 
-Include the trace array in named-trigger lookup and pause operations so
-sharing remains local to one instance.
+Compare the complete operand trees before sharing named histogram data.
 
 Fixes: 5463bfda327b ("tracing: Add support for named hist triggers")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
@@ -105,151 +104,124 @@ Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 The issue was found by an LLM-guided test generator that we are
 developing as a research prototype.
 
-The reproducer creates two trace instances, installs histograms with the
-same name in both, removes the instance that owns the shared histogram,
-and then removes the alias instance. Access to tracefs requires root in
+The reproducer creates a large synthetic event, installs an x+1 named
+histogram on it, and attaches a same-name id+2 histogram to sys_enter.
+Firing the second event then evaluates the first event's expression tree
+against the shorter syscall record. Access to tracefs requires root in
 the initial namespace.
 
 The decoded trace is:
 
-  BUG: KASAN: slab-use-after-free in remove_hist_vars
+  BUG: KASAN: use-after-free in hist_fn_call
   Read of size 8
-  remove_hist_vars (kernel/trace/trace_events_hist.c:1110)
-  event_hist_trigger_free (kernel/trace/trace_events_hist.c:6398)
-  event_hist_trigger_named_free (kernel/trace/trace_events_hist.c:6430)
-  clear_event_triggers (kernel/trace/trace_events_trigger.c:649)
-  event_trace_del_tracer (kernel/trace/trace_events.c:4844)
-  __remove_instance (kernel/trace/trace.c:8930)
+  hist_fn_call (kernel/trace/trace_events_hist.c:480
+                kernel/trace/trace_events_hist.c:4426)
+  hist_fn_call (kernel/trace/trace_events_hist.c:333
+                kernel/trace/trace_events_hist.c:4446)
+  event_hist_trigger (kernel/trace/trace_events_hist.c:5462)
+  event_triggers_call (kernel/trace/trace_events_trigger.c:154
+                       kernel/trace/trace_events_trigger.c:209)
+  trace_event_buffer_commit (kernel/trace/trace.h:1735
+                             kernel/trace/trace.c:2033)
+  trace_event_raw_event_sys_enter (include/trace/events/syscalls.h:18)
 
 The patch was tested on v7.4-rc5, rebased onto tracing commit
 175e5f3eddc6 ("tracing: Use test_bit() in event_enable_count_probe()"),
 and built there.
 
- kernel/trace/trace.h                |  4 +++-
- kernel/trace/trace_events_hist.c    | 11 ++++++-----
- kernel/trace/trace_events_trigger.c |  9 ++++++---
- 3 files changed, 15 insertions(+), 9 deletions(-)
+ kernel/trace/trace_events_hist.c | 65 +++++++++++++++++++++++---------
+ 1 file changed, 47 insertions(+), 18 deletions(-)
 
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index ff08474d6e79..67e904b8bc03 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1935,6 +1935,7 @@ struct event_trigger_data {
- 	struct event_filter __rcu	*filter;
- 	char				*filter_str;
- 	void				*private_data;
-+	struct trace_array		*tr;
- 	bool				paused;
- 	bool				paused_tmp;
- 	struct list_head		list;
-@@ -1986,7 +1987,8 @@ extern void update_cond_flag(struct trace_event_file *file);
- extern int set_trigger_filter(char *filter_str,
- 			      struct event_trigger_data *trigger_data,
- 			      struct trace_event_file *file);
--extern struct event_trigger_data *find_named_trigger(const char *name);
-+struct event_trigger_data *find_named_trigger(const char *name,
-+					      struct trace_array *tr);
- extern bool is_named_trigger(struct event_trigger_data *test);
- extern int save_named_trigger(const char *name,
- 			      struct event_trigger_data *data);
 diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..eb01f85c0653 100644
+index d4702ad4e003..63d06f39a5cb 100644
 --- a/kernel/trace/trace_events_hist.c
 +++ b/kernel/trace/trace_events_hist.c
-@@ -6558,7 +6558,7 @@ static bool existing_hist_update_only(char *glob,
- 		goto out;
+@@ -6474,6 +6474,51 @@ static bool compatible_field(struct ftrace_event_field *field,
+ 	return true;
+ }
  
- 	if (hist_data->attrs->name) {
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 		if (named_data) {
- 			if (!hist_trigger_match(data, named_data, named_data,
- 						true))
-@@ -6617,7 +6617,7 @@ static int hist_register_trigger(char *glob,
- 	int ret = 0;
- 
- 	if (hist_data->attrs->name) {
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 		if (named_data) {
- 			if (!hist_trigger_match(data, named_data, named_data,
- 						true)) {
-@@ -6727,7 +6727,7 @@ static bool have_hist_trigger_match(struct event_trigger_data *data,
- 	lockdep_assert_held(&event_mutex);
- 
- 	if (hist_data->attrs->name)
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 
- 	list_for_each_entry(test, &file->triggers, list) {
- 		if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
-@@ -6750,7 +6750,7 @@ static bool hist_trigger_check_refs(struct event_trigger_data *data,
- 	lockdep_assert_held(&event_mutex);
- 
- 	if (hist_data->attrs->name)
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 
- 	list_for_each_entry(test, &file->triggers, list) {
- 		if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
-@@ -6787,7 +6787,7 @@ static void hist_unregister_trigger(char *glob,
- 	lockdep_assert_held(&event_mutex);
- 
- 	if (hist_data->attrs->name)
--		named_data = find_named_trigger(hist_data->attrs->name);
-+		named_data = find_named_trigger(hist_data->attrs->name, file->tr);
- 
- 	list_for_each_entry(iter, &file->triggers, list) {
- 		if (iter->cmd_ops->trigger_type == ETT_EVENT_HIST) {
-@@ -6944,6 +6944,7 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 		ret = -ENOMEM;
- 		goto out_free;
- 	}
-+	trigger_data->tr = file->tr;
- 
- 	ret = event_trigger_set_filter(cmd_ops, file, filter, trigger_data);
- 	if (ret < 0)
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index a2487ad7fef8..895a82dacb1b 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -1261,6 +1261,7 @@ static LIST_HEAD(named_triggers);
- /**
-  * find_named_trigger - Find the common named trigger associated with @name
-  * @name: The name of the set of named triggers to find the common data for
-+ * @tr: The trace array containing the named trigger
-  *
-  * Named triggers are sets of triggers that share a common set of
-  * trigger data.  The first named trigger registered with a given name
-@@ -1272,7 +1273,8 @@ static LIST_HEAD(named_triggers);
-  * Return: the common trigger data for the given named trigger on
-  * success, NULL otherwise.
-  */
--struct event_trigger_data *find_named_trigger(const char *name)
-+struct event_trigger_data *find_named_trigger(const char *name,
-+					      struct trace_array *tr)
++static bool compatible_optional_string(const char *str, const char *test_str)
++{
++	if (!str || !test_str)
++		return str == test_str;
++
++	return strcmp(str, test_str) == 0;
++}
++
++static bool compatible_hist_field(struct hist_field *field,
++				  struct hist_field *test_field)
++{
++	unsigned int i;
++
++	if (field->flags != test_field->flags ||
++	    field->fn_num != test_field->fn_num ||
++	    !compatible_field(field->field, test_field->field) ||
++	    field->offset != test_field->offset ||
++	    field->size != test_field->size ||
++	    field->is_signed != test_field->is_signed ||
++	    field->buckets != test_field->buckets ||
++	    field->operator != test_field->operator ||
++	    field->constant != test_field->constant ||
++	    !compatible_optional_string(field->type, test_field->type) ||
++	    !compatible_optional_string(field->name, test_field->name) ||
++	    !compatible_optional_string(field->var.name,
++					test_field->var.name) ||
++	    !compatible_optional_string(field->system, test_field->system) ||
++	    !compatible_optional_string(field->event_name,
++					test_field->event_name))
++		return false;
++
++	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
++		if (!field->operands[i] || !test_field->operands[i]) {
++			if (field->operands[i] != test_field->operands[i])
++				return false;
++			continue;
++		}
++		if (!compatible_hist_field(field->operands[i],
++					   test_field->operands[i]))
++			return false;
++	}
++
++	return true;
++}
++
+ static bool hist_trigger_match(struct event_trigger_data *data,
+ 			       struct event_trigger_data *data_test,
+ 			       struct event_trigger_data *named_data,
+@@ -6481,7 +6526,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
  {
- 	struct event_trigger_data *data;
+ 	struct tracing_map_sort_key *sort_key, *sort_key_test;
+ 	struct hist_trigger_data *hist_data, *hist_data_test;
+-	struct hist_field *key_field, *key_field_test;
+ 	unsigned int i;
  
-@@ -1282,7 +1284,7 @@ struct event_trigger_data *find_named_trigger(const char *name)
- 	list_for_each_entry(data, &named_triggers, named_list) {
- 		if (data->named_data)
- 			continue;
--		if (strcmp(data->name, name) == 0)
-+		if (data->tr == tr && strcmp(data->name, name) == 0)
- 			return data;
+ 	if (named_data && (named_data != data_test) &&
+@@ -6506,23 +6550,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
  	}
  
-@@ -1342,7 +1344,8 @@ static void __pause_named_trigger(struct event_trigger_data *data, bool pause)
- 	struct event_trigger_data *test;
+ 	for_each_hist_field(i, hist_data) {
+-		key_field = hist_data->fields[i];
+-		key_field_test = hist_data_test->fields[i];
+-
+-		if (key_field->flags != key_field_test->flags)
+-			return false;
+-		if (!compatible_field(key_field->field, key_field_test->field))
+-			return false;
+-		if (key_field->offset != key_field_test->offset)
+-			return false;
+-		if (key_field->size != key_field_test->size)
+-			return false;
+-		if (key_field->is_signed != key_field_test->is_signed)
+-			return false;
+-		if (!!key_field->var.name != !!key_field_test->var.name)
+-			return false;
+-		if (key_field->var.name &&
+-		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
++		if (!compatible_hist_field(hist_data->fields[i],
++					   hist_data_test->fields[i]))
+ 			return false;
+ 	}
  
- 	list_for_each_entry(test, &named_triggers, named_list) {
--		if (strcmp(test->name, data->name) == 0) {
-+		if (test->tr == data->tr &&
-+		    strcmp(test->name, data->name) == 0) {
- 			if (pause) {
- 				test->paused_tmp = test->paused;
- 				test->paused = true;
 -- 
 2.43.0
 
