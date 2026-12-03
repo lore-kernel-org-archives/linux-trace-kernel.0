@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327386;
-	b=z5X41UApEXbi5iTBD7ZZAcNobME/ZjeUlyXQkg6ZK9lY0JqgtQH1NOcnItTlNYp1E8r7
-	 wxtUuf4DZPXW3Z4eJ1wmaNLMoCqZhrXLcByOG/ZqryMTsCv0R5x19XjjP/a85LYgUPKDi
-	 vE0l8Q4NTYIRf3VgcyfgzdI9dcG5Com8qECdrnE1pMFRmOIfMxeQ5DJOUWsKKqczO3Ykd
-	 xlYHUOlwpHRBT0dKr5y09VoJs7V9RzoAFkG3on3Y8zXr3f5hONfwj4smmewf6bRuTa3VT
-	 yXz12odcbe3oHKx4+4ny5gU9U91BonTrCQhXDqJllcQtKbaHo0iOrh/8VWgykgNcr9g==
+	t=1796327415;
+	b=mC72pr5zmXxWGbJP0OraW95vhDqD51VZ4GGTrnwrMAJ1ygVDNco+tT6BDfetzueRr5HQ
+	 xB5Us5UtHN3C3vE4W8Zgn/N8tFGs/oIjQ8By0Mb/mySFy466i3hkq00+do1oSmopMXdsm
+	 aUD3yg5Nog1H2+9WO6W/+hwV9Vz1j3QxJihL5T/jMZqF7e9e8bAYiUmHnXz5Fr08TGkXd
+	 z5rlHFHS/7nPbVDPAei1EFgMJVSMkwFDCZn5nuRNg33H0LksCDJCwIqGMhm7QSWp0mUoN
+	 PVv8WjLNn//HygcjhgDqtDuVwJyZXNUTaExygI34Y1ibBI0vjQWN0kR+WH7TnkE/5hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327386;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ptl7P2Oy/w1LAGMMruTjQQXjL1mLT+HNxd+JzDgOn60=;
-	b=Yz8pSphIXewCyOo47LpowAfEK+QtKv31OS2ZETzg74m2K/tFnriVRXCtghNfK4e/gpgU
-	 HytUZQzjoB3KwGc1USPajdo0X7ipAvMP8oQKvUKCKwhzxkZ8kTjC7L/dSRCviByEqlsuy
-	 xxSbXFymLArCqaWGVacsn+D0kguiVZqWg7mCGwWePlS5Mj47ruhC583l96tJLyBbqnoTs
-	 jjpezF2y5WQafI+9oPijAzdYAbN6uziCVULTYgig4UjycvQeJHG1XbYJGDyS9EPE6Ooko
-	 XMvpjw4CCyjIUShdi+oVHyRknKhbJjZWJdg/5TMXf5VyilHGxTQA3x9KreppsVTJJxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327415;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/nFjdA8sYpK6bukyEWRqn8B8XmTOoZNvZQpifoYOv+Q=;
+	b=KZV0GAdKDB1NIYyr3TGZVldZQPoG1QtQVgw8j37VRDrLFJZdtxf+COFZmbDJq+hmhTea
+	 jwsxX+kzSa1aSJ9Ec/Z8wqZgI8efvdk4J+H0JHKoMm6mPapXeKrfFsHWMK3WWDfjZRmcS
+	 zc75t/K5/PKtak9/nvZ9RX8iJlv0DVI1VAX1dsUgVf5u3KYILH+4mcmTl1QokM93/wbPq
+	 hY10T64sTP+UKj0hPddtx4wcPomdDqwZG+ayf7KiSFHvUWB2f9aMYlXgZNInQAQcUMyLu
+	 if/Q1YwrP4ooaAHPqt2jB4PjvuU5NXVQBCiwICpjZfTDf6skJNd+i4mumDFlFNaAl4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=RRjR9LOM;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=S0uQuo2y;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBRfppDB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CA5606A32F
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:49:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04CA5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD474606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=RRjR9LOM;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=S0uQuo2y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796327384;
-	bh=bO0iFRmmeRw10V9upypsRVylmqyD2tycTVXSoRHrPLo=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=RRjR9LOMFCN8uA+AEvlSYBo5HXrg/cAx6gHGezJNArLqrF3VKucTt5u9Ykls1Y/oR
-	 +vgUNsZ7v1Q49QDwMZ1PboX1pOw1IThk0SUjxZsZlz8mLAxcsgc2ZAU+0f/86GxZM0
-	 cneGSXN+luC8I7Y2vfAOCVk3+WtxnIIV00GARmzfHBkurTOFyUVXxhe0YizmQokC65
-	 kxbpDgM1goYAaz8c6ZnvZd/8XUeXAmLNv60QDpElfm8nFbRzAjr7zxxZR1mr7wIPok
-	 nGjWLtrsdRBIEZA+lOXjvaaPOlMg3MJN1SbzcstK2YOZvo9UeO0UqDEi7lidmSVpIq
-	 N0cgS9W3vlCrA==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id pNQ-p8WNQVmS1ekmlLcHOA
-  for <linux-trace-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 19:49:44 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796327384; bh=bO0iFRmmeRw10V9upypsRVylmqyD2tycTVXSoRHrPLo=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=S0uQuo2yARwQRzblCw288kElDjmIN9WG2DR6WvxvXnc48zO4ErYWh8WBEJvNC8tfh
-	 GVek56dybjBt0/VnfUVlEVDPEwRHFEU0mAn6Ad5cpFLgyamHcUk99Vu+YaPm/cO74u
-	 3SViOQl3vvjXKWPftG7MExWF5OpBhTKmQuIl8akpV7iuCP7e+tvx8jiyMpI7wXwZpF
-	 ISQwOvqOoh84n8VQlY2E30j3Peq56UaQgKQavS8LiGWvs05DOzbAo8KKdAlv61oiwe
-	 IxfLY5AqaLnX0UwpAIs6/tnNxH0vaMiyED9OUeEPDGawmuFtKeGsdxcux/RiTdcMzK
-	 ROlx/Wol6mZ6A==
-X-Session-ID: Hj1MpFkDRm6Oe2WcMFeW-w
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: V9KlKoMlFqJZ+HmqaAvd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id Hj1MpFkDRm6Oe2WcMFeW-w
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 19:49:43 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Tom Zanussi <zanussi@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v2] tracing: compare named histogram expressions recursively
-Date: Fri,  4 Dec 2026 04:49:43 +0900
-Message-ID: <179632407670.3855722.5777623149223641405@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBRfppDB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41BC51F000C2;
+	Thu,  3 Dec 2026 19:50:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796327415;
+	bh=/nFjdA8sYpK6bukyEWRqn8B8XmTOoZNvZQpifoYOv+Q=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=lBRfppDBlx31TuTA4q4LU3YYmb0oFEqBBzwXizBFw4gIHhTo6Wtl7mFcucvd8vLk6
+	 R8sb7gAyC6GIE8rbmrKJqfpmPmhtEUPiXipadHNY8THydaVyKaWb6a+tLExos5x61r
+	 SsKhYv8v/erpT6St4/hL4tHs9kiIY3JGeUn6DgV1Dn+bF4Tv4rckTT8WXLCbfDDgoc
+	 g68IDpFkmxEPeb/qK2QDpHcy6T4nLn5/BSAP976lSln7SI5EbKVnje0cxA5okTzvRr
+	 CmFbW7TNlq5E/Bctp4jAMWw6wpkWz/a8Ci4irco13QO37SA+sc6kCUTLdj9RbbXsxZ
+	 kzp8TBh0IxaaA==
+Message-ID: <sashiko-outbox-248559@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 16/19] tracing/remotes: Add poll_ms tracefs file
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261203190007.2431041-17-vdonnefort@google.com>
+References: <20261203190007.2431041-1-vdonnefort@google.com>
+ <20261203190007.2431041-17-vdonnefort@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:50:14 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -88,124 +58,76 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Named histogram matching checks only the outer hist_field properties.
-Different expressions with compatible wrapper fields can therefore share
-the first trigger expression tree, which can read beyond records of the
-second event.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tracing/remotes: missing upper bound on val in poll_ms_write()
+--
 
-Compare the complete operand trees before sharing named histogram data.
+commit 85ff7f2dcbcb7b597ab19aeb9070e673e12a0d49
+Author: Vincent Donnefort <vdonnefort@google.com>
 
-Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
+tracing/remotes: Add poll_ms tracefs file
 
-Changes in v2:
-- Correct the Fixes trailer to 100719dcef44, which introduced recursive
-  expression operands, as identified by Sashiko.
+This commit adds a poll_ms tracefs file to trace remotes so userspace can
+configure the remote buffer polling interval.
 
-v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+> diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
+> index a317a417207d8..7a79e43dcd46a 100644
+> --- a/kernel/trace/trace_remote.c
+> +++ b/kernel/trace/trace_remote.c
+> @@ -1137,6 +1137,46 @@ static int dump_on_panic_show(struct seq_file *s, =
+void *unused)
+>  }
+>  DEFINE_TRACE_REMOTE_ATTRIBUTE(dump_on_panic);
+> =20
+> +static ssize_t poll_ms_write(struct file *filp, const char __user *ubuf,=
+ size_t cnt, loff_t *ppos)
+> +{
+> +	struct seq_file *seq =3D filp->private_data;
+> +	struct trace_remote *remote =3D seq->private;
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	ret =3D kstrtouint_from_user(ubuf, cnt, 10, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!val)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&remote->lock);
+> +
+> +	if (val =3D=3D remote->poll_ms)
+> +		return cnt;
+> +
+> +	if (remote->poll_cnt)
+> +		cancel_delayed_work_sync(&remote->poll_work);
+> +
+> +	WRITE_ONCE(remote->poll_ms, val);
+> +
+> +	if (remote->poll_cnt)
+> +		schedule_delayed_work(&remote->poll_work, msecs_to_jiffies(val));
+> +
+> +	return cnt;
+> +}
 
-A reproducer is available on request.
+[Severity: Low]
+Should poll_ms_write() enforce an upper bound on val?
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+Currently any non-zero unsigned int is accepted, stored in remote->poll_ms,
+and passed to msecs_to_jiffies() here and in trace_remote_do_poll().  For
+values above INT_MAX, __msecs_to_jiffies() treats (int)m < 0 as
+MAX_JIFFY_OFFSET while poll_ms_show() still reports the out-of-range value.
 
- kernel/trace/trace_events_hist.c | 65 +++++++++++++++++++++++---------
- 1 file changed, 47 insertions(+), 18 deletions(-)
+On 32-bit kernels with HZ =3D=3D 1000, values near INT_MAX pass through
+_msecs_to_jiffies() unclamped, exceeding MAX_JIFFY_OFFSET (0x3ffffffe).
+When base->clk lags jiffies by a tick, calc_wheel_index() sees a negative
+signed delta and expires poll_work immediately.
 
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..63d06f39a5cb 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6474,6 +6474,51 @@ static bool compatible_field(struct ftrace_event_field *field,
- 	return true;
- }
- 
-+static bool compatible_optional_string(const char *str, const char *test_str)
-+{
-+	if (!str || !test_str)
-+		return str == test_str;
-+
-+	return strcmp(str, test_str) == 0;
-+}
-+
-+static bool compatible_hist_field(struct hist_field *field,
-+				  struct hist_field *test_field)
-+{
-+	unsigned int i;
-+
-+	if (field->flags != test_field->flags ||
-+	    field->fn_num != test_field->fn_num ||
-+	    !compatible_field(field->field, test_field->field) ||
-+	    field->offset != test_field->offset ||
-+	    field->size != test_field->size ||
-+	    field->is_signed != test_field->is_signed ||
-+	    field->buckets != test_field->buckets ||
-+	    field->operator != test_field->operator ||
-+	    field->constant != test_field->constant ||
-+	    !compatible_optional_string(field->type, test_field->type) ||
-+	    !compatible_optional_string(field->name, test_field->name) ||
-+	    !compatible_optional_string(field->var.name,
-+					test_field->var.name) ||
-+	    !compatible_optional_string(field->system, test_field->system) ||
-+	    !compatible_optional_string(field->event_name,
-+					test_field->event_name))
-+		return false;
-+
-+	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-+		if (!field->operands[i] || !test_field->operands[i]) {
-+			if (field->operands[i] != test_field->operands[i])
-+				return false;
-+			continue;
-+		}
-+		if (!compatible_hist_field(field->operands[i],
-+					   test_field->operands[i]))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool hist_trigger_match(struct event_trigger_data *data,
- 			       struct event_trigger_data *data_test,
- 			       struct event_trigger_data *named_data,
-@@ -6481,7 +6526,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- {
- 	struct tracing_map_sort_key *sort_key, *sort_key_test;
- 	struct hist_trigger_data *hist_data, *hist_data_test;
--	struct hist_field *key_field, *key_field_test;
- 	unsigned int i;
- 
- 	if (named_data && (named_data != data_test) &&
-@@ -6506,23 +6550,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- 	}
- 
- 	for_each_hist_field(i, hist_data) {
--		key_field = hist_data->fields[i];
--		key_field_test = hist_data_test->fields[i];
--
--		if (key_field->flags != key_field_test->flags)
--			return false;
--		if (!compatible_field(key_field->field, key_field_test->field))
--			return false;
--		if (key_field->offset != key_field_test->offset)
--			return false;
--		if (key_field->size != key_field_test->size)
--			return false;
--		if (key_field->is_signed != key_field_test->is_signed)
--			return false;
--		if (!!key_field->var.name != !!key_field_test->var.name)
--			return false;
--		if (key_field->var.name &&
--		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-+		if (!compatible_hist_field(hist_data->fields[i],
-+					   hist_data_test->fields[i]))
- 			return false;
- 	}
- 
--- 
-2.43.0
+Rejecting values above a supported maximum (or where msecs_to_jiffies(val)
+reaches MAX_JIFFY_OFFSET) would avoid both issues.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
+041-1-vdonnefort@google.com?part=3D16
