@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326695;
-	b=Ap0bl5eDIfgHyy5ZeVfFkIbwugV1b/zaazwfO3D2MhiubKZbA1cGchlFowY+2rIFvvQk
-	 WLm6fsAqkgTIN8lW7qr4bvKD34xWNqXj5v7TZtIFCK2mZc6MYyqjJ11NT1NbfpC1dM/hd
-	 Re6J6cgUwYvKaNKo5DSgyMziRJiEM+3BlmqHJBBsO+N09KjI0LemjbwYlAZ9teeySqJBI
-	 rRI3lzJW9hqAQa2czklTzA+QOGXvuKi6QhNc/TKhSumm3UUeP/Y3AT4lHo/UkQw8x33SK
-	 ii4p4yHUBtp8FmgGirvXe+WXRH8KuZ74xNWWcozy6qQlwoCyxqFuVh6rHpT/JvX2VMQ==
+	t=1796326746;
+	b=HPdnmWnf/68UjSIeUYPtfNlPCSTFGi+IDsGcnWC1bAv/W7a726pe1gQ7biX6EaNcc1ba
+	 4OHSEYCxYt+9FwUX6O3g5lskW6OXtGuSONjrY3neDThnS9kQ4sUjZ+KhpkwimM9xNtSJi
+	 v7ZhD0yDG/AgAQ+n5b1GpUZrZ0vNyhDTbWq/bLIQnIw6GdYYy6/J3Vc2ulXWMcPZioAFr
+	 nh8nBYI95QAHUJrBRXLIkMWLhCNrM0v4NjvfGKsBLFTEBwg7u5MhOKlrX8sLSXlAdDW5j
+	 X60WtNvidD2lC+2dHr6ThqUA4NdiCDhznGyPtoYe7c4YVLi2iudj+92PJ4O0MTHF2FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326746;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sl3eFKBgsX1BgMjYUKej7kbRV/Mu8xysS6UNpvKt6yc=;
-	b=D2WSpBNZGlswKmnhZgBZ/qDD3QKL6zkqQD8j4pBdEEQw4PZagAvQVYTP9w9DdrHaMUmK
-	 +yrjyHFRbsmw71B3aDQ//hFQJA3MfepkMc/HtZPPkebCaEIRNSH38uC5spTx8k1Uc1EjP
-	 969/bYIYfOh+C2+Y1hzLDQKmSsmfE6jxyVie/sKSEZfMDsxG1aJ82bolKaRWDGzRo6mgf
-	 xULQtLbCPm6eFklBcHyYyi8pdykAJ5kz4qJ2Uw8UFCS/Ef+jo1serdrO7sUnOxEj+jVlK
-	 ZGYlG04I9/ttDwZgCfm1BEHF+aOruje4rWT29GZk5rOv10cMW+dIEv4mnxeLmposmqg==
+	bh=70nuIJ4Nv5qwvQi+yfJyf1l9kEhCnZThr9upKpRPCSU=;
+	b=3ia3SVjU/NDENhuhEcCsg4E1yKlaPdp0ElN1IMKEfKrQwuQ9btDuWLM4OCApqyU+t+vL
+	 cb2lN/nsROq5Ds2YFE7UWdZhmO9tJklhfN3lHeVLkkpv2P5+k9C8pYca8WkxgZfA/MzIO
+	 noeHtPPhq6UjeEeHnczBuYRKimjLZxr+dTT8QCgV9q1D40oZvPDuxTex0iq7io1W2H7bF
+	 r3Y/hB4jt0V+raefEHOce0SgoTj/bQyylJWUybl5o7v2viOB5AdwZbGu4TfTCEx5GpUhb
+	 AEyVSEf+Dt6YW6ZAi5N3gbLvmWC8B/Hl5sZNpm2xMXl+p3IyLOgdhP8lMRpaNtjNmpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUCf3cCN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C0TGa/zQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD95A60A3808
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:38:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A2D60A382B
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUCf3cCN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427C21F000C2;
-	Thu,  3 Dec 2026 19:38:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0TGa/zQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325BA1F00A06;
+	Thu,  3 Dec 2026 19:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326695;
-	bh=sl3eFKBgsX1BgMjYUKej7kbRV/Mu8xysS6UNpvKt6yc=;
+	s=k20260515; t=1796326746;
+	bh=70nuIJ4Nv5qwvQi+yfJyf1l9kEhCnZThr9upKpRPCSU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=XUCf3cCNbtB/bqplNjW1nqlwFSaI7x1aMbAr5Fny5QtYv9afvQUEcGOvbVz9/AzqH
-	 v24vo9Z4F+5XER78RBplgCr0BlmsaDgkzvDCmLoE3zyfgw6gEF7znyTdBToi3FSxTF
-	 LAEk8wJFlPt11q4KPTep1nE9fjRLdT+twsb6HRSeC4vQCyZz810w8xyTKmbYosgZX1
-	 HRJwhqUg2u2nHwPWvFJY+5U04+QIM0u3JU4jG5FLhrkL2E0kYHxxR3MSv8nURtwcp9
-	 PTHhQBszYuW1+/2FKcdbERgdwz+cd5AMLWU8Fef7gZW8leu/i0G0LRz77+S+A+xbTq
-	 +VpA4lRrurZkg==
-Message-ID: <sashiko-outbox-248526@kernel.org>
+	b=C0TGa/zQTqW8uGKMGHBdh//cPtLpdDQjbJpF/IMe2pD/QMv8Rs8UgCRg6Qq75k2MU
+	 2Nn4RsQSnAGKgoGNjwhlVJfg7G6SqdW083ILtS1otE6zgq2svtkbbxMONEzJG2UhcA
+	 r7RnHIW6pLiRfAQUXjjGO8bANdUJ6fLWgjjR9vb7z7lNwrqDY5CWzrvDxll3D+y7Hg
+	 A73oS3AUCafuH6antx+LhZXca0uNpXm3FA4kwucefNpx+8gkht7QJU+fPjTh7RzH6T
+	 UL4EY+kDtJYbXxM1c3i8wkBdBf8HC5hizm5/Dii85LsEwwW+h7M7ICoVm1tPMNiqct
+	 B8NenDlU1QIaQ==
+Message-ID: <sashiko-outbox-248527@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 11/19] ring-buffer: Use panic-friendly locking in
- ring_buffer_iter interface
+Subject: Re: [PATCH v10 09/19] tracing/remotes: selftests: Add a test for
+ the dmesg tracefs file
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203190007.2431041-12-vdonnefort@google.com>
+In-Reply-To: <20261203190007.2431041-10-vdonnefort@google.com>
 References: <20261203190007.2431041-1-vdonnefort@google.com>
- <20261203190007.2431041-12-vdonnefort@google.com>
+ <20261203190007.2431041-10-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:38:14 +0000
+Date: Thu, 03 Dec 2026 19:39:05 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,136 +60,116 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] ring-buffer: rb_reader_lock() still deadlocks on non-NMI panics
-- [Medium] ring-buffer: lockless rb_inc_iter() can dereference NULL or
-  loop forever
+- [Low] tracing/remotes: selftests: brittle last_ts extraction in
+  test_dmesg()
+- [Low] tracing/remotes: selftests: missing EXIT trap in test_dmesg()
+- [Low] tracing/remotes: dmesg.tc requires prevents setup_remote_test()
+  modprobe
 --
 
-commit b583ab4b894210054f1b1cf5e2a158a5ba95e6c9
+commit bc9cb076ab5e60b7619de93702cc7920401a88b8
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-ring-buffer: Use panic-friendly locking in ring_buffer_iter interface
+tracing/remotes: selftests: Add a test for the dmesg tracefs file
 
-This commit switches ring_buffer_iter_reset(), ring_buffer_iter_peek(), and
-ring_buffer_iter_advance() from raw_spin_lock_irqsave() to local_irq_save()
-and rb_reader_lock() in preparation for dumping remote buffers on panic.
+This commit adds ftrace selftests for the trace remote dmesg redirection
+tracefs file on both the test and hypervisor remotes, and resets the dmesg
+file in setup_remote().
 
-> diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-> index 554013a189b96..9b8b6133bce87 100644
-> --- a/kernel/trace/ring_buffer.c
-> +++ b/kernel/trace/ring_buffer.c
+> diff --git a/tools/testing/selftests/ftrace/test.d/remotes/dmesg.tc b/too=
+ls/testing/selftests/ftrace/test.d/remotes/dmesg.tc
+> new file mode 100644
+> index 0000000000000..f667b14556b6a
+> --- /dev/null
+> +++ b/tools/testing/selftests/ftrace/test.d/remotes/dmesg.tc
+> @@ -0,0 +1,91 @@
+> +#!/bin/sh
+> +# SPDX-License-Identifier: GPL-2.0
+> +# description: Test trace remote dmesg redirection
+> +# requires: remotes/test remotes/test/dmesg
 
-[ ... ]
+[Severity: Low]
+Does this requires line prevent setup_remote_test() from loading
+remote_test.ko on demand?
 
-> @@ -5707,15 +5710,18 @@ void ring_buffer_iter_reset(struct ring_buffer_it=
-er *iter)
->  {
->  	struct ring_buffer_per_cpu *cpu_buffer;
->  	unsigned long flags;
-> +	bool dolock;
-> =20
->  	if (!iter)
->  		return;
-> =20
->  	cpu_buffer =3D iter->cpu_buffer;
-> =20
-> -	raw_spin_lock_irqsave(&cpu_buffer->reader_lock, flags);
-> +	local_irq_save(flags);
-> +	dolock =3D rb_reader_lock(cpu_buffer);
->  	rb_iter_reset(iter);
-> -	raw_spin_unlock_irqrestore(&cpu_buffer->reader_lock, flags);
-> +	rb_reader_unlock(cpu_buffer, dolock);
-> +	local_irq_restore(flags);
->  }
->  EXPORT_SYMBOL_GPL(ring_buffer_iter_reset);
+ftracetest runs check_requires() before sourcing the test script, so when
+CONFIG_TRACE_REMOTE_TEST=3Dm and remote_test.ko is not already loaded,
+check_requires() exits via exit_unsupported before setup_remote_test() can
+run modprobe remote_test.
 
-[Severity: High]
-Can rb_reader_lock() still deadlock on cpu_buffer->reader_lock during
-non-NMI panics?
-
-rb_reader_lock() only uses raw_spin_trylock() when in_nmi() is true, and
-otherwise calls blocking raw_spin_lock().  Because ring_buffer_poll_remote()
-acquires cpu_buffer->reader_lock with IRQs enabled, a normal stop IPI from
-panic_other_cpus_shutdown() can halt a CPU while it holds the lock:
-
-CPU0                                CPU1
-ring_buffer_poll_remote()
-  lock(&cpu_buffer->reader_lock)
-                                    vpanic()
-                                      panic_other_cpus_shutdown()
-  <stop IPI, halted>
-                                      panic_notifier_list
-                                        ...
-                                          ring_buffer_iter_reset()
-                                            rb_reader_lock()
-                                              raw_spin_lock(...)
-                                                <-- spins forever
-
-The same deadlock also occurs in ring_buffer_iter_peek() and
-ring_buffer_iter_advance(), or when an NMI stop fallback halts an
-IRQ-disabled reader.  The panicking CPU then hangs inside the panic notifier
-chain before console flush, kdump, or reboot can run.  Should
-rb_reader_lock() also check panic_in_progress()?
+Removing the module-created paths from requires, having setup_remote_test()
+exit via exit_unsupported when remote_test is unavailable, and checking for
+dmesg after loading the module would allow the test to run with a modular
+build.
 
 [ ... ]
 
-> @@ -6414,11 +6420,14 @@ ring_buffer_iter_peek(struct ring_buffer_iter *it=
-er, u64 *ts)
->  	struct ring_buffer_per_cpu *cpu_buffer =3D iter->cpu_buffer;
->  	struct ring_buffer_event *event;
->  	unsigned long flags;
-> +	bool dolock;
-> =20
->   again:
-> -	raw_spin_lock_irqsave(&cpu_buffer->reader_lock, flags);
-> +	local_irq_save(flags);
-> +	dolock =3D rb_reader_lock(cpu_buffer);
->  	event =3D rb_iter_peek(iter, ts);
-> -	raw_spin_unlock_irqrestore(&cpu_buffer->reader_lock, flags);
-> +	rb_reader_unlock(cpu_buffer, dolock);
-> +	local_irq_restore(flags);
-> =20
->  	if (event && event->type_len =3D=3D RINGBUF_TYPE_PADDING)
->  		goto again;
+> +    #
+> +    # Test dmesg on/off when tracing is disabled
+> +    #
+> +    echo 1 > dmesg
+> +    test $(cat dmesg) -eq 1
+> +    assert_loaded
+> +
+> +    echo 0 > dmesg
+> +    test $(cat dmesg) -eq 0
+> +    assert_unloaded
 
-[Severity: Medium]
-Can lockless rb_inc_iter() dereference a NULL iter->head_page when
-rb_reader_lock() fails to acquire reader_lock?
+[Severity: Low]
+Can an early failure in test_dmesg() leave dmesg redirection enabled?
 
-When rb_reader_lock() returns false, rb_iter_peek() and rb_advance_iter()
-run without cpu_buffer->reader_lock and call rb_inc_iter() when advancing
-off cpu_buffer->reader_page:
+Because test_dmesg() runs under set -e and finish_system() does not reset
+remotes/*/dmesg, any failing check while dmesg is 1 skips echo 0 > dmesg.
+That leaves the remote buffer pinned loaded and remote->poll_work
+rescheduling indefinitely.
 
-kernel/trace/ring_buffer.c:rb_inc_iter() {
-	...
-	if (iter->head_page =3D=3D cpu_buffer->reader_page)
-		iter->head_page =3D rb_set_head_page(cpu_buffer);
-	else
-		rb_inc_page(&iter->head_page);
+Adding an exit trap to write 0 to dmesg (as in remotes/hotplug.tc) would
+ensure cleanup on failure paths.
 
-	if (rb_page_commit(iter->head_page) & RB_MISSED_EVENTS)
-		iter->missed_events =3D -1;
+[ ... ]
 
-	iter->page_stamp =3D iter->read_stamp =3D iter->head_page->page->time_stam=
-p;
-}
+> +    # Timestamp format is '[    XXXX.YYYY]'
+> +    last_ts=3D$(dmesg | tail -1 | sed -n 's/^\[ *\([0-9]*.[0-9]*\)\].*/\=
+1/p')
+> +    if [ -z "$last_ts" ]; then
+> +        last_ts=3D0
+> +    fi
+> +
+> +    # Emit events from the same CPU
+> +    for cpu in $(get_cpu_ids); do
+> +        break
+> +    done
+> +
+> +    nr_events=3D128
+> +    for i in $(seq 1 $nr_events); do
+> +        taskset -c $cpu echo $i > write_event
+> +    done
+> +
+> +    sleep 1
+> +    output=3D$(mktemp $TMPDIR/remote_test.XXXXXX)
+> +    dmesg | awk -v ts=3D$last_ts '
+> +    /^\[ *[0-9]+\.[0-9]+\]/ {
+> +        t=3D$0; sub(/^[[ \t]*/, "", t); sub(/].*/, "", t);
+> +        if (t+0 > ts+0) print $0
+> +    }' | grep "selftest id=3D" | sed 's/^.*\(\[[0-9]*\]\s*[0-9]*\.[0-9]*=
+: \)/\1/' > $output
 
-If the interrupted reader_lock holder was between rb_list_head_clear() and
-rb_set_list_to_head() (for example in rb_update_remote_head() or
-__rb_get_reader_page_from_remote()), rb_set_head_page() returns NULL and
-rb_inc_iter() crashes with a NULL pointer dereference, aborting the panic
-dump.
+[Severity: Low]
+Is this last_ts extraction reliable if the last dmesg line has no timestamp?
 
-If __rb_get_reader_page_from_remote() was interrupted while prev_head was
-detached and RB_PAGE_HEAD was cleared, rb_set_head_page() can also loop
-forever walking the ring without ever reaching the detached head.  In
-addition, on remote buffers atomic_inc(&cpu_buffer->record_disabled) in
-rb_reader_lock() does not stop the remote producer, while lockless
-rb_iter_reset() -> rb_update_remote_head() still mutates shared
-cpu_buffer->head_page, cpu_buffer->commit_page, and RB_PAGE_HEAD bits.
+Because tail -1 runs before sed, a trailing continuation line without a
+bracketed timestamp leaves last_ts empty and falls back to 0.  awk then
+includes older selftest id=3D lines from prior runs, causing check_trace to
+fail on duplicate sequences.
+
+The sed pattern also uses an unescaped dot and * quantifiers, so bracketed
+text with spaces or non-digits can match and break the unquoted -v
+ts=3D$last_ts in awk or evaluate ts+0 to 0.  Running a strict sed regex bef=
+ore
+tail -1 and quoting "$last_ts" avoids both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
-041-1-vdonnefort@google.com?part=3D11
+041-1-vdonnefort@google.com?part=3D9
