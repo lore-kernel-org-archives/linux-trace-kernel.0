@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324431;
-	b=i0YaN7gYZdW/gZpoN8+SN+00p3awpMlszdz6GTQRTUFIESzTRfyTjLZCN7/HkGjqEDpy
-	 KuIEKKnjSAWuKGdO9dkpN6IRNTFVmJNBFj/ZGIeecS2oJ4X8YAL1dHpFEh52NgD3JrFxz
-	 aSNW+etoueqVPq5BIi/kpglLR/cQn5h9QU5DcUOeSTJ6JMm/OST6ux8LwNLuL+7EmYRlw
-	 0N4GoCoBVAPOOcPEc87YrAmig4yIA/mceEOiD0UhRVLAwxTvU4H6sBp88JzsPT8AlzvTZ
-	 fvkBfRsaqWkxXXRausRyuKnRpjqzFmKVhQ0EME96lzcUy3Xc5oKJ/tMiN82QUFWA+fg==
+	t=1796324437;
+	b=Q6HWK6g9UHDk+K4WsXvB+Zcl+sWSAovIUFtE73skRVAtIe3QH9eICKitqAEIM77tuq1v
+	 qXBRoG5gcGkwFIwbB4/hTp2khpeTevIfYgRxcColr97bbeK9SOyF+AoPn15+v+Lc/2Fy3
+	 1oUQVzqz7exhcixR9D2kx4ejXfPxJHolKG3+lWdvMdG+NuCTcgXf1OT16YZLtkCvcmMF7
+	 008FDPEsy/X35fluhdw+TkR0GxYV/DT9qXnLeHtHedUN8FGO8WMinOmfGlGK1wkFaJPb9
+	 fgSoy0UTWqiw4omuBtaMdOc3Bb3DGYnmZt6ZGNaOMipLfdyFFjBkgzAJ1w7dRF3jTPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324437;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=MCFwVOml2zF0N+fL2Pe58gr1DXw0JVvAuObZg3f5n/g=;
-	b=4iqFTFVB6a+E9qP8A0ah9ql6QsYmqzhLRPpPEpMEe0XATOD4PSLEldl3p4TzzvqT5tqH
-	 +itlwy6JdNl0/yb6Utop9qSRlLLbWDO/fQBTt2JMZ6d29pGi43WM00MxNdDDg5hjfGddl
-	 93to47vS3Ct5qmg0SPw+C+a7wfRlXQwYK6icp9UdXzJrRrdqD4JOh7UoPu94HugADQd1j
-	 pNGyGq7euNi5joGKceV6PTZJORIkJeCKvi2nf7tc0Y+3CdcohQ0G3GL9F02cdiJ/fuCai
-	 iJKXquJS4Z3JXGjp1NcOwAdmnTl3vooUtxt0//EBR5ADHLRjaWfXiZyAT8z/bly7Yhw==
+	bh=ucTQWaiUGxzddP5WHqB8NXrG7q8j2qsS+1OlaDUFy2w=;
+	b=AErmriStHmr3afYSWFzlYOd8Nmllr5ODNDbcvQaKpQ/LXBtvzHi6MoOXATFZVeLw0LEu
+	 yydY8D+hibi6ORuig5/VnOHccK8HpA9reQ1u//Bmqy9PUQPAlnQMXqTL9ues0zyruRQWi
+	 STFKOlGHu0rfdJM5CtlqGVotsupllDsIR10QZpMfKxm1opEr+TJ9ASwyqsNgK0Fm3SwBq
+	 UjLEL0BLhJSdcj09xzpQ04sfKzOUp3C/qmc2LTJjsWNcV3QeqDvwZxGosXrgrtmowpzNg
+	 vWS7xSzBauVMuE2wafSTFfngZwAmUYzciX87q8aU3O1c1xS+0VTUGLjdyMbeaEo2leQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="jEJ/4XN9";
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DQoA2WaA;
+	arc=none smtp.remote-ip=209.85.221.72
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25BC606A681
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B25BC606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8DC60A5BFE
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D8DC60A5BFE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jEJ/4XN9
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso473745e9.2
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DQoA2WaA
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso103200f8f.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324429; x=1796929229; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796324435; x=1796929235; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MCFwVOml2zF0N+fL2Pe58gr1DXw0JVvAuObZg3f5n/g=;
-        b=jEJ/4XN9FOmq3ER70UyE3D9YlxXIdCr1U32JGBEiUvGzV9b5Q1Ul/u/iParkh/cbj8
-         T6ccrMDNXZsMIhi/rqYoRbr3N8UZs1gJ3ROnpcf5Ri5moB1eQOxcquiB8R17HwT/mvXb
-         XxW4EnNzsiN0kSc9ZPPG7RIfUhidXEd4slRxVjJ2/CAPDFrNCYb3vfWjTiX5/Y5BTs/H
-         I4YDDjd/OcHVGU+loQlczFrKk4gEE8+ZceRCKvnYvE4ph9K0VNYVbrVACXULrVu747zs
-         uvotOrW1xqPEODdO6stYNl1gnYAeuBXxNKRmFxyJ+s+ps8Zdd4KVUsAlPw0g0DY2cNZb
-         PLvQ==
+        bh=ucTQWaiUGxzddP5WHqB8NXrG7q8j2qsS+1OlaDUFy2w=;
+        b=DQoA2WaAyMKtRbip1RicqD7skqvem80BhvQ+2Wp43lXJQVpUmhOK+Hv5GjcdoV4i4y
+         dL6oOpp12Nsmid9M+xtoNoYmpfEnnzRhXHInDU50z02N810EeaWdMxFUlZIT6hUTRGX1
+         brB2kSACwIWPyFWhPKJLuF0GEH3AJZBa1dq25Bx/TsmW8QsIyh/uJY9/w5zjELlwLh+O
+         670yMwn789yhuAGIqxUf11K4QyLWh2P9Josj4JxRiINn/AY/YExE8AoR9Ahgf1Jh66nn
+         59oCsUtnYMAz11TSc50UVcBBcdqtsMhJiNxUWimpYx2JnTcwDQRJb64xlpRoeEG4mAUw
+         +Mqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324429; x=1796929229;
+        d=1e100.net; s=20260707; t=1796324435; x=1796929235;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MCFwVOml2zF0N+fL2Pe58gr1DXw0JVvAuObZg3f5n/g=;
-        b=nQX2dxqIGPdvLzsP8Z0I99SfYFzay/aaA+BpNMsa7FFsUdY07uPLAfuZBJ3aRJU+cG
-         eKrrFpy+1V5ZxQiueXUfH91fzQshHzso2BJUHPRibq5a73Lx4xxK/jVZ5ZPOEhvKiriJ
-         s5bL+Zhgtni95G6hq/yejMD1uXcG/Lee4VcQrADGm1gXlg315ew+zPnywF4jtTPbBs+6
-         5seNeibZBB8qEe6HNFta8CBol23JEGIsirP8PlLyna8CDkldgS6D64r21DsfjhD3B8uG
-         2Ta8tbIR+2LpCBr6Ugh2MwR/48oAcfLj4Zrg+pyQ+EaUmdfikHnyp+8NjMlyw7miBP6b
-         uA1Q==
-X-Forwarded-Encrypted: i=1; AL+hErH1hUEqRsrLFG5vwRpE9Xa4EAQSAJjenADEwBP1alE5S/jbW/ZYe9gzkPm6wQS2wU0HGkZZsXdu4Z5a7O487x3HhKk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HkYAT/uy0QxmBcw3cEymCdoXJZz9kLHTVdtQHHAGKWxjG4Ml7
-	yFgOeg+kta1+e8X4kXMwqv3WZ8Nr3At41hEcwjwbRpg7leIYiNo5VZaB0P5SIaJ0SoKocwkiC6t
-	8zzmGNd2ngwXgG8fywVIytA==
-X-Received: from wrbfp9.prod.google.com ([2002:a05:6000:2789:b0:4b7:d59f:ebcd])
+        bh=ucTQWaiUGxzddP5WHqB8NXrG7q8j2qsS+1OlaDUFy2w=;
+        b=bsevohRlGWjzFxvQe6w7/kJauljz0W2AJRq6E8yYDuH+XCyYhOiGaMU8INzKnquoCz
+         w1YWrNRzeL3cb5b842tg61R54XsNTmPk7Ye+qGUD4QHeMCc9DlkrqmBHES3k6Ozv34rk
+         Cul8iIti5aJPLpdoSMmM8tXVs7GbeSqdrkkf9F1et5k6qeYh8zUdBHYgL7Sl0p904xel
+         tQunUsj0ZoNnXX+Ig71nqvIDEGserk12AeVQZlL2BIfrdRU7cJaDPkaByvjXJ+XiVLcr
+         aayl3UG270heEdkmdocAU5+/rKIblr8RenCPkvzUwTZlLy5stC3fwxjyAvgTElx9MoV2
+         /pgg==
+X-Forwarded-Encrypted: i=1; AL+hErHNeU/RNdJqNw4bqDmgRHjoSryR64M3Wy62ZgS9c/M47PMSMyfCB0hQHLAfb1fE2nLM/ZasZhMiJc46eGV1cOOrOYY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WN6JEX4qcx6bWo5fw9HO9WjYTpi7j49HM6Za/hLNUIJcgEl4G
+	P2D1L+cHJb+s+S8B069utL9zZcSq74OcyYsoaDZPQE7enzERsR8kTXGoW7cfeaqITy3/u+M/O2u
+	H1Q2ITNzhk6tngnsIscr28w==
+X-Received: from wrn5.prod.google.com ([2002:a05:6000:2b85:b0:4b8:7c3f:5b3])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:530f:b0:4bb:680f:9a3 with SMTP id 5b1f17b1804b1-4bb887e220emr880601635e9.2.1796324429000;
- Thu, 03 Dec 2026 11:00:29 -0800 (PST)
-Date: Thu,  3 Dec 2026 19:00:01 +0000
+ 2002:a05:6000:4009:b0:4ab:7c3:101 with SMTP id ffacd0b85a97d-4abb514617emr88750808f8f.22.1796324434575;
+ Thu, 03 Dec 2026 11:00:34 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:00:06 +0000
 In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-14-vdonnefort@google.com>
-Subject: [PATCH v10 13/19] tracing/remotes: Use ring_buffer_capacity() in trace_remote_has_cpu()
+Message-ID: <20261203190007.2431041-19-vdonnefort@google.com>
+Subject: [PATCH v10 18/19] Documentation: tracing/remotes: Add detailed
+ tracefs layout
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -90,29 +91,98 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-trace_remote_has_cpu() calls ring_buffer_poll_remote() only to check if
-a CPU is in the trace_buffer cpumask, needlessly polling the meta-page
-and waking up readers. Use ring_buffer_capacity() instead to check CPU
-membership without taking reader_lock or triggering wakeups.
+Add a description for each tracefs file available in a trace remote
+instance.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- kernel/trace/trace_remote.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/trace/remotes.rst | 66 +++++++++++++++++++++++++++++++--
+ 1 file changed, 62 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-index f1ceb1733f45..c9d2e8731fdc 100644
---- a/kernel/trace/trace_remote.c
-+++ b/kernel/trace/trace_remote.c
-@@ -351,7 +351,7 @@ static bool trace_remote_has_cpu(struct trace_remote *remote, int cpu)
- 	if (cpu == RING_BUFFER_ALL_CPUS)
- 		return true;
+diff --git a/Documentation/trace/remotes.rst b/Documentation/trace/remotes.rst
+index 1f9d764f69aa..b02ebed4a03f 100644
+--- a/Documentation/trace/remotes.rst
++++ b/Documentation/trace/remotes.rst
+@@ -19,8 +19,8 @@ for which the host kernel can see and expose to user space.
  
--	return ring_buffer_poll_remote(remote->trace_buffer, cpu) == 0;
-+	return ring_buffer_capacity(remote->trace_buffer, cpu) > 0;
- }
+ Register a remote
+ =================
+-A remote must provide a set of callbacks `struct trace_remote_callbacks` whom
+-description can be found below. Those callbacks allows Tracefs to enable and
++A remote must provide a set of callbacks `struct trace_remote_callbacks` whose
++description can be found below. Those callbacks allow Tracefs to enable and
+ disable tracing and events, to load and unload a tracing buffer (a set of
+ ring-buffers) and to swap a reader page with the head page, which enables
+ consuming reading.
+@@ -28,8 +28,66 @@ consuming reading.
+ .. kernel-doc:: include/linux/trace_remote.h
  
- static void __free_ring_buffer_iter(struct trace_remote_iterator *iter, int cpu)
+ Once registered, an instance will appear for this remote in the Tracefs
+-directory **remotes/**. Buffers can then be read using the usual Tracefs files
+-**trace_pipe** and **trace**.
++directory **remotes/**. The files within this directory allow configuring
++and reading the remote buffer (see `The File System` below).
++
++The File System
++===============
++A remote tracing instance is represented by a directory in Tracefs under
++**remotes/**. The layout and files within it are very similar to standard ftrace
++instances. Inside the remote directory, the following files and directories are
++available:
++
++  tracing_on
++	This file allows enabling or disabling the remote tracing.
++
++  buffer_size_kb
++	This file displays and allows changing the size of the per-CPU ring
++	buffers used by the remote. It also shows if the buffer is **loaded** or
++	**unloaded**. To change the size, the remote buffers must be unloaded
++	first. Remote buffers are automatically unloaded when **tracing_on** is
++	off, no one is reading the buffer (either by accessing **trace_pipe** or
++	when **dmesg** is on) and no events remain in the buffer.
++
++  trace
++	Display the human-readable content of the remote buffers. Reading this
++	file is non-consuming. Writing to this file clears the ring buffers.
++
++  trace_pipe
++	Similar to **trace** but reading it consumes the events from the ring
++	buffers (consuming read). It blocks if there are no new events.
++
++  dmesg
++	When enabled, all events from the remote are redirected to the kernel
++	dmesg. This is similar to the **tp_printk** option for in-kernel events.
++	It counts as a reader of the remote buffers and prevents unloading.
++
++  dump_on_panic
++	When enabled, the remote tracing buffer is dumped to the console when a
++	kernel panic occurs.
++
++  poll_ms
++	Modifies the polling interval for the trace_remote.
++
++  per_cpu/
++	This directory contains subdirectories for each possible CPU (e.g.,
++	**cpu0/**, **cpu1/** ...)
++
++  per_cpu/cpuX/trace
++	This is similar to the **trace** file, but it will only display the data
++	specific for the CPU. If written to, it only clears the specific CPU
++	buffer.
++
++  per_cpu/cpuX/trace_pipe
++	This is similar to the **trace_pipe** file, and is a consuming read, but
++	it will only display (and consume) the data specific to the CPU.
++
++  events/
++	This directory contains remote events that can be enabled or disabled.
++
++  events/enable
++	Allows enabling or disabling all the remote events.
++
+ 
+ Declare a remote event
+ ======================
 -- 
 2.56.1.915.g69d5ec7298-goog
 
