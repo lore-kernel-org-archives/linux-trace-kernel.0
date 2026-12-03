@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295899;
-	b=g/omImnEXiThMgtpY+6l4x0pG1FBXYF20SsSVV8IRe7aAV09m7HTFDsP3HFKQI+uAUVe
-	 JiHdkcbVOq0y4+hBHffd85IuT/tK9NlwWj8BWwh/VVrTiV2s/C2Q74vX0jWxigN0Ml2CA
-	 8ZpsMNuy96l/UkR4q2xMTet4FcjEkAjSzTit23/hqKfuc1jdLpO8rc5mmQD6kIn3V+WKU
-	 jsfXIq9eJtN3xbE9iUQvjoPnaUdcGIPC2+jOO8N9VGz0FApbtTIkIfqIfGkS6CRUF7zaP
-	 3GNa6Yl3Yo0dsm8uIlz4JI/TXRl63gRoHrh2sdkekQ584F1G1Vg89z05rOhKO54eR/w==
+	t=1796296799;
+	b=OokD0g8lw9nXlOcf4GTXrHWWsp0UN7yyFEA63azE6OlRU4XD7myZM0mgmMpaiUCChBd1
+	 6JmCK3d/jNj06ASvQfJEaorEtuUBj3dEmJdRnf/IiiWJ949OGNNVNHtC+6vRSW8PTMyyu
+	 jvBLWWgkrHx6a7ers2I4uXGoTiZzxy2Jl6d61+eKpInSM4YWAmpaJ3PFwyDX/HcUq7HUM
+	 NhE5t+YIUh8xo8DIqp86DKRvjvqFYGpulBYXeOwRVyd6Y/i2rbB+8Lv52b+tLB8VT/TqL
+	 4M+f5ecgiYax8W/2mgk/0ByQ42P19ghHayVzSMdWiPq5qeAo72bHFD4iCtg/vg1O6PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295899;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sNK61ec2YwetahmllAWprTklqI4ksCFh+vIYQGJ2nPY=;
-	b=mLfe4ePF4mArqJkTGR+NsALboW0OpbQH9sca/mE3EPklLNFF0Nw3bsXpz1thm5s0Zzjj
-	 yDRnA9jb1bJhd8MgGQRrB5iFzNBhO1oaMH3S5Xhl5PKEEPMSDmm82C9+8BFScHKsJg49I
-	 VN0uWRZM0/loVsZArZ1LWoobZKokKK2xpvALonD9eQdOvrWVHbHumsbX3i0xyGcWNuIFZ
-	 YQ84kuKxE1Hg2cl0WN2cpWb8C0q30BwW05kPRXR+7+Ihf2of3GPfo3SuvRV2Vo9tZZHGp
-	 dGfZcuQzkDj+xcqCDmDS7+cXSYbL1m7Pm8nTaDi5Ve6WO5ygwgcHJ8zkBroyMq1Y8WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296799;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition;
+	bh=nCq6HCEaOmwacUpKQzAVNmGJH/V0oTLZXvt0XRNIfqU=;
+	b=4n76mDLvvea/0Y6+OGrU9lIb4DKfNDIDWuuzeowNkNtWc29577v0TIwTI9toQHTXKnyQ
+	 dPawnp4MsH0Q785cD9RrVkF1I/O2GNyK5oU6YyPG/x0gNpoNGbq0G+0aBPcoTDMuEmkCU
+	 j2BQuvOszgZHbzm2RczMOV4Gclyw7LJDv0XhrzYLX/bobQbI+nKnaiI64AXlMIBNMCLoZ
+	 xKn0m3k93qz9lUpq2tl1iwtTYY6KHOZ5Wo0mHbHjU+FHlLcs3TYmXpg7XUEKOXCFAVgP9
+	 6/PXJhjGkyGJR4SJ25MzHP1kbB+EQdwCrLlErjRboXHhv+AJ42irFy7/rOpkpg5ccTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxswfOQX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="g0Ok9lY/";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36480606A332
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB82606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCB82606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxswfOQX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18681F00893;
-	Thu,  3 Dec 2026 11:04:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295899;
-	bh=sNK61ec2YwetahmllAWprTklqI4ksCFh+vIYQGJ2nPY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UxswfOQXdCoiharSaxPQ2xfb6GJYREVweywNatJxUGKB7DSWpoDybzjr2WiNXH9Ez
-	 ku9zLcY7R9iuyBiGHmWQVgKlTIz9hJuKEC2dPXuF501+hGNHSeW+X8mZh+WZmkhI35
-	 lt/M3zMWYiV9Bx/SbBT/s78TJZIGd5WVPD88E07+o9eTxOk2yDXfXqjO2Mt9vBy1pe
-	 ZkfuX7OB7J5I8V8NRz6F3tG0WlteSNEDDRdQj2ihdgaDpVPhfOdJ7APIb0F+ySOT3/
-	 kxwokwFYvwcNSh4ISxK4DvcLx03u4ERKqTiwS07lltsU7y2M0fJYGRhacR8AgAOjT9
-	 SBkPcblRnjRMw==
-Message-ID: <sashiko-outbox-247643@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] ftrace: Finish removing subops after a hash update
- failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weiming Shi" <bestswngs@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203103722.3018885-3-bestswngs@gmail.com>
-References: <20261203103722.3018885-3-bestswngs@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 11:04:58 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g0Ok9lY/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796296796;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nCq6HCEaOmwacUpKQzAVNmGJH/V0oTLZXvt0XRNIfqU=;
+	b=g0Ok9lY/dH/bO6jwSvKGJi+/zQazGUQcWIFhFuWx6PY81nxHFrPjme1ubiKOSkKoepwHCX
+	Qw6hZ0F7WpyzwO6nTMxjGRfW5xJPV1AFx2rZ0PgnHM5sGPARkQMx2baOVsQmvzrkzLdwA5
+	0EmQ5KKtXDMH4+hT4t9OHHab9I3TbSc=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-668-oLg0G41xOYOx45l4NBed3w-1; Thu,
+ 3 Dec 2026 11:19:53 +0000
+X-MC-Unique: oLg0G41xOYOx45l4NBed3w-1
+X-Mimecast-MFC-AGG-ID: oLg0G41xOYOx45l4NBed3w_1796296791
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DF7AF19055CB;
+	Thu,  3 Dec 2026 11:19:50 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 06BEC1809B45;
+	Thu,  3 Dec 2026 11:19:46 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu,  3 Dec 2026 12:19:50 +0100 (CET)
+Date: Thu, 3 Dec 2026 12:19:45 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH 1/2] uprobes: Add missing read memory barrier in
+ prepare_uprobe()
+Message-ID: <axFQUZnsv6VDEjBJ@redhat.com>
+References: <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com>
+ <179629193610.2709886.11297976479121076597.stgit@mhiramat.c.googlers.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,164 +89,50 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+In-Reply-To: <179629193610.2709886.11297976479121076597.stgit@mhiramat.c.googlers.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-MFC-PROC-ID: LmPOXPPeN9cKaZtG92zGV-lLdwVAgSScC3korOZ90dk_1796296791
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ftrace: unregister_ftrace_graph_finish() omits
-  synchronize_rcu_tasks_rude()
-- [Medium] fprobe: flush_work() on system_percpu_wq under fprobe_mutex
-  can deadlock
-- [Medium] fprobe: fprobe_graph_add_ips() flushes RCU cleanup work under
-  fprobe_mutex
---
-
-commit 56709e03db270d3dcfbc9de74d45ec089fa5e472
-Author: Weiming Shi <bestswngs@gmail.com>
-
-ftrace: Finish removing subops after a hash update failure
-
-This commit detaches subops in ftrace_shutdown_subops() even when the
-manager hash update fails, splits unregister_ftrace_graph() into start
-and finish helpers with synchronize_rcu(), and defers fprobe graph
-cleanup to a work item flushed on re-registration.
-
-> diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
-> index d1f79a85ed2e9..8dea86a62ff44 100644
-> --- a/kernel/trace/fgraph.c
-> +++ b/kernel/trace/fgraph.c
-
-[ ... ]
-
-> +void unregister_ftrace_graph_finish(struct fgraph_ops *gops)
-> +{
-> +	synchronize_rcu();
-> +	gops->saved_func =3D NULL;
-> +}
-
-[Severity: Medium]
-Is synchronize_rcu() alone sufficient to wait for in-flight graph
-callbacks before clearing gops->saved_func and freeing the filter?
-
-On architectures without CONFIG_ARCH_WANTS_NO_INSTR (such as PowerPC),
-traceable functions like arch_cpu_idle() run after ct_cpuidle_enter()
-while !rcu_is_watching().  function_graph_enter_regs() only holds
-preempt_disable_notrace() and does not check rcu_is_watching().
-
-CPU0 (!rcu_is_watching())         CPU1
-arch_cpu_idle()
-  function_graph_enter_regs()
-    ftrace_test_recursion_trylock()
-    gops =3D READ_ONCE(...)
-                                  unregister_ftrace_graph_start(gops)
-                                  unregister_ftrace_graph_finish(gops)
-                                    synchronize_rcu()
-                                    gops->saved_func =3D NULL
-                                  ftrace_free_filter(&gops->ops)
-    ftrace_ops_test(...)  <-- use-after-free
-
-Because CPU0 is in an RCU extended quiescent state, synchronize_rcu()
-returns without waiting for it.  CPU0 can then dereference a freed
-filter hash in ftrace_ops_test() or a NULL gops->saved_func in
-fgraph_pid_func().
-
-Calling synchronize_rcu_tasks_rude() alongside synchronize_rcu(), as
-ftrace_shutdown() and ftrace_graph_release() do, waits for these readers
-on non-noinstr architectures while remaining a no-op when
-CONFIG_ARCH_WANTS_NO_INSTR is enabled.
-
-> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 47d565a1e2c56..5bd14c2e738f6 100644
-> --- a/kernel/trace/fprobe.c
-> +++ b/kernel/trace/fprobe.c
-
-[ ... ]
-
-> @@ -279,6 +281,14 @@ static struct fgraph_ops fprobe_graph_ops =3D {
->  static int nr_fgraph_fprobes;
->  /* Is fprobe_graph_ops registered? */
->  static bool fprobe_graph_registered;
-> +static void fprobe_graph_cleanup_workfn(struct work_struct *work);
-> +static DECLARE_WORK(fprobe_graph_cleanup_work, fprobe_graph_cleanup_work=
-fn);
-> +
-> +static void fprobe_graph_cleanup_workfn(struct work_struct *work)
-> +{
-> +	unregister_ftrace_graph_finish(&fprobe_graph_ops);
-> +	ftrace_free_filter(&fprobe_graph_ops.ops);
-> +}
-> =20
->  /* Add @addrs to the ftrace filter and register fgraph if needed. */
->  static int fprobe_graph_add_ips(unsigned long *addrs, int num)
-> @@ -286,6 +296,7 @@ static int fprobe_graph_add_ips(unsigned long *addrs,=
- int num)
->  	int ret;
-> =20
->  	lockdep_assert_held(&fprobe_mutex);
-> +	flush_work(&fprobe_graph_cleanup_work);
-
-[Severity: Medium]
-Does flushing fprobe_graph_cleanup_work here hold fprobe_mutex across a
-full RCU grace period?
-
-When the last graph-backed fprobe unregisters via
-unregister_fprobe_async() and a new one registers before
-fprobe_graph_cleanup_workfn() finishes synchronize_rcu(),
-register_fprobe_ips() sleeps in flush_work() while holding fprobe_mutex.
-
-This stalls concurrent unregister_fprobe_async() calls (such as
-bpf_kprobe_multi_link_release(), which avoids waiting on an RCU grace
-period), unrelated fprobe registrations, and module unloads in
-fprobe_module_callback() for the entire grace period.
-
-Since fprobe_graph_cleanup_workfn() does not acquire fprobe_mutex,
-flushing pending cleanup outside fprobe_mutex (or dropping and
-re-acquiring it when cleanup is pending) would avoid the stall.
-
-[ ... ]
-
-> @@ -305,8 +316,8 @@ static int fprobe_graph_add_ips(unsigned long *addrs,=
- int num)
->  static void __fprobe_graph_unregister(void)
+On 12/03, Masami Hiramatsu (Google) wrote:
+>
+> --- a/kernel/events/uprobes.c
+> +++ b/kernel/events/uprobes.c
+> @@ -1101,8 +1101,17 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
 >  {
->  	if (fprobe_graph_registered) {
-> -		unregister_ftrace_graph(&fprobe_graph_ops);
-> -		ftrace_free_filter(&fprobe_graph_ops.ops);
-> +		if (unregister_ftrace_graph_start(&fprobe_graph_ops))
-> +			schedule_work(&fprobe_graph_cleanup_work);
->  		fprobe_graph_registered =3D false;
->  	}
->  }
+>  	int ret = 0;
+>  
+> -	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags))
+> +	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags)) {
+> +		/*
+> +		 * Pairs with the smp_wmb() below.
+> +		 *
+> +		 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
+> +		 * we must also see the stores to &uprobe->arch performed by
+> +		 * prepare_uprobe().
+> +		 */
+> +		smp_rmb();
+>  		return ret;
+> +	}
+>  
+>  	/* TODO: move this into _register, until then we abuse this sem. */
+>  	down_write(&uprobe->consumer_rwsem);
+> @@ -1121,7 +1130,8 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
+>  	if (ret)
+>  		goto out;
+>  
+> -	smp_wmb(); /* pairs with the smp_rmb() in handle_swbp() */
+> +	/* Pairs with the smp_rmb() in prepare_uprobe() and handle_swbp() */
+> +	smp_wmb();
+>  	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
 
-[Severity: Medium]
-Can scheduling fprobe_graph_cleanup_work on system_percpu_wq deadlock
-with fprobe_graph_add_ips() calling flush_work() under fprobe_mutex?
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 
-bpf_link_put() also queues bpf_link_put_deferred() on system_percpu_wq,
-and for kprobe_multi links that worker acquires fprobe_mutex via
-unregister_fprobe_async().  If 1024 such works fill a CPU's
-percpu_max_active limit, fprobe_graph_cleanup_work stays inactive:
+But I guess we could use test_bit_acquire(UPROBE_COPY_INSN) and
+smp_mb__before_atomic() before set_bit(UPROBE_COPY_INSN) ?
 
-CPU1                              CPU0 (system_percpu_wq)
-----                              ----
-                                  1024x bpf_link_put_deferred() active
-                                  fprobe_graph_cleanup_work inactive
-register_fprobe_ips()
-  mutex_lock(&fprobe_mutex)
-  fprobe_graph_add_ips()
-    flush_work(...)  /* waits for inactive work */
-                                  bpf_link_put_deferred()
-                                    bpf_kprobe_multi_link_release()
-                                      unregister_fprobe_async()
-                                        mutex_lock(&fprobe_mutex)
-                                          <-- deadlock
+Oleg.
 
-None of the active bpf_link_put_deferred() workers can finish until
-fprobe_mutex is released, so fprobe_graph_cleanup_work is never
-activated and fprobe_mutex deadlocks permanently.
-
-Using a dedicated workqueue for fprobe_graph_cleanup_work (or flushing
-outside fprobe_mutex) would break the shared-workqueue dependency.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203103722.3018=
-885-3-bestswngs@gmail.com?part=3D1
