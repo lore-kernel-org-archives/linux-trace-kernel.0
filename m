@@ -1,102 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796315266;
-	b=iHNw+qYnD5nNpb4FlIZ6X48VwkT4Vw2jxzCmeFfmT16HMwCeFi/0YEffSQ2DY7KKzgpn
-	 JuUSQ8QgE4mCODL5TJgAJ6GVpldV+KRmeK0RuH4pDqqPIq9NDJVS0hiuvRmr2PqQanrI+
-	 ncQE16qGpR3jwObT11C8t1Ec07B8GOS4vI8eucq2B43Kyt2rnYdkzpS1BJfOAMiTTVMLi
-	 Pyns0GBFlZhSBALnKbWNV3eKshvUduFtz1t5aBrVgISSV+b9NSNCzSc2TrHro7PTyFC1u
-	 EpZrrmPPlbT3GQtHvVRFFVVio+9b/+4NIsREZW9NBuqn4nt6BNO9J8xjkW3w5M9GNaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-	b=3Z4OmQZ3XhDO4TLSUsuxOTA2XVARD9IVvMM8adSjJmwZG0aX6ne7dumyoWE7hss7Yvqz
-	 YOo+iRM2h6ngQUUC05s/AkVvDB7tVKXvF1U2cSluTuKX+YHA/p9gMg9OsGlRnGgAmdeMz
-	 NKHcP6wPmspxXQPj1cMBLn2BwfYDsvTzEnDXPM5sknDdf7w7IBU9/bQqVBw16uw8PYSrL
-	 ZUuoQd/5NVdqF6UwCGY1sLtSvgqt4RrU4OddB6AaZ+vIMmLNZm7jT8GtrFTCtwqFDD0Ml
-	 NwH34ZUcLRYoJ4e8EW3ITzX+BIEk7e7CdY9gI4Ip7OYneEPvwCD03+082oKHOGKyH4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ALFooOBV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796316287;
+	b=dZbpoU+fsuwjHAfnlMt1kjquOP9LXtqh5Kt/wvbzkPHZFZDFsB3bAiR9wJDPK6yMqk76
+	 7jduoDW3Jo9IFk7VgkYqE/ljMpVWsUevsNEBXRw41wuq1GqhTEiiYBF14TFBNQkA9MD7M
+	 ygPmZhUOySrycHNrcu/6mBbV/iizB3+ww3/5P8jDik/rkyVjV6QylI7bCKHTFYREzJy7e
+	 LAyNCasbm6vRZzTvi4WKfjIVL46qidu7I1WcYr3a317+4p5fQvEUsBcNijGDVRmqLm3lf
+	 Gmc6JWorRv7pSKqdW+P2Zyu6j/kcKm6W7IVs55z8qCV9EvpkJkGK5w1giBnc2kluG7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316287;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vmFYmCqr2RbgVXIcSAYo7D2gUoztp4fnhzHJ70w04ak=;
+	b=PzHUC9Swair/9YElNLX/sIJDv6jFiZNsFuDoBuPF+swSIC5CiRQ1mN2cqB62CVT9LrQA
+	 AmiZAsRVePE2ylg9l1GCw53fkOH6uKZy32hW/o6L/usU1K0423rwyZNe/9pWfpfT6OreB
+	 sp/mzytVUj3pECfv+lcJe/1rbYpqJAg+3b29mhfP8EEfgEZK0BKfnB1uVsT0r+LwyC0fy
+	 8ea0L+zMayHnfM+DdKC3xk1QooECPzFYXo41dcZmhDNJrVoRy56ad4rr+gxlehM24gG0S
+	 wS0kUzwQOpzcQN+siqhKQCmii4tNw4VopRLeR8NLTsEVNZRqqbU6GM2sVPelixLondw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=jPZQHYya;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="l3B/Y958";
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBB8606A335
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DBB8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B28D606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B28D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ALFooOBV
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c525857cddcso5135166b.3
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:27:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796315265; cv=none;
-        d=google.com; s=arc-20260327;
-        b=icfVfKBfIBTbe2jGKqQxlrK9J0gQ/Pdv8IpI30r4qITSQjp7w3I+JZilcJFMjM4yzh
-         mm43lWtFSx1ln1CVBHqWFUCmy5riC2fAB0Of3XpeaRADDavzsM7T2gRD0wI/C7D7uUxB
-         4fOT6PH+Qo1o60ASX3ZAd+OSGdNxqdbYwJ6R48l9NyQn0fOlTsn33SsvGhKNWbQpi5Pw
-         PUJnPwloLJq/co98PZlYWmTNSXEB3NTehF/U+wAQB10hyNslJp6Rsx2HbQvAdQXTrjww
-         r3LIWPU877iMaQaWv7pidhaZxJDIPDHXEgVF7OhV3oqMoRoWQfZxi34lvel2pCqIhver
-         bK0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-        fh=64RbbTvLDYe+mG2q5x9KNidzUOcNLe7izR+ujW/XThU=;
-        b=bEHqZj6LBcHuVNZ0HuERpjiZp6rJ9xpehH8t+mABvf+AU5Z1QK0Fj+siArUeuionFX
-         MtJt6XsCljkgxD/YTQFzS7i+huY9xXPUkG+DIPTI1oipuDRCgxUMaRYXeKL0KQuN+omr
-         OEQWQAB70fPEmrpVhi+I0rKLg05d+l/XGK3f36+J8UEWOQFrOccriTiWh0dl1BGmJuyv
-         OriZlQOtIMPbioSCfnDmqYxPGTnHZ/2M5OMS6Y5UNkWk1Uya687gA4M1GwVs8BjqAMmH
-         6yn162fysr1RJAZNo1lbhiyZWgsrffzPVXwNm9bJsE7m9pYYXotEr/gKRSbo8WDPBIxL
-         YFBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796315265; x=1796920065; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-        b=ALFooOBVP/Ot6LK9cIoK2rW/c29DtFbd6tZuzJyKCJKXKBGBo1PSrhzh/y/+ypONKf
-         mFOZW22t5dOAHVQhk4ietTqVUQXWWEluNmkspRIdbt4AD2R1aSyNz6mLb3HXno34xJxe
-         UfpPAiWfZ3sciLgJP//Bj+N2JJ8QsfHALwVEraYenNIS0ZGubsbXE4JI2uXePPufGOCf
-         OFP8flq0ruIJp5PPq9r/i0QHxg7YycfGHKoAUj9gWE172RndIrGcUhnIgpx369ltIAlF
-         tNsdgFMoZ1Hd03H7tx6iBEU4XvLT3Z/VMc2CYPR74+3pQi5EsW8/TVUF2p59lIrs+AA1
-         K2YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315265; x=1796920065;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-        b=wERIJ42m/lPoblvdSmHDvm/9SCEZFHqdRY1JY6PIw0teSwYYVmXvh4yLNWNwqjpDos
-         FU5oxLjS2Gm85rbVHOKzMS8BFyYkuYV03XXPSwYr0IFDPNdnE5neEXCYnIOWPMc/Rg0S
-         u9BeP0IupBf5gAMB6GdpgK/duIvhVEvTXqyshOb7VzuYIRZqjAvWwC9KpoWIbNnVbSMG
-         C0yur29YwrKylz3UXqUMgdQKQRAFOl6T3dpqs1MrGKWuH46u9wgQOjaM84+mje8Kwp0u
-         38ni+0SXo4mCahcd/bfqplKc2h/3KnyFLBPgW5N6UVAmZEXO4TUR6JtnLKfS5GB9AVB4
-         9Evg==
-X-Forwarded-Encrypted: i=1; AL+hErEVTs2Mo7LeXLicVZkqH+DQdn6yj7bzqPctsdXg45n9OUGUqC8TJQwVQuZwf0MeTYjPcttWOcKV/TZy+DVb5ugiiqM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FvkgqsmKp12fJQLdh5Wev6uNU9p22/S46vpvpn/27kJeOWaKb
-	C9CJ2/IUDXTV18XzF9YGpeQn1h2YEXolNW+jkPZ/nHYS9lyCwdIRKswFjlBEuzlYAlNYcY2+/ro
-	KJxas+pwvDS4KcUqWa900LkF/R8dGqVMnTZel7O0m
-X-Gm-Gg: AZFdTZcLpsT5CV0C7sr29js8UVRI0nxl7PO3+ldUvVfHh+4nFlypbogEOvs9vYLOZrb
-	Mv2tHn9SpRUfT2HXwOHAzQJKpKVThdXau9DBrU8OZDsmMo64V0UEza6sqM1JmVe7MUNRjWTFiyg
-	6C6uN2q1ZzzzCjMjh/jHzFbJIsBDy7fukipZOsnRSJaM5PuZ2+Vh3qaFSZys/ot1T5M0GB5ORRI
-	z1mx1v3gZrB3Xxs0ViA5jS+c/EIe7J/4Uj2ZUqpvs2BfYgf4kfjRwuf28BPsFXBt0r0woU648eg
-	iFIGFmjULCvH/xjuOxZG3z5VB3sgqytpduVlADy/QmRwVuV9rrstm8uLPJV20eNKToCb8FzB9rz
-	qa3+b/VAzTt1SvfbDic2T/7w5e8zufe5Z7A4sCCdOPFG1CoVowil6a9VHRVQzjQSkjLxrkh1SW7
-	Hwf7L4yCBvXUvHJvG2KgcmiWtDvUK0k4aMKJaxXdKtuvILrZhUeASMV773MAZEYxACgdSlW3c7g
-	xWZwIjMmhU=
-X-Received: by 2002:a17:907:1c9c:b0:c49:df95:fd0 with SMTP id
- a640c23a62f3a-c519ac70721mr2620749566b.48.1796315264219; Thu, 03 Dec 2026
- 08:27:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=jPZQHYya;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=l3B/Y958
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316278;
+	bh=7XNpVo3N8EzKInAi8FlLvITxIBLKSHYxFSUd1OXu2DY=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=jPZQHYya2Tr/U0oh1NX/W0U46zlTlO3WZWKO6P9PQqfXfkYB7WIheQxy9IDs9WOvA
+	 0QZsrq8A9zUg8qJ7hq3hJbDtL7Ack2ue2cki/mAEwq5eRDBvUP+yshyAzW6rPvjpq9
+	 r7qImg7j0b+OvtOZcH1kxqsK/hHPdiBi1GAHPQ5KM5Y+CgWidMHSaswnk3YPf4Ll2p
+	 Mk0voa8k/c68k6Ncjd07ySJv08qlxkYPOQ6Ppu2l3cyjy3lrNO5qDLmBVyZyW0X/AQ
+	 l43Yndp7xbY6oD536FuH/0zMKDW4klJw4HwHkyWWEPaSsWRDP/3+bokvsJ1OxIbsqh
+	 8IQsigksNEGuA==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id OINgPm6MR4SSv5320ug2qQ
+  for <linux-trace-kernel@vger.kernel.org>;
+  Thu, 03 Dec 2026 16:44:38 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316278; bh=7XNpVo3N8EzKInAi8FlLvITxIBLKSHYxFSUd1OXu2DY=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=l3B/Y9581WIF4NFuI/b3AYQ/T4R3lDQabQlCfIfBBa7zqG233s7whNuuTWXhjLbAa
+	 edkDhSTq7J/U5+oOwaiahYmiTbynOAKj7l9mIBV5GOwvFwDShsVQThrW6bdd3A/thT
+	 eC1LOIGkEuDoEPHVq1iDu9fzuyCGgKKOzOd3eJiG4QjZ5l9AcFxR0Eez5gEw6geaPj
+	 ldK4rKKsjAklLwGHjaJlS0G2RwqkGkbkCb6XiDZWN7lDpRBM74P2f5/sGnLV4e2WBm
+	 QGNZ6i2yFNLkn8zsQSSMXcVnis/5YsIK6IKdjuH1QNojrWJKds75BLpQZxQF6jYk0l
+	 cRoAvIic8naEA==
+X-Session-ID: nA9rDiOGRF6CTOQ8LhQwog
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: I9n/KoMlFqJZ+Hm/Fq2q+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id nA9rDiOGRF6CTOQ8LhQwog
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:44:38 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Daniel Bristot de Oliveira <bristot@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing/osnoise: reject a zero sample runtime
+Date: Fri,  4 Dec 2026 01:44:37 +0900
+Message-ID: <179620722295.2187910.14090340832228644346@skku.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,79 +88,60 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-11-jthoughton@google.com> <sashiko-outbox-244732@kernel.org>
-In-Reply-To: <sashiko-outbox-244732@kernel.org>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 3 Dec 2026 11:27:07 -0500
-X-Gm-Features: Aa3M54q5v25iyqE6HGG_Z5FXsu61Sks3hdjSG-mR1ZsGJbbu9E94uOG1_ZtVkVg
-Message-ID: <CADrL8HVa6Xiae3+qgJ2qQ-m-JrEwY36RPzqiVMngtSpQjZxsDg@mail.gmail.com>
-Subject: Re: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
- current->mm is NULL
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 9:53=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] perf: arm_brbe: false WARN and broken filtering in
->   filter_branch_privilege()
-> --
->
-> commit c51cfe7734b475135fde7076d5f8a8f55775551a
-> Author: James Houghton <jthoughton@google.com>
->
-> uaccess: Refuse and warn in access_ok() when current->mm is NULL
->
-> This commit adds uaccess_without_mm() and updates access_ok() (and x86's
-> clear_user()) to warn and fail when current->mm is NULL.
->
-> > diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/=
-uaccess.h
-> > index 9f5bd9c69c249..6ce7d0fe3bf9c 100644
-> > --- a/arch/arm64/include/asm/uaccess.h
-> > +++ b/arch/arm64/include/asm/uaccess.h
-> > @@ -17,6 +17,7 @@
-> >  #include <linux/bitops.h>
-> >  #include <linux/kasan-checks.h>
-> >  #include <linux/string.h>
-> > +#include <linux/uaccess_mm.h>
-> >
-> >  #include <asm/asm-extable.h>
-> >  #include <asm/cpufeature.h>
-> > @@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr,=
- unsigned long size);
-> >   */
-> >  static inline int access_ok(const void __user *addr, unsigned long siz=
-e)
-> >  {
-> > +     if (uaccess_without_mm())
-> > +             return 0;
->
-> [Severity: Medium]
-> Does this cause a false WARN_ON_ONCE(!current->mm) and break branch
-> privilege filtering in arm_brbe's filter_branch_privilege() when a PMU
-> interrupt fires while current->mm is NULL?
+The osnoise runtime parameter accepts zero, allowing the tracer to emit a
+sample whose runtime is zero. Reading that sample from trace divides the
+available CPU time by the zero runtime in trace_osnoise_print().
 
-This is right. I'll most likely go back to the v1 approach for this
-series, so this won't be an issue. :)
+Set the runtime parameter minimum to one microsecond so every emitted
+sample has a valid denominator.
+
+Fixes: bce29ac9ce0b ("trace: Add osnoise tracer")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+The reproducer mounts tracefs, writes zero to osnoise/runtime_us, enables
+the osnoise tracer, and reads its trace. Access to tracefs requires root
+in the initial namespace.
+
+The decoded trace is:
+
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:trace_osnoise_print (kernel/trace/trace_output.c:1601)
+  Call Trace:
+   print_trace_line (kernel/trace/trace.c:3090 kernel/trace/trace.c:3256)
+   seq_read_iter (fs/seq_file.c:273)
+   seq_read (fs/seq_file.c:163)
+   vfs_read (fs/read_write.c:552)
+
+The patch was tested on v7.4-rc5 and rebased onto tracing commit
+175e5f3eddc6 ("tracing: Use test_bit() in event_enable_count_probe()").
+
+ kernel/trace/trace_osnoise.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
+index fbba42286747..f0af4133a506 100644
+--- a/kernel/trace/trace_osnoise.c
++++ b/kernel/trace/trace_osnoise.c
+@@ -2648,11 +2648,13 @@ static int timerlat_fd_release(struct inode *inode, struct file *file)
+ /*
+  * osnoise/runtime_us: cannot be greater than the period.
+  */
++static u64 osnoise_min_runtime = 1;
++
+ static struct trace_min_max_param osnoise_runtime = {
+ 	.lock	= &interface_lock,
+ 	.val	= &osnoise_data.sample_runtime,
+ 	.max	= &osnoise_data.sample_period,
+-	.min	= NULL,
++	.min	= &osnoise_min_runtime,
+ };
+ 
+ /*
+-- 
+2.43.0
+
