@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324437;
-	b=wpSRJNiIu2Oo5/u1z7bJUDEtO5DDuSMkWfMVnmQp46W12wMUN+NuQV81v31gfr9OBzYL
-	 ASZm5BL8hbDCgQqzll1pkP/T93RwYssNe1Zt106wFMMx5WUhfmVhJpbucXfGCAL9meZ61
-	 /1aptAGEvbo6OAr4BbxcUOTvny0IhwWuRvG4tfqRJ+jzok9bxamXSWrPCp3sfTpQcMGI5
-	 KoSafLEOf1gRS2YFJWPQ0nU+NqKNTM9nyEON1Sa0eKofkHNO8fuArDOc+drEWw4bpbsD4
-	 2pk8yVwO9fgY+CVSb0r5ZuQRE8U73N2R37mgsGjoFlvelPuROK36FacVUV1cJcZ62lA==
+	t=1796325490;
+	b=pB5WqaCrNBNo3kk90sOs8f6RTL0IzxnmYwtRrIa+toiJjHpPRYsGfXV45Z3ndXoQaupO
+	 DtbxIEtdbq6Mj7x4gtfErDphTLzzQeRXX8xL8eIBsV4HkbSi78uIPQZJ7AGZDsUrlCuHB
+	 /mRwQx5nAcxblJQ46SMY4XHA8aBJPPwXo8uXtJ8QVZ8Lj1Aa5b84ibYfmCzVL/IMbWkAB
+	 Ce4pdvE0kIuxYaB+DYW1EgItqM3b7Bd7C5keJlfdq2KtYjv78nkNC3JIy3kNcJi3VXrZY
+	 R9qt4YoXRCYFPNeznv4Btq5rm4vUnDdbA0SyM0bZxflqezI9VFnOf3G4WYQMPQKTSaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324437;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=NqK2gBHPJyRBn2YxjY64rIjFbE1l6YT1GEbm6337qOc=;
-	b=L+zrrugx5uOdZH3QydwHl8mODYP2xmwasT4O8GqY4w4wSoHtRxGmvv5pXL9AeT9FOuFz
-	 H7Z6z5m98Sp+Zy4k4Yh9IWNLNio/GSwrDsJVbl/Z9CldcVMZQFySekl4mWeMGC72Wdd+0
-	 eZeuBBgkIDLNWwMlxx1AcZ5x1KbSRHyD28mFd1yl0UMKDen8MYDt4XqRkIdevx1JVcgXK
-	 FNULg5HIMqcOBXB+HBO9p7AtBRZJyU4YAv7466QV/LjC3VJrRlBYDLQbgd9Vqjqc+DzfC
-	 VaWqEF/GOB3T6o9tLUW3gfOyQbNb3f4wBNGx/1wbPUvfMXtOA07ulR23gI0VSCRDp/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325490;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=rp18z10qwz5FTgwTRCpHzfz7sZs9g4Ovr737LXlH8Gs=;
+	b=btMInBfF701jmQI9ASC0kHe923/REiGJdKdp7uAv0Xw70uXkMS2D447jYUJUG6D0ILfH
+	 iwRfOKhzUP6FTDh0EFgkSFStkxPmN2dDzAtVAtj23oKLKEbC/oHt2pqLdX2Tp6Pc1k9lY
+	 i4Mlao4Ug/OPf+oKPC5fSdpd6ql9P95jEeL0NO+sQH++F5MjSFq6Nid9AT0r30vbFqKwP
+	 m2HJn1CvZSam9TU5VULs+PBX30fz1X58Yz6EGuxnwcoJy7ZIvPJHXyHDcRoqy88l4MRyL
+	 GoAloR7IOuKnrqr1gn5TBYjP5xrYd+E8pmvKUh3Rpb+8fcrEjJ7tqFuCjP0IAkQQMOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UVfAKJlg;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbRKSYbZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F3060A5BFE
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F3060A5BFE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FFA606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UVfAKJlg
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb6bac1e84so817595e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324436; x=1796929236; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NqK2gBHPJyRBn2YxjY64rIjFbE1l6YT1GEbm6337qOc=;
-        b=UVfAKJlgEJsxmt6pFNvB1DtR02KdjeJI6ooxvg56+KzdHSoVQ8j7JHrzRfiGkXlz/i
-         vuM/FWx0kbxF7T6OB+R6P/mKS0EHQ1aE9yT4KcedCS9AY3/BQhxtB5fTRqrDtPH2smPG
-         YVyX0wod7iKoAYHpgZwIbQm14MH8KrmpzEzEWvR+Y6n9tgAzVZt9+RWJgccIM25RiHos
-         NjWVBMT/ZD9M1YaYVOH6Ryl892aibWAUbLA2CkjH4UG3ezyquG+56k5eiBfybKBuyu9X
-         4f6tQs5b+JjvaiE/LQsQ0wJumpb6K2/F0//a/BCAQR5vwb732+Lw2ZAB9q+4A199f8Na
-         WBSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324436; x=1796929236;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NqK2gBHPJyRBn2YxjY64rIjFbE1l6YT1GEbm6337qOc=;
-        b=RscfEsR6RLvQsfer+7nM14kUJu5Qe4uxIcEYnj3ECGDKO7Ge5uW4dTOAFaP5Br/p9A
-         vssefdpCwk11FEmcaWdmLPrKMTszMVdQCARJsHW5uRG0Qe9kxDH7hT0J++gaxjG6yZ22
-         DqYiky6v3yc8Ytu59ajTRSME+Rq925w9NvXWJAn7QdTK0aHI6UtwWzhikkJ8SK5d/Hxk
-         Z7CZII6RJxzWq7esfJT93o/2t1AIJDED2PXdTGS3bmy13kMOYhIhSLnPOvloKB1UcSXY
-         7I6mL+bCT79S7mBgpqRFC6Ysk7h9iVV6mNJycRx2wd91aOron9tIcClRO0mQOUxhrPS8
-         lSjw==
-X-Forwarded-Encrypted: i=1; AL+hErFkQABOLp1km86b/iYW3FpvDBPaQhR9ATVnpxwlZFjpzFl62eJu3rZcY1QBYmpWJTNNEWv3Pl0BS2pGpMpm7zc2MOw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xA2oWRdQ1lAgT4Yl8rDbzHZm9+NQMeCdv1Cqrqaw49vspkoLZ
-	L43Ic90UUG+TOr2/owK13MFRHFLltnWDZ3iZW+h/tw0tt0ONpV/F/GclSp1UXHW+1sE8T2CtOwu
-	4GZynBJL8e8kBTBjyh7/Fcg==
-X-Received: from wmbgz8.prod.google.com ([2002:a05:600c:8888:b0:4b2:2ec5:89f8])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a11:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bb888120famr894581375e9.16.1796324435527;
- Thu, 03 Dec 2026 11:00:35 -0800 (PST)
-Date: Thu,  3 Dec 2026 19:00:07 +0000
-In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbRKSYbZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFBF1F00931;
+	Thu,  3 Dec 2026 19:18:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796325490;
+	bh=rp18z10qwz5FTgwTRCpHzfz7sZs9g4Ovr737LXlH8Gs=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=UbRKSYbZRDvTp4BD/nTqbVDI21WfxAZSzKmc+whIT8Un99MS1ml+y/7YQUmKLDmwX
+	 KHtB65LJzQeuV0fhSAbVtQ9btxnSYkxPnInShZ2l8kgyldJVunn8nKn9YC3WXcfnNG
+	 lDZ6AGNo64HBrTq0l2k1dYF/DUYuQzvduk0gNnpyQGgORfL30wFy17oxks9H96GLid
+	 l0px1Lac60DCJSkZehv3oTDMid6h+CDMFCeyXDdLMdMEwaL/c2zNmJ8N2zRlq9VmmT
+	 Yf1H00OZl1lV2xyUnATt/ug8y7kEP+9OBs48JAFoi35ZhhR0u4/eCA1DEgFHt5saGA
+	 fOzrvUeCxyd5A==
+Message-ID: <sashiko-outbox-248481@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 04/19] tracing/remotes: Initialise pos in
+ trace_start()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261203190007.2431041-5-vdonnefort@google.com>
+References: <20261203190007.2431041-1-vdonnefort@google.com>
+ <20261203190007.2431041-5-vdonnefort@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:18:09 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -78,56 +59,32 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203190007.2431041-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-20-vdonnefort@google.com>
-Subject: [PATCH v10 19/19] Documentation/kernel-parameters: Add trace_remote
-From: Vincent Donnefort <vdonnefort@google.com>
-To: rostedt@goodmis.org, mhiramat@kernel.org, 
-	linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
-Content-Type: text/plain; charset="UTF-8"
 
-The trace_remote parameter allows configuring a trace remote on
-registration. The syntax is similar to trace_instance.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tracing/remotes: missing Fixes trailer for commit 330b0cceb306
+--
 
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- .../admin-guide/kernel-parameters.txt         | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+commit ede635e2c0b35dc11a997c88c0a65317166e1848
+Author: Vincent Donnefort <vdonnefort@google.com>
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 176648941aec..d000bd5ed61f 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -7848,6 +7848,25 @@ Kernel parameters
- 			See also Documentation/trace/ftrace.rst "trace options"
- 			section.
- 
-+	trace_remote=[remote-info]
-+			[FTRACE] Configure a trace remote instance at boot.
-+			Format: <name>[^option1[^option2...]][,event1[,event2...]]
-+
-+			Supported options:
-+
-+			dump_on_panic   - Enable dumping the trace buffer on
-+					  panic.
-+			dmesg           - Redirect tracing output to dmesg.
-+			buf_size=<size> - Set the trace buffer size (e.g. 2M).
-+			poll=<ms>       - Set the trace remote polling interval
-+					  in milliseconds.
-+
-+			Events are a comma-separated list of events to enable.
-+			If events are specified, tracing is automatically enabled.
-+
-+			Multiple remotes can be configured by specifying this
-+			parameter multiple times.
-+
- 	trace_trigger=[trigger-list]
- 			[FTRACE] Add an event trigger on specific events.
- 			Set a trigger on top of a specific event, with an optional
--- 
-2.56.1.915.g69d5ec7298-goog
+> tracing/remotes: Initialise pos in trace_start()
+>
+> When *pos is 0, trace_start() passes a dummy local variable i to
+> trace_next() to fetch the first entry without modifying *pos. In that
+> branch, i was left uninitialized.
+>
+> While i is discarded and causes no functional issues, initialise i and
+> keep static analysers happy.
+>
+> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 
+[Severity: Low]
+This fixes passing an uninitialized local variable to trace_next(),
+which increments *pos.  Should this include:
+
+  Fixes: 330b0cceb306 ("tracing: Add non-consuming read to trace remotes")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
+041-1-vdonnefort@google.com?part=3D4
