@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327415;
-	b=mC72pr5zmXxWGbJP0OraW95vhDqD51VZ4GGTrnwrMAJ1ygVDNco+tT6BDfetzueRr5HQ
-	 xB5Us5UtHN3C3vE4W8Zgn/N8tFGs/oIjQ8By0Mb/mySFy466i3hkq00+do1oSmopMXdsm
-	 aUD3yg5Nog1H2+9WO6W/+hwV9Vz1j3QxJihL5T/jMZqF7e9e8bAYiUmHnXz5Fr08TGkXd
-	 z5rlHFHS/7nPbVDPAei1EFgMJVSMkwFDCZn5nuRNg33H0LksCDJCwIqGMhm7QSWp0mUoN
-	 PVv8WjLNn//HygcjhgDqtDuVwJyZXNUTaExygI34Y1ibBI0vjQWN0kR+WH7TnkE/5hQ==
+	t=1796327431;
+	b=gBvp0BHsVZnbiaCpvYVz3c7LJL2eLKtUIp9EubjrGWnDcR6lPHYDIxtDNp/5H3XH3RWj
+	 6r2beojeyRuXckghQI3jx6nzLipDcpvpY3RpKFBBbQzVst1FEW97557TAfQR3Ns6LFYPY
+	 TBhNL8xO6vIfEiLM5Jsc2Z/LATCdTfSs8olVPTIzbg4LuZbrg8wnBViebykQI7DmTG8ti
+	 8OG4faEVDoQZVZ9upN/LDdM1jcoLKWVjHYawwKfiLchhl+ee/T0XXya0uF9k2cqsx9yLm
+	 pkn7fh/PVccfEXAMB5oO5qM1c5J0MSFmH4V1pF5m2csth++V8IHMnC+i2l41LlBAR/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327431;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/nFjdA8sYpK6bukyEWRqn8B8XmTOoZNvZQpifoYOv+Q=;
-	b=KZV0GAdKDB1NIYyr3TGZVldZQPoG1QtQVgw8j37VRDrLFJZdtxf+COFZmbDJq+hmhTea
-	 jwsxX+kzSa1aSJ9Ec/Z8wqZgI8efvdk4J+H0JHKoMm6mPapXeKrfFsHWMK3WWDfjZRmcS
-	 zc75t/K5/PKtak9/nvZ9RX8iJlv0DVI1VAX1dsUgVf5u3KYILH+4mcmTl1QokM93/wbPq
-	 hY10T64sTP+UKj0hPddtx4wcPomdDqwZG+ayf7KiSFHvUWB2f9aMYlXgZNInQAQcUMyLu
-	 if/Q1YwrP4ooaAHPqt2jB4PjvuU5NXVQBCiwICpjZfTDf6skJNd+i4mumDFlFNaAl4w==
+	bh=YHT4LRCSRTaRNv48zNC0F4vavpjhsjHXmAC/xTvqBS8=;
+	b=Y8bgUzMaCfoJoESzhOoNpYvBkTFXWyJaB8d4RyXm+iR3hEW521P7v+Z6KAmClD05jUvu
+	 NKrXR75HA0cVhcF7uxsb3lJMMSVTnvDTZowKJu0bFKbclzgGOnF1Mfg/TpsEQ0HHAciBg
+	 233yJdmQna207BLuBXLeL1K4SH5E9elPILysT6uI4cfmh0B85KQDV/qFthZZI3/a08ioH
+	 WrZ/2zNedva1r7G3WzdzXQD6Ghj4YslyecDAHhK95ISczWZ8TgOIuOEONJdgg5rxQ0Scq
+	 cYQ0Xthul7zo6gKvueAYy+FV5UFu5PshW9L9d1MLNmDrmWCs9H3p8UY8pze91YZg4ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBRfppDB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxhw8as9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD474606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:50:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA44606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBRfppDB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41BC51F000C2;
-	Thu,  3 Dec 2026 19:50:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxhw8as9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9201F000CE;
+	Thu,  3 Dec 2026 19:50:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327415;
-	bh=/nFjdA8sYpK6bukyEWRqn8B8XmTOoZNvZQpifoYOv+Q=;
+	s=k20260515; t=1796327430;
+	bh=YHT4LRCSRTaRNv48zNC0F4vavpjhsjHXmAC/xTvqBS8=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=lBRfppDBlx31TuTA4q4LU3YYmb0oFEqBBzwXizBFw4gIHhTo6Wtl7mFcucvd8vLk6
-	 R8sb7gAyC6GIE8rbmrKJqfpmPmhtEUPiXipadHNY8THydaVyKaWb6a+tLExos5x61r
-	 SsKhYv8v/erpT6St4/hL4tHs9kiIY3JGeUn6DgV1Dn+bF4Tv4rckTT8WXLCbfDDgoc
-	 g68IDpFkmxEPeb/qK2QDpHcy6T4nLn5/BSAP976lSln7SI5EbKVnje0cxA5okTzvRr
-	 CmFbW7TNlq5E/Bctp4jAMWw6wpkWz/a8Ci4irco13QO37SA+sc6kCUTLdj9RbbXsxZ
-	 kzp8TBh0IxaaA==
-Message-ID: <sashiko-outbox-248559@kernel.org>
+	b=Cxhw8as9xaSiIifFYNUJXrhtCYWYlppUCS42uXhi+rF5ZglHM9NjNYKvLs8HOzTQj
+	 qX9z/vUrWjU+BIWE3g4WGYujiuFlsOuvGYkwwg++has3SraBDYgKjD4Jn5gMbxLICs
+	 zUNujJ3VSwfU+xUkBX364OgMIcg6DZ86eTLSoytI9rdHgHwXJrX2t2iZvrkPMHpwtq
+	 RfQB2Weu/0zHAfnhGkVs2M3tgARxRzgyxfoy4K/7nOvAdvOmxCudv3gS9IqDZlySZG
+	 UFYQ5OG638gV3UJw66ur7kMV3GhwZLvA1Sftn746SqpE2DCqruXB5Bu7z5k+ghUdGU
+	 /Q+529O76lBbg==
+Message-ID: <sashiko-outbox-248560@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 16/19] tracing/remotes: Add poll_ms tracefs file
+Subject: Re: [PATCH v10 15/19] tracing/remotes: selftests: Add a test for
+ the dump_on_panic tracefs file
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203190007.2431041-17-vdonnefort@google.com>
+In-Reply-To: <20261203190007.2431041-16-vdonnefort@google.com>
 References: <20261203190007.2431041-1-vdonnefort@google.com>
- <20261203190007.2431041-17-vdonnefort@google.com>
+ <20261203190007.2431041-16-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:50:14 +0000
+Date: Thu, 03 Dec 2026 19:50:30 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,75 +60,112 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] tracing/remotes: missing upper bound on val in poll_ms_write()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] tracing/remotes: test_dump_on_panic() omits readback and
+  load/unload checks
+- [Low] tracing/remotes: test_dump_on_panic() leaves dump_on_panic
+  enabled on return
+- [Low] tracing/remotes: TRIGGER_PANIC check panics host on falsy values
+  like 0
 --
 
-commit 85ff7f2dcbcb7b597ab19aeb9070e673e12a0d49
+commit 94782c0ade367057f5036a4435f84d17bb625ebc
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-tracing/remotes: Add poll_ms tracefs file
+tracing/remotes: selftests: Add a test for the dump_on_panic tracefs file
 
-This commit adds a poll_ms tracefs file to trace remotes so userspace can
-configure the remote buffer polling interval.
+This commit adds ftrace selftests for the trace remote dump_on_panic
+tracefs file (for both the test remote and the hypervisor remote) and
+resets dump_on_panic in setup_remote().
 
-> diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-> index a317a417207d8..7a79e43dcd46a 100644
-> --- a/kernel/trace/trace_remote.c
-> +++ b/kernel/trace/trace_remote.c
-> @@ -1137,6 +1137,46 @@ static int dump_on_panic_show(struct seq_file *s, =
-void *unused)
->  }
->  DEFINE_TRACE_REMOTE_ATTRIBUTE(dump_on_panic);
-> =20
-> +static ssize_t poll_ms_write(struct file *filp, const char __user *ubuf,=
- size_t cnt, loff_t *ppos)
+> diff --git a/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.=
+tc b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
+> new file mode 100644
+> index 0000000000000..ff5ca29fb1b57
+> --- /dev/null
+> +++ b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
+> @@ -0,0 +1,50 @@
+
+[ ... ]
+
+> +test_dump_on_panic()
 > +{
-> +	struct seq_file *seq =3D filp->private_data;
-> +	struct trace_remote *remote =3D seq->private;
-> +	unsigned int val;
-> +	int ret;
+> +    #
+> +    # Toggle when the buffer is loaded
+> +    #
+> +    assert_loaded
+> +    echo 1 > dump_on_panic
+> +    echo 0 > dump_on_panic
 > +
-> +	ret =3D kstrtouint_from_user(ubuf, cnt, 10, &val);
-> +	if (ret)
-> +		return ret;
+> +    #
+> +    # Toggle when the buffer is unloaded
+> +    #
+> +    echo 0 > tracing_on
+> +    assert_unloaded
+> +    echo 1 > dump_on_panic
+> +    echo 0 > dump_on_panic
 > +
-> +	if (!val)
-> +		return -EINVAL;
+> +    #
+> +    # Load and unload buffer while dump_on_panic is enabled
+> +    #
+> +    echo 0 > tracing_on
+> +    assert_unloaded
 > +
-> +	guard(mutex)(&remote->lock);
+> +    echo 1 > dump_on_panic
+> +    echo 1 > tracing_on
+> +    echo 0 > tracing_on
+
+[Severity: Medium]
+Should test_dump_on_panic() read back dump_on_panic and check the buffer
+load state after these transitions?
+
+None of the writes to dump_on_panic are read back, unlike dmesg.tc, so
+dump_on_panic_show() is never exercised and an ignored write or broken
+readback would pass silently.  The unloaded-toggle block also does not
+call assert_unloaded after enabling dump_on_panic.
+
+In the third block, the leading echo 0 > tracing_on and assert_unloaded
+repeat the previous block while dump_on_panic is still 0, and the
+subsequent tracing_on toggle omits assert_loaded and assert_unloaded.
+
+Because trace_remote_try_unload() returns void when remote->nr_readers is
+non-zero rather than failing the write, a regression that pins a reader
+and blocks unloading while dump_on_panic is enabled would silently pass.
+
 > +
-> +	if (val =3D=3D remote->poll_ms)
-> +		return cnt;
-> +
-> +	if (remote->poll_cnt)
-> +		cancel_delayed_work_sync(&remote->poll_work);
-> +
-> +	WRITE_ONCE(remote->poll_ms, val);
-> +
-> +	if (remote->poll_cnt)
-> +		schedule_delayed_work(&remote->poll_work, msecs_to_jiffies(val));
-> +
-> +	return cnt;
-> +}
+> +    [ -z "$TRIGGER_PANIC" ] && return
 
 [Severity: Low]
-Should poll_ms_write() enforce an upper bound on val?
+Does this early return leave dump_on_panic enabled on the remote after
+the test finishes?
 
-Currently any non-zero unsigned int is accepted, stored in remote->poll_ms,
-and passed to msecs_to_jiffies() here and in trace_remote_do_poll().  For
-values above INT_MAX, __msecs_to_jiffies() treats (int)m < 0 as
-MAX_JIFFY_OFFSET while poll_ms_show() still reports the out-of-range value.
+Neither finish_system() nor the hypervisor wrapper resets dump_on_panic,
+and disabling tracing_on leaves remote->panic_on set to true.  Any later
+trace_remote_load() on that remote will allocate panic_iter and register
+panic_notifier unless dump_on_panic is reset to 0 before returning.
 
-On 32-bit kernels with HZ =3D=3D 1000, values near INT_MAX pass through
-_msecs_to_jiffies() unclamped, exceeding MAX_JIFFY_OFFSET (0x3ffffffe).
-When base->clk lags jiffies by a tick, calc_wheel_index() sees a negative
-signed delta and expires poll_work immediately.
+> +
+> +    echo 1 > tracing_on
+> +
+> +    for i in $(seq 1 32); do
+> +        echo $i > write_event
+> +    done
+> +
+> +    echo c > /proc/sysrq-trigger
 
-Rejecting values above a supported maximum (or where msecs_to_jiffies(val)
-reaches MAX_JIFFY_OFFSET) would avoid both issues.
+[Severity: Low]
+Can setting TRIGGER_PANIC=3D0 (or another non-empty falsy value like false
+or no) accidentally crash the host kernel here?
+
+Because -z only tests for an empty string, any non-empty value bypasses
+the return and runs echo c > /proc/sysrq-trigger.  Checking for an
+explicit opt-in such as [ "$TRIGGER_PANIC" !=3D "1" ] (as ftracetest does
+for KTAP) would avoid accidental panics.
+
+The commit message also does not mention the TRIGGER_PANIC environment
+variable or this sysrq-trigger path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
-041-1-vdonnefort@google.com?part=3D16
+041-1-vdonnefort@google.com?part=3D15
