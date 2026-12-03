@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291940;
-	b=lvhxXgLlhY4NW5GY4edGtPMXCS6TMlui/1kqL+ssQCTa5oz8y9HxKlPDOImcH2ZKt1Jt
-	 XsErxAPnuvSVa4rjtDigtiZsH34NsoyiaT85Eoa/mqp2lOaH0RAqITQtInI0U6VQJGh1Z
-	 g2bV4tzgS0xRd1jHaGWl/MEGk3YtLBr7LVe0MGSAHpaBLdXbq4E7s/DnQ+9KXJ2uxoWzO
-	 wIbbqebIPgJOMJaWrv3MngTndGO+T/hZZs3YWB+NK4yGgotrBD/b7JLOL3dnZcxfww7Ae
-	 qsRFNjoLn8gcubLjLuqsyDEPNbM9rNFNP1HGh/q9ii+/fRDJ0saBEKs7g2/rUmCvKZg==
+	t=1796291949;
+	b=EUCOV8xXcJiFXX8llhfRLPP/Gv7rXLMnwDVDw76kETrcj5XC/Cy692mL78m4gzU7176M
+	 LGyTrVVTLWDNEbXxyuEa6aWIrw+eXIPCr+xNJLw+ygbckUo8BGwnXZ3SeYfYbR/cZHouA
+	 AiSjl0SZZLl7geMwRPLj9rREpJanmhOmcOS+UNW1jfmkZokE0ajvZff2Wv/y+vJ+Tt1Yz
+	 IIIV+3MmAmxgy9J352v0kz+/reqR4DmjJrEMkn5a4UMFlZMdAQLEiE9x0D04PpaXauTeH
+	 FpkwQAmWu6bYvtIwZS5yLrlLGK1Fxta3/CPbORaGBdxGbdv4HCd+f0XXsJXn5dxKYEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291949;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=40SLZi6RBSeth0r/OzNhfYoJ+uZVYD9UFhvz2aiYGEo=;
-	b=gqAn1P9JTXJGUuhlIIxhhAXrnvcjdASBjGgorL6C6eOQn4itMkl74M1wXvMFaoVD0/VV
-	 TLMpU5c3oSuxA72RnhyTd6toGaJiXY5dXTqVA5kiPykSYcuJ0uIcOh+x6PgLBYNh4agGV
-	 sM2+OCUqMefa3NZNnS5ZIir+VoNIctZtDOO7+YKKUdWJYqKyW1Tzh3KQAB4hqn9dk+zGE
-	 9ba9Yq45a+4AOrlnYzlyIqI7ELbcoDSwhnBCUlw/kkAYYUb6KkUALmI/4UQLmEh6AIW29
-	 E/Aq2XkuuxxpSShu0n4sUqjzCPe3qdbOuaTDySyfIR1rVFcHEcVlEYQjU9Wd56BavWw==
+	bh=IOZ4nER8EXZvkZqlDXoUcu6LkyuO8FQOlG1XUUdmGFw=;
+	b=YifsoRurJrpm9osQ3pe3GznP/1J3JHyuXE2nB8dGe6JZLB/7h1ytioQP1jGl7vyhNFs+
+	 LOpHavc4jAEr8piZ6Geg7sOwhZ7TdbQpU4IqFgcjKYrwTGiBBQYZHsTHhDWKD20QBHKtd
+	 2Qbkett6DPgaaWYejj/QaDBx66rsGkfLVyz8UqbDBthxV+Ld5HEBh2LHJCtWEgGy/K67x
+	 osu99/YnZn7pXrdehHjKpo2wux0UzqsorVKkkgpu+RcjYX2owJPf/R+aJw3nL/sdgVfXl
+	 yXJM4qxj0IdTIt1+/Hc/q++7rxJTYX+xMJ0KHKXlJ6qNIbpgirR0ddkiSuYJ/PMLGiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zd/LMwrJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8CKmZq7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DD0606A32C;
-	Thu,  3 Dec 2026 09:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83812606A322;
+	Thu,  3 Dec 2026 09:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd/LMwrJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15B911F000C1;
-	Thu,  3 Dec 2026 09:58:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8CKmZq7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01C851F000C1;
+	Thu,  3 Dec 2026 09:59:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291940;
-	bh=40SLZi6RBSeth0r/OzNhfYoJ+uZVYD9UFhvz2aiYGEo=;
+	s=k20260515; t=1796291949;
+	bh=IOZ4nER8EXZvkZqlDXoUcu6LkyuO8FQOlG1XUUdmGFw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zd/LMwrJMbyYhgA2eF9VyqQqhSTSr+IxWUVdsjuptTwqwRKdmu3d5aH/UQGTQusKA
-	 mBOB4gAwerF5iGqPzpQlNiaJvSiC32DGQn0IWVlPVorF8kV96uRqfI3lLK0Vex5RBo
-	 0wXjEj08C+ujeDvQCAGFge/bTGKdmbYDluHj+Fyzd0fagkKFUJg4rhkNyJimWbqwyI
-	 F2U7qHG5sYyaSKzAWMWPkpTm1KZ3Y2XkypMKSNNs0C8Leopzqk1MLWzvrURTGJQl7X
-	 ljgz/+ifPBBPZgldYoTt85lh0DcB3/pFmrXHxdbPMyt8CA/WgKpo9Q14FEx+vkPluX
-	 oQrJwa8rQbPuQ==
+	b=Q8CKmZq7WlDOcMstXCxuHnA8ntbvPPR/YRRPYGBFVlD34EhORjVr67ISNM3l/JXkq
+	 986s//u2LP2ke8u8BsTvlxM146+sew989tGZ9o505UepXdeQkQWbpSOcc5YDVMprrx
+	 UEdafTNx1vWVkS7woVQ4KPKMu1rnv8fcBRdwCd2uvuLojYUL1jI543wUWKShJ6pFeu
+	 6LxmbgHj7sDtDgJzquBaiRNo28QC3hSLDOm1iavlFzBzgr9p2G1VhkmABKhMJRDFaC
+	 paPSHqEwhdFGR+KFtQAullkgMSsXNeVDj+J3VoHcHpSSWFbF4DdBdwyxkliiOf6m9q
+	 lw87cQBMfIwHQ==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -56,9 +56,9 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org
-Subject: [PATCH 1/2] uprobes: Add missing read memory barrier in prepare_uprobe()
-Date: Thu,  3 Dec 2026 18:58:56 +0900
-Message-ID:  <179629193610.2709886.11297976479121076597.stgit@mhiramat.c.googlers.com>
+Subject: [PATCH 2/2] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+Date: Thu,  3 Dec 2026 18:59:05 +0900
+Message-ID:  <179629194562.2709886.5573348043761281153.stgit@mhiramat.c.googlers.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To:  <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com>
 References:  <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com>
@@ -77,61 +77,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN to
-serialize concurrent callers (for example, register_for_each_vma() and
-uprobe_mmap()). The writer populates uprobe->arch, executes smp_wmb(),
-and sets UPROBE_COPY_INSN in uprobe->flags.
+install_breakpoint() only inserts a breakpoint via set_swbp() after
+prepare_uprobe() populates uprobe->arch and sets UPROBE_COPY_INSN in
+uprobe->flags.
 
-However, the lockless fast path at the start of prepare_uprobe() tests
-UPROBE_COPY_INSN and returns 0 without a paired read memory barrier. On
-weakly-ordered architectures, a concurrent caller taking the fast path
-can observe UPROBE_COPY_INSN set while subsequently reading stale or
-uninitialized fields from uprobe->arch (for instance, auprobe->bpinsn in
-ARM's set_swbp()).
+If prepare_uprobe() fails (for example in copy_insn() or
+arch_uprobe_analyze_insn()) or was never called (for example when no
+matching VMA was present at registration time), UPROBE_COPY_INSN stays
+unset and uprobe->arch.insn remains zero-initialized or unvalidated.
+During uprobe_register() error cleanup or unregistration,
+register_for_each_vma() still calls remove_breakpoint() for any mm with
+MMF_HAS_UPROBES set (such as when other uprobes are active in the same
+process).
 
-Add the missing smp_rmb() on the fast path of prepare_uprobe() to pair
-with the smp_wmb() before set_bit(UPROBE_COPY_INSN, &uprobe->flags).
+Because remove_breakpoint() calls set_orig_insn() without checking
+UPROBE_COPY_INSN, if a third-party software breakpoint (such as GDB) is
+present in an anonymous COW page at that address, verify_opcode() allows
+the write and overwrites the process text with zeroes from
+uprobe->arch.insn (and decrements ref_ctr if configured).
+
+Check UPROBE_COPY_INSN in remove_breakpoint() and return 0 early if it
+is not set. Pair the check with smp_rmb() so stores to uprobe->arch from
+prepare_uprobe() are visible before set_orig_insn() reads them.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-68084e34-bdf9-4e4a-8740-e4208f044e15
-Fixes: 4710f05fd146 ("uprobes: Fix prepare_uprobe() race with itself")
+Closes: https://sashiko.dev/#/bug/linux-fd7eba34-a37f-4278-b0b4-f3d7e399dfbe
+Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/events/uprobes.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ kernel/events/uprobes.c |   18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index c47b1ee266d5..e850865045b2 100644
+index e850865045b2..7f0515c9dc32 100644
 --- a/kernel/events/uprobes.c
 +++ b/kernel/events/uprobes.c
-@@ -1101,8 +1101,17 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
- {
- 	int ret = 0;
- 
--	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags))
-+	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags)) {
-+		/*
-+		 * Pairs with the smp_wmb() below.
-+		 *
-+		 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
-+		 * we must also see the stores to &uprobe->arch performed by
-+		 * prepare_uprobe().
-+		 */
-+		smp_rmb();
- 		return ret;
-+	}
- 
- 	/* TODO: move this into _register, until then we abuse this sem. */
- 	down_write(&uprobe->consumer_rwsem);
-@@ -1121,7 +1130,8 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
+@@ -1130,7 +1130,10 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
  	if (ret)
  		goto out;
  
--	smp_wmb(); /* pairs with the smp_rmb() in handle_swbp() */
-+	/* Pairs with the smp_rmb() in prepare_uprobe() and handle_swbp() */
-+	smp_wmb();
+-	/* Pairs with the smp_rmb() in prepare_uprobe() and handle_swbp() */
++	/*
++	 * Pairs with the smp_rmb() in prepare_uprobe(), remove_breakpoint(),
++	 * and handle_swbp().
++	 */
+ 	smp_wmb();
  	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
  
-  out:
+@@ -1194,6 +1197,19 @@ static int remove_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
+ {
+ 	struct mm_struct *mm = vma->vm_mm;
+ 
++	/* No breakpoint was ever installed if prepare_uprobe() never succeeded */
++	if (!test_bit(UPROBE_COPY_INSN, &uprobe->flags))
++		return 0;
++
++	/*
++	 * Pairs with the smp_wmb() in prepare_uprobe().
++	 *
++	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
++	 * we must also see the stores to &uprobe->arch before
++	 * set_orig_insn() reads them.
++	 */
++	smp_rmb();
++
+ 	mm_flags_set(MMF_RECALC_UPROBES, mm);
+ 	return set_orig_insn(&uprobe->arch, vma, vaddr);
+ }
 
