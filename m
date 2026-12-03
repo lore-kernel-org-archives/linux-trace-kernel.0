@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328631;
-	b=KeCvajcSloJ3XNdFPvDvclmiEdyIv5VXbqSygDfOtf6GAYHnMoecYRG4ZZ8pUvOUZUS2
-	 DReVWPhbUYEOeqSUFGhbcs1k+ZKfBLKckcxga4pyMM8lPKoULOQeMxhJSulvNxhtYzmO6
-	 ZMr0tOXaIjMSJ+BaGawWIKU89H5Hndo8aS7f5dOnsTHXc3lrt25SWJ3hNtr1ZAxjAKGJJ
-	 rdPHLu/ss1zZGkgPnI33zf8p4BwFXjhfThvcPWj8DdDKDrnUxiyG7Gv7NjEe6D5m/DWJs
-	 p0vR2e1o7fLEf3jr4ac3cZ+1AJk5q0jt28qsbpz6GzDDmq2kZ0yVivB/85jXQnhbz6g==
+	t=1796328753;
+	b=fIBf3OWIlWz+vRJTf6/bpt89Fde/fXSx6gCR2mmqCgVNcTqZ1yKG7RX8lhEfGaP6RFdn
+	 OjLihAKuo3sBZDZ2ip9JrgZbqJlkMtxgEohTlCt8iDT1M04hTUIqWPed5odOYGGQG9GV+
+	 l064W8HDV2JOgduWA/QUlXH6PUFKzkwM9pdyMFo7/bAQctPuZuVCzYRVkfkgOixSnvcUy
+	 jhM2J8bNQeN4umOB6TF607UBl2U+qwoXN2zusb2+TafhzfkAmzR85WaVbSaQlrsA/AAXy
+	 RBzBO+LgrXSqERdm1qHJizjdMxLRzEJQhwUEJZRl1ExJBucOKZv0gZkGvRqqgS4URsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328753;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=znf4f4yF66MWuQ2exNK5hYRLrs93mVaLmlM8vVCju+4=;
-	b=kM9vtoJnSYHkRX8JtWnXZq3izWDtk4u08QWC5M1D6ds2qQoe1SV9J2DJLuXzcAXPfrJj
-	 baA3fV2G1fLXtH+m2WPL4opUVKpUB/MtJya4/UATchk34QTsilxa5v1CqWl4xS3Rz7nCd
-	 FcKYBRASvNMqmmfvdu+4r9yXyERrbdxwg1dObpDeCLsYW5LNtIIx2mLoCs7e8awbKHncf
-	 D0Iy6V4y8OvQrpiXqi8Q8fccbKg+L+DUg+dO9qF2U8kkoE7mNqxfHBBCWtGrwoqwMLZys
-	 5jfyyEDWILwcq/CJJ4da+WRXWWTG+5BSlJs/dk7nVmcQBRs/PEVos0G4s0o3aVpxexA==
+	bh=BbdI4iH7Pn+2DhN28/cV6fqzOncTZOjlGiq25UdjlkU=;
+	b=5RfuvxLs3Ge7lZ7jzWoAIUB1c8oHQpMAg9g6WRTYSlH4DZTnjmT8QqtEuhet3VSBUxZT
+	 ydaTZPNWl6rJoUwwYRGeyYCusksVkKFu10fVCx8q8pLLcWVf31RZdqxk2KK3wKP8m5bJH
+	 +caj2Y5ymKb2shj5AIgc9iHc/KuT3HUz9hdaZBfFhEgkdKdPNDgFdNGcZwpR+cFcSvdKK
+	 F2BHtjgLGEULhZP9PNsC0G9r9Jn+ZGfZ+zNEioV+H82EdaWwqvNVwKLV5vYqRBfhFj4pw
+	 8ln0RI5qqVE1xHwiqebMPrtNlEDxo/ZW3Hfy2ZRTDiA6Qcf6NcIZsOdFK3sntGHxofQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKvDR9Xg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXYkPSOj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0686606A339
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31FC606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKvDR9Xg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE8E1F00933;
-	Thu,  3 Dec 2026 20:10:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXYkPSOj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401971F000CE;
+	Thu,  3 Dec 2026 20:12:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328630;
-	bh=znf4f4yF66MWuQ2exNK5hYRLrs93mVaLmlM8vVCju+4=;
+	s=k20260515; t=1796328753;
+	bh=BbdI4iH7Pn+2DhN28/cV6fqzOncTZOjlGiq25UdjlkU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SKvDR9Xg0a15V2TG9C/j9/lxFKCYHsLLziHrWkTGDAUoSaNWqCpv/pCHhJl3Twykx
-	 szNyGNLFooK3w9qtAx1zsqrjuf6TftLff6FXTsYxTvmaXOCLQ+SgDkc97keutJeedD
-	 s6ssH2jbCrDSenLTSj8f9gi5BM84fAERqs1j1lGaNY+1sW/R29AZF4AiPk5tQeDr18
-	 ubznOXDHma3cXBI6fHuYbcGnUPinRdEYPBVlZQ8oeIwwVMiMxfSfVg2ZayXIZfSzV4
-	 FU5a5qf92PIkQUcZZN7m4yyeTRYKfF4bNyO9+lqjodY4+XIZ7F9DbKV/7aXCxq7+BP
-	 mqbUZCmwj2N4A==
-Message-ID: <sashiko-outbox-248595@kernel.org>
+	b=JXYkPSOjOYpoHklh+Cx6+zxsb9s71182Q/RiwxF1VAQ7Ojj4EWiGojXRpG4k4Hahx
+	 BxQPoAoO6UB0PtiMdwcDrKKS4bNpnXqeyIZcLQNXg8G1u2wt7YLQlewaSxlQPmS5gO
+	 L7ymo+utNmDorkVxvLquXybn5dKupy5rJJx96xRUjHdWPxj+hORljpvisTH3py9zmv
+	 Otv1yyxI5c96SfdBT6RyK4pG1a2H6cL3g7FFcnM9iBCO79LZx7OEmPH1DGxJzehuO0
+	 T7OLXD+BPGS+mKd0SVl7cPZqwUu3jGMexot+oSdk1YE9s4SsRbo2EOkYxb/gdrVLBq
+	 f5+fPdLYxBwFA==
+Message-ID: <sashiko-outbox-248602@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] tracing: unwind trigger state when event enable
- fails
+Subject: Re: [PATCH v2] tracing/osnoise: validate and safely print sample
+ runtime
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyuwon Cho" <kyuwon.cho@skku.edu>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <179632407670.3855722.18244996359414774386@skku.edu>
-References: <179632407670.3855722.18244996359414774386@skku.edu>
+In-Reply-To: <179632406628.3855633.16468487680690267787@skku.edu>
+References: <179632406628.3855633.16468487680690267787@skku.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:10:30 +0000
+Date: Thu, 03 Dec 2026 20:12:32 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,71 +60,113 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] tracing: unwind soft-mode state in
-  __ftrace_event_enable_disable()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tracing/osnoise: osnoise_max_period still overflows ktime_t
+  in osnoise_sleep()
+- [Medium] tracing/osnoise: unchecked underflow in trace_osnoise_print()
+  can cause #DE
 --
 
-commit a525e3a4784142c4cf32486246b9686d2dbe57ae
+commit 18cb5b7e9e9bcf7ac48000897ed2f20aad86f24c
 Author: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-tracing: unwind trigger state when event enable fails
+tracing/osnoise: validate and safely print sample runtime
 
-This commit unwinds trigger and soft-mode state in
-trace_event_trigger_enable_disable() when enabling an event fails, and
-updates histogram and eprobe error paths to remove failed triggers without
-re-disabling the already unwound state.
+This commit adds minimum and maximum bounds for the osnoise runtime and
+period parameters, drops zero-duration samples in run_osnoise(), and
+replaces the availability ratio division in trace_osnoise_print() with
+mul_u64_u64_div_u64().
 
-> diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_eve=
-nts_trigger.c
-> index a2487ad7fef85..f6ad7e5caf308 100644
-> --- a/kernel/trace/trace_events_trigger.c
-> +++ b/kernel/trace/trace_events_trigger.c
-> @@ -610,6 +610,13 @@ int trace_event_trigger_enable_disable(struct trace_=
-event_file *file,
->  			return ret;
->  		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
->  		ret =3D trace_event_enable_disable(file, 1, 1);
-> +		if (ret) {
-> +			trace_event_enable_disable(file, 0, 1);
-> +			clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
-> +			clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
-> +			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
-> +			atomic_dec(&file->tm_ref);
-> +		}
->  	} else {
->  		if (atomic_dec_return(&file->tm_ref) > 0)
->  			return ret;
+> diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
+> index fbba422867474..7f8cbca7b9a7c 100644
+> --- a/kernel/trace/trace_osnoise.c
+> +++ b/kernel/trace/trace_osnoise.c
+[ ... ]
+> @@ -2648,11 +2651,14 @@ static int timerlat_fd_release(struct inode *inod=
+e, struct file *file)
+>  /*
+>   * osnoise/runtime_us: cannot be greater than the period.
+>   */
+> +static u64 osnoise_min_runtime =3D 1;
+> +static u64 osnoise_max_period =3D S64_MAX / NSEC_PER_USEC;
+> +
+>  static struct trace_min_max_param osnoise_runtime =3D {
+>  	.lock	=3D &interface_lock,
+>  	.val	=3D &osnoise_data.sample_runtime,
+>  	.max	=3D &osnoise_data.sample_period,
+> -	.min	=3D NULL,
+> +	.min	=3D &osnoise_min_runtime,
+>  };
+> =20
+>  /*
+> @@ -2661,7 +2667,7 @@ static struct trace_min_max_param osnoise_runtime =
+=3D {
+>  static struct trace_min_max_param osnoise_period =3D {
+>  	.lock	=3D &interface_lock,
+>  	.val	=3D &osnoise_data.sample_period,
+> -	.max	=3D NULL,
+> +	.max	=3D &osnoise_max_period,
+>  	.min	=3D &osnoise_data.sample_runtime,
+>  };
 
-[Severity: High]
-Should the soft-mode and flag cleanup happen inside
-__ftrace_event_enable_disable() instead of working around it here?
+[Severity: Medium]
+Can osnoise_max_period still overflow ktime_t in osnoise_sleep()?
 
-When call->class->reg(call, TRACE_REG_REGISTER, file) fails,
-__ftrace_event_enable_disable() leaves file->sm_ref,
-trace_buffered_event_ref, EVENT_FILE_FL_SOFT_DISABLED_BIT, and
-EVENT_FILE_FL_RECORDED_{CMD,TGID}_BIT set.
+S64_MAX / NSEC_PER_USEC converts to S64_MAX - 807 ns.  In osnoise_sleep(),
+ktime_add_us(ktime_get(), interval) performs an unsaturating signed additio=
+n,
+so any period near osnoise_max_period wraps wake_time to a negative ktime_t.
 
-Working around that here reaches into RECORDED_{CMD,TGID}_BIT flags
-internal to trace_events.c and leaves direct callers such as
-event_enable_trigger_parse() and event_enable_func() leaking file->sm_ref
-and trace_buffered_event_ref on enable failure.
+schedule_hrtimeout(&wake_time, HRTIMER_MODE_ABS) treats a negative deadline
+as already expired and returns immediately without sleeping.  When tracing
+is off, osnoise_main() loops on osnoise_sleep(true) with no cond_resched(),
+spinning the per-CPU osnoise kthreads and contending on interface_lock.
 
-Once file->sm_ref is leaked, trace instance removal via
-event_trace_del_tracer() skips TRACE_REG_UNREGISTER and frees file while
-the callback remains registered, causing a use-after-free.
+Using ktime_add_safe() in osnoise_sleep(), or passing a relative timeout wi=
+th
+HRTIMER_MODE_REL, would prevent the wrap.
 
-On non-soft ftrace_event_enable_disable(file, 1) failures, the stale
-RECORDED_{CMD,TGID}_BIT flags can also cause an unbalanced decrement and
-underflow of sched_cmdline_ref or sched_tgid_ref in
-tracing_stop_sched_switch().
+> diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
+> index 0850b3ad57075..adf03e8222a1b 100644
+> --- a/kernel/trace/trace_output.c
+> +++ b/kernel/trace/trace_output.c
+[ ... ]
+> @@ -1642,10 +1643,14 @@ trace_osnoise_print(struct trace_iterator *iter, =
+int flags,
+>  	/*
+>  	 * compute the available % of cpu time.
+>  	 */
+> -	net_runtime =3D field->runtime - field->noise;
+> -	ratio =3D net_runtime * 10000000;
+> -	do_div(ratio, field->runtime);
+> -	ratio_dec =3D do_div(ratio, 100000);
+> +	ratio =3D 0;
+> +	ratio_dec =3D 0;
+> +	if (field->runtime) {
+> +		net_runtime =3D field->runtime - field->noise;
+> +		ratio =3D mul_u64_u64_div_u64(net_runtime, 10000000,
+> +					    field->runtime);
+> +		ratio_dec =3D do_div(ratio, 100000);
+> +	}
 
-Unwinding sm_ref, trace_buffered_event_enable(), and those flags in the
-error path of __ftrace_event_enable_disable() fixes all callers and leaves
-this function to clear only EVENT_FILE_FL_TRIGGER_MODE_BIT and
-file->tm_ref.
+[Severity: Medium]
+Can an underflow in net_runtime trigger a #DE trap in mul_u64_u64_div_u64()?
+
+On x86_64, mul_u64_add_u64_div_u64() uses raw mulq and divq with no excepti=
+on
+table entry.  If field->noise > field->runtime, net_runtime underflows near
+U64_MAX and raises an unhandled #DE for any runtime up to 9999999 us
+(including the default 1000000 us).
+
+run_osnoise() reads start and last_sample in separate time_get() calls
+without checking last_sample >=3D start.  If sched_clock() steps backwards
+between them (for example in tsc_refine_calibration_work() ->
+set_cyc2ns_scale()), noise exceeds total and records noise > runtime > 0.
+
+Guarding the calculation with if (field->runtime > field->noise) avoids both
+divide-by-zero and the #DE trap.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179632407670.385572=
-2.18244996359414774386@skku.edu?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179632406628.385563=
+3.16468487680690267787@skku.edu?part=3D1
