@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274976;
-	b=TrmkmNAps1mqyRoadZP9hkHrDC7BTjnL/bpEFLEQwEC6KdhnakYUS7ZDj168MPmn4NJX
-	 HHIAdCrSpwGgYOEZMtwLXPap/6/+p03ZxEIiUKazXUNmI1q05xBeBtuF56FzG/2VTZ+oX
-	 7n1eIrajqUUpoom74M9lJ9zFCgY9QmxWWyGzhiDQogdu7rLN9yDqiMaf7wIiGiZGwetSG
-	 i2VavvokKbOy2dqwIAME2Hm77CgSjyRs1IxFXkZ6rA/DSMtudCDdwYhcHBWrpGIst9zfG
-	 ThFNLrhBtb7ie60aLQhtsUfkkUEpTWvyIq9B5H+RqZesSaG0P8YpiC2OpK8PkhBtkgA==
+	t=1796278844;
+	b=oZrgT4/5I4WxxoHWHkM4s/R4FjYRFeoLwo8Hrp7YcWTZ2TaXWcmAR2sYnWChgSqp8TEH
+	 iJvuCiNvz8JwElWEvFo9eDyDlhTM08jxLOxQa12ycua2MhTI5GJoeBZ5Yf1g01yRX1Wje
+	 du4qTZ2PpQZ0wNA4YNr02r7wSAC5YzYN+dwZ85iXL+VVckcvdesMCPiJOOykFxJmw/1Ti
+	 R2yFEc+SLZcelFCsMm57ixHHw8rcz4vE8fluXczPAcMEwr1v4zw5fNNYR/bSpkf6hfn2N
+	 NCYRZlTC6mCxGXMPBHCsAGKJEfoZ0AO7KKgz/nLZSuPLoQx+buH/AZtGote5FbmAYsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274976;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JmexonqoEnl7pSu85fLSp1FbZp+4F6HRaTo3WY9RCSQ=;
-	b=jo8QAejuGg0AaHl7YJsc3LvLGsCa+S1ifrL8sW2uxSmXAgDadQNGVL2Sfd/C/toMzCN2
-	 4Ttu+gFiqwOChkZcMBEULlZ56KKpzztxma6ZbNbnO4SBnERzlEVVFuoa/XgLyTEBjyN0e
-	 Xj+FXDg7MmjceCvxsPLtR//wZOHd2S8HGFHf7V+iZSLmgiVUHywLmtir5ohwgLvbjBFWv
-	 nGj0hQd0AP0/Bn5NajYj7ax9sHhTJdFFjiYEmwcJOfELEtXhjUz4cc8O38IoHsxJE3fgk
-	 4+fZicOEugDTONwP0rDwCtEKkM84udsgcHx1zuqCehf10fmNNFEI9tn8UzOHNqZkGxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278844;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4wM4SClIHtRioKm8aRF/rpvJgqupcVShASdGT30ym5I=;
+	b=Os001iHyyPpT5dqHFpzQXiwHmgkQvehUuQds8l/Y9hJ0WXZqWKhmJQoRTkj/ScovjfXc
+	 cQwR7aKgBpwBwJ3D05qtn4J+GxmioQ7h5S+vp58j0Vb0BcOngRRqE/QoLJTyTT/g7SqoM
+	 gWIo7BDgC5RyH7yYXOEw5miQ7utZzhl20RoXjj7lJOaLjuAkPFFvFDzc6aU2clBrJ9kce
+	 z2foYsRcoRjno0mXAuUXbVMaD+xAcbDZm3o8Kcie71ihDbFHQg9jp+ED061FBmTA3XeXd
+	 2ftmyfK1VVrBJ5XzMfInwDpCfIVHvxzs4xViw6Q1lu6hDpVIbnnOiTJWlQ2SXo0Beig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duPBTJtJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KfyMsDmB;
+	arc=none smtp.remote-ip=91.218.175.176
+Received: from mta0.migadu.com (out-176.mta0.migadu.com [91.218.175.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1602606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6709C606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6709C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duPBTJtJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D091F00893;
-	Thu,  3 Dec 2026 05:16:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796274976;
-	bh=JmexonqoEnl7pSu85fLSp1FbZp+4F6HRaTo3WY9RCSQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=duPBTJtJQ6+/1uk83THWvTwxMRm65OSdL2LlMLPXkUEwPKekmix4BO9rA2wRZkjE5
-	 5e0uBfBhYEguyPM+F69BiDoM3Mh48I3qRc8tFpNCAZzcfGJkHLVd/DnP73jPBQTB8N
-	 KYCGDGr+393WpOwkjeT+dFCWtHTM4DIlYfJ17D2WoFhhw5rVhKdNoO1y2AhIwqratu
-	 sxgFV1At/K/HVXE4yMMfHEJQLOZx6jZrncxFTT/6GdgPgk0AMcnPAxb+1dFJeiYf2f
-	 u+5rS7qhFZiymWpOMhtZDY+34gdTP876MUq8rAgNAMIgjH2s1ai1Skcqd13DDJGTkW
-	 IIJGyFmwyM8mQ==
-Message-ID: <sashiko-outbox-247181@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tracing: Make event_enable_count_probe() count atomic
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jaewon Jung" <jaewon8868@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203045851.2243395-1-jaewon8868@gmail.com>
-References: <20261203025249.2117813-1-jaewon8868@gmail.com>
- <20261203045851.2243395-1-jaewon8868@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 05:16:15 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KfyMsDmB
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Rld9UQfaFJS2TJYnzqybubmeKX+fAVWxWk56tCokxCY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796278841; v=1; x=1796883641;
+ b=KfyMsDmBmvc2XCInzegKDw2c2mXXDrcJO2Y3K91Gyh6PTn/2Eqgt4r9G0CkFGZ4RwDrFgBeD
+ rsUlxzMY1XL/F1JDx7z4R5aQJ5EBxzBzc9vahAenQfxkxwYNJJHzADo++jHMsaf8dijD424ZtPg
+ STbcPCDw8EEPvqtFlGYO4wM0=
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a837095c53da95cd;
+	Thu, 03 Dec 2026 06:20:33 +0000
+X-Mizu-Trace-ID: a837095c53da95cd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+Date: Thu, 3 Dec 2026 14:20:22 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,116 +57,65 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
+ <20261202153739.57959-2-leon.hwang@linux.dev>
+ <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] tracing: unchecked cmpxchg loses decrements in
-  event_enable_count_probe()
-- [Low] tracing: redundant smp_wmb() before atomic_long_cmpxchg() in
-  probe callback
-- [Low] tracing: commit message omits barrier and reordering rationale
---
+On 3/12/26 09:40, Alexei Starovoitov wrote:
+> On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
+[...]
+>> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+>> index dff8a209875c..0fe900813581 100644
+>> --- a/include/linux/trace_events.h
+>> +++ b/include/linux/trace_events.h
+>> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *file)
+>>  #ifdef CONFIG_BPF_EVENTS
+>>  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
+>>  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, void *ctx);
+>> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie);
+>> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie,
+>> +			       struct bpf_verifier_log *log);
+> 
+> This is not landable.
+> Don't you remember how netdev folks objected to such thing?
+> Same story here.
+> 
+Got it.
 
-commit 41e0885247841d0dfe5e2b4d512d00bff70bfd6e
-Author: Jaewon Jung <jaewon8868@gmail.com>
+Perf has no equivalent of netlink extack. I'd like to pass a 'const char
+**errmsg' to the perf attach helper, so it can return a static error
+msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
+errmsg was set.
 
-> tracing: Make event_enable_count_probe() count atomic
->
-> Concurrent callbacks race on the plain count read and decrement.  This can
-> lose updates or turn 0 into -1 (unlimited).  Use atomic_long_t and cmpxchg
-> for the decrement.
->
-> Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disa=
-ble events")
-> Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Thanks,
+Leon
 
-[Severity: Low]
-Could the commit message also explain why update_event_probe() is moved
-ahead of the count decrement, why the memory barriers are added, and why
-atomic_long_cmpxchg() ignores failure?  Right now it only mentions making
-count atomic and using cmpxchg, leaving the ordering changes and their
-rationale undocumented.
-
-> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 0d4195b43208e..72db3921665b1 100644
-> --- a/kernel/trace/trace_events.c
-> +++ b/kernel/trace/trace_events.c
-
-[ ... ]
-
-> @@ -4447,18 +4447,27 @@ event_enable_count_probe(unsigned long ip, unsign=
-ed long parent_ip,
-> =20
->  	edata =3D *pdata;
-> =20
-> -	if (!edata->count)
-> +	long count =3D atomic_long_read(&edata->count);
-> +
-> +	if (!count)
->  		return;
-> =20
-> +	/* Make sure we see count before checking event state */
-> +	smp_rmb();
-> +
->  	/* Skip if the event is in a state we want to switch to */
->  	if (edata->enable =3D=3D !test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
->  				       &edata->file->flags))
->  		return;
-> =20
-> -	if (edata->count !=3D -1)
-> -		(edata->count)--;
-> -
->  	update_event_probe(edata);
-> +
-> +	if (count !=3D -1) {
-> +		/* Make sure event state is visible before updating count */
-> +		smp_wmb();
-
-[Severity: Low]
-Is this smp_wmb() redundant before atomic_long_cmpxchg()?
-
-Value-returning atomic RMW operations already imply full memory ordering
-on success, and a failed atomic_long_cmpxchg() performs no write before
-returning.  On weakly ordered architectures such as arm64, this emits
-back-to-back barriers (dmb ishst before casal).  Dropping smp_wmb(), or
-pairing atomic_long_read_acquire() with atomic_long_cmpxchg_release(),
-avoids the duplicate barrier.
-
-> +
-> +		atomic_long_cmpxchg(&edata->count, count, count - 1);
-> +	}
-
-[Severity: Medium]
-Can discarding the return value of atomic_long_cmpxchg() lose count
-decrements or let the probe fire after count reaches zero?
-
-Suppose edata->enable is true, edata->count is 2, and a paired
-disable_event probe or tracefs write toggles the event back off between
-two concurrent callbacks:
-
-CPU0                     CPU1                   CPU2
-event_enable_count_probe()
-  read count // 2
-  test_bit() // disabled
-  update_event_probe()
-                         disable event
-                                                event_enable_count_probe()
-                                                  read count // 2
-                                                  test_bit() // disabled
-                                                  update_event_probe()
-                                                  cmpxchg(2 -> 1) // ok
-  cmpxchg(2 -> 1) // fails, ignored  <-- decrement lost
-
-Both CPUs performed an enable transition, but edata->count remains 1
-instead of 0, allowing a third enable.  With an initial count of 1, the
-same interleaving lets CPU0 call update_event_probe() and re-enable the
-event after edata->count has already reached 0.
-
-Since EVENT_FILE_FL_SOFT_DISABLED_BIT is a single bit, using
-test_and_clear_bit() / test_and_set_bit() to claim the state transition
-and retrying the count decrement on cmpxchg failure would keep the count
-accurate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203045851.2243=
-395-1-jaewon8868@gmail.com?part=3D1
