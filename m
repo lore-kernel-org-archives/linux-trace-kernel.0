@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328190;
-	b=uVIOLyQHbUkZhET8UHsXMza4URiV4UEGqMB7TClakPgbn7E+tnkjg4my+Yte0cnCnA6p
-	 zz7flqH+hEwnmUr5+C2p6OIYib1sgbo8nhw0kl3SkmKkH48ri+znUvUFSLT7fj9tk+ZHx
-	 7xn8fI5PVs5Wbigr7OQJQLZdGshJNIW5BM9SyhBlnKEz1FETu1gZdlMVEuVuLLxY8s5cb
-	 gpsoal9myLHT3HwPWX1/UU/X4wBjFUxMNH2EE5JDBBz1g1wzb3Cw7RdQ+9K+J2ZQX9HWJ
-	 e8Nu5g26F0guhE120qp+hn0j/NB9btkqvWDJSrKeQd5owygeD44H3lzyVP1tyu+v2cA==
+	t=1796328573;
+	b=NVcDvtK0O0yzwFc26iOynA0DsElCgleUEl2tAPxU3fPCaAaPUj7ET0hTlM3QAx4fFotg
+	 BX4fMCtfc7ovsFWEbXL1KzuqJvA6D6qTwjufkGA/loUU3/bnzsUMiSmDJwh64fYfC1+mV
+	 iprb1vEc2EqOEv8PtPg4UwKUOicyFo8jmv7X2YkIxXK9O27DYVY6JD5y55PP3aMPUZjX+
+	 HuVg11HjJmgZuhZ2OyfuII7dYJLJxQMWUbtn5qXFymZW9D83Jw8a0A8l0sMYiOfVGG1aX
+	 3vXPI0tl1OPxNk9cTfy6q8XyN2Zx4VxZ0ZGBN0AA6qvdi8/4rheQIg/C1IEsEjRVyfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=ZhhyIHeDNGhcm0WcBWovNvtSO0EObI/C9y1gadRE4pI=;
-	b=WEWEqKBQGYrEO/plrV5ik9GO/4ll3fgBrGSf+xxODNoZL0fsYtg/3oE3VprES8oV8uNr
-	 F4rYX7kliegbeIIyO0mqQ4PKyzOaaFTuqQllir/MvMKL74l+uZQgmZBcUVfOWl2N0+onp
-	 RofkaE0q7kQnNeTwF+/hIR7ZQCUjbLIucLLPDHybfZMBUc3blnoguBS+CDXOyzokocX/T
-	 LDl/8JkoT/ZLYnkButSl7X23hi7JrPiOnahYN/CfLo+UfdsqB/4T7BgyrVk/YZc9KuU9z
-	 3IZbRngbTKp3VjSttdYGONEbc67k3Ibsqvb/ybrALZqCNOxEPNOeBRSCD1Ymg2imaLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328573;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=YnSWQ3f+lZxFIG4/cjzAmixdKbzdDTBwuuCpwQJqc4c=;
+	b=xUCi7xF0WP9GLz6Pou8ifU8zErBKg3Ou0B1+aNZLKlV+NSmc26wD1v262Uy3Yvz5O8E9
+	 ukxR3X0HwgaQuUI8yYWYQHjRBT7WwgmwMI7HjxE9uvLTyReCAVVS9r/fzVbGdJNkG8la6
+	 33UQus9dZVjzgraQhryZk78BuZYgB8I/mQ1gdYduQi/3MhRJs91IhuLY3qI1aMTXE+zBQ
+	 wSfbvtxlb5DKeeLy0tDyzd6SVhmhy4OICDGTqpfHbxlN1THy5+d98mJL2rZTVDnPogPHH
+	 Tj/cIuvASsroLrRq3UBKpOzkoNzRzdlP8L+hFYrvtq9hF0A5xLA/uiqwwBxC91P1RMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA08SshQ;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNzw4f8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75C3606A32D
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E75C3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C82F606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA08SshQ
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so182072b3a.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 12:03:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796328189; x=1796932989; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZhhyIHeDNGhcm0WcBWovNvtSO0EObI/C9y1gadRE4pI=;
-        b=rA08SshQJTVuHIDu8dPbD4gsyuKNtCSd7Zh4aq30N7nBByviJ6wvZQltdWE+T6wGWb
-         eCIE7mHPOewTIXEwUTIAYBODxRdQi6kl5Y2X7cdKwGxo4Y+WrqlldJRMXiIw82HQWLZ0
-         W53RCSmVHWkzI7J5qjkdtZpbuZRUID7VukOw598HpYDVgMPvUCOtQod+43BIFTJPvkHK
-         DDJPu5BhH8w7bLj3YUeKxAx264WBmH9uXHzgFCN9u6d8OHRe/j0jStxgAK81pl+FZBfw
-         vC53qFtbC03HQ0DxFR9WMj3fVGVRgqt1MLHsLfOLb2okgAEJXCdFYKCugSCvdo82TdkI
-         HeYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328189; x=1796932989;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZhhyIHeDNGhcm0WcBWovNvtSO0EObI/C9y1gadRE4pI=;
-        b=xmsTtdIO0XIaDF22ZrfPc1DSNxFpZJj1TMQRiM4KpPINIQhKhg7IXz0az/zriuoh3f
-         p1xiwzz2a7m0ABgld0FkpzESKWTSOioCO0yyMHztlcbxsiflmf0qgwCwzGwNizF+SxG4
-         rA0ASYStw8O3+GtcIGUpFlsq25iUPPjmkWVMdM6etTnblgRSevPqGU+shI43WAW01Hr6
-         lfuzcQdZhyVCQmZqc9qWI/rnx2viE+28wiUID01ihcL92WrEIUfVNO6Ann8rhuRzsWG8
-         5I+WG23zhDN1BOef4ko4gf6eR61jg/+gOjeBG47qCj8MJz/NJN7fYssfBGMGd1xLxHKA
-         +prw==
-X-Forwarded-Encrypted: i=1; AL+hErH74s2GAhSFwMsqsr+jofdsp8FhxDTP/KHD2sKS1orYUObdJVEfuFjFM/xqAbEAitpcVeEnaJctx4dBmauOrdRHeK4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FMiOF7cWm5+K/1j04ELnu4GfxiSRbIM2o7MKLecPHCXlCkn/o
-	85cdL8Fe7a5Y3IFK36CTpzJqjgYGHMlFGqTjeilSSQxxdRNBXYmaDKY0
-X-Gm-Gg: AZFdTZcc+kqX2g1QxjTX5nldoQxuJvG0Q3enDFMjwcnq6sHDlIvD3rsDlxYLLhXG2wC
-	lNErQlpokxEe9c2RQ/UY/Ff7OHMUnazmLg1EgmSlQvn5mEbV+OWoNF3USpaEKRukDNM6gLvMAil
-	ZpFnHClGf57UTWeCUzVm3ufPK1ybzY4//F8GkugNgedTD1lvhOwA7gK3c3DEH0Wf7FFuS2ugdsw
-	wVcAU5gFJ5TWIcAf2mxTS++AH+g1R3FTPkES2h6l2sYc9R2DFfA+IbYDrO+gReJz9+xHNTdhJeJ
-	etkxyZ5N6xh/vBC14dxh2xH5P7sMERpZsfCJp60UOKvHRtcQeXAYf0fJRx+eWM1I5bK6NBG1Z5y
-	1jvsDWP8s3WK/kIv9eT93SkHICHqnzjwCPVEjQaXJdsSX/kkpMsTAmbXnEYKXq3lpGyd5oJR5TZ
-	gj3nqpfIEHwBB9dZZfPltlFV7mcBPn9xEGdPXztPp+KOlcnelj+lDRswEfuG8GShxRikfqVugvZ
-	ci3iQIguQGwY+Az/Ox4ZN200agkkAfk9kTlYJ+yhrgt+aZ0LxSdtM8kiouQDiGpvqPIqDKIEfFk
-	XWo4csWhHiIfWHIAQNPlT7UgMFYv2c+JHgE3VSZBrzsA/Sw2IDHPoWCK0q/zuJ5UVFABY6qjUeZ
-	S/9Jy5tqGRPHMrTvnyNZshx70g49YJ9/QIYU=
-X-Received: by 2002:a17:90a:d2cf:b0:3b3:ffb2:6ae3 with SMTP id 98e67ed59e1d1-3b41c902f49mr46556822a91.32.1796328188705;
-        Thu, 03 Dec 2026 12:03:08 -0800 (PST)
-Received: from localhost ([153.61.198.243])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de143116sm37000a91.0.2026.12.03.12.03.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 12:03:08 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 20:03:07 +0000
-Message-Id: <DNBD7525M49F.10V12YJ4V4JOU@gmail.com>
-To: "Andrii Nakryiko" <andrii.nakryiko@gmail.com>
-Cc: <mikeba@sentinelone.com>, <bpf@vger.kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "John Fastabend" <john.fastabend@gmail.com>, "Emil Tsalapatis"
- <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>,
- "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "JP Kobryn"
- <jp.kobryn@linux.dev>, <linux-trace-kernel@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3 0/4] bpf: Check recursion per task for
- preemptible programs
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <DNAPUBI5JFNS.I5B7K2RNSXA7@gmail.com>
-References: <20261117-bpf-preempt-v2-r2-v3-0-586376ec3672@sentinelone.com> <DN38312WXPDJ.2KLUTCWSDFL3P@gmail.com> <CAEf4BzavErcSOZhGobqEo68d+2bCnJ8vFxxT_vqb+oQw1j1d7g@mail.gmail.com> <DN3X5OIRXSWR.2Y70DWFMPDXQF@gmail.com> <CAEf4Bza2on4t-L8KnbK0hr5HjRgTJOZxnBY-roD+DMWJHzxOyw@mail.gmail.com> <DNAPUBI5JFNS.I5B7K2RNSXA7@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNzw4f8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591BD1F000C2;
+	Thu,  3 Dec 2026 20:09:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796328573;
+	bh=YnSWQ3f+lZxFIG4/cjzAmixdKbzdDTBwuuCpwQJqc4c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nNNzw4f8GOjyhT2zK2M9LbS5HWTL1LdUpS8AlZMoShFrCL3v20r53bERsyvaB06JR
+	 mcZuulXOIsSgFeb30OUNAwYji8okBKSfyBQkyD1p5/cdGP1XSMfsI4LItzWE2AKrmv
+	 oA8fX7JIRBqH+55RGEZCtdFb1QSBuF/T7BZwRYCGyt7SJvE2ZdqFaJkq0uE5cV1RjD
+	 tpOsmaIfBsroVu9ZNEHc6j3bxPb1lhTJYcjoH61px5lcGIsVqlS73PqSHB3RkbLxhQ
+	 l5SbcngQ2xNhpb5XfOZfxVSc72BFao/X7QSSXMoMZZNKN6TWmVBnmBROCh5jEwGY0X
+	 7anBR6Z0uynUg==
+Message-ID: <sashiko-outbox-248593@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] tracing: compare named histogram expressions
+ recursively
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyuwon Cho" <kyuwon.cho@skku.edu>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <179632407670.3855722.5777623149223641405@skku.edu>
+References: <179632407670.3855722.5777623149223641405@skku.edu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 20:09:32 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -109,71 +59,73 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-On Thu Dec 3, 2026 at 1:44 AM UTC, Alexei Starovoitov wrote:
-> On Wed Dec 2, 2026 at 5:29 PM UTC, Andrii Nakryiko wrote:
-> >
-> >   slot = (old & 1) ? scratch_slot_get_slow(mask, old, depth) : zero;
-> >
-> > If I change "zero" above to actual "0", it causes 3x more verification
-> > instructions (which for the task switch handler gets me over 1mln),
-> > because verifier starts tracking zero const value as special branch
-> > everywhere, with eliding NULL check after map lookup, etc. zero global
-> > var mitigates that.
->
-> Will check.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tracing: compatible_hist_field() breaks folded constant
+  trigger matching
+--
 
-I see the growth since 7.1. That line alone doesn't give me 3x and 1M
-together. Processed insns of wprof_task_switch in pull 170, -mcpu=v4,
-default rodata:
+commit a54aeffb718b2b83eae3b41eb128f6a532470471
+Author: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-                      clang 20       clang 24
-  kernel            zero     0     zero     0
-  ----------------  ----  ----     ----  ----
-  6.18              164K  166K     157K  159K
-  7.1               218K  259K     206K  248K
-  7.3               234K  320K     212K  294K
-  7.4-rc            159K  245K     137K  219K
-  bpf-next          174K  242K     314K  511K
-  bpf-next + [1]     93K   94K     112K  112K
+tracing: compare named histogram expressions recursively
 
-Which kernel, clang and options did you use?
-Did you change only this line?
+This commit replaces the shallow field check in hist_trigger_match()
+with a recursive compatible_hist_field() helper that compares
+expression metadata and operand trees before matching histogram
+triggers.
 
-The elision is there since 6.14 and costs nothing up to 7.1.
-The growth has two causes. clang 20, each cause removed:
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events=
+_hist.c
+> index d4702ad4e0036..63d06f39a5cbb 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
+> @@ -6474,6 +6474,51 @@ static bool compatible_field(struct ftrace_event_f=
+ield *field,
+>  	return true;
+>  }
+> =20
+> +static bool compatible_optional_string(const char *str, const char *test=
+_str)
+> +{
+> +	if (!str || !test_str)
+> +		return str =3D=3D test_str;
+> +
+> +	return strcmp(str, test_str) =3D=3D 0;
+> +}
+> +
+> +static bool compatible_hist_field(struct hist_field *field,
+> +				  struct hist_field *test_field)
+> +{
+> +	unsigned int i;
+> +
+> +	if (field->flags !=3D test_field->flags ||
+> +	    field->fn_num !=3D test_field->fn_num ||
+> +	    !compatible_field(field->field, test_field->field) ||
+> +	    field->offset !=3D test_field->offset ||
+> +	    field->size !=3D test_field->size ||
+> +	    field->is_signed !=3D test_field->is_signed ||
+> +	    field->buckets !=3D test_field->buckets ||
+> +	    field->operator !=3D test_field->operator ||
+> +	    field->constant !=3D test_field->constant ||
+> +	    !compatible_optional_string(field->type, test_field->type) ||
+> +	    !compatible_optional_string(field->name, test_field->name) ||
 
-  kernel    zero     0   no spill   same ids   both
-  --------  ----  ----   --------   --------   ----
-  7.1       218K  259K       218K       259K   218K
-  7.3       234K  320K       255K       292K   234K
-  7.4-rc    159K  245K       180K       217K   159K
-  bpf-next  174K  242K       180K       243K   181K
+[Severity: Medium]
+Does unconditionally comparing field->name here break matching for
+constant-folded histogram expressions?
 
-- Spill, since 7.1. With 0 clang keeps 'prev' in r3 instead of r6.
-  One arm of task_id() spills it around bpf_get_smp_processor_id().
-  task_infos_emit() walks items[] with a pointer. Stack liveness takes
-  that as a read of the whole frame. So the dead slot keeps the two arms
-  apart. The value 0 plays no role here.
-- Ids, since 7.2. The NULL check keeps the id, see 06d518a5583f.
-  An elided lookup has no id, so check_ids() fails.
+When parse_expr() folds constants (such as vals=3D1+2), it sets
+HIST_FIELD_FL_CONST and assigns expr->name via expr_str().  Because
+hist_field_print() prints only the folded literal (3), feeding the
+trigger back in parses it via parse_const() with field->name as NULL.
 
-So the gain depends on register allocation. With SCRATCH_DEPTH 4
-7.3 takes 290K with 'zero' and 243K with 0.
+compatible_optional_string() then returns false, so removing the trigger
+(!hist:...) using the printed specification silently leaves it active,
+and :pause/:cont/:clear updates fail to match.  Skipping the field->name
+check for HIST_FIELD_FL_CONST fields would avoid this regression.
 
-Pls keep 'zero' for released kernels. Without the other 'zero' lines
-11 wprof_ut_* progs hit 1M on 6.18 to 7.4-rc.
-bpf-next loads all 46 progs without 'zero'.
-
-wprof_task_switch is slow on bpf-next for two more reasons:
-
-- task_state() returns a value of one of two maps. Such states stay
-  apart.
-- task_infos_emit() loads tis->items[i].task with a variable offset.
-  Pass 0 gets a number and fails, so more passes follow.
-
-[1] fixes the liveness and the two maps.
-With it 0 and 'zero' cost the same, 135-185 ms instead of 250-750 ms.
-
-[1] https://lore.kernel.org/bpf/20261203195823.4058490-1-alexei.starovoitov@gmail.com/
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179632407670.385572=
+2.5777623149223641405@skku.edu?part=3D1
