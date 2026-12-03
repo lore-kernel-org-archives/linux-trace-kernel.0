@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312259;
-	b=29XKnpOvol0qqvWIHKu80gs9R7LYYLza7RWgelN+comb3hX+vnrCE5Ci2fMwBGvLEwBN
-	 e8o3fYPi0FCjM1+BZN77HIkzfz84hm+RSoPgchlY6yXCaLzS0v77krLog9QeIxoy3uYBi
-	 KNtWWvDNS2dCByzQOPxRu/OSGspFpSQ3G5LZJuLipTJqm0vr7PDIYrusiT6a4zuScAWu4
-	 QBU/Tj4Dc0xrHmDENvOFRgyUBNbzb63cYQ3s6tnzpTsgpZe47Lg7Ls06LYf0CJ5AJXlR6
-	 QE8Q3mp5D5p+xLGVHnk7pBk33VdOUh0ZKcdMR8QN4+kvGU3DrYuYNHES4y+6Xij1e3w==
+	t=1796312399;
+	b=kHbT4oeBHbi8ELqeDnyL2CuHTfqeQXWtxIL5epiuKzASpddEdpOgv5dyjj8T4DofHTru
+	 BIwD7UDv3nuyDXYd0NVCr2DaEt8MHaoRu8rrud/Fv95JPZmW0n9E0PyCY6KGUeTePGPYf
+	 /ZKrGKywI7nBH0KFzmOgi+eCZBMK11/tPfL5bhxQkWKr/7YkUo/Uz0ZzivSu/iVvVFGCR
+	 UdD0Bsd/oGlFWKcszA7r4LxJnCkAvogKjGL6Hw2d4paaJDeo2TN0S45lPz6aEjIveXgam
+	 dX1fBIA19cc0+HtlmsVjGkpyX/SmkddQOtEscF2ktKyC/yvwt8TOhYkd8gmL6bYwAhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312259;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=N5Jy2B5m0peHhU9/BFuj5Yq2mbkFz9OPH3r1tZh3ozw=;
-	b=eFrYZKnvQyIe8lPHvMINvXtrLzGvDNN/2HV9SfFXD4Ly7HQOhxsgXJ8hcJylXExind/b
-	 XEXi8WdLvG31nwU0t06uTaWT1Y/evRIZlh29GXRZLDPegre1My2fE4YYFXKdTIcpX/Lu7
-	 fVPuw+paY+Xxr/d7BBPo4Z6pjonhuQq9Hlb17NlfcvGO21p4QPPjixjxXcMpZxpsthBbF
-	 wJUmkBKCv+W+wV10hCCBuUNagcW6kLz5+CG1IAP8VqEVMi7QECY1g4WXfji7k11k/1QhE
-	 dGDTxG4k0dwgw104g+YGZ3GbnEypu02SdhBjxdFkuinsVhVGfWZf2MzJkKUEGLcbKnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312399;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XSoI9U4KUj5AjBszrY8TTL9+6hj1DTCwXGigUf8k2IU=;
+	b=w6JUj6gKaAwy1EWyQWkF8DnpykFaEwYuGXhB1+9sj+fJkRwA1cMYj99qyRG1xgutaEzO
+	 0XSdNFtnwU9IZpHoeZYMsUE3W98ffMb/plTVl5EYaKZRawNRk0s79MvzhvvD9j+BaeVAK
+	 EmHpNi+pOSKYxgdlmN6nCLqxFdUNPvzijmLB0OUeYtjmqynwUUMqybHmEnwxSlQYCwtP2
+	 K5FdIqdQQ4effZ8KdQT4YgQ128vWr4gW/31CgltMAC0TZa90hx8lN14dI8y/Rhi6Hh/qp
+	 xd7RXDOjmiQ0MuAh1WGN5LaK448p7gEFbBNuf1dZn5hcZrtuFLe0aYNVwvlVI3f7RzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=gVaOuAwh;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VQll573m;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1097A606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:37:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1097A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A54606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A54606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=gVaOuAwh
-Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 09DEC140782;
-	Thu,  3 Dec 2026 15:37:31 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id 487AB20033;
-	Thu,  3 Dec 2026 15:37:30 +0000 (UTC)
-Date: Thu, 3 Dec 2026 10:37:29 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, "Antoine
- Tenart" <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and
- event file removal
-Message-ID: <20261203103729.51c30823@gandalf.local.home>
-In-Reply-To: <undine-1796308579583228907-e62aa3015b202709@undined.local>
-References: <20261202162333.168965-1-atenart@kernel.org>
-	<sashiko-outbox-246248@kernel.org>
-	<20261202134534.45108fef@gandalf.local.home>
-	<undine-1796263434843269538-24408f00819fcaf0@undined.local>
-	<20261203081157.4150cbf3@gandalf.local.home>
-	<undine-1796308579583228907-e62aa3015b202709@undined.local>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VQll573m
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-863bc454a85so2463541a34.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:39:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796312397; x=1796917197; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XSoI9U4KUj5AjBszrY8TTL9+6hj1DTCwXGigUf8k2IU=;
+        b=VQll573mwOMD9GEVPcgVwypCyyCUdjXh3jJnAGzzSy/aDFoiWFql+4hj9zrE8jx+NB
+         Y78tV9t/zVphN+NKDmWOEvEMK9l3TME04qwge8uz8BlbMsf/4bd9PFuKlXKTn9vzaHGM
+         tZuDF9ZJypFOQlVIHm8jbEzev8RH/CZbB7+sQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796312397; x=1796917197;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XSoI9U4KUj5AjBszrY8TTL9+6hj1DTCwXGigUf8k2IU=;
+        b=FLenVJPvdRg3L/Mcp300ULwgc7JeRR/OvSb5aHeKBcZM68r3xBYgWJVuMciUdsZh0N
+         HYX6ir2QKD2rNQcAMDgvh4Jsy0yGxjfvHKGksa71gEGsvVY5rSn/CdM+2d0iH4cCnR3D
+         k0DW0spM8draOBmr/f2oH9RIWClsTCNc28BOV4Hkp9O34IY5Emrfx+qps/bjl1dKgdqZ
+         o7ck7MaY7bCydAyKeIqIEGCit508JiBWBV3bS+WZfoIpGZlZM16lIfo5G9QJLqL3rwmo
+         TWtOSrl99ECcriu4cdNGuo9s013bgymSzaxo/We0dMFI+SdiotKmOBtookgrIydjLnrG
+         n2TQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJdizmWJtkZpn5du4Nn6FDZ75ntU9bhrltezMskYzNhn+i0GUxAJ1gbVDmbzWVkZGnBgc7vILlUbcOlA3x+9CFm4w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/J9ieJ3fmUkYFUXrxTb1+eNzmrMK+6B40tM68V7OHQHFR2A4pI
+	r/eizMSSGH92sQqAqGWu/AdDpvoO21oYDW+Xq6xnaIOIe2nqmByqx8GjZ37W3o08Otk=
+X-Gm-Gg: AZFdTZc1C6KIL/xM5sNBsZ28LMSJikRV2McaW0SZffNJIkBhEmKwU4m6AupJ8PEiJYw
+	PxNMtUmQlRJBNeX4b1myEGQplWXtkR9CwRbtH43EES9WuCaA/h71cneyiDI6xQ1TR7B40WnYKev
+	4XR+B6C4Cbi7+7HJAHYYdjEbLz61JcjW7PcC1qwqcwpQx/RZgb42LvKvrh5OqNFUa4AclGJeumc
+	UhQ+zgrHjdpdaUyNgk7Q8wPjoDMtH3dZ8VVTPev4M/r5s/NagrHFnQCFa/l2ZyEN4HdjvaG4KkS
+	MPVfMTOyen0kaEtzvbh1yQNtemJQf8guvFY9XO0Q9xADeICmU+x90iXhZSDbOmblJAUioo9ytrz
+	h8kxXZQgIFvlcBb1LBVmyF2Asmbt5Rxv9PRTECQf0GjPY6xG7Ki6W+vzqH3og9v4UBbpkL0+4gE
+	YVSadbZvlRSo4oy6PHwbBtRCx4tPGBts/rTFItWoLSGKipq85Rp/uQiK8x0E7n5Azr4ZWAxLnY7
+	FMFe8V8RT9PnsdYLIdmgn8HZ2ofTpNXCgu+wNnxrtnrehR6Bg3GTBmaO0/HIQKLitWBM3/9zWzG
+	8IqsDIt0mAX/zohoOBUbNj7GB/CAIFKAQ6NfLw==
+X-Received: by 2002:a05:6830:84d3:10b0:863:161f:266b with SMTP id 46e09a7af769-863161f28fdmr27889526a34.6.1796312397015;
+        Thu, 03 Dec 2026 07:39:57 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdc75sm35478507a34.8.2026.12.03.07.39.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 07:39:56 -0800 (PST)
+Message-ID: <1b5ae9dc-41b2-4335-8062-3a87e0456ec5@linuxfoundation.org>
+Date: Thu, 3 Dec 2026 08:39:55 -0700
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -65,27 +89,53 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM
+ from config
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Shuah Khan <shuah@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>
+References: <179547315291.329986.16935545207857031949.stgit@devnote2>
+ <20261124091833.3c3d705d@gandalf.local.home>
+ <7f316b69-1910-4ec6-87df-0be4db05e362@linuxfoundation.org>
+ <undine-1796262094608877590-8626bdcfbf6ed7e5@undined.local>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <undine-1796262094608877590-8626bdcfbf6ed7e5@undined.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: drgt37wnhn686bd5mdtc6p7474hjyjua
-X-Rspamd-Server: rspamout03
-X-Rspamd-Queue-Id: 487AB20033
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+FLCA6jaIbdtoSwEHMdW0d753dDiHtWvM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=N5Jy2B5m0peHhU9/BFuj5Yq2mbkFz9OPH3r1tZh3ozw=; b=gVaOuAwheQ9c9mSa+VyOLwJcyynWcthfDxm+dw0tHmCkDTosaxe3PV/AnSJ2Rr4CT1nxUBoOGOwU0/04j8dQkfupNRHo+AacJWnR6kWg+AMRCvN2fscz0hWFoiIlGsJj+etYz1FWcFJ8keR/33/bgwFcg93PcX8J9eeqPbVEObU=
-X-HE-Tag: 1796312250-387894
-X-HE-Meta: U2FsdGVkX1+BRGExU479yw1R8INId6L4TKOwULogodPuN05nta2DO4dz8dXhjEDJSotiA9nN4mDRFwdrwzI+C6fzMinW4WUqu/W5icxDtWLYfjVUsz7lxMpx145cfduVwDOdjyGS91TffXsCKUGsXcuOQR9Kau78OpzAq/XaFXlr2hpE6eAA3Yktosjanb95wzjXQ3eVpb83v9TX2SdiX1BO143S+WsgNh9Nei9FqO9PaO4If/mBTbM8DBFvFHdMR050EnvKlSjQ6+X1y3dMf9RyfkUkPv9QG78wZw+qCTiW0VEHA50dNNxGPrIDh1D03l2rBbKkc+lKS9xiEAoxm4jL5+Q14fQ9726Bbm5xMkMHDQdAIMlyXA==
 
-On Thu, 03 Dec 2026 23:36:19 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On 12/2/26 18:41, Masami Hiramatsu (Google) wrote:
+> On Wed, 2 Dec 2026 10:37:33 -0700, Shuah Khan <skhan@linuxfoundation.org> wrote:
+>> On 11/24/26 07:18, Steven Rostedt wrote:
+>>> On Tue, 24 Nov 2026 07:32:32 +0900
+>>> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+>>>
+>>>> From: Masami Hiramatsu <mhiramat@kernel.org>
+>>>>
+>>>> CONFIG_RESERVE_MEM does NEVER exist in Kconfig. The reserve_mem= boot
+>>>> parameter and reserve_mem_find_by_name() are built unconditionally in
+>>>> mm/memblock.c, and persistent ring buffer instances via trace_instance=
+>>>> do not require a separate Kconfig option either.
+>>>>
+>>>> Remove the non-existent CONFIG_RESERVE_MEM=y entry from the ftrace
+>>>> selftest config fragment and the boottime test README.
+>>>>
+>>>> Fixes: e666e6528359 ("selftests/ftrace: Add generic boot tracing test framework")
+>>>> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+>>>
+>>> Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+>>>
+>> Masami, are you taking this through your tree or do you want me to
+>> pick this up?
+> 
+> Hi Shuah,
+> 
+> Can you pick this to your tree?
 
-> Hmm, but it seems `guard(rcu_tasks_trace)()` can kick a lockdep and may be
-> fragile to NMI. Isn't it better to use (unify to) 
-> `guard(srcu_fast_notrace)(&tracepoint_srcu)` or introduce an new
-> `guard(rcu_tasks_trace_notrace)()` which based on local variable (T)
-> and avoid calling lockdep?
+Done. It is in kselftest next now.
 
-Hmm, I guess we could switch everything to tracepoint_srcu as that can
-sleep and handle faults.
-
--- Steve
+thanks,
+-- Shuah
