@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327431;
-	b=gBvp0BHsVZnbiaCpvYVz3c7LJL2eLKtUIp9EubjrGWnDcR6lPHYDIxtDNp/5H3XH3RWj
-	 6r2beojeyRuXckghQI3jx6nzLipDcpvpY3RpKFBBbQzVst1FEW97557TAfQR3Ns6LFYPY
-	 TBhNL8xO6vIfEiLM5Jsc2Z/LATCdTfSs8olVPTIzbg4LuZbrg8wnBViebykQI7DmTG8ti
-	 8OG4faEVDoQZVZ9upN/LDdM1jcoLKWVjHYawwKfiLchhl+ee/T0XXya0uF9k2cqsx9yLm
-	 pkn7fh/PVccfEXAMB5oO5qM1c5J0MSFmH4V1pF5m2csth++V8IHMnC+i2l41LlBAR/g==
+	t=1796327498;
+	b=VC+H/hEkO2G5DKMCY6HUKGWtbUd4xbFqy56mQk/K6ZH8Io6fnAv2WHnFQx30WORo5P8M
+	 fEpM3BWATGh+dekweVY1U6tJDhM783+3R74MdCmwfdq0nckY2gRskdkVExWbzdzKdmGTc
+	 RbjT9o6+L+3FH9w94j5ycSadS15L4Jj7E2YhxDzRa1IBEqb1JskdTJzfthXqgLwLEyEx9
+	 VeIPqw3HR74MTj2X4Rn7o2ns1Azj43oQx7CoKTrA8vT9EFrByFwQrfS+99OT81ToC9WQY
+	 qfC67eCR3acaG+WUKuZiXZGTBiPdbUYpt7t/inRAlPXt2UgaCW3Go1zEyxiMZEQyI8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327431;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327498;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YHT4LRCSRTaRNv48zNC0F4vavpjhsjHXmAC/xTvqBS8=;
-	b=Y8bgUzMaCfoJoESzhOoNpYvBkTFXWyJaB8d4RyXm+iR3hEW521P7v+Z6KAmClD05jUvu
-	 NKrXR75HA0cVhcF7uxsb3lJMMSVTnvDTZowKJu0bFKbclzgGOnF1Mfg/TpsEQ0HHAciBg
-	 233yJdmQna207BLuBXLeL1K4SH5E9elPILysT6uI4cfmh0B85KQDV/qFthZZI3/a08ioH
-	 WrZ/2zNedva1r7G3WzdzXQD6Ghj4YslyecDAHhK95ISczWZ8TgOIuOEONJdgg5rxQ0Scq
-	 cYQ0Xthul7zo6gKvueAYy+FV5UFu5PshW9L9d1MLNmDrmWCs9H3p8UY8pze91YZg4ug==
+	bh=g33rtUBG3ip34P1LPnGVas2Z2DjPoDpchstQrReGRe8=;
+	b=XYDWQJh6FmxzhOpw9T32ROsNGjNrTX+jE9EykTuqt0Mn1GPt1hJU3vNShWYlQE8SyWMt
+	 aME6iHStyICFx4y174Smj4/VoT/vCZoAn+BYYrk6ToWOcGEy9RhNJxALsKFsFidNK7rCX
+	 b9mJq6kHy32dGI/Uff8kp7XqbNaLqRs2TxXW/er5a2L6LFcZuXHo8bHM9R41L8Eq1435q
+	 5Y3GXHszwHRuQQ1MHoKcxVeB48SRlk6h5cHqdXP1iAtOvJVsLGbwQLJKwaNfsUmKzfMf5
+	 gTrDdgpqWWcDP+ccc8pyHNWr3RyZNJoOx3rJuhikwBIjgYB2Vig/SkeT/cChnXbfNRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxhw8as9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTdFx3Vd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA44606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28BE606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxhw8as9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9201F000CE;
-	Thu,  3 Dec 2026 19:50:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTdFx3Vd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475121F000CE;
+	Thu,  3 Dec 2026 19:51:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327430;
-	bh=YHT4LRCSRTaRNv48zNC0F4vavpjhsjHXmAC/xTvqBS8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Cxhw8as9xaSiIifFYNUJXrhtCYWYlppUCS42uXhi+rF5ZglHM9NjNYKvLs8HOzTQj
-	 qX9z/vUrWjU+BIWE3g4WGYujiuFlsOuvGYkwwg++has3SraBDYgKjD4Jn5gMbxLICs
-	 zUNujJ3VSwfU+xUkBX364OgMIcg6DZ86eTLSoytI9rdHgHwXJrX2t2iZvrkPMHpwtq
-	 RfQB2Weu/0zHAfnhGkVs2M3tgARxRzgyxfoy4K/7nOvAdvOmxCudv3gS9IqDZlySZG
-	 UFYQ5OG638gV3UJw66ur7kMV3GhwZLvA1Sftn746SqpE2DCqruXB5Bu7z5k+ghUdGU
-	 /Q+529O76lBbg==
-Message-ID: <sashiko-outbox-248560@kernel.org>
+	s=k20260515; t=1796327498;
+	bh=g33rtUBG3ip34P1LPnGVas2Z2DjPoDpchstQrReGRe8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BTdFx3VdUtTwOp0yqhmLYO9nKhc9Ij8j/HDL0WjlEYXKNUbCz3oCfiHMFLA2U7QNB
+	 IRO7MJkZa6hMG2C3QMMyNufVAjiqI7A599gZPt524MMDGMZTRFnnKFq1+8Zk/0UcRq
+	 jQ1YDBHZbfpSe3khhUkO1+0VOtWp+6YEtQjXngtlwsMbtXMS4IU/puiOKOFmG8DC+n
+	 0d5UxfZd29zFfz6D2x3SX8WV+JDMAkKs0LABBEyZpWtDctwmCitV0VVwvEYzbrrYsz
+	 QjC+7J29nBbWWS8ReK8qT8L/jyP4nuI662711ztd83xSG3a4yFKty0I5Z5NI7CLVrg
+	 irR5MRLGTzwXQ==
+Message-ID: <sashiko-outbox-248562@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 15/19] tracing/remotes: selftests: Add a test for
- the dump_on_panic tracefs file
+Subject: Re: [PATCH] LoongArch: cleanup dead static ftrace files
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203190007.2431041-16-vdonnefort@google.com>
-References: <20261203190007.2431041-1-vdonnefort@google.com>
- <20261203190007.2431041-16-vdonnefort@google.com>
+To: "Julian Braha" <julianbraha@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261203193302.2572186-1-julianbraha@gmail.com>
+References: <20261203193302.2572186-1-julianbraha@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:50:30 +0000
+Date: Thu, 03 Dec 2026 19:51:37 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,112 +59,53 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] tracing/remotes: test_dump_on_panic() omits readback and
-  load/unload checks
-- [Low] tracing/remotes: test_dump_on_panic() leaves dump_on_panic
-  enabled on return
-- [Low] tracing/remotes: TRIGGER_PANIC check panics host on falsy values
-  like 0
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] LoongArch: ftrace: dead static ftrace declarations left in
+  asm/ftrace.h
 --
 
-commit 94782c0ade367057f5036a4435f84d17bb625ebc
-Author: Vincent Donnefort <vdonnefort@google.com>
+commit 7834de5ac69b851add622cbbf30254eeb3430016
+Author: Julian Braha <julianbraha@gmail.com>
 
-tracing/remotes: selftests: Add a test for the dump_on_panic tracefs file
+LoongArch: cleanup dead static ftrace files
 
-This commit adds ftrace selftests for the trace remote dump_on_panic
-tracefs file (for both the test remote and the hypervisor remote) and
-resets dump_on_panic in setup_remote().
+This commit removes arch/loongarch/kernel/ftrace.c,
+arch/loongarch/kernel/mcount.S, and the unreachable !CONFIG_DYNAMIC_FTRACE
+branch in arch/loongarch/kernel/Makefile now that CONFIG_DYNAMIC_FTRACE is
+always enabled whenever CONFIG_FUNCTION_TRACER is selected.
 
-> diff --git a/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.=
-tc b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
-> new file mode 100644
-> index 0000000000000..ff5ca29fb1b57
-> --- /dev/null
-> +++ b/tools/testing/selftests/ftrace/test.d/remotes/dump_on_panic.tc
-> @@ -0,0 +1,50 @@
-
-[ ... ]
-
-> +test_dump_on_panic()
-> +{
-> +    #
-> +    # Toggle when the buffer is loaded
-> +    #
-> +    assert_loaded
-> +    echo 1 > dump_on_panic
-> +    echo 0 > dump_on_panic
-> +
-> +    #
-> +    # Toggle when the buffer is unloaded
-> +    #
-> +    echo 0 > tracing_on
-> +    assert_unloaded
-> +    echo 1 > dump_on_panic
-> +    echo 0 > dump_on_panic
-> +
-> +    #
-> +    # Load and unload buffer while dump_on_panic is enabled
-> +    #
-> +    echo 0 > tracing_on
-> +    assert_unloaded
-> +
-> +    echo 1 > dump_on_panic
-> +    echo 1 > tracing_on
-> +    echo 0 > tracing_on
-
-[Severity: Medium]
-Should test_dump_on_panic() read back dump_on_panic and check the buffer
-load state after these transitions?
-
-None of the writes to dump_on_panic are read back, unlike dmesg.tc, so
-dump_on_panic_show() is never exercised and an ignored write or broken
-readback would pass silently.  The unloaded-toggle block also does not
-call assert_unloaded after enabling dump_on_panic.
-
-In the third block, the leading echo 0 > tracing_on and assert_unloaded
-repeat the previous block while dump_on_panic is still 0, and the
-subsequent tracing_on toggle omits assert_loaded and assert_unloaded.
-
-Because trace_remote_try_unload() returns void when remote->nr_readers is
-non-zero rather than failing the write, a regression that pins a reader
-and blocks unloading while dump_on_panic is enabled would silently pass.
-
-> +
-> +    [ -z "$TRIGGER_PANIC" ] && return
+> diff --git a/arch/loongarch/kernel/Makefile b/arch/loongarch/kernel/Makef=
+ile
+> index 6260c15adabad..afc2c3dc0f1ec 100644
+> --- a/arch/loongarch/kernel/Makefile
+> +++ b/arch/loongarch/kernel/Makefile
+> @@ -27,13 +27,8 @@ CFLAGS_traps.o		+=3D $(call cc-disable-warning, overri=
+de-init)
+>  CFLAGS_perf_event.o	+=3D $(call cc-disable-warning, override-init)
+> =20
+>  ifdef CONFIG_FUNCTION_TRACER
+> -  ifndef CONFIG_DYNAMIC_FTRACE
+> -    obj-y +=3D mcount.o ftrace.o
+> -    CFLAGS_REMOVE_ftrace.o =3D $(CC_FLAGS_FTRACE)
+> -  else
+> -    obj-y +=3D mcount_dyn.o ftrace_dyn.o
+> -    CFLAGS_REMOVE_ftrace_dyn.o =3D $(CC_FLAGS_FTRACE)
+> -  endif
+> +  obj-y +=3D mcount_dyn.o ftrace_dyn.o
+> +  CFLAGS_REMOVE_ftrace_dyn.o =3D $(CC_FLAGS_FTRACE)
+>    CFLAGS_REMOVE_inst.o =3D $(CC_FLAGS_FTRACE)
+>    CFLAGS_REMOVE_time.o =3D $(CC_FLAGS_FTRACE)
+>    CFLAGS_REMOVE_perf_event.o =3D $(CC_FLAGS_FTRACE)
 
 [Severity: Low]
-Does this early return leave dump_on_panic enabled on the remote after
-the test finishes?
-
-Neither finish_system() nor the hypervisor wrapper resets dump_on_panic,
-and disabling tracing_on leaves remote->panic_on set to true.  Any later
-trace_remote_load() on that remote will allocate panic_iter and register
-panic_notifier unless dump_on_panic is reset to 0 before returning.
-
-> +
-> +    echo 1 > tracing_on
-> +
-> +    for i in $(seq 1 32); do
-> +        echo $i > write_event
-> +    done
-> +
-> +    echo c > /proc/sysrq-trigger
-
-[Severity: Low]
-Can setting TRIGGER_PANIC=3D0 (or another non-empty falsy value like false
-or no) accidentally crash the host kernel here?
-
-Because -z only tests for an empty string, any non-empty value bypasses
-the return and runs echo c > /proc/sysrq-trigger.  Checking for an
-explicit opt-in such as [ "$TRIGGER_PANIC" !=3D "1" ] (as ftracetest does
-for KTAP) would avoid accidental panics.
-
-The commit message also does not mention the TRIGGER_PANIC environment
-variable or this sysrq-trigger path.
+Should the unreachable #ifndef CONFIG_DYNAMIC_FTRACE branch in
+arch/loongarch/include/asm/ftrace.h also be removed?  It still defines mcou=
+nt
+as _mcount and declares _mcount() and the three-argument
+prepare_ftrace_return(), whose only definitions were deleted with mcount.S
+and ftrace.c.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
-041-1-vdonnefort@google.com?part=3D15
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203193302.2572=
+186-1-julianbraha@gmail.com?part=3D1
