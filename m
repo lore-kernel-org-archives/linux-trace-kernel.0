@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285212;
-	b=Tt0aKvG2+Fgs6GbF/dEOdfOXBFwlgm0ni5e5m16Ux7LirDJlNbRiWGBYGEhdubwUicU3
-	 4VwvSsMknA0duVW/sZ/ZKGPmrLJCZGmyF/RUaK1ssgZ7PaH0iIwZO0xCdDfOhc9i3JtWe
-	 s0U+0AoIUKeT1xYzlGpE7kmMqXColFhNEt/pqs5xqYdnSNKk2XRTr9RBB7++xJ28hBDZx
-	 pjk7wuvUWtsFncqJU6UOu8fmZolTddkDkqhIX73PT+E6B5wZWJQKy/NHfs67jx2BLmasG
-	 sGl+ergvW9b9vmuWWTqqQmgqu0U+q0SZ50O0E8biY+PfZYdkQi+q2xGO8cBfJN/jx5A==
+	t=1796291637;
+	b=y235eVRG+Ehh0HIs4D5LmKhvtkr+/zETgvndJw7BS+9m07udF0rFRvAZ/Ng0AAhaH5Ls
+	 4sUaWgXenQwVPPAzEB33RXSs1JO9ObCBPof1LzNt60lyF9pYR2nJo+7h+QwILl5yUe0Ha
+	 WLSV3n1NWIVW9/lJCjwnHucVsXvIUZe9iHPdUGQKT3g7lZOswUMUFgcfbpnZOM8HAjRPC
+	 A1KfXOkXIz6vV9YihcK5L6Tienhhh7MagMkKc5+7AHoRaR69tX+yPlbuJ252lU2StVS8w
+	 ZXqayYT9WotCXb0C+jbPFOln9GMOANjrMzRi4bgkUbGOcOENcyoEJJUzIK3w3NOnDJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285212;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Se5pR4Fd60/8Bc9055PkNllCg9Vfc06dp7h2v+EGb+E=;
-	b=ncR7p/h9jZyJ4bEG1+61sZ829+AC72NfC7dhQtPuG+g0htzdTfT3l6CGAZVjxIvx0ysT
-	 BCItf2gt++U3HO+KAI5oSGgzZX4HPxxlphUYc93sdfh77VxDB+ZH/oTvv/dAXbiuKbuYI
-	 ul/3pq73c2G0B8hS5C7hwkoH6qbqShxt2nnUDchscSRK3U87nXQJn3sKCycPMcmy3xP5h
-	 vwpkwz4Z8Svr67si2zXQjFOO4eBBkDBBLYWSBW0jH/eJ6dRqiUreNtcI7nwxfffVhtOIm
-	 nsdi8e0LnL9WEkUa9aZo0wvZ/SjYo2eMHX4o9OP0ee06Clki9QCRR2bVHRyDZVxAckQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291637;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FPPIjmlyur8Ix+WDnEHTQfrJC6FVUx7zXwbXsKy+bD0=;
+	b=CA4wzUGsOz4q+2MHclY/C0OflUWGikOIlxO4WupFDTT5YwZu5XQHlTjE4rr7kiki6rJY
+	 D4zOveBYxv8yeNdfKhd+UrTw8oQMVN8PkX1LHTgF0r1x1EJNrALYF/zsrK+nivfFddprB
+	 Q7eEgA2nFAux58JYsrhAW4Dd/hJ0TLja2yMCjK4jvW+FUa2Ag53WrAyn6f642zsq6T1ki
+	 enNnnWCgAq4Q1BJ6HnLzmJjso1xmVgKxk/solP/x5whIqfaXio0iPLvpMqsUEMLO0cfqY
+	 26ILplbnxcT0xVB4u6HrkPjSMWKjjh0fIx6Z6dMlAHQnHUpv4AwvTVxhriZRQuFyykw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUzv3j2A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGNcJnmQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69934606A322;
-	Thu,  3 Dec 2026 08:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A64606A334;
+	Thu,  3 Dec 2026 09:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUzv3j2A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3451F00893;
-	Thu,  3 Dec 2026 08:06:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGNcJnmQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501381F00896;
+	Thu,  3 Dec 2026 09:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285211;
-	bh=Se5pR4Fd60/8Bc9055PkNllCg9Vfc06dp7h2v+EGb+E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=CUzv3j2AK3j6w9Tiu60Qur/ZRISPUz21Kg5Mos29XI/+xypAbvjbRQzCY3F1ueoTl
-	 e6xb0ZuCJBaHQt9PAyrHcQB6dAbEKW1OgIydgg9c8TkY7y6m7WhDUuT21Rmri5kDnz
-	 xYiHRQLi0pJiEoC7KWJ2Sue50DfPSzJevpR1ahUKGtQuGBHHMBXgMkAifwXbiyud6P
-	 swkWIC35riVlcV9yQcQLZ4tUUy/mdTldNyA8MTYPCv4H6J4Zmf2/YbgN9CF6ndIM9H
-	 HgF9JGFkVytj6WA31rPpRBRkmIUSchlETJGvy+5I5xgWlT2CqQQ7swkQCdXJoNUgTf
-	 FDQLkRNRTGOow==
-Message-ID: <982c7102-5e54-4768-8ad6-d442bc9fb8a3@kernel.org>
-Date: Thu, 3 Dec 2026 09:06:36 +0100
+	s=k20260515; t=1796291637;
+	bh=FPPIjmlyur8Ix+WDnEHTQfrJC6FVUx7zXwbXsKy+bD0=;
+	h=From:To:Cc:Subject:Date;
+	b=FGNcJnmQr6rlphHXLqUwTk0oGGUX4EUmId4lJVusMsOuGZpbqSc8K2h3dRHOooKZg
+	 11Y5OMWadRiPColPmZf9XGNkjykkVPPyboeSpnrDGhhecOkjHprzGTowTz9DPA9okZ
+	 +SYgEF6f0VVSfi0hSMSbeufUKGCqaKyeieW7JZCpD2/I1+nha/7+70th3lUT3KrPNQ
+	 BH4i+v+lTjSjnNvwUwUci6H0w2TQ2EPfHaIpuJR4RpzwZm86imTUxi9asdQqdOsztF
+	 rFa1oKRSSh8kVWah1K+XeqZ4VxfbeEBXTxr956FoHnHjaeJLlN8P7NYQYjcW50xVtI
+	 rr9jexae/tPzQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] tracing: Fix readonly backup instance blocking reads and autoremove races
+Date: Thu,  3 Dec 2026 18:53:52 +0900
+Message-ID:  <179629163198.2691692.6206990932650792224.stgit@mhiramat.c.googlers.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+User-Agent: StGit/0.19
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -51,128 +59,61 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/11] mm/mempolicy: preserve full-width userspace
- nodemasks
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- "Liam R. Howlett" <liam@infradead.org>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
- <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-5-ynorov@nvidia.com>
- <9492e5f2-13d2-4392-8d28-8bcf4fd4a411@kernel.org> <aw82iHAqF-0Ys0Gu@yury>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <aw82iHAqF-0Ys0Gu@yury>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-[...]
->>> +	/* Relative indices can exceed the runtime node ID limit. */
->>> +	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
->>
->> This is a bit shaky. It means that we can silently introduce new issues by using
->> the "obvious" helper.
->  
-> That's why the comment is there. Using double-underscored alternative
-> for some helper is never obvious IMO.
+Hi,
+ 
+This is v2 of the series fixing three issues in read-only backup trace
+instances introduced by commits 2c79da099aac ("tracing: Make the backup
+instance non-reusable") and eca33fdab47b ("tracing: Remove the backup
+instance automatically after read").
 
-Yes, and comments work around the underlying issue IMHO that we have valid use
-cases that must do something different for correctness.
-
->  
->> Maybe we should just have a set of helpers for these cases
->>
->> 	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
->> 	__nodes_empty(nodes, MAX_NUMNODES
->> 	__nodes_clear(nodes, MAX_NUMNODES)
->> 	...
->>
->> that embed in their name what they should be used for (I assume, whenever we are
->> interacting with user-space)?
-> 
-> There's 6 direct users of the underscored API in the kernel, all in
-> mm/mempolicy.c. Let's maybe introduce something like
-> 
->         mm_usernodes_fold()
-> 
-> in mempolicy.h? If there's more users, we can always move the helpers
-> to the system-wide header. LMK what do you think?
-
-Something like that sounds much better to me. If it avoids the comments then
-it's self documenting. But let's do that consistently for all helpers we need
-here. Should be trivial to add.
-
-But let's also hear what others think.
-
+The previous version is here:
+ https://lore.kernel.org/all/179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com/
+ 
+Changes in v2:
+ - [1/3] Check trace_array_is_readonly() before O_NONBLOCK /
+   SPLICE_F_NONBLOCK so non-blocking reads and splices return EOF
+   instead of -EAGAIN, and return EPOLLIN | EPOLLRDNORM in trace_poll().
+ - [3/3] Consolidate trace_array_destroy() and instance_rmdir() via
+   try_remove_instance(), and keep returning -ENODEV after
+   flush_workqueue() to avoid double d_delete_notify() in vfs_rmdir().
+ 
+1. Empty read-only backup instances block indefinitely (or return
+   -EAGAIN on non-blocking reads/splices, or never wake in poll()) when
+   update_last_data_if_empty() returns false. Patch 1 returns EOF
+   (or -ENODEV for TRACE_MMAP_IOCTL_GET_READER) for both blocking and
+   non-blocking callers, and returns EPOLLIN | EPOLLRDNORM in
+   trace_poll().
+ 
+2. __trace_array_get() rejects opens with -ENODEV as soon as
+   tr->free_on_close is set, breaking multi-fd consumers that still hold
+   open pipes while reading stats or truncating the trace file. Patch 2
+   tracks queued autoremove work in tr->autoremove_queued and rejects
+   opens only once autoremove is queued.
+ 
+3. __remove_instance() calls cancel_work_sync() on autoremove_work while
+   holding event_mutex and trace_types_lock, causing an ABBA deadlock or
+   UAF/ABA race when rmdir or trace_array_destroy() races with
+   autoremove. Patch 3 lets trace_array_autoremove() exclusively destroy
+   tr once queued, and consolidates trace_array_destroy() and
+   instance_rmdir() so external callers drop the locks, flush
+   autoremove_wq, and return -ENODEV.
+ 
+ 
+Thank you,
+ 
+Masami Hiramatsu (Google) (3):
+  tracing: Return EOF on empty readonly instances
+  tracing: Reject backup instance opens only after autoremove is queued
+  tracing: Fix deadlock and UAF when rmdir races with backup autoremove
+ 
+ kernel/trace/trace.c | 110 ++++++++++++++++++++++++++++---------------
+ kernel/trace/trace.h |   4 ++
+ 2 files changed, 77 insertions(+), 37 deletions(-)
+ 
+ 
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Cheers,
-
-David
+2.56.1.911.g883d8bcb20-goog
