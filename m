@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263100;
-	b=g3fiXJy3XT9tLl0vCS2KPG4KsSCiC9uHtB6NtvTCWIYqU+pYWGOVsNWym+KUYvNHBFGF
-	 kt3Zqx5A2/jHNSx0jqk8j27K1yHNDIFAvGQ0rJF+GZuOPgDFksWEqGcCEufeKc1Clb8K7
-	 mPuZHmtqpV/FtncsfeLHDHy3HdYwaYwsVHteNHVrShLKzsr/RfPlgPeFKd8hJXaWPp8An
-	 BZkAGFvwMNGrbKlAm35GUOl2B65yjk0DwIFmCyvntEIli87eNYxiUz1wj/qNjryVBQOBc
-	 9imjQqewJDvcDjeaJxG4ptw0gTotvugSGC96tq7eXLNLzsBMLI7uKc/bks1Ui/Xwd5Q==
+	t=1796263438;
+	b=dSjNkTH4iSJNPrZyizxetaOOTk3CY77beKKuq4BYJGVyeGEOW+NRU5rX44shzdYxGQXA
+	 YKPRNvRog16t2bCSbMJjDcvYMGCDBUBg+npAWhTSVmrF+nOUkfklJM/vROhJg2gfr4+Pe
+	 fKWX3nSRh22gS1VDjnptkZQ7aWh1kSDPX+HzMxAgJXHIF6b58zvFuQ6ItQgcJQ1PYy0BS
+	 vhffBl7WAbPaw7FDnrnhcUd8zNDWelEXIrhLvhCKtnjamBfCvlf0O4qxUPWnCBwk+eElq
+	 uwNlme9Ej5ctNJnycN8BsCYvfhEo615gr1po+43xCzC1Ew7WkqPm00LA8vMCpOYVClg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZLU629kvwEBugTniEMtGnrqXiZldsxtu4XZ7kjn4g2M=;
-	b=TeZs7wDSL6IJC1AyqnXuBRaUUJ39VCjUNu807ACvGCbqJpwt+2mqy9DPhpWqrDb51AR8
-	 71Nbx6JYMSl+BSlk1JmvTaeh2at1vVlZ+yDB+2Z3bzpN2g9SyqHLoMeO6634HgArJv3wC
-	 F4AcPhvcRTbSh3jyj/VyDDiB9m1DuZM89dglaCfxWYd00cTP8L+0d8AlbXw1fP8Eavih0
-	 zQn/PFTmoZYBS7tvZKDU31pREzJ2V6vzyPhuVW4sc4lyq1ClaQP6cPoiTyDcpmULGqBZR
-	 U1vWAxWAJoqVUlA4zIVgxlexDoac7DFcSk1A5YuzRjlXRIKSxx66DBiwiyDvtdzd3ZA==
+	bh=MzhCBa/7HmWwc4zTDNg9QFqiGnEbvNs7+2uXEelS/SE=;
+	b=j/ufJmyn78FUf5RNZaszI8mxBRkjj6dDYBjkOWfSwPTtVPAy9FcZCv+R9ixDK4n82o97
+	 ivyKp/Pl07TbWlKbR6K5ezjEOiForvHcQNJpwyo8aia/EY0MiEL/s7wC7CSJ5QSKWeQY4
+	 YyhfTctWyLeS2vOosZxXvsaaW7sRb0aLl/mYrEYKUtU/UDo2oJqvDAGI+Jz2BdbSmR4An
+	 TEan4s7Z17BCsjH+CVg1vR82SBeB7JvrXuyrplegXfiE7y2H2M8wcBGfGPhEUxp5d/rqN
+	 +AxI1WhZO6JCPnb6JprHGbBbETpQfOYn9ELwf7zDxD9JejHr3Vj//EK2Yg9Zm8XD9Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F1Ex5/Mb";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEbKhHiy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC63A606A322;
-	Thu,  3 Dec 2026 01:58:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF77606A322;
+	Thu,  3 Dec 2026 02:03:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1Ex5/Mb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FCB11F00893;
-	Thu,  3 Dec 2026 01:58:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEbKhHiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8262F1F00893;
+	Thu,  3 Dec 2026 02:03:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796263100;
-	bh=ZLU629kvwEBugTniEMtGnrqXiZldsxtu4XZ7kjn4g2M=;
+	s=k20260515; t=1796263437;
+	bh=MzhCBa/7HmWwc4zTDNg9QFqiGnEbvNs7+2uXEelS/SE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F1Ex5/Mb4ND4yQklcE5BB5PSCO8ffCd2ymuk1tAWLCwvELvpasikd9KL/ld7OP+hY
-	 /zdKCs3Yut2xNu7bwVoARif6Q7sxGm199by7mq+5RTwvUMvQrYio3KBRI6iNuvcc5f
-	 M98YWapzpvD6l6sDPVLUQxtmV9fNTU5B0+dPOoY6PfcoyQ2XFlHxahRM+B2A8bFnfx
-	 zl9mngOWtGuIsTafm6TqUfhCs7kKYIvWphVT79PSr1qx/uRFeLIU6PCtjl/hA1wRx/
-	 e1KPMMEb4xDgWiyCLlVw9gGPytdgOE8vEWJNCgwwYKrRMIefi7+hrI8YwryWOOO+Nb
-	 9L4/W3A7nSYVQ==
+	b=CEbKhHiy/K1pgIm0y27+2Ukcwg85FFLeU8iOS71kF8qze6v852lXYgU1ID1GrF7nt
+	 uPo9NeRqZ2k/B6j9F4Kl5FKb3APIf5M1SgbJz0GolOWVHrcr0CN0zRmuDVGSCDi8DT
+	 3snHXdV6Bq4GUvB/lsw/srKeiEQKXcNr3mBUi0cTSdg7kjlqSx0Xj2wk5+1yGJ1DWY
+	 Nr/i1H4N1+13Bpi7dUCQhTNBx/5SfUc9S7Z05jb9NSWhIYH+BVtbXmtqVClQLmwY21
+	 VGi3XGBeG+fFvmqc8dJBWmrY4RCmo4VgJ1kAqzN4Hi/yjy8GPREm5xps3DQ7g2oeGT
+	 HXj7S6dzoFSdg==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] tracing: Return EOF instead of blocking on empty readonly instances
-Date: Thu, 03 Dec 2026 10:58:17 +0900
-Message-ID: <undine-1796263097794298509-cb8ee2d0589ec63f@undined.local>
+Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, "Antoine Tenart" <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and event file removal
+Date: Thu, 03 Dec 2026 11:03:54 +0900
+Message-ID: <undine-1796263434843269538-24408f00819fcaf0@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <20261202123151.3a21c561@gandalf.local.home>
-References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com> <179622392524.9100.16116215155087290630.stgit@mhiramat.c.googlers.com> <20261202123151.3a21c561@gandalf.local.home>
+In-Reply-To: <20261202134534.45108fef@gandalf.local.home>
+References: <20261202162333.168965-1-atenart@kernel.org> <sashiko-outbox-246248@kernel.org> <20261202134534.45108fef@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,67 +61,110 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 12:31:51 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> On Thu,  3 Dec 2026 00:05:25 +0900
-> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On Wed, 2 Dec 2026 13:45:34 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
+> On Wed, 02 Dec 2026 16:45:48 +0000
+> sashiko-bot@kernel.org wrote:
 > 
-> > ---
-> >  kernel/trace/trace.c |   18 +++++++++++++++---
-> >  1 file changed, 15 insertions(+), 3 deletions(-)
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [High] tracing/probes: UAF on file->filter and file->tr after
+> >   free_link_rcu()
+> > --
 > > 
-> > diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> > index fa65ef8d7fbe..1a355f919fdb 100644
-> > --- a/kernel/trace/trace.c
-> > +++ b/kernel/trace/trace.c
-> > @@ -5373,6 +5373,10 @@ static int tracing_wait_pipe(struct file *filp)
-> >  			return -EAGAIN;
-> >  		}
-> >  
-> > +		/* Readonly instances can never receive new events. */
-> > +		if (trace_array_is_readonly(iter->tr))
-> > +			return 0;
-> > +
-> >  		/*
-> >  		 * We block until we read something and tracing is disabled.
-> >  		 * We still block if tracing is disabled, but we have never
-> > @@ -7162,6 +7166,9 @@ ssize_t tracing_buffers_read(struct file *filp, char __user *ubuf,
-> >  			if ((filp->f_flags & O_NONBLOCK))
-> >  				return -EAGAIN;
-> >  
+> > commit e46b0b6beaf53f9316361be522e07400739512b0
+> > Author: Antoine Tenart <atenart@kernel.org>
+> > 
+> > tracing/probes: fix race between probe execution and event file removal
+> > 
+> > This commit takes an event_file_get() reference on link->file in
+> > trace_probe_add_file() and releases it via call_rcu() in
+> > trace_probe_remove_file() so link->file is not freed while a probe handler
+> > is still running.
+> > 
+> > > diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+> > > index cff55dcae36f2..c249256dea80d 100644
+> > > --- a/kernel/trace/trace_probe.c
+> > > +++ b/kernel/trace/trace_probe.c
+> > > @@ -2812,6 +2812,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
+> > >  		return -ENOMEM;
+> > >  
+> > >  	link->file = file;
+> > > +	event_file_get(file);
+> > >  	INIT_LIST_HEAD(&link->list);
+> > >  	list_add_tail_rcu(&link->list, &tp->event->files);
+> > >  	trace_probe_set_flag(tp, TP_FLAG_TRACE);
+> > > @@ -2831,6 +2832,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
+> > >  	return NULL;
+> > >  }
+> > >  
+> > > +static void free_link_rcu(struct rcu_head *rcu)
+> > > +{
+> > > +	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
+> > > +
+> > > +	event_file_put(link->file);
+> > > +	kvfree(link);
+> > > +}
+> > > +
+> > >  int trace_probe_remove_file(struct trace_probe *tp,
+> > >  			    struct trace_event_file *file)
+> > >  {
+> > > @@ -2841,7 +2850,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
+> > >  		return -ENOENT;
+> > >  
+> > >  	list_del_rcu(&link->list);
+> > > -	kvfree_rcu_mightsleep(link);
+> > > +	call_rcu(&link->rcu, free_link_rcu);  
+> > 
+> > [Severity: High]
+> > Can an in-flight probe handler still hit a use-after-free on file->filter
+> > or file->tr even with event_file_get() holding a reference on file?
+> > 
+> > event_file_get() only delays freeing the struct trace_event_file slab
+> > object itself; it does not delay the teardown of sub-objects hanging off
+> > file when trace_probe_remove_file() returns without waiting for an RCU
+> > grace period.
+> > 
+> > CPU0                              CPU1
+> > kretprobe_trace_func()
+> >   file = link->file
+> >                                   disable_trace_kprobe()
+> >                                     trace_probe_remove_file()
+> >                                       list_del_rcu(&link->list)
+> >                                       call_rcu(&link->rcu, free_link_rcu)
+> >                                   unregister_trace_kprobe()
+> >                                     unregister_kprobe_event()
+> >                                       ...
+> >                                         remove_event_file_dir()
+> >                                           free_event_filter(file->filter)
+> >                                           file->flags |= EVENT_FILE_FL_FREED
+> >                                           event_file_put(file)
+> >   __kretprobe_trace_func()
+> >     trace_event_buffer_commit()
+> >       __event_trigger_test_discard()
+> >         filter_match_preds(file->filter, ...)
+> >           <-- use-after-free on file->filter
+> > 
+> > remove_event_file_dir() frees file->filter synchronously before calling
+> > event_file_put() and leaves EVENT_FILE_FL_FILTERED set in file->flags.
 > 
-> If the buffer is read only, even if the flag has NONBLOCK set, I think it
-> should still return zero. As it will not get more data, right?
-
-Ah, good catch! Indeed, this should NOT return -EAGAIN, because it is
-read only.
-
+> I wonder if you had put a lore link to my suggestion if Sashiko would have
+> know that we cover this.
 > 
+> > 
+> > Similarly, during trace instance removal (__remove_instance() ->
+> > event_trace_del_tracer()), tracepoint_synchronize_unregister() only waits
+> > on tracepoint_srcu and rcu_tasks_trace rather than standard RCU, so
+> > __remove_instance() can free tr->array_buffer.buffer and tr while an
+> > in-flight probe handler is still accessing link->file->tr.
+> > 
 > 
-> > +			if (trace_array_is_readonly(iter->tr))
-> > +				return 0;
-> > +
-> >  			ret = wait_on_pipe(iter, 0);
-> >  			if (ret)
-> >  				return ret;
-> > @@ -7375,8 +7382,12 @@ ssize_t tracing_buffers_splice_read(struct file *file, loff_t *ppos,
-> >  		if (woken)
-> >  			goto out;
-> >  
-> > -		ret = -EAGAIN;
-> > -		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK))
-> > +		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK)) {
-> > +			ret = -EAGAIN;
-> > +			goto out;
-> > +		}
-> > +
-> > +		if (trace_array_is_readonly(iter->tr))
-> >  			goto out;
-> 
-> It would make this change better, as the check could be before the ret = -EGAIN.
+> Now this can be an issue where kprobes and tracing use two different
+> synchronization methods. Kprobes uses RCU where as tracing uses RCU tasks.
 
-OK, let me update it not returning -EAGAIN on readonly instance.
+Yes, we need to solve this. Hmm, to solve this issue we can take 
+guard(srcu_fast_notrace)(&tracepoint_srcu) in all probe event handlers?
 
-Thanks!
+Thanks,
 
 -- 
 Masami Hiramatsu (Google) <mhiramat@kernel.org>
