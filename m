@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327589;
-	b=xiVLtuNOELIgwPSLwaxgpJm0fDg07URSMjUsJT9aAovFzBx+mTgs0Yr2VP6DDYDPGKKx
-	 +tQ8UhAd1VmY5KytUzPZnM3E4dbMB1UIyqfzkwgrRHG37Hk14Rylc3JWXLGlD6cy2MjZl
-	 nIwJJ2VtA3gFcad8R8ke/v7f7upEI6cIT7MROGTcjqkf3LFCTTfk/fMyown45zU+UQFLL
-	 a+dkGQpkH+9QlIJM86f0/GalnfDcQvboWcxdLnUai1oMrZKV9LeKhUDe/hukAHbyE+8vx
-	 KnmYREdimr3s0lJmYrXIIY7Kf/n8QgYyBYqGcht0G6BzVkTD/CMNKP+fMyrPjnI6SxA==
+	t=1796327916;
+	b=Dt9tXAQWAZBSrj8Px1z+ImjJp2tYGlN3Shv4eIWWNKeGhLz/CxFp/4olaR0qJAW9C2O4
+	 RVeizIShlddcKhgLA95egsZiN7j3UolX6CK0tmo1p5zwicOqNi/iSWnvNTqglVb3LWjLT
+	 +f8eUxSZZU4egeEndELmKeRFdWU+gB96qIObPqkk+yFfvAGQ4MfveicFNfV6/4ZTDRWE5
+	 MwEgvND8G2aD4bIfA+zMAe+74JD0dAEZg4O9yL09fCI7lR5GSWbPtohmFinpl+xEieEoQ
+	 kHpW7v+KYmUri3YwxDfUoPIj1ezz0vBDnmoX0XhaLnH7tMXIOAho06zCLLWL+An3ojQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327916;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2jcj9m7nOlXaIkPyS2rmFvZ0/Q6ncP/DBK+/ILqQ8Cg=;
-	b=L5IiuAypfOrfyZhwQSfHTDaFoAuaHcLb5KaYrFAqOfAO7N28qqpLZpKAeqr3jpC9oCOl
-	 4jwFew8NrhNn4Zs+G1EuP+mV6q5M//UGoQAm0B6mqk2faUDCrEmh9sgJqaLftr5wSPYd1
-	 2iMIwt4LyJW887IS5maZc2lDEnwIM9IYDkwqXLsq4pJf79unywWW5lPAEWRjAKlrzyeCx
-	 4A123GRYHO4m7SccsvOvMj+hfz6LQ3C6J+ngHeNpEaYHjU2MqUoIMmWQfX+IdYKZuoRSw
-	 DWU6DMHv13ca1ejaBgtUZ/5a1JymyNsHN+8DnjCV8ZCcV3GEYTCY5xK16WLkbeE7Jxw==
+	bh=yw2iLcQaqPdA84xcwsK8PvmEJyl+ZATfSbiB+43SnQU=;
+	b=OvwT7UdB+dVEK5MJJ7woZFiuOWRoOBSWG4OMYXplk1yg4VsEDvx79KAUrdoN6KlnccLW
+	 PzM0aLLrAU86nixSJwhALM50yLZcMbv4AvuhZD0+biv50VlkMbc7vorys8oKy4yqv+1AE
+	 ur+mzSZ3W3aQXxI1r8XBZVuaDI28UvhMpf88JqjVC4qbtuThmU6EY5aesCGK6zDIwVg1I
+	 orgm2GmXHsMJECSMN1gHEiTJA+h9kC1xXTSLUgbN6mu3C+P5WciZUDtx+SbL3rLSXNeOP
+	 TQLTc+rnmMEHeaAHe1Jx/8YxqIKsVploH5Zw0SEJjh6Urwkl7UOFLxBQJbYzlNkYzrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS9waKsN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Emz7zUR7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D91606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:53:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92069606A33D
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS9waKsN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E4B01F000C2;
-	Thu,  3 Dec 2026 19:53:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Emz7zUR7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CC11F0092C;
+	Thu,  3 Dec 2026 19:58:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327589;
-	bh=2jcj9m7nOlXaIkPyS2rmFvZ0/Q6ncP/DBK+/ILqQ8Cg=;
+	s=k20260515; t=1796327916;
+	bh=yw2iLcQaqPdA84xcwsK8PvmEJyl+ZATfSbiB+43SnQU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=PS9waKsNEMwL3CulQoxa9AFTSx3hBQG7WjDheMi3AXOZZrcgB/Y/CRYXK3fa0aNzG
-	 aVm5F+2YV9SBGj6vziJ0uiZreUYM34JlKzUqbRsbhYxnJYpgrm7n9SasektR1WSH4p
-	 wjafFDUHQZcPjQRUO8MqnMZ73ddrGf7J8Y3CcPrgnRwcqZo/HCLasry3dlXzFV7KEo
-	 85g2K0+endAWbO/HfB4kadB2v00qhdDdSS11CB6+XSk6Yz1DwfMjPnIKgSdp07z7gR
-	 nOlBfctlzFhTBXBWwbC8NxtuBejWPskfrzpYCod6ixVIeXhaEB/tdS4NLnI3FEjJqp
-	 suJRgKImcQ2GA==
-Message-ID: <sashiko-outbox-248570@kernel.org>
+	b=Emz7zUR7jLEuFIsYG7ZlHg6sCcQzs+V4/bvjAFj9YHu+oc4hI40/qx8wmM5o+5SAd
+	 7Q12cXRK9ad5ak/JrL8S08y+k1holJDtB3wM1WfIJP8/P/+BumCMLaTLGCdUWK6feD
+	 vXEc7PVZ7ZWf0gSpNWjeg5AlacN/2qRu10PhYGRNTzREilCbT81jORPQ+Z7cRQK+zw
+	 GIK0PpE3ZGDC6YcO7hyZANznyVagjOlgCmq+ReMQ5XTaVV4A9M5VSaENuF6MV5wXBf
+	 VV2+fKcThB+YSqlvZ/hGBmbiSYoBz73lPYr8sGeGE6NEQ1+9Xou+IrnQB7MfUzIp+g
+	 4ay2dBPzyqrCw==
+Message-ID: <sashiko-outbox-248579@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 19/19] Documentation/kernel-parameters: Add
- trace_remote
+Subject: Re: [PATCH v10 17/19] tracing/remotes: Add trace_remote cmdline
+ options
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261203190007.2431041-20-vdonnefort@google.com>
+In-Reply-To: <20261203190007.2431041-18-vdonnefort@google.com>
 References: <20261203190007.2431041-1-vdonnefort@google.com>
- <20261203190007.2431041-20-vdonnefort@google.com>
+ <20261203190007.2431041-18-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:53:09 +0000
+Date: Thu, 03 Dec 2026 19:58:36 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,47 +60,119 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] Documentation: trace_remote buf_size omits per-CPU semantics
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] tracing/remotes: trace_remote_apply_cmdline() breaks arm64
+  non-pKVM nVHE boot
+- [Low] tracing/remotes: buf_size=3D accepts sub-KiB values causing
+  buffer_size_kb 0
+- [Low] tracing/remotes: commit message omits supported trace_remote=3D
+  options
 --
 
-commit 5780be41d5e115286c19b14e5bb58123796e75ed
+commit a2c801edeccc3e60146d0407c3cc18baac9e6aec
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-Documentation/kernel-parameters: Add trace_remote
-
-This commit documents the trace_remote boot parameter and its supported
-options in Documentation/admin-guide/kernel-parameters.txt.
-
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentat=
-ion/admin-guide/kernel-parameters.txt
-> index 176648941aec2..d000bd5ed61f8 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -7848,6 +7848,25 @@ Kernel parameters
->  			See also Documentation/trace/ftrace.rst "trace options"
->  			section.
-> =20
-> +	trace_remote=3D[remote-info]
-> +			[FTRACE] Configure a trace remote instance at boot.
-> +			Format: <name>[^option1[^option2...]][,event1[,event2...]]
-> +
-> +			Supported options:
-> +
-> +			dump_on_panic   - Enable dumping the trace buffer on
-> +					  panic.
-> +			dmesg           - Redirect tracing output to dmesg.
-> +			buf_size=3D<size> - Set the trace buffer size (e.g. 2M).
+> tracing/remotes: Add trace_remote cmdline options
+>
+> Following the same format as trace_instance, add a cmdline to configure
+> a trace remote on registration:
+>
+>   trace_remote=3D<remote>^<opt1>^<opt2>,<evt1>,<evt2>
+>
+> Enabling events automatically turns on tracing.
+>
+> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 
 [Severity: Low]
-Should buf_size=3D<size> specify that the size is per CPU rather than total?
+This isn't a bug, but the commit message only shows <opt1>^<opt2>
+placeholders and omits the four options added here (dump_on_panic, dmesg,
+buf_size=3D<size>, and poll=3D<ms>), their units, and support for repeating
+trace_remote=3D.  Even though commit "Documentation/kernel-parameters: Add
+trace_remote" documents them in kernel-parameters.txt, listing them here
+would make this changelog self-contained.
 
-trace_remote_apply_cmdline_opts() stores the parsed value in
-remote->trace_buffer_size, which trace_remote_alloc_buffer() allocates
-per CPU.  Since trace_instance splits its size across CPUs, omitting this
-can mislead users into allocating num_possible_cpus() times more memory.
+> diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
+> index 7a79e43dcd46a..70415ecf45b72 100644
+> --- a/kernel/trace/trace_remote.c
+> +++ b/kernel/trace/trace_remote.c
+
+[ ... ]
+
+> @@ -1177,6 +1179,136 @@ static int poll_ms_show(struct seq_file *s, void =
+*unused)
+
+[ ... ]
+
+> +static bool trace_remote_apply_cmdline_opts(struct trace_remote *remote,=
+ char *cmdline)
+> +{
+
+[ ... ]
+
+> +		} else if (!strncmp(opt, "buf_size=3D", 9)) {
+> +			unsigned long long size;
+> +			char *end;
+> +
+> +			size =3D memparse(opt + 9, &end);
+> +			if (!*end && size && size < ULONG_MAX)
+> +				WRITE_ONCE(remote->trace_buffer_size, size);
+> +			else
+> +				pr_warn("Invalid trace remote buffer size '%s'\n", opt);
+
+[Severity: Low]
+Should buf_size=3D require at least SZ_1K?  memparse() parses bytes, so a
+sub-KiB value like buf_size=3D512 is accepted here and then displayed as 0
+by buffer_size_kb_show() (which shifts trace_buffer_size right by 10),
+even though buffer_size_kb_write() rejects 0 KiB as invalid.
+
+[ ... ]
+
+> @@ -1353,6 +1485,7 @@ int trace_remote_register(const char *name, struct =
+trace_remote_callbacks *cbs,
+>  	}
+> =20
+>  	list_add(&remote->node, &trace_remotes);
+> +	trace_remote_apply_cmdline(name, remote);
+>  	retain_and_null_ptr(remote);
+> =20
+>  	return 0;
+
+[Severity: High]
+Can calling trace_remote_apply_cmdline() synchronously here break arm64
+non-pKVM nVHE boot?
+
+On non-pKVM nVHE, init_subsystems() calls kvm_hyp_trace_init() ->
+trace_remote_register("hypervisor", ...) inside a temporary EL2 window
+and immediately tears EL2 back down:
+
+arch/arm64/kvm/arm.c:init_subsystems() {
+    ...
+	err =3D kvm_hyp_trace_init();
+	if (err)
+		kvm_err("Failed to initialize Hyp tracing\n");
+
+out:
+	if (err)
+		hyp_cpu_pm_exit();
+
+	if (err || !is_protected_kvm_enabled())
+		on_each_cpu(cpu_hyp_uninit, NULL, 1);
+    ...
+}
+
+When booted with trace_remote=3Dhypervisor,<evt> or
+trace_remote=3Dhypervisor^dmesg, trace_remote_apply_cmdline() starts
+periodic EL2 hypercall workers (hyp_clock.work and/or remote->poll_work)
+before cpu_hyp_uninit() restores __hyp_stub_vectors.
+
+Subsequent kvm_call_hyp_nvhe() calls from those workers then fail against
+__hyp_stub_vectors and trigger repeated WARN_ON(res.a0 !=3D SMCCC_RET_SUCCE=
+SS)
+splats in __kvm_call_hyp_nvhe() (continuously with kvm.enable_virt_at_load=
+=3D0,
+or if kvm_init() fails and runs teardown_hyp_mode()).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190007.2431=
-041-1-vdonnefort@google.com?part=3D19
+041-1-vdonnefort@google.com?part=3D17
