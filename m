@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328573;
-	b=NVcDvtK0O0yzwFc26iOynA0DsElCgleUEl2tAPxU3fPCaAaPUj7ET0hTlM3QAx4fFotg
-	 BX4fMCtfc7ovsFWEbXL1KzuqJvA6D6qTwjufkGA/loUU3/bnzsUMiSmDJwh64fYfC1+mV
-	 iprb1vEc2EqOEv8PtPg4UwKUOicyFo8jmv7X2YkIxXK9O27DYVY6JD5y55PP3aMPUZjX+
-	 HuVg11HjJmgZuhZ2OyfuII7dYJLJxQMWUbtn5qXFymZW9D83Jw8a0A8l0sMYiOfVGG1aX
-	 3vXPI0tl1OPxNk9cTfy6q8XyN2Zx4VxZ0ZGBN0AA6qvdi8/4rheQIg/C1IEsEjRVyfg==
+	t=1796328631;
+	b=KeCvajcSloJ3XNdFPvDvclmiEdyIv5VXbqSygDfOtf6GAYHnMoecYRG4ZZ8pUvOUZUS2
+	 DReVWPhbUYEOeqSUFGhbcs1k+ZKfBLKckcxga4pyMM8lPKoULOQeMxhJSulvNxhtYzmO6
+	 ZMr0tOXaIjMSJ+BaGawWIKU89H5Hndo8aS7f5dOnsTHXc3lrt25SWJ3hNtr1ZAxjAKGJJ
+	 rdPHLu/ss1zZGkgPnI33zf8p4BwFXjhfThvcPWj8DdDKDrnUxiyG7Gv7NjEe6D5m/DWJs
+	 p0vR2e1o7fLEf3jr4ac3cZ+1AJk5q0jt28qsbpz6GzDDmq2kZ0yVivB/85jXQnhbz6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328631;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YnSWQ3f+lZxFIG4/cjzAmixdKbzdDTBwuuCpwQJqc4c=;
-	b=xUCi7xF0WP9GLz6Pou8ifU8zErBKg3Ou0B1+aNZLKlV+NSmc26wD1v262Uy3Yvz5O8E9
-	 ukxR3X0HwgaQuUI8yYWYQHjRBT7WwgmwMI7HjxE9uvLTyReCAVVS9r/fzVbGdJNkG8la6
-	 33UQus9dZVjzgraQhryZk78BuZYgB8I/mQ1gdYduQi/3MhRJs91IhuLY3qI1aMTXE+zBQ
-	 wSfbvtxlb5DKeeLy0tDyzd6SVhmhy4OICDGTqpfHbxlN1THy5+d98mJL2rZTVDnPogPHH
-	 Tj/cIuvASsroLrRq3UBKpOzkoNzRzdlP8L+hFYrvtq9hF0A5xLA/uiqwwBxC91P1RMg==
+	bh=znf4f4yF66MWuQ2exNK5hYRLrs93mVaLmlM8vVCju+4=;
+	b=kM9vtoJnSYHkRX8JtWnXZq3izWDtk4u08QWC5M1D6ds2qQoe1SV9J2DJLuXzcAXPfrJj
+	 baA3fV2G1fLXtH+m2WPL4opUVKpUB/MtJya4/UATchk34QTsilxa5v1CqWl4xS3Rz7nCd
+	 FcKYBRASvNMqmmfvdu+4r9yXyERrbdxwg1dObpDeCLsYW5LNtIIx2mLoCs7e8awbKHncf
+	 D0Iy6V4y8OvQrpiXqi8Q8fccbKg+L+DUg+dO9qF2U8kkoE7mNqxfHBBCWtGrwoqwMLZys
+	 5jfyyEDWILwcq/CJJ4da+WRXWWTG+5BSlJs/dk7nVmcQBRs/PEVos0G4s0o3aVpxexA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNzw4f8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKvDR9Xg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C82F606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0686606A339
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:10:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNzw4f8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591BD1F000C2;
-	Thu,  3 Dec 2026 20:09:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKvDR9Xg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE8E1F00933;
+	Thu,  3 Dec 2026 20:10:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328573;
-	bh=YnSWQ3f+lZxFIG4/cjzAmixdKbzdDTBwuuCpwQJqc4c=;
+	s=k20260515; t=1796328630;
+	bh=znf4f4yF66MWuQ2exNK5hYRLrs93mVaLmlM8vVCju+4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nNNzw4f8GOjyhT2zK2M9LbS5HWTL1LdUpS8AlZMoShFrCL3v20r53bERsyvaB06JR
-	 mcZuulXOIsSgFeb30OUNAwYji8okBKSfyBQkyD1p5/cdGP1XSMfsI4LItzWE2AKrmv
-	 oA8fX7JIRBqH+55RGEZCtdFb1QSBuF/T7BZwRYCGyt7SJvE2ZdqFaJkq0uE5cV1RjD
-	 tpOsmaIfBsroVu9ZNEHc6j3bxPb1lhTJYcjoH61px5lcGIsVqlS73PqSHB3RkbLxhQ
-	 l5SbcngQ2xNhpb5XfOZfxVSc72BFao/X7QSSXMoMZZNKN6TWmVBnmBROCh5jEwGY0X
-	 7anBR6Z0uynUg==
-Message-ID: <sashiko-outbox-248593@kernel.org>
+	b=SKvDR9Xg0a15V2TG9C/j9/lxFKCYHsLLziHrWkTGDAUoSaNWqCpv/pCHhJl3Twykx
+	 szNyGNLFooK3w9qtAx1zsqrjuf6TftLff6FXTsYxTvmaXOCLQ+SgDkc97keutJeedD
+	 s6ssH2jbCrDSenLTSj8f9gi5BM84fAERqs1j1lGaNY+1sW/R29AZF4AiPk5tQeDr18
+	 ubznOXDHma3cXBI6fHuYbcGnUPinRdEYPBVlZQ8oeIwwVMiMxfSfVg2ZayXIZfSzV4
+	 FU5a5qf92PIkQUcZZN7m4yyeTRYKfF4bNyO9+lqjodY4+XIZ7F9DbKV/7aXCxq7+BP
+	 mqbUZCmwj2N4A==
+Message-ID: <sashiko-outbox-248595@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] tracing: compare named histogram expressions
- recursively
+Subject: Re: [PATCH v2] tracing: unwind trigger state when event enable
+ fails
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyuwon Cho" <kyuwon.cho@skku.edu>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <179632407670.3855722.5777623149223641405@skku.edu>
-References: <179632407670.3855722.5777623149223641405@skku.edu>
+In-Reply-To: <179632407670.3855722.18244996359414774386@skku.edu>
+References: <179632407670.3855722.18244996359414774386@skku.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:09:32 +0000
+Date: Thu, 03 Dec 2026 20:10:30 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,70 +62,69 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tracing: compatible_hist_field() breaks folded constant
-  trigger matching
+- [High] tracing: unwind soft-mode state in
+  __ftrace_event_enable_disable()
 --
 
-commit a54aeffb718b2b83eae3b41eb128f6a532470471
+commit a525e3a4784142c4cf32486246b9686d2dbe57ae
 Author: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-tracing: compare named histogram expressions recursively
+tracing: unwind trigger state when event enable fails
 
-This commit replaces the shallow field check in hist_trigger_match()
-with a recursive compatible_hist_field() helper that compares
-expression metadata and operand trees before matching histogram
-triggers.
+This commit unwinds trigger and soft-mode state in
+trace_event_trigger_enable_disable() when enabling an event fails, and
+updates histogram and eprobe error paths to remove failed triggers without
+re-disabling the already unwound state.
 
-> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events=
-_hist.c
-> index d4702ad4e0036..63d06f39a5cbb 100644
-> --- a/kernel/trace/trace_events_hist.c
-> +++ b/kernel/trace/trace_events_hist.c
-> @@ -6474,6 +6474,51 @@ static bool compatible_field(struct ftrace_event_f=
-ield *field,
->  	return true;
->  }
-> =20
-> +static bool compatible_optional_string(const char *str, const char *test=
-_str)
-> +{
-> +	if (!str || !test_str)
-> +		return str =3D=3D test_str;
-> +
-> +	return strcmp(str, test_str) =3D=3D 0;
-> +}
-> +
-> +static bool compatible_hist_field(struct hist_field *field,
-> +				  struct hist_field *test_field)
-> +{
-> +	unsigned int i;
-> +
-> +	if (field->flags !=3D test_field->flags ||
-> +	    field->fn_num !=3D test_field->fn_num ||
-> +	    !compatible_field(field->field, test_field->field) ||
-> +	    field->offset !=3D test_field->offset ||
-> +	    field->size !=3D test_field->size ||
-> +	    field->is_signed !=3D test_field->is_signed ||
-> +	    field->buckets !=3D test_field->buckets ||
-> +	    field->operator !=3D test_field->operator ||
-> +	    field->constant !=3D test_field->constant ||
-> +	    !compatible_optional_string(field->type, test_field->type) ||
-> +	    !compatible_optional_string(field->name, test_field->name) ||
+> diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_eve=
+nts_trigger.c
+> index a2487ad7fef85..f6ad7e5caf308 100644
+> --- a/kernel/trace/trace_events_trigger.c
+> +++ b/kernel/trace/trace_events_trigger.c
+> @@ -610,6 +610,13 @@ int trace_event_trigger_enable_disable(struct trace_=
+event_file *file,
+>  			return ret;
+>  		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
+>  		ret =3D trace_event_enable_disable(file, 1, 1);
+> +		if (ret) {
+> +			trace_event_enable_disable(file, 0, 1);
+> +			clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
+> +			clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
+> +			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
+> +			atomic_dec(&file->tm_ref);
+> +		}
+>  	} else {
+>  		if (atomic_dec_return(&file->tm_ref) > 0)
+>  			return ret;
 
-[Severity: Medium]
-Does unconditionally comparing field->name here break matching for
-constant-folded histogram expressions?
+[Severity: High]
+Should the soft-mode and flag cleanup happen inside
+__ftrace_event_enable_disable() instead of working around it here?
 
-When parse_expr() folds constants (such as vals=3D1+2), it sets
-HIST_FIELD_FL_CONST and assigns expr->name via expr_str().  Because
-hist_field_print() prints only the folded literal (3), feeding the
-trigger back in parses it via parse_const() with field->name as NULL.
+When call->class->reg(call, TRACE_REG_REGISTER, file) fails,
+__ftrace_event_enable_disable() leaves file->sm_ref,
+trace_buffered_event_ref, EVENT_FILE_FL_SOFT_DISABLED_BIT, and
+EVENT_FILE_FL_RECORDED_{CMD,TGID}_BIT set.
 
-compatible_optional_string() then returns false, so removing the trigger
-(!hist:...) using the printed specification silently leaves it active,
-and :pause/:cont/:clear updates fail to match.  Skipping the field->name
-check for HIST_FIELD_FL_CONST fields would avoid this regression.
+Working around that here reaches into RECORDED_{CMD,TGID}_BIT flags
+internal to trace_events.c and leaves direct callers such as
+event_enable_trigger_parse() and event_enable_func() leaking file->sm_ref
+and trace_buffered_event_ref on enable failure.
+
+Once file->sm_ref is leaked, trace instance removal via
+event_trace_del_tracer() skips TRACE_REG_UNREGISTER and frees file while
+the callback remains registered, causing a use-after-free.
+
+On non-soft ftrace_event_enable_disable(file, 1) failures, the stale
+RECORDED_{CMD,TGID}_BIT flags can also cause an unbalanced decrement and
+underflow of sched_cmdline_ref or sched_tgid_ref in
+tracing_stop_sched_switch().
+
+Unwinding sm_ref, trace_buffered_event_enable(), and those flags in the
+error path of __ftrace_event_enable_disable() fixes all callers and leaves
+this function to clear only EVENT_FILE_FL_TRIGGER_MODE_BIT and
+file->tm_ref.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179632407670.385572=
-2.5777623149223641405@skku.edu?part=3D1
+2.18244996359414774386@skku.edu?part=3D1
