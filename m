@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263855;
-	b=elA/hxmZqhvPNoqoIpTZ8DJPj61JfKOJR6FJ6iRr02ms18tofLtGYSWCcaPTQw6y90I0
-	 v5QjhDm5icjS3CpMJ1fM1dCnP4e7vMFhCGE3hbf2KZ/3YAYOxvkrXsGEP/NBwaSo4iwwr
-	 AlSGL34FczzKHFEu0iBKsnWdwgOielYCKCEd6TDicYQoJ0PjWjfJYzIP+UTazsf/2/s4t
-	 B6qZrANohFiNDxfZpi3d6MyJKKWze7lQTtX3t4GD+HwAYnPBBRe934Cmqt2+1V2Oa/hhb
-	 BPz06HKedFIXjkVU8SZTHYDFsyniUnLHdoMPgPv/MnXflbi1nZTw4KVHFjD/WzVR4Dg==
+	t=1796264674;
+	b=QjjE5HJMdzguwiqZAmRRCZ+8twc81tILcicz3lJtd1yKTlZgZ6lOOG+OL6GlET1PlvKP
+	 NMi+4cg9NCSI1mOljBx2zZonzP8Vj1YO3j56RaM3l9YjDXUGuJoXIco+PUR68Rth/smHs
+	 QhnDN2ssXwiTr3AvLbEhP/eaXhoytRPUO84Gt9jk5AEbv0H59DRL3Rcu7a4BhLIgnrUBt
+	 fV4RsL+1PNxIPGvsFbtBJHiMHRYcbD+zA3pWGQwqjI2/dIqrqWw98scVMi6Nr67G0eCV7
+	 MEjkDW+l9kcDdodqKe158gR79v9wwsGk7JEB2nY3k74chCd/Dh1HFDUtb9xmWGN9Hmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263855;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=fVZXSUSecDgVcKiqplRPZ3mD7niKKio+1BZ7NzZA97k=;
-	b=U7UxPhW4fV5XsHPYhRYmdJ66i5w6U4W1fjLxCYSRRsWuF/obzAK/kRtgkk3uF9FP9Qrx
-	 CkoN+AJuwL2ATWcD+sC1vczPPrbr244FK3jBYPrSUk44HpBHhLPcd2AW1wvPxMCmb//x1
-	 2Oh1yno6TT6ugCOP/xvgDC9HcUKlkmvi7+myKLuMwF0i8V3IgKKlNrFAPt0jnVVoUE9RU
-	 ByY4WjQvFU1br6XsFrO2l4tZHmmPWMfGNS/fVjUu8RF/YFZIiwmPsny2M+c7mq7Ii1JnW
-	 gocA0ZA6NrUrmE2dm953VxpFAjFMbPZiz1GKlAPOYglW8DMoXIi6wicEml4k57Kcglg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264674;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=1Ul+lIhe87OmmptAXYC5nDjxi7ruOYfK0aKEmRX4bUw=;
+	b=p8sHWe+7djj2Kh5KpQ4QAdm3aMyhlEQCay+oEwQnut58mqVbYsipKaQPsyccQS5JCvtC
+	 rjyB5cgT0/JoycFucUsSllzbm2ejuBVAmQ7aZ7V9GmQiFm9h5IK45+7QqQW9F1FiEoEEZ
+	 c0ECBBg8hKMtWJLvIHRmDySEAsW+g7wnImgIMASD+QBZphOM3k1QHjGoJ1OrLtkSwsHRb
+	 BIaQLBsmm9mvaaZb26DVO72h7qugBlx9+ogaUe03vF6we0AruFyWOG8QYJA1kJwXmJ6ex
+	 abauQJOcy3gt3VCdLj8IBgnLLjJJpmcrSPKEZpr9/1WGj4hQ41T4xYSMYhoZD/pnm9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=M9iKDLpy;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g4X93/sr";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C882E606A322;
-	Thu,  3 Dec 2026 02:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C882E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B17A606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=M9iKDLpy
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 9BAA9A80BE;
-	Thu,  3 Dec 2026 02:10:52 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 0C0DA18;
-	Thu,  3 Dec 2026 02:10:48 +0000 (UTC)
-Date: Wed, 2 Dec 2026 21:10:47 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>, Vincent Donnefort
- <vdonnefort@google.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Catalin Marinas
- <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on
- panic
-Message-ID: <20261202211047.6c222287@robin>
-In-Reply-To: <undine-1796263658300348744-a6c3a632da02b14f@undined.local>
-References: <20261202053440.2609843-1-mhiramat@kernel.org>
-	<20261202085057.5a08a448@gandalf.local.home>
-	<undine-1796263658300348744-a6c3a632da02b14f@undined.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4X93/sr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F36B1F000C1;
+	Thu,  3 Dec 2026 02:24:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796264673;
+	bh=1Ul+lIhe87OmmptAXYC5nDjxi7ruOYfK0aKEmRX4bUw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g4X93/srOZ9S9ovYFUDjma10jUaepNIiCe8y6hwnuTcS6V9v/Ev07u3U0XQ4grKrU
+	 fcl7oKxQvDP8GVRvSlg9Pt96qDKkWywgHEcXRnOH3vicl5gucBtLurngOmwNV8u8wA
+	 FcRY/here4HSy3Wz17XcD/247Hkf62vgrGG4K7yKszynFnJolW5LV2JCyVxSXrUf38
+	 byXyIeUTC1j1JswOtqlLdaIA4i9C361DUxMIV4i1z9/cWDHr9EZIvqRtjz/jhvr75d
+	 aOm+3DKRSNJVLy8cvBNHiIZJud+IQUMRqzRBK2bpw45Yb3k86gWnfHK2UOLXOO1Y53
+	 mE+TxQBgmzUiQ==
+Message-ID: <sashiko-outbox-246990@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] tracing: Bound synthetic event dynamic string and
+ stack stores to reserved size
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dominik Maier" <dmnk@google.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261203020420.3573008-1-dmnk@google.com>
+References: <20261203020420.3573008-1-dmnk@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 02:24:33 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -66,23 +59,104 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 0C0DA18
-X-Stat-Signature: itypyg1oe9w7qunkqx5nshg3pfjdraot
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+jZDaaBYXQ9vCpWsU97CRiZ/wkmpCaiH4=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=fVZXSUSecDgVcKiqplRPZ3mD7niKKio+1BZ7NzZA97k=; b=M9iKDLpyz0f9JjDDzFQq1rBy2tiWZN/dib7JpP/JR3J5w4SrNs8k7reMR+Z2cvXX0836zBDu5/8LDnAw3BBJssCouO2X6yEFDY7FGM0eQwG7QcPRWAxIvADXVzG/7RZJKI7LesitIOvKiNZvG50LtAe9hmWmL3ttSqs48LHqxgA=
-X-HE-Tag: 1796263848-975011
-X-HE-Meta: U2FsdGVkX19Hcg4g7cBhFb9K/WmravY1R88pF5XlwSslqGhEPwYMt8KqdYL+s39Bwb8PkTbr6H/M1nZySs1clOrlCtZz/9DcVIwaGcS5IfCMtlVI4rFSwpmjp4GdxoWD017DwcpPuDMcEDaKRWJvV5pCGwrx3e4GnYR9HaujjSBOrs+qZDfsj1Oqmc4SrGH0ttf6PMcs5ohwnmVLHMexywIcF3N77NlfQidwCY7oSeDH4CuV2ZuSe5ZjDiZDFj8iOViadGCG6+YvRkfaAJMUSr8kBAY3z3rjZiPyO/bSY6HuOjmuBubcpzrBlHoZMaqpx6qFxKSoHoRtqm32CWUg34RLE/BsKw5wGjw44OWo6srVLNmTjS9fKw==
 
-On Thu, 03 Dec 2026 11:07:38 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tracing: unhandled is_stack fields in
+  synth_event_trace_array()
+--
 
-> Thanks! BTW, should we ask x86 maintainers to pick this via -tip tree?
+commit 60ba01049fe709a42cf69d5ea5a710f9f24b88c0
+Author: Dominik Maier <dmnk@google.com>
 
-Yeah, I think this should go through the x86 tree.
+tracing: Bound synthetic event dynamic string and stack stores to reserved =
+size
 
--- Steve
+This commit bounds dynamic string and stacktrace copies in synthetic
+events to the reserved ring-buffer space, ensures dynamic strings are
+always NUL-terminated, and guards readers against empty dynamic fields
+and excessive stack depths.
+
+> diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_event=
+s_synth.c
+> index e2870212e58d4..ba9ee84cba036 100644
+> --- a/kernel/trace/trace_events_synth.c
+> +++ b/kernel/trace/trace_events_synth.c
+
+[ ... ]
+
+> @@ -1925,7 +1973,7 @@ EXPORT_SYMBOL_GPL(synth_event_trace);
+>  int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+>  			    unsigned int n_vals)
+>  {
+> -	unsigned int i, n_u64, field_pos, len, data_size =3D 0;
+> +	unsigned int i, n_u64, field_pos, len, maxlen, rem_strings, data_size =
+=3D 0;
+>  	struct synth_event_trace_state state;
+>  	char *str_val;
+>  	int ret;
+> @@ -1939,10 +1987,12 @@ int synth_event_trace_array(struct trace_event_fi=
+le *file, u64 *vals,
+> =20
+>  	if (state.event->n_dynamic_fields) {
+>  		for (i =3D 0; i < state.event->n_dynamic_fields; i++) {
+> +			if (state.event->dynamic_fields[i]->is_stack)
+> +				continue;
+> +
+>  			field_pos =3D state.event->dynamic_fields[i]->field_pos;
+>  			str_val =3D (char *)(long)vals[field_pos];
+> -			len =3D strlen(str_val) + 1;
+> -			data_size +=3D len;
+> +			data_size +=3D max(fetch_store_strlen((unsigned long)str_val), 1);
+>  		}
+>  	}
+> =20
+> @@ -1955,16 +2005,23 @@ int synth_event_trace_array(struct trace_event_fi=
+le *file, u64 *vals,
+>  		goto out;
+>  	}
+> =20
+> +	maxlen =3D data_size;
+> +	rem_strings =3D state.event->n_dynamic_strings;
+>  	data_size =3D 0;
+> =20
+>  	for (i =3D 0, n_u64 =3D 0; i < state.event->n_fields; i++) {
+>  		if (state.event->fields[i]->is_string) {
+>  			char *str_val =3D (char *)(long)vals[i];
+> +			unsigned int str_max =3D 0;
+> +
+> +			if (state.event->fields[i]->is_dynamic)
+> +				str_max =3D synth_dyn_budget(maxlen, --rem_strings);
+> =20
+>  			len =3D trace_string(state.entry, state.event, str_val,
+>  					   state.event->fields[i]->is_dynamic,
+> -					   data_size, &n_u64);
+> +					   data_size, str_max, &n_u64);
+>  			data_size +=3D len; /* only dynamic string increments */
+> +			maxlen -=3D len;
+>  		} else {
+>  			struct synth_field *field =3D state.event->fields[i];
+>  			u64 val =3D vals[i];
+
+[Severity: Medium]
+Can an is_stack field in synth_event_trace_array() or synth_event_trace()
+corrupt state.entry->fields[n_u64].as_dynamic and trigger an out-of-bounds
+read?
+
+Skipping is_stack fields in the reservation loop reserves zero dynamic
+bytes for them, but the field-writing loop below has no is_stack branch
+and falls into the scalar switch, where field->size =3D=3D sizeof(u64) writ=
+es
+vals[i] into state.entry->fields[n_u64].as_u64.  That overwrites
+as_dynamic.offset and as_dynamic.len with raw bits from vals[i], so
+print_synth_event() and hist_field_stack() read past the end of the ring
+buffer entry.
+
+Should synth_event_trace_array() and synth_event_trace() either reserve
+and store stack fields via synth_stack_size() and trace_stack(), or
+reject events with is_stack fields with -ENOTSUPP like
+synth_event_trace_start()?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203020420.3573=
+008-1-dmnk@google.com?part=3D1
