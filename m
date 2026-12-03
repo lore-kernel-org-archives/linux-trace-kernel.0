@@ -1,66 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310574;
-	b=IWHq32CHSb0DqOgk8ltbiJRXycyF2NP010oJrywz+/bBLGI3FJl+IyC4wT9MU+oyp39Z
-	 ij7vBC9dnY5kSB/7h0ZbzjH+PLUGEPumqYHr5DgiSx1sBoJAZgNBssAybBjelqngXAGwF
-	 MU1dlJC++ZLDTYroSI9TffQIT7XSWhiXOMeQO0rkzXuezQPzGAiujtYi3h02Tm8mDkKi2
-	 swkxiIQe7HPS5rlqjhh2FJuj9B6NG4w9PoeKxnm6gzBr6jCmJWIsp39KCxm3N8qU3x3jA
-	 caQGCDStsdkE0wR14FekMjpBUucMqb/6G1QRWpjukRtU/uMU0cgt0Y5G/Jp11fZ1pKw==
+	t=1796311434;
+	b=XVMSezsxYo0R8jls1TbI6bBj9kt3F9+w7An5OMtEuSBOfAF6xZJvM3hQi17T51dTelDW
+	 MDAoILKVNGeCM5C0Gavlkck1yp4om+95Xd2X0bsRGOyA5Oi8g2eWqIdXuMIPlAI8SbXGJ
+	 cZjJVzPFMazzRilFYZUnY+HHitVe6iWKwXrAcc0FRi+4Js+JZ26Zf2S8qH5qrM9P9YUUC
+	 LDrUr94gC1OXVrCeDZoQ04V6LqZhJDYw2Pd4DNBCN6CnpWJTy4Trh6pvZOM+5okDvIqU/
+	 ucdGAGHiTJR1OBU12j1jFP7vL368+99lGzUs5aUWH++51O4KVkAksMmzNijMJ3LdCeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310574;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
-	b=4WlRyljv1wKyqR9IVtOTCN8PIlPHMOfQwjCnxb2NtN5ksfa2tLOoA5oX8vTHGDMwWKIG
-	 rc8FatSnqE7t4oBRZyCkbX0MyQmKNImntqsx40Oi66BMNoCooXfWh1dZOD2rjsKKWRLd6
-	 iXZRTb1iddgyw4BRZ8BFcnoIdtp+Aasxc+FAMea4QijVS+3WsF/cuu0HK/lQEMil5lXBY
-	 nViBjj9D18H90hll4S+78T+rEBEYydmHTziWn8g57WfwyYXF5w+TbVoUFBTRIFhsNEMRf
-	 Z3EGznHczS0aGrek4y+n7GtWz/icYyPQFWzchrMT2XXpUMKrSW45/w40uw6jA5F00gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311434;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=U47S9mMMVvDcLJhdLbYrysBs2P2Mriu1jrWjq9uSb50=;
+	b=ipuNITcQlN0udRf/9ju4VFcsX8814aDxA1YrqQDkkzobLcnqfXSEkenBKSAljWw+XcKN
+	 4MFMRwJjrKAqTway1aOMMdTSGWT6kU31LVpLW3SZ5DaicWdZZISt/w2thIjQb9DKa0Lq+
+	 lvw9DNKtV20NdN6x5Z6JQEYZNFoJrpZPUJ6J1TL/ZHpg1ssZZuGHMWQhE7RTSti7zdDIv
+	 C2Df4v9d/O176aHsisOAqVTbrOfO3ItqGd3zW4CjCnQzr52DvWUFvJsBvvPShsd6o2/lG
+	 v/azGGXxezGySUuWyJWi7UcekgrcUMRHLlnZ5kwbH8ukXyRSk97kanvrg12fX1XmxAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/hqGHNg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=di9Dvj3V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74E5606A322;
-	Thu,  3 Dec 2026 15:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6500606A338;
+	Thu,  3 Dec 2026 15:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/hqGHNg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E481F00893;
-	Thu,  3 Dec 2026 15:09:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=di9Dvj3V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0191F00919;
+	Thu,  3 Dec 2026 15:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310574;
-	bh=HLhEoCO5vuVzIlSmDK350UqqfdNN6gmevV2drqlEkJM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A/hqGHNgfAsy+XA+u0DZ7GXCRnkQ1BdWxQO5UEayFhq7RbCarFFNbB3e5h/cmHcx7
-	 uNKnRgSUSz0gyEFxxqNUHeGpm3TRHhzyNp5qluPmiuYRGdeig5ZUQEW28EeBDJLSJK
-	 V9rk8PmAySHmJ9rkNjmFQkcZqP3wYQqB30cK2Rri5vE5KFtEPcvTKGTcFdKmtHgUld
-	 bxGsqKfMqPSIkHej02QWCJpkD0F4FjVFlJW/7lxPG/2jugvRPg5c/tBKG9QOrX2IcT
-	 ruCqE7YWln1pe9PkZvmwcfwaKjzuJHWRHnzrXH/wDCcUAze0FeFglCbATPPblrTppc
-	 Nm5FZkSnAyZvg==
-Date: Thu, 3 Dec 2026 15:09:24 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
-	selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
-Message-ID: <axGF4UXgFUXe6YHC@gremlin>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
- <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+	s=k20260515; t=1796311434;
+	bh=U47S9mMMVvDcLJhdLbYrysBs2P2Mriu1jrWjq9uSb50=;
+	h=From:To:Cc:Subject:Date;
+	b=di9Dvj3VnYWDTOBus0Klb+OZIhDDOMgW6jt3wh0CBTwkhS6nh0zftNEZegungteaA
+	 FjL/V/A1nJ63xp9ABXzxmw5J9L79eA7KRVvBcbUmuieoEeWv6ujXT9m19xzeJVeXl9
+	 FGy9/4yMjdHRo36JCtmvf5f9qDdszp6I/fcrl9QpP2FekbEjta+EbxnjznOJB3FHA5
+	 3iMbBsmF8LcWu5AFYtzbMTdpEYA1Xxwkx6z4HHbibbzWilQPSvnCwNq0iPjIixsSAK
+	 GgXplaxSt4+pcUIkE+SBmsXDqVC7n8T4M0cjdH0ih+zIpP+6WlKZs3rcyfHR+Gvk4t
+	 6q8bpdRphfudw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>
+Subject: [PATCH v2 0/2] tracing/synthetic: Harden dynamic string fault handling and length bounds
+Date: Thu,  3 Dec 2026 15:23:38 +0000
+Message-ID: <20261203152350.3832267-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -70,140 +60,39 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 01:33:24PM +0100, David Hildenbrand (Arm) wrote:
-> Uprobe writes breakpoints and updates the reference counters of SDT
-> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
-> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
-> "struct page".
->
-> However, valid_vma() and valid_ref_ctr_vma() never excluded such
-> mappings. For example, cramfs XIP file mappings use either
-> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
-> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
-> enabled before such a mapping appeared fails with -EFAULT as well,
-> leaking the uprobe.
->
-> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
-> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
-> the VMA flags, assuming that a trap instruction in a VMA implies that we
-> installed a breakpoint there. But we never install breakpoints into
-> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
-> trap instruction at the offset of a uprobe, executing it in such a VMA
-> will find the uprobe, and instead of delivering SIGTRAP, we let the task
-> loop on that trap instruction forever.
->
-> Let's fix it by only considering VMAs managed by core mm, using
-> vma_is_mm_managed().
->
-> Move the existing VMA flag checks in valid_vma() into a new helper
-> valid_vma_flags(), and call vma_is_mm_managed() from there.
->
-> Then, check valid_vma() also in find_active_uprobe_rcu(), and
-> valid_vma_flags() in find_active_uprobe_speculative(), essentially
-> reverting 83e3dc9a5d4d.
->
-> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
-> valid_vma_flags() would be wrong as we don't need exec permissions.
->
-> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
-> covers VM_IO mappings as well for anything we would probe. For example,
-> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
->
-> This has low urgency and is likely not stable-worthy.
->
-> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: Oleg Nesterov <oleg@redhat.com>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+This v2 series is based on trace/fixes (which already contains
+"tracing/histograms: Reject non-string fields for synthetic string
+fields" from v1 as commit c7868604fda5) and includes the pending
+dynamic-string read-fault prerequisite so that both patches apply
+cleanly together:
 
-Looks sensible, but obviously defer to the uprobe folks, so:
+ 1. tracing/synthetic: Handle dynamic string read faults (previously
+    sent as <20261109155758.3330810-1-lee@kernel.org>)
+ 2. tracing/synthetic: Bound dynamic string copy to reserved length
+    (reported by Sashiko)
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+v1 => v2:
+ - Rebase onto trace/fixes and drop the already-applied histogram patch
+ - Include the pending read-fault prerequisite as patch 1/2
+ - Eliminate the duplicated ternary operators when passing dyn_lens[i]
+   to trace_string()
 
-> ---
->  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
->  1 file changed, 20 insertions(+), 10 deletions(-)
->
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 6015289fd92c6..a6c178f99ea11 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->  	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
->  }
->
-> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
-> +{
-> +	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> +					     VMA_MAYSHARE_BIT);
-> +
-> +	/* We can only write breakpoints to mappings managed by core mm. */
-> +	if (!vma_is_mm_managed(vma))
-> +		return false;
-> +
-> +	if (is_register)
-> +		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> +
-> +	return vma_test(vma, VMA_MAYEXEC_BIT) &&
-> +	       !vma_test_any_mask(vma, forbidden);
-> +}
-> +
->  /*
->   * valid_vma: Verify if the specified vma is an executable vma
->   * Relax restrictions while unregistering: vm_flags might have
-> @@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->   */
->  static bool valid_vma(struct vm_area_struct *vma, bool is_register)
->  {
-> -	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> -					     VMA_MAYSHARE_BIT);
-> -
-> -	if (is_register)
-> -		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> -
-> -	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
-> -		!vma_test_any_mask(vma, forbidden);
-> +	return vma->vm_file && valid_vma_flags(vma, is_register);
->  }
->
->  static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
-> @@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
->
->  	return uprobe->ref_ctr_offset &&
->  		vma->vm_file &&
-> +		vma_is_mm_managed(vma) &&
->  		file_inode(vma->vm_file) == uprobe->inode &&
->  		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
->  		vma->vm_start <= vaddr &&
-> @@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
->  	 * that whatever we speculatively found is correct
->  	 */
->  	vm_file = READ_ONCE(vma->vm_file);
-> -	if (!vm_file)
-> +	if (!vm_file || !valid_vma_flags(vma, false))
->  		return NULL;
->
->  	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> @@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
->  	mmap_read_lock(mm);
->  	vma = vma_lookup(mm, bp_vaddr);
->  	if (vma) {
-> -		if (vma->vm_file) {
-> +		if (valid_vma(vma, false)) {
->  			struct inode *inode = file_inode(vma->vm_file);
->  			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
->
->
-> --
-> 2.56.1
->
+Cc: linux-trace-kernel@vger.kernel.org
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Tom Zanussi <tom.zanussi@linux.intel.com>
 
---
-Cheers, Lorenzo
+Lee Jones (2):
+  tracing/synthetic: Handle dynamic string read faults
+  tracing/synthetic: Bound dynamic string copy to reserved length
+
+ kernel/trace/trace_events_synth.c | 63 +++++++++++++++++++++++--------
+ 1 file changed, 48 insertions(+), 15 deletions(-)
+
+-- 
+2.56.1.911.g883d8bcb20-goog
+
