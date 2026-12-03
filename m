@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796261815;
-	b=URywiSS3Y4TwA8w4a4JD+FmFtWWlKO1x/Sox5p0NVmxG6AP5oqoJeJErmjZ8wT7HZ+tA
-	 OLNhNiJ5HxUnPrHftmUsAlbwsd0iLTRP3dSb06u5FuvKesgeyKc0//56dtPCw/3QCv4Gr
-	 ktqtuzbc4UreplrNKm3sZggSoPua9Rq3/fenIdRBZsHaFvIjsmgcyqeU0DRn6d+YZI8Vn
-	 xxAcUvpSqRFqpp0DAAHUEYF2C19pkPvTU51xxjN2V0SZQRBV9Lf9UX6FbdmvkedIzDFoH
-	 /PUqPVfsGf3vBuwIfWHlSj3iPnHcEXAjdb3Ad+vJnetNQQ7a46bnj0aQTlMavTG7TiA==
+	t=1796261919;
+	b=m9y3HY9uOEeZyVEv1DRBR23HNfEb7Yw/ViaHbSKjZtg6LU1YjEnuxwl1pC95w7wI0IOF
+	 D+cvewKtOfqQuShDwb9yy71LC8Zfgsi/rFHzZOeh3qgXGXvQVrd1EJPufbLoYJxEzD4ew
+	 u3ncBu1e4wfoD3dQZe/r1tYwZ6cuuh4gGrlUwh//7wYeD+VSjRX6g3lcqnCe4Fh0MtZ/y
+	 e41GjgUE4x+KmOClRxIdMAB51ZGPOMIxpXimM0iqKJ+aThYkq6EjJ7Fzm2HD8RYsAJICI
+	 wxG5CfYTcLv4LVjMoEE0vTiKUxNzjnms3+QDP1JxNqkgKXAwj7cOVGJsPTH4+MW2vFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796261815;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796261919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OrtfAzXoDGwI8QDv6g5lUV3Js9aU4SzEDyZPLaVUoKc=;
-	b=QJ4Rvm26OE55t/8N8q28nBBzfjvsR0u1m5QuaOfhuSWC2ooX/pAIT9xZBuifA+nSfjRy
-	 iYzQWMQBIge+uUzQj4JObA7o5fvs4dAe30LcBMSDby/1ZZMXNrHWd1B+aqkrXbOUd57p5
-	 MQYImtVKzW0VdERBZO5V1fLEAX8HAsmRxTkz6gDDku3kdeT/a2KXdX6F2iEDg9s8YDohr
-	 TOm6SmG83I541gvC9tTOW3d6ncrK48QhHhC6yTNRm1q8nVB/pWSwZKyWnnX0BGvjiUun1
-	 1KlAh0qMQpcay5JUA2w/Ku62BFAl0HRpmdUasn8LfQI8qGwscsgJ+h+Otlp1oGovkWQ==
+	bh=i39RA67v9OYjjkffqFRzky9C04/9Toz8msKACDM8a2Y=;
+	b=kURqzQCArkZLTxt70S2QFthtoB9dCOQBdiorBNNj/AJRXt4JpQmB/nYCQFWDKEh3Gagn
+	 2agAGbhRTNBWDnCNGtsEwf+oQt2IXoOi2mLUH8aALiETRJ9/mrlf7e6jE2XEZEvzHuvAw
+	 Vw2mSG70/aXWMdny/b7OoXNvMiRJdc+3DmQpN8sqjQfYPK7q7AarZGQxtybtmCOxy7JC5
+	 3kceO3vhO5mkFDZfwXOp6q49JIHGTZsx/4duUFuGMPv3elSYVv73lDAiLNdkBqUPiKzaZ
+	 bFGjUC3YQsYCBp2yBgSu1+XB8YMYJnIzpmMty8599gLHug4uLcITM+g0moP5IETDWDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idbt9LHB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oqp3Wu7M;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830D0606A322;
-	Thu,  3 Dec 2026 01:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC99C606A333
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC99C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idbt9LHB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DEF71F000C1;
-	Thu,  3 Dec 2026 01:36:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796261815;
-	bh=OrtfAzXoDGwI8QDv6g5lUV3Js9aU4SzEDyZPLaVUoKc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=idbt9LHBg76dst7QluktuaV3EdIQnzvGaJDJLdVvJKXJ6LxpfkLpN82LP2Xno8k6h
-	 G3R6lFG98cQBCbUXMcMq7FFoZnRiy/VD2wBvrnF7K0iX6jGFX8ErjtjYiOgeLuKvwz
-	 yYwrV+B21csnDeGtFI/t9TE6N7aG1SOQ2qpDx+rc16PnnT++36Mj5vFnLHRsCc+7CH
-	 bRitjmoocc0U+jRcolxTZItYNh6n0USz9c/r1fFf7gUBj2sXlVO7VIX7xcuz7fzyNy
-	 wDEog97sEmXxM38FTR1QKe/BjoY2oivdU3sVL3OJDizSoElVKcFeByrZMsSI8EDJFk
-	 wC//+woeXn6uQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] tracing: Fix deadlock and UAF when rmdir races with backup autoremove
-Date: Thu, 03 Dec 2026 10:36:52 +0900
-Message-ID: <undine-1796261812648239141-4f2f2ab240bb45a9@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261202133510.4005dcf9@gandalf.local.home>
-References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com> <179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com> <20261202133510.4005dcf9@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oqp3Wu7M
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so7743269f8f.3
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:38:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796261917; x=1796866717; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i39RA67v9OYjjkffqFRzky9C04/9Toz8msKACDM8a2Y=;
+        b=oqp3Wu7MK5jSYpbbXsAmxLvKQLHCvq/ObPIjjozmyUV2Usoxn2wyyULODkTwr8j8gH
+         qoow+Tp688mY9f4dymfuZ6sVeHq+L8jorTWHU250yz/nTY+vlRa+U5jCw4x15DwIPeaY
+         2yi1bnhQKQ39Eu7L6zi3CUoD3oyHPbtFZyNUilXO3GnCRr2dYMvOwVhx/JmXqg/GyBYS
+         CrRk9Nk0ygPpttXy/H6mjKDZ24+wNejltXUXh9C0J7fFb1DsfrO1/5cIBHkVNMH3VUH/
+         cGJ9bGMRdFbRbSjx+L3eCQmOoB7UAoXfQVarjEWpRvABj6mqjgMjG9bP9JaD8DsqEx4r
+         SRAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796261917; x=1796866717;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i39RA67v9OYjjkffqFRzky9C04/9Toz8msKACDM8a2Y=;
+        b=qsAxO+ivTXFSzUClMhmDMVO/gP/gyTYyglZoWFj4w+OHFoRM0cmRQnu0WqWD+IIe1K
+         FxMhb58nfUgQHU3av19LUmNt+SUKipaERhLtvZfbVxzpAfZB++u0A5Mq1XxhIaPov3ME
+         R2GUbolwcxV59XSVR/uMhY+LPJPT4YJw0k+OSTeEG5f/XmVw+XqkYC1Ja3Yy4cW0B7na
+         9355k4hMInweDB5JPKE7hK9BNbHo8QdWIqwEMlhvHwpxllVYnAX6mSXqDe2X7G+2HOJA
+         qTRAUFBpD7Ngjx+v00WG+K6wOgTlkGMwoHjEdD6TcICb9aKhItuCLTn7KKK4+qEsUfog
+         fDsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQgwOfI0UM5VL0zkG2qjv0i17zVO05FEbZPih2NFDzAlHy8cHAEuWELLC8eE1JCOp9bw26Dq5k7WY3lHEcWuI1FkU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/GYUGT+9Rd7Ito4g1OGKH5O8sTENNdxrdyhR2dQbfm1tlVS/Fj
+	xRd84FXhpfOqgYboUFH5QLsSh/jx1CsvgGNWpDFNCaJgX+blpgl85WKa
+X-Gm-Gg: AZFdTZdRVbfOXlEPv8jn+aEl7nn6GSbz6perJqT/gRn4qNiCMjWVtWNcZgu2BMO3Z3C
+	QVq24hUp1kuNqrF+B5EGV8I1FDeKePwwt0scNHzhqdh7aUilKB0FKJ2yT/i4wVfcKJT35PXTmGd
+	WPqIO3DL4Rtho/3roiTJs/G2qJ5K8Ie20r5+/m0np41hhTYu7GkjhytCVCN27Wsbx627P0iY59f
+	uvqUhyGvq6am+4broDtZAWR+LFpiAdnkDdY4V2nkh3dGzydU3LdxDUOS8RyTdOrgZ0dRSE27wTU
+	VIwWXcCzxJCGyI19yxB+sd0OFwzEBzeHQpuXXYtyA0B+q6oNiifHUi0I5CRkZFypTFdM2kevELg
+	MebAPUY2Q3jFV0Mipp6ys5ni7Buo2CjkSufjw/OQ5odGR7qCWO2fo4XOcTPk5UHwSWGeDOhEGUJ
+	CGK7pzxbdHBIBrIRIjFVU7yO0hmM0Umk2SBcW7lOihS/2Jrt/wC9vKY9Xdz3nyg3IH6jzVZbj5w
+	UdalQ/XEYXqhO8+i1+XT5l7lxgEHMuDHOmj1ZrxG69mczwwf8UfNbprPC6ojcf3PReg8wpbJK1Q
+	+WKFjWAWElnZbq2M+bI9riwnPCpuDHrNKLVPxqcpHKpFgUU3urZSTjSUixysVStQ8dFenZRqSr+
+	a0P+tEkyiH/y4OCgq+dZ974GIPapIOqrIsut03/7xi04esEEGagiX+NEC3FZxiKM+W4mtAkBk0i
+	J3bEFhj4VR85gg3Ks87rFPasruRTJ8RT5eFce/OUsjciHmmWo=
+X-Received: by 2002:a5d:5f88:0:b0:4a9:b6e8:7c6 with SMTP id ffacd0b85a97d-4abab02c3bfmr76828764f8f.8.1796261916921;
+        Wed, 02 Dec 2026 17:38:36 -0800 (PST)
+Received: from MacBook-Pro-von-Karl.localdomain (dynamic-2a02-3100-b32d-7d01-c8ca-f084-554a-f0a8.310.pool.telefonica.de. [2a02:3100:b32d:7d01:c8ca:f084:554a:f0a8])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2050f1sm78249075f8f.38.2026.12.02.17.38.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 17:38:35 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Song Liu <song@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] tracing: Keep preemption disabled until the recursion bit is cleared
+Date: Thu,  3 Dec 2026 02:38:24 +0100
+Message-Id: <20261203013824.72197-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,322 +102,107 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 13:35:10 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> On Thu,  3 Dec 2026 00:05:42 +0900
-> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-> 
-> > Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> > ---
-> >  kernel/trace/trace.c |   78 +++++++++++++++++++++++++++++++++-----------------
-> >  1 file changed, 51 insertions(+), 27 deletions(-)
-> > 
-> > diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> > index 5914b970b34e..f4aa6c06ee8a 100644
-> > --- a/kernel/trace/trace.c
-> > +++ b/kernel/trace/trace.c
-> > @@ -574,11 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
-> >  	tr->ring_buffer_expanded = true;
-> >  }
-> >  
-> > +static int __trace_array_destroy(struct trace_array *this_tr,
-> > +				 bool from_autoremove);
-> > +
-> >  static void trace_array_autoremove(struct work_struct *work)
-> >  {
-> >  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
-> >  
-> > -	trace_array_destroy(tr);
-> > +	__trace_array_destroy(tr, true);
-> >  }
-> >  
-> >  static struct workqueue_struct *autoremove_wq;
-> > @@ -593,16 +596,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
-> >  	}
-> >  }
-> >  
-> > -static void trace_array_cancel_autoremove(struct trace_array *tr)
-> > -{
-> > -	/*
-> > -	 * Since this can be called inside trace_array_autoremove(),
-> > -	 * it has to avoid deadlock of the workqueue.
-> > -	 */
-> > -	if (work_pending(&tr->autoremove_work))
-> > -		cancel_work_sync(&tr->autoremove_work);
-> > -}
-> > -
-> >  static void trace_array_init_autoremove(struct trace_array *tr)
-> >  {
-> >  	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
-> > @@ -8942,7 +8935,6 @@ static int __remove_instance(struct trace_array *tr)
-> >  			set_tracer_flag(tr, 1ULL << i, 0);
-> >  	}
-> >  
-> > -	trace_array_cancel_autoremove(tr);
-> >  	tracing_set_nop(tr);
-> >  	clear_ftrace_function_probes(tr);
-> >  	event_trace_del_tracer(tr);
-> > @@ -8972,39 +8964,71 @@ static int __remove_instance(struct trace_array *tr)
-> >  	return 0;
-> >  }
-> >  
-> > -int trace_array_destroy(struct trace_array *this_tr)
-> > +static int __trace_array_destroy(struct trace_array *this_tr,
-> > +				 bool from_autoremove)
-> 
-> Nit, but do not do the line break here. Without it, it's only 84
-> characters. We live in the 21st century now and we can have lines up to 100
-> characters.
+Function tracing can falsely reject callbacks for interrupt entry and
+exit functions, such as irq_enter_rcu(), as recursive.
 
-OK.
+trace_test_and_set_recursion() sets the recursion bit before disabling
+preemption, and trace_clear_recursion() enables preemption before
+clearing the bit. If the task is preempted in either window, a traced
+scheduler function sees the bit set and uses the transition bit.
+Tracing in an interrupt arriving during that callback then finds both
+bits set and rejects the callback.
 
-> 
-> 
-> >  {
-> >  	struct trace_array *tr;
-> > +	bool wait_autoremove = false;
-> > +	int ret = -ENODEV;
-> >  
-> >  	if (!this_tr)
-> >  		return -EINVAL;
-> >  
-> > -	guard(mutex)(&event_mutex);
-> > -	guard(mutex)(&trace_types_lock);
-> > -
-> > +	scoped_guard(mutex, &event_mutex) {
-> > +		scoped_guard(mutex, &trace_types_lock) {
-> 
-> If you have two locks with the same scope, please only use one scoped_guard().
-> 
-> 	scoped_guard(mutex, &event_mutex) {
-> 		guard(mutex)(&trace_types_lock);
-> 
-> It does the same thing without the extra indentation.
+Disable preemption right before setting the bit and re-enable it after
+clearing the bit. Leaving the RCU and recursion checks before
+preempt_disable_notrace() avoids touching the preempt count on rejected
+calls.
 
-Ah, indeed.
+The preempt count helpers then run outside the recursion guard. They
+must remain untraced, as preempt_schedule_notrace() already requires.
 
-> 
-> 
-> > +			/* Making sure trace array exists before destroying it. */
-> > +			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> > +				if (tr != this_tr)
-> > +					continue;
-> > +				if (!from_autoremove && tr->autoremove_queued)
-> > +					wait_autoremove = true;
-> > +				else
-> > +					ret = __remove_instance(tr);
-> > +				break;
-> > +			}
-> > +		}
-> > +	}
-> >  
-> > -	/* Making sure trace array exists before destroying it. */
-> > -	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> > -		if (tr == this_tr)
-> > -			return __remove_instance(tr);
-> > +	if (wait_autoremove) {
-> > +		/*
-> > +		 * Wait outside event_mutex and trace_types_lock for
-> > +		 * trace_array_autoremove() to finish destroying this instance.
-> > +		 */
-> > +		flush_workqueue(autoremove_wq);
-> >  	}
-> >  
-> > -	return -ENODEV;
-> > +	return ret;
-> > +}
-> > +
-> > +int trace_array_destroy(struct trace_array *this_tr)
-> > +{
-> > +	return __trace_array_destroy(this_tr, false);
-> >  }
-> >  EXPORT_SYMBOL_GPL(trace_array_destroy);
-> >  
-> >  static int instance_rmdir(const char *name)
-> >  {
-> >  	struct trace_array *tr;
-> > +	bool wait_autoremove = false;
-> > +	int ret = -ENODEV;
-> >  
-> > -	guard(mutex)(&event_mutex);
-> > -	guard(mutex)(&trace_types_lock);
-> > +	scoped_guard(mutex, &event_mutex) {
-> > +		scoped_guard(mutex, &trace_types_lock) {
-> 
-> Same here.
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+---
+Assisted by an LLM.
 
-Got it.
+Changes since v1 [1]:
 
-> 
-> 
-> > +			tr = trace_array_find(name);
-> > +			if (!tr)
-> > +				return -ENODEV;
-> >  
-> > -	tr = trace_array_find(name);
-> > -	if (!tr)
-> > -		return -ENODEV;
-> > +			if (tr->autoremove_queued)
-> > +				wait_autoremove = true;
-> > +			else
-> > +				ret = __remove_instance(tr);
-> > +		}
-> > +	}
-> >  
-> > -	return __remove_instance(tr);
-> > +	if (wait_autoremove)
-> > +		flush_workqueue(autoremove_wq);
-> > +
-> > +	return ret;
-> >  }
-> >  
-> >  static __init void create_trace_instances(struct dentry *d_tracer)
-> 
-> Actually, instead of duplicating the logic, consolidate it to something
-> like this. Not tested nor compiled, but I created this on top of this
-> patch, so you can fold it into this commit.
+- Move preempt_disable_notrace() after the RCU and recursion checks,
+  following Steven's suggestion [2], so rejected calls do not update
+  the preempt count.
+- Rebase from v7.4-rc2 to v7.4-rc5.
 
-OK, thanks! Let me send v2.
+No Fixes: tag. Most callers had the same ordering before ce5e48036c9e
+("ftrace: disable preemption when recursion locked") moved the preempt
+calls into these helpers.
 
-> 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index 842efb5efd22..35ee03a97617 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -574,14 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
->  	tr->ring_buffer_expanded = true;
->  }
->  
-> -static int __trace_array_destroy(struct trace_array *this_tr,
-> +static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
->  				 bool from_autoremove);
->  
->  static void trace_array_autoremove(struct work_struct *work)
->  {
->  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
->  
-> -	__trace_array_destroy(tr, true);
-> +	__trace_array_destroy(tr, NULL, true);
->  }
->  
->  static struct workqueue_struct *autoremove_wq;
-> @@ -8946,71 +8946,63 @@ static int __remove_instance(struct trace_array *tr)
->  	return 0;
->  }
->  
-> -static int __trace_array_destroy(struct trace_array *this_tr,
-> -				 bool from_autoremove)
-> +static int try_remove_instance(struct trace_array *this_tr, const char *name,
-> +			       bool from_autoremove)
->  {
->  	struct trace_array *tr;
-> -	bool wait_autoremove = false;
-> -	int ret = -ENODEV;
->  
-> -	if (!this_tr)
-> -		return -EINVAL;
-> +	/* Making sure trace array exists before destroying it. */
-> +	guard(mutex)(&event_mutex);
-> +	guard(mutex)(&trace_types_lock);
->  
-> -	scoped_guard(mutex, &event_mutex) {
-> -		scoped_guard(mutex, &trace_types_lock) {
-> -			/* Making sure trace array exists before destroying it. */
-> -			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> -				if (tr != this_tr)
-> -					continue;
-> -				if (!from_autoremove && tr->autoremove_queued)
-> -					wait_autoremove = true;
-> -				else
-> -					ret = __remove_instance(tr);
-> +	if (name) {
-> +		tr = trace_array_find(name);
-> +		if (!tr)
-> +			return -ENODEV;
-> +	} else {
-> +
-> +		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> +			if (tr == this_tr)
->  				break;
-> -			}
->  		}
-> +		if (tr != this_tr)
-> +			return -ENODEV;
->  	}
->  
-> -	if (wait_autoremove) {
-> -		/*
-> -		 * Wait outside event_mutex and trace_types_lock for
-> -		 * trace_array_autoremove() to finish destroying this instance.
-> -		 */
-> -		flush_workqueue(autoremove_wq);
-> -	}
-> +	if (!tr->autoremove_queued || from_autoremove)
-> +		return __remove_instance(tr);
->  
-> -	return ret;
-> +	/* Return positive to flush autoremove work queue */
-> +	return 1;
-> +}
-> +
-> +static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-> +				 bool from_autoremove)
-> +{
-> +	struct trace_array *tr;
-> +	int ret;
-> +
-> +	if (!this_tr && !name)
-> +		return -EINVAL;
-> +
-> +	ret = try_remove_instance(this_tr, name, from_autoremove);
-> +	if (ret <= 0)
-> +		return ret;
-> +
-> +	flush_workqueue(autoremove_wq);
-> +
-> +	return 0;
->  }
->  
->  int trace_array_destroy(struct trace_array *this_tr)
->  {
-> -	return __trace_array_destroy(this_tr, false);
-> +	return __trace_array_destroy(this_tr, NULL, false);
->  }
->  EXPORT_SYMBOL_GPL(trace_array_destroy);
->  
->  static int instance_rmdir(const char *name)
->  {
-> -	struct trace_array *tr;
-> -	bool wait_autoremove = false;
-> -	int ret = -ENODEV;
-> -
-> -	scoped_guard(mutex, &event_mutex) {
-> -		scoped_guard(mutex, &trace_types_lock) {
-> -			tr = trace_array_find(name);
-> -			if (!tr)
-> -				return -ENODEV;
-> -
-> -			if (tr->autoremove_queued)
-> -				wait_autoremove = true;
-> -			else
-> -				ret = __remove_instance(tr);
-> -		}
-> -	}
-> -
-> -	if (wait_autoremove)
-> -		flush_workqueue(autoremove_wq);
-> -
-> -	return ret;
-> +	return __trace_array_destroy(NULL, name, false);
->  }
->  
->  static __init void create_trace_instances(struct dentry *d_tracer)
-> 
->
+Tested on v7.4-rc5 in QEMU x86_64 TCG with PREEMPT, DEBUG_PREEMPT,
+PROVE_LOCKING, FTRACE_RECORD_RECURSION, FTRACE_VALIDATE_RCU_IS_WATCHING
+and FTRACE_STARTUP_TEST. Each boot ran fork bursts and the callback/IPI
+overlap test module under the function and function_graph tracers.
+
+Distinct recursion sites recorded, two boots each
+(function / function_graph):
+
+                v7.4-rc5     + this patch
+  x86_64        0 / 13-14    0 / 0
+
+All 14 ftrace startup self-tests passed on every boot with no warnings.
+
+Earlier v7.4-rc2 tests of this diff with the transition bit removed for
+testing, distinct recursion sites recorded (function / function_graph):
+
+                v7.4-rc2            + this patch
+  x86_64        103-105 / 124-128   12-13 / 13-14
+  arm64         36 / 62             4 / 6
+
+x86_64 ran under KVM with and without VMAP_STACK (matching v1), and
+arm64 ran under TCG. Forcing a traced call right after
+preempt_disable_notrace() on v7.4-rc2 was rejected by mainline's
+recursion guard. With this patch it hung with VMAP_STACK and
+triple-faulted without it. Replacing preempt_disable_notrace() with
+traced preempt_count_add() also hung mainline.
+
+[1] https://lore.kernel.org/all/20261113011333.20813-1-kmehltretter@gmail.com/
+[2] https://lore.kernel.org/all/20261130113108.293e4d1d@gandalf.local.home/
+
+ include/linux/trace_recursion.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/include/linux/trace_recursion.h b/include/linux/trace_recursion.h
+index e6ca052b2a8..95c3a066dab 100644
+--- a/include/linux/trace_recursion.h
++++ b/include/linux/trace_recursion.h
+@@ -149,12 +149,12 @@ static __always_inline int trace_test_and_set_recursion(unsigned long ip, unsign
+ 		}
+ 	}
+ 
++	preempt_disable_notrace();
++
+ 	val |= 1 << bit;
+ 	current->trace_recursion = val;
+ 	barrier();
+ 
+-	preempt_disable_notrace();
+-
+ 	return bit;
+ }
+ 
+@@ -163,9 +163,9 @@ static __always_inline int trace_test_and_set_recursion(unsigned long ip, unsign
+  */
+ static __always_inline void trace_clear_recursion(int bit)
+ {
+-	preempt_enable_notrace();
+ 	barrier();
+ 	trace_recursion_clear(bit);
++	preempt_enable_notrace();
+ }
+ 
+ /**
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.39.5 (Apple Git-154)
+
