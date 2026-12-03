@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796324421;
-	b=Ftsc2xjB00Z7n2Fa+dG8NZXMfydkGm/kf/1XT5V7Jz+TZ+YxBZjlzVQZnOzBovdJJ/V3
-	 To5/WspOSMmEjKVEM0O+VH9wTftlJQyX1eEnIM0qNZnV0fimuaiU98Z/b74K8bSNz3tv+
-	 lS5OuKVJ3XARHheHZZenanvdE6Oz8jShAvdjQ10dGxDraYE+QaRMLOEkVBc6hIcH9HTZO
-	 0rkiy0ykYqSLJaXlrOdDVK9rEoDRx2NC1AN6FAuYqW6B4aHCDAs/f+LJynoawpwyR4d6+
-	 ola4pi9Lj9+pO/pAngf6u/4M99il1oo3Y3OlhXDLUk0DIBG3VNqRLsr2pNU496DVARQ==
+	b=HLyOnAdiMS2uEBqAkoyNDpbOGGGPWaeEWVG/BOw4/Ah1jWx+e1C2qpT8tgzK/ocz8pjU
+	 3uv9CLaTMYyC/hi7F2v3XkX+nD7bmhOlBTrgyccU9FO7p0Eci/ezj7to+TvT8wn4UIpyj
+	 gymLlbdhc10+1isPQrJVmEGWIS2N2gkD1NABaMB91zPB70UFnCn3jSDOsCiy1YdbqYndI
+	 n64yXxn3bn6DSzoA0gULIc2wZb7oZUdHrb3dDdYiZMebirCV4u0aagy/HysI5ITAv+SI5
+	 +odrHLU4dF5VvRKYlDSIfWV4RBGAKesWq3+11UGFJFNMQYwlTFMmFRzQGJsLgoSmcGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796324421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=vJSDv58OtcaRWJA0emqCumw2bU6cm/f2IkY3P8QZDbo=;
-	b=XBbn6FTChP/GNLsxyK+sRhkiWnbntS5BsRbx5t/HOHv0Ek53uxqGT4iXvCIWZ+V86rJL
-	 OjoN9uEVIbK9KoQi14GiIciCR2AqoX6yrBEDUanlxHkfcEQJ3WZrbDKrpBv1VK61QkVlf
-	 e4O6SdaIq9hmCVZn7FvfE5kkhStz7xzfdkJnrBUcdIbEwaFNmT1qbvRnonJhgsKXatsS/
-	 veAc55pXvD41kQYKq8We/q83kCQk8KqtpofLRUPw2xFxaMan/bPhKC0nU9JNRKZvoC4RI
-	 GzqmdiFXKoHVVriQcT6SRsD02ubpd6/dBcEw9WsFNpbEoHLUbT031UGSHj7knS2lSxQ==
+	bh=5ZyDFT12IQXZV1DO6RYxjj0v6RZU7VEKxQGOSy/g0o4=;
+	b=iiDHvZQn9AIz+8/dE3GCl91yPrg1hJMljHDENd3AWcLb7AbG+qPWQxlIjS0WYjCe9YWn
+	 OX/NVXbKiEe/mEufhASBXAleNqLRuOgEhCRQqXxvx8yoU9GMXMO0wmtITOLhsh66zZc6M
+	 J/7GvT8YcqcKy6dKd/QNHZ/1577GFz3y7eiWBzbGmUwILy6uH2x5Oqz4/IQCEQt93YJJv
+	 D2GwV4qEi1Bc6Z08oL5jUh6oeyFbQjCNyuUVio9J01xuGfo20Y0wcBU8wkaE0NwToOHCr
+	 aiR5fDt+CD2kqj+2wcrBNSGliW5tIdBqfv9LBovXgCqBr4y/rDMPQJaMdZ4H66nWhkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J2yO8zdl;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tmhrg0Vb;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F5E606A689
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F5E606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EE5606A68C
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EE5606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J2yO8zdl
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48c6a1d4034so142327f8f.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tmhrg0Vb
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-49953abe51fso707515e9.1
         for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:00:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796324419; x=1796929219; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vJSDv58OtcaRWJA0emqCumw2bU6cm/f2IkY3P8QZDbo=;
-        b=J2yO8zdlm9wzsN9mPCCei3rKq/q8WjTYFbo2iPimKBI8IbX7RAG0+yOOKYmhJl3Z37
-         Ls1PfHXyNhadOiOfD/0U787L5QHKdjpaHETxOF4WBy+kzl+KvqEUlbEey4E9Wo6v9SR2
-         5baK+rFt3yqt0jgKt7f8NtU6XhHGs54AW85oiEACa5jaqE90oSlf0cVnjD/D7J75Fyhq
-         F18v3gWX7b+TbBUBmQOY6TT2QnZoYxfj65N7X+SrF+e/whbUYsqKMJWYlln5Ub2o6qUV
-         cown5z7XDiM0Xha/VvLNeAf1uRgXMDsAO2EXdhNWnPMN71iCjAU9MvRpI0glyHDDxf2V
-         dbAw==
+        bh=5ZyDFT12IQXZV1DO6RYxjj0v6RZU7VEKxQGOSy/g0o4=;
+        b=Tmhrg0Vba2pQhepuOXqcS7wnZDTQBJdSEQxW93Rq/+mqkuBMt1j2Tgxsz9u2Tx4a3J
+         nNHDkipRUYhQvmVwNoiR5ha+KPwz35s434LBccE+v/Rk2eag9Bis0FZZ8S3t6V3NX9t3
+         a5YGs8/gT47aOaDFRYd0duN+rx+DL+V8HfxlFEGdsb44mpX60aAP1t4sOV5nnb2JLjIU
+         vB1/ElbDF916K3c1QvQ3D92z9JXya5oVudJ/psgweOnKbtQbVqW+Cm8I2GRqCF3tp4eQ
+         qsAqexJFYPus9DjbVMrst8b0FL1NaZOGGLYtSJN+GwhfmYc74p6P4edQfFCGWkpMEpln
+         u55A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796324419; x=1796929219;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vJSDv58OtcaRWJA0emqCumw2bU6cm/f2IkY3P8QZDbo=;
-        b=NR6Ebgo0YFVeLu1WKO9vIL+mFUZTjwKYrnpOrhxjp8OBTY+OkeP4DxaB9NvrGMAxgB
-         NUA/scTPMOQcoOepFqiDl70mGP72TnVvsvULqg/LnvfPYeOA5ONnhntq2ULQqPY5HyDo
-         RJguhZwPbiLS9HXZqnfI5jjSmDJ/M6NmjSqerFk6CcoXeQiCIcK6MWVg8cqodYW8T2jg
-         XJmbGM4d93SVSnAqEejMRorsVGiQBsqktebETIPVoVMLH7SUPGJ5YjOzUTCyIGwV+0g8
-         gfkHupHvQLWaHmBE4RwTdGDkBRWxpXg4oiEDJB3pNjsqrpBpvVnbr5qiYJUZgVxZ806S
-         in+w==
-X-Forwarded-Encrypted: i=1; AL+hErH+mdvqVATQrj5YmaeIsf2+wpiK8+7NSyhYjKFJlBOlKFxO9CQTwztd9iRgTQ/SGH5MVo9kr/oEnxLc85xJh4xoARA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z898O4ESyMiSZP5Y5+xwX235NdWVdEtQFtSz6S+u9qvnYdUFOuA
-	irgoYwsfRnBeRyEepNO69YZvNjibEto7k7Wb5ZTZc/CcWtHYQbl2ygabT06WNV21lWd4m5xMqTL
-	05hUuOKPAtXteHYCCw055pw==
-X-Received: from wmpd38.prod.google.com ([2002:a05:600c:4c26:b0:4a1:e780:89af])
+        bh=5ZyDFT12IQXZV1DO6RYxjj0v6RZU7VEKxQGOSy/g0o4=;
+        b=q+txiefDe3UJSzIs8JAJGRIfUGujn6cMnR8/aBG/z5R6H68KNkowdcKMVIe1tt+/8L
+         kN0TQmfS0dF/NUiTA0CRlnaWyaGqc3CcJJSiD8peJY0OOwzsm0Ds2+9mj6I3LiLcv+wQ
+         8GXS5P1SnU/WPcAYFMcG+syMs3/o3bldbrLh7mYVfE5PN+iXtD5D0HsCRcwM3ZdyarWJ
+         U/Gd90ML0N9NQK7NVaJVyM0i68Yygv7UIaYD+qLcxOk9ccoGOLPHmgm+bLC6d48KI1R2
+         YUoXPIg5+q4FgCoh5ejbui25GQpbAbeVddAjybjBtt89LUZfPYPDthedhfwyrBKcaTnz
+         uvPg==
+X-Forwarded-Encrypted: i=1; AL+hErEBVeR6DMJoKIRfQWBWfXh4z7ww9xLGc4VrL/0sdG6iHqbaIGblzLk29AJobn8tvF0iCbfQa8D+MxLJF5pofte5Mg4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TMAb1yZ+IPv3R97+GjpgAypf6/lueQZLXeh3Gpd+Ed5CY4yDX
+	0sMjJCMdOjb46DSmhLGJFACQ468+fnBjRWnDp2Q7cuxvgXzLB2vgT3jWdpOXVGiAb+rOTUdKzZI
+	iv/ODaHlmbV1rMNmpOEO45g==
+X-Received: from wmpo40.prod.google.com ([2002:a05:600c:33a8:b0:4bb:5dac:6e16])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:c092:b0:4bb:a5e1:720a with SMTP id 5b1f17b1804b1-4bba5e187bamr487496555e9.15.1796324418486;
- Thu, 03 Dec 2026 11:00:18 -0800 (PST)
-Date: Thu,  3 Dec 2026 18:59:51 +0000
+ 2002:a05:600c:4e48:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bbc5073e19mr233607645e9.30.1796324419402;
+ Thu, 03 Dec 2026 11:00:19 -0800 (PST)
+Date: Thu,  3 Dec 2026 18:59:52 +0000
 In-Reply-To: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203190007.2431041-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203190007.2431041-4-vdonnefort@google.com>
-Subject: [PATCH v10 03/19] tracing/remotes: Use kstrtobool for boolean tracefs files
+Message-ID: <20261203190007.2431041-5-vdonnefort@google.com>
+Subject: [PATCH v10 04/19] tracing/remotes: Initialise pos in trace_start()
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -90,57 +90,36 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Use kstrtobool in trace_remote.c where possible. This is more user-friendly
-as it allows a better variety of input strings.
+When *pos is 0, trace_start() passes a dummy local variable i to
+trace_next() to fetch the first entry without modifying *pos. In that
+branch, i was left uninitialized.
+
+While i is discarded and causes no functional issues, initialise i and
+keep static analysers happy.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- kernel/trace/trace_remote.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ kernel/trace/trace_remote.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/trace/trace_remote.c b/kernel/trace/trace_remote.c
-index 8a1a0c4ea626..bd1b26cd981a 100644
+index bd1b26cd981a..6e514e78392f 100644
 --- a/kernel/trace/trace_remote.c
 +++ b/kernel/trace/trace_remote.c
-@@ -235,10 +235,10 @@ tracing_on_write(struct file *filp, const char __user *ubuf, size_t cnt, loff_t
- {
- 	struct seq_file *seq = filp->private_data;
- 	struct trace_remote *remote = seq->private;
--	unsigned long val;
-+	bool val;
- 	int ret;
+@@ -748,12 +748,12 @@ static void *trace_start(struct seq_file *m, loff_t *pos)
  
--	ret = kstrtoul_from_user(ubuf, cnt, 10, &val);
-+	ret = kstrtobool_from_user(ubuf, cnt, &val);
- 	if (ret)
- 		return ret;
+ 	trace_remote_iter_read_start(iter);
  
-@@ -1151,10 +1151,10 @@ static ssize_t remote_event_enable_write(struct file *filp, const char __user *u
- 	struct seq_file *seq = filp->private_data;
- 	struct remote_event *evt = seq->private;
- 	struct trace_remote *remote = evt->remote;
--	u8 enable;
-+	bool enable;
- 	int ret;
++	i = iter->pos;
+ 	if (!*pos) {
+ 		iter->pos = -1;
+ 		return trace_next(m, NULL, &i);
+ 	}
  
--	ret = kstrtou8_from_user(ubuf, count, 10, &enable);
-+	ret = kstrtobool_from_user(ubuf, count, &enable);
- 	if (ret)
- 		return ret;
- 
-@@ -1235,10 +1235,10 @@ static ssize_t remote_events_dir_enable_write(struct file *filp, const char __us
- 					      size_t count, loff_t *ppos)
- {
- 	struct trace_remote *remote = file_inode(filp)->i_private;
-+	bool enable;
- 	int i, ret;
--	u8 enable;
- 
--	ret = kstrtou8_from_user(ubuf, count, 10, &enable);
-+	ret = kstrtobool_from_user(ubuf, count, &enable);
- 	if (ret)
- 		return ret;
- 
+-	i = iter->pos;
+ 	while (i < *pos) {
+ 		iter = trace_next(m, NULL, &i);
+ 		if (!iter)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
