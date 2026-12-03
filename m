@@ -1,86 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299143;
-	b=Zvz8d/r+4PmfljyxFResT5KXWgy/ubY7btXQ5fqADO07K/StfyVUPzr2w8/OCBaT5H7t
-	 x2Obpdq7AQAVqAVK3+34WhCApKuRCYxqiLFx31TNBnf+oKacSJE7Se4qW4kkPpYcisAPz
-	 +t2rI6Km9vekWPvk9E5o0YkdJSPdGvwF4+nNbJ8/upEEYmFv9Mp4gnnLbYXWINIl83IAf
-	 qLNwHDVROsYByhi3PYR/7r1xvdaIcjFppCWckc2/cxirYRMZMNprFlSusBOve3VrQMsYY
-	 DxAkcyETD3Dhfw9IGQRgowqjRQTWCxcMiNNN/ruZVD7TKU/o4i4YbGendQz7/cW2hjA==
+	t=1796301222;
+	b=tI+IUFgPG86o3ivTcrCn/M6WnQGHiopb9BfOWbsStg5Fghy2v7KeyfAxmNeWAwappcAs
+	 DBezxw/bn1E9mkdlr+AUlBoQ3omatzG1WGiIrvqNAkQ17Cm/CAN4oi0BNEnQRnyEtbufx
+	 auZLpLvek8r6Mr4jAVcPUaur1HnWILtesinGFdl9mWS+GTyXRi9JYsrNmUKRZmsCSzild
+	 DvylpblgcsOG5+Umj9jD6/305vXc0LnF+cfXiw4Rhw6EqXF9ndeWS4MUuFpE5Id+tDJ+z
+	 8izK5TALkfFjQ9bSrQYkyBZF99HI9TtrzPTxjywZc7XMvWTCRvoVgDnbvCQSxx6fRGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299143;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Disposition;
-	bh=wWZNQtGFqca/kEAh7Z4NfKdjnXx3u/XHLRXxSCCMASQ=;
-	b=scVPrk4kE/55CuqSJ7MxfcjWw54BbwUMxO5TvJ3STpHaJUxkrtPzW7Wg/rV4hILmERQE
-	 ncPDGW9F0BxHc6Rx8MPBMcz7BVVVz92w36VOykcqII2tvwiR48JBHkgIPoOI4iKIrtbZM
-	 MHWnDae1d4Up+ELykD4FZ+dFdMUtQc52A+wcKOlMpLvKLU68hyjsV6VuRIsef28I+UdvQ
-	 9WHlLP3xt+QcsQ0dJG+CrKbH+THP5Io5CMofunOFyu96rWAUPfRH+YSDUT8w1kDW4eYXj
-	 3niZP5kQpHgVECQd1ryUBmKDIzTdYnjhdg4+zV1DNzHmX4mVeSdLau3elZ1gznUmFUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301222;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6rXaJdNc2Gn1PIpi/28z2sUpycJUQ8TV7uArlqLAWjk=;
+	b=aYF7eqOr/0LCcXwg6Tuv6UMDjadWW+vA89WqEFfIJ6p1File9flxFRE/LL5W3AcnSdFJ
+	 y0FHq+MwnEZWlZmhox2Mr09reJSFIEwyt6UXOLZyjWJow/KSFKrUCXWgg+eKiKG4q8CKa
+	 UePhMNNb2ga/pH0/yOX662V4DTo0BUj3jm5yGiAjqHapKbp2GxTELhoyDCgKy/J1baZKa
+	 XDK9nZVwGaOo4+XypsN/rXZbQdgv3raRPPpMTNjYU09iByUK9zcAjy/e7d8+p1Itf2eI6
+	 LcQWII4pW1hPQbk4J1Zk4UXXPu7SfTIYAntp5yMEXpjQhLQbgDO2g52xZ9ZhN5sM55A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QMBiEDvs;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2Ovq8jx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D1A606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D1A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2410606A32F;
+	Thu,  3 Dec 2026 12:33:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QMBiEDvs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796299141;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wWZNQtGFqca/kEAh7Z4NfKdjnXx3u/XHLRXxSCCMASQ=;
-	b=QMBiEDvsy8xlsVgc1+bDG5FHP9Qma3RBbwKLsyNFbxF8CIX8BjcTlFmc3SkGGVb7Yvdrsr
-	BrFUG3egTyr3xZg7PWvMaQDsWKtkGa3JZwE7KQmMYTgDzcgW8Lzvlaq1cvmpHHUJV7TwtO
-	8lqgVMf9KrLLNunGMSXCe94vtm/iM9U=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-577-FUDO3c1CMRS2kSdm3EEuxQ-1; Thu,
- 3 Dec 2026 11:58:57 +0000
-X-MC-Unique: FUDO3c1CMRS2kSdm3EEuxQ-1
-X-Mimecast-MFC-AGG-ID: FUDO3c1CMRS2kSdm3EEuxQ_1796299135
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DE066191AF29;
-	Thu,  3 Dec 2026 11:58:54 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 4FA18195604E;
-	Thu,  3 Dec 2026 11:58:51 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Thu,  3 Dec 2026 12:58:54 +0100 (CET)
-Date: Thu, 3 Dec 2026 12:58:50 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH 2/2] uprobes: Skip remove_breakpoint() if
- UPROBE_COPY_INSN is not set
-Message-ID: <axFZeslQUWCfJ1Ac@redhat.com>
-References: <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com>
- <179629194562.2709886.5573348043761281153.stgit@mhiramat.c.googlers.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2Ovq8jx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5D01F000C1;
+	Thu,  3 Dec 2026 12:33:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796301221;
+	bh=6rXaJdNc2Gn1PIpi/28z2sUpycJUQ8TV7uArlqLAWjk=;
+	h=From:Subject:Date:To:Cc;
+	b=H2Ovq8jx5S6bc2X2v+9BHnqzDhPF6dfgzSvfavnWtCb6s2VnKvBeI4MzePFGNIIQd
+	 e7kvCFf94z5kVW3BK2VyLgz4KxkhAv251HmzeE5DGShiM+ylcs6XTBwNkPvHVGjRqK
+	 IUfrvXs59jjYpmOMlxW75R69ihmHCoD0YBRxXKjYC3Tz5xE3zjMTq4lTwWZtNeyk9T
+	 msdVC7bWS+LhkUrCyk6WCpyM/hDc2rWe4iq/KrlzRvaAMpU+0YalatmqEkcsVjnISg
+	 EN0tc2i4xGArv6bOnj4C216uBRxVxWajgamzfEInBHpJfK9O7Vhp1p3qRJE5OHzNVw
+	 s8k1umpKz9mig==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH v2 0/2] mm: don't leak PFNs of CoW PFNMAP mappings to user
+ space
+Date: Thu, 03 Dec 2026 13:33:23 +0100
+Message-Id: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -90,41 +54,99 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <179629194562.2709886.5573348043761281153.stgit@mhiramat.c.googlers.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: MVhOCeDHmAiojTwDfPcNUDpffNC0aP4h9F72GUdgJmc_1796299135
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33Nyw6CMBCF4VdpZm0NHQwCK9/DEILtDNRL27SIG
+ sK7G3Dv8iR/vjNDomgpQS1miDTZZL2DWuBOgB4615O0BmoBmGGhFJZS+1cb2D260IbeM0s0XFS
+ 6VGwyDTsBIRLb90aem99Oz8uV9Lg6azHYNPr42T4ntXZ/+EnJTHYmP+Y5VhXj4XSj6Oi+97GHZ
+ lmWL5MY1YTDAAAA
+X-Change-ID: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>, 
+ Stephen Smalley <stephen.smalley.work@gmail.com>, 
+ Paul Moore <paul@paul-moore.com>
+Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+ linux-mm@kvack.org, selinux@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2548; i=david@kernel.org;
+ h=from:subject:message-id; bh=bWvceL/4/HtrwUrIBUZ4+CLySuGksXaySzNT/ryAMHM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFE6ct3WbFs7jVbGLYwg+9kbLLlJ5bG8yeyS33dc40F
+ 7VtPTZzOkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZhIryUjQ5utmNn2O/+k1a+f
+ ObUnwKvzr1HBh0NsGcHGjzsOnxM+/5vhv4fuxEuWU95nLHFKD/wRf5LxyO0mvoZJS5gfMFUoyu5
+ 05QAA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-On 12/03, Masami Hiramatsu (Google) wrote:
->
-> @@ -1194,6 +1197,19 @@ static int remove_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
->  {
->  	struct mm_struct *mm = vma->vm_mm;
->  
-> +	/* No breakpoint was ever installed if prepare_uprobe() never succeeded */
-> +	if (!test_bit(UPROBE_COPY_INSN, &uprobe->flags))
-> +		return 0;
-> +
-> +	/*
-> +	 * Pairs with the smp_wmb() in prepare_uprobe().
-> +	 *
-> +	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
-> +	 * we must also see the stores to &uprobe->arch before
-> +	 * set_orig_insn() reads them.
-> +	 */
-> +	smp_rmb();
+remap_pfn_range() stores the first PFN of CoW mappings in vm_pgoff, which
+is exposed to user space as the file offset, for example through
+/proc/pid/maps. Ever since commit 8be71e1ba093 ("selinux: mark status and
+policy inodes as immutable, drop status mmap write checks"), this exposes
+the PFN of the selinux status page to any process. Let's store it in the
+anon page offset instead.
 
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+In patch #1, we teach uprobes to skip any mappings not managed by core
+mm. So far, uprobes only skipped CoW PFNMAP mappings by accident,
+because the lookup by file offset did not find them. This also fixes
+existing issues with VM_MIXEDMAP mappings, such as cramfs XIP files.
 
-But again, it can use test_bit_acquire() unless I am confused.
+In patch #2, we then stop storing the PFN of CoW PFNMAP mappings in
+vm_pgoff and instead store it in the anon page offset that Lorenzo
+introduced recently. In contrast to vm_pgoff, the anon page offset is
+never exposed to user space.
 
-And perhaps it would be better to change uprobe_unregister_nosync()
-to check UPROBE_COPY_INSN once?
+As a side effect, such mappings are now found in the i_mmap tree by
+their file offset, and cramfs direct mappings no longer report the
+physical address in /proc/pid/maps.
 
-In any case UPROBE_COPY_INSN must die ;) see the TODO comment in
-prepare_uprobe().
+I ran targeted tests (PFN leak, CoW behavior, fork, mremap) on x86-64 and
+32bit arm (without LPAE -> no pte_special() support) and selftests on
+x86-64.
 
-Oleg.
+I'll route this through my tree, likely after the next merge window.
+
+---
+Changes in v2:
+- Collected tag (thanks!).
+- "mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset"
+  - Use vma_is_mm_managed() instead of vma_can_merge() in copy_vma().
+  - Add vma_set_cow_pfnmap_pfn() and vma_cow_pfnmap_pfn().
+  - Drop "unmergeable VMAs" comment from the vma_start_anon_pgoff() doc.
+  - Adjust comments and the patch description.
+- Link to v1: https://patch.msgid.link/20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org
+
+---
+David Hildenbrand (Arm) (2):
+      uprobes: skip mappings not managed by core mm
+      mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+
+ fs/cramfs/inode.c               |  7 +---
+ include/linux/mm.h              |  9 +++--
+ kernel/events/uprobes.c         | 30 ++++++++++-----
+ mm/memory.c                     | 81 +++++++++++++++++++++++++----------------
+ mm/vma.c                        |  6 +--
+ mm/vma.h                        |  3 +-
+ tools/testing/vma/include/dup.h |  3 +-
+ 7 files changed, 83 insertions(+), 56 deletions(-)
+---
+base-commit: c5941b1abeffba401f7f9cbc8c4f0c5da75dcba5
+change-id: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
 
