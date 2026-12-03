@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262700;
-	b=ejTpzcCzuQ2p2l5p0RwYpMo94E6JS9WCz5izfI+LSbU4vzPigckax29GwVLEbFHS3vaN
-	 lOeCT8wwZngGPodN8B2IgQE3EFkG7wEJfp3nvM0WyI5V/vJeEp6EsklecoMqpCU5mTq9f
-	 dIGCh4vXMC00E3Dz5C/ZchICyt1oqrTJJSXTUI1xmo2eCkMek0nbUlytZKByHrqhNXVQf
-	 XEvt4DtV9CZoSqcp7INY8lzv36wTBWxlzH5ngiVPMUKqwW/EeB8D9dY2fdKZKuCP9zONQ
-	 Lw9CGD4QLz6rDSDp+YhXKqctYL6dhrXDwpW09JmCJrgAoeTv3soOWZEQIcp/R1gS46Q==
+	t=1796262794;
+	b=y3uf/of2BsgfVV9nyGT0NBPKOvlh/+PJSEqYYerPItUmTR7m2ZIFi/WIuqYDqdXLZjWU
+	 Lie5Kcxd8SfpQ/+UX6u2Jyd2O1r+8DiBl1Lfu3UA6ESKdlcMwvjifMYnvK2u6YzG94/L5
+	 KYEGairxz307S05uvyRjf6LzU3zCRy2bdjPtLCwrd6nPb6/TB1EH1r8W5JfMoN+YEGwMt
+	 RIc89pzCNjiReWQfSMo6FRWye4zUQ/ybgcP8fsPBtDiJgnrbZYRvT5c9++C955dC8r7Ik
+	 piSPBHRDHwUWBB6slo6eXhuoqOKeproPUbo7HHjnjL7Vd7HQyoYEWrsmktOG6xynDIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262794;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
 	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=+nP12sS0Ts4PQtwceTs4z6fiBHnqVWW1JKiEjh8cAKA=;
-	b=YSuyL95qiaQF6IbeTU7mBjnKjtOc1reOzN4gfPknjPuq8YbMNpsPNmv2zIPfkKaZeG5j
-	 5FWkGpVWlwparHPw+eQK85zaCwW+2TGw6F64PV3MfGSvHUN/aocurRRNxXUkXRKpE12ch
-	 I4/IshF4yMtI45W1mTZqH7vEqmGULEo3/y/BwJt/enPn4jB3P64Vxftj3daK4vhA6OGf2
-	 EUeUte7BIzH0cW0Wta+DrNwaEvZDqFAb7xcBBa6awg+mVbMOvyRr8gZ8z/LqVW/i1Jr9k
-	 jFNIZLkHIZztZaFzXzryyAieYqRlb4lxT2ANwM/vWSUurNKbyS979OD3YCJqidgfZWA==
+	bh=ehiKQn+utCGTEKpxPzC+XPn7N2leZQtpBXztSzNs5l4=;
+	b=xTP6sN1CNdeTtTsZzvg6gm3TJedls0QDu/6+xhm2CBsGfJ42OnF2L1YexSQF5FdPr6Du
+	 uEAtRtvo6Jct9w7RzjV1T/QBUrsa65zBsD/SaE1dlJy326FDRPXP0oNcd3guq5DFPa1i3
+	 S/QnpkIAWTMQk6LvopOymU4ur3wH7BUd6hKF/4ZK2jDXCL74q82A7++SVyErueSdOgNSf
+	 ceaXdhUmVKYlsQMkchZqqDdsMsMqRq4vh3El472NAjh5meN+Y8L1qwhYdFM0+opiB/zkk
+	 D96M+kv8H0mAib4giIWojSVbpz4HwERVIMq1MBtVUkOiyY84NSBu6bdT7TYj78729Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmFlC5W1;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmlQY4aE;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667E8606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667E8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46C0606A683
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D46C0606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmFlC5W1
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f045b921caso79513925ad.3
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:51:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmlQY4aE
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f02ee04378so106873805ad.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:53:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796262700; x=1796867500; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796262793; x=1796867593; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+nP12sS0Ts4PQtwceTs4z6fiBHnqVWW1JKiEjh8cAKA=;
-        b=HmFlC5W1hAQ0qYKuQCS/76DjLDIXR1e7SX1kpur3M63/sK+EnFSyyNP/4FErJQkd40
-         aIp8/J8wLPIVY9NhU88F0BdMqAGfCKVXnmxTpiY+4KAAp2H7KCiUA9+hIiiTUiptT4xo
-         e7gr4mds97n78CkqwEw4m2SjYGIc+GkJ22z/mhO2B6wG+CDXtlGbyrJB/Djj+UHaUWKF
-         4m9xoWWfqjwaUeEyA7GHXx+jrI/pJgCxqm/wIKkdfTpJSzFWdJMjPS/gxH6k37Dmavsa
-         WHRYxUe0f0a880w9+XF84NK45oM+bp0IOb1y1qg1HhNoFO7ZXLPwYogUAKbidWe6D5C3
-         jRnA==
+        bh=ehiKQn+utCGTEKpxPzC+XPn7N2leZQtpBXztSzNs5l4=;
+        b=vmlQY4aEREssYHDiWwOsJrlMzEC2YJKZ0uGKLBTvRQwpso0FSSDLbw1wj2K3lN5YM9
+         UIUyK+PvuC3wvBfhO7NC8VoB33XtVqHwcW79+hlEK9zI/Uowws68sC+RduQLxebj6g9J
+         zJ+GiGJ97Laa5b/H5B5llVczdfueXiPf0qXFCc9bQmHEkmUsyMo5ZSvwQmh9Z49j2j0v
+         iDycVhEdbHNZ9lJ+27h38bDmmR+GN4pnc9/fcDlPPOqthGhbxaY49/PDNJDPG+ou7+Bg
+         Wpv3/3Pkyl8Un8IQtBjpaTpmRqxrJLPBSsUUtCR7H5RY+PI5q43tky6DNTXXQQ+Bn8kR
+         bLiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796262700; x=1796867500;
+        d=1e100.net; s=20260707; t=1796262793; x=1796867593;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+nP12sS0Ts4PQtwceTs4z6fiBHnqVWW1JKiEjh8cAKA=;
-        b=rJE7PEz9jlBr+UEN+jYh7yoWiBh62NJBJXN93GKdMrU2QHlQ9hLD9FuzjC4cO7GI6m
-         bIxv/jEZzSwWb467RjREtkqtg2ZuJYz9QM2w24A8C8POYK9IbVN+b7HMJ1z7NEuOQzvh
-         CiZSJzUG+iP8HNWJYgE4wRrzRt3GIlx20CRwWgbwe/DSgNmm38CRAnABEIln9M9sA3oJ
-         qD8eWjg/+ACmXYpvBINqjTPOMwGi5Sx+3Z8Gp1uM6FTxebnyrOs+Mikj2pP55jTa5LcA
-         huCEKn+IO1icj+EvQXRLRCpbEZtZ8B/kT3k4ThUuC6UUKKlOYeFd0Kd67yNgoTQxc2iA
-         xDqw==
-X-Forwarded-Encrypted: i=1; AL+hErGHAlCTWeJsp3s5KbN4vbUXORgfFSTfQ2E7r3cNJZW2250r7vxPu3U3TmZ3JrPMkvHRsWDQcURyYsONuWT1rsjL7kE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+jc3A3FPhx7YPufWk2z3xIczSGB4YOMqj1BLBTvlKDiDLntMp1
-	OQ58ok2Gv3rTXN17x2LYO5Ov2E4ajtvE7JMht+zE+h1JzheqBIzv1sw5
-X-Gm-Gg: AZFdTZc8jH/nDCYkMW7O8mM7+oV96XxcJealvP9rlGg4QQkMsqZo/6DjjYhR0KuAvr3
-	zgVjDn/zhYoJF4BgfTKvU+464q6AY2s3Kd6IoFJ4s4sKHUS852CSHWks0NZvQAbIFdJK0by1cWY
-	dD15etPl1D5DZHGHh/qArYYVaJaavhCD73ZFCbRlI3kqkKSJPq01fY8CngfnJTOJSi83N/pofWJ
-	SsafRFo8RhGzaVU2xh6MHitgHWDoiPYuoGjZMY5SYCif7LlHAME33cTuMa1aWAxKhbOpGSruOvD
-	VtPmqacVUzUupi9v2vZY1li5k2q3zIVoC11/RGHvAVjkzD3TUq+ZTT0cYmo0vLMQ6UE0j8MdrCG
-	QSNLY7qaOk9Lykrpb3xS+X5j3FiPzs/3G1QgHwdLk1ZVuDmj/4rgc2fjow1rAKOE5OJF4beKQW7
-	KppfNa/3a+t7OE48oIfkhgGSTO6aAiGy3SdsEs836kZNfkYvTlVJ7IMwQ+/ZGXqm4gmtLQ8h1A9
-	pelHlIiaGXLeEoy+ZIACwzxlxM3rxLlykgA4fhgLzaTnPffixi/UeirVov4vOMfx/m7YaAInrXO
-	/K6b6O47OwBglLgdlwooEBeQZBmDCstMbDbX8WQ+KJjsHEKKCz6morgrOeGmKVMLtpJ3kYw8czP
-	qmSWu7BIK0PvuayI/r2Y9nHQVVvirm4OHJN4=
-X-Received: by 2002:a17:90b:1a90:b0:3b0:e388:d9da with SMTP id 98e67ed59e1d1-3b41c92ce29mr40434175a91.29.1796262699370;
-        Wed, 02 Dec 2026 17:51:39 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d2cec5sm1634574a91.4.2026.12.02.17.51.38
+        bh=ehiKQn+utCGTEKpxPzC+XPn7N2leZQtpBXztSzNs5l4=;
+        b=LkfhuFhBQ8j+KYGa++JyIc6aBNdes5SBkWjzJDVa/motFyZNYTjs46mfRKYeDqioIt
+         HJs1Hzdc32Z8Kt93nEh5sY2dRF7Gijx6q905KzZvRH/gAPZ4laA5dlTB1U/YQ3dq6qnb
+         q+GiXM9gLLJFrrRn+MSpwxV02GULlmcSsSuC3YBAZEsbCbfZ0K+7Ms602zTtJ/28v/OH
+         oJeW5MIbH3BOqRpWbGh9ajKBkpRrcxWxmQ4vKL/RMNLQJtqO+hw/vTnDuDzBPIWcvB7f
+         G9YjCJaMjpHUIJEXOwXPz+i/PbRgQY7y79A66dEzI+MFkYMPb1aVmfeBgfJrow0aH9og
+         DW1g==
+X-Forwarded-Encrypted: i=1; AL+hErFeHuY7wNVjFkDIzMVWuqF4pHY5e8o+qBGKavh7m1Oodo8gXsZMFkdBlYlXF7rd4rZoz2Isd+g2a0HHkX2xcc4fyzk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9tob59I9RC/HI1XgZweh48OAKhTJ5HweJgtwFMsL3tjdGelz2S
+	RvIcOlB3MknuIodJQZOEhc0eJAyvgY3Nalg6A0gB2oT7Xei80Quh272H
+X-Gm-Gg: AZFdTZfHD/Z/z/EGTMPcBhPIR3WIuW3a6JdzgnMBXR++a0Wm7QK+8R69azX9Yfx0AAk
+	fwP/Oz0zzJ30hfNWrj5ReDWYPf1GvCsKn5bJwwveKaALkRq+ZSln54OdIowtJkeOaWUjB/IRF6y
+	E8FXCG6PZi+xKf7kEeuWGol/Y9pCoqI94qLN6zJHXO565lZbeZx5HVh/Up/GU5O4nnppsg96HyI
+	GhR1tUcjywfVIFz3Ctc7wKHFJCGYpo1vjQIXF480Nd6BCJKVTOxc7780ukE39e/8IKJkDYqtjP+
+	Fbo6uxyMwVgBGF+w6/wzZiHyeetsgaVGXFgjF8qypFwjZaoqbceiOEluq8HDUSkY/KIjnu3+i8K
+	rQ+CzMLS7U0V2kK8fcVP0wp8UwjhkOWU7tLUACxtu9byJk9zH/fGY0ZTM7wgd9yia3E0lBARQ0z
+	XNnOPLU0kqrdcXbf3ID2JzR6SM+W3fmp4hEDK2gPJ6thA6d4gwpjSUz3tCAnt92P1Bu9oRX+rgQ
+	202KVCkrwfxL/rSF9jLbC7ETs45UKpht+mFT3dvGNGPyC9n1Oh3PGT6URqVBa1n4VGbiXMfpOr1
+	xOsD3LWc3JAe5W1rmutjnkJZlEbsFeeHdGojgROeS4JTCVEplOgEQH9xhBbJ6/C98XjXKQv5J/H
+	YWdFv+n7XHOVveTffbwODNplKSCqlp0EY7A==
+X-Received: by 2002:a17:90b:5348:b0:3b3:b453:2453 with SMTP id 98e67ed59e1d1-3b41c94ce8dmr46952360a91.37.1796262792785;
+        Wed, 02 Dec 2026 17:53:12 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b82e624sm29617817a91.4.2026.12.02.17.53.12
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 17:51:39 -0800 (PST)
+        Wed, 02 Dec 2026 17:53:12 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 01:51:38 +0000
-Message-Id: <DNAPZFULRRWT.3G4DOY5KK9616@gmail.com>
+Date: Thu, 03 Dec 2026 01:53:11 +0000
+Message-Id: <DNAQ0MPM7SRU.V7FHAKJTZJT0@gmail.com>
 Cc: <bpf@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
  <linux-kernel@vger.kernel.org>, <x86@kernel.org>, "Song Liu"
  <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Quentin
  Monnet" <qmo@kernel.org>, "Alan Maguire" <almagui@kernel.org>
-Subject: Re: [PATCH RFC bpf-next 07/31] bpf: Add support to attach inlined
- functions with kprobe multi link
+Subject: Re: [PATCH RFC bpf-next 15/31] bpf: Add get_func_arg[_cnt] support
+ for kprobe multi functions
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
 To: "Jiri Olsa" <jolsa@kernel.org>, "Daniel Borkmann"
  <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Masami
  Hiramatsu" <mhiramat@kernel.org>
-In-Reply-To: <20261202123035.10335-8-jolsa@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org> <20261202123035.10335-8-jolsa@kernel.org>
+In-Reply-To: <20261202123035.10335-16-jolsa@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org> <20261202123035.10335-16-jolsa@kernel.org>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -107,16 +107,26 @@ Precedence: list
 MIME-Version: 1.0
 
 On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
-> +	if (!kallsyms_lookup_size_offset(addr, &size, &offset))
-> +		return false;
-> +	addr -= offset;
-> +	return ftrace_location_range(addr, addr + size - 1);
+> +	cnt = kprobe_multi_entry_args_cnt(run_ctx);
+> +	if (cnt < 0)
+> +		return cnt;
+> +	if (n >= cnt)
+> +		return -EINVAL;
+> +	*value = ftrace_regs_get_argument(run_ctx->fregs, n);
 
-gcc moves unlikely paths of foo() into foo.cold, which has no fentry call.
-An instance in foo.cold is skipped, though foo() is traceable.
-With the strict flag from patch 14 it fails the attach.
-within_notrace_func() handles this case since
-commit c7411a1a126f ("tracing/kprobe: Check whether the non-suffixed
-symbol is notrace").
-can we reuse it ?
+cnt is the number of args, but n selects a register.
+They differ when a struct takes two registers. sockptr_t has 16 bytes:
+
+  sk_setsockopt(sk,  level, optname, sockptr_t optval, optlen)
+                rdi  rsi    rdx      rcx:r8            r9
+
+  n  fentry       entry, this patch  inlined, patch 16
+  -  -----------  -----------------  -----------------
+  3  optval, rcx  optval, rcx        -EOPNOTSUPP
+  4  optval, r8   optval, r8         optlen
+  5  optlen       -EINVAL            -EINVAL
+
+optlen can't be read at the entry.
+The same prog gets a different arg for n == 4 at an inlined instance.
+Should n mean the same as in fentry?
 
