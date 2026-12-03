@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293063;
-	b=uVc7gyyDmL+YZOKDB7eI0cy4R6xsqm5gDMN85fCu4WgvRfaVcdo7uDmKIq5PxTNgaKG+
-	 xP3qu1WJJW3ZjbsVNv1F51nm5F3uUSCoRZMAfXV9wBrQ1djhv23UCPSyq4Da+6AumCF33
-	 jol8E9uui9la2ZnDc2mByKdGa5fNe1HMB04xkg6DA5JlOfW9UXexKhKbBLwfyAJuWyAem
-	 KUNuzKkxwMy4IF/cpHPtyMlsS+oTLS8OdrvOEOD+UbmPclCkdSIRALJS5W+0VcWOsKcRx
-	 zo/NLBouFHp9ixlDQv8/C+FeELJmyUHji+tLZ4zEXbTVCPxeexmlKVyYIbsUIohZQlQ==
+	t=1796293873;
+	b=sk2FC/GXnCOu+b1HLxtsQd6G0Qy02CJxFkDNtrBoXlFY9xNBMU3VHZ2f2bFa16MsdoCt
+	 IXAEg8JUEgvudE1Ko8DYfxlZ1ukO8G9+BaOXMi1wbALLD7d294kn7e6TK9cHxSYTrcbXI
+	 1OJYES39K/J3WKDwuG2EkbY1s97cdQPfRWC9nS9j9TYLQ9wNZx7pY74ovUJ6z8YQxmAnR
+	 qujNb9uojl6q/SAJS8TGgWqQnWf5Q5IFOgJUj/xjIKGkXh5pKDhR0kCp6E11IzHYUWUNG
+	 A3VIJ3XEAJcZskbhg0eohQfz0nmmaTK4MqKQEMctv3wiJFsZvCC79KSrjrdqr1xqsGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293063;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=v6WudD7ONCP8ZtJMXxnbQv0SdTxXwjCO0iE50HYIn0A=;
-	b=n/HEgxxMssuBR2ZS4N9TZlXMQoR4KSNWQf4QMfPHNV5JYhCri5aR62YyBiDA2TMHaOw3
-	 1Zqi7wF6vQLzt8tiKi1k0k48tm9g67v2THDwzeBaWC6JoFkYWoyVVj/3Ncyu4vdxOEjJh
-	 iM+zF2METQC5MgpklaD45p3AijjV92+wSy/kz7yqH3t2p0rtrgnIbDuBqKVknvwPzbteY
-	 +WJq90OE2Yj03wnYdudiyQGuE/6snrpKOUGinIFn38UlliC7T/jtuF9N4sFuiRrCxzbQD
-	 wFGSB0+nYk5tVB74r6CI4BJcN9Lq9cJhQEAXCzyvfjNwLDg98QoX8zxWeIEL7qnuwxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293873;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=W8V41Bq9cU+FHo/5Wa/m4P/sFh1d0yMCWOSN520uGAs=;
+	b=mCHKfX1x7Eh9kNOsn8+Y2KbrlbrtXig64FK2UhGmbXHmztOI7CnQgvnh4G36ehety2RM
+	 CEH6wzmj4dCOE562Kc/KEWvwvuMGk+MVvHYWufBw1FYpZHhN+KghLY36l5gzy4DQ6MO3S
+	 Jasd269C8SP/VCPEfkgC+mcBg2y9dcHfqH0BrLnJ8feFJ8RLYvfW2l3ldMF4/s6DpRRvG
+	 sAJcrWwmPqIjnc5E4oudLJ4tE3pd6q7e7hJEkBHmnkobbPc9KE+OjHlNNM4Ph7p08PaWZ
+	 S08d5srxn970fttSF8LzeA2bJjFNC+YOzc+oxgbKS0ZADxXYUKLZpkx6RQYihnXM5jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjTEFv83;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="C3nsg/jG";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0414E606A322
-	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9738D606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9738D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjTEFv83
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4CA1F00893;
-	Thu,  3 Dec 2026 10:17:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796293062;
-	bh=v6WudD7ONCP8ZtJMXxnbQv0SdTxXwjCO0iE50HYIn0A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BjTEFv83YvZo0zfpqxUdap+PTMQ+TksMj3zUJ0skHCRef9m316lO6+AejmS3SiwaZ
-	 vKwL1W1na/EZrFAHjTsj5WHS8AkS8KuVwvhpUJwe5g2OsX29YvxT0WLtAW3+4xpyoI
-	 guLnafTca9h020t81gseIkqEPbFNiz7TmE4Wqf75Rn1aItzECn+wmTIiiP1WdpWVb/
-	 o/9u+k+iCw+CI6/QArkNrmqF4Eqkq6G82TZAcbkw+gK6r0ZdoycBS9xZodF7Ipn8SO
-	 WUvX/RA0FhF7MZkHeQGJNfRqKIpUbWtFQtYfa1zRQaqID8xmbOmZbxcLNiNOpJ+Rbk
-	 OwaCPH3vTSlBw==
-Message-ID: <sashiko-outbox-247560@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] tracing: Return EOF on empty readonly instances
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <179629164246.2691692.4666270506346866296.stgit@mhiramat.c.googlers.com>
-References: <179629163198.2691692.6206990932650792224.stgit@mhiramat.c.googlers.com>
- <179629164246.2691692.4666270506346866296.stgit@mhiramat.c.googlers.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:17:42 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C3nsg/jG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796293871;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=W8V41Bq9cU+FHo/5Wa/m4P/sFh1d0yMCWOSN520uGAs=;
+	b=C3nsg/jGA6hOcw5tn/FVG8jgtWm1MUosvg4Tq79L7Fo/huF9CnmxLom0S2W6RFqTwIZoXc
+	Uqs2WGKxhVXygPOS6UMPn/oPl1d4puw9IodsRo0NIxIaUWqeOqparJkNjUO8C5x8HqHRr5
+	4VJ96MtGSlah0i6PHaK40mUG7KLeBr8=
+X-MC-Rep: binary re single
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
+ [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-582-a_ei5zPLPRuMbbYRYWzT5g-1; Thu, 3 Dec 2026 10:31:09 +0000
+X-MC-Unique: a_ei5zPLPRuMbbYRYWzT5g-1
+X-Mimecast-MFC-AGG-ID: a_ei5zPLPRuMbbYRYWzT5g_1796293869
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-89fb6a45c48so11193432b3a.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:31:09 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796293868; x=1796898668;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W8V41Bq9cU+FHo/5Wa/m4P/sFh1d0yMCWOSN520uGAs=;
+        b=GGoHLiL6sbUFB4xV0HePBLiEXY2bUl7RBCWU3MOGfUZmkPuDer1KdzqrQSj5WCOiie
+         meW3GhJRVwhqr2UR9H9QSECMKI3c+DjBTvnRvOP7fOoVjug9Hz8CBp/tmInvP4gtG8MU
+         sWtp5ot2Yl/hr537djpxz7FhJ3dcox0o1pC3hNBbPNaKKHsJTFeXdERT05JYgOIK4hXM
+         uR/YWEnEP+A057/qiHiOVGNvNSxcds7JaB70RLmiHnwGdvvUg87GireFNMk7MejmClr2
+         WDh+kuks7OrGfZr5p2FlqonV+MY+6ZpTa2CSM64nj7ScFsatwJvW4i9awF8h0GZujgI+
+         /aYQ==
+X-Gm-Message-State: APuU4Z8RuH852788MdcKuGSak95PJbnb7c5nykHWM2SGGWh9gxzGiqqt
+	NUNty1ZGiCBVaFlC+qE+74zrSE+nO4R5b1UJ0wXCcOxPkicB5lXXCHenHhGZp/0PlQvCiES4C32
+	J7rmzkwJWhUmYm6vL0yoKapogpwwfg7fsAYVoRO9HKctU7QYzwFt+4BGMLgbUK67bsyELTARxIt
+	RWctJBXg6cFNQJnnjiWrIF0XRRxUJne57JJoJHbm8/CVOQDHIDQz7CuVLX
+X-Gm-Gg: AZFdTZfpD83qvX/4Lq59RcERc1cIB7L21DsEkw1yXGrLLrc5ryc3rnJBB1svmX+8bS0
+	Z2ARk/s6oKLNIQSn2EmyQDxDiaMVrqm8OI5aAi8yE/HtHCetVWdEaBNs7TK6OE6hc3USw70+Ul9
+	gEEkqXas8HqayLQWFrge/PRH0G7D7Dm7B/iV7Ms3RAymp5tiqU2QiMA+vK
+X-Received: by 2002:a05:6a00:2d8e:b0:8b5:c1f1:e94b with SMTP id d2e1a72fcca58-8c87d221e08mr45738545b3a.49.1796293868417;
+        Thu, 03 Dec 2026 02:31:08 -0800 (PST)
+X-Received: by 2002:a05:6a00:2d8e:b0:8b5:c1f1:e94b with SMTP id
+ d2e1a72fcca58-8c87d221e08mr45738517b3a.49.1796293867867; Thu, 03 Dec 2026
+ 02:31:07 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,68 +88,91 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <cover.1795262546.git.chaosheng.qu.linux@gmail.com> <b52251473d0f5f87e7041d2d2de7a7db8319cff2.1795262546.git.chaosheng.qu.linux@gmail.com>
+In-Reply-To: <b52251473d0f5f87e7041d2d2de7a7db8319cff2.1795262546.git.chaosheng.qu.linux@gmail.com>
+From: Tomas Glozar <tglozar@redhat.com>
+Date: Thu, 3 Dec 2026 11:30:56 +0100
+X-Gm-Features: Aa3M54rbqMc-Hkl4pKVdPLU6ijiXp3v0cPYNI16EsU1P_oU3RvC6tVbTQhzaG6Y
+Message-ID: <CAP4=nvTHmH9tiDa2eN+WED0jgTzCACe0GjGzxpgtfN4N_+SZ5A@mail.gmail.com>
+Subject: Re: [PATCH v4 2/2] rtla/tests: cover cleanup on abnormal exits
+To: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
+	linux-kernel@vger.kernel.org
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: rJfhBiY6Zv__-qzWXl00bI8yNsLgI5EnSIZpmHkJy5U_1796293869
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] tracing: readonly splice EOF skips
-  update_last_data_if_empty()
---
+On Sat, Nov 21, 2026 at 1:04=E2=80=AFPM Chaosheng Qu
+<chaosheng.qu.linux@gmail.com> wrote:
+>
+> rtla creates a tracefs instance for each run and removes it on the way
+> out.  Nothing verifies that, and a leaked instance only shows up as a
+> confusing failure of the next run.
+>
+> Add a test for the paths users actually hit: SIGINT, SIGTERM, rtla's own
+> -d timer, a failing --on-threshold action, and several interrupted runs
+> followed by a normal one.  These need rtla running in the background
+> while the test signals it, which engine.sh's check() cannot express, so
+> cleanup.t drives a helper script and emits TAP itself.
+>
+> The instance directory is created before set_signals() runs, so the
+> helper waits until /proc/<pid>/status reports SIGTERM in SigCgt before it
+> signals; waiting for the directory alone races startup.
+>
+> The test needs root, tracefs and CONFIG_OSNOISE_TRACER, and skips when
+> tracefs is not writable.
+>
+> Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+> ---
+>  tools/tracing/rtla/tests/cleanup.t            |  70 ++++++
+>  .../rtla/tests/scripts/check-cleanup.sh       | 219 ++++++++++++++++++
+>  2 files changed, 289 insertions(+)
+>  create mode 100644 tools/tracing/rtla/tests/cleanup.t
+>  create mode 100755 tools/tracing/rtla/tests/scripts/check-cleanup.sh
+>
+> [cut]
 
-commit 6492f59da7819633891017bc6387b13b6a84a5c4
-Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+engine.sh's check() already uses the timeout command, which sends a
+signal to the child rtla process after a set time elapses.
+set_timeout() / unset_timeout() functions set the TIMEOUT variable,
+which determines the exact timeout command used by check(). An
+extended function, e.g. set_timeout_signal() taking the signal as a
+second argument, can be used to pass a different signal to timeout.
 
-tracing: Return EOF on empty readonly instances
+I suggest checking for the instance clean-up unconditionally for all
+test cases in check(), to make sure all kinds of combinations clean up
+the instances (this will not catch instances left over from before the
+tests run, as check() cleans up instances in the beginning with
+reset_osnoise()). All of the paths you mention will then be testable
+using check():
 
-This commit returns EOF instead of blocking or returning -EAGAIN on
-empty readonly trace instances in the pipe read, splice, and mmap reader
-ioctl paths, and reports them as readable in trace_poll().
+- SIGINT will use set_timeout_signal().
+- SIGTERM will use a run without -d/--duration and with a lower
+timeout (e.g. 10s, just to make sure rtla gets to starting the
+measurement).
+- for rtla's own -d timer, a general test case for the -d/--duration
+option, combined with a timeout slightly larger than the duration,
+will now also check cleanup automatically.
+- a failing --on-threshold action is covered by "... stop at failed
+action" tests.
+- Several interrupted runs followed by a normal one should already be
+covered by reset_osnoise().
 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index fa65ef8d7fbea..b431606c6375f 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
+Overall, this should cover all of your cleanup cases and more, without
+duplicating functionality that already exists in either the test code
+or the timeout command. The only downside I can see is that relying on
+the timeout might be racy, but that is unlikely in practice, and a
+small price to pay for much simpler test implementation. This should
+be doable in three steps / patches:
 
-[ ... ]
+- Test instance cleanup in check() - covers cleanup in existing test cases.
+- -d/--duration test.
+- set_timeout_signal() implementation.
+- SIGINT test using set_timeout_signal().
 
-> @@ -5369,6 +5369,10 @@ static int tracing_wait_pipe(struct file *filp)
-> =20
->  	while (trace_empty(iter)) {
-> =20
-> +		/* Readonly instances can never receive new events. */
-> +		if (trace_array_is_readonly(iter->tr))
-> +			return 0;
-> +
->  		if ((filp->f_flags & O_NONBLOCK)) {
->  			return -EAGAIN;
->  		}
+Does that sound reasonable?
 
-[ ... ]
-
-> @@ -7375,6 +7382,9 @@ ssize_t tracing_buffers_splice_read(struct file *fi=
-le, loff_t *ppos,
->  		if (woken)
->  			goto out;
-> =20
-> +		if (trace_array_is_readonly(iter->tr))
-> +			goto out;
-> +
->  		ret =3D -EAGAIN;
->  		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK))
->  			goto out;
-
-[Severity: Medium]
-Should these splice EOF paths also call update_last_data_if_empty(iter->tr)?
-
-Unlike tracing_read_pipe() and tracing_buffers_read(), neither
-tracing_splice_read_pipe() (via tracing_wait_pipe()) nor
-tracing_buffers_splice_read() calls update_last_data_if_empty(iter->tr)
-before returning 0 on an empty readonly instance.
-
-When a readonly backup instance is drained via splice() on trace_pipe or
-trace_pipe_raw, TRACE_ARRAY_FL_LAST_BOOT is never cleared and
-tr->free_on_close stays false, so closing the file descriptor does not
-schedule automatic removal and the backup ring buffer stays allocated.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179629163198.269169=
-2.6206990932650792224.stgit@mhiramat.c.googlers.com?part=3D1
+Tomas
