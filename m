@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343114;
-	b=CxgLhacfZ8oJE4XPfX73eGN2f0fWb/asGg1Wuk498sxeVe9OxvvBuGd/uki4/GCT5xRg
-	 XnmSs3T+KlfZGnsnJmMAlTfF60UnTCdCMMlf1NrHICiygMEt+Ox4RfeXZcD45RyBez0e/
-	 6n0pgJZYc9ehznHSgCGjbBk7F2w9NjcFFHkmJcoIB7Mm2mEXblJmv625FwDiZJd2Kkyuf
-	 SmeP3vBY7ZfsfTI1ymOQdOatRjsLoUalD5sFJKhoL9LEVjzv+jtnlQv/QUU31NmLPn7hC
-	 OHy78CQZUMM+Qcugw+/B953UZLEYKxavaMMWdtvI0JZqW3P/f2mFU3LnFHnX9Kx1rNQ==
+	t=1796347014;
+	b=hQrxRwCbGjgJwQV1McBA9HG7rJqSV6WT06cliGyPOu2aKVDuO++XzvDvrkUfkUJmQmW0
+	 Rhtmr7DW3IThKip0IaqWy51WQGIIE005vf+9B/zGrTzlmFTV5OeUg94V9pEr1RUfQiXP2
+	 25AePRn8vhQL9QHMOZOaOg0KS6xAro7O1PqeIwBRaD6Sr5bv2ET5BRrnmXHETccLyBww3
+	 rMWdaCQvrajmEwZtSsjeD0xqhbCzHYz2e56t20ozavliRbih5ZaMYkRMSm8Cf8jV18ebI
+	 Ny3isKJwLsH7+SRSsJfNVv2eu4HK92snWNxe4SNPjIagUM96gAWTsZ2wBWBt/iNqGVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343114;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FYLfThYI6V0EaHAenAwczHhbkjzk91UEj/Josp3nVjo=;
-	b=EFTCquXwc5pinRXoMcJmHEhnLUq4g5rulEA9OyL/aWUsK9XLPIVD/dlJetH8uCg/zvDP
-	 Yd657QHPknnoAjQTCFjdq1G9v9iDDVUIyLyNOXEgrr733kBaLEgHDuAs8WsIaiQnq9as0
-	 ccMpvP24MtqmVwQnw2gZUlUZhLh2lwL7au05bY2BLR4oqbTeb1VlbMSY6W7OhMtJeMm8X
-	 MebR8lowMo9o8zX9+YOYbnpInEbKv1R3/uj47ROfVFBFywk9d0Dv80uiRlrVBGxFhlL4I
-	 3GkqHE/V+5u0SRponj6zIEMS1WA9+vayXxzkCGgsJvN5H/b0KEnIfTri9ersj1wG7tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347014;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KrlDqEgICXJRwjovR1me23Z9ujg0NlhjwcafKoQOBLM=;
+	b=AM7dbWDgL43+Sjs8aB/GmQB57TAq4oxI6JfgwScZuuEiJTS1OeDJL6/lZidzXdaJe8Mr
+	 D15TGxxHtpeu5bW5mu3Ss87q1Mggu4DL/6Qg1wirIPSHTai/hwDED4UR5fe1JD0tBRdu4
+	 QoBfEIEJoQDU5NlDnUsS5kXpyk1AQcQ8CTHrDXoNlCYER3Z7ijd+ngGUYpN1vGwcTMg0C
+	 Zt1FytU0+WS1/8nV8v/6zQgGBxFdwgXyTPwGsRieupZZFj0oovNyHqN8ficWSQFcjgcvv
+	 8ax8cmtsUAtVnA9S9kBHy3Abbt+4mV5DOP8CF2fAXYFDmpm8IJr1nNWph1jsgbwLFuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKoiUx3f;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6FKRbus;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E4F606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1E4F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33704606A322;
+	Fri,  4 Dec 2026 01:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKoiUx3f
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b6b22be970so164544b3a.1
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:11:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796343113; x=1796947913; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FYLfThYI6V0EaHAenAwczHhbkjzk91UEj/Josp3nVjo=;
-        b=HKoiUx3fXnNbFqp4lyxCH30gvyPPMy5YvV/WGfznF3C0d1f/7XL5oSDe7ixuxx1kjA
-         I84+xQ8NzoRwpPnOk9ZZJZ2oUX4WAbe3o2LOXpZL4OuU+p2l6QoGhidd273jm+OEUbGF
-         kz8Gj+YVDc6hBYX8mLv8X65fpgOvm7MmCm+lftEXqSpIwyNVbzPljMqFDSwldR7tFsIb
-         oakXVHEuJwH5Xz0hlv/Rg0IM2U7C0GTxFBPt59rAkLMCG2uNqIPIL6taPXQg4HKQywXq
-         9YTtJQKjgTjSe0TS0+K1Mffc51Xa3o4tzRZVuFiOseZFjtkrB+tBITGE0urj5LjU5eFX
-         EO+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796343113; x=1796947913;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FYLfThYI6V0EaHAenAwczHhbkjzk91UEj/Josp3nVjo=;
-        b=fmBAniu53EpmSqpH+laNVp6vIxJPsteRi9F6l5JEI/1K5bUQNUzFm5zNRc22QWlYN5
-         KH+WJJyxvOxV4pe2rgBdukiEpR6k8xIooGnRiDp9U2Gncvd3P7dGG6jZsc2UlicNuYwj
-         5+n9S3l8KKjjOMQiLjj6JPqK/+SGXohexTomCtb/24A+PHg6lBMNGEDfvJ9KzzYyznDW
-         IAjzSnlhpgJQ4wCAhkeVh/j8eFAaCwvqrTyaFxhgOFuLIOqAOkKtnKbewhYNo0RjdlPr
-         +Xv/xWin9vNK7EC4tmZMJUQRL/f4cLkflWobgX39RCpH+b57nV9z46dLcGeZ5uCMotEE
-         xTew==
-X-Forwarded-Encrypted: i=1; AL+hErHIb84t7aL5XCJNwxBs1z+Ntknt5fo2363tPN0sHpH374b/5K5BRz+vH4vgWPdAuOffC+OizR5kfKBdupcQQAPLLAA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LTANYVJBBy01c6tlPLdIZvHAOjmB+5agaFQIa9ZhlKP0l61pZ
-	PIIZqlW0RDp7gnRe5TqBx+4q1GXEKU99VnYPYtbceSoBL/CnHdY9UGK5LNcjC2Um
-X-Gm-Gg: AZFdTZccO0ee3acmrey3yBHXzfHpMgobIE2FWi/JZrypuKGy5JQMOju4ZIk1Bp21kGm
-	Py79qzzCzs0XpZRW2KrRZ0GA84cIV4lHLkcpsfzERnU2/e1OecpVlAyeHrLMhuVCHlI+OH+QQz8
-	k5Wt3HRMetYq/0n0zVYGgmpCBMK1MXbrPiIFGy9sAvUGoMRC7SbucUioQaptIgZdZsr3UEewbcg
-	sC7WC6w3A7Rsm2rN+I578QSC5kkdcDms0yycfE/71oTocptTdN80EQz9AWc9NSpDE+ufwgrNx0S
-	0iv3QuO8g+ThOlW/H+9OxzGge6onyfONVn95/vpB5DJ7lcGxaGivhj299btmQmmN0bH1XIyJpAR
-	l6zeERh83qnjTfxFDwDk7ru1ODDuuZ5Ah74RtvtiIk9lt1hX4uqlsd79fsR8HCB8hnGOFKqa2gW
-	aLziZJGdYcGVmQMpvA/n/myCr4cVDQTYngCHlVrWvFG03xd0kLi3A8VpxaMqOhtqH8bAOeZoiGT
-	J794yrthI95VbVRgvNBqDje57Aen3xVcFlmKdGDtSc5QvCthwP9y2ahm4r/xZPuEwERBodlvCaK
-	YEeLePGoDET6RwSqfujUnK+AFlhkV9GuwRkbJgxKWM2w9EGmwE6qtkoGm9Ms0/q6BljvVg2/hzj
-	lAvYDO0hyQtNZNvZa0G8=
-X-Received: by 2002:a17:90b:1c87:b0:3b1:832b:bb3d with SMTP id 98e67ed59e1d1-3b5e06a76c1mr149144a91.57.1796343113027;
-        Thu, 03 Dec 2026 16:11:53 -0800 (PST)
-Received: from localhost ([182.216.53.174])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7962452sm1796115ad.60.2026.12.03.16.11.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:11:52 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:11:49 +0900
-From: Jaewon Jung <jaewon8868@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Make event_enable_count_probe() count atomic
-Message-ID: <arefjnvfhjyhkt4ffqk6ekjy6etcnqec4odtgmpeamxvsdgxjp@t2jnwobwfyju>
-Mail-Followup-To: Jaewon Jung <jaewon8868@gmail.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-References: <20261203025249.2117813-1-jaewon8868@gmail.com>
- <20261203045851.2243395-1-jaewon8868@gmail.com>
- <20261203083300.7c042643@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6FKRbus
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FC151F000C2;
+	Fri,  4 Dec 2026 01:16:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796347013;
+	bh=KrlDqEgICXJRwjovR1me23Z9ujg0NlhjwcafKoQOBLM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=i6FKRbuslJK1y/+WwvoHXVjJr9uUKnHQm4Oag2KfQueHFYbAsbGyu5CWVARAv3gIL
+	 9kgriT+XowXsy6A43YgQyrIE1Ktm3goDXWJ+jH4MjCnZK41I+9sMSKKsyg1Ih4up8X
+	 W0bs7TE9RnwChnLQFdXbU2BbIwdsQjX7A+IhP/SnQ/7gnMDtMRGWNKpKPlXcfg/z4v
+	 Oi9TQwf2M7WqMVcI2JEsDyZvKkmPAKKGdIqjwKTQHgk084LbWI/c2J4LBJ/YwJX1bv
+	 2mblEny4SSyfzIjxBT0uUxSuLgX5rxrndbECny5V/4lUAqldS6C14+MpXu9lCxCg87
+	 k3+OZm/rq7qyQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v21 08/11] tracing/wprobe: Add set_wprobe and clear_wprobe event triggers
+Date: Fri, 04 Dec 2026 10:16:51 +0900
+Message-ID: <undine-1796347011107406018-506afe3ef9486170@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-243489@kernel.org>
+References: <20261130020252.32126-1-mhiramat@kernel.org> <20261130020252.32126-9-mhiramat@kernel.org> <sashiko-outbox-243489@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -102,22 +58,63 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203083300.7c042643@gandalf.local.home>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 08:33:00AM -0500, Steven Rostedt wrote:
-> On Thu,  3 Dec 2026 13:58:44 +0900
-> Jaewon Jung <jaewon8868@gmail.com> wrote:
-> 
-> > Concurrent callbacks race on the plain count read and decrement.  This can
-> > lose updates or turn 0 into -1 (unlimited).  Use atomic_long_t and cmpxchg
-> > for the decrement.
-> 
-> I'm curious, do you actually use this feature. It's been something I've
-> been wanting to deprecate.
-> 
-> -- Steve
+Hi,
 
-My goal was just to fix the races KCSAN reports, not to make a case for
-keeping the feature.  I'll follow your lead on this.
+On Mon, 30 Nov 2026, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Does removing the last trigger after a set_wprobe trigger has fired leave
+> tw->bp_event armed and the wprobe event enabled?
+>
+> When set_wprobe fires, wprobe_trigger() clears
+> EVENT_FILE_FL_SOFT_DISABLED_BIT on wprobe_data->file->flags.  If the last
+> trigger is removed while the watchpoint is still set,
+> trace_event_enable_disable(wprobe_data->file, 0, 1) decrements
+> file->sm_ref to 0, but __ftrace_event_enable_disable() only unregisters
+> the event when EVENT_FILE_FL_SOFT_DISABLED is set:
+> ...
+> As a result, disable_trace_wprobe() and __unregister_trace_wprobe() are
+> skipped, leaving tw->bp_event active in CPU debug registers on the captured
+> address and leaving the wprobe event hard-enabled (so deleting the wprobe
+> or attaching new triggers fails with -EBUSY).  Setting
+> EVENT_FILE_FL_SOFT_DISABLED_BIT on wprobe_data->file->flags in the final
+> tw->trigger_ref == 0 teardown path before trace_event_enable_disable()
+> would ensure the wprobe is unregistered.
+
+Hmm indeed. Unlike enable_event triggers, wprobe occupies scarce global
+hardware debug registers. Leaving it armed after the last trigger is
+removed also breaks re-attaching a new set_wprobe trigger or deleting the
+wprobe event.
+
+To fix it, on final trigger removal (tw->trigger_ref == 0) in
+wprobe_trigger_free(), I will set EVENT_FILE_FL_SOFT_DISABLED_BIT before
+calling trace_event_enable_disable(wprobe_data->file, 0, 1) so the wprobe
+is force-disabled and its hardware debug registers are released.
+This force-disable behavior will be documented.
+
+> [Severity: Medium]
+> Can a wprobe already managed by triggers in one trace instance still be
+> enabled from another trace instance?
+>
+> wprobe_trigger_cmd_parse() checks tw->trigger_ref and
+> trace_probe_is_enabled() when attaching a trigger, but
+> enable_trace_wprobe() does not check tw->trigger_ref.  If a user attaches a
+> trigger in instance A and then enables the same wprobe in instance B,
+> enable_trace_wprobe() links instance B's trace_event_file onto tw->tp.
+> When the triggers in instance A are later removed,
+> disable_trace_wprobe() sees !trace_probe_has_single_file(tp) and skips
+> __unregister_trace_wprobe(), leaving tw->addr at the trigger-modified
+> address instead of restoring tw->orig_addr.
+
+OK, I will make enable_trace_wprobe() returns -EBUSY if 
+tw->trigger_ref > 0 in instance B. (The first trigger enters
+enable_trace_wprobe() before incrementing tw->trigger_ref, and latter
+one in the same instance only bump sm_ref without invoking
+TRACE_REG_REGISTER again.)
+
+Thank you,
+Masami
+
+
