@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375436;
-	b=gp+0RePDWDq5kVtr6Q8hn+mkk3al29RihotKwH97sDXrgm/5Ecif7exgYLEgocr8Tpmh
-	 Q6AAZL2HYHUjjUKlNCMS61GjKqryY5OjvgzMmQxSwjzWpmHk6uiqOG0BRpimUKIiVC2bj
-	 xGUC9El3Q88pZXRhc6Yft4Zt7/r7KwHzTZV43YDma7SXxbkV7cCO2sJQ/zf5DM92ftsWs
-	 z+IDMcykQA69nc0SjcKAhzNBXQ4iHdYVEeKwaQpUF5NUGdbfsH+QhopyQEBcBwNxuTQ1A
-	 eNB/PTz9GrXNVWm1alRbsJJPNsRyj3NSi8SxLiDG42o6QCAIg2prW1tH+wOhXOtbYeA==
+	t=1796378752;
+	b=nYQ3OGGXm5+MjYZ1GRfQ7U4+dPCem65ih9t9ON0zFZw8zBPKw7k2nYYHm11ujVMwLWej
+	 qrdT3eDzbKgRVO4DXrLgJigwOi8p1peG9IoxA7diw+djC2pCxUH08AKdkvN8hLl/L2lWN
+	 F8E7f7h2vs2Eu/9WS39efkjIKe9xVmaqY1muI1P9M0jWR9WqeE2DyDMLv3LgM/pCzJnhK
+	 PXeaLl3hAHCbQ4DBW9Gq1piH7gR14qAgDo0NCwc6I6us6QzJprVIJhZ+ZPkuBtZP4Kvd7
+	 sowHP2m6OBC9KPiU1l+gwkKFUh5VSJVa2pBbgmKE2eG0n874gQv3do65vsv1URagXZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375436;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fZOpEq0hVCZApD02WjQ6NBwhSTS1rEO2abRrPlG3cIE=;
-	b=lTvWnWeI9O8Fn0RzCvuNbJCifU49UajyvN51xMU4WYNTXerNMKJZvUb/6HhOWu27vyS1
-	 FGiIMMVg1HqfGgjQNPzJlsncgqqY8jkhXFNuu4tOK8adujN0h2HjMDHqQIb5D8jcigw/0
-	 ngPCiYflXnvBdCURAYCizmCpDaOVD0BZzhi51US+F74hx+tP3+B3fixvrHg8bl+2LmKJ0
-	 Iw9usUjDxbJQXmPERYuW2RidcNXD1oL2mTq385kXG322gBJcHLQs7atecaCtrWlI42jde
-	 AtGRO6leibgJII+nP5oISCCldZZ8BIItixv3XPf45s3O+88r/KZzHBvcJmzZoqR2yAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DttYcUFcUCsZqGv2VoKbpyo3b+B1BSHztbfBFhGy5Vo=;
+	b=OSRZ4Y0IwAsi2ogt9Xl5ScPSDj/yF/UsR9VYUWyxAnzA8r5swLeq/0JFpN39ZtFqG4L+
+	 GyeKLH35KTto5i/BLOlc2Xz5u3ddGp2b9nEzrIvgt1QQBcP8u3Vttd8JqATF6X0tQ/NLi
+	 1K4hJd62tqYDWmXalHGzR1hUb+Ksub8dDqckNnoquwaCdVX8YuG3ooflyqt+qdhZkEmmv
+	 OApPWld4UvuYSAziDrsdDQnoFtiJBx5q/KhBRl+9sMLCgJDqgsMDOqZwd8vaUO10tK2wK
+	 bLMLLk3KnO4sPdU2PoLUTkqV59iugPv/pybt0xnSnsjJt+auu9PetqWsf6X9wF8QMtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSD6uPJz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rINB9CRN;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B79D606A322;
-	Fri,  4 Dec 2026 09:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C29606A332
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C29606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSD6uPJz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D909B1F000CE;
-	Fri,  4 Dec 2026 09:10:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375435;
-	bh=fZOpEq0hVCZApD02WjQ6NBwhSTS1rEO2abRrPlG3cIE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VSD6uPJzXEAc5sWmn2RhzVe55dx1dCStZX+mdjkM7FlxQWfP1RhZVYKPa9KSJsTlO
-	 Xe2AXCT+SEJcU6Xqd4L60rzOFMZiX/vO8Dz98gol6/dJ6BSQD1ro3b+lmtCey8LRum
-	 i4ovhXKxSU98KRQLzwy5Iw265uoEEo7Tn0RKRNjiDgt5wH1Jf5xVAgx04BTsWpz0e7
-	 uqG0gKgHwaQ8p06NWphaXXNZKYuB82TZfys3mNpFcBsAmkrD/nybidnkG0RNPPxRrN
-	 tczCg5rg4RILa0HRy78bxvU9pBFfao+ZmyXutlkdE0571vbVKNOnkka7qwM3GKmIvo
-	 9sLL6K+VPBYRQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZPJJ-000000061yN-1VFx;
-	Fri, 04 Dec 2026 10:10:33 +0100
-Date: Fri, 4 Dec 2026 10:10:33 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Armin Wolf <W_Armin@gmx.de>, Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 01/10] driver core: Disable driver overriding by
- default
-Message-ID: <axKDieUR7UdhfNgo@hovoldconsulting.com>
-References: <cover.1795171088.git.u.kleine-koenig@baylibre.com>
- <f7b5c6319203d288a166e6f811c6ea07e12d5f4f.1795171088.git.u.kleine-koenig@baylibre.com>
- <20261120185909.GB1133597@ziepe.ca>
- <axJ9BQQnDju68qws@monoceros>
- <axKBltZ7bl4w_HID@hovoldconsulting.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rINB9CRN
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so4204405e9.0
+        for <linux-trace-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:05:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796378750; x=1796983550; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DttYcUFcUCsZqGv2VoKbpyo3b+B1BSHztbfBFhGy5Vo=;
+        b=rINB9CRNXpLkNVfW9Xbo/e3Kcsop1bkHUibGi6wQdkoDP3HCPR6df+jv+CkrIv1x1K
+         JhxRh5CT7uxLkq8rDn3tz8dROYZC89IQVuKJlXzBW5XaZ/f6gsT3wk0/lYWI3+OgD/JC
+         ussONPNzY5nsaAfJ5b1jFmFECdYmaqALFtlEDO0u37eaAS0MXrx9oUk63JdiZ2ILw0rx
+         2IDU6CHkGcgKGyIFhgemWqp2dcw6629cMkcEQx0+VsPXbSeBxxCYzpOCiOW+76iu0ScW
+         GE0NtSZnsqLE+5Ytst6AinSs+9vgejMH/E89wcb0XL2WGg89P85xtevtDB8AJlzDfCpK
+         iRaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796378750; x=1796983550;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DttYcUFcUCsZqGv2VoKbpyo3b+B1BSHztbfBFhGy5Vo=;
+        b=F2BuMUI1m7z+zcrQ7bvOXfxqE91Iy7fi7+9GEGDr2989zEtcyKHp5wjnwLVqpR6xtp
+         uKzHRxsUYEU1FcUV2lgjxWZ2dtAyzn0GWt8ViErtPay9jMGsu6iukWgN8mFd1coiVnvj
+         Fwe+8GG2CeOhPiyxQPz6BD90KdxpuSb0uDjarXr797LUnQCRfvQYr+QRcuiTy/O6Psp0
+         w3Cr7RCZu1cpTrodmX7NWpD5a4lSYYI167o09jUViNvsJ5fek/BmC23OPo6rrRo5OyCC
+         DzB69wMvneWyo2R+uJ9TXoC062C6lSMWaXxmwlAimUjItJEwFjk9lM1O+xB3wrP2cNGz
+         EkfQ==
+X-Forwarded-Encrypted: i=1; AL+hErHz0vnZ/you0TBpjcsS6Io/hu6lL7KIaGm7gqq5yydr3EcuzoxXszL/jm5eBLBFRJf9lFjoq0Gxu4pWYuWKlkUkm+k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NzmMtFR4UgFE+RPNUbNfGhtr+DIhVHj/1CcSTPMn30POYfSda
+	zHw2AF6P2qMCFXHK5v5VKjz3tmUGPfwl4xkCpFcywLVg9l3c5aR/6CE2
+X-Gm-Gg: AZFdTZfoekLLxEsdQCcuscta2l2rGlxzi/zUI3NSjNUFsXj6oXMieczlEhuRU86a0rm
+	y+8PWX0DDxh7hdE9Xoi4c4iAAGZN4Ww/ap2mwnYAMTvd+y0nL91sB+nBYkevtZQY4EUtVhY/x1n
+	iZKBFNnQ2N1+REiBwo4wFP+uN0TdKiRMOrtMx4+cYgQzv5RFyODALofRDb+lrUPsB5KxnrVGekU
+	MWXz1M1nPr2545A+ZipKy1dW0AE9x9i5FScfU8RTssoriX+YsFOmmLwGf9ffNoWmK0uptoqWUsa
+	+l3ljCj7HRTjK+xzmVbNpBLR8+IB1PHdnG/w8iTTDCIgW6q2JSY8g+iqbXegMKen0GGnSK8Qp5W
+	XVDbdI5pSxVqjw4/v6V1SYw8Tj3QTjgbR4FIaPzLXlXJ00hF4CtfvcXxwmLQH29p5MuybpQJtBR
+	jVJb9SBaccfqXPxY1ZI94SgoxV5FsSdxOrs9wLqftxYq3P2F3yxHXZCRQjLN3SJNw9DJeF76xg2
+	svf0ZxFRiHKXVcaF+D4WiQ/suI6j5BcxkuCURGRJDDIs+2wouzTag7haM4j/g==
+X-Received: by 2002:a05:600c:8b64:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bbeb89563bmr25599105e9.16.1796378750321;
+        Fri, 04 Dec 2026 02:05:50 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f3635csm4325016f8f.26.2026.12.04.02.05.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:05:49 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Fri, 4 Dec 2026 11:05:47 +0100
+To: Chris Mason <mason@kernel.org>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, song@kernel.org, eddyz87@gmail.com,
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev, rostedt@goodmis.org,
+	mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+	mjambigi@linux.ibm.com, petr.pavlu@suse.com,
+	linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf 2/2] bpf: Reject kprobe_multi links on coming modules
+Message-ID: <axKQe6swZjR5d65A@krava>
+References: <20261203202617.31741-1-mason@kernel.org>
+ <20261203202617.31741-3-mason@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -73,64 +103,65 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="reKRXBi5LqOqvQxM"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axKBltZ7bl4w_HID@hovoldconsulting.com>
+In-Reply-To: <20261203202617.31741-3-mason@kernel.org>
+
+On Thu, Dec 03, 2026 at 03:26:17PM -0500, Chris Mason wrote:
+> bpf_kprobe_multi_link_release() hits a use-after-free on struct module
+> if a probed module fails to load.
+> 
+> get_modules_for_addrs() pins each probed module with try_module_get(),
+> which also succeeds in MODULE_STATE_COMING. But the error paths of
+> load_module() and do_init_module() free the module without checking
+> refcnt:
+> 
+>     module load                         kprobe_multi link
+>     ===========                         =================
+>     complete_formation()
+>       mod->state = MODULE_STATE_COMING
+>                                         bpf_kprobe_multi_link_attach()
+>                                           get_modules_for_addrs()
+>                                             try_module_get()
+>     do_init_module()
+>       mod->init() fails
+>       free_module()
+>                                         bpf_kprobe_multi_link_release()
+>                                           module_put()
+>                                             /* use after free */
+> 
+> The fix used here is to pin a module only once it is live, as
+> btf_try_get_module() does.
+
+I wonder this is a problem in other places as well, like in
+trace_event_try_get_ref and possibly other places
+
+jirka
 
 
---reKRXBi5LqOqvQxM
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Fri, Dec 04, 2026 at 10:02:14AM +0100, Johan Hovold wrote:
-> On Fri, Dec 04, 2026 at 09:44:29AM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> > On Fri, Nov 20, 2026 at 02:59:09PM -0400, Jason Gunthorpe wrote:
-> > > On Fri, Nov 20, 2026 at 12:11:02PM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> > >=20
-> > > > diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Docu=
-mentation/admin-guide/kernel-parameters.txt
-> > > > index 8228c9acc530..ed505e362b1d 100644
-> > > > --- a/Documentation/admin-guide/kernel-parameters.txt
-> > > > +++ b/Documentation/admin-guide/kernel-parameters.txt
-> > > > @@ -424,6 +424,12 @@ Kernel parameters
-> > > >  			do not want to use tracing_snapshot_alloc() as it needs
-> > > >  			to be done where GFP_KERNEL allocations are allowed.
-> > > > =20
-> > > > +	allow_driver_override
-> > > > +			Allow matching drivers without
-> > > > +			.support_driver_override =3D true to devices using
-> > > > +			driver_override. This is a dangerous operation in
-> > > > +			general allowing root to oops the kernel.
-> > > > +
-> > >=20
-> > > I feel like this is more appropriate as a lockdown level than a kernel
-> > > command line?
-> >=20
-> > Not sure what a lockdown level is, but I think a kernel parameter is
-> > appropriate as a shortliving workaround for a driver that lacks the
-> > required flag to be allowed to use driver_override without a taint. So
-> > I'm keeping that mechanism.
->=20
-> But it's just a taint. Dropping panic_on_taint seems like a better
-> temporary workaround if ever needed.
-
-I see now that you are disallowing driver override as well, I
-misremembered and thought you were just suppressing the taint.
-
-Johan
-
---reKRXBi5LqOqvQxM
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iJEEABYKADkWIQQHbPq+cpGvN/peuzMLxc3C7H1lCAUCaxKDhRsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDIACgkQC8XNwux9ZQhA4QD+KTcFXHc2p0Tl2rNPDVG5
-IEJS4BVXAJ8JbAIfn2bD7QsA/RnUFNs7HYL2DgUBfMf+k27Vw6K6rxzI8btP4WhE
-7PsF
-=KwEp
------END PGP SIGNATURE-----
-
---reKRXBi5LqOqvQxM--
+> 
+> Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+>  kernel/trace/bpf_trace.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+> index 7ad178c3d04db..dbe68a0805db9 100644
+> --- a/kernel/trace/bpf_trace.c
+> +++ b/kernel/trace/bpf_trace.c
+> @@ -2780,7 +2780,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+>  				skip_add = true;
+>  				break; /* scoped_guard */
+>  			}
+> -			if (!try_module_get(mod))
+> +			/* A failed load frees the module despite references */
+> +			if (module_is_coming(mod))
+> +				err = -EBUSY;
+> +			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+>  				err = -EINVAL;
+>  		}
+>  		if (skip_add)
+> -- 
+> 2.55.0
+> 
