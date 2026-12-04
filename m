@@ -1,116 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388287;
-	b=MPQtjTKXyifi4BSZxauNvIYDPwckXqh0HmctNjqS1HXzcUtQ1WeKmcwB//8jGAj/rVn5
-	 Pczkc6pXVyEKc/Bjgzck5wPUoHyNP+87jVWOt1EzJ+m+YlLVJKSulHW1zPxTIihWv0/sx
-	 FDbqyXim7A6IpuylKGzMd2m6nzH6zCzT/ALB8/ACZSZoKingFjCsSvceedpxjnJWjvR+q
-	 JkcNhMZkr9qgX9UsbJ7jx1sMYIJK6E13hNkqJ9g4IZkW6hayzz+X9ABDJJxiFiDpN0LJB
-	 BsYt+EgYtwiLaF/gRCJaKI2vn04EMoT9oTgJsdAeC5JFR85baFfL4Wd9Bh6U0jBc//w==
+	t=1796389517;
+	b=BC6SoF9pEunxn4gbkNgl1tq5u+j/FUd6iMw5dQ9X+flEgw2t1n6KL2ZxZlgTR6J+7Wbb
+	 fUa5Gfjr2uTV9WOhtL00lpPTCBc0xdAFMq1JQ9+NtNHXsDFV7kKc03DeAZFRjsjqUMdXI
+	 awNxVhPWSTKlBLPXD34Mipf6H5OjeH6ADeQNGg/nfBmvObRHJLLCxa2XsNIwwx/SJao6s
+	 YirdlFqqg2cZLxwPY10Er4LQoFjGgq0jQ+NEgG9aOAI75Zg0E+YzRDNPGfiNTvXFIL1np
+	 iYMmuTUevex/vxXDqA004NCIB8u0EMcpUoP4rwkiuaj50c0q3OqK46kZ41OuyNvPc6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388287;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2VnKzAq9iqEE+dDdc4Ibpx5PkgfzVgOFeBH0LygA/j8=;
-	b=mT+oKydypic0ThVtFMJjWsSQAJkgyxaBsJEqeq1aDRpOJQDCx7fD8LltArOB2tEs5RJZ
-	 deq3jC2sUzPaRl0ch+os4l7CES6cDF1uFLbt2MfGbSznMhCpCTZw6slaOJjn7rqUgzO8w
-	 d32rsGEfQgTbyqAJmivIwOhqpHhV+geIr5vxHHa+m6waKyN4Lqo2NpIWXur9dXjQFX7PN
-	 usRh6s3U+nieNQl+qyUurJVBBHr5ZIHOjNtH25nnptAetXkPdsCTEErtDKriP6GjrMP4a
-	 w6q5rsBtLRj5io/PewHmtO9Raf6BGKa4S7z4aHEYlw4L7sNHzcbeyJqN1SzdzCM5K7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389517;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QR4d+RvYH4fJ7PZiuQRNOmkJxF1PCf/7WxNzC4jX0i4=;
+	b=HCycq3D0Azb5wVDkh+Fwityk4Auq9Xiq0NQg0gF40rbim67yzgcHpQwxQrtUNFoREcPU
+	 ZfFGOmg37POqDQwgSvw3VS+I2qQGI611vEICdIbRXRMfnfBrmD39Vcx55qXWZnjgyya6/
+	 s7N1KDF0A3jwy/ESazMGFlJRQ0U/kw96ssCizy+lEvDH7WoVH+PVmgPfwdq5/3q5KmwS3
+	 44DHcPsYfePP+M+1Kvqd48xoCZZxfr3lVheaOQc78HQBkvBXgxzZojZMhGHVqsB5uEjgP
+	 mXGxN7J+Ezkn/h3i5kOzwBDbnND+A/CqmZouF88WN6zj0H0L7rThsc4xu2gPUX5JMvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IkZHb3j7;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kp6gzVG8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 438EE606A330
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 438EE606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8342606A322;
+	Fri,  4 Dec 2026 13:05:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IkZHb3j7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796388286;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=2VnKzAq9iqEE+dDdc4Ibpx5PkgfzVgOFeBH0LygA/j8=;
-	b=IkZHb3j7BWt6fiUNgIMXritGL8gLg+vveW5J2/8kP7x/XFOPOS2F4xW2ZwGsv4xmnjre+R
-	0iF89k83i4+VkPEdh73ufAYT6UXxpxTVq9co85ymrcQsx7GQRlqvxWAzUiozpJ+XtxJOkj
-	9nwD4uPA3zsyF49wIIAsU91n/atC3D8=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-272-c2s-3_ACMPWEc6bZ52NAXw-1; Fri, 4 Dec 2026 12:44:44 +0000
-X-MC-Unique: c2s-3_ACMPWEc6bZ52NAXw-1
-X-Mimecast-MFC-AGG-ID: c2s-3_ACMPWEc6bZ52NAXw_1796388284
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb68d624baso7745535e9.2
-        for <linux-trace-kernel@vger.kernel.org>; Fri, 04 Dec 2026 04:44:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796388283; x=1796993083;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2VnKzAq9iqEE+dDdc4Ibpx5PkgfzVgOFeBH0LygA/j8=;
-        b=dIn7l6jePtfraSn236lBJ5DYtlMZ5eqje28RkP9Ag5mYr5I0gPTzuD5zFdno6M0CBn
-         nzgUeLN5nFZjaWAkWtKEmtEOnt/FRlnm7JjaTJi3jdpswDxORvU9AU64gzUSkf2O0Wwz
-         yY4pCR44/mPAXMGKa8TrmgfulYv/Wgc/IC9tsQ73Ndbs9HU3hLhocve7KzOFAUXCU85x
-         YbPc23tUVLzL0bN1f15DKPSL8GwKHqM9sX5c6qEguN7KejmzNvPH+hreMeugwuFDbc4v
-         tDpISyzG0i+WXbyCHtu+iRih2tJYpB/bhYRB8Q25d6Ujql6NZDbGfe4xF854Zu0f7rVY
-         SxNg==
-X-Forwarded-Encrypted: i=1; AL+hErHI3WUZVbYrrTzLJFtXwea93tJ8Giuc413L8+bjvPPlfrc+QWTyzqC+RBlIFwkB88qjk7hir/pCq+TnytAQSqRGdoc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9W0G/R1117vyPAE/kVvRZ/3wdpSYn+pRog401uAXhTUhx9yzjd
-	9C4yD5LZJrkuIkTuGsUsVgN1ylOs26dExoyrjwO/Ws1Nr70bWUxqdw0IoHIbYkHkARxUcJVNfS2
-	LeIYB5zPICmHlgUku50F1hSdR427pyFUr8AbWt/k44+SXw2G4CBYKId72TtO0o1224N7fZyF/SA
-	==
-X-Gm-Gg: AZFdTZcQUnmz2nWYVJFqoSvOGWhhaPkvzeQ/Ri+R2Fhd3S+3K1gr+MYI1UL4G1ju9Fx
-	0Gfm2MpfS+vfvimpHSKmHce/PgY2TrwkehIZ9rUay7PX/oARfMpfnoWCpCUuIDEhggDGfVGW2S/
-	ec91Uw1ZuNxHOyBpJnhC+Hvtq76/wk084XvsznnuT2vAlpkqeC+gI0er0XilZfypTl3jyoXEezs
-	kjfl9b4hYsRd62J6JOZip0ffblQ6hUTK9kUZh8Xiikdg5afYJwwcH+CdP5nTdlYsbijSAhoEI1U
-	gmUkVwRxlM/dTCtDEXD0WVVnNnyP3Z/9andnag/DBYeM+1X/8xdQFv3dnVjJRCESnsxAzaJz0wQ
-	Icch5jUGkNWgcEbHA6WzNeAOiFv+XnnfjqYufSKrA82aob6bePVX9PsQRqPc2uCRoQpJXtv8oLc
-	MeyA==
-X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr37932945e9.20.1796388283610;
-        Fri, 04 Dec 2026 04:44:43 -0800 (PST)
-X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr37932485e9.20.1796388283297;
-        Fri, 04 Dec 2026 04:44:43 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792dasm153193945e9.5.2026.12.04.04.44.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:44:42 -0800 (PST)
-Message-ID: <cfcf0a32a1ad578e8ad090e94eed13f839a35acc.camel@redhat.com>
-Subject: Re: [PATCH] rv: Adapt handle racing preemptions in nrp
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
- Jonathan Corbet	 <corbet@lwn.net>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, K Prateek
- Nayak	 <kprateek.nayak@amd.com>, Nam Cao <namcao@linutronix.de>
-Date: Fri, 04 Dec 2026 13:44:41 +0100
-In-Reply-To: <axKV6PhOz7eUZ4z9@gpd4>
-References: <20261204080908.129943-1-gmonaco@redhat.com>
-	 <axKV6PhOz7eUZ4z9@gpd4>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kp6gzVG8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808731F000CE;
+	Fri,  4 Dec 2026 13:05:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389517;
+	bh=QR4d+RvYH4fJ7PZiuQRNOmkJxF1PCf/7WxNzC4jX0i4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Kp6gzVG8GI2D4kYaMp6YshhOW20LrpodT+WJz70aW6R3l6K3QvvqCwYAh4EdPpQE6
+	 moXkCAdMObvBkBt8U54eaINhmPOBusk7QQ1TlssGwTf6AU/EV9wvp4UayBOAw4IW1+
+	 KCrbXSSkK7rlyzp4NXXJU4RGNP5V0DUBubvO0WYKRWGn7ijdfjoQYkynjYBYebXUWx
+	 z59BevJVeqBLntX7wT5P6KvKfWycgUDla5yavcbTwxeStUsG/xgt24sSyBtJhPO+MN
+	 UMGumiCRrkt8O7SZk7HCq+FLlj8BWFxQoIqXyOqIn2mrO+KeWOgE4XCIYsSXZOqz3f
+	 1qF98eWnyMmNw==
+Message-ID: <c48802aa-fd04-4d5b-8e8c-b963940f9f66@kernel.org>
+Date: Fri, 4 Dec 2026 14:05:07 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -120,30 +51,136 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: fEMJXPaKJeRvkZV16UHDwbOi1vDIqxlH3nxO2KQLu5o_1796388284
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
+ the anon page offset
+To: sashiko-reviews@lists.linux.dev, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Paul Moore <paul@paul-moore.com>
+Cc: Chris Mason <mason@kernel.org>, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
+ <sashiko-outbox-249809@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <sashiko-outbox-249809@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 2026-12-04 at 11:28 +0100, Andrea Righi wrote:
-> Hi Gabriele,
->=20
-> In addition to the issues reported by sashiko, maybe we should also add:
->=20
-> Fixes: 53bc5c556b82 ("sched: Set TIF_NEED_RESCHED before calling
-> __trace_set_need_resched()")
->=20
-> That commit moved the tracepoint after setting TIF_NEED_RESCHED, making
-> this inversion possible. Before it, the callback completed before the
-> flag became visible.
->=20
+On 12/4/26 13:34, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: vma_cow_pfnmap_pfn() calls linear_anon_page_index() when
+>   vm_ops is NULL
+> --
+> 
+> commit d7059d46ab28e030b7a6940fa6aec3969604cdc8
+> Author: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+> 
+> This commit stores the base PFN of CoW VM_PFNMAP mappings in the VMA's
+> anonymous page offset instead of vma->vm_pgoff, avoiding leaking physical
+> addresses to user space.  It updates __vm_normal_page() and
+> remap_pfn_range() accordingly, and keeps copy_vma() from resetting the
+> anonymous page offset on non-mm-managed VMAs.
+> 
+>> diff --git a/mm/memory.c b/mm/memory.c
+>> index 90fc7c3951247..d11074b461e14 100644
+>> --- a/mm/memory.c
+>> +++ b/mm/memory.c
+>> @@ -649,6 +649,30 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
+> [ ... ]
+>> +static inline unsigned long vma_cow_pfnmap_pfn(const struct vm_area_struct *vma,
+>> +		unsigned long addr)
+>> +{
+>> +	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
+>> +	VM_WARN_ON_ONCE(!vma_is_cow_mapping(vma));
+>> +
+>> +	return linear_anon_page_index(vma, addr);
+>> +}
+> 
+> [Severity: Low]
+> Can linear_anon_page_index() trigger a spurious VM_WARN_ON_ONCE() here when
+> vma->vm_ops is temporarily NULL during an in-flight f_op->mmap() failure?
+> 
+> Legacy f_op->mmap() paths like drm_gem_shmem_mmap() clear vma->vm_ops on
+> imported dma-bufs and call dma_buf_mmap() -> system_heap_mmap() ->
+> remap_pfn_range().  If remap_pfn_range_notrack() fails partway through a
+> CoW mapping, zap_vma_range() runs before mmap_file() sets vma_dummy_vm_ops.
+> 
+> On architectures without CONFIG_ARCH_HAS_PTE_SPECIAL and with
+> CONFIG_DEBUG_VM enabled, zap_vma_range() reaches vma_cow_pfnmap_pfn() while
+> vma_is_anonymous(vma) is still true and anon_pgoff (the PFN) differs from
+> linear_page_index(vma, addr), firing the warning in linear_anon_page_index().
+> 
+> Since vma_cow_pfnmap_pfn() already asserts vma_is_cow_mapping(vma), calling
+> __linear_anon_page_index(vma, addr) directly would avoid this warning.
+> 
 
-Hi Andrea,
+Apparently this can happen when the stars align. Not sure if we care.
 
-right, good point. That commit isn't really /broken/ on its own but it's
-probably the simplest way this can get to stable streams, I'll also Cc them=
-.
+@Lorenzo, should I just use __linear_anon_page_index here?
 
-Thanks,
-Gabriele
+-- 
+Cheers,
+
+David
