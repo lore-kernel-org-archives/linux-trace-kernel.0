@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347079;
-	b=Rc9uViTjjHapLeB2wXV588ZxoVQv733XHGZdqgornFiiSFshB5v/6fs4NOwO59YuANwI
-	 bHk9o0nOQBgqlF097E9m9V65UrlrQ89jcA5B52/spg9U67op2kGZ1hATFhLnXw8kWqszl
-	 P8m5hFL/ZNqqi+sYBY6d0rxYD2HEqFzI2Fmw+rFUqfjIoyBOporL+cPX5fcjSGGZnAlq3
-	 WbMJU2UOeyGF1FlmBmZuypeK+7iGzJZ+iWwjCKcxhNGHNmkkI5gHnuk0eB8R8PP8lrzr7
-	 whKLfhZK6akQKm0PAWYGU+72DbHJ/l/B9BpW+Qm2ZQN7vepJ+uF2HuAKvYCDH8WyCYA==
+	t=1796351301;
+	b=Lk6UTbzTZKkZ3yDYNP0B9N/X5EU6HKvcI6vy+RVD9Iv0RlOch8CZGyiXI2My7WzAKrH0
+	 DVFpgf0t2SeimBaw2RVj7ymi3KHdBH+/vSGEqyKE4PUZBfzX5Wr1+NSg4g3AxeuQ1a9y1
+	 XuM7jcsOwROGIdGqDhRheXpDw4jSZP+TyQWntRU51F5F0zvCsOsoTqp3osfoIBWK+i1TW
+	 FpMxg8LUi6jdeSxy8+W9BwOHJfm9esg9YievBfQpnZCQhgSVzhEy/zTLBI4iiqP8Mo6Yf
+	 5aJlLiEgOkdt/xs7z5ZwkU27hJzjsXnTBV6FAdaUvzREk0cXhbztJ/fp5gE1zK5keTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=35anCrWT9WvQ4WI26wNF5jPOrYcgMcUTwJOHs353t0I=;
-	b=ZX7OLeW9riDbk77UjNqceVPmn7Qylqyk+waYtuFiwYLsLgkoIrfSujDEKTKYs7BMYJfp
-	 nw2E4wLRG8dOWAikNmNF6G5Ypb4uM6KBi79oUzpxuDHs6iuEbnAVI6TfFAQjhYkc8IkX1
-	 gCpgEFp4L8Wi4tpXLj/qNW1J95zjDG6pUSc8KAM1dMy/4LbLGqmafRwG70Jn9kOjmpPRl
-	 aSMBrcFsbozjQAIKk+pjp82g14Axd3XgeRk9L2xICLcYs28SF9m8sKiv8crlIb5g3wTov
-	 LIK/a4JcDsWMu+kicFozmmmWTFdIq1I3jQW0k+ukWiLL1d4EF79r7WY0iHJoQRDgYLg==
+	bh=B2iw6l0hs9vi1yTgrvseq0o7b5tN3BDNrI9eraLPyww=;
+	b=QE6OZkWeojLzS+j84lIEs0fqiLhgUOxGcU30YKgLeoL8P1yuPgAtzj3LA2XUGLFFDkgJ
+	 h5ZioHbG78QcLepDYte8YuSn2acmDGNiLjTuuOVeVoPrctoBPQV9IecOiAjG6BQ1CkATx
+	 4dC5tKnqmm4BaOv5C8SFQ3WASHMVCeE8HwZSbfxuZx92fiuZPJY966gJbVh5EXNUmAhhP
+	 I6P3iCyC+6bH8E+MypsMAbDG8JMTD65Hg50xYWuoD2/B7wZUFLwv5KPaL85nZ9NPkaTnb
+	 VPtyedAkKtO9C3uliiPpTXrnUizqU7ZijfptJb4BkKTxyLNitnkYBdBoLJHGwAdKJkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHVpFaxb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nPod/d05";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2F3606A322;
-	Fri,  4 Dec 2026 01:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F438606A322;
+	Fri,  4 Dec 2026 02:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHVpFaxb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE561F000C2;
-	Fri,  4 Dec 2026 01:17:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPod/d05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D160F1F000C2;
+	Fri,  4 Dec 2026 02:28:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796347078;
-	bh=35anCrWT9WvQ4WI26wNF5jPOrYcgMcUTwJOHs353t0I=;
+	s=k20260515; t=1796351301;
+	bh=B2iw6l0hs9vi1yTgrvseq0o7b5tN3BDNrI9eraLPyww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IHVpFaxb0vei/fnJwXVghPduAcHFBChwWoQMZJH+yUMw483yJGa+YeB/vOvgLuZWs
-	 cFIkmTe2rwBpBF9UqZeh4z0Y+w5wIfTJiCEKiE7TdNym2rmTeMw2VcXc9Rcfm6fR60
-	 WnAwsyUuODhfUTmOxQkPdKQbW3amRmljsqESnUV9M+KIt4YN/6qmHYmDCg50j2fitJ
-	 5g8kPQxR6NobWXYDsjdJdwm9CRCYges6QcuIf/C3+TamN9jB5jrOqgdDcfu3VdbP6x
-	 o3E6oCZWFOGFVE5BXmLaWrVYs1c+4XEOzWcjosjOg62CaU9RDLfIh2zoxf6cSW0Gl2
-	 +2zLfilaHGBPA==
+	b=nPod/d05FCZrT7yrLhtgkINU8oMPlAOD0k4/XRLIf/6SWH6FkBD7RwNSgjdBvxkTi
+	 biVOKPZKNycax4WbpdH4Lnc1Jsbiry2t2jSIIewsEhuLOjGvFfldud3l4IEdwh2Nl5
+	 N6t2INrDdKCpGOXcu+LukD/tkktRc9svLlTUUtl5dReIM8UB7KA705e1j0D7GvynkJ
+	 JsQGEMf2nw/7+NoWyNawdM2f4+gpRK3hmR/wRcoGQQqqtlHoyuEEQxwhMy6Vq3yyPp
+	 zo/5MwNUm4C09E6Hv31Y2EyIsv3We3Mx7MbbR5QBUReGnmgJLAu9Y7FZ3DJ3eybZdg
+	 Znij/7YpUEAlg==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v21 09/11] selftests: tracing: Add wprobe trigger testcases
-Date: Fri, 04 Dec 2026 10:17:56 +0900
-Message-ID: <undine-1796347076626500741-8439fb6ae398f6e5@undined.local>
+To: song@kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Date: Fri, 04 Dec 2026 11:28:12 +0900
+Message-ID: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <sashiko-outbox-243475@kernel.org>
-References: <20261130020252.32126-1-mhiramat@kernel.org> <20261130020252.32126-10-mhiramat@kernel.org> <sashiko-outbox-243475@kernel.org>
+In-Reply-To: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local> <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local> <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,31 +61,79 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Song,
 
-On Mon, 30 Nov 2026, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Will using an 8-byte watchpoint length (rw@-1:8) cause trigger-wprobe.tc
-> and trigger-wprobe-hotplug.tc to fail on 32-bit x86?
+On Wed, 2 Dec 2026 22:49:34 -0800, Song Liu <song@kernel.org> wrote:
+> On Wed, Dec 2, 2026 at 6:33 PM Masami Hiramatsu (Google)
+> <mhiramat@kernel.org> wrote:
+[...]
+> > As David mentioned, depends on the optimization level, normal
+> > "static" functions can be inlined silently. Maybe what Song need is
+> > a config option to set "-fno-inline". :(
 >
-> On 32-bit x86, CONFIG_WPROBE_TRIGGERS is enabled because X86 selects
-> HAVE_MODIFY_LOCAL_HW_BREAKPOINT_ADDR.  When set_wprobe:watch:timer is
-> registered, wprobe_trigger_cmd_parse() enables the watchpoint with
-> HW_BREAKPOINT_LEN_8, which arch_build_bp_info() rejects with -EOPNOTSUPP
-> on 32-bit x86 CPUs without X86_FEATURE_BPEXT.
+> Static functions being inlined silently is not an issue for livepatch.
+> The binary diff algorithm will figure out which function(s) really need
+> livepatching.
 >
-> Even when X86_FEATURE_BPEXT is present, struct foo_timer_data places
-> struct timer_list timer right after the 4-byte const char *name pointer,
-> so both timer and timer+16 are only 4-byte aligned and fail the 8-byte
-> alignment check in trace_wprobe_is_valid_addr().  Using rw@-1:4 (as in
-> trigger-wprobe-syntax-errors.tc) avoids both issues while still matching
-> mod_timer() accesses on 32-bit and 64-bit kernels.
+> The issue is "inline annotation" plus "not inlined" (compiler decision)
+> means not livepatch-able. The proposed fix is to make inline
+> annotation does NOT automatically include "notrace".
+>
+> Does this make sense?
 
-Good catch! OK, I will switch trigger-wprobe.tc and
-trigger-wprobe-hotplug.tc to use rw@-1:4. I also found the same rw@-1:8
-usage in trigger-wprobe-btf-typecast.tc and trigger-wprobe-btf-offset.tc
-and updated those to rw@-1:4 as well for 32-bit x86 compatibility.
+Yes, I understand the livepatch issue you are describing: when a function
+is marked `inline` without `__always_inline` and the compiler generates
+an instance, the implicit `notrace` on `inline` prevents ftrace (and
+thus ftrace-based livepatching) from patching that copy, so you have to
+convert it to `__always_inline` or drop `inline` for such cases.
 
-Thank you,
+My concern is that modifying inline macros globally could lead to the
+exclusion of inline function calls, including those within the internal
+execution paths of ftrace and call-graph tracing, from tracing (via
+`notrace`), thus there is a risk of the loss of protection against
+recursive calls.
 
+-----
+For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
+`function_test_events_call()` before `preempt_disable_notrace()` and the
+recursion counter check) call `arch_local_save_flags()` and
+`arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
+`current` via `current_thread_info()` before setting
+`current->trace_recursion`, and `is_kernel_text()` (called by
+`core_kernel_text()` in MIPS `prepare_ftrace_return()` before
+`function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
+architectures without an objtool-like static check for `notrace`, any
+remaining or future plain `static inline` helper on those paths can
+break silently.
+-----
+
+Also, regarding your earlier question about `__switch_to()`:
+
+> Hmm.. Do we really have the protection today? For example, on x86,
+> __switch_to is marked with __notrace_funcgraph. But __switch_to
+> calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xtra
+> is actually traceable.  Is this a problem?
+
+That is actually fine, because __notrace_funcgraph on __switch_to()
+is specifically for function_graph's current->ret_stack tracking across
+the current task switch, not general ftrace recursion.
+
+In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
+if __switch_to() itself were graph-traced, entry would push the return
+address onto prev_p->ret_stack while return would pop from
+next_p->ret_stack. On the other hand, switch_to_extra() is called after
+current_task has already switched to next_p, so `current` remains
+next_p across both entry and exit of __switch_to_xtra().
+This consistency is important for function graph tracer.
+
+On the other hand, if notrace is removed from inline macro without static
+verification, an un-inlined "inline" helper called from notrace or
+ftrace pre-recursion paths has no such safeguard. That is why I believe
+we need compile-time validation (similar to noinstr checks) before
+changing inline globally.
+
+Thanks,
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
