@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416332;
-	b=BqKTC4Ggjjmwyp+MLqqD0/QixSpOUWMdqHjf5Tz30pdiZqNQEwDe9OkBq0STYV3Z9dIH
-	 sQrPsXbLrJQuh27gpM5WeJ2TIScbqv4bqbMObkMrjuDnBTmdtzWZEFnf9jEuW6ILFIdDN
-	 9U6SY3xnu+otNOZvjUQ6kyaX2vmnj/k5IMMKMWQ6O7Miv85gUZwlYGtv/r0u5Fj9t3A5z
-	 nxy+jA6ZZsYKSQ72eS8h38/GKgrXQxl99Pw/pPQJiSOUvWooD7NfKdmMIvWflao4SkneB
-	 VdNKNL+Q7LjN4XTQcrcHCj7v/pANYSnNf2inXPC7wk/eiDuAHWEBsovYAZkpaQVUpMQ==
+	t=1796416363;
+	b=LlyiG9g/Iiq/I3mMgcPhJwg+oe4ctgyKjtOkIz6+edRnR8CMMNISGlmDl+jgHE9W2IyM
+	 LB4SR8d8jNoBriQlHPRzZm+XKKyx8ocf/wHJr1xITausmGhiU8t4uEyEVDeIouODkvhYM
+	 PpgBM7ikDZtYmCx2l0HZAZC6BzqBZvSTk76E87Io1zfXwSprp6UdHPMu1Zlr/+8LsnYS+
+	 RUKdgiqi73p5KRKl3pVAdsi31H9OutueLnnRGLqzbYIrJ3t57YchCaSSswOsnAcgD4d8e
+	 /T4IELg0Pzklf+4JpDpFdgwKPXaFElvoikZjCfUE8Qwo8RG9b73ITZwcdmshvWEdgaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416363;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=rZT/82gCLbJbVHnS0RslPXoTWNQHfW9iA0RVg0gg9wo=;
-	b=lB/+76Jio5o6hdopZqvtDoZWjuAgdoZYQ0JNtr1NzWtJljtLQKQZvploakoLirHMga4b
-	 KBH7a1de5d8RJftsWHZq6SPiaabWDv7EP6Oo0vLXTvAiawp6oVcIPdqInP7dq3Cb1NhZ2
-	 TU559YDb7vR8P0dX7gtBZVMYWDbnheGbV3G1N7w/zTUnSn/iIyyeovxK5jwxgLfwNMygy
-	 YS7CLbGAMnQF4bEh8PGLy0NrrxcCAMm0p7gA67gjme3QybIvxjBCNmPbqjEWLoJeF5rxZ
-	 xbcGCPkYhIxzf1ansqDgZbCPBKC0vv1I5DP+S8q4AkHxo1i89emh2Pugf/p+lYMrn+Q==
+	bh=Cm/XnQ/UobDehZr6QcLQr5QOBrGJie3YuJyVcXjljX8=;
+	b=4yU3yFfG1D0y4+m4T0Y+j7WvhNYV7lxJ3Pr1g2nVivUjt+kuyTsWjsijzOXnVmDTf2ej
+	 EPZ+EYVyTAssiBw7hGpg1opdq5ejD/I/daxrfKNsLQGLweJ1amGNH4zg22UgfbuE7ECSx
+	 bgstZ2GtwfEH1zRh0RBozgyUkW7O3uAZIAbAoon6nLmopPWZeLK9uE8AHdZzLFp4AieEg
+	 HRVGWLJWjRh9FU+MCDTqyknADfNEngogvQHjaL4Rx3+D3rzaYkmKuoO9wwFuZQh4vSdrH
+	 /WgAnd6AZwe2bJ3UTomMM/2GHEtgpSeywt2y5BlcJ3p9PvLAnc+pxss8h+wPMufQEtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="l/mPnhdk";
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=0p8WMmSB;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D17606A33F
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:32:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D17606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8643606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:32:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8643606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=l/mPnhdk
-Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8824E1405AA;
-	Fri,  4 Dec 2026 20:32:09 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id ABC1D2002C;
-	Fri,  4 Dec 2026 20:32:07 +0000 (UTC)
-Date: Fri, 4 Dec 2026 15:32:06 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=0p8WMmSB
+Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 30E381605C8;
+	Fri,  4 Dec 2026 20:32:36 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id E73AD2000F;
+	Fri,  4 Dec 2026 20:32:33 +0000 (UTC)
+Date: Fri, 4 Dec 2026 15:32:32 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Dominik Maier <dmnk@google.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, Lee
- Jones <lee@kernel.org>, linux-trace-kernel@vger.kernel.org,
- dmnk+artist@google.com
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, "Dominik Maier" <dmnk@google.com>,
+ linux-trace-kernel@vger.kernel.org
 Subject: Re: [PATCH v3] tracing: Bound synthetic event dynamic string and
  stack stores to reserved size
-Message-ID: <20261204153206.6a180c94@gandalf.local.home>
-In-Reply-To: <20261203020420.3573008-1-dmnk@google.com>
+Message-ID: <20261204153232.1ffaf1df@gandalf.local.home>
+In-Reply-To: <sashiko-outbox-246990@kernel.org>
 References: <20261203020420.3573008-1-dmnk@google.com>
+	<sashiko-outbox-246990@kernel.org>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -64,88 +63,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: ABC1D2002C
-X-Stat-Signature: 7pggsjhtp6qeutns7sp5y4aqujsewqpp
+X-Stat-Signature: 8obh5pw14y3z6btdhgzwoi6e64do7gj1
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: E73AD2000F
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+fHJ4tXNtpPsxiJjs+PAmmCKNayQNDO6c=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=rZT/82gCLbJbVHnS0RslPXoTWNQHfW9iA0RVg0gg9wo=; b=l/mPnhdkFhWMj1t0K3SLtZC2+54NkfLFc0TI0kpJurdStxKqjMISd+BnKrkixHqbtdXTgzD6Df66/6vYlRAYGTc0V1bO6ZZBYQ2VnsG7TZX3yY+bytEgbYFRcl0ZLFFj6X9eu3ii7miBZQPkMgfJ2BOGgS8V2oJQhTfADcK/L5g=
-X-HE-Tag: 1796416327-153130
-X-HE-Meta: U2FsdGVkX1+Yx1TKbGcpKteouehOBM/ga7LsYRK7lgZtK6QyKTRNPK/G4/un9LjtmqgynGqXE891P2KUEhfjDVNPf0P5ZCC/w1JEqT5mA7cogQ4X+765y8HFyc22C6JzF3/ATRgbVSeUbNTW/EDgtARoM0K0hny+1lg003bBslbGm8rXFu7TU+0NiintAdk3PdLDa0MIx+gDelSyni5frregoGwxmNu+YreQlNKbVLszNv0xo/Y1+OWBahHHyuL380vwDm6jUKEYf3xqLvPqwiBSuGY3RBZd3o0IY7OmVMKQDR9IcRZwYDZVLlPGa4HmL+R5FcCjWOFOdaA+Iori5O5I0u3SDJf9HnqDIoY65EkBsFpTYH1PsQ==
+X-Session-ID: U2FsdGVkX1/GuFdXaIw28PVPkCLPk6sUrXzB0BGTApE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Cm/XnQ/UobDehZr6QcLQr5QOBrGJie3YuJyVcXjljX8=; b=0p8WMmSBkA1775ms8uDymFwMA2/W63gFU6F1+JFWPwjkimhgb8rFzR2z8ZuK4r4wMbuSfykqVold75+nMmI+hqmpyd8C+lgy2jGx+/B1eGJzdRPlnnS1MSIZlt5u/9ACJDZKnwO68Uyrz6JxieoPZwYDU2lFkm3rWH/Im8tmukg=
+X-HE-Tag: 1796416353-436451
+X-HE-Meta: U2FsdGVkX1+JDw3z/IgXi8ImuOuq02r8CHPJ0VnFcGCWXxih2xCbNUcttGu/T/ZENyTG6QNmLTAg6rsiZmxZQ3rUu9XYJs73m6bBsm/WKKMKHBO7IQAOLltW5rKRTibziacLe8dqYXDyMbh5ZeSEqYQujvXIPRCmNzG5J1e1bEcTNVAstOBjvbXPgzbz/strXo88p+NNmVaCyJ1pVQROVJyRYq6e5gTI8FYOoA1UZ5NbZuB0fXz4l3xiRa8g1D5FwjneGMWlq8BuNPG+JQd47L+wFOf2BEQGNXHUSFFIu7EeCF841+rty8K3K26wK0agGMDDMgKD+noyClho1HKkXXivLgceZM7R
 
-On Thu,  3 Dec 2026 02:04:20 +0000
-Dominik Maier <dmnk@google.com> wrote:
+On Thu, 03 Dec 2026 02:24:33 +0000
+sashiko-bot@kernel.org wrote:
 
-> Synthetic events measure dynamic string and stack fields before
-> reserving ring-buffer space, then copy from unlocked histogram variables
-> without re-checking the reserved size.
+> > @@ -1955,16 +2005,23 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+> >  		goto out;
+> >  	}
+> >  
+> > +	maxlen = data_size;
+> > +	rem_strings = state.event->n_dynamic_strings;
+> >  	data_size = 0;
+> >  
+> >  	for (i = 0, n_u64 = 0; i < state.event->n_fields; i++) {
+> >  		if (state.event->fields[i]->is_string) {
+> >  			char *str_val = (char *)(long)vals[i];
+> > +			unsigned int str_max = 0;
+> > +
+> > +			if (state.event->fields[i]->is_dynamic)
+> > +				str_max = synth_dyn_budget(maxlen, --rem_strings);
+> >  
+> >  			len = trace_string(state.entry, state.event, str_val,
+> >  					   state.event->fields[i]->is_dynamic,
+> > -					   data_size, &n_u64);
+> > +					   data_size, str_max, &n_u64);
+> >  			data_size += len; /* only dynamic string increments */
+> > +			maxlen -= len;
+> >  		} else {
+> >  			struct synth_field *field = state.event->fields[i];
+> >  			u64 val = vals[i];  
 > 
-> If another CPU stores a longer string or deeper stack trace before the
-> copy runs, trace_string() and trace_stack() write past the reserved
-> entry and corrupt adjacent kernel memory. Truncated or empty dynamic
-> fields can also cause out-of-bounds reads when formatting or keying
-> events.
+> [Severity: Medium]
+> Can an is_stack field in synth_event_trace_array() or synth_event_trace()
+> corrupt state.entry->fields[n_u64].as_dynamic and trigger an out-of-bounds
+> read?
 > 
-> Reserve at least one NUL byte per dynamic string, bound string and stack
-> copies to the remaining budget while NUL-terminating every string, and
-> guard empty fields and stack depth in readers.
+> Skipping is_stack fields in the reservation loop reserves zero dynamic
+> bytes for them, but the field-writing loop below has no is_stack branch
+> and falls into the scalar switch, where field->size == sizeof(u64) writes
+> vals[i] into state.entry->fields[n_u64].as_u64.  That overwrites
+> as_dynamic.offset and as_dynamic.len with raw bits from vals[i], so
+> print_synth_event() and hist_field_stack() read past the end of the ring
+> buffer entry.
 > 
-> Fixes: bd82631d7ccd ("tracing: Add support for dynamic strings to synthetic events")
-> Fixes: 00cf3d672a9d ("tracing: Allow synthetic events to pass around stacktraces")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dominik Maier <dmnk@google.com>
-> ---
-> v3:
-> - Always NUL-terminate dynamic strings, guard zero-length strings in
->   print_synth_event(), and use "tracing: Bound ..." subject (Steven
->   Rostedt, Sashiko).
-> - v2: https://lore.kernel.org/linux-trace-kernel/20261130160412.2637358-1-dmnk@google.com/
-> - v1: https://lore.kernel.org/linux-trace-kernel/20261126035553.406453-1-dmnk@google.com/
-> 
-> Found with an AI-assisted code review tool (ARTIST) and verified in
-> QEMU/KVM with KASAN, lockdep, and synth_event_gen_test.
-> 
->  kernel/trace/trace_events_hist.c  |  10 ++-
->  kernel/trace/trace_events_synth.c | 141 +++++++++++++++++++++---------
->  kernel/trace/trace_synth.h        |   1 +
->  3 files changed, 109 insertions(+), 43 deletions(-)
-> 
-> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-> index d4702ad..a3a093d 100644
-> --- a/kernel/trace/trace_events_hist.c
-> +++ b/kernel/trace/trace_events_hist.c
-> @@ -251,6 +251,9 @@ static u64 hist_field_dynstring(struct hist_field *hist_field,
->  	int str_loc = str_item & 0xffff;
+> Should synth_event_trace_array() and synth_event_trace() either reserve
+> and store stack fields via synth_stack_size() and trace_stack(), or
+> reject events with is_stack fields with -ENOTSUPP like
+> synth_event_trace_start()?
 
-Please add here:
-	int str_len = str_item >> 16;
-
-and use that, so we know what the hell that shift is for.
-
->  	char *addr = (char *)(event + str_loc);
->  
-> +	if (!(str_item >> 16))
-> +		return (u64)(unsigned long)"";
-> +
->  	return (u64)(unsigned long)addr;
->  }
->  
-> @@ -4384,10 +4387,14 @@ static u64 hist_field_stack(struct hist_field *hist_field,
->  			    struct ring_buffer_event *rbe,
->  			    void *event)
->  {
-> +	static const unsigned long empty_stack;
->  	u32 str_item = *(u32 *)(event + hist_field->field->offset);
->  	int str_loc = str_item & 0xffff;
-
-Same here.
+Can you address this as well?
 
 -- Steve
-
->  	char *addr = (char *)(event + str_loc);
->  
-> +	if ((str_item >> 16) < sizeof(unsigned long))
-> +		return (u64)(unsigned long)&empty_stack;
-> +
->  	return (u64)(unsigned long)addr;
->  }
