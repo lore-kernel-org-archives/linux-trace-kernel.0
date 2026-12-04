@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361790;
-	b=lEMQMiUavy90yZT4kLeUCAl+LrNMptmpP2LNWbPt0hqfKPC3uTpmTM/ldF8eFchbXJLy
-	 CuumoyorwjU+xerBKk+wg7Mtp7Z7bXN+hhw8gEDxhWzsoXCZugKyzsN3A9i33V/IhfzEl
-	 O715CKR3vxD73YYu/JJfv5KYdWrjTVrF5YTawhmoLLrpycK+f3dvtAbhI8p+4KojzAngT
-	 uhcJMHSE8SShw9xkWCYnDsDnLGnnYcaOxc2pJiGzQizHjOzB3UtnI+XEoAMvhj2r05hqP
-	 y60IEck1h8EsAXhY9+1gu0RvJbHVc2+qu5ilIHynMJ5JxypRqfb/dyLIMsUGrrOT8fw==
+	t=1796362452;
+	b=b4pxBE33mxNjNDPOOUhEIQas/7pDKgp7J+1+Nl/pGAAQmKDD0CVkCPYNaUnh+cAyQgcr
+	 wbJ14oevaV7c/oik8BKqwpePsEnA0aJwnSB35DkV1kY2MbuaQgY4zJw9QTRfEl+RmYxoB
+	 oW4ueza6748TYZEkz7RFt2/hFTNU94VGeOb6VX0OSwLYYdNh9Vy/7vULDOUDKODXK7M38
+	 87BWUy7zwAx+UQGj72r4tWNz+6amKrFm9Jlx9L34VoVlMOM6K041OkObxQyOlChCd9xUb
+	 hls+OGqLWqD4nNpDeIpev+hZdKv5rsGq/nN19oXvgZbt/mrTcRLJrYbgTLJh5tnrPjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362452;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/miiZi4FE/qmEeviroc6x9WFY9xZSYp7rUN4lzoIiqM=;
-	b=xJwn6wDKnI9CfSaYOREDlfH6rBxopNgx3WCRuAMmQuexI+uahf9rtWGHjtsH5gp/b+oX
-	 YBquV8Jh5glYhaWK0mNOaEnrAEHxHOCB+nsmd5dALtXEbeJprvbssoF7AI30VzZA0wQrm
-	 +nnA1PKjJATeJk2EKbp9ZplzzLPzfNcvTeFIbAd6OTVyHcFmu29WHq0psI7LFcZ9G/akT
-	 5ifJLET+RpmG+fQU1AZKNhsgnlziwjSGJBTffH7xpkTXhd4ORUBe+O/3TqWx2ZwvasraP
-	 rSiT7T6n0MBPp46T8MC9YYuWGfClNY+szTBDIqQFY6Hh1Xta9ZGWXAH+GEGexOhL7UA==
+	bh=iPGC/boDLWOlkqPJwxYzQ3zFdOlwIZWNXuweX0+cEl8=;
+	b=zhAmic/8H8NAvjVuKcLjWl2tJD+Azb18+FJz5W/CRshBMjlSD8JO1zaEXyOiMyyGzb5G
+	 ysS+bZBRf13a4VobsWIffAAAU+RVpeJqctnWN0SaOuFs5bFJx3zXFlGAQQK0A+zvwcEXb
+	 Leq8DhVjZc1IEYq2hfTBz7zqbSP46F4SD4ejI5M7MrFaIOsurCuaB5KwozNWSJ7gwAlMY
+	 XCmJGSHN6PoFygGskyB77ZYt08xIa4K4y/tt8A2rikwTehHA/Jfd/zEoVE9mGXTpZMUR5
+	 ZJlvNh9rNaR6Q+L62nmeDWuuvG8yaujQuCnMDYzPaXPqB8b8UfNPuRZuHfVY+xTTQJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+TuEPHO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6AjxOPX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5B4606A322
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232EB606A322
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+TuEPHO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9AE1F000CE;
-	Fri,  4 Dec 2026 05:23:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6AjxOPX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B156D1F000C2;
+	Fri,  4 Dec 2026 05:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796361790;
-	bh=/miiZi4FE/qmEeviroc6x9WFY9xZSYp7rUN4lzoIiqM=;
+	s=k20260515; t=1796362451;
+	bh=iPGC/boDLWOlkqPJwxYzQ3zFdOlwIZWNXuweX0+cEl8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i+TuEPHOVYKuzNfTsGC8kR1MjpkeXWI3k4ZogIqCVOEWU9RYDJTIohdjvrMZ4GSUR
-	 /3aha/pPgFi/UjocNBevHy7t+094+vfmRQcsZfI9VRikuuBKggay1zTebkDfi0jfPM
-	 QsJ3n48+Cyw/Ntdwr9MnuoBCMZAMCPCi729/WKpb490q5+cpN+daRxDFrn4yOjrSNn
-	 mbG7vrh51+xRooWvyeLeOWi/7oVcYEaQQlx87GiOaJCFaf/Bj8llx9uy0OmOElYdau
-	 qAxHK5fOfiOhWy/TiPKERgydXT8j8FnQCmsd4LmXgg/fq4qK3EZaoSSW+7iXXbnwHS
-	 Bd1UtLPx7QjnA==
-Message-ID: <sashiko-outbox-249139@kernel.org>
+	b=W6AjxOPXMUF4IHNECF/4YsZelARJAJlkS5VQFDT30dTe+i9dr/zoT+PYzDigh2U9F
+	 wQBCjOnsaUMMQ8AFNNNHlUBtMb7D68QMxUmgBvUwow0ss9KresObdRFT9xHK6HYatV
+	 HjM9CVaB645NUl+bbYX5IQ11qda7H6Z4JuhyQ4kqPPV51GqHKBShZCEdHwaL6+DV4V
+	 pVg+/LD+ohH6nmFLaWrqPRkuAxLGhGUTLDxRVSSP8EhN8kuGLv/3w+X9GSz0Cyi5gt
+	 5LCRmhRSYInISYPw6YHy7COm9i4pXIuqG1f+4BqbEXsBO5lnqPGVwi6rX/rrbXFo0J
+	 zloffN+ot0lEg==
+Message-ID: <sashiko-outbox-249148@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] tracing/osnoise: validate and safely print sample
- runtime
+Subject: Re: [PATCH] tracing: check field variable references before
+ removing histograms
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyuwon Cho" <kyuwon.cho@skku.edu>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <179633331752.64245.15271121236897350387@skku.edu>
-References: <179633331752.64245.15271121236897350387@skku.edu>
+In-Reply-To: <179634936693.931432.2335780990204797817@skku.edu>
+References: <179634936693.931432.2335780990204797817@skku.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 05:23:08 +0000
+Date: Fri, 04 Dec 2026 05:34:11 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,84 +62,91 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tracing/osnoise: unchecked underflow in trace_osnoise_print()
+- [Medium] tracing: check_field_var_refs() fails to exclude sibling
+  auxiliary hists
 --
 
-commit 06b53da4388551e81287d6f227d53cd537058525
+commit 341ded2e2cce86f2db2302bd7321ebea20e6b91e
 Author: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-tracing/osnoise: validate and safely print sample runtime
+tracing: check field variable references before removing histograms
 
-This commit rejects zero osnoise sample runtimes, caps the osnoise period a=
-nd
-sleep deadline to avoid ktime_t overflow, drops zero-duration samples in
-run_osnoise(), and updates trace_osnoise_print() to guard against zero
-runtime and use mul_u64_u64_div_u64().
+This commit stores each auxiliary field-variable histogram pointer in
+struct field_var_hist and checks its variables for external references,
+excluding the owning target histogram, before removing a histogram trigger
+or truncating a trigger file.
 
-> diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
-> index 0850b3ad57075..adf03e8222a1b 100644
-> --- a/kernel/trace/trace_output.c
-> +++ b/kernel/trace/trace_output.c
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events=
+_hist.c
+> index d4702ad4e0036..a711bc2bf0bba 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
 
 [ ... ]
 
-> @@ -1642,10 +1643,14 @@ trace_osnoise_print(struct trace_iterator *iter, =
-int flags,
->  	/*
->  	 * compute the available % of cpu time.
->  	 */
-> -	net_runtime =3D field->runtime - field->noise;
-> -	ratio =3D net_runtime * 10000000;
-> -	do_div(ratio, field->runtime);
-> -	ratio_dec =3D do_div(ratio, 100000);
-> +	ratio =3D 0;
-> +	ratio_dec =3D 0;
-> +	if (field->runtime) {
-> +		net_runtime =3D field->runtime - field->noise;
-> +		ratio =3D mul_u64_u64_div_u64(net_runtime, 10000000,
-> +					    field->runtime);
-> +		ratio_dec =3D do_div(ratio, 100000);
+> @@ -977,14 +979,16 @@ static struct hist_field *find_any_var_ref(struct h=
+ist_trigger_data *hist_data,
+>   * Return: The VAR_REF field referencing the variable if so, NULL if not
+>   */
+>  static struct hist_field *find_any_var_ref(struct hist_trigger_data *his=
+t_data,
+> -					   unsigned int var_idx)
+> +					   unsigned int var_idx,
+> +					   struct hist_trigger_data *exclude)
+>  {
+>  	struct trace_array *tr =3D hist_data->event_file->tr;
+>  	struct hist_field *found =3D NULL;
+>  	struct hist_var_data *var_data;
+> =20
+>  	list_for_each_entry(var_data, &tr->hist_vars, list) {
+> -		if (var_data->hist_data =3D=3D hist_data)
+> +		if (var_data->hist_data =3D=3D hist_data ||
+> +		    var_data->hist_data =3D=3D exclude)
+>  			continue;
+>  		found =3D find_var_ref(var_data->hist_data, hist_data, var_idx);
+>  		if (found)
+
+[ ... ]
+
+> @@ -1026,6 +1032,21 @@ static bool check_var_refs(struct hist_trigger_dat=
+a *hist_data)
+>  	return found;
+>  }
+> =20
+> +static bool check_field_var_refs(struct hist_trigger_data *hist_data)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i =3D 0; i < hist_data->n_field_var_hists; i++) {
+> +		if (!hist_data->field_var_hists[i]->hist_data)
+> +			continue;
+> +		if (check_var_refs(hist_data->field_var_hists[i]->hist_data,
+> +				   hist_data))
+> +			return true;
 > +	}
+> +
+> +	return false;
+> +}
 
 [Severity: Medium]
-Can net_runtime underflow here and cause a divide-overflow exception in
-mul_u64_u64_div_u64()?
+Can check_field_var_refs() permanently block removal of a target histogram
+when one of its auxiliary field-variable histograms references a sibling
+auxiliary histogram?
 
-On x86_64, mul_u64_u64_div_u64() uses raw mulq and divq instructions with no
-exception table entry (arch/x86/include/asm/div64.h).  When field->noise
-exceeds field->runtime, net_runtime wraps to a large unsigned value and the
-high 64 bits of net_runtime * 10000000 become 9999999.
+In a multi-parameter action such as mysynth(prio, prio+$synthetic_prio),
+create_field_var_hist() creates a first auxiliary histogram defining
+synthetic_prio and then a second auxiliary histogram whose expression
+resolves $synthetic_prio against the first.
 
-For any field->runtime up to 9999999 us, including the default 1000000 us,
-divq then traps with an unhandled divide-overflow exception and oopses the
-kernel.  Previously, the 64-bit multiplication wrapped and do_div() could n=
-ot
-trap on quotient overflow, so this is a regression.
+Because find_any_var_ref() skips only hist_data and the single exclude
+pointer, the sibling reference makes removal return -EBUSY.  Neither
+auxiliary histogram can be removed directly while the target references
+both, leaving the triggers and synthetic event stuck until reboot.
 
-Although run_osnoise() checks for negative noise inside its loop, it captur=
-es
-start and last_sample in two separate time_get() calls without checking
-last_sample >=3D start:
-
-kernel/trace/trace_osnoise.c:run_osnoise() {
-    ...
-	start =3D time_get();
-
-	/*
-	 * "previous" loop.
-	 */
-	last_int_count =3D set_int_safe_time(osn_var, &last_sample);
-    ...
-}
-
-If trace_clock_local() steps backward between those calls (for example, when
-tsc_refine_calibration_work() updates cyc2ns), last_sample < start.  The
-first iteration then computes noise > total while passing the noise < 0
-check, and can record a sample with field->noise > field->runtime.
-
-Checking if (field->runtime > field->noise) instead of if (field->runtime)
-would prevent both divide-by-zero and unsigned underflow.
+Excluding sibling entries in hist_data->field_var_hists[] and tearing them
+down in reverse order in unregister_field_var_hists() would avoid this
+deadlock.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179633331752.64245.=
-15271121236897350387@skku.edu?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179634936693.931432=
+.2335780990204797817@skku.edu?part=3D1
