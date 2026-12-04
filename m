@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408157;
-	b=kagxF4iQO6kjOXxF1K0EOdFa7B+ZmlPDMKIqnc5cf6MdtESyv30KIJuch87GQZI8jDN9
-	 UmQBCwFe6N3KmdnfBNbkmZoWgzdTwQGNJ9q/mcviwatT4v+6vdQHECoZRIXpaW7zhhBHo
-	 J/BnH6HeNs2ap39ylGN2T645kx24Hb9S4CrDUt+k0muaLRNIpXbDQGLmZyVkdmNqP4KSR
-	 hMwdomNJhoV+wKjHkwQEMhXn5E/ATd3TH8XAPkQdo3D3COk4fOSB6Bl7QAVl8e4cQhPN3
-	 FcUPb5ehJg2MNKhDmZyJriH4Uqepe0dX+1MWfrxM74bobr1yObjcjDYS9gyJvRDIfuA==
+	t=1796408500;
+	b=hckXa+qDH+htp+12DjW/8HgTRUTMMHrYqw1HhrWk/T9V1eVDdlGOyBJ+A9Dn92V9Sz4V
+	 frKaky8QRXQVGpKLiSy0njqEnsExr9B0RUO4hS6tRUugs+EMABqcnW+Kc7WF2pGbP9SsP
+	 H99NURzEVvSKpmVDV4Nk8X8L0WuV2jaq5UwPELEWESrcYjzHvSNYpg3fM9igfnv4umfX/
+	 MKpFBNhQOFDjk0s/k1cdrYFN5rYUl9fA4CT6GouUyr2ihlm8YgxEl8uzXuLiiR2tdKEK2
+	 vloaZOLUYSVB55K1i8tmbY00EeHa9O51Emvmj8RlnIymZdLsLCM6he6aM4a8BvhgAaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408500;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=k8OnSPnn5uPeqgiTp6ehKNaAY/3mT+uJ5AbL/q/L6As=;
-	b=EI0WlIH7D5jtRDh1caVycYys4DGJlYZAOizNU2ykWrIyzm++ELfNEg55mCKlrUoar1Jt
-	 eSlTT5oZHQKcVnnWyQx0z91Lz7Z1aGRaMqEoYyVdoqcbttFF/MJhtBFexASIZwzSDcJuK
-	 ug+3bKOYqX45VqUnQtYPiEoqm9IXvJNjmdrb2Y3C3+ak4znynFFsYCSUTz2aH0oXon1+m
-	 co3Wpc0yJ3AL0EPSrCdA8OBF94Q69MkaLKa+FHlg2+55tSzZ4Inu4tTkquu2kjWzAkBc6
-	 f1NuqwIJ4tNu7P3mDYVvYLJwAb5d336MDjr8jFDz/+4yyHH7U82idk1CFN4okz0LlzA==
+	bh=gLjjdsEdv0Pbm4XVEchsCcS33KJOkMYFO99PXOHQR40=;
+	b=IQF7P1Mkec8XzS6/v9OtBVPCtePtLJIgBSTFMDaHN1Vhk72EPUmnuiwQh/qa1D1fOmOf
+	 nTv0lyKFTRVpK/y2TJrTBhiYEmJ3wEqTJZCaeDZlFEW+FBIHrPa5rFB3Ym8f631qnJk7V
+	 j4qjVITs42oleYMtEsE8SbdBOd335Blye8+pXWkpRriSagYnoCf8qBLZtm/9s4nBXWvCR
+	 F0Cxdvb9TEYpVXjC1G+sOtsr/71YG7ZI4JWgkuUscVSytRqyJk16HhNm8hqYq/LtrTiYG
+	 5CiikR9KrWw4RJTEI6c81tMUc9EK+/l5BhlUWBseDWHirwGyZa7ryC89kOtjzjxfDNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=CShbSAxz;
-	arc=none smtp.remote-ip=216.40.44.12
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=NC4WEK61;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB70606A32D;
-	Fri,  4 Dec 2026 18:15:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB70606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B13C606A322;
+	Fri,  4 Dec 2026 18:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B13C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=CShbSAxz
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=NC4WEK61
 Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1A94AA0155;
-	Fri,  4 Dec 2026 18:15:55 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 688F020013;
-	Fri,  4 Dec 2026 18:15:53 +0000 (UTC)
-Date: Fri, 4 Dec 2026 13:15:50 -0500
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3F43E1403CC;
+	Fri,  4 Dec 2026 18:21:32 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 905102000F;
+	Fri,  4 Dec 2026 18:21:30 +0000 (UTC)
+Date: Fri, 4 Dec 2026 13:21:29 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: EisenWalds <aerovynqueque@gmail.com>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tracing: Clean up find_event_field()
- assignment-in-if and type truncation
-Message-ID: <20261204131550.70562278@gandalf.local.home>
-In-Reply-To: <20261204163630.17660-1-aerovynqueque@gmail.com>
+Subject: Re: [PATCH 2/2] tracing: Fix sanitize_field_type() overlapping
+ strcpy() and word boundary check
+Message-ID: <20261204132129.2fa853a5@gandalf.local.home>
+In-Reply-To: <20261204163630.17660-2-aerovynqueque@gmail.com>
 References: <20261204163630.17660-1-aerovynqueque@gmail.com>
+	<20261204163630.17660-2-aerovynqueque@gmail.com>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -62,68 +63,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: 688F020013
-X-Stat-Signature: s5w661rrqxjerrgu4dgnc6daupmrr4qd
+X-Stat-Signature: t5w7qcf4wt3tzndne9ajdfii5hxd43yz
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 905102000F
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19f4V+rEBmBp6MLpqQJsnMvlaQkH71HK/M=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=k8OnSPnn5uPeqgiTp6ehKNaAY/3mT+uJ5AbL/q/L6As=; b=CShbSAxzZzh0PiKeUmgA+uS+ZMX6biXrDUD9s8b+M5x66bQIcj6ACgPMGewPxjQzHyx+xI2uo58k3niFpgvRrYI8UxvZZmwnOCEl8bugMdDCHqxN9TgOtyHuxY5y5VQ4au3OxA004GYMVJvmQy5yqoQTI284vS0uaq+xLKMe0LI=
-X-HE-Tag: 1796408153-456670
-X-HE-Meta: U2FsdGVkX1/BQL/CjDHJRsVqoO4/UqaeqhnSHCnU5GMhUFvFL72l5KQjMlKs0bm9tD5Xu4XQOskEtrNvBL3eEPurc7H+6xxozsG1hFbTgBl9egaxshuo2GPMTEEudFxsZVAnokF5jBQaC7XABR90TTlDzkx0ISycE6eVXZT1qHgkyTcBy1+5rCOdbBX3ifIaJ/YHX86m6GMUkiqSon8ihlFxktJMOX1EC+vFerj+UsgepP8ykTKGqOzNZjh0BcEENyeuc+jnNoGX1kRJGcc1THllGH3thNkxzWwcodMFMDxeFfPsbbtq2egIBKpPZR7zIiA0Ri7Bs+MYHFI5CLgzvVLCa0dyyq8M
+X-Session-ID: U2FsdGVkX18LmcvnDYfh9WYn71KaTPiFb/qr/h3quTA=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=gLjjdsEdv0Pbm4XVEchsCcS33KJOkMYFO99PXOHQR40=; b=NC4WEK61oQM/KhghGNKUNk2xjZOKrjnbnurvBrttUVvsg1iNKvusto8lelrZNNPU/cJ6/TxktxAzdmVaR5xD1/vK4YCXXv6GQw2jgL+zdi6NKwdsajQxK7+8qo9lAtjBanXYgnYkNV7PMsUfAf/Cgg53pZzvkOojbTwgtrR9ak8=
+X-HE-Tag: 1796408490-833022
+X-HE-Meta: U2FsdGVkX1+OBu9bIodQqH/j1iQ7dO/mNk1qaTg4Emq/wBlvTaDfb1FXmA/C50wCEWRDLuUm9fz5GYkAUQcnDKlLDI56cFrorp87wvL+F5QkCamT7qzspXn5Ps4HTK3NM+d9e2vTQ22j6TxA7Siqw7WB1JeW7Df0QZ8HF3Aq8L35MTYetqlHHcE+DT3y30B4ChZfFSYv2v5/S8ebo8/EuX+JJGoqqOEyh0sNnLS3+bShRQv+kpyiTCrQEY5lesV2PHXcyG67Wtzo7B6z9bMu/huAIEimpogdPFTkFhTZRw+8lPInG6yxrjtDYQAvOTm/ZBAXMOGce5YhGdCrrjvIdjGnspmQXfs8
 
-On Fri,  4 Dec 2026 23:36:29 +0700
+On Fri,  4 Dec 2026 23:36:30 +0700
 EisenWalds <aerovynqueque@gmail.com> wrote:
 
-> find_event_field() assigns str_has_prefix() to an int and uses the
-> assignment as an if condition. The int type truncates the size_t
-> returned by str_has_prefix(), and checkpatch warns about the
-> assignment-in-if pattern.
-
-Checkpatch should never be used on code in the kernel.
-
+> sanitize_field_type() removes __attribute__((...)) from a type
+> string. It has two issues:
 > 
-> Separate the assignment from the condition and use size_t for len.
-> Also drop the redundant initializer of p, which is immediately
-> overwritten by the loop.
+> 1. strcpy(attr, next) is called with overlapping source and
+>    destination in the same buffer. Overlapping strcpy() is undefined
+>    behavior per the C standard; use memmove() instead.
 > 
-> No functional change.
+> 2. The word boundary check used isspace(attr[-1]), which skipped
+>    attributes that follow punctuation such as "*__attribute__((...))"
+>    or "(__attribute__((...))". Check for identifier characters
+>    (alnum or '_') instead, so those forms are sanitized correctly.
+> 
+> While here, compare against the buffer start (ret) instead of the
+> moving search position (next), so the previous-character check is
+> skipped only when attr is at the very beginning of the buffer.
+> Also cast to unsigned char before isalnum() to avoid undefined
+> behavior on signed char.
+
+Ug, more AI slop :-p
+
+Is there an event with a field that requires this change?
+
 > 
 > Signed-off-by: EisenWalds <aerovynqueque@gmail.com>
 > ---
->  kernel/trace/trace_events.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
+>  kernel/trace/trace_events.c | 27 ++++++++++++++++++++++-----
+>  1 file changed, 22 insertions(+), 5 deletions(-)
 > 
 > diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 394d7cde1..b5cbdd31c 100644
+> index b5cbdd31c..d7637eb08 100644
 > --- a/kernel/trace/trace_events.c
 > +++ b/kernel/trace/trace_events.c
-> @@ -263,12 +263,14 @@ static struct trace_event_fields *find_event_field(const char *fmt,
->  						   struct trace_event_call *call)
->  {
->  	struct trace_event_fields *field = call->class->fields_array;
-> -	const char *p = fmt;
-> -	int len;
-> +	const char *p;
-> +	size_t len;
+> @@ -3605,8 +3605,19 @@ static char *sanitize_field_type(const char *type)
 >  
-> -	if (!(len = str_has_prefix(fmt, "REC->")))
+>  	next = (char *)type;
+>  	while ((attr = strstr(next, ATTRIBUTE_STR))) {
+> -		/* Retry if "__attribute__(" is a part of another word. */
+> -		if (attr != next && !isspace(attr[-1])) {
+> +		/*
+> +		 * Reject if "__attribute__(" is part of another identifier,
+> +		 * e.g. "my__attribute__(" or "_foo__attribute__(".
+> +		 * Checking the previous character is enough: alnum or '_'
+> +		 * means it is still part of an identifier. Other characters
+> +		 * (space, '*', '(', etc.) are valid because C allows an
+> +		 * attribute to follow punctuation, e.g. "*__attribute__((...))".
+> +		 *
 
-NACK!!!
+Do you even understand what the above says?
 
-This is exactly the use case I created str_has_prefix() for. It returns 0
-or strlen("REC->") so there is no chance of size_t being truncated when
-compared to int.
+> +		 * Cast to unsigned char to avoid UB when char is signed and
+> +		 * the byte is non-ASCII.
+> +		 */
+> +		if (attr != ret &&
+> +		    (isalnum((unsigned char)attr[-1]) || attr[-1] == '_')) {
+>  			next = attr + ATTRIBUTE_STR_LEN;
+>  			continue;
+>  		}
+> @@ -3618,12 +3629,12 @@ static char *sanitize_field_type(const char *type)
+>  			attr = ret + (attr - type);
+>  		}
+>  
+> -		/* the ATTRIBUTE_STR already has the first '(' */
+> +		/* ATTRIBUTE_STR already contains the first '('. */
+
+Useless change.
+
+>  		depth = 1;
+>  		next = attr + ATTRIBUTE_STR_LEN;
+>  		do {
+>  			tmp = strpbrk(next, "()");
+> -			/* There is unbalanced parentheses */
+> +			/* Unbalanced parentheses. */
+
+Another useless change.
+
+>  			if (WARN_ON_ONCE(!tmp)) {
+>  				kfree(ret);
+>  				return (char *)type;
+> @@ -3636,7 +3647,13 @@ static char *sanitize_field_type(const char *type)
+>  			next = tmp + 1;
+>  		} while (depth > 0);
+>  		next = skip_spaces(next);
+> -		strcpy(attr, next);
+> +		/*
+> +		 * Use memmove(), not strcpy():
+> +		 * source (next) and destination (attr) are in the same buffer
+> +		 * and overlap. strcpy() with overlapping objects is undefined
+> +		 * behavior according to the C standard.
+> +		 */
+> +		memmove(attr, next, strlen(next) + 1);
+
+This is probably the only part that I may take, but unless you do this
+yourself with NO HELP FROM AI, I'm not taking it from you.
 
 -- Steve
 
 
-
-> +	len = str_has_prefix(fmt, "REC->");
-> +	if (!len)
->  		return NULL;
->  	fmt += len;
-> +
->  	for (p = fmt; *p; p++) {
->  		if (!isalnum(*p) && *p != '_')
->  			break;
+>  		next = attr;
+>  	}
+>  	return ret;
 
