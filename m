@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353125;
-	b=vi92NQTSgVsUTuej3k6g7N+XhXBnFFqvkNKmus6HKejWMlnWJro2ebc3wRp6h5k89tVE
-	 46lY9tKDkAvY6LNmUaIovGy3bIs7ppGFJkdjCoFrzgH87FpnpILJ67RuEBq+YSujzB5hT
-	 lGpP7xCNAH6r/7p79JKvv6EGCF3jdcJUSOXEquU8Lw4PgvJwD6Cb2nDNfLztITF+czShp
-	 bAIYfo+fjx3rQdlfrPPLnNl2rCGWJrmqV5q1IPT17PfFixOL5nbnQOwotb3NBN284zXKE
-	 V+bfgGKflooekFeFPrqjJZGrF3j4F0DpUZlARl2EQr1FE3kn9utbanAhRqCZo886cFg==
+	t=1796353356;
+	b=YfNTCMKbdo67iW7Pdh616AX+cb6fe+aHxVB82BbC5uWrvGC7CuJ07r6aTcmCPVnkUykf
+	 7SuetcnVFM3NqQb8SU90/T/RxgibGi4QuiWdbHi3TzNJ3I8DyNwf70SyalXHtuvnZzXmG
+	 f5q2KwD23IDIaAABKZ/Alsqa7TzZkcS+Go+r+lz15YALjJ1tuXpkg/X1575HqFk47B42+
+	 rm2jqcRZbiUSvVLeFtEX4DHUh5U6qbQsMXDBKeBPEYd6i04Gf7DR5aRwsbP5/mmR5niQB
+	 rWSe2R4voDukNsOiUbwujm4C+lRZzyofC02z+tT2FkYFy4NiCLObD/d5g0TVTSoTxiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353125;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zk6om7NXpSqwoMfwJ8dKFpnDBTNF+5jo/ezWiuZiWVg=;
-	b=b7j3pr1w8ep2thxdKHUZkBRjFRinQ1mAIbepkAVadFcpC90FCeUTc8iwceSogGWcQQMj
-	 XHQDFpi4CqrMXhxopuehcjIXIhZDVzH+43YtpyLytj9B3PMioTZlqPB1lp1MNEFuVkStv
-	 5aHOzHDo8iE9S/UdMgd3yaYRCiIvOU+IElnfhrNViw0I9VwHjByDYGKWlyDnPjibXOu1q
-	 YJ0mKJczqqRwXKaNRfOT9kuEI6vf7vxFZRMZBpiTdZgtitf9Rg4XVf9/kVWdYWdS4EtHG
-	 9WUgAeaYwQ7Wd2pMKyTqgnoAr3RFbFjLNwHDXADW36VjhsdB2kjqC6g/zVNSkIpoFTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353356;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:Content-Language:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=pqhLhMfzl2okUd2HzPdUGrdQq5BQiT40KIZB4KeTJA8=;
+	b=vsvvuzhb9boxhEMQiGr8wsg22aO9zHFabJgqm2PxrBXxdtju+bkisPNFx1l149JqH/Il
+	 iNYWQikHICiZMyJmlsMuQPu/ldCK/PD98O8lWIfZYgn6qcx4A5VSveiYNRntO5BtqpyFs
+	 OFtDSticx01F9Z7FNjWfWbGM0ryD0W38CQJhoHVRIyP5rjbeV8mIS9Q/vZ7Clbe6uAWlY
+	 XSNewOOWjE735EcGOK2WRLJlYZhIprfyrS/IiW4BZBrFDn5z6DCg9eJy2G2PYrG6rBB4z
+	 tQf61duf7g8JOLFO7ah8bKO22FGbEFsw0zfz/QUQNAk7J20sFb+BdokaI6cb7NZadDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk9GuUKu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649B4606A322;
-	Fri,  4 Dec 2026 02:58:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk9GuUKu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7A181F000C2;
-	Fri,  4 Dec 2026 02:58:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796353125;
-	bh=zk6om7NXpSqwoMfwJ8dKFpnDBTNF+5jo/ezWiuZiWVg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bk9GuUKuZ/IeSfJ8AI7w4mV9JRsz/i3ayubeycnvxiMhyhqsHbCI/fpKoQc9/x1M6
-	 MwgBxO7NbXKiHJCSxUK9NHgjcgRD1/xJG7dsOb3N75NgD8OeMZldlv6IN/n/EvPsr1
-	 jSmhX2GHWi++l9xz5/mQGREZSqawGTrHDhhQTJP2Bu4wuApx583MaHUSbo7yTecCDS
-	 0irUV2VVQD9lV3ViGZqCK1WOd9xs4D6IckpE1Ku8R3rJOe/l+9ENmmlNZ3HJTM/Hf1
-	 QqhMcDrkSXkqgooLzRZHtIShPtwI0Ic1C+CMydGi+nMSSDE8Hb12VK+/s+8Cqfu9lG
-	 2XKn+eD0vnQ7w==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: rostedt@goodmis.org
-Cc: Shuah Khan <shuah@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 13/15] tracing/filters: Fix error positions for CPUS mask parsing
-Date: Fri, 04 Dec 2026 11:58:42 +0900
-Message-ID: <undine-1796353122157410797-f8b043df2c70178c@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261124194434.21d76102@robin>
-References: <179323784538.740114.15323117974242744566.stgit@devnote2> <179323796570.740114.12151091552524337676.stgit@devnote2> <20261124194434.21d76102@robin>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9A1E60A2609;
+	Fri,  4 Dec 2026 03:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A1E60A2609
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [111.9.175.10])
+	by gateway (Coremail) with SMTP id _____8Bxd7VILRJrh5slAA--.11679S3;
+	Fri, 04 Dec 2026 11:02:32 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.9.175.10])
+	by front1 (Coremail) with SMTP id qMiowJAx3c47LRJrQVk5AA--.47110S2;
+	Fri, 04 Dec 2026 11:02:22 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: cleanup dead static ftrace files
+To: Julian Braha <julianbraha@gmail.com>
+Cc: chenhuacai@kernel.org, kernel@xen0n.name, rostedt@goodmis.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, guodongtai@kylinos.cn,
+ lianyangyang@kylinos.cn, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+References: <20261203193302.2572186-1-julianbraha@gmail.com>
+From: Jinyang He <hejinyang@loongson.cn>
+Message-ID: <ff9ace82-1f22-a493-1a39-ef357f90d357@loongson.cn>
+Date: Fri, 4 Dec 2026 11:02:19 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,29 +55,51 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261203193302.2572186-1-julianbraha@gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Language: en-US
+X-CM-TRANSID:qMiowJAx3c47LRJrQVk5AA--.47110S2
+X-CM-SenderInfo: pkhmx0p1dqwqxorr0wxvrqhubq/
+X-Coremail-Antispam: 1Uk129KBj9xXoWrZry3uF1xtF1fJw4kJw4DZFc_yoWDtrg_XF
+	97G3WxGr48Ca97Grn0qr1rJw1UX3WqqFnYv3WUJr4kXFnxJrsxXr4DXan8Z3s0qF4kWr45
+	ArZ5Gw1DZw1jyosvyTuYvTs0mTUanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUbq8YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr1j6F4UJwAaw2AFwI0_JF0_Jw1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
+	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_
+	Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
+	CYjI0SjxkI62AI1cAE67vIY487MxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48J
+	MxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI
+	0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y
+	0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxV
+	WUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1l
+	IxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUcbAwUUUUU
 
-On Tue, 24 Nov 2026 19:44:34 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> On Thu, 29 Oct 2026 10:39:25 +0900
-> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-[...]
-> >  		/* Skip CPUS */
-> >  		i += 4;
-> > -		if (str[i++] != '{') {
-> > +		if (str[i] != '{') {
-> >  			parse_error(pe, FILT_ERR_MISSING_BRACE_OPEN, pos + i);
-> 
-> Instead of moving the i++ to below, couldn't you just make the above:
-> 
->   			parse_error(pe, FILT_ERR_MISSING_BRACE_OPEN, pos + i - 1);
-> 
-> ?
+On 2026-12-04 03:33, Julian Braha wrote:
+> Linux v6.17 removed static ftrace for architectures that support dynamic
+> ftrace in commit 9b4d5d330fcd ("ftrace: Make DYNAMIC_FTRACE always enabled
+> for architectures that support it"). Now, the DYNAMIC_FTRACE config option
+> can not be disabled when FUNCTION_TRACER=y, which makes ftrace.c and
+> mcount.S dead code.
+>
+> Let's remove these dead files, and their impossible Makefile branch.
+>
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+> ---
+>   arch/loongarch/kernel/Makefile |   9 +--
+>   arch/loongarch/kernel/ftrace.c |  73 ------------------------
+>   arch/loongarch/kernel/mcount.S | 101 ---------------------------------
+>   3 files changed, 2 insertions(+), 181 deletions(-)
+>   delete mode 100644 arch/loongarch/kernel/ftrace.c
+>   delete mode 100644 arch/loongarch/kernel/mcount.S
+Hi, Julian,
 
-OK, that seems cleaner.
+Thanks for the cleanup. The dead #ifndef CONFIG_DYNAMIC_FTRACE branch in
+arch/loongarch/include/asm/ftrace.h is still there. Others look good to me.
 
-Thanks,
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Jinyang
 
