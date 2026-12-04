@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353404;
-	b=XEkc1MfCnE4d5xGt9zzCIgXdFa7xyD/LlzwKThdsBDsuNsvBlkoG+cKA5lS2QnBAPk85
-	 dUBZ3ijuH23Lc4EbOVyDSNjBrIkQysNpiuUnpwifqINWb9WqtU6A/tVqz6OZzO4AQ7CPp
-	 WDn3WqD5RbnocwsqRmW9gPtfhg32rZonF4AjWfb6r1Iz8b84mSFziu4i006/TaasgjXfw
-	 5ZF2+1s88zN+9L+0zX3G4ZL+nkZxmZWcDc6TO7zwSroi6ywoxMMymJk31dpxDhzxfrXS7
-	 h8o6KwvND89m3e09Lv4oZhwV1jqoAPtWhke/S4gN9UhzZIh/q87+4rBgrYodtW2Tt+A==
+	t=1796353513;
+	b=hcQZFvuVs7VHVNbk+fgjBnGfNrSavulAcX+zpi/xmuugKewn5OA/6K1lxrdDmnb3MsOq
+	 L9KvQ0w3hmoF5cdEI2nRyv76xiOdJCZYFlkTAyL65GwrSJ1bK3zYsYVmurcxpr/gC/7RJ
+	 jjqGXGEjQBHrLIJ6WJgPg5wzvRCBOhqXbF/8eZFzxU9Vhakw3OPIYQCLYXOGl2tnsGdTl
+	 bIa8C1US+vJCsiMBz41zn42d6ZKlWxaunEAvRg3Eyp2wO8EO799k0UHPP5Um/dn+J95i4
+	 WSGiRArxZSGsPsLVR1wCJc8wotgIOss58VzaI/EICxssW8JQo+1r4zqK/aIyNydVwig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353513;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8lzKYbO5BQFkulsK2xjo9AvBNW8heBnDf8vueFxQ/xM=;
-	b=CRbY5N2vuI2uDqVYwrBDI512sKcV7AxXXRrvqR3VFrKPYzIMeuh1vuAlhVAJKKPq5E84
-	 zixIG/TvQdH8+llvTEX2XCTd0wAleztKLnxZp353/wq7Sw6EoSHyqKI7GAVMmQgQaAx+O
-	 6LnNoemZyqc4YDGv3YkeWykTFopwifMejNw6pK8o/JNkKjaxabRSGmi1EI4AWpihZ2r62
-	 J1rqUSIjpe6bBjSExJkIJ2/ndmUaWG4n8E+m9we7uT5WmMVBWbJN7npRF+ZJGGJ4bwWgC
-	 JQrJXPHDiQW5GJhrnOuwg87sWKk6Syx0BvdSmjbce7/c4NXMrENMfEQ1uat8VmFHf3A==
+	bh=huy28erq1USLi5g45Ac50Rdp1vxe0LumbO2QBlcvEc8=;
+	b=ML/+4u2tCsn0DK4rPAqu5uKVbNTUDq9RkqNHxCBKsugAIUC0Hgi0uH5Td9R+W2sYI1uQ
+	 7LYosD2yJMFyipFH+gGdgnLvID+jHZXkn+GdiqT/LORbRLc5h61m6f59v1uAfPgN0Gu88
+	 HnzRvJ+gwgd+7SHGD6GyJxmqvqNe1SqUWUcgsK7GdaPf0SjrSeRValjz0Gbq5uPzcdoe5
+	 NVKqUJcIr+mFpP/kKTEItNNvox1agOZJ2CXrSfmJuALpJyshSCCFx8TRmFYPgl/ZiQbQz
+	 Lont9KUBaTsNGN4sd/rzLLcpM9azSPCFjH6flVAGchbwqTLaMiNSnezxDt71taJozjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i571Ci1u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RTXT/TgM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A7C606A32D;
-	Fri,  4 Dec 2026 03:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBB0606A322;
+	Fri,  4 Dec 2026 03:05:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i571Ci1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E49D81F0092C;
-	Fri,  4 Dec 2026 03:03:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTXT/TgM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DCD1F000C2;
+	Fri,  4 Dec 2026 03:05:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796353404;
-	bh=8lzKYbO5BQFkulsK2xjo9AvBNW8heBnDf8vueFxQ/xM=;
+	s=k20260515; t=1796353513;
+	bh=huy28erq1USLi5g45Ac50Rdp1vxe0LumbO2QBlcvEc8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i571Ci1u2S+m5xv5iuaDRcJ8k7WxP5Ju21cuQFun5yzmWEIqskt1f4vaS5aOCLF07
-	 FlNEvL5WzjcmfDll2npekmIAYCiRN8zZAlnIt5QmoW29tT7nzeTBvlWILip9GEcoC/
-	 xfxH0xTFGLHOt5TotEqyDxYDM5EYm0CaZ8iP5Tw6zwykmcorHbd7utRG0toIOk4rKT
-	 kftFjZqI0bS6BU7p5Ry6Dor/AVSJkndzDv74l0N6/J7AGyQkk6PA4lusmCpj6Y1FVL
-	 Dl94p9vYUjkUJl1dF16Gi3ALiJQqol6gAq87m91daLxxAoCCIJ81Rn6KIZo2cE4mxo
-	 E3r63/jMDnnHQ==
+	b=RTXT/TgM+r9Km2Ja0atzTciZw8dK5INY3ZfPXO3JJMIzU+uCMTbhFBprQsCQYAVMW
+	 6wrWHF1mmH3LxQ6AW9294GOMmAi12n6hzlVLGEaXfS8y4cL/ox234Mi+++fEAAw/uO
+	 tqJV8O45TDeFh8YXdN6n2bJ5uYvRgcsZjA4xOfRtBjPxH5aO+drmR/k5pLdDQlCXv7
+	 sFVsMtYB3vxSAJqG1XVG6VXsQbhV0avJQrktjMPRt/kRZa1/T8ivC/ksLNAaoo8lkw
+	 To3yDIj6FXSSl5JVHl0zzmUxUbnBEJU++ucuGZMXg2OFiyIMj7GZMJvQ6RGBsR0MRy
+	 WygY5IHzcMZYw==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: rostedt@goodmis.org
 Cc: Shuah Khan <shuah@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 11/15] tracing/filters: Fix error positions in filter parser
-Date: Fri, 04 Dec 2026 12:03:21 +0900
-Message-ID: <undine-1796353401246583418-db928bcff9756d98@undined.local>
+Subject: Re: [PATCH v4 15/15] selftests/ftrace: Add event filter syntax check test case
+Date: Fri, 04 Dec 2026 12:05:10 +0900
+Message-ID: <undine-1796353510613750674-216066fd301df36f@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <20261125205602.3699ba86@robin>
-References: <179323784538.740114.15323117974242744566.stgit@devnote2> <179323794702.740114.679129900715570251.stgit@devnote2> <20261125205602.3699ba86@robin>
+In-Reply-To: <20261125204717.260e01cf@robin>
+References: <179323784538.740114.15323117974242744566.stgit@devnote2> <179323798449.740114.5416715723328926616.stgit@devnote2> <20261125204717.260e01cf@robin>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,32 +61,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026 20:56:02 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> On Thu, 29 Oct 2026 10:39:07 +0900
+On Wed, 25 Nov 2026 20:47:17 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
+> On Thu, 29 Oct 2026 10:39:44 +0900
 > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 > 
-> > diff --git a/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc b/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc
-> > index 6c190620db47..2c900873ce3c 100644
-> > --- a/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc
-> > +++ b/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc
-> > @@ -10,6 +10,6 @@ fail() { #msg
-> >      exit_fail
-> >  }
-> >  
-> > -ftrace_errlog_check 'event filter parse error' '((sig >= 10 && sig < 15) || dsig ^== 17) && comm != bash' 'events/signal/signal_generate/filter'
-> > +ftrace_errlog_check 'event filter parse error' '((sig >= 10 && sig < 15) || ^dsig == 17) && comm != bash' 'events/signal/signal_generate/filter'
-> >  
-> >  exit 0
+> > From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> > 
+> > Add a new ftracetest test case (filter-syntax-check.tc) to verify valid
+> > event filter expressions, error_log caret reporting for malformed filter
+> > expressions (empty filters, missing fields, unbalanced parentheses and
+> > quotes, dangling logical operators, invalid fields/values/cpulists),
+> > newline truncation on multi-line filter input, and error returns on
+> > invalid subsystem filters.
+> > 
 > 
-> This causes older kernels to fail.
-> 
-> Is there a way to have it check both?
+> I added this and it fails on a kernel with this series, so I'm removing it.
 
-Yes, I made a patch [1] to support multiple carets.
-
-[1] https://lore.kernel.org/all/179622480672.618733.5201288220652463257.stgit@devnote2/
-
-Let me update remaining patches with this test updates.
+Yeah, this does not work on older kernels. Let me fix it with new multiple
+caret feature.
 
 Thank you,
 
