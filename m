@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354992;
-	b=g38OTiJzIROrLJVOMZR83xl1H0XSCifdQw5s+KgmWaeQObnWUWVxL/JZSQGGhSYvQW8D
-	 DozPuLjhGR5riCdPF5iARQhIshaj5UmoGZOBRnpfMDDZANHlynzSWMuzhNzG0ve4Xr3xJ
-	 DyokDMhJaIm6qEE1aPdvnyzbC/8kWqIm7/6F6KN3lxZ2RhyGjBFB2y5rTgFI23Uc8SP51
-	 yzoz40FxbDiDrXMeaS9CdRcvBJEYdmC9ry9uxtNxb88Y82IzcWpGfbNXC0Rm/2rXqWM34
-	 sx1iJWCwklqJW50auBSVaAKYnVAn8XerJ5Yn6UH2oZxAT+tL7mrnDTPGcvTShdxXyUQ==
+	t=1796355408;
+	b=EVItr/tRMwY7vNvB+VyqjjvTJX0YpreF0ZbhifsDwgsGGnAqTCp4SJYowpaGRoMA33ST
+	 8lipS5VVG/x4iV2P6kbNvNRpzhRiVHfVTrja2wR7OOCdT1SymC3jJOxRVosgsLbg5AWSq
+	 v8WbLhbsI/Jc1/RCFaOL/FF6mUiZ4QFt3yujasVR43L6FSoeiEhclkjANl6YFSgLaQd1D
+	 UsVHG0WaHboPiQKqpIr/iCqV0o9lFPFb7FIqSXk6nCG4OfcgQMsTNZfRB9T3PLtkmVJUN
+	 Aqe5jMaf3vfMloMX1CKXAoH3lRWx5fGTUcbcnfiocQOnBiBmtXr3wiPN5Dc5awA9C+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354992;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k3EmxKuXtMk0EDeoqBn5LSNI80JLpLZnY6PEvOia1JY=;
-	b=TO0h28fIk6206yQpXpx9+xPpNL/pTyiszM5/8vPMcZHkS9UA90v5ZpcYSdGA9PQabeSK
-	 5gEGIU8PsZGY7RnENepk8XFfTvLeGrxLL36u8RzLFC61oFIxGd/4VaDHh74zY3ArN0XUb
-	 jsFyH7DWDidh8JIpQePDXp82+TCGEaTxvgVFBRtW6YBCFJd3pnVCkILxeIqED8VYS84fL
-	 R7WFDYzG3TnMWUSXqHU1ulhqbdcHrHUQumMcIejR/l+JQy6KiQWoLekqdIzo8Uppu/Sb2
-	 jBrXeZZT8a4UuDoO84xLXlwtcXBk295Dc5hvHMnSWtulzlFbx3enHdm/Jo8mdAYDvqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355408;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
+	b=opWpg2OM2BeFntBQumbTDkbv/Rmw9NCAhvcyZJhXGSVhCLdSeRs/45UL+SOfxvIMyk16
+	 655n2/D3vM1B0/8F84GFRQf2b62GhvRRZHQPCpIq9vkaxBHlY6pvhFf/zOeAAVVVnjUXT
+	 VO/JIhhLLPfx2ZzFtJDz+oV8JJpMhhE3fnrAmMQjaRMka+hapi+cUuckPSQdNgNHkzdaH
+	 ELO7jxRBarv8EutGpxWW5qQBNNqd1GyWPzSrD8aVTp21kmz4ydb1gPiLJh0JLTBHgBLS9
+	 X0F1PjxiponADFVKKOzxodMjJ2QTssqKxltAE8o5nrts6qi51hM3GZEq5Zpfhrm+CKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mr1hQwCp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=m13MSw3u;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE77606A322;
-	Fri,  4 Dec 2026 03:29:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54BF606A684
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E54BF606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mr1hQwCp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8A61F000C2;
-	Fri,  4 Dec 2026 03:29:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796354991;
-	bh=k3EmxKuXtMk0EDeoqBn5LSNI80JLpLZnY6PEvOia1JY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mr1hQwCpPxnp06UuMxnrGYC+StfU3XCUtEP0CUhocJoShuu3y+Hl0VrGtxnylaQb/
-	 scShLbXjBm+gNWsSSwFLYOJWOQ2xUIYTY97ZYhhnEyA2vkw9L1VSbXOiZIPFSjSK7F
-	 +GCLRMq3mxLwLq/i1DMj2hpIslraVPmymCD2G3g8SQyUh59GzP8tX2f7Ee9LLXF2B6
-	 icuOkgHxqvrJ3Dq3SIyiHeMs1nGXAJAMLuXzRWEbc9DYSkb70qS7BfakKJci6RCRsh
-	 GmrHMlae15xnX6cJg793HG/rTguKcwClqVQSOGKa08nFT1siV5QrEJ0oAjHc24Kccp
-	 VHE/eW+opjhtg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Antoine Tenart <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] tracing/probes: Guard probe dispatchers with tracepoint_srcu
-Date: Fri, 04 Dec 2026 12:29:49 +0900
-Message-ID: <undine-1796354989220575981-7aae146b9ada56e1@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <undine-1796263434843269538-24408f00819fcaf0@undined.local>
-References: <20261202162333.168965-1-atenart@kernel.org> <sashiko-outbox-246248@kernel.org> <20261202134534.45108fef@gandalf.local.home> <undine-1796263434843269538-24408f00819fcaf0@undined.local>
+	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=m13MSw3u
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-949657a20d7so37108185a.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:36:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796355407; x=1796960207; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
+        b=m13MSw3uXDlyZRuJYpmDlap8AOOzu1SvH7kSFsUzdFg/klrgA9abskZp1+P4nDPZUk
+         OVYTx7xr++NKc+j9xWuR/iKkTLdKEPtmSuHEpU97+eEXr/68GaUjh9f9oIaJYGwtV8Kg
+         2xDpCTlrsdwmPHO3Hcphy8ZG6UN3Fy49TaH98NIRGEqHTSH1TCxQX7ydBJdEfwyP7W0I
+         3rXPP38/bQaxOJ2YMNjhu9fOibT8BPbcKpBHQV2WO0ZcpPSQWzsvhUwDCzOvmPxcI2lq
+         4WSo3MS7lX21q4seS/u+ZHRr+hoqoOnlnNwYMFYJahx88Utj26QHez+2fVfNR51KnyZv
+         W3Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796355407; x=1796960207;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
+        b=uKjcg1c465Cv1DwdbT6w9SOQ2hTIozsE8RFkculyAGDAN7833lVZnW7zqzG672zL3p
+         mwcQrQZbtZrAJijIdP4YOZ1pZnzyLg/NOivKm4ZbVL0lo/uHKIrgPL7tHBv/WXgtb1F5
+         GOd7Rz6b18K/eW/IzRQ48odk4A1vMR1FhqMWJ8HBnZx3GAuG8kZojVIXA+D9U32FLOhg
+         kQPl9eg1/ajry3WPosM5CWrhr0b7qax9kYoEdjjpnlSexFjnLGqFAK+hIspHkAqWH9t2
+         m5FL1lcBOTcI6JzA9pfs9nyDHkldxt7+iCMBLW4MGBwJ0vF9jbuJyzdLY+3mCJqUjIsO
+         38wQ==
+X-Forwarded-Encrypted: i=1; AL+hErHBdIKhSQN5ZsxOZeEYqsVBESYffrhpyuX6neLWRlfu5FvsoZ/hOOpoqUj8hygBOSTRY67uXLH7QsD/VlwphoJcCyM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rqoSiF843sQ3xkiFtQrDc8jOSGZE06YrF8A5Yo/pFFSO15K88
+	hOCNPDIioLOj3O3KFoh2rvLddPtqsp5egGIqkBO4AmC0zEuTS3md0lqvaRIP9RUB17w=
+X-Gm-Gg: AZFdTZfkAs1/DlM6GnMDcrHan0IHtUonqnp/6OfgeKgoOcVnd/xO3DkaKwC0ZPtS1SE
+	BTYfTR385LibiufolAXiiz/Udp5Z7I+Hpoh2CLceYfw0zv0VzNSCUSOTS/XFFOUzhpCIzKOl14s
+	y1O5d4T9pGL/O5Rey20NXcqwtil6AwKkboKtYUB3CjAjVEL0ADzKx9m6bAdSaXFnFc0U945cnBf
+	rzlOji2RoppeV2Yu6g/cQGowqzDAPvZjJK6Ze4I4fQSuJcmAV9uCN76xj8Y9oPzuhMACNWdsNlN
+	x4SgIvUKvRwuHS4hUJ9SVFtZLZh7j8VAvbrthxDjL+ECoBw7TRcBOrArcUBFmrJS4j6nQ214Gqu
+	n5mZja3Iq6v+11u90HoXKNaLZM9IF4sj8S3nzgGvs2F/0nW3s9vK8yDp5EaNLpi179UL3aA7llK
+	Zw+BUdbBFcxp+dNaZzPRZCgm3B9OEx34Qm5XhkBIxWMOuk6uNvhnTbmTO2yGGszSm83bHYro9z1
+	SQBHkEs1GKityq/O9PvGKSKoxiaYQMXl/FDmn18WrJzyYU8TwN8UNTyovNsvdS6U+Lr0Pn5AdPh
+	E2yNDYn1VaYxf4bHxPuwEVJevRk9GFRxalPdQQvczOvGBWYKao8gFrPr0DhvWbq90JpTYTMcPzP
+	sj/sH4nc=
+X-Received: by 2002:a05:620a:4889:b0:93c:a191:88fe with SMTP id af79cd13be357-94a82690380mr117680885a.8.1796355406678;
+        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f5166c5sm131422285a.37.2026.12.03.19.36.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,164 +89,112 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 11/11] nodemask: add cpumask-style operation size
+ bounds
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yury Norov <yury.norov@gmail.com>
+In-Reply-To: <aw9f3BAkEtF3-4TF@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-12-ynorov@nvidia.com>
+ <179606877701.412063.14508847057119050581.b4-reply@b4>
+ <aw9f3BAkEtF3-4TF@yury>
+Date: Thu, 03 Dec 2026 22:36:45 -0500
+Message-Id: <179635540504.2841792.2005044088717378533.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Since commit a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of
-__DO_TRACE_CALL() with SRCU-fast"), tracepoint_synchronize_unregister()
-waits only on rcu_tasks_trace and tracepoint_srcu, and no longer waits
-for a standard RCU grace period.
+On 2026-12-01 19:01 -0500, Yury Norov wrote:
+> > This breaks cpuset.mems :
+> > 
+> > 2 node host - {0,1}
+> > 
+> > echo 0-3:1/4 > cpuset.mems 
+> > before: succeeds - result: {0}
+> > now: ERANGE
+> 
+> Here user explicitly refers non-existing nodes 2 and 3. So, as for the
+> patch #3, it's unclear, do we erroneously accept the invalid input? 
+>
 
-However, kprobe, fprobe, and uprobe event dispatchers still execute only
-under standard RCU protection. Once trace_probe_remove_file() defers
-releasing event_file_link and trace_event_file via call_rcu() without
-an inline synchronize_rcu(), teardown paths that synchronize via
-tracepoint_synchronize_unregister() -- such as event_trace_del_tracer(),
-__ftrace_clear_event_pids(), trigger_data_free(), and
-perf_trace_event_unreg() -- can free trace_array (file->tr), ring
-buffers, PID filter lists, trigger data, or perf state while a probe
-handler is still running.
+You assume they're non-existing.  They're not presently hotplugged.
 
-Guard the kprobe, kretprobe, fentry, fexit, uprobe, and uretprobe
-dispatchers with guard(srcu_fast_notrace)(&tracepoint_srcu) so that
-probe execution is synchronized with tracepoint_synchronize_unregister()
-while keeping standard RCU protection for call_rcu()-freed objects and
-avoiding inline synchronize_rcu() in trace_probe_remove_file().
+cpuset.mems can contain valid but empty nodes, and this is allowed.
 
-Also update the stale synchronization comments in disable_trace_kprobe(),
-disable_trace_fprobe(), and disable_trace_eprobe().
+> Any example with explicit boundaries is vulnerable. The above 0-3:1/4
+> would work fine for 2-node machine with MAX_NUMNODES == 1024. But if I
+> will recompile my kernel with MAX_NUMNODES == 2, it will return ERANGE.
+> It already happens on master, and nobody complains. 
+> 
+> > echo 0-1:1/_ > cpuset.mems
+> > before: succeeds - result: {0}
+> > now: {0,1}
+> 
+> Did you mean 0-1:1/N? 
+> 
+> I'm one of those who invented that N notation, and I'm pretty
+> confident that "2 nodes and 0-1:1/N" simply means all node".
+>
 
-Fixes: a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of __DO_TRACE_CALL() with SRCU-fast")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
- kernel/trace/trace_eprobe.c |  5 ++++-
- kernel/trace/trace_fprobe.c | 16 ++++++++++------
- kernel/trace/trace_kprobe.c | 13 ++++++++-----
- kernel/trace/trace_uprobe.c |  2 ++
- 4 files changed, 24 insertions(+), 12 deletions(-)
+Before the patch, cpuset.mems parsed range endpoints against
+MAX_NUMNODES, then checked which nodes the pattern actually selected.
 
-diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-index f65393fb1c10..9e9b2e53b42d 100644
---- a/kernel/trace/trace_eprobe.c
-+++ b/kernel/trace/trace_eprobe.c
-@@ -711,7 +711,10 @@ static int disable_trace_eprobe(struct trace_event_call *call,
- 	for_each_trace_eprobe_tp(ep, tp)
- 		disable_eprobe(ep, file->tr);
- 
--	/* Synchronization is done in below function. */
-+	/*
-+	 * disable_eprobe() synchronizes via tracepoint_synchronize_unregister(),
-+	 * and trace_probe_remove_file() defers freeing link and file via call_rcu().
-+	 */
- 	trace_probe_remove_file(tp, file);
- 
- 	return 0;
-diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
-index 9ab0871a6461..1152ec6f1f02 100644
---- a/kernel/trace/trace_fprobe.c
-+++ b/kernel/trace/trace_fprobe.c
-@@ -519,9 +519,11 @@ static int fentry_dispatcher(struct fprobe *fp, unsigned long entry_ip,
- 			     void *entry_data)
- {
- 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
--	unsigned int flags = trace_probe_load_flag(&tf->tp);
-+	unsigned int flags;
- 	int ret = 0;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tf->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		fentry_trace_func(tf, entry_ip, fregs);
- 
-@@ -538,8 +540,10 @@ static void fexit_dispatcher(struct fprobe *fp, unsigned long entry_ip,
- 			     void *entry_data)
- {
- 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
--	unsigned int flags = trace_probe_load_flag(&tf->tp);
-+	unsigned int flags;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tf->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		fexit_trace_func(tf, entry_ip, ret_ip, fregs, entry_data);
- #ifdef CONFIG_PERF_EVENTS
-@@ -1530,10 +1534,10 @@ static int disable_trace_fprobe(struct trace_event_call *call,
-  out:
- 	if (file)
- 		/*
--		 * Synchronization is done in below function. For perf event,
--		 * file == NULL and perf_trace_event_unreg() calls
--		 * tracepoint_synchronize_unregister() to ensure synchronize
--		 * event. We don't need to care about it.
-+		 * trace_probe_remove_file() defers releasing link and file
-+		 * via call_rcu(). Teardown paths (e.g. event_trace_del_tracer(),
-+		 * perf_trace_event_unreg()) synchronize with in-flight
-+		 * dispatchers via tracepoint_synchronize_unregister().
- 		 */
- 		trace_probe_remove_file(tp, file);
- 
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index 1dd6a6942eb7..474c7fd8da61 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -437,10 +437,10 @@ static int disable_trace_kprobe(struct trace_event_call *call,
-  out:
- 	if (file)
- 		/*
--		 * Synchronization is done in below function. For perf event,
--		 * file == NULL and perf_trace_event_unreg() calls
--		 * tracepoint_synchronize_unregister() to ensure synchronize
--		 * event. We don't need to care about it.
-+		 * trace_probe_remove_file() defers releasing link and file
-+		 * via call_rcu(). Teardown paths (e.g. event_trace_del_tracer(),
-+		 * perf_trace_event_unreg()) synchronize with in-flight
-+		 * dispatchers via tracepoint_synchronize_unregister().
- 		 */
- 		trace_probe_remove_file(tp, file);
- 
-@@ -1834,11 +1834,13 @@ static int kprobe_register(struct trace_event_call *event,
- static int kprobe_dispatcher(struct kprobe *kp, struct pt_regs *regs)
- {
- 	struct trace_kprobe *tk = container_of(kp, struct trace_kprobe, rp.kp);
--	unsigned int flags = trace_probe_load_flag(&tk->tp);
-+	unsigned int flags;
- 	int ret = 0;
- 
- 	raw_cpu_inc(*tk->nhit);
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tk->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		kprobe_trace_func(tk, regs);
- #ifdef CONFIG_PERF_EVENTS
-@@ -1867,6 +1869,7 @@ kretprobe_dispatcher(struct kretprobe_instance *ri, struct pt_regs *regs)
- 	tk = container_of(rp, struct trace_kprobe, rp);
- 	raw_cpu_inc(*tk->nhit);
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
- 	flags = trace_probe_load_flag(&tk->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		kretprobe_trace_func(tk, ri, regs);
-diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
-index fb7991543db7..a53ffd8b2790 100644
---- a/kernel/trace/trace_uprobe.c
-+++ b/kernel/trace/trace_uprobe.c
-@@ -1569,6 +1569,7 @@ static int uprobe_dispatcher(struct uprobe_consumer *con, struct pt_regs *regs,
- 	if (WARN_ON_ONCE(!uprobe_cpu_buffer))
- 		return 0;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
- 	flags = trace_probe_load_flag(&tu->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		ret |= uprobe_trace_func(tu, regs, &ucb);
-@@ -1600,6 +1601,7 @@ static int uretprobe_dispatcher(struct uprobe_consumer *con,
- 	if (WARN_ON_ONCE(!uprobe_cpu_buffer))
- 		return 0;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
- 	flags = trace_probe_load_flag(&tu->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		uretprobe_trace_func(tu, func, regs, &ucb);
+After the patch, it rejects anything in [nr_node_ids, MAX_NUMNODES)
+before applying the pattern.
+
+For example MAX_NUMNODES=1024 and nr_node_ids=2, 0-3:1/4 used to succeed
+and selected only {0}.  Now it fails with ERANGE because the endpoint on
+the range is 3.
+
+Maybe we want that, maybe we don't.  We should be open about the change.
+
+Another scan, this can also affect the tmpfs mpol= mount option.
+
+At the very least, please note this in the changelog and make it
+obvious. I will likely test this all a bit further.
+
+> I asked AI to find an example of using N in the group part of nodelist
+> description, and it found nothing deployed. I asked to check all distros
+> and major apps that would immediately observe this switch to runtime
+> nr_node_ids, and it found nothing again.
+>
+
+"clanker says this breaks nothing in distro code" is not good evidence
+because we don't know else is using these interfaces.
+
+It's good data, but not itself an argument to go forcefully changing the
+ABI without discussion.
+
+I'm otherwise ok with the overall direction of this, I just don't want
+to overlook these rough edges.
+
 -- 
-2.43.0
+~Gregory
 
