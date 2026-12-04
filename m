@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359470;
-	b=DP82JyG1RPgDnyltPdhpZe93k6MAQAKOHcs0kRvBFwy3HJg1Lp93IUil1bNfYjKdTCKB
-	 c/9Qn/bUrKp/gKHr1FxjMwrmvyJDLK627jY6+9bHNykYz0gUlbVfSrdbpoQI8V40i8qEn
-	 OCRdF9S+Mc9FBK2Hb2Dqr+Q90FLyeXS7c232/ZpX2mxcyt/t/3a6noAHq/uxYiw36dBv2
-	 QeaUQ8GpZ1SAHKPFjNRR3i0LGY0N4fzAPXb3FbTGDUqOZqKs+x7+jLm3I+q/kcsHjCOZT
-	 0TR+PotDKJ30azx3f3nbg0Zd6osgegGmkzGeVIl1YkShPP8R0Rc4AjSVu18LWM8NZFA==
+	t=1796360694;
+	b=XBxp698KomB06K+R5waisTgyiAXcUWiQGrM48OFFrNLTh1HFjFcryVbHgT9nIGdm+ceT
+	 Hl46PVZZ75Nm/Wt8SaLx6xkvF6BoMVPZ3rcTEfOLLGLdgOhvv9fbWhXwENfWmjuPSZI2I
+	 /vIBl458VyWf370IYQlg15il963M4hYF0yK+j6kJQ5CHCbCuJf4S468NGqqU3ePmKzdWU
+	 wRvbNctNHPoSEOmf7+ho5VNtgByvtOJDBXfCLtP9Jiqy3nvRRyo18hLugpFf2vdmXpu6S
+	 oGFxVvC0rweN/9wJ2rT2SMigIQhIbcRngiclLdco0Zc+piynYUqiCCAf8fGCueTJYfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359470;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
-	b=qHV2hFgqwm5QZoQwRQeNoTJhi/zx7lV4yFZgztUMLYCYc1ohkY4pH3LZhykmFVqDFnN7
-	 mW8QRRXfO5q755CgaXkOMtxR8dJ7mfCudmbILW2Euj0M6WBAGe3nKZ3huOK0RYrD0GRFi
-	 rNNPDUf/MDSG7tON/Ifv+Spo6HH6sk9B0PBTZDwo8+lLbvN3Q3AgSZViywOvlPXuB8YWZ
-	 8atxMITYa9VHvDvGBKmeKgBmFB3vXDcrN/PqD9WSZO6foioJJaPK95H+lcR33QrZFpvdI
-	 0qO2eG4PXKefVB/rX7GLtmzSdoDUuclVe2gp16Fwyn4L+qo8tJdYZHfXQ41LdkRTuNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360694;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=INoSdR0OhV/ZzGqyFKq11G53yEdbwD4hsl9NoR/GyNM=;
+	b=LTWT2z+nZEJ++m88oyra7ifh5+bBHd3HbHp/jXz3MNi8wV+wie4P1tRZErq9iDLS8xFD
+	 gStu6QDwL7mqQ43KnI+djwLVTdQkYRkm22dHYRcD0waK1wDmfuuKi/tOwG3fkKOJK0rZv
+	 +6iq+1sHbAfhAc4ISIbCwdTKKJ67tfrJQDK6m/IDFvRNMxem5enfSKKPdgThveWEygACf
+	 kmfPmpm7n3kTZcTFn5aEbV5xBTRIvgUUe+XXl4pmRdm1CwmZzYKsBrJ3KJFD7Kk2R+xQ+
+	 vZTzB3bOrv6+SZntsIkdCTa2OXLWTbsJVqNWhlsrW9TIoZsLO19mXbyGZaMu2Dh6Q+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SK/WBn38";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=gTC8zXUN;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="W2fQJW/o";
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C60606A687
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE5E606A32D
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE5E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SK/WBn38
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1961F00A05
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359470;
-	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SK/WBn38dqB7gOr46EKn7y1HJRBWilffH/lT7NZ6YGP4nwe7icJAX3aGFLKe7uD/M
-	 BLEKztI+UrIRojKEIGjVDHAj+HkSOyAaJ3sorHF3mZOujwbeEV1TnBNaIs/CuD0a/j
-	 64AcKp63wN7BdgRYuGtMbnj/09wWCrV+7GBWCbVT5lsKQPHlIl+6JCWywalsMtzHle
-	 SSSKcmdkyYhIzoOsEgnfqH3HBzRGZr6mYaMUfjPgqeWRBT8e4dqG8lhXm3eJ1w1JG/
-	 F4jqCvfgSYrpTmupN/l4Zq5L/AOpt64c1cf1Z+RW0yca2G3XVC2Ot2OD5Zvd2E8HRu
-	 2qFI4oOzDGMvw==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94961ed97bcso50900085a.1
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:44:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGHHIZzdQyoAIU31Nmn7Fil0m4ZwIrL6WO0yhaiflUiIJB2YSn3bSdOFUeEciDQ1+iwlys1pXN/D9aeeaJVXpD8Cj4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Dtg4L6gjyYNaw6CM6JqB/lmer6TNpFGhBQJUy3+hey+atkrOG
-	JiEr1un/gC8f8Op0wjepF9xQFCU9YuKRlV1pRNWO/lcHLwMi4Ar37zRd+bpWT40a1Z26BIOM1qH
-	nsOcnfXqbkjAhRBwX9MK9kZtga+n2d1I=
-X-Received: by 2002:a05:620a:468f:b0:949:6d95:f63a with SMTP id
- af79cd13be357-94a82f179e3mr137129485a.78.1796359469233; Thu, 03 Dec 2026
- 20:44:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=gTC8zXUN;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=W2fQJW/o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796360691;
+	bh=/DNiyAxIq9wSzVaOdkljrOJWnB0feby9hICPE0uS7sA=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=gTC8zXUNeQDUVBuNnL0OJnffCN8FB5MaVK5OfvlxHzDAxndG8CcCBmX3PDEJ07c3E
+	 sWAesXuLsAaw3FrePPf9z3sdZCbjVdK8aTgsZzmqXjcPDmp9BpfRPw96moswW7zexX
+	 uT2nG2JZZSJUNHliKaXqe4GZeiqLCuAZJAcbYwj0+h1ZG6kq7CI4NgPucFcVMDw1RK
+	 OFwhHUguu3Uqu5VGBZROFNsaMGSZNUL+YloNoJ/urDgsc0dV3dhjEr1FZKSXxkwnxd
+	 rDPGjO6BY1pvmnHgEAwk0Q17Ds3f5OrnWjqplk4QRR6031+bTiqKr8AJnUApILqjjY
+	 1k4wp54/dVinQ==
+Received: from kr1-hmac-real-7 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id OjYK4-sXQuu+tiyPRux7Og
+  for <linux-trace-kernel@vger.kernel.org>;
+  Fri, 04 Dec 2026 05:04:51 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796360691; bh=/DNiyAxIq9wSzVaOdkljrOJWnB0feby9hICPE0uS7sA=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=W2fQJW/ocz2QzWAHHCFXepqJ7DtieA6+AK+hGxj4VeuiL2OwXhlhYd3D6kamaw5C+
+	 0U1W10HzoABte9ylFMMC7fWTHilc2oIVM+dP/1buwDs6HV18LQW8U9HXNnFp89nwNG
+	 lVusuz+R7HGVgI1wHF8vUd4qoUsMjmnqs1P0UtSyOam10VM4WL240VeSNRkvLJETit
+	 CyEaiNPf42Tkyv8MvMyfQ5uMipVLyJRuRDV+oYlOYpfO7wdS3s3cp3y5oKwVhnYHsH
+	 pfzi5ccySy3z08uXUIdbsIyUx48C4gDFB5hpCUReXRrzh9TYKL6aK84ccZMXquvibn
+	 TmYh2YmeCtNeQ==
+X-Session-ID: 0FCEql9-RnCLj96liPIs4A
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: YdKZKqMlFqJZ+HmwaxU/+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 0FCEql9-RnCLj96liPIs4A
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 05:04:51 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Daniel Bristot de Oliveira <bristot@redhat.com>,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v3] tracing/osnoise: validate and safely print sample runtime
+Date: Fri,  4 Dec 2026 14:04:50 +0900
+Message-ID: <179633331752.64245.15271121236897350387@skku.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,102 +89,131 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
- <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-In-Reply-To: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Thu, 3 Dec 2026 20:44:17 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-X-Gm-Features: Aa3M54qzHdML2ey9EJpKWSmcRDb7YjeeKZ4J0JhPJ36NEj4bYZhLLWKkE5YU6NM
-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Masami,
+osnoise accepts a zero sample runtime.  run_osnoise() then records a
+zero-duration sample, and trace_osnoise_print() divides by that runtime
+while formatting the trace.
 
-On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
-[...]
-> >
-> > Does this make sense?
->
-> Yes, I understand the livepatch issue you are describing: when a function
-> is marked `inline` without `__always_inline` and the compiler generates
-> an instance, the implicit `notrace` on `inline` prevents ftrace (and
-> thus ftrace-based livepatching) from patching that copy, so you have to
-> convert it to `__always_inline` or drop `inline` for such cases.
->
-> My concern is that modifying inline macros globally could lead to the
-> exclusion of inline function calls, including those within the internal
-> execution paths of ftrace and call-graph tracing, from tracing (via
-> `notrace`), thus there is a risk of the loss of protection against
-> recursive calls.
->
-> -----
-> For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
-> `function_test_events_call()` before `preempt_disable_notrace()` and the
-> recursion counter check) call `arch_local_save_flags()` and
-> `arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
-> `current` via `current_thread_info()` before setting
-> `current->trace_recursion`, and `is_kernel_text()` (called by
-> `core_kernel_text()` in MIPS `prepare_ftrace_return()` before
-> `function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
-> architectures without an objtool-like static check for `notrace`, any
-> remaining or future plain `static inline` helper on those paths can
-> break silently.
-> -----
->
-> Also, regarding your earlier question about `__switch_to()`:
->
-> > Hmm.. Do we really have the protection today? For example, on x86,
-> > __switch_to is marked with __notrace_funcgraph. But __switch_to
-> > calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xt=
-ra
-> > is actually traceable.  Is this a problem?
->
-> That is actually fine, because __notrace_funcgraph on __switch_to()
-> is specifically for function_graph's current->ret_stack tracking across
-> the current task switch, not general ftrace recursion.
->
-> In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
-> if __switch_to() itself were graph-traced, entry would push the return
-> address onto prev_p->ret_stack while return would pop from
-> next_p->ret_stack. On the other hand, switch_to_extra() is called after
-> current_task has already switched to next_p, so `current` remains
-> next_p across both entry and exit of __switch_to_xtra().
-> This consistency is important for function graph tracer.
+Reject a zero runtime and cap the period so its microsecond-to-nanosecond
+conversion fits in ktime_t.  Use ktime_add_safe() when forming the
+absolute sleep deadline because adding ktime_get() can still overflow at
+the conversion limit.
 
-Thanks for the explanation! I can understand the concern here.
+Also drop any zero-duration sample that races with configuration and use
+mul_u64_u64_div_u64() to scale the availability ratio without overflowing
+its multiplication.
 
-> On the other hand, if notrace is removed from inline macro without static
-> verification, an un-inlined "inline" helper called from notrace or
-> ftrace pre-recursion paths has no such safeguard. That is why I believe
-> we need compile-time validation (similar to noinstr checks) before
-> changing inline globally.
+Fixes: bce29ac9ce0b ("trace: Add osnoise tracer")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v3:
+- Form the absolute deadline with ktime_add_safe(), as identified by the
+  Sashiko review, because ktime_get() plus the maximum period can overflow.
+- Keep the availability subtraction unchanged: run_osnoise() rejects a
+  negative interval and accumulates disjoint noise intervals within the
+  measured runtime.
+- Rebase onto trace/for-next.
 
-However, it appears that we are using "inline" as "notrace", which
-seems wrong. IIUC, recursion avoidance is the requirement for the
-tracing subsystem, but "inline means notrace" applies to the whole
-kernel.
+v2: https://lore.kernel.org/all/179632406628.3855633.16468487680690267787@skku.edu/
+v1: https://lore.kernel.org/all/179620722295.2187910.14090340832228644346@skku.edu/
 
-Shall we review all the "inline" uses in the tracing subsystem, and
-add "notrace" to functions that cannot be traced. Then, we can
-remove notrace from "inline". Would this work? AFAICT, we may
-or may not need a static analysis tool for this.
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-Thanks,
-Song
+A reproducer is available on request.
+
+ kernel/trace/trace_osnoise.c | 13 ++++++++++---
+ kernel/trace/trace_output.c  | 13 +++++++++----
+ 2 files changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
+index fbba42286747..6eef4dc431e7 100644
+--- a/kernel/trace/trace_osnoise.c
++++ b/kernel/trace/trace_osnoise.c
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include <linux/kthread.h>
++#include <linux/limits.h>
+ #include <linux/tracefs.h>
+ #include <linux/uaccess.h>
+ #include <linux/cpumask.h>
+@@ -1608,6 +1609,8 @@ static int run_osnoise(void)
+ 	s.runtime = time_to_us(total);
+ 	s.max_sample = time_to_us(max_noise);
+ 	s.hw_count = hw_count;
++	if (!s.runtime)
++		return 0;
+ 
+ 	/* Save interference stats info */
+ 	diff_osn_sample_stats(osn_var, &s);
+@@ -1654,7 +1657,8 @@ static void osnoise_sleep(bool skip_period)
+ 		return;
+ 	}
+ 
+-	wake_time = ktime_add_us(ktime_get(), interval);
++	wake_time = ktime_add_safe(ktime_get(),
++				   ns_to_ktime(interval * NSEC_PER_USEC));
+ 	__set_current_state(TASK_INTERRUPTIBLE);
+ 
+ 	while (schedule_hrtimeout(&wake_time, HRTIMER_MODE_ABS)) {
+@@ -2648,11 +2652,14 @@ static int timerlat_fd_release(struct inode *inode, struct file *file)
+ /*
+  * osnoise/runtime_us: cannot be greater than the period.
+  */
++static u64 osnoise_min_runtime = 1;
++static u64 osnoise_max_period = S64_MAX / NSEC_PER_USEC;
++
+ static struct trace_min_max_param osnoise_runtime = {
+ 	.lock	= &interface_lock,
+ 	.val	= &osnoise_data.sample_runtime,
+ 	.max	= &osnoise_data.sample_period,
+-	.min	= NULL,
++	.min	= &osnoise_min_runtime,
+ };
+ 
+ /*
+@@ -2661,7 +2668,7 @@ static struct trace_min_max_param osnoise_runtime = {
+ static struct trace_min_max_param osnoise_period = {
+ 	.lock	= &interface_lock,
+ 	.val	= &osnoise_data.sample_period,
+-	.max	= NULL,
++	.max	= &osnoise_max_period,
+ 	.min	= &osnoise_data.sample_runtime,
+ };
+ 
+diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
+index 0850b3ad5707..adf03e8222a1 100644
+--- a/kernel/trace/trace_output.c
++++ b/kernel/trace/trace_output.c
+@@ -10,6 +10,7 @@
+ #include <linux/mutex.h>
+ #include <linux/ftrace.h>
+ #include <linux/kprobes.h>
++#include <linux/math64.h>
+ #include <linux/sched/clock.h>
+ #include <linux/sched/mm.h>
+ #include <linux/idr.h>
+@@ -1642,10 +1643,14 @@ trace_osnoise_print(struct trace_iterator *iter, int flags,
+ 	/*
+ 	 * compute the available % of cpu time.
+ 	 */
+-	net_runtime = field->runtime - field->noise;
+-	ratio = net_runtime * 10000000;
+-	do_div(ratio, field->runtime);
+-	ratio_dec = do_div(ratio, 100000);
++	ratio = 0;
++	ratio_dec = 0;
++	if (field->runtime) {
++		net_runtime = field->runtime - field->noise;
++		ratio = mul_u64_u64_div_u64(net_runtime, 10000000,
++					    field->runtime);
++		ratio_dec = do_div(ratio, 100000);
++	}
+ 
+ 	trace_seq_printf(s, "%llu %10llu %3llu.%05llu %7llu",
+ 			 field->runtime,
+-- 
+2.43.0
+
