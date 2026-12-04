@@ -1,54 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363357;
-	b=uNzDYX+rw2NUPUJkEHPqGvvaws8azOfl8r7HEQ1AaLxmpLypSJ+D3LYPRS16Jw+vD2JL
-	 nGss4nCUIOfR780mM9hzkWCb08za5SimOGPEfeejcex1xOjfmawt4KHwCE0OuWLolHSML
-	 mjL95Mn7f+pcnbhbjvPSkm/ufzmwsUFKScgifxYUjzKZhSLZ2elACyksCKdB/1A93P5yR
-	 r806Ra8EA2VNCb4Wevwa+XWmVTqVwdIvdA9wCgyC3fSXMxFDc4k/wVNOGLPZw+9PPMtfQ
-	 Hail/DfoARMVdrW1PpFPTZZPcUH7g+WdlBqVxoHhM4ysTnhjnCKJVsWSYPVLqwdpa2w==
+	t=1796364108;
+	b=b5LGzN3UW/M8JG5A7r9NHimnFHGaClCU+cfcbBMwNpEizX0Rvl+V70c+8T5Vl63y1r4Q
+	 r8AJVAu4dxGhK7D/c7432egQPlpHeoOOq5ggqFITQglSI3aw6jo9npicwG/qFiCzqVyia
+	 1e7Lxaw0CwA1SBm4wsGaPCGRLJ0/MPiRRWYcMm5aJZGtxXdG921qhYCZv6ko6WuK9bwhn
+	 hMou7W4uh1sFWriGLR/gvJqsJl4Rn3GY+m6OEPOCjR5l3Qqdem6LSG+CPKCMpreupoaFq
+	 gWEkCUAi1vAMdLJJFK/STLoC3psLroXCiDoM9YDVZzj76O74SNu+FjrkM6bp+8cBbSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364108;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ioOZilEVbv7ohJ9sYru8/5Y+tQzZJFso7HSwyfoQmxc=;
-	b=Nr8bAXlZsr5E1IVNuy5tFUjZSC1DrvcS+fTKTCtQFEgLmte+27neWAQCoP2u4NuWTnZ+
-	 L4UzBBGHWZseEzolB1MRJWtUnXC27m0jE9vg12gJ/Y2weIL1mmCzCtt2oOvQpHq1sfAz5
-	 N7Gh85yuYwX3cmt5I4/OjyLqbj9dJQj6suZwZBkdpyezJF/5d3JtAVmIm0B5GTmP22XA6
-	 O2q9MWBEH8arbkFOaUi2RhrnCuxq6qOZFLNe/wJRsJ76MT9GezVsLvAe6y2gbojEGw4t8
-	 gkUL6eisBUunyzTS77xIxyBSI2b9znvtVdiibK/1e/VpqM36XvpKvkDETOHWiU4Ut4Q==
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=m+5dWYoFGTBLN2TkXq44/5F0iSgcSJqHEC8Ikqn6URw=;
+	b=gAqt+inazgCip/AzlvYWPdWLqKAwUvdjHbkZvmgsjopUw6dxHrr/bplN6UhXV+7Edw+Q
+	 F99PIWCTxwzi4BgJCYGYlf7x+vPVxP5g3/qN/AQmlbeheBkAc6Uuf0KgR+jAZD4mHrVB4
+	 2LqXNe44dKwBmH9h8ajKuM65yUwvXiDq5hLFAaUeJ9bq1KOnqke6iPJ2cevYmqFiqgrGX
+	 OjMR6oFwlcvgX3CBn1O6qgawnDXn8OXTUVNsQdA6ocvGMkqZYhDo9/iefnT6LPslqrIpt
+	 qojxdEU9bPraypRRfRHgvffeZC2HEeKSmqBLskpKzXOXKlmqiQysUO1U3zRuhvARu9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F53w7l8Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EISclFWk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75385606A330
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3668C606A322;
+	Fri,  4 Dec 2026 06:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F53w7l8Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B111F000C2;
-	Fri,  4 Dec 2026 05:49:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EISclFWk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10481F000CE;
+	Fri,  4 Dec 2026 06:01:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796363357;
-	bh=ioOZilEVbv7ohJ9sYru8/5Y+tQzZJFso7HSwyfoQmxc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F53w7l8YqRhP+dyBLqUFQbn30B80/bl9MY9GEyO/fNXaMtjrNa0NxSYoW+LmzfB2T
-	 rLmmlT/B9nHlL74y0uFC2I0Id66KqjZLv49b6YBWcODAICp6PD3xXlC/3hdf+LJnmg
-	 OZfYTouV3IKpsWrWAZddDHEPPTmt+/og0vVQXAmGqqw+h9H3ubWZUMnkWk5XAtpPGw
-	 vfqdsMTKmzbuj6otBw92ke/NV0+apmTIteQEbJr9+/jvQFP1fRAd3okSILw2CId3C5
-	 zDln19mZTt7qcuipdr9FdPdoWfjiGgOU3g17z0YD8mClM8tT8EnmJn/5kQMP4qRTux
-	 IkHcxkU2elZ+A==
+	s=k20260515; t=1796364107;
+	bh=m+5dWYoFGTBLN2TkXq44/5F0iSgcSJqHEC8Ikqn6URw=;
+	h=From:To:Cc:Subject:Date;
+	b=EISclFWkp65ywsDcpsTV4l16vjw0wS4UQ8ztx8MDdimU2tdY5aiyHAWBe2znmx7Q+
+	 1lBiWP9YB7pAqhl6no+1r4lZNcjxZIOjrwZ3luaXc5t0WgA44NGX3WsG2US3gZ4eN2
+	 pjH5Bl+M7KpitRg+wHI+DyNr667HcYsOJ8z3QAD6vCpAnFW4RYdnX2Gx8zTFx0kWy0
+	 JO7jbys+0J+aIn7r0T9eEnf8rhrlmVBlDeinGXzZAbMKSJ5qxVHm/fR10tJJT4bZVC
+	 BDIB0Zji3tXgZUFdeUR6Ll85nTm90vinWe1R7yvDNbnws6WVQjV5NQaaTZvcfAUI02
+	 d3y3uI/kDBBkg==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] tracing: Return EOF on empty readonly instances
-Date: Fri, 04 Dec 2026 05:49:15 +0000
-Message-ID: <undine-1796363355190658532-1e5de259b680e0df@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <sashiko-outbox-247560@kernel.org>
-References: <179629163198.2691692.6206990932650792224.stgit@mhiramat.c.googlers.com> <179629164246.2691692.4666270506346866296.stgit@mhiramat.c.googlers.com> <sashiko-outbox-247560@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Subject: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and breakpoint removal
+Date: Fri,  4 Dec 2026 15:01:41 +0900
+Message-ID:  <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+User-Agent: StGit/0.19
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,64 +69,54 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 10:17:42 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] tracing: readonly splice EOF skips
->   update_last_data_if_empty()
-> --
-> 
-> commit 6492f59da7819633891017bc6387b13b6a84a5c4
-> Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> 
-> tracing: Return EOF on empty readonly instances
-> 
-> This commit returns EOF instead of blocking or returning -EAGAIN on
-> empty readonly trace instances in the pipe read, splice, and mmap reader
-> ioctl paths, and reports them as readable in trace_poll().
-> 
-> > diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> > index fa65ef8d7fbea..b431606c6375f 100644
-> > --- a/kernel/trace/trace.c
-> > +++ b/kernel/trace/trace.c
-> 
-> [ ... ]
-> 
-> > @@ -5369,6 +5369,10 @@ static int tracing_wait_pipe(struct file *filp)
-> >  
-> >  	while (trace_empty(iter)) {
-> >  
-> > +		/* Readonly instances can never receive new events. */
-> > +		if (trace_array_is_readonly(iter->tr))
-> > +			return 0;
-> > +
-> >  		if ((filp->f_flags & O_NONBLOCK)) {
-> >  			return -EAGAIN;
-> >  		}
-> 
-> [ ... ]
-> 
-> > @@ -7375,6 +7382,9 @@ ssize_t tracing_buffers_splice_read(struct file *file, loff_t *ppos,
-> >  		if (woken)
-> >  			goto out;
-> >  
-> > +		if (trace_array_is_readonly(iter->tr))
-> > +			goto out;
-> > +
-> >  		ret = -EAGAIN;
-> >  		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK))
-> >  			goto out;
-> 
-> [Severity: Medium]
-> Should these splice EOF paths also call update_last_data_if_empty(iter->tr)?
+Hi,
 
-Indeed, we have to update last_data even with operated by splice.
-BTW, it seems this splice does not get the file, which can cause UAF
-if a page is left in pipe.
+This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
+in kernel/events/uprobes.c (both reported by Sashiko).
 
-Thanks,
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+The previous version is here:
+ https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
+
+Changes in v2:
+ - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
+   test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
+   in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
+ - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
+   UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
+   stuck on mm (reported by Sashiko AI review), and use
+   test_bit_acquire() as suggested by Oleg.
+
+1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
+   with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
+   but the lockless fast path returns 0 without a paired acquire barrier.
+   On weakly-ordered architectures, a concurrent caller can observe
+   UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
+   auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
+   paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
+   and converts handle_swbp() for consistency.
+
+2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
+   ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
+   failed or never ran, uprobe->arch.insn remains zero-initialized or
+   unvalidated, and error cleanup, unregistration, or
+   uprobe_apply(..., false) can overwrite an existing third-party
+   software breakpoint (such as GDB) with zeroes. Patch 2 sets
+   MMF_RECALC_UPROBES first and then returns early if
+   test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
+
+Both patches are based on v7.4-rc5.
+
+Thank you,
+
+Masami Hiramatsu (Google) (2):
+  uprobes: Add missing read memory barrier in prepare_uprobe()
+  uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+
+ kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
