@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402048;
-	b=O5NdDuI9pICcdXYUx9Dv25xI61e58gW14+OYv/egS6+GzOqVofkjM6h1eK7cWJ3GTcZ4
-	 mTMp8jrWfw13m6j5hWJwMa+rDqd5j+52SslwBx2oPB9g78+6Mm6IN55FnI0tclyRhCjeQ
-	 GbUqbJrIYOB9cWK3iF9Q40EfJWYsCoDuUpRoP+VWubLohh67hwWgxORUJ0+bEeQPrtAjE
-	 ibf38kpDZ4KQHV42b2n9gSPSBLe/oZA62VrqiI/Zz3wQ5ttaQRFXnF5qFWR6MRb1FGDBU
-	 htGtndn6Wtnkjy9cS0EjEje69XCUx85pJFc/oirAv1d9o9+w969gC+6cYXj/SaKbElw==
+	t=1796402203;
+	b=UXNl415qLTEDyE+0AWfCPffYaKmdtIKyGXh6uO8Q7AJcRe+YRqzfeqhaINyzMmBBOB2f
+	 DFIikvkvmLm6PNbyj5fL1IDxfv3/oF7rRTbJ4c0q4TlL/th1HMa82aMmI5lOirLbAXxTm
+	 1CXeIlI7UQd/NkRZxvUhRC3Uva2D2DDR1NnJn5ne0QL+1OEFrG4+jTmJCoLr3ehiOXjcd
+	 V3U4NFap1BrzSUAmDn7eL9qQi69nTusCLygRa1CjOHQY7lkEynj6puEO5X3bgbllFTtX5
+	 htLqfC1I6u2FvHbwa2R/SgbiHzvzjo0FCGY7YxRZ7Snpv+699u8QBxZ7C1iCiUrzRsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402048;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=;
-	b=hab8C02yG7OdH0B7NZSkWbHwwQNL7VrtoavHXP3c2h+OlFsWywX27uAE+h2u3msqp2Ta
-	 1ox9i+r4Cp4TAnPboLg8Jl7T7nH3XBHs/TZol4LLzukchxZFsZcSIbUeYvFiBFV28+0ZF
-	 zmkZXUhniiUCNggaxFX8wp/ZskZxVBjeis4UA6FBV9n8ZZgPAcDsYm67YgZuSSNdxY69l
-	 bkP9jQyqnD6YN5dSVnNIJWCBFofIQmk/AsnLeFyiP4jsudeftlEWYNTtwGAXF6yu66pj+
-	 D+JiuDr3SJWrfOj/AcrWo8D9jnAAmt7tq61gi6/y9+9xCI+dTCaEgCeFhn+1V2hktWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402203;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yBtDg390XssWqUB1VaHbjlBP2kLIyM/oNW7uuTXJDAo=;
+	b=cgIxDyM2Sm94OYiDIWiVAyCdSJEYB/C8YnJ6bdyjgG8ByJq8gIMXd24GyzbwGKxVC/CU
+	 BnBdQ6mmgslgUop8wpsHXSnSs5humVrefUyFt0HnEnPpl69kuRJ+DyvayAQPyt7XDcAPu
+	 rAWpt06Y3ImL8N9qQhUaT75mqGYQNPFYWSwk5QQMJn9E8sqUYH4Z/zwRQ40VYW2ySwBME
+	 1cgFY4sHiYtfDDnUzhTNMQdDl03tI2SiWo7ABZVDd+8ylgEd1DMkj9CvGvsTxqe0eOL4l
+	 h9926xg1DZUifUJNlP/lky3tQB3nXZMEulVcb51CWZ+mgQdrHBx89rnaN5ljNg8EAwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gO5SD5eK;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F49606A32D;
-	Fri,  4 Dec 2026 16:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F49606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FABA606A322
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:36:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FABA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=; b=emOpRYAwM5aVWJakj6gKE+W8XY
-	6yZB9vUHu9cONMp2I5Ppk70MlfJE3w1f1kQpeEkMDa3df/+4D74xB9blrzDggPx5EN5NYeNfMTuDu
-	EpfRoY0wabUaPGdJ7cfredBSIprL/xo3ny+4m7onWIVpz0RiMUAORqkNWw5l0ko2kcAVDWg0xhF1a
-	3MnfLKsw8MdYhheKwrPOWQu94fQdZgxmsq0tJ7xq2GgdKxK1p2tkHm28sM/jgx9b5Ma90HGEn1zyr
-	pOuFMoi+EnE+gRmB2HQWS1ixsI/ViMo9tdxKm6MV1B0nllgXxRphgBGKyH9FFMmYsknv9CqxuPBFN
-	1izGlObA==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWEQ-00000000wbR-0Ohf;
-	Fri, 04 Dec 2026 16:34:03 +0000
-Date: Fri, 4 Dec 2026 11:33:53 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hirotaka Yamagata <hiro@pisnp.net>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-api@vger.kernel.org, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, John Stultz <jstultz@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Alexandre Marciano Gimenez <raging@google.com>, 
-	Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE
- to v7.3-rc1
-Message-ID: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
- <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
- <aw2h55kj_h0uC7UA@gremlin>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gO5SD5eK
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so477322a91.1
+        for <linux-trace-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:36:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796402202; x=1797007002; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yBtDg390XssWqUB1VaHbjlBP2kLIyM/oNW7uuTXJDAo=;
+        b=gO5SD5eKG64haMO+jCtSSou3yXnuBnztT5sljhFRwXEjSUU/PoCcI2lHUQYtLyyiDk
+         6R73uaCYpfvxMJXZrvLs/ZAgHmYl3753gagmFzUf0mFPqKjSncCx2flRh/8yLCdkJyca
+         qay6aNGw39nj1ZcpU3hQAjMnJLP8DOH3XiHsOTIcpKCu/0Uk/q15vvHk/7J98ub2DpbM
+         nHJVZUCLYyKszYgtgWoAkgM+HTVQHU7TiopXSb5vY3w1dCmsGlm8bWebPZsjw96Cb4gm
+         +zlmismDwb6ycBf0XbOv8f9ye7yUCNyb3apfeeor0YDxtErB3a3/KN0lrsP2GkDfdr/p
+         3IvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796402202; x=1797007002;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yBtDg390XssWqUB1VaHbjlBP2kLIyM/oNW7uuTXJDAo=;
+        b=YVMzLH5g1eS7mYkTPee/HKdUftC/M4rjpf6O+Znb43AFRHaS/BKhTiGpZ9gcBQaf8E
+         DL34Dbas5bfSGrAvAqkTYfqmwtjBWkSUsH8XRXQP2yrFiToIr5gS27LfkZlAO1t55OiD
+         52DOeJVZ7h+F8pr338l+UCHOtA5tvg9Dw9AQFnHs/ehPGcaZAAg6lZGrs5SRYaZdK3ot
+         +FFBdBfwLsGtopBQrH6CfeSPoG+cYTyWsKHAFMTo8YQZG9utstauM3ZwXHTCUoBstbH2
+         +Ag95FpZdm+b3arSYOrk72VrOJD0aA6iAhJU5DWwW3Sv8jwooTgGUte+Wv2LtH1ogpd6
+         qcMg==
+X-Gm-Message-State: AB4q+uHuSO1PCU/yZl3g7ADz8DssRYZnDHB7DrCzitFO5J/Uhn1yAnd+
+	MM1Rav3s3EqV3W3drxF3Oe0WCT2D5u35ccwr7VhhibqmEF2JV4Berdb229N+x4X8+TQ=
+X-Gm-Gg: AZFdTZeDlSiwwSNBImrif3A94RdWbQs2olCVoXchX3YZBx4aDVKOty+wnkITTVzGqlu
+	gq+w2BcTt+JuJ/Ga7Xli3FLhpfKhPf5tnEdwerVt48+pf/qdR65bx3TMk/fz7ek1G8HSoMcZY/h
+	c9YVHlqO2pPAa5WsCj7PjoU0RJo3tPa0Z3HR/92ZEZNbxO+twVap8EoSNV3U6eykJnK69W5NilT
+	aS8G5mnvdf0YILsaJ+LR6lttC1O6shgejuu9kCdoHZIIBKfO+oT3BHoNsSEFHlMfYEqCUzfE5w2
+	nx3va5XU4NEzTdQ4Mi+FX++GugwfB9wxQEu4huLOsxT3yOr79D018l2loln3zdSHAFDPPd8gGEm
+	F3h3i2BRxX0CIZR3dRbmypu2otm2FcOiKtHpU5lNpcP5OvetwI2DPflcectdWhy+Rq4SO9eueyy
+	4COdzsXuTIkWWRych9lACj+5D0N/jSsi4iuNssAhZZs+y+Xpb20npKLq5D6Znffp4uiOnhAhPbU
+	m7C5bkiiqhE0Rrg88d6+ybilW7wEn8kXbFnOVyhqDRY/hQVZr1356O/EPVojV6AwuZZ6hT7Jy38
+	rlCGU2U+VYQ3wOA2ZJFAlKk9JEQWl2CpfzgA5HzDaFjp7hE=
+X-Received: by 2002:a17:90b:4e84:b0:3b4:f92:ade7 with SMTP id 98e67ed59e1d1-3b5e06a2655mr2201446a91.52.1796402201835;
+        Fri, 04 Dec 2026 08:36:41 -0800 (PST)
+Received: from localhost.localdomain ([165.101.49.178])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm4682299a91.9.2026.12.04.08.36.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:36:41 -0800 (PST)
+From: EisenWalds <aerovynqueque@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	EisenWalds <aerovynqueque@gmail.com>
+Subject: [PATCH 1/2] tracing: Clean up find_event_field() assignment-in-if and type truncation
+Date: Fri,  4 Dec 2026 23:36:29 +0700
+Message-ID: <20261204163630.17660-1-aerovynqueque@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -76,107 +94,46 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2h55kj_h0uC7UA@gremlin>
+Content-Transfer-Encoding: 8bit
 
-On 26/11/30 06:18PM, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Nov 30, 2026 at 11:39:45AM +0100, David Hildenbrand (Arm) wrote:
-> > On 11/30/26 09:34, Hirotaka Yamagata wrote:
-> >
-> > Hi,
-> >
-> > > This RFC series revives and modernizes the volatile ranges patchset
-> > > originally proposed by John Stultz and Minchan Kim [1].
-> > >
-> > > Volatile ranges allow userspace caches holding regenerable data (such as
-> > > decoded image bitmaps or other private caches) to mark private anonymous
-> > > memory as safe for the kernel to discard under memory pressure,
-> > > bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
-> > > Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
-> > > which unmarks the range and returns 1 if any pages in the range were
-> > > purged while volatile (or 0 if all pages remained intact).
-> >
-> > We have MAP_DROPPABLE nowadays, I don't think we want more of that.
-> 
-> Yes exactly.
+find_event_field() assigns str_has_prefix() to an int and uses the
+assignment as an if condition. The int type truncates the size_t
+returned by str_has_prefix(), and checkpatch warns about the
+assignment-in-if pattern.
 
-MAP_DROPPABLE is fundamentally different than what they are trying to
-accomplish.  They want to be able to mark something as recoverable from
-the userspaces side of things after the mapping exists.
+Separate the assignment from the condition and use size_t for len.
+Also drop the redundant initializer of p, which is immediately
+overwritten by the loop.
 
-MAP_DROPPABLE is permanent for the whole vma with no notification to the
-userspace application that it happened, MADV_VOLATILE would be for a
-section at any time.  On reading it sees zeros vs a SIGBUS.
+No functional change.
 
-> 
-> And also absolutely no to this pattern of:
-> 
-> 1. Create an unnecessary new file for something
-> 2. Redirect an MADV_xxx to that file, maybe some hooks
-> 3. ???
-> 4. the control of what the MADV_xxx does sits outside of madvise now.
-> 
+Signed-off-by: EisenWalds <aerovynqueque@gmail.com>
+---
+ kernel/trace/trace_events.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-yes to all of that, plus..
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 394d7cde1..b5cbdd31c 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -263,12 +263,14 @@ static struct trace_event_fields *find_event_field(const char *fmt,
+ 						   struct trace_event_call *call)
+ {
+ 	struct trace_event_fields *field = call->class->fields_array;
+-	const char *p = fmt;
+-	int len;
++	const char *p;
++	size_t len;
+ 
+-	if (!(len = str_has_prefix(fmt, "REC->")))
++	len = str_has_prefix(fmt, "REC->");
++	if (!len)
+ 		return NULL;
+ 	fmt += len;
++
+ 	for (p = fmt; *p; p++) {
+ 		if (!isalnum(*p) && *p != '_')
+ 			break;
+-- 
+2.56.1
 
-There's a race as noted by the bot.
-
-It holds the anon_vma interval tree lock which would be a problem
-for forked processes (affecting COW users too, I think?)
-
-Checks up front, but not all of them?
-
-> >
-> > >
-> > > Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
-> > > calling MADV_NONVOLATILE before reuse gives userspace deterministic
-> > > notification of whether cached data was lost without having to touch
-> > > every page.
-> >
-> > We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
-> > build something based on that instead?
-> >
-> > We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
-> > case for it. Of course, you can also build it based on MADV_FREE instead.
-> 
-> Well we'd need to have a compelling reason to combine the two I think :P
-> 
-> But in general agree with - check to see what tooling there is already before
-> making a big, invasive change to mm.
-
-This would work, probably.  Since this is the second time this has been
-suggested, it seems like a pattern to spend some time on.
-
-MADV_FREE will allow you to see either someone trying to write to the
-area or faulting it in, which seems to fit the usecase.  The only
-missing piece is that uffd can notify you that you have lost data that
-you are in the process of using - That data that you just reconstructed?
-We wiped that.
-
-That is, MADV_UNFREE does not exist - You cannot say that you're not
-done with something that you thought you were done with.
-
-You might be able to do it this way:
-register uffd for missing faults
-MADV_FREE
-before use MADV_POPULATE_WRITE (-efault == reconstruct it)
-UFFDIO_COPY and populate.
-
-This does work, but it's not ideal.  Really, I think to use this
-meaningfully how they intend, we need an MADV_UNFREE mirror call.  You
-call MADV_UNFREE to set the mappings as stable, then check your local
-tracking if you have to recover what was wiped.  Local side is kept up
-to date by UFFD.
-
-The dropping will probably happen faster than what they wanted here but
-it's a lot less complex.  I'm not really sure how this would benchmark
-compared to the scheme they're proposing.
-
-If performance is important (when isn't it?), then you may want to
-concentrate you efforts at the code paths of uffd and falling back to
-the mmap read lock vs the per-vma locking.  It has been a while, but not
-long enough, since I ventured into uffd.
-
-Thanks,
-Liam
