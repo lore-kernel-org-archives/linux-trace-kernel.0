@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364241;
-	b=kVTAu6gVVAvBAwp690aC76Hlrn9smo5doJJKDI9ABBeN3tnr8PCmMJyKjzNBXDHyWjh2
-	 0tnv5b85K1BCzRyAibGywbdSdBioyHi7zScvUyjQDi41XrfCzJGRzCVaqaQ402Pnr6M4n
-	 5a43CnrWOmCpDypwy8F3rPk+EN7i8Ta7oYkRQoZk3GjiborNkdNT53PNJpJa8u3r10QGG
-	 5FfU6hvPlUfqEBSZPJ31ePe+r3Q0Qdy+B2lM2Vvtzt36GZRj02e1yFtrhfj2PU5Q3igc/
-	 H/f+M1i7if+ufxfWcgNB79pDboreotpijK87WFgW400B8E9X/i8wouvO3OU2iQeVLGQ==
+	t=1796364299;
+	b=qpcKssqtNyxdJC6A0CXpj9Dm3lkDsoWKwoI/YhbZ1JgrZPXR+2b7D5oGqAqzRWcqlpoK
+	 4Ku5DZa6Vy/EfZtdFV8vvAFIto9igv29jw6eItpl0hBKU9FiNXp/oUHj9jvMcdrdVjHs0
+	 B6IWAcGqjsQzcODoSOoErQTWMBb5wGgzysW0+YYeOOZZQ/wpHTTBUkcDchfIsTMsve9iN
+	 35JjiEQJH5UIZiM5lAsU7+/UjoXZlw6AR/tuQZXv2H8WjBotNMLMryHJ8DAjwSb2jsiED
+	 DGZmIQQMjzsNiuZ19+4w8+OWbUKAC7159d3+9zgvlznobq7vzAMdwZGsoKE26oZjYQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364241;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mAOHDYqfW58jdJbYjXiWxn/A+6JC4fjzkR/E9fHmybM=;
-	b=h7hiOev9497q5F8IbrkZvEHpGBIKqiYEL1O+K9r9M9ipEvrcgI0gFJzqs6Csui+QgLZN
-	 UakLO1Ri+/onaNRucj7F0/J7dLaJcwQXePbYKFcxD/b7AoumbVAYruHSoGlR6gYPCGNNV
-	 T3ByFx7j4wJp/ftw3Dq5ut24mP0UM3rcWIDf8M2UtECgjjwVo0Mma2Ft9oqmUScz/feQC
-	 aFIWRZ1ggF2Xo8DvNaJ53SDThYWKFA+L4ZgWrFv7jSmmhSkJHqGRm3aJU3VS1xK+y9p6+
-	 Hq151qsIITa8L+XgJg8wm6L3Wy/qCGvx2Zw7RXh5EN6g7SYQBBH5bQZ2OiCBEeGpDFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364299;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=JtCoZmC8j/xhfLFgEGGH1BZ2wf0CsVTSFKzjXJhBdJU=;
+	b=wx9D67SUxdvCeXXZcTi9D/AQkoBSr3RFkaDiUh6U/DKuHzaGUVHmXmsCrVL4RSZjVczY
+	 qcdLet8klrl2HLZGwQjsqZlFA+KrGU9ReQaHD2elV+dCroR7GWzOc5wvZ2d7Q+r0UJZId
+	 /D33bWH3gvYzBzayqbBG6LIZ0yWlXHTr4WzfEiQkULM6Je67Rn4uaBvARpLvv7M/cIkrk
+	 YGB3O2mJTcu/AglHcixJS2t6th5AmKDxRbyz7o8AUlAIbG8wG1MgpWkFLuQ5qRpIDztgm
+	 07xR/83uR770EfaF9b/joIHF/bX57MF0ev8tI6RcF/WyUa/LBcNEkxxXXkMcNVEPf/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fGp5Q9f9;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u2PKh3Gr;
+	arc=none smtp.remote-ip=95.215.58.91
+Received: from mta1.migadu.com (out-91.mta1.migadu.com [95.215.58.91])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857FA606A322;
-	Fri,  4 Dec 2026 06:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857FA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E42606A330
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:04:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E42606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fGp5Q9f9
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796364236; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=mAOHDYqfW58jdJbYjXiWxn/A+6JC4fjzkR/E9fHmybM=;
-	b=fGp5Q9f9WjWlR13Y6qyJl7ieNBvJ/VaYPMcO5I+mQvBvhQ9zBDBLoVe5MFM2HM5pOtRm2vhnDkwVFipVmgjaUFBgEuvkw4rVddJPr1J9lA8uVcbonRaFCZPGZvTJNnBBJCadIEeg0IbpwmwpiFWcamtx13w83g2lzAj+uNTF8o8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=34;SR=0;TI=SMTPD_---0XGGDdGU_1796364232;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGGDdGU_1796364232 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 14:03:54 +0800
-Date: Fri, 4 Dec 2026 14:03:52 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Nicolas Pitre <nico@fluxnic.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
-	Jan Kara <jack@suse.cz>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org, linux-mm@kvack.org,
-	selinux@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] mm/memory: store the PFN of CoW PFNMAP mappings
- in the anon page offset
-Message-ID: <axJXyCUYbI04U4FG@U-V2QX163P-2032.local>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
- <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u2PKh3Gr
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CMXgoKqhlpdZnJPwOlhpMDvnI5eRYt01MYWt1a3cMA4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364296; v=1; x=1796969096;
+ b=u2PKh3GrG5rQZ3qz22rHOPk17eW9D2We9EuFnCg7x2FyPW7SCObcEAjV5ZzzAHMlMfxXuW6I
+ ue8VJts/mOC2hbhn4MZ+twD8yxFWjG9jZ9v9gTeCTr4K2/fUHhKdGfBUDK8D3hRDPl5qJKvvWbG
+ tOXogtRgKW1Lsttm/WOJaUx8=
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1ee98b970c043b50;
+	Fri, 04 Dec 2026 06:04:55 +0000
+X-Mizu-Trace-ID: 1ee98b970c043b50
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8b01fed6-7b6b-42fc-af9e-8f49cc5c5ea0@linux.dev>
+Date: Fri, 4 Dec 2026 14:04:44 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -85,42 +58,50 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
+ <20261202153739.57959-2-leon.hwang@linux.dev>
+ <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+ <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+ <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 01:33:25PM +0100, David Hildenbrand (Arm) wrote:
-> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
-> first PFN of the range in CoW mappings, such that __vm_normal_page() can
-> reliably identify CoW'ed anon folios without arch support for pte_special.
+On 4/12/26 12:02, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 10:20 PM Leon Hwang <leon.hwang@linux.dev> wrote:
+>> Perf has no equivalent of netlink extack. I'd like to pass a 'const char
+>> **errmsg' to the perf attach helper, so it can return a static error
+>> msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
+>> errmsg was set.
 > 
-> However, vm_pgoff is also exposed to user space as the file offset,
-> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
-> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
-> reports PFNs to CAP_SYS_ADMIN.
-> 
-> Consequently, such mappings can leak physical addresses to user space. In
-> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
-> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
-> mapping of /sys/fs/selinux/status can leak PFNs that way.
-> 
-> We don't want to expose the PFNs of mapped pages to user space.
-> 
-> Now that we have the anon page offset per VMA, let's fix it by storing
-> the PFN in there instead. That value is never exported to user space.
-> 
-> We already handle the anon page offset properly during VMA splits etc.
-> Only copy_vma() must be taught to not reset it for VMAs not managed by
-> core mm, which includes any PFNMAP mappings.
-> 
-> This has medium urgency. Do not CC stable, as backports would be tricky
-> either way and not worth it.
-> 
-> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> It won't help.
 
-Reviewed-by: Yin Fengwei <fengwei_yin@linux.alibaba.com>
+Okay, let me drop the change in kernel/events/core.c.
 
-Regards
-Yin, Fengwei
+Thanks,
+Leon
+
