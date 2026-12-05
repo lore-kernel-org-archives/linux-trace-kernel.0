@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464214;
-	b=RkSq55GdcwGmev/23bZQ/WX93GMFaIsTEfInOSVUo3jMd1I6XKvWmDUrFdVXMyzA66QS
-	 NpBx94+KaJMTSwC7cq11pMg/oMyKmQmMQHucCg1j/UctnqsW4xURL/IjW5VFiYQtjEY0b
-	 1bN9TNddJqvTJ/zcSVcGMZ+N6UP0jJwH6oIbgX15znk8Y+xdBRYO993tNKvaIGbw5k0uQ
-	 y9+v1k/uhd+r+CyK1f8cUA1r/dtb4cmeF21ieqPcz6PC8l4OZPSpc3kKrONt1n8aHNDFw
-	 e+J9hOHQHrWVcnRYJzNkcwWfLokMRuyf/GHbYStnhF+zPfgzu2k2VcjPThQU1liL/dg==
+	t=1796473604;
+	b=LNGT7OtzB+Pd6xL61r1QMfBTkAhMR/rd2V+W98FLYcWtFxVI/933A52RTah/6S2aZMlr
+	 DqctZx7zmwR2VzNGi80KsDdKjzj7c7n00epUAQ4b809ItMLUnhY71Oe3tb2txlHPp8iw7
+	 81syXcRQshmQeHuLAJn455/TQrp6UOr3PwxS4c0agmgMN0gM10wnsLyJrQRXsOd8CLm/N
+	 DrzvhMwK8QRihsPRQ/l2sSVpLtBDZkSAKjLQz0oo3MWS9bl4NCaYjkwiNZ40ox1D5S7lp
+	 G3LVUHK3v9YbN/OJwEXmzD/7ZYzQKma2VEEhwjtgseVnvBtdGjRmb8NJq+scU3+UleA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473604;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=g0rIkjSEWfPOGUKNR3XMFjt5RpgqvbsYAzGqoPyd4CA=;
-	b=DWQWNO7ffHvdjgnUpDwn6erHGey2W+RovUWD39yDJ3MgJ7Av0Oeap7HPQNhwelO2f5mn
-	 qek/DxCorTGrtL5fEa4xKYGZuOK+WPqXoRC4nY0NsrBOQl5c+TAVPMQjxIBIjYBEwkRHF
-	 hSVPXsg1GYKojUXa0k/0Tnl2QgchdHt9Id1VduwqCL6H1NmVevv2ts22dPWVFMgKAQSO6
-	 u0+Zcl+waNUvtx+/UD2x/CzCA6uXeNNhGLST4V6A7mVv5QlsBdvclV/cz4VaqlfvzksTw
-	 J0M+r00lWjViMFfR3PMhPus5mceuxygO72ZAWCSyYXBsLYezz815FRFuCIqbfZ6ssoQ==
+	bh=EbWoDfYVNOBpKVqGQqheZjzkzHs5L5hmGKKGDinL5bs=;
+	b=CmIK5cXEF83K+sUwyVVkqnzoRVBA/5kqL2JXnj7ut31fDz0/Kz8n6lRGikcMrhph3DNq
+	 qOmnke6CzjN13CDUY04WKoQCLjpuViI5RaWaRcjCwTUObXkGEetbykY8NG2imq/xU0g4H
+	 2FW6oHFOUJ/PQIxrbpo9VYauwFF2OqbteCzRxLdXskk6J7Z141KxfhyeM4MuuUie24bzO
+	 hCoQnI5TZ/GxZB2xy3xUSarE7Vf9ip35X8ZJcfFIw8nW4kaQk13J8PYBFlbUhIDH+VEQR
+	 1z6GhGb7UrYbbksHtVmYKL6i08/pbOKXgr6tY/QmD0IgUNXl7ZOJRCkaO2SKZ6GBnZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEUAe9qG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQsuAGJn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FDD606A330;
-	Sat,  5 Dec 2026 09:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751C1606A322;
+	Sat,  5 Dec 2026 12:26:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEUAe9qG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8891F0092B;
-	Sat,  5 Dec 2026 09:50:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQsuAGJn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2B31F0092B;
+	Sat,  5 Dec 2026 12:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796464213;
-	bh=g0rIkjSEWfPOGUKNR3XMFjt5RpgqvbsYAzGqoPyd4CA=;
+	s=k20260515; t=1796473604;
+	bh=EbWoDfYVNOBpKVqGQqheZjzkzHs5L5hmGKKGDinL5bs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZEUAe9qG0puoH0pXwve8/16iT1KI5aYJ3Vvf7NB2PTBfB6QgOK8XJXMQ1p4Ynxl1r
-	 pzMGWsZFeKSHb52wUDYziPbFmOWh6PVMRcp/OxeuBvznsYtZr5K+AjjcAstae2CN0q
-	 w4yy+Ahltsd+KcT8bBL5PNq8LRlUjmuRmA8Wj4LOCvgT2y6f7FcKe/wvCgJxLzKaMU
-	 rqgtAppO1MOlXQ0PeI/nTQmshgeSXCcasVYNb7uOPimgiAYO2Xo3RuMNsV1KclCQyQ
-	 MZAhBzQizGXaH3UTV6B/vbSGUtkLR/nKAQvoYiR5d1SFdVps3Gi32x6RkarkiGBI10
-	 Gf5iuDpxJLfOQ==
+	b=KQsuAGJnEAPZNGUMfMtOi2578bR2P1OOirmKVEH4rGeMKpfF1bvqGtOTVyGOOwjgl
+	 O8GH1j7OoUwrmcnYPVIhSpV1uHty8XhTPKlGE5n+LjJK223wchpvQAFsTMq2OGhCC1
+	 trXiRmFWZPoiBzicEcFyRJaUJlUK1+hPgK8HdKtuCYpxkNOO4zFp8JbR+Cj61n+bsD
+	 yuBollTzhl71N16+7Dlz+mjCTFdll3/QJYy1XU915q7LyZZNPJoq73PSFoeZgJJqyS
+	 UQK/4jb7heNWXALnrVq4d5YLyZlph8cXn4ROGvOcWGfVvZh1BGjvGq6iK/Fi13IX7r
+	 nrOAum23ENEmw==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Jinke Han <jinkehan@didiglobal.com>
-Cc: <linux-kernel@vger.kernel.org>, <dave.hansen@linux.intel.com>, <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>, <x86@kernel.org>, <hpa@zytor.com>, <peterz@infradead.org>, <nik.borisov@suse.com>, <rppt@kernel.org>, <laoar.shao@gmail.com>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>
-Subject: Re: [RESEND PATCH v2] x86/kprobes: Fix boundary check in insn_jump_into_range()
-Date: Sat, 05 Dec 2026 18:50:09 +0900
-Message-ID: <undine-1796464209447948645-0858f6f9e5a440bb@undined.local>
+To: sashiko-bot@kernel.org
+Cc: "Rosen Penev" <rosenp@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v3] uprobes: Use flexible array for xol_area bitmap
+Date: Sat, 05 Dec 2026 21:26:41 +0900
+Message-ID: <undine-1796473601281107087-be1238702b5937a9@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <20261204051704.GA28748@didi-ThinkCentre-M920t-N000>
-References: <20261204051704.GA28748@didi-ThinkCentre-M920t-N000>
+In-Reply-To: <sashiko-outbox-212235@kernel.org>
+References: <20261113052948.2668076-1-rosenp@gmail.com> <sashiko-outbox-212235@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,74 +61,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+On Fri, 13 Nov 2026 05:34:23 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] uprobes: commit subject claims flexible array for fixed-size
+>   bitmap
+> --
+>
+> commit 1d1d15ef8335187f18a7637def6f83ac3b705261
+> Author: Rosen Penev <rosenp@gmail.com>
+>
+> uprobes: Use flexible array for xol_area bitmap
+>
+> This commit embeds the XOL slot bitmap directly into struct xol_area as a
+> fixed-size array instead of allocating and freeing it separately.
+>
+> > uprobes: Use flexible array for xol_area bitmap
+>
+> [Severity: Low]
+> This isn't a bug, but the subject line still says "flexible array" even
+> though struct xol_area embeds bitmap as a fixed-size array
+> (bitmap[BITS_TO_LONGS(UINSNS_PER_PAGE)]) and the commit message body
+> describes it as a regular array.
 
-On Fri, 4 Dec 2026 13:17:04 +0800, Jinke Han <jinkehan@didiglobal.com> wrote:
-> The range checked by insn_jump_into_range() is half-open:
-> [start, start + len). However, the current check treats the upper
-> bound as inclusive, so a jump target at `probe address +
-> JMP32_INSN_SIZE` is incorrectly considered to jump into the
-> optimized region.
-> 
-> A valid jump target must be an instruction boundary. A target at
-> `probe address + JMP32_INSN_SIZE` lies just outside the overwritten
-> region, so allow the jmp optimization in this case.
-> 
-> For example, with a kprobe at queued_spin_lock_slowpath+17, the
-> optimized region covers queued_spin_lock_slowpath+17..+21, and the
-> next instruction boundary is queued_spin_lock_slowpath+22. A branch
-> target at queued_spin_lock_slowpath+22 is therefore outside the
-> half-open range [probe, probe + JMP32_INSN_SIZE).
-> 
-> Before this patch, the kprobe falls back to an int3 kprobe because
-> the boundary target is wrongly considered to be inside the range:
-> 
->   0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
->   0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  int3
->   0xffffffff823ebe02 <queued_spin_lock_slowpath+18>:  add  %eax,(%rax)
->   0xffffffff823ebe04 <queued_spin_lock_slowpath+20>:  add  %al,(%rax)
->   0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-> 
-> With this patch, jump optimization can be used:
-> 
->   0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
->   0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  jmp  0xffffffffc0401000
->   0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-> 
-> Fixes: c0f7ac3a9edde ("kprobes/x86: Support kprobes jump optimization on x86")
-> Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
-> ---
-> Changes in v2
-> - Only the changelog is updated; the code keep unchanged.
-
-(What changelog was updated??)
-Also, can you Cc:linux-trace-kernel@vger.kernel.org next time?
-
-Anyway, let me pick this to probes/fixes.
+I think this is not a blocker. Let's pick it.
 
 Thanks,
 
-
-> ---
->  arch/x86/kernel/kprobes/opt.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-> index 3f8fea52619f..a920ecb99381 100644
-> --- a/arch/x86/kernel/kprobes/opt.c
-> +++ b/arch/x86/kernel/kprobes/opt.c
-> @@ -252,7 +252,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
->  	}
->  	target = (unsigned long)insn->next_byte + insn->immediate.value;
->  
-> -	return (start <= target && target <= start + len);
-> +	return (start <= target && target < start + len);
->  }
->  
->  /* Decode whole function to ensure any instructions don't jump into target */
+>
 > -- 
-> 2.34.1
-> 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261113052948.2668076-1-rosenp@gmail.com?part=1
 >
 
 -- 
