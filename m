@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796460836;
-	b=uFkWIBy0bk+qRFNDoYYm5+jqqRyhgD89pijwarrdsmlWLXdQnAgWz9oznfICp7zjuQzj
-	 YSsgdwsRXlKpg1VgQtG5zh66Xa8hv3oQU7EAwoP6xkENdVhTLpFTqLKVgpew9onUGiE80
-	 H7RZ5eQtN3i/LGA8uE7liBxVWukFST+9QbkymTX6vpn5fX74uXxfdDhs4Zmlrx6bNde1I
-	 +s0KmjSxrcALgz97VYYCdFeOossych7vwZu+7Gc8CMK/2X5AeLJ1COFEifsYtElFFg9+c
-	 oUWbfaFjZ68zFiKgU9mPb33V13/TrOyLnhnWuHXkkcSa9BkgXJ9Y097kFS3JLL59hqQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-	b=zZsQyU3/Ve3YJwk7YC73GHt1yjiaXksXqz0gOAbd+9keTp48OIlUpXioBK9/XrRY+eOI
-	 TYnOI1kOYXIkY7HDpWg1T2pKWDLDl8gfUQN/6K7yhVyQVPVh7Ai24AR+HdeBCCjKywYbP
-	 zzW4hVGenIg4rP2LdGOKMuxRCQxnGbR3eSS1eFZo8YxSwv8F+LxZUv1SJYbDcxfiqc5F8
-	 NNp8Jncv6EkdXOg1pdhz7j6fZDZrBp1sQceV0nwvV0HKHIlkPCoCaU0g/hHT8/WgpLgcx
-	 skv7Ujrr61KthmJJUvZ5zP2zBxce7tBoVTASJkcBalztXHzZOBtKv8ziJQhcobvdbDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSmHDLLK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796462578;
+	b=WQi+zuek5qNnyevJKhSEmV+/61ZYHCabSd13mpWu8iSDwFEBARzNY0gIgkRbpJK2cURL
+	 pt3BSF4uebA5soFOx/O7Jn2IgX3rHnVecBTJxKgmxnrg5zAtcZNydjZtv02EiivaHwWpN
+	 RNE1T/Hy2M6CS0c9HZE09I1DdeVVVN36DamILPA9KUvOgrMQM0jHzAvMzcUsHPMi5FfF+
+	 ORSfWIQcvuhoIH+qGzULUXmO2UQ9aLs2cpqKzHLE5j9vs7J524XmDlqaTCxmZdRYLL3xx
+	 JQh2dw5iCAnSXOn/IZ6KKZ46f050AAO6T9T8I5rG3wyVVR5HbmM83WKM574UCgS0Wag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462578;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dcYjU9AyCpeMExr2NXI4FPa2rnvjzY/9N+Y4K/yqVvE=;
+	b=cmlPMHtboJO7OXT/SvIPYUffx/paC6kZneTfeOX+78wJa7331xrhE1rtRqom2DN230MV
+	 PASOqBRVOTUtln9KLqJ3YitrPgm5qu8LbWZYCxJedIkIRKCJgcuSEAf1gLoqjzRU5YI4j
+	 tRbvnbITxaM1NZiabhX1HxhJ1CRQ8GyS117XiLq9MO8BQLAvQl4vxTXbtMQhjXGiZjcaZ
+	 ixoo+yB+p3x75R1xJRgegWGavbFpZTQhpZrztiRAqBTm75N/8Dh48cGcXncFrMahmG83B
+	 aInbuipP1a0Iz0AbT78lWkVXOODznBw/t0zE19NnyS/L/8+2SmKwyvFCZnYEnIAp2yg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADd5A8Z1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB5B606A330
-	for <linux-trace-kernel@vger.kernel.org>; Sat,  5 Dec 2026 08:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB5B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3CD606A322;
+	Sat,  5 Dec 2026 09:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSmHDLLK
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so1127607fac.0
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 05 Dec 2026 00:53:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796460835; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RgRebdnpt0OhpetDeyX2vT9shpRExzBSrUAA4oKhTooL+1375kM/GlVBhE6EzZqT0G
-         PUj6iMHiNJuowZjvSW5BYDLqTVd0mbh4g+/yfSEw1hC4T2KZxHHqoM/Ax7d2NNAErkiT
-         bg0f+wczpD1HRInpKcmNbQMGz0zHbt6pAzUS4pETEXgyQaqWJRbQFw97agfjLF4U47Fe
-         wcEHg/ZOp6tE7AfO+2zEbhjFv/2jPHKhbK52sqbUlClKUnB/WtIlFGhGT1Yv+WxZDC1X
-         ptjY6tejDBI37rs+0LvyvgxSd7oL7qBLlihqxTFJVoqgtiduqzi7s4TUfqsfMqI3Pz3H
-         o0yQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        fh=T+xxMl5uWduitLxt0o24go4+w5k483M0/gitSOt9jsM=;
-        b=Eaip1tOjBFuiZe6Nky8PftMG2CJnCd625hsAnUzaMf5TZkNWuYMCIq9peR+HxzalDA
-         LQM+EeIoGzXIearKJQLSzd4q/01s3+eLu8qLvhPk2ztpw9lW4NBiJk8WL1JvhS4xAYOL
-         BM7LZOJ2jQXBWJhWFK/JFym86zMvqa8dzvlyQEJWSvf92yJoXejCYpbWZPOYX6o3g2HU
-         nq0sPFDBgllL6qf2oYEz0fpYw46RGVvYXB/EC83g0BuTXPGsRAIMvrwDVPNiggHbs/99
-         CQGaP5WeMJxo2CmxdEOH6WOkEHrjC1OT1VKnaMOzd2vUrJz19049BBTuQyCE/zifwBfh
-         r1ug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460835; x=1797065635; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        b=NSmHDLLKNMp1ponK+o9XPbxy3+YaFoJ9IDFXxlFlcJPpItyyuFbheDWsyyQqe4vLad
-         XKW6fACOCf00kG4p/1AAwyEKDVEbdjFs6boWFSDSdk89igh28Z86MrjRzcL3t5Vw4ssO
-         BZ8gjsP53Z0q0sRMi013vHvP/aJR3QoX9YKKods48pJpkRWhBz+XuOx0/MXER3AszC25
-         342VIemswmLqSt/HCUW3qoMVdr9NGSPG631czBQi62Uwg7NwSaSpVjShcKttuIziGNzX
-         nOeDRRJzoZuYVBchyFYjSwHKIiHpkcnGOFflk7pA/eMqzrrM5z7IgyJ+qLaBk3Vs9jyS
-         WsSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460835; x=1797065635;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        b=EHt5fB6CpsUR+NOAm9I80hBNcQWgjlOGYaGCd+TDYM2QmXagbpFg/xURaISf/nrl35
-         yvpZTPIRaBduwDaj4BwbVMSbtWsKiZwspbgRmwjPjnIIMbCVIEAmUxGWcmfLrQBfGGnF
-         EbrhchgR7OqF7RTfYJCc9atdZagvZWbINQie4ofGqPJXOvLZyIAUqd9Kuhu7hgtzn5ZZ
-         yK9KSxfMDdH8o1v9FZAwMq7hxV9wiYBccq8+WdCUvG7k0qpdHms0gZd5/zS/JmZe+03X
-         2FeFj8gdaAoLWPq+Jy4GM150meJLNAld+q4SSKSzHzVi8aWr5oTlr0deXEnD3ngd+Ymp
-         1s5w==
-X-Forwarded-Encrypted: i=1; AL+hErEzzuYGYP7JJI9eSWABL5sQ2bApVhdzyAsNi3Fz9Q3UqG3T2ExqRL/vMZPxImTMys7JoS+7G1oL2t96diIL1n6a+cY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VUhYpylAMNvLB09RjCOQz9esXxkMCCHsEkHPYoGAMXrsm6Fov
-	FD8/9TALPVFm87NWe0lcbtgGalXGhBiCBBe7RRuJRk56Ce55auZ5GIhxVqOirD7Se1laHpRFZx+
-	lYb7LrdBe8T1vT7JRg7Ios8yijhBMpI0=
-X-Gm-Gg: AZFdTZdorQJQGthRPFWu3k/z4uIcjMlfel4mPcRy6m1m30HgDnnvksVa0BQsLvcPehw
-	+YXzPESMYE7vqKRQkJAGOfG0MsO3slHTaH6P+yhSWyrsDWgBlT5wa2TP7lshLabseOK3ujz57Zk
-	STN+Iyvdv5fQJUDI82lYSC775YouwNhiNr3vJpGybC7lcEAPFN8Kb5ihKEzO8phXexsDu/k1QXJ
-	HnPIrA2/uVlB4AAe7JNCn3R56S0H+KXYRuZdAmW7XkeNwUog/lpVV7m/HLIJuK7nBWDGnZ82rsq
-	wWRumBuoim3D9pIqekbbq5p3ZiMsaE94VGb0E5ewOg1QQk2wfeatdGtbpaMGcIXMMi97XpPuByq
-	AtqI7Xst6G81L2D6Uqzq+DWgi/CYiZKSCP/Qb9/cDityE35axLCPMeXT1BrgylwjNG2IorsPz8T
-	Ngc5xTiIPTVahwyr/ZZwWjn/elf8FQFbFrpxuMPSS8406I4pc2EkU=
-X-Received: by 2002:a05:6820:80f:b0:6f7:7a4a:9d6f with SMTP id
- 006d021491bc7-71bf209cbcbmr4009474eaf.47.1796460834890; Sat, 05 Dec 2026
- 00:53:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADd5A8Z1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8841B1F0092B;
+	Sat,  5 Dec 2026 09:22:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796462577;
+	bh=dcYjU9AyCpeMExr2NXI4FPa2rnvjzY/9N+Y4K/yqVvE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ADd5A8Z1cGP+VzLFNGm6m/n37khq80sd3K2P/tyKn+HvtooL3ZZUwg97pCofo/7i0
+	 D/4BG5bvjx8oAxvJlGAmbmwztOtF1c9babm1Sf85NMQKQXYeiy0EUVNVzPgWKGqoV0
+	 NGl2DX3ZFYDofAe3J8/ggufeNGrdAFd1fudEQLb6yfEZm/oVLPxLQUi1/0FKvTlgpc
+	 D++bMcTidcm28++FTwsg217YcG87Z0NQPAyYuT7/xsffc4j/HgMFcXZbgTp07x0xC8
+	 jOCi5nVzqYDpbMV+hMMdWwwBJFaUZlpZkBJlu0f48maUF1or6OPTsV1Nx961pSHY1I
+	 vFUAmHRm8ehPA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, "Steven Rostedt" <steven@rostedt.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers with tracepoint_srcu
+Date: Sat, 05 Dec 2026 18:22:54 +0900
+Message-ID: <undine-1796462574527977604-0da2a90da49a73cd@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261204161150.21170-1-mhiramat@kernel.org>
+References: <20261204161150.21170-1-mhiramat@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -104,42 +58,224 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204024948.26010-1-dennylin0707@gmail.com> <c17e09734126f114317e0dcab9b94597769c7876.camel@kernel.org>
-In-Reply-To: <c17e09734126f114317e0dcab9b94597769c7876.camel@kernel.org>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Sat, 5 Dec 2026 00:53:44 -0800
-X-Gm-Features: Aa3M54pv-Aue4gj-FgRg7lIf7MknySlknJ4ngp0N034EyqvGo3Hwwz6pIFDzN6E
-Message-ID: <CAGEkeHcbOrQ6bqFmgyY8NcH5z-gSPN2rnxWzcCeeQ3cz6AzCHg@mail.gmail.com>
-Subject: Re: [PATCH v2] filelock: don't hand out a delegation that is being recalled
-To: Jeff Layton <jlayton@kernel.org>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, dai.ngo@oracle.com, mjguzik@gmail.com, 
-	zhaogongyi@bytedance.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	mathieu.desnoyers@efficios.com, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-> I'll ponder this, but for the moment I don't see a compelling reason to
-> do this here.
+Hi Steve,
 
-I think it may not need to go in the common code. F_SETDELEG could get
-its own lease_manager_operations, like nfsd: lm_break remembers the
-inode in a bloom filter like nfsd's, and lm_open_conflict refuses a new
-delegation on it for a while.
+Since this patch depends on the fixes in tracing/fixes branch: 
 
-Two things I'm not sure about:
+>    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
+>    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org
 
-1. The filter is shared, so many recalls could make F_SETDELEG fail
-   for everyone for a bit. nfsd seems to have the same problem.
+I think this should also be picked with those in the same branch.
 
-2. How long to block. For now it is 5 to 10 lease break times, since
-   vfs_rename() can wait on 4 delegations in turn and each holder can
-   let its delegation time out and take it again, so the block has to
-   outlast all 4. That's probably too long for holders that return it
-   right away. Maybe only a timed-out delegation needs the long block.
+Thank you,
 
-I have a version of this working here. Does that sound reasonable, or
-am I missing something?
+On Sat, 05 Dec 2026 01:22:10 +0900, Masami Hiramatsu (Google) <mhiramat@kernel.org> wrote:
+> Since commit a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of
+> __DO_TRACE_CALL() with SRCU-fast"), tracepoint_synchronize_unregister()
+> waits only on rcu_tasks_trace and tracepoint_srcu, and no longer waits
+> for a standard RCU grace period.
+> 
+> However, kprobe, kretprobe, fentry, and fexit event dispatchers still
+> execute only under standard RCU protection. Building on top of the
+> trace_probe_remove_file() call_rcu() reference-counting fix and
+> RCU-deferred event filter freeing, teardown paths that synchronize via
+> tracepoint_synchronize_unregister() -- such as event_trace_del_tracer(),
+> __ftrace_clear_event_pids(), trigger_data_free(), and
+> perf_trace_event_unreg() -- can still free trace_array (file->tr), ring
+> buffers, PID filter lists, trigger data, or perf state while a kprobe or
+> fprobe handler is running.
+> 
+> Guard the kprobe, kretprobe, fentry, and fexit dispatchers with
+> guard(srcu_fast_notrace)(&tracepoint_srcu) so that probe execution is
+> synchronized with tracepoint_synchronize_unregister() while keeping
+> standard RCU protection for call_rcu()-freed objects and avoiding an
+> inline synchronize_rcu() in trace_probe_remove_file().
+> 
+> Before entering tracepoint_srcu (which uses SRCU-fast and relies on
+> synchronize_rcu() instead of a read-side smp_mb()), verify that
+> rcu_is_watching() and cpu_online(raw_smp_processor_id()) are true so
+> probes hitting functions in RCU-idle regions or after
+> rcutree_report_cpu_dead() do not race with synchronize_srcu().
+> 
+> NOTE: Uprobe and uretprobe dispatchers are intentionally not guarded
+> with tracepoint_srcu: all callers in kernel/events/uprobes.c already
+> hold rcu_read_lock_trace(), which tracepoint_synchronize_unregister()
+> waits on via synchronize_rcu_tasks_trace(), and uprobe handlers perform
+> faultable user-memory accesses and sleepable BPF execution that must
+> not stall non-faultable tracepoint_srcu grace periods.
+> 
+> Also update the stale synchronization comments in disable_trace_kprobe(),
+> disable_trace_fprobe(), and disable_trace_eprobe().
+> 
+> Fixes: a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of __DO_TRACE_CALL() with SRCU-fast")
+> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> ---
+> Changes in v2:
+>  - Drop tracepoint_srcu from uprobe/uretprobe dispatchers since
+>    uprobes already hold rcu_read_lock_trace().
+>  - Add trace_probe_can_trace() checking rcu_is_watching() and
+>    cpu_online() before acquiring tracepoint_srcu.
+>  - Clarify disable_trace_*() comments and note prerequisite patches:
+>    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
+>    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org
+> 
+>  kernel/trace/trace_eprobe.c |  6 +++++-
+>  kernel/trace/trace_fprobe.c | 24 ++++++++++++++++++------
+>  kernel/trace/trace_kprobe.c | 21 ++++++++++++++++-----
+>  kernel/trace/trace_probe.h  | 11 +++++++++++
+>  4 files changed, 50 insertions(+), 12 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
+> index f65393fb1c10..0479f0c9b3b3 100644
+> --- a/kernel/trace/trace_eprobe.c
+> +++ b/kernel/trace/trace_eprobe.c
+> @@ -711,7 +711,11 @@ static int disable_trace_eprobe(struct trace_event_call *call,
+>  	for_each_trace_eprobe_tp(ep, tp)
+>  		disable_eprobe(ep, file->tr);
+>  
+> -	/* Synchronization is done in below function. */
+> +	/*
+> +	 * disable_eprobe() synchronizes via tracepoint_synchronize_unregister(),
+> +	 * and trace_probe_remove_file() defers dropping its reference to file
+> +	 * and freeing link via call_rcu().
+> +	 */
+>  	trace_probe_remove_file(tp, file);
+>  
+>  	return 0;
+> diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
+> index 9ab0871a6461..9f30e2c280ed 100644
+> --- a/kernel/trace/trace_fprobe.c
+> +++ b/kernel/trace/trace_fprobe.c
+> @@ -519,9 +519,14 @@ static int fentry_dispatcher(struct fprobe *fp, unsigned long entry_ip,
+>  			     void *entry_data)
+>  {
+>  	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
+> -	unsigned int flags = trace_probe_load_flag(&tf->tp);
+> +	unsigned int flags;
+>  	int ret = 0;
+>  
+> +	if (!trace_probe_can_trace())
+> +		return 0;
+> +
+> +	guard(srcu_fast_notrace)(&tracepoint_srcu);
+> +	flags = trace_probe_load_flag(&tf->tp);
+>  	if (flags & TP_FLAG_TRACE)
+>  		fentry_trace_func(tf, entry_ip, fregs);
+>  
+> @@ -538,8 +543,13 @@ static void fexit_dispatcher(struct fprobe *fp, unsigned long entry_ip,
+>  			     void *entry_data)
+>  {
+>  	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
+> -	unsigned int flags = trace_probe_load_flag(&tf->tp);
+> +	unsigned int flags;
+> +
+> +	if (!trace_probe_can_trace())
+> +		return;
+>  
+> +	guard(srcu_fast_notrace)(&tracepoint_srcu);
+> +	flags = trace_probe_load_flag(&tf->tp);
+>  	if (flags & TP_FLAG_TRACE)
+>  		fexit_trace_func(tf, entry_ip, ret_ip, fregs, entry_data);
+>  #ifdef CONFIG_PERF_EVENTS
+> @@ -1530,10 +1540,12 @@ static int disable_trace_fprobe(struct trace_event_call *call,
+>   out:
+>  	if (file)
+>  		/*
+> -		 * Synchronization is done in below function. For perf event,
+> -		 * file == NULL and perf_trace_event_unreg() calls
+> -		 * tracepoint_synchronize_unregister() to ensure synchronize
+> -		 * event. We don't need to care about it.
+> +		 * trace_probe_remove_file() unlinks the link and defers
+> +		 * dropping its reference to file and freeing link via
+> +		 * call_rcu(). Teardown of trace_array, triggers, PID
+> +		 * filters, and perf events (e.g. event_trace_del_tracer(),
+> +		 * perf_trace_event_unreg()) synchronizes with in-flight
+> +		 * dispatchers via tracepoint_synchronize_unregister().
+>  		 */
+>  		trace_probe_remove_file(tp, file);
+>  
+> diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
+> index 1dd6a6942eb7..5ee9fcb84ad3 100644
+> --- a/kernel/trace/trace_kprobe.c
+> +++ b/kernel/trace/trace_kprobe.c
+> @@ -437,10 +437,12 @@ static int disable_trace_kprobe(struct trace_event_call *call,
+>   out:
+>  	if (file)
+>  		/*
+> -		 * Synchronization is done in below function. For perf event,
+> -		 * file == NULL and perf_trace_event_unreg() calls
+> -		 * tracepoint_synchronize_unregister() to ensure synchronize
+> -		 * event. We don't need to care about it.
+> +		 * trace_probe_remove_file() unlinks the link and defers
+> +		 * dropping its reference to file and freeing link via
+> +		 * call_rcu(). Teardown of trace_array, triggers, PID
+> +		 * filters, and perf events (e.g. event_trace_del_tracer(),
+> +		 * perf_trace_event_unreg()) synchronizes with in-flight
+> +		 * dispatchers via tracepoint_synchronize_unregister().
+>  		 */
+>  		trace_probe_remove_file(tp, file);
+>  
+> @@ -1834,11 +1836,16 @@ static int kprobe_register(struct trace_event_call *event,
+>  static int kprobe_dispatcher(struct kprobe *kp, struct pt_regs *regs)
+>  {
+>  	struct trace_kprobe *tk = container_of(kp, struct trace_kprobe, rp.kp);
+> -	unsigned int flags = trace_probe_load_flag(&tk->tp);
+> +	unsigned int flags;
+>  	int ret = 0;
+>  
+>  	raw_cpu_inc(*tk->nhit);
+>  
+> +	if (!trace_probe_can_trace())
+> +		return 0;
+> +
+> +	guard(srcu_fast_notrace)(&tracepoint_srcu);
+> +	flags = trace_probe_load_flag(&tk->tp);
+>  	if (flags & TP_FLAG_TRACE)
+>  		kprobe_trace_func(tk, regs);
+>  #ifdef CONFIG_PERF_EVENTS
+> @@ -1867,6 +1874,10 @@ kretprobe_dispatcher(struct kretprobe_instance *ri, struct pt_regs *regs)
+>  	tk = container_of(rp, struct trace_kprobe, rp);
+>  	raw_cpu_inc(*tk->nhit);
+>  
+> +	if (!trace_probe_can_trace())
+> +		return 0;
+> +
+> +	guard(srcu_fast_notrace)(&tracepoint_srcu);
+>  	flags = trace_probe_load_flag(&tk->tp);
+>  	if (flags & TP_FLAG_TRACE)
+>  		kretprobe_trace_func(tk, ri, regs);
+> diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
+> index aecc9f24951d..1d34df1ca10d 100644
+> --- a/kernel/trace/trace_probe.h
+> +++ b/kernel/trace/trace_probe.h
+> @@ -284,6 +284,17 @@ struct event_file_link {
+>  	struct rcu_head			rcu;
+>  };
+>  
+> +/*
+> + * Check that this CPU is tracked by RCU before entering SRCU-fast
+> + * (tracepoint_srcu) or RCU read-side critical sections. Checking
+> + * cpu_online() is also required because rcutree_report_cpu_dead()
+> + * leaves CT_RCU_WATCHING set after removing the CPU from RCU masks.
+> + */
+> +static nokprobe_inline bool trace_probe_can_trace(void)
+> +{
+> +	return likely(rcu_is_watching() && cpu_online(raw_smp_processor_id()));
+> +}
+> +
+>  static inline unsigned int trace_probe_load_flag(struct trace_probe *tp)
+>  {
+>  	return smp_load_acquire(&tp->event->flags);
+> -- 
+> Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> base-commit: 76a0a6d58318fff8b14530ed9b99c7065995db29
+> prerequisite-patch-id: d1ada55f79bf2b6f064df7d3291428c6938878d9
+> prerequisite-patch-id: 86b4e93aa82c742f87657404f8af3d199b0b8fec
+> 
+>
 
-Thanks,
-Hungyu
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
