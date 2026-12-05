@@ -1,49 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420714;
-	b=Jp+F7gSY0vjQZUHm6EDXT+uWjpcrcmjisf4A60L8ITHtSa+Q/sMzViLy1mShhB0LKOTU
-	 OAYrtmrCM/0YEFhqdOxt6puiniJaqIa36uyGKck8owhVy5mgvxTJB/J2EfeoQ0xcKfnCi
-	 it+LQtW2gpd+WwM8xMI9wHXboHCjgtp5yu3xTrGXCKWZNFMnJxqltWMNGZKX1SP5bvIV+
-	 1cmMCg0AGBmaSzb59uMEBbakZtZEujb0HJBT4JlKHpHKzNdIztW+6JJFlGgrxg/SvyoSe
-	 ZMM1vyHHjQE7tTH+asKA4eIS040u/7YLOxlMAe0hPaebtIPK8whKZW+VQAhgY2iwphw==
+	t=1796428890;
+	b=sVBB5lAxUjNsgus1iDSk0O/HJ5lQNHCRKZ+Id3KPz9+8aGaVyABm6FAs9qmOPjYKv+vJ
+	 QKD+rs1dJ59+qtOIHgk9D+NXQb4i6lobzIzFPWRhDpV5fNwCfFpudwC1KiZsnTQPuz4j4
+	 4Txn7ihFH5foPy68TvKsjw7ySXYkJ0r9xeY7yOQo22QdeHjQXiZ883cecT0rpb5D9hFGQ
+	 jjmUb6F9h1WoADqLi7QxcbzhM86N6yu6AShet0wK8W3YEe/bv2RELmlHZ2bd4rDXX6KEp
+	 lKpmsbfCkxWyap1nIN2eseilXr2HiTAMJBVkYWc+whCGuaOkE4i7gJf9wjGIKoGqWPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420714;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NWKHM7M44Z9Yd9bVMZM3XGr7V6dGzAFzSVxZlo6gsO0=;
-	b=4x5kCv0WBdN1YHWNdkCbRIYqX14sw7PIKd9B3dOxFIv9ly9owbe93qhnyXlPHb+DrwkI
-	 Iu2synbrHmiUmKCy+1crCI6su0uRb90kd8K/zUzDjjun0oVGcRfuOhsDnWNQgtnqmNwzW
-	 hi22z1OBZ4s4LdLzIWTwuj5TmX2m9nmu24nE0Bl0I+LR2QUZPO/5nck/yOwjpgSiL9uAk
-	 yZk0XaIQ/TGEewg/X2+mRrq9NGYMTkdiOJLCNdfjApqITeOCa+94Wdrj2sjQfO/utofyl
-	 40hdgshZWlnTqJD05ZAzXdzArgTKTIIMXLJjkCIhLU3qQnCYi8/VQ0A2Pm3GM9tGzCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428890;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZfSvdrTt2QHvhYNyWAluZqRhc8QkmMPgHpVr8aMDS74=;
+	b=153SXqKonaDLpSGUawCvvdb1gSTHTgBtn/z8LeSOigfb962q139GO81k4fWl8wLHKdHO
+	 r66VYZbHH7klw3/SP2iGqd21VjuxyrfZ3sPazIINe0G/TB6V0ZxcgID22DWsOVuTxqdYl
+	 W4GzP2gjvK1M3jW6xuZdAO4D28iCOYOXcWFkuMK9+SYYQ7job7LT+nYLpXFmIUHoOKdWE
+	 9Pf4q2dRkgvohMYamOcb006aTi+D5syTfaHTy/2Oa6vRUXxpffmu5Yi9PlSIrJuk6Si/D
+	 z5XVhFUbymsaO2Xfi1MvY2N5BcbJzvsz72MGCKfWvLvh0snxdupU3rpqFmFL2DbkIXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OJzH2OM/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nEORMqBe;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BD1606A330;
-	Fri,  4 Dec 2026 21:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E12B606A322;
+	Sat,  5 Dec 2026 00:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E12B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJzH2OM/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15BF1F00A06;
-	Fri,  4 Dec 2026 21:45:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420714;
-	bh=NWKHM7M44Z9Yd9bVMZM3XGr7V6dGzAFzSVxZlo6gsO0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=OJzH2OM/TSjTstO0rbTfpAs/ZvuVI5OfP6RjCNO3mbMeLckS0FVzVlI/OTmuHfW+4
-	 BrSwgSJynMrvHu7luskJSdAPA7OwrJRaHuFnj2SMr/CmqTZSjgc0amk/14EARQjbG/
-	 AkeAMyosHazw8gqyncmEdxBgSbvwyvgblHpQ0jXEHE9VrwN8Zf+i9lkpMMe5I1pbJb
-	 xb5Ib8J6MXqvqb2bBbSTknFqKvl6aEh25HPlboGfSoqvcyeRfgBi85ah0b4oV8OLqh
-	 UNuYFNQbycGD6E07TnHlW1ZJM8DgPbKcCp9+Py3PYY4TadacwhNFmmZX0eYZZ4ZRan
-	 fxpdpSay/e1IQ==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 04 Dec 2026 22:44:37 +0100
-Subject: [PATCH net-next 05/10] mptcp: annotate lockless access to
- msk->scaling_ratio
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nEORMqBe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ZfSvdrTt2QHvhYNyWAluZqRhc8QkmMPgHpVr8aMDS74=; b=nEORMqBeh5R8IdtEoSiwbRde+Z
+	5jrgqhK6ed3yn7AjA+EANlV9iJDQp6c77nPJ2u2gACFnVA4DDrTx2XTM7GgTpeL/Eg/T68WjOlyVU
+	lKk3pklv5fDiSDSzwXB93YFfPo/9WONajbHMcabO++JosYZLHZmi5FtH9JMrAvliSUyfJorrkeaBU
+	f72DSHnHIeM07PxM+SjhCxfrGBi1bRHnmGjzi+Ixl5rSPj8nYUfxKfS4sNj2bvKAKjPGfvIQIbzcH
+	ro+/Z+U/vUiyfCxn9TR/zrlVxe8uhNoYUUyP4QAuql0aoaKOlkx+OnuVrdlX9u5YwsIKmWsoOunN9
+	GhmJ9TFg==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZdDR-0000000Eta4-0NTh;
+	Sat, 05 Dec 2026 00:01:25 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 886F63003DE; Sat, 05 Dec 2026 01:01:23 +0100 (CET)
+Date: Sat, 5 Dec 2026 01:01:23 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and
+ breakpoint removal
+Message-ID: <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
+References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -53,156 +75,55 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-5-1449de51adae@kernel.org>
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
-In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Yonglong Li <liyonglong@chinatelecom.cn>, Shuah Khan <shuah@kernel.org>, 
- Florian Westphal <fw@strlen.de>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Quanye Yang <quanyeyang@proton.me>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-trace-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5071; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=mHhGhGc+gdhznL0rqUjAIT5dEQmps+TK03UI5Spg3q4=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTYJ6939Y8v1TqGnbtsAfN5ceXn6263lmoZnzthOpC
- 7Q57/663FHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjCRY+kM/5QDrs5c4jfhqvIZ
- 6ZU2CXOvSupLyH9RiBXi5uhpfSPGF8jI8NR1ZfW+cz0vFxzSaE9xuVscf6Fz1ctlxz5uTJxx7PR
- MHRYA
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
 
-From: Quanye Yang <quanyeyang@proton.me>
+On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
+> Hi,
+> 
+> This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
+> in kernel/events/uprobes.c (both reported by Sashiko).
+> 
+> The previous version is here:
+>  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
+> 
+> Changes in v2:
+>  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
+>    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
+>    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
+>  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
+>    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
+>    stuck on mm (reported by Sashiko AI review), and use
+>    test_bit_acquire() as suggested by Oleg.
+> 
+> 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
+>    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
+>    but the lockless fast path returns 0 without a paired acquire barrier.
+>    On weakly-ordered architectures, a concurrent caller can observe
+>    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
+>    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
+>    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
+>    and converts handle_swbp() for consistency.
+> 
+> 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
+>    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
+>    failed or never ran, uprobe->arch.insn remains zero-initialized or
+>    unvalidated, and error cleanup, unregistration, or
+>    uprobe_apply(..., false) can overwrite an existing third-party
+>    software breakpoint (such as GDB) with zeroes. Patch 2 sets
+>    MMF_RECALC_UPROBES first and then returns early if
+>    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
+> 
+> Both patches are based on v7.4-rc5.
+> 
+> Thank you,
+> 
+> Masami Hiramatsu (Google) (2):
+>   uprobes: Add missing read memory barrier in prepare_uprobe()
+>   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+> 
+>  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
+>  1 file changed, 24 insertions(+), 10 deletions(-)
 
-mptcp_rcv_rtt_update() writes msk->scaling_ratio from BH while holding
-the msk data lock (sk->sk_lock.slock). mptcp_cleanup_rbuf() reads the
-same byte via mptcp_win_from_space() after mptcp_release_cb() drops
-that lock, so it can run concurrently with the RX path.
-
-KCSAN reports:
-
-  BUG: KCSAN: data-race in mptcp_cleanup_rbuf / mptcp_data_ready
-
-  write to 0xffff888014978790 of 1 bytes by interrupt on cpu 1:
-   mptcp_rcv_rtt_update net/mptcp/protocol.c:1045 [inline]
-   mptcp_data_ready+0x1c1/0x4d0 net/mptcp/protocol.c:1062
-   subflow_data_ready+0x271/0x350 net/mptcp/subflow.c:1536
-   tcp_data_ready+0x92/0x2c0 net/ipv4/tcp_input.c:5604
-   tcp_data_queue+0x1236/0x26c0 net/ipv4/tcp_input.c:5694
-   tcp_rcv_established+0x695/0x1fb0 net/ipv4/tcp_input.c:6689
-   tcp_v4_do_rcv+0x356/0x6e0 net/ipv4/tcp_ipv4.c:1854
-   tcp_v4_rcv+0x1b04/0x26b0 net/ipv4/tcp_ipv4.c:2248
-
-  read to 0xffff888014978790 of 1 bytes by task 2624 on cpu 0:
-   mptcp_win_from_space net/mptcp/protocol.h:421 [inline]
-   __mptcp_space net/mptcp/protocol.h:431 [inline]
-   mptcp_cleanup_rbuf+0x8a/0x380 net/mptcp/protocol.c:680
-   mptcp_release_cb+0x375/0x900 net/mptcp/protocol.c:3889
-   release_sock+0x100/0x150 net/core/sock.c:3866
-   sk_wait_data+0x141/0x2f0 net/core/sock.c:3314
-   mptcp_recvmsg+0x6cd/0xd50 net/mptcp/protocol.c:2496
-
-  value changed: 0xd0 -> 0xd5
-
-  Reported by Kernel Concurrency Sanitizer on:
-  CPU: 0 UID: 0 PID: 2624 Comm: syz.7.22 Not tainted 7.3.0-rc1-gbaff4b3d06ef #77 PREEMPT(full)
-
-The u8 EWMA is used only to convert sk_rcvbuf occupancy into an
-advertised window. A slightly stale ratio is acceptable, so annotate
-the lockless accesses with READ_ONCE()/WRITE_ONCE() instead of
-widening the data lock. Do the same in mptcp_space_from_win(), which
-reads the same field from DRS and SO_RCVLOWAT.
-
-Fixes: d2000361e4dd ("mptcp: better mptcp-level RTT estimator")
-Reported-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/634
-Signed-off-by: Quanye Yang <quanyeyang@proton.me>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-To: Steven Rostedt <rostedt@goodmis.org>
-To: Masami Hiramatsu <mhiramat@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: linux-trace-kernel@vger.kernel.org
----
- include/trace/events/mptcp.h |  2 +-
- net/mptcp/protocol.c         | 11 ++++++++---
- net/mptcp/protocol.h         |  6 ++++--
- 3 files changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/include/trace/events/mptcp.h b/include/trace/events/mptcp.h
-index 22882bd03459..c47fa2672b84 100644
---- a/include/trace/events/mptcp.h
-+++ b/include/trace/events/mptcp.h
-@@ -229,7 +229,7 @@ TRACE_EVENT(mptcp_rcvbuf_grow,
- 		__entry->rcvbuf = sk->sk_rcvbuf;
- 		__entry->rcv_wnd = atomic64_read(&msk->rcv_wnd_sent) -
- 				   msk->ack_seq;
--		__entry->scaling_ratio = msk->scaling_ratio;
-+		__entry->scaling_ratio = READ_ONCE(msk->scaling_ratio);
- 		__entry->sport = ntohs(inet->inet_sport);
- 		__entry->dport = ntohs(inet->inet_dport);
- 		__entry->family = sk->sk_family;
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 667cbd7895a7..4505f5a75042 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -982,6 +982,7 @@ static void mptcp_rcv_rtt_update(struct mptcp_sock *msk,
- {
- 	const struct tcp_sock *tp = tcp_sk(subflow->tcp_sock);
- 	u32 rtt_us = tp->rcv_rtt_est.rtt_us;
-+	u8 scaling_ratio;
- 	int id;
- 
- 	/* Update once per subflow per rcvwnd to avoid touching the msk
-@@ -998,9 +999,13 @@ static void mptcp_rcv_rtt_update(struct mptcp_sock *msk,
- 	if (++msk->rcv_rtt_est.next_sample == MPTCP_RTT_SAMPLES)
- 		msk->rcv_rtt_est.next_sample = 0;
- 
--	/* EWMA among the incoming subflows */
--	msk->scaling_ratio = ((msk->scaling_ratio << 3) - msk->scaling_ratio +
--			     tp->scaling_ratio) >> 3;
-+	/* EWMA among the incoming subflows.
-+	 * Pairs with READ_ONCE() in mptcp_win_from_space().
-+	 */
-+	scaling_ratio = READ_ONCE(msk->scaling_ratio);
-+	WRITE_ONCE(msk->scaling_ratio,
-+		   ((scaling_ratio << 3) - scaling_ratio +
-+		    tp->scaling_ratio) >> 3);
- }
- 
- void mptcp_data_ready(struct sock *sk, struct sock *ssk)
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 255b2e761f7d..a96b999731a6 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -431,12 +431,14 @@ static inline void msk_owned_by_me(const struct mptcp_sock *msk)
- 
- static inline int mptcp_win_from_space(const struct sock *sk, int space)
- {
--	return __tcp_win_from_space(mptcp_sk(sk)->scaling_ratio, space);
-+	return __tcp_win_from_space(READ_ONCE(mptcp_sk(sk)->scaling_ratio),
-+				    space);
- }
- 
- static inline int mptcp_space_from_win(const struct sock *sk, int win)
- {
--	return __tcp_space_from_win(mptcp_sk(sk)->scaling_ratio, win);
-+	return __tcp_space_from_win(READ_ONCE(mptcp_sk(sk)->scaling_ratio),
-+				    win);
- }
- 
- static inline int __mptcp_space(const struct sock *sk)
-
--- 
-2.55.0
-
+Thanks!
