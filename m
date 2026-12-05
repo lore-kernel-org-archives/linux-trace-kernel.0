@@ -1,71 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428890;
-	b=sVBB5lAxUjNsgus1iDSk0O/HJ5lQNHCRKZ+Id3KPz9+8aGaVyABm6FAs9qmOPjYKv+vJ
-	 QKD+rs1dJ59+qtOIHgk9D+NXQb4i6lobzIzFPWRhDpV5fNwCfFpudwC1KiZsnTQPuz4j4
-	 4Txn7ihFH5foPy68TvKsjw7ySXYkJ0r9xeY7yOQo22QdeHjQXiZ883cecT0rpb5D9hFGQ
-	 jjmUb6F9h1WoADqLi7QxcbzhM86N6yu6AShet0wK8W3YEe/bv2RELmlHZ2bd4rDXX6KEp
-	 lKpmsbfCkxWyap1nIN2eseilXr2HiTAMJBVkYWc+whCGuaOkE4i7gJf9wjGIKoGqWPw==
+	t=1796435137;
+	b=KD55eSLc5SZCJQUTICMaKVmNNLnIe/Jpm4LFQXw5B2dp+mm2XlTuCdf4cDFOaLJknX1H
+	 k3L3JOFF8UiyiPSh4eBxHQZ6SZ7D00UEMMYtrhPYtiejPc8yU0pW4x9JjpLnkje3GstiG
+	 sH2FYtahvOtIcP1/65WfgPBIC1VK86z7YPVavZe/P/DYp/ybQlcJJTZSyD9HQ8ck471x8
+	 vfDgt+t8UrgTc5gkfmD0fGSjncWiCMHK+PIi4GGOpcC8Juc1gHFZRlFbihuUbur8d3TmL
+	 j0UbsqTCzROO6Umh/suVVrSLQ+zcCZ24C8wSO/8FrvZqmkYpu9ZSbsBrWH437SHrvAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428890;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZfSvdrTt2QHvhYNyWAluZqRhc8QkmMPgHpVr8aMDS74=;
-	b=153SXqKonaDLpSGUawCvvdb1gSTHTgBtn/z8LeSOigfb962q139GO81k4fWl8wLHKdHO
-	 r66VYZbHH7klw3/SP2iGqd21VjuxyrfZ3sPazIINe0G/TB6V0ZxcgID22DWsOVuTxqdYl
-	 W4GzP2gjvK1M3jW6xuZdAO4D28iCOYOXcWFkuMK9+SYYQ7job7LT+nYLpXFmIUHoOKdWE
-	 9Pf4q2dRkgvohMYamOcb006aTi+D5syTfaHTy/2Oa6vRUXxpffmu5Yi9PlSIrJuk6Si/D
-	 z5XVhFUbymsaO2Xfi1MvY2N5BcbJzvsz72MGCKfWvLvh0snxdupU3rpqFmFL2DbkIXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435137;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
+	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type;
+	bh=E2Bxf12fn4SgETCLpUoXsg6XUK6NiAvamQ1WWlsaYBM=;
+	b=AvQaN9u0n5fVDoezzDuR0NzkW7wd7jOfDq220MPsBVdFfGROoPReov0rDA2jSw+uehIo
+	 fJINt9T2w5TEIjj/AXI6BWjvK70HjTWW5Mf47fhOWDz1Oex/ghaONTvqbB3C67lBZzfon
+	 xwQqTIh4Oe/PsStxhur3wnK5TpGp4HWNVe8IR2MVDlxnVYuAhJqajdUm4CEi7hApikU0/
+	 N/ksWR2NAwCPrzRSOdWBkd1hmgZ+MWcO7+DnGyIYtUuSoVmKwCqLpkWDCTlKKtAURSLnj
+	 /5WXOZ01SU1B5yF5KAsUxm3RtlkEoYXUlaxrCRRpOBz/X5fC6TICHLBGQr81SA2fWHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nEORMqBe;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=yMSTqCNu;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=nxAK3V7E;
+	arc=none smtp.remote-ip=125.209.209.76
+Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E12B606A322;
-	Sat,  5 Dec 2026 00:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E12B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3704606A332
+	for <linux-trace-kernel@vger.kernel.org>; Sat,  5 Dec 2026 01:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3704606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nEORMqBe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ZfSvdrTt2QHvhYNyWAluZqRhc8QkmMPgHpVr8aMDS74=; b=nEORMqBeh5R8IdtEoSiwbRde+Z
-	5jrgqhK6ed3yn7AjA+EANlV9iJDQp6c77nPJ2u2gACFnVA4DDrTx2XTM7GgTpeL/Eg/T68WjOlyVU
-	lKk3pklv5fDiSDSzwXB93YFfPo/9WONajbHMcabO++JosYZLHZmi5FtH9JMrAvliSUyfJorrkeaBU
-	f72DSHnHIeM07PxM+SjhCxfrGBi1bRHnmGjzi+Ixl5rSPj8nYUfxKfS4sNj2bvKAKjPGfvIQIbzcH
-	ro+/Z+U/vUiyfCxn9TR/zrlVxe8uhNoYUUyP4QAuql0aoaKOlkx+OnuVrdlX9u5YwsIKmWsoOunN9
-	GhmJ9TFg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZdDR-0000000Eta4-0NTh;
-	Sat, 05 Dec 2026 00:01:25 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 886F63003DE; Sat, 05 Dec 2026 01:01:23 +0100 (CET)
-Date: Sat, 5 Dec 2026 01:01:23 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and
- breakpoint removal
-Message-ID: <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
-References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=yMSTqCNu;
+	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=nxAK3V7E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796435133;
+	bh=oa33OIVw+JjGkPdNV52rapBD3TwVGxrIbZYC0QKHM0E=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=yMSTqCNu1qvAQG7+VbeiNuWBNFZcwQlFRIuFAOSfKCA0ky+seax6x3Lr/0qyXfUmz
+	 eVILyzoLJijgZj+XwrLDcyAgrNQesmTBKoM8TcqddeMZMHepSkmBCGUKPSm586TZLI
+	 WzogBv/+RBo8wfWjsk7XjzmpXsPwJCkYljgFiHS1C3AYXevKJT+OIibVTFAxM5S8sk
+	 Z4auFhndkaXEFM6xRYp5VlK6ChHE4Sp07/n+U+kO7QktRpV/SU/ECv0Wob4oJZnphi
+	 eDfadb80m8i2j3Fp7L8g5+8v7TimqajkdW/SlyWfoe3Ga4dnk2py9pq4Fke86Pr3gQ
+	 V+nBWVGH75B0g==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id CYHZAlrKTai+YCGsphvYAw
+  for <linux-trace-kernel@vger.kernel.org>;
+  Sat, 05 Dec 2026 01:45:33 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796435133; bh=oa33OIVw+JjGkPdNV52rapBD3TwVGxrIbZYC0QKHM0E=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=nxAK3V7ErxdTYuVx8+4FSPVWVGD4jaSoKcSxefvs74wtkg5y/YTrvKKP55q067J0s
+	 Hk+9Cyq+EnCNff31pYWTtwkOct3/CNeDWeXCgIsKkxetpkoCjqp3KKrz2kF9B+vvgZ
+	 Rkq+q1CDdKqFZngksY2+oE2ppl90BoZQTYqBiJBObp48JEmHFRBIjcZQssUaSH0sSx
+	 jifjpkJAwHV76f8aBkz179kkbzkQFjfxf8XzDIRwZ2aOlai+DpeI118m4ci47pJucA
+	 iS28BY+xvdoyYMfqAmIHt5J02KHDrXIuBLscWpiPZSiSZ1UrUgv8zUQQIk2ho3T9aP
+	 nwy+h+VzmSc3w==
+X-Session-ID: sdnautsmS8y+QX2mC28+nA
+X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
+Date: Sat, 05 Dec 2026 10:45:33 +0900
+X-Works-Smtp-Source: sZYmFAMlFqJZ+HmqKqbZ+6E=
+Received: from [172.21.0.2] ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id sdnautsmS8y+QX2mC28+nA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 05 Dec 2026 01:45:33 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Tom Zanussi <zanussi@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v3] tracing: compare named histogram expressions recursively
+In-Reply-To: <20261204104049.1216a2b7@gandalf.local.home>
+References: <179633347054.69950.8886355849048927258@skku.edu>
+ <20261204104049.1216a2b7@gandalf.local.home>
+Message-ID: <179643157816.1720715.5946320154470436468@skku.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -75,55 +92,121 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
+Content-Type: multipart/mixed; boundary="===============3765534211795678799=="
 
-On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
-> Hi,
-> 
-> This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
-> in kernel/events/uprobes.c (both reported by Sashiko).
-> 
-> The previous version is here:
->  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
-> 
-> Changes in v2:
->  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
->    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
->    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
->  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
->    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
->    stuck on mm (reported by Sashiko AI review), and use
->    test_bit_acquire() as suggested by Oleg.
-> 
-> 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
->    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
->    but the lockless fast path returns 0 without a paired acquire barrier.
->    On weakly-ordered architectures, a concurrent caller can observe
->    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
->    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
->    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
->    and converts handle_swbp() for consistency.
-> 
-> 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
->    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
->    failed or never ran, uprobe->arch.insn remains zero-initialized or
->    unvalidated, and error cleanup, unregistration, or
->    uprobe_apply(..., false) can overwrite an existing third-party
->    software breakpoint (such as GDB) with zeroes. Patch 2 sets
->    MMF_RECALC_UPROBES first and then returns early if
->    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
-> 
-> Both patches are based on v7.4-rc5.
-> 
-> Thank you,
-> 
-> Masami Hiramatsu (Google) (2):
->   uprobes: Add missing read memory barrier in prepare_uprobe()
->   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
-> 
->  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
->  1 file changed, 24 insertions(+), 10 deletions(-)
+--===============3765534211795678799==
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Thanks!
+On Fri, Dec 04, 2026 at 10:40:49AM -0500, Steven Rostedt wrote:
+> Kernel stack size is a fixed limit and recursive functions must have a
+> limiting field to make sure it can never exceed the expect call depth.
+>
+> How deep do you expect this to go? 2?
+
+The reproducer is attached. It mounts tracefs at /trace, creates the two
+named histogram triggers, and fires syscalls; it must be run as root.
+
+parse_expr() limits expressions to three subexpressions, while modifiers and
+aliases can add operand wrappers. I will add an explicit level argument in v4
+and bound it using all operand-producing paths, with a test at the accepted
+maximum and one beyond it.
+
+--===============3765534211795678799==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="reproducer.c"
+MIME-Version: 1.0
+
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <sched.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
+#include <unistd.h>
+
+static void msg(const char *fmt, ...)
+{
+	char buf[1024];
+	va_list ap;
+	int n;
+
+	va_start(ap, fmt);
+	n = vsnprintf(buf, sizeof(buf), fmt, ap);
+	va_end(ap);
+	if (n > 0)
+		write(STDOUT_FILENO, buf, n < (int)sizeof(buf) ? n : (int)sizeof(buf));
+}
+
+static int put(const char *path, const char *s)
+{
+	int fd = open(path, O_WRONLY | O_CLOEXEC);
+	ssize_t n;
+	int e;
+
+	if (fd < 0) {
+		msg("open %s: %s\n", path, strerror(errno));
+		return -1;
+	}
+	n = write(fd, s, strlen(s));
+	e = errno;
+	msg("write %s => %zd/%zu errno=%d\n", path, n, strlen(s),
+	    n < 0 ? e : 0);
+	close(fd);
+	errno = e;
+	return n == (ssize_t)strlen(s) ? 0 : -1;
+}
+
+int main(void)
+{
+	char def[4096];
+	size_t off;
+	int i;
+
+	mkdir("/trace", 0700);
+	if (mount("tracefs", "/trace", "tracefs", 0, NULL) && errno != EBUSY) {
+		msg("mount tracefs: %s\n", strerror(errno));
+		return 1;
+	}
+
+	/* Put x far beyond an ordinary trace record, but within a valid
+	 * synthetic event layout.  Static strings occupy 256 bytes each. */
+	off = snprintf(def, sizeof(def), "s:histmatch_big ");
+	for (i = 0; i < 63; i++)
+		off += snprintf(def + off, sizeof(def) - off,
+				"char[256] p%d; ", i);
+	off += snprintf(def + off, sizeof(def) - off, "s64 x;\n");
+	msg("synthetic definition bytes=%zu\n", off);
+	if (put("/trace/dynamic_events", def))
+		return 2;
+
+	/* This trigger owns the named map and its expression tree. */
+	if (put("/trace/events/synthetic/histmatch_big/trigger",
+		"hist:name=histmatch_boom:keys=x+1\n"))
+		return 3;
+
+	/* id+2 has the same wrapper flags/size/signedness as x+1.  The
+	 * buggy matcher ignores both expression trees, accepts this as the
+	 * same histogram, and installs the first tree on sys_enter. */
+	if (put("/trace/events/raw_syscalls/sys_enter/trigger",
+		"hist:name=histmatch_boom:keys=id+2\n"))
+		return 4;
+
+	msg("second trigger installed; issuing syscalls\n");
+	for (i = 0; i < 200000; i++) {
+		syscall(SYS_getpid);
+		if (!(i & 1023))
+			sched_yield();
+	}
+	msg("survived syscall firing\n");
+	return 0;
+}
+
+--===============3765534211795678799==--
