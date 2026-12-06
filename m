@@ -1,132 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579574;
-	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
-	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
-	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
-	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
-	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
+	t=1796581515;
+	b=ccY3lf7aMCs5e7ZUltYqBBBE9ysB2J/RFk7OswjpAF49nx/5bIks33Ap6h935s3FKnF3
+	 f5ePmB8IDdSLL2v/c9vC3rfQHoLGQZM8IXIxRFlQ0uxXoYTz5KgD3nlgj4vF/5bAVgne+
+	 +9/jNayJ6z9A0o2smS4d/hIQ9+M7Lgl+cvdHjarT1HFd5d5eClinRVDLmkUeP92hvIk3j
+	 HdkLbSi6cRIOYq4bx/5YItsV+3Zx9U6zgBFTt2FfsBcLoUSSGy79hPAalWQrmyc4V694s
+	 rjgS0DWInG3MRwW/KgR/JEVl4tQ/neLe1d9+c3ydGOYrUWz5UZISZSplEyVJ2kXIhmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
-	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
-	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
-	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
-	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581515;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
+	b=0Llq6buN7l7oXMUjti05bvtzujcXOBKr66XUwPFipvlbgmMnMTveAwILFGeFcBrzBuLo
+	 n6yI2+3chync8iQYHe1ycsnSpYuiopgSFmfvEMq8cQl6jQrcl4WmG6F8wUZ88jCBW80+n
+	 T9TToWE2HVxks/wkepCCdselfCVbJb3MmTYPbg+fdyuIBfbpddtowNuEMaKi+65+u/0id
+	 jwEa50JqDVkjUxUedkdp4A+xjh2UfL5E3SLqpo8fWCaBWZ2imA6qdNygqvAUZxnAdylBv
+	 KBJVdILToIAkMSAFilOvbGH1T/jmbUEisWftJM+kZ60aFD3S1iYeXHwFp43SE3DGRnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
-	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48436606A31F;
+	Sun,  6 Dec 2026 18:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
-	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3361F0093B;
+	Sun,  6 Dec 2026 18:25:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579573;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
-	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
-	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
-	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
-	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
-	 cFitDdbObGoEw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Gary Guo <gary@garyguo.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Halil Pasic <pasic@linux.ibm.com>,
-	Vineeth Vijayan <vneethv@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tony Krowiak <akrowiak@linux.ibm.com>,
-	Jason Herne <jjherne@linux.ibm.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Julian Ruess <julianr@linux.ibm.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	Brett Creeley <brett.creeley@amd.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	qat-linux@intel.com,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	linux-hyperv@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Date: Sun,  6 Dec 2026 18:52:33 +0100
-Message-ID: <20261206175233.600437-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1796581514;
+	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RhxCFRrc7mh/QeDSVimd1DDS/3qfV4rJKk29TzD+dri8nbSPyM8Hxc/zIpW4gpVLm
+	 DbDEyKUu22swY0ABJLdSxenruUpXA9kjIsBz5rZllZYqw/313rQXT6P74T3lpCPj59
+	 sVk/bvFaAjbuBh7sEcv2IaSOTII9ju76iAJzJrW/V5awWuBye+HWsGfI2OsCyNDkTx
+	 zcagM3pO5aJeOwk090lupa/iaSfWuok0XCw9gwKsa8c2UD5lYoElDJYrfKcE+KXF3D
+	 2aHwSG1AAFXYAlgWMBw3pB52cvkG0nJ4S7C+be4JIv0v0bzhjaP0aki6QhfbVC+CUp
+	 QoWKQJIYVuUtA==
+Message-ID: <a68a2407-ad3d-4be9-9b64-1cf47a19c99b@kernel.org>
+Date: Sun, 6 Dec 2026 18:25:09 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -136,45 +51,141 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC bpf-next 01/31] x86/ptrace: Add
+ regs_get_dwarf_register function
+To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>
+Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, x86@kernel.org, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <20261202123035.10335-2-jolsa@kernel.org>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261202123035.10335-2-jolsa@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
-> [PATCH v3 00/11] driver core: Disable driver overriding by default
+On 12/2/26 12:30 PM, Jiri Olsa wrote:
+> Add regs_get_dwarf_register function that returns value of the register
+> specified by its DWARF register number from pt_regs.
+> 
+> It will be used in following changes to read arguments of inlined
+> functions, where the argument location is described in inline BTF
+> with DWARF register numbers.
+> 
+> The x86_64 version maps the DWARF register numbers as defined by
+> psABI, other archs get the generic version that returns -EOPNOTSUPP.
+> 
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
-Applied, thanks!
+looks great! one question below..
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+> ---
+>  arch/x86/include/asm/ptrace.h |  8 +++++++
+>  arch/x86/kernel/ptrace.c      | 42 +++++++++++++++++++++++++++++++++++
+>  include/linux/ptrace.h        | 10 +++++++++
+>  3 files changed, 60 insertions(+)
+> 
+> diff --git a/arch/x86/include/asm/ptrace.h b/arch/x86/include/asm/ptrace.h
+> index 7bb7bd90355d..56e8aa589d35 100644
+> --- a/arch/x86/include/asm/ptrace.h
+> +++ b/arch/x86/include/asm/ptrace.h
+> @@ -317,6 +317,14 @@ static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
+>  /* Query offset/name of register from its name/offset */
+>  extern int regs_query_register_offset(const char *name);
+>  extern const char *regs_query_register_name(unsigned int offset);
+> +
+> +#ifdef CONFIG_X86_64
+> +/* Get value of the register specified by DWARF register number. */
+> +extern int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
+> +				   unsigned long *value);
+> +#define regs_get_dwarf_register regs_get_dwarf_register
+> +#endif
+> +
+>  #define MAX_REG_OFFSET (offsetof(struct pt_regs, ss))
+>  
+>  /**
+> diff --git a/arch/x86/kernel/ptrace.c b/arch/x86/kernel/ptrace.c
+> index 953d577ebadd..3c9f1dab294a 100644
+> --- a/arch/x86/kernel/ptrace.c
+> +++ b/arch/x86/kernel/ptrace.c
+> @@ -147,6 +147,48 @@ const char *regs_query_register_name(unsigned int offset)
+>  	return NULL;
+>  }
+>  
+> +#ifdef CONFIG_X86_64
+> +/* DWARF register numbers as defined by x86-64 psABI. */
+> +static const unsigned int dwarf_regs[] = {
+> +	offsetof(struct pt_regs, ax),
+> +	offsetof(struct pt_regs, dx),
+> +	offsetof(struct pt_regs, cx),
+> +	offsetof(struct pt_regs, bx),
+> +	offsetof(struct pt_regs, si),
+> +	offsetof(struct pt_regs, di),
+> +	offsetof(struct pt_regs, bp),
+> +	offsetof(struct pt_regs, sp),
+> +	offsetof(struct pt_regs, r8),
+> +	offsetof(struct pt_regs, r9),
+> +	offsetof(struct pt_regs, r10),
+> +	offsetof(struct pt_regs, r11),
+> +	offsetof(struct pt_regs, r12),
+> +	offsetof(struct pt_regs, r13),
+> +	offsetof(struct pt_regs, r14),
+> +	offsetof(struct pt_regs, r15),
+> +	offsetof(struct pt_regs, ip),
+> +};
+> +
+> +/**
+> + * regs_get_dwarf_register() - get register value from its DWARF number
+> + * @regs:	pt_regs from which register value is gotten.
+> + * @regno:	DWARF register number.
+> + * @value:	the register value is stored here.
+> + *
+> + * regs_get_dwarf_register() stores value of the register specified by its
+> + * DWARF register number @regno in @value and returns 0. If there's no
+> + * value for the register in @regs, this returns -EOPNOTSUPP;
+> + */
+> +int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
+> +			    unsigned long *value)
+> +{
+> +	if (regno >= ARRAY_SIZE(dwarf_regs))
 
-[1/11] driver core: Disable driver overriding by default
-      commit: 9472d33e3998
+Do we need to handle BTF_LOC_PARAM_FBREG (0xffffffff) here too?
+(we use a clearly out of range register number for it to ensure
+it doesn't clash with other register numbers)
 
-      [ Fix minor checkpatch.pl warning. - Danilo ]
 
-[2/11] spi: spidev: Allow untainted use of driver_override
-      commit: 86906ece7c8c
-[3/11] remoteproc: Allow untainted use of driver_override
-      commit: 0593bda788bb
-[4/11] s390/vfio: Allow untainted use of driver_override
-      commit: 590d09489cb3
-[5/11] s390/cio: Allow untainted use of driver_override
-      commit: d3793d6151b5
-[6/11] PCI: Allow untainted driver_override for PCI stub drivers
-      commit: 843169b87ed0
-[7/11] vfio: Allow untainted use of driver_override
-      commit: 17e95515140c
-[8/11] uio: Allow untainted use of driver_override
-      commit: f171b3002c24
-[9/11] clk: imx: scu: Allow untainted use of driver_override
-      commit: 253a46337e85
-[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-      commit: bb17fcdd19af
-[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
-      commit: e573003a3710
+> +		return -EOPNOTSUPP;
+> +	*value = regs_get_register(regs, dwarf_regs[regno]);
+> +	return 0;
+> +}
+> +#endif
+> +
+>  /*
+>   * does not yet catch signals sent when the child dies.
+>   * in exit.c or in signal.c.
+> diff --git a/include/linux/ptrace.h b/include/linux/ptrace.h
+> index 2839d5c8eaa0..04f6e0fa7447 100644
+> --- a/include/linux/ptrace.h
+> +++ b/include/linux/ptrace.h
+> @@ -398,6 +398,16 @@ static inline void user_single_step_report(struct pt_regs *regs)
+>  #define exception_ip(x) instruction_pointer(x)
+>  #endif
+>  
+> +#ifndef regs_get_dwarf_register
+> +/* Get value of the register specified by DWARF register number. */
+> +static inline int regs_get_dwarf_register(struct pt_regs *regs,
+> +					  unsigned int regno,
+> +					  unsigned long *value)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+> +
+>  extern int task_current_syscall(struct task_struct *target, struct syscall_info *info);
+>  
+>  extern void sigaction_compat_abi(struct k_sigaction *act, struct k_sigaction *oact);
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
