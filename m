@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596193;
-	b=h0pnkv1TeV1KUzJ8mI0cWoFI8zy7Nla3B5pfRTJocItXZhgMeRkbwXUlwRrJKYx5he5C
-	 BJ8TsvpuzmItdVKAt+u1UxFwtlsXTZBfr33rZyv3rDMagIDSFw6xVy4c5vf9vOsbsFOvZ
-	 IHQTM1HpXNE9GMwx9mYDhb7mXFvuaKWgHRG1YDhnczyD/0PFFn4UJ7P9Hmyl3YacxgdCk
-	 CtUn/wJRmszapiawumcIF1rIsIod0km6DdsrqRYKKeKRSUgtDc3yjr0nv6H6FK8R2PzJ/
-	 aTAZxdE6cao/laobltGJ92WUi07//888qmxPcTP7mNxkQRA2oAJ2CZJIS8VXo/Msl6w==
+	t=1796596198;
+	b=1GYCtYAi5vxu2Nm/7stHiP2AHiRRT63LM20PYBSrexEgam4UVsUqG8H+Z/IPUqstBy2x
+	 AQLxTFvQWcx4CRNP9b4ojlh38ekA0kqtACYKseEgw5pgOR+c7erosPWcV7LwgRvpSljoV
+	 YoB7GUuJe7hHYo9zeq0XXpJBkW/1KamI2rZqx1zKFe9gsE6W1U37VFpC/HxoOZ2batVo4
+	 JjOwDpyarLUvfajyX0lJgD7RBDVdpYyddHLrhSmlxQt0ktYN+S1R1LIV1nDneOgmR+ZCb
+	 5zBDeWGG1mnILADY1Nzs6aGMqz8pr+94Gvbs+29vQMru6nS5J8cUb4KFRacTzr4Pt+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=eLQJAHj5XC6vfAtAr/ph00yh2B48kiYqF15AzePqb+8=;
-	b=SeQKyXqNoDHk17Jcq2vcrSHJ63bkWZaX+KrILYU+s9WoSAi8HG2MlVnACZj72NOEiXAc
-	 LGyHMTZbTjSOapmpfiJB27OHb1jlYLyrlKOdxwmcLguewzt7Yj0kQHFpx86nKS1ltM/Q3
-	 zo8iESmtx/Z8yvLtt8HanyIrV0ziY5lw/eG0kxwFdbYJhBqBF7Dqmexe31mtWZXoRJQbg
-	 6IX0ecX4pnPnXmae6KnJjkQ45oLi2fwbWLOn2mqnUu8ASTxUMIAxGvCldzdCOcEtPM+pL
-	 u7Z1I79LE0v4ZomG0wu79QPNdfYoyK2g+H6YaQOorEuKTGA6MKNlg2AFyl6m56AVLDg==
+	bh=eMruSbL+7gAlww3w6ZMbDUS3v3QTOm6Ne4UoQIjbOs8=;
+	b=hFzyzEYjEKRd82/FZSw1YsrRlxkv/GucWh74GyYqg8oZVM6qn7Qlnb48TFmMQylMGlBT
+	 afe/IEngvjumyqDWIavMjzHJEljTQiIlkejcJeVnUx/g8j1FJ3ZYf03feJc8mcnbwm2dM
+	 ihlNKPRcvVEtf2W/n163GBuOe22BhHMB4957+oSC6Hh0cf5PjAPXE8clJqMllsEcYvbRf
+	 0XPQARUjw8+FyYWKCHDkOwYzZYMSkNGpw8ZAHMl1vFx+WHk/bfdYkAkpWYgABMMpIqQNg
+	 hcoMZmS+KxWyZkBdnU3+OC202+T6HTql8gA+N1lywQGqc4Zz8Tilyn6Ezrvl0va/SpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQ+7CSMG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axLXnkTK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23899606A321;
-	Sun,  6 Dec 2026 22:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392BB606A326;
+	Sun,  6 Dec 2026 22:29:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQ+7CSMG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4491F00A10;
-	Sun,  6 Dec 2026 22:29:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axLXnkTK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8499F1F00A11;
+	Sun,  6 Dec 2026 22:29:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596192;
-	bh=eLQJAHj5XC6vfAtAr/ph00yh2B48kiYqF15AzePqb+8=;
+	s=k20260515; t=1796596197;
+	bh=eMruSbL+7gAlww3w6ZMbDUS3v3QTOm6Ne4UoQIjbOs8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NQ+7CSMGDFMNRYypRSd6jAF7Js0XoVDiW5Ob0xn95mvZfA+8ImE2/d30ybv3H/KRH
-	 iBXE5yGSLoqY5NyEgtZ3qzTLiKqmlXcfCGShETHVQUmrtT4xYOdHKD072QpA7S/p7C
-	 fdwYBIWmwC9igfbwn/HBiHVL99ahBbHJC/YMzV1M+PxOpFKBPi3tf76vfGbSA1Gvi6
-	 m346AkPyX689Ve0J4DY3YcQ0UcbOeEzZbxo6g8sKc3MHYJtF8hViyap0/1p5qK4aoW
-	 a0qRkTq9fLtsHVSPY8uMkIQoADuMbHO5zIIoj7J1PTXvmqRrjRvr4JOgdCYWIka+pL
-	 Y0RfIXDvFknAw==
+	b=axLXnkTKDrhljD9HQdCbWX2QzVMGAfLviabbYzNwyH80oY81cvx3qg5mqoBVVHg2d
+	 8MNUO4lGO2Mr0HGTyFjzToYB73F3NB3QEZg45PR03LAsGc6+8mR/2TasMjfwhqJS6L
+	 KRVAcgGgSdmSPkILEZfJdggd79HPueRAMEHZ/rcYY09xeQzjk7ZnIASZTz/rONpupm
+	 y2xXQJwOH2WFt2TDGV2Bmpy9HBZXOvUS+TorfUwvp6zNWN28HtzvSvjARBQEsLRA0D
+	 lNMeM2ImT5Rp5jYkq15F4giPCaHn8uD1SvhtcXWv55fMHGnRvZQ3Ld6AyZ4HQrYTes
+	 wNfa3D7FcDodA==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/4] tracing/eprobe: Handle trace_event_trigger_enable_disable() failure in enable_eprobe()
-Date: Mon, 07 Dec 2026 07:29:49 +0900
-Message-ID: <20261206215935.55714-3-mhiramat@kernel.org>
+Subject: [PATCH v3 3/4] tracing: Publish trace_buffered_event with release barrier
+Date: Mon, 07 Dec 2026 07:29:55 +0900
+Message-ID: <20261206215935.55714-4-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261206215935.55714-1-mhiramat@kernel.org>
 References: <20261206215935.55714-1-mhiramat@kernel.org>
@@ -61,93 +61,110 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-enable_eprobe() links the new eprobe trigger onto the target event's
-file->triggers list and ignores the return value of
-trace_event_trigger_enable_disable(file, 1). If registering the target
-event fails (for example with -ENOMEM, -EBUSY, or -ENOENT), enable_eprobe()
-still returns 0 and leaves the eprobe enabled while the target event is not
-registered.
+trace_buffered_event_enable() allocates a per-CPU page without __GFP_ZERO,
+zeroes the ring_buffer_event header with memset(), and assigns the pointer
+to per_cpu(trace_buffered_event, cpu) without a release barrier. Remote
+CPUs running already-enabled events (for example when adding a filter or
+entering soft mode) read trace_buffered_event with a plain per-CPU load
+and immediately dereference event->type_len in trace_event_setup() ->
+rb_event_data().
 
-Because trace_event_trigger_enable_disable(file, 1) leaves tm_ref, sm_ref,
-and trace_buffered_event_ref incremented on failure, unlinking the trigger
-without calling trace_event_trigger_enable_disable(file, 0) would leak
-those references and leave a stale sm_ref that causes a use-after-free on
-instance teardown.
+On weakly-ordered architectures such as arm64, a remote CPU can observe
+the newly published pointer before the header zeroing is visible, reading
+stale event->type_len bits that can trigger WARN_ON_ONCE, corrupt the
+event header, or invoke skip_time_extend() and write past the buffer near
+max_len. This ordering guarantee is also required before deferring
+trace_buffered_event_enable() until after event registration succeeds.
 
-Reproducer (with CONFIG_FAULT_INJECTION=y, CONFIG_FAILSLAB=y,
-CONFIG_FAULT_INJECTION_DEBUG_FS=y, and
-CONFIG_FAULT_INJECTION_STACKTRACE_FILTER=y):
+Publish per_cpu(trace_buffered_event, cpu) with smp_store_release() in
+trace_buffered_event_enable(), clear it with WRITE_ONCE() before freeing
+in trace_buffered_event_disable(), and read it via
+READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) on remote-CPU fast paths.
 
-  read start end <<EOF
-  $(awk '$2 ~ /^[tT]$/' /proc/kallsyms | sort | awk '
-    $3 == "trace_event_trigger_enable_disable" { s = $1; next }
-    s && $1 != s { print "0x" s, "0x" $1; exit }
-  ')
-  EOF
-  echo $start > /sys/kernel/debug/failslab/require-start
-  echo $end   > /sys/kernel/debug/failslab/require-end
-  echo N      > /sys/kernel/debug/failslab/ignore-gfp-wait
-  cd /sys/kernel/tracing
-  echo 'e:eprobes/ep_open syscalls.sys_enter_openat' >> dynamic_events
-  (echo 1 > /proc/self/fail-nth; echo 1 > events/eprobes/ep_open/enable)
-  echo "rc=$? ep=$(cat events/eprobes/ep_open/enable) \
-    tp=$(cat events/syscalls/sys_enter_openat/enable)"
-
-Before:
-  dmesg logs "event trace: Could not enable event sys_enter_openat",
-  yet `echo 1 > events/eprobes/ep_open/enable` returns 0 and prints:
-    rc=0 ep=1 tp=0*
-
-Expected:
-  `echo 1 > events/eprobes/ep_open/enable` fails with -ENOMEM, dmesg
-  logs "event trace: Could not enable event ep_open", and it prints:
-    rc=1 ep=0 tp=0
-
-Check the return value of trace_event_trigger_enable_disable() in
-enable_eprobe(), and on error unlink the trigger, call
-trace_event_trigger_enable_disable(file, 0), and free the trigger so
-enable_trace_eprobe() rolls back cleanly.
-
-Fixes: 7491e2c44278 ("tracing: Add a probe that attaches to trace events")
+Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/trace/trace_eprobe.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Changes in v3:
+ - Newly added prerequisite patch publishing trace_buffered_event
+   with smp_store_release() and pairing with READ_ONCE() / WRITE_ONCE()
+   for weakly-ordered SMP architectures.
 
-diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-index f65393fb1c10..61733cefc4d6 100644
---- a/kernel/trace/trace_eprobe.c
-+++ b/kernel/trace/trace_eprobe.c
-@@ -581,6 +581,7 @@ static int enable_eprobe(struct trace_eprobe *ep,
- 	struct event_trigger_data *trigger;
- 	struct trace_event_file *file;
- 	struct trace_array *tr = eprobe_file->tr;
-+	int ret;
+ kernel/trace/trace.c | 17 ++++++++++++-----
+ kernel/trace/trace.h |  4 ++--
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index bfe405f1fbe9..b378e519e263 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1804,7 +1804,11 @@ void trace_buffered_event_enable(void)
+ 		event = page_address(page);
+ 		memset(event, 0, sizeof(*event));
  
- 	file = find_event_file(tr, ep->event_system, ep->event_name);
- 	if (!file)
-@@ -591,7 +592,19 @@ static int enable_eprobe(struct trace_eprobe *ep,
+-		per_cpu(trace_buffered_event, cpu) = event;
++		/*
++		 * Order header zeroing before publishing the buffer pointer
++		 * to remote CPUs.
++		 */
++		smp_store_release(&per_cpu(trace_buffered_event, cpu), event);
  
- 	list_add_tail_rcu(&trigger->list, &file->triggers);
+ 		scoped_guard(preempt) {
+ 			if (cpu == smp_processor_id() &&
+@@ -1853,8 +1857,10 @@ void trace_buffered_event_disable(void)
+ 	synchronize_rcu();
  
--	trace_event_trigger_enable_disable(file, 1);
-+	ret = trace_event_trigger_enable_disable(file, 1);
-+	if (ret < 0) {
-+		struct event_filter *filter = rcu_access_pointer(trigger->filter);
+ 	for_each_tracing_cpu(cpu) {
+-		free_page((unsigned long)per_cpu(trace_buffered_event, cpu));
+-		per_cpu(trace_buffered_event, cpu) = NULL;
++		struct ring_buffer_event *event = per_cpu(trace_buffered_event, cpu);
 +
-+		list_del_rcu(&trigger->list);
-+		trace_event_trigger_enable_disable(file, 0);
-+		tracepoint_synchronize_unregister();
-+		if (filter)
-+			free_event_filter(filter);
-+		kfree(trigger->private_data);
-+		kfree(trigger);
-+		return ret;
-+	}
- 	update_cond_flag(file);
++		WRITE_ONCE(per_cpu(trace_buffered_event, cpu), NULL);
++		free_page((unsigned long)event);
+ 	}
  
- 	return 0;
+ 	/*
+@@ -1906,7 +1912,8 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
+ 		 * is still quicker than no copy on match, but having
+ 		 * to discard out of the ring buffer on a failed match.
+ 		 */
+-		if ((entry = __this_cpu_read(trace_buffered_event))) {
++		entry = READ_ONCE(*this_cpu_ptr(&trace_buffered_event));
++		if (entry) {
+ 			int max_len = PAGE_SIZE - struct_size(entry, array, 1);
+ 
+ 			val = this_cpu_inc_return(trace_buffered_event_cnt);
+@@ -6613,7 +6620,7 @@ static int tracing_time_stamp_mode_open(struct inode *inode, struct file *file)
+ 
+ u64 tracing_event_time_stamp(struct trace_buffer *buffer, struct ring_buffer_event *rbe)
+ {
+-	if (rbe == this_cpu_read(trace_buffered_event))
++	if (rbe == READ_ONCE(*this_cpu_ptr(&trace_buffered_event)))
+ 		return ring_buffer_time_stamp(buffer);
+ 
+ 	return ring_buffer_event_time_stamp(buffer, rbe);
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index 0211db62d6a1..f01ffe4e5fd4 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1693,7 +1693,7 @@ __buffer_unlock_commit(struct trace_buffer *buffer, struct ring_buffer_event *ev
+ 	__this_cpu_write(trace_taskinfo_save, true);
+ 
+ 	/* If this is the temp buffer, we need to commit fully */
+-	if (this_cpu_read(trace_buffered_event) == event) {
++	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
+ 		/* Length is in event->array[0] */
+ 		ring_buffer_write(buffer, event->array[0], &event->array[1]);
+ 		/* Release the temp buffer */
+@@ -1708,7 +1708,7 @@ static inline void
+ __trace_event_discard_commit(struct trace_buffer *buffer,
+ 			     struct ring_buffer_event *event)
+ {
+-	if (this_cpu_read(trace_buffered_event) == event) {
++	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
+ 		/* Simply release the temp buffer and enable preemption */
+ 		this_cpu_dec(trace_buffered_event_cnt);
+ 		preempt_enable_notrace();
 -- 
 2.43.0
 
