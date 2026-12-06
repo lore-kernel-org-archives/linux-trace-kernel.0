@@ -1,72 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540269;
-	b=JVkNEK8RXcAwY6N301nRFaIUQw+1Bwfa+YvPt+ftpPBxYEWBFwrhn2tmtRn5YIMCU935
-	 sSj9IelZbvZ4lkdhsfRVzI8Vq4fJEeGBJDDPZMsoSH0yGySdBMfI0kH2zwryYUbZvfX7m
-	 jnYVY69x5BjXIqnddtZfk8mTV3oBLCA65z753hWeso4JPWFk3LPptUf1INsWDKGA6J1Le
-	 cHTZ/LcBQTk+Yjbtv7SCVz1JOg+mxojwFa6P8cVu3TACKHiL45EXI2/IeEzrf9ffYbnvt
-	 O1RB0NkDLxlnWhBc9lD+a0usno7UR10ZMiYjJYuofnm5ZZSFynMl91iSIasf6W6MFew==
+	t=1796544443;
+	b=M/nIa8wgPHg3lPYxN41h7fCBwHda/qpzKNrl3ZQybQCSArvdsQHNRtvxtVOKF5kp2WvU
+	 t+Kl36NiMrAlp0rezL4bHJF791VFpmesYixuZYhj7j52N6le2UaTmrO2vOpYf+yTSAkFW
+	 +cplDBDbMsiB9P+u0GmpkNHsXG9KnII4QNyiVO8I4mknGTSU5QMX8JZ+62HG/oeu5kH21
+	 6ha+PCak3tvfP2wuQWhIirJ6kGwTdwTBvJ6wOveOk1AGWffmR6JHIQUplQIG6O9Asn08P
+	 BwSTYdvRqorK31+ZI4fwO/0fCJIOSCmc/gBPHQNnwNxRfiBHnVkT1FBaK0uWH7ojXRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540269;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
-	b=zstjmc6qH5FBMWnmMj0qtcZ9ZiiS9OM75Nw17/lan4f7V5PgjMKplgjJemENDgw6PDwt
-	 KCeKb2l9qh5HEU4kTw4jjMiE7X9zdjL7x2ToT7BRBhT3ueUeTXr9GxJtyRHngsMiqBsGE
-	 VuUS2Gdbpzn0KyhusUHEZQ19XZFONhxtzqLLTPGfWmdGp2KzKB/C/BGHkFdJ2G12m7sJf
-	 mgq1Ovu2nMpDKtcpPRpJYt9cIRvBjlicP2wBN274mGd2hcfdYEy1LNgchWiOeISuWgEcL
-	 l68WjHigUkrKr2NkaqJ493Ofr8Gu0uqnr2fAEylSSDUAdP+0UzVsnhZgwwL1vH8T0SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544443;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PRH8e2QRFaHbkny6f3reIks/bvn/znM/SdknzoNPy/M=;
+	b=0j0QRHllt02haxk7tuei/mNDK+SbeKwp51GY2R7K9IR5etbIZmdbPDT87z8Gq5gtVyH3
+	 /n+gEVvqnqIFM+lUCX4z3CB93o847EbImO22aeFG1z/SL8KT6Dbp7UDn3EWruC/GRtkNf
+	 ogWCoBHRd3lLzcCTNth5TyqRkpUzqXNkOJZp5RoD/932qHBgGcSRxgdWUIcKsVbqUTYFw
+	 wBhM3qwj5ELFeEuhksfSFo0MtH9BVdvYE8SpBHlC1qG0XwoJbXdAfQc4chmBWpOex/o76
+	 7zservm+M+mj/xXepQBRsDoIv8F6/COhfqT8cAbH5WeV3ysulp/5V/lZO5zqFKdohyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b="cKQK1/Bp";
-	arc=none smtp.remote-ip=104.207.68.11
-Received: from out-93wp-a11.jellyfish.systems (out-93wp-a11.jellyfish.systems [104.207.68.11])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=cNzcLA+I;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="cim/Z3TO";
+	arc=none smtp.remote-ip=125.209.209.51
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B204606A33D
-	for <linux-trace-kernel@vger.kernel.org>; Sun,  6 Dec 2026 06:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B204606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E715606A321
+	for <linux-trace-kernel@vger.kernel.org>; Sun,  6 Dec 2026 08:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E715606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=cKQK1/Bp
-Received: from fedora (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jhwz22CWgz2x9B;
-	Sun, 06 Dec 2026 06:57:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1796540257;
-	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
-	h=From:To:Cc:Subject:Date:From;
-	b=cKQK1/Bp4kjYyUmRqPMvPcHeXaNJbr/A5bk4MvpPXrfyww0AXBlc247xHiYlUaNzJ
-	 gPvLnVnY6zSa77jUFRKaX4M7BEkAYsJZvm2P40M4Ki9HUp0BWPpANaYORz9U08ew0i
-	 oNhk2Ee9HqF3dRJiy3N7xcJTk2rP1PRhg0HRTviB0nfhNiCdqOU9wn2dZQH3NSCA/Y
-	 cggWhCbsAyedw9WqkCWD2nTB2N6upmNTxMqpf25OaxIM8baBFaWzoP1hxaUUecLbCh
-	 5O26Dq3W/dI7NK/mDnFjc5o7vNV0Po7hMgXyfdQXvN0bv17lVMnfm1BJ/pbLwHw7YI
-	 7Cz5Y5C/glxlA==
-From: Tianyi Chen <hi@tychen.cc>
-To: Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>
-Cc: Tianyi Chen <hi@tychen.cc>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=cNzcLA+I;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=cim/Z3TO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796544441;
+	bh=nKnbyOf0Y5nnTk9YyXZ+nm8utNtt3po+k3XGZDKAJA4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=cNzcLA+Il9vFoPDnCubUwn/N+253/ADOqc0xEYPN4Jww8ZnAtMCkqzmYraYm5J4Ly
+	 q0ObCI4h/mGQoZwjNHcpvkWjiMmF+FUaBXUHYOEHhhEDDFXbWxr6uysg3dX00XW5eN
+	 AuTND0pzNZyVcaEDM8OJJP0O/By3uc96agYY9tdrL5hNyaQBftlW9oG9Gh4AoqdXR9
+	 7rhqMP0TpIvhzdKLvOJ/6suTezu54s77wBoCUo0/iu3x2TRgpvwM1YnehzeQ1ZqkkQ
+	 4RRmgXXHG73HNtHj6oeHDrfvZf/tpYG7u7q4XGleQFu34rToDctcsqr36VzHmSdWbt
+	 Q0ggIkYk7jTeQ==
+Received: from kr1-hmac-real-0 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id XloOISp9Q8mtJTT5ohNdWQ
+  for <linux-trace-kernel@vger.kernel.org>;
+  Sun, 06 Dec 2026 08:07:21 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796544440; bh=nKnbyOf0Y5nnTk9YyXZ+nm8utNtt3po+k3XGZDKAJA4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=cim/Z3TORTbqo7AJDY3lBaplNsZMj4J/E21Ftiu/Xsubuxv5Dke30vkI2UDU5wSL1
+	 VuzyMIxwtkdihLxYVob/UQMTuFj7khyAJiYkQfcflubc0GhZeLEnHpD86Xnqlo0ijG
+	 UEfPy8EP2XTKZk/BDbXfUcaF6feeQpTyFIi/QflyrI+kVB6mkOg/+TAviBhl7GzdxX
+	 7W7Lmi4GJgjajxMmHoTup8GXFadexuUixdwiHaUeSzCZ0u9UeQOt/hP4LnuArGhDos
+	 aFLs7TtDDuvuStGswI7yECebH24FBMet0eGzeOle5riBYFFCDtOvRak7m+XOMo/0PO
+	 G0FymQv6y2kNQ==
+X-Session-ID: HSCr86xzR7yZOj5TMj9hcw
+X-Works-Send-Opt: wqnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAumjAuraAvqKAU/FokYjHmm
+X-Works-Smtp-Source: emnwFxMlFqJZ+HmmFAgZ+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id HSCr86xzR7yZOj5TMj9hcw
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sun, 06 Dec 2026 08:07:20 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] filelock: trace the conflicting lock when a request is refused or deferred
-Date: Sun,  6 Dec 2026 15:57:27 +0900
-Message-ID: <20261206065727.16871-1-hi@tychen.cc>
-X-Mailer: git-send-email 2.56.1
+	Fengguang Wu <fengguang.wu@intel.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	Tom Zanussi <zanussi@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v4] tracing: compare named histogram expressions recursively
+Date: Sun,  6 Dec 2026 17:07:19 +0900
+Message-ID: <179654229702.483753.11725242665592417659@skku.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -76,151 +92,152 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Assisted-by: LLM
 Content-Transfer-Encoding: 8bit
-X-Envelope-From: hi@tychen.cc
 
-A SQLite writer retrying F_SETLK never joins the kernel wait queue.
-When a frozen process held the conflicting lock in my test, the writer
-got EAGAIN but /proc/locks showed no waiter. The new event identified
-the blocker on byte 120. A later F_GETLK can only describe a conflict
-at query time, not the one that caused the refusal.
+Named histogram matching checks only the outer hist_field properties.
+Different expressions with compatible wrapper fields can therefore share
+the first trigger expression tree, which can read beyond records of the
+second event.
 
-Trace the request and conflicting lock together while fs/locks.c still
-holds the file-lock context lock. This also records blocking requests
-that are deferred and POSIX deadlock refusals; it does not change lock
-or freezer policy. For OFD and flock locks, blocker_pid is the recorded
-PID, not the identity of every task that can release the lock.
+Compare the complete operand trees before sharing named histogram data.
+Bound the recursive comparison to the maximum depth allowed by the
+expression parser and its modifier and alias wrappers.
 
-This patch was developed with coding-assistant help.
-
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
+Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-No code changes since the RFC. Added Jeff Layton's Reviewed-by.
+Changes in v4:
+- Add the explicit recursion-depth limit requested by Steven Rostedt. The
+  limit covers three parsed subexpressions plus one modifier or alias wrapper.
+- Rebase onto the current trace/for-next tip.
 
-Link: https://lore.kernel.org/linux-fsdevel/20261201163611.467129-1-hi@tychen.cc/
+Changes in v3:
+- Ignore the presentation-only field name when comparing constant fields,
+  as identified by the Sashiko review. A folded constant is printed as a
+  literal and reparsed without a name.
+- Rebase onto trace/for-next.
 
-Built and tested on mainline 19cc08c1a6a6 (v7.4-rc5) in one KVM boot
-(no dmesg warnings): no event on uncontended acquisition and release;
-the expected conflicts appeared for POSIX, OFD and flock refusals,
-deferred POSIX and flock requests, a POSIX deadlock, and the frozen
-SQLite writer case.
+Changes in v2:
+- Correct the Fixes trailer to 100719dcef44, which introduced recursive
+  expression operands, as identified by Sashiko.
 
- fs/locks.c                      | 16 +++++++---
- include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
- 2 files changed, 66 insertions(+), 5 deletions(-)
+v3: https://lore.kernel.org/all/179633347054.69950.8886355849048927258@skku.edu/
+v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
+v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+review reply: https://lore.kernel.org/all/179643157816.1720715.5946320154470436468@skku.edu/
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fce..5c3ab48c3 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
- 		if (!flock_locks_conflict(&request->c, &fl->c))
- 			continue;
- 		error = -EAGAIN;
--		if (!(request->c.flc_flags & FL_SLEEP))
--			goto out;
--		error = FILE_LOCK_DEFERRED;
--		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
-+		if (request->c.flc_flags & FL_SLEEP) {
-+			error = FILE_LOCK_DEFERRED;
-+			locks_insert_block(&fl->c, &request->c,
-+					   flock_locks_conflict);
-+		}
-+		trace_filelock_conflict(inode, request, fl, error);
- 		goto out;
- 	}
- 	if (request->c.flc_flags & FL_ACCESS)
-@@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 			if (conflock)
- 				locks_copy_conflock(conflock, fl);
- 			error = -EAGAIN;
--			if (!(request->c.flc_flags & FL_SLEEP))
-+			if (!(request->c.flc_flags & FL_SLEEP)) {
-+				trace_filelock_conflict(inode, request, fl,
-+							error);
- 				goto out;
-+			}
- 			/*
- 			 * Deadlock detection and insertion into the blocked
- 			 * locks list must be done while holding the same lock!
-@@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 						     posix_locks_conflict);
- 			}
- 			spin_unlock(&blocked_lock_lock);
-+			trace_filelock_conflict(inode, request, fl, error);
- 			goto out;
- 		}
- 	}
-diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
-index f11284be0..93a1f064b 100644
---- a/include/trace/events/filelock.h
-+++ b/include/trace/events/filelock.h
-@@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
- 		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
- 		TP_ARGS(inode, fl, ret));
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+ kernel/trace/trace_events_hist.c | 72 ++++++++++++++++++++++++--------
+ 1 file changed, 54 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..94928d8f4919 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -92,6 +92,7 @@ typedef u64 (*hist_field_fn_t) (struct hist_field *field,
+ 				void *event);
  
-+TRACE_EVENT(filelock_conflict,
-+	TP_PROTO(struct inode *inode, struct file_lock *req,
-+		 struct file_lock *blocker, int ret),
+ #define HIST_FIELD_OPERANDS_MAX	2
++#define HIST_FIELD_DEPTH_MAX	4
+ #define HIST_FIELDS_MAX		(TRACING_MAP_FIELDS_MAX + TRACING_MAP_VARS_MAX)
+ #define HIST_ACTIONS_MAX	8
+ #define HIST_DIV_SHIFT		20  /* For optimizing division by constants */
+@@ -6474,6 +6475,57 @@ static bool compatible_field(struct ftrace_event_field *field,
+ 	return true;
+ }
+ 
++static bool compatible_optional_string(const char *str, const char *test_str)
++{
++	if (!str || !test_str)
++		return str == test_str;
 +
-+	TP_ARGS(inode, req, blocker, ret),
++	return strcmp(str, test_str) == 0;
++}
 +
-+	TP_STRUCT__entry(
-+		__field(u64, i_ino)
-+		__field(loff_t, req_start)
-+		__field(loff_t, req_end)
-+		__field(loff_t, blocker_start)
-+		__field(loff_t, blocker_end)
-+		__field(fl_owner_t, req_owner)
-+		__field(fl_owner_t, blocker_owner)
-+		__field(dev_t, s_dev)
-+		__field(pid_t, req_pid)
-+		__field(pid_t, blocker_pid)
-+		__field(unsigned int, req_flags)
-+		__field(unsigned int, blocker_flags)
-+		__field(int, ret)
-+		__field(unsigned char, req_type)
-+		__field(unsigned char, blocker_type)
-+	),
++static bool compatible_hist_field(struct hist_field *field,
++				  struct hist_field *test_field,
++				  unsigned int level)
++{
++	unsigned int i;
 +
-+	TP_fast_assign(
-+		__entry->s_dev = inode->i_sb->s_dev;
-+		__entry->i_ino = inode->i_ino;
-+		__entry->req_owner = req->c.flc_owner;
-+		__entry->req_pid = req->c.flc_pid;
-+		__entry->req_flags = req->c.flc_flags;
-+		__entry->req_type = req->c.flc_type;
-+		__entry->req_start = req->fl_start;
-+		__entry->req_end = req->fl_end;
-+		__entry->blocker_owner = blocker->c.flc_owner;
-+		__entry->blocker_pid = blocker->c.flc_pid;
-+		__entry->blocker_flags = blocker->c.flc_flags;
-+		__entry->blocker_type = blocker->c.flc_type;
-+		__entry->blocker_start = blocker->fl_start;
-+		__entry->blocker_end = blocker->fl_end;
-+		__entry->ret = ret;
-+	),
++	/* Three parsed subexpressions plus one modifier or alias wrapper. */
++	if (level > HIST_FIELD_DEPTH_MAX)
++		return false;
 +
-+	TP_printk("dev=0x%x:0x%x ino=0x%llx req_owner=%p req_pid=%d req_flags=%s req_type=%s req_start=%lld req_end=%lld blocker_owner=%p blocker_pid=%d blocker_flags=%s blocker_type=%s blocker_start=%lld blocker_end=%lld ret=%d",
-+		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
-+		__entry->req_owner, __entry->req_pid,
-+		show_fl_flags(__entry->req_flags),
-+		show_fl_type(__entry->req_type),
-+		__entry->req_start, __entry->req_end,
-+		__entry->blocker_owner, __entry->blocker_pid,
-+		show_fl_flags(__entry->blocker_flags),
-+		show_fl_type(__entry->blocker_type),
-+		__entry->blocker_start, __entry->blocker_end,
-+		__entry->ret)
-+);
++	if (field->flags != test_field->flags ||
++	    field->fn_num != test_field->fn_num ||
++	    !compatible_field(field->field, test_field->field) ||
++	    field->offset != test_field->offset ||
++	    field->size != test_field->size ||
++	    field->is_signed != test_field->is_signed ||
++	    field->buckets != test_field->buckets ||
++	    field->operator != test_field->operator ||
++	    field->constant != test_field->constant ||
++	    !compatible_optional_string(field->type, test_field->type) ||
++	    (!(field->flags & HIST_FIELD_FL_CONST) &&
++	     !compatible_optional_string(field->name, test_field->name)) ||
++	    !compatible_optional_string(field->var.name,
++					test_field->var.name) ||
++	    !compatible_optional_string(field->system, test_field->system) ||
++	    !compatible_optional_string(field->event_name,
++					test_field->event_name))
++		return false;
 +
- #define show_lease_break_flags(val)					\
- 	__print_flags(val, "|",						\
- 		{ LEASE_BREAK_LEASE,		"LEASE" },		\
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
++	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
++		if (!field->operands[i] || !test_field->operands[i]) {
++			if (field->operands[i] != test_field->operands[i])
++				return false;
++			continue;
++		}
++		if (!compatible_hist_field(field->operands[i],
++					   test_field->operands[i], level + 1))
++			return false;
++	}
++
++	return true;
++}
++
+ static bool hist_trigger_match(struct event_trigger_data *data,
+ 			       struct event_trigger_data *data_test,
+ 			       struct event_trigger_data *named_data,
+@@ -6481,7 +6533,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ {
+ 	struct tracing_map_sort_key *sort_key, *sort_key_test;
+ 	struct hist_trigger_data *hist_data, *hist_data_test;
+-	struct hist_field *key_field, *key_field_test;
+ 	unsigned int i;
+ 
+ 	if (named_data && (named_data != data_test) &&
+@@ -6506,23 +6557,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ 	}
+ 
+ 	for_each_hist_field(i, hist_data) {
+-		key_field = hist_data->fields[i];
+-		key_field_test = hist_data_test->fields[i];
+-
+-		if (key_field->flags != key_field_test->flags)
+-			return false;
+-		if (!compatible_field(key_field->field, key_field_test->field))
+-			return false;
+-		if (key_field->offset != key_field_test->offset)
+-			return false;
+-		if (key_field->size != key_field_test->size)
+-			return false;
+-		if (key_field->is_signed != key_field_test->is_signed)
+-			return false;
+-		if (!!key_field->var.name != !!key_field_test->var.name)
+-			return false;
+-		if (key_field->var.name &&
+-		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
++		if (!compatible_hist_field(hist_data->fields[i],
++					   hist_data_test->fields[i], 0))
+ 			return false;
+ 	}
+ 
 -- 
-2.56.1
+2.43.0
 
