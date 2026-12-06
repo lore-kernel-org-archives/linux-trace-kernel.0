@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521206;
-	b=ADmAY5R4Q32J53guFHXua/Z8SiIQOJBocHS1aqMHHUMfrB70U7PAKXWvJicpj9ITVfaD
-	 VR8FMRSh/Yr2UexO56ZGZat90M7m+tiGmo9Hb3Gk4DSldonqFghuHHfyr5+EkLXdJrnUU
-	 JA3ZB2/BmdkMKA/clUqnKONZ1VZK+/XnNlP7T2WL+7h3mSsRlD3sBo2A3zP4M+5PqLo15
-	 Vvxf8UF+9AnVqD3ruePq05TwhW+8tuB4UNpB86/V4/sway8UKgKq8+SO0QMs5J0yflUXA
-	 YdbsclMwjNO2c9K47YYz8uxKpG4zk1C0LWli0wcDwkN8SbHrsV9UoIBwGSfWkM1iCxw==
+	t=1796525243;
+	b=Q0adUFtRfFunQsoOqa7JFj9UMNgMYw83+vtasMUbz/cVTkVLwDKpHby7SSXh+YpoYsSA
+	 2bVq7W7umnbJ6TcP95CT4TMJOI/d4Uh04OE4qq+xd03nD2BCwCVfdooRJP8ObMLqePJl2
+	 98egpsvaS5KbyxFYwYwrQH+C/Wjtux+luVYRny3zPOaUghVrrZp+Vut6k1sQWdcNWWNZ0
+	 pn3cJjMQbyY0nBNT2bzOLOnOVtpYuObZndb+VTeI5c6GJy6xBOjFb6PoA+ucGZ/Vl5Pmp
+	 GR3lzQext+nxLBPcVJAynbtfbmxYZYGDsOiWA/jd21d5a8xTtsyfOS67xp0QqwehJxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521206;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=;
-	b=Hoscpa7NwP6a68ib3KrCjWXHZRGKZd7WhTh4MgVP68bDtFjbpsDLHI9Xqisova5+0r8R
-	 8xhw1dJ4d0/+2zse0esbY/m8kVTnHyS+zBKCCJPsyacRv8mGM5NMEc9THX7cVLPN1DAsW
-	 SOW8E2zMyWAEmP0z875ay4sWfj2tpGiAptZ+FxVT+PQijpTDzRJ6L0dJEGwYY56xk/1s6
-	 rpcx0+uQNEoqJyxQ6zMSJDTIlbUUWaeVq79Yl8+7qoWY5JPjeqrgnFl2trlTdv/w5Foua
-	 P6nNO2fPu1s6VrkkSm6PB4rL6BpCTGTQA8m9BEWDEwao3pH89i49E8U0CihjMgcB6QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525243;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Djd21xHk80RCqkYK5Cdt/64l/LUckHdztPfZtb0+IiM=;
+	b=IgjUrkv4wV1GL8TFppKMb7yJBJk4Tc3nYY0DpbytYfUyxSQs9/BRrNJZzU8ZyRkQmdYw
+	 OWzdoRtmriTeHJjFFlWvY4Zva3OwQeKz4TZCRdgBkHYzc5YHTb8ARmrSycfH6sN6YgRN7
+	 qmMNREgz2ICYiBjOqiZhNtd0NT+i6ri6cpRFeyxWDcgqz6qtSoqc1CB8mMhUDYbE1oE8s
+	 Y8A7vONYOAXGsboKfrZvjVKkBBfRkrks0Em0MsHnLu+/zACrg0VNASJ1s3zsPh+O7eg2/
+	 HJdEI3xHGmNMtg05xrWp+2AKXnl9mGxwO8a81bEUQOQjyFQFWr1rvtyVBfoJDTlA0Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="sM7CyMP/";
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGigSDx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494F8606A321;
-	Sun,  6 Dec 2026 01:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494F8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCB0606A31F;
+	Sun,  6 Dec 2026 02:47:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=sM7CyMP/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=; t=1796521205; x=2111881205; 
-	b=sM7CyMP/PF4dc42BGyoHL6RF8Z0IXQenA3J1ufwmPOIoDyZfvJM0LzmT1wC0tdwRF+w5kZCesOw
-	9a4G4F157P4Z/ZRBDnz1CE3NpiWyNxhSaUl0agsnHn/NVWYMmP9CooqAsEY1qbUi34IS7JGA5ZeZt
-	kdIXRNhNRo8MiRDrmYoezMKQXtmSVdczHk3De4M7Iy9TYFJAIQ7h/vgHkdkr57NFT83NqvTFzfhPF
-	GmIswHE4Qifewn2X6ljce5LAc9dfDm14oqZoDB7pNQV1sfRZuF6nbPO9BGI0m4uCoqotPJwJm2Ktm
-	C/Rb0ngeefKEjc1VC2oek2pHSeOfC86PIt7g==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xa1ER-00000002awx-0QpE;
-	Sun, 06 Dec 2026 02:40:03 +0100
-From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Sat, 05 Dec 2026 22:39:21 -0300
-Subject: [PATCH v9 7/7] selftests: prctl: Add test for long thread names
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGigSDx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6F51F0092B;
+	Sun,  6 Dec 2026 02:47:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796525243;
+	bh=Djd21xHk80RCqkYK5Cdt/64l/LUckHdztPfZtb0+IiM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=faGigSDxoIBGDVncurBJuskioJP8BcYaWpe826I7Ze05Y6yxT1ELpxbY8Sc8kdRad
+	 HGZVS54LruMjOtUiKdfbvfAnze/C2sixQ9VW0H3xiIds/aMATihwz28w7fWvC1K80b
+	 4KbPTAB9UBlXlobdPl2F0TKfVeWYOH3otGd+ymdIPxwsobC9YDUP0kPSCZpTanholr
+	 3R967pSgq/5p+COoO4YzwSlmtMXdQu1svQKwFEidodaAoqWf26NQnjmT1b1AoKh4/0
+	 Pz7eCaWfiCa7s9JVMQJ8JFdsq/lQnqL21NAs7YNKTFrnVUD6XWsm0U7FqIYfKr+7to
+	 SsHa1Kz8O0Adg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind a rethook
+Date: Sun, 06 Dec 2026 11:47:18 +0900
+Message-ID: <undine-1796525238419885421-a96019482c7c172f@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261202001852.71375-1-evanfengff@gmail.com>
+References: <20261202001852.71375-1-evanfengff@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,156 +58,86 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-tonyk-long_name-v9-7-98244983d8b3@igalia.com>
-References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
-In-Reply-To: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, 
- Shuah Khan <shuah@kernel.org>, willy@infradead.org, 
- mathieu.desnoyers@efficios.com, David Laight <david.laight.linux@gmail.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, akpm@linux-foundation.org, 
- Yafang Shao <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, 
- arnaldo.melo@gmail.com, Petr Mladek <pmladek@suse.com>
-Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org, 
- linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-X-Mailer: b4 0.15.2
 
-Add tests for the new interface to set and get long thread names. The
-kernel should accept the LONG_NAME and returning it accordingly. For the
-old PR_GET_NAME interface, the kernel should truncate the name up to 16
-chars. /proc/<task>/comm should return the same string ad PR_GET_NAME.
+On Tue,  1 Dec 2026 16:18:52 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
+> unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
+> unwind_recover_rethook() for the original return address. That works
+> when the function graph tracer hooks the return of a function after a
+> kretprobe did: the stack has return_to_handler(), the shadow stack of
+> fgraph has arch_rethook_trampoline() and the rethook node has the
+> original address.
+> 
+> When the kretprobe hooks the return last, the stack has
+> arch_rethook_trampoline() and the rethook node has return_to_handler().
+> Nothing translates that address, so the stack trace ends there:
+> 
+>   => rw_verify_area
+>   => vfs_read
+>   => return_to_handler
+> 
+> This happens when the kretprobe is registered before the function_graph
+> tracer or an fprobe exit handler is enabled for the same function. It
+> also happens in the other order when the function is reached by a tail
+> call from a traced function, like ksys_read(): the rethook node then
+> has the return_to_handler() of the caller.
+> 
+> Translate the address found in the rethook node with
+> ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
+> gives the rethook trampoline again. Do it in unwind_recover_rethook(),
+> so that the unwinding from pt_regs gets it, too.
+> 
+> Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 
-While here, fix the check_is_name_correct() logic. It currently returns 1
-for success, or a negative number for error. EXPECT_TRUE() evaluates any
-non-zero value as true, so the error will be evaluated as a success. Make
-the logic more robust and straightforward by returning the results of
-strcmp() and expecting zero as success.
+This looks good to me.
 
-Signed-off-by: André Almeida <andrealmeid@igalia.com>
----
-Changes in v5:
- - fix check_is_name_correct() return logic
----
- tools/testing/selftests/prctl/set-process-name.c | 57 +++++++++++++++++++++---
- 1 file changed, 50 insertions(+), 7 deletions(-)
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-diff --git a/tools/testing/selftests/prctl/set-process-name.c b/tools/testing/selftests/prctl/set-process-name.c
-index 3f7b146d36df..f05053aaba85 100644
---- a/tools/testing/selftests/prctl/set-process-name.c
-+++ b/tools/testing/selftests/prctl/set-process-name.c
-@@ -9,9 +9,17 @@
- 
- #include "kselftest_harness.h"
- 
-+#ifndef PR_SET_EXT_NAME
-+# define PR_SET_EXT_NAME 17
-+# define PR_GET_EXT_NAME 18
-+#endif
-+
- #define CHANGE_NAME "changename"
-+#define LONG_NAME	"change_to_very_long_extended_name"
-+#define LONG_NAME_CAP	"change_to_very_"
- #define EMPTY_NAME ""
- #define TASK_COMM_LEN 16
-+#define TASK_COMM_EXT_LEN 64
- #define MAX_PATH_LEN 50
- 
- int set_name(char *name)
-@@ -25,6 +33,20 @@ int set_name(char *name)
- 	return res;
- }
- 
-+int set_ext_name(char *name)
-+{
-+	int res;
-+
-+	res = prctl(PR_SET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+	return res;
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
- int check_is_name_correct(char *check_name)
- {
- 	char name[TASK_COMM_LEN];
-@@ -35,7 +57,23 @@ int check_is_name_correct(char *check_name)
- 	if (res < 0)
- 		return -errno;
- 
--	return !strcmp(name, check_name);
-+	return strcmp(name, check_name);
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
-+int check_is_ext_name_correct(char *check_name)
-+{
-+	char name[TASK_COMM_EXT_LEN];
-+	int res;
-+
-+	res = prctl(PR_GET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+
-+	return strcmp(name, check_name);
- }
- 
- int check_null_pointer(char *check_name)
-@@ -56,8 +94,8 @@ int check_name(void)
- 	pid = getpid();
- 	FILE *fptr = NULL;
- 	char path[MAX_PATH_LEN] = {};
--	char name[TASK_COMM_LEN] = {};
--	char output[TASK_COMM_LEN] = {};
-+	char name[TASK_COMM_EXT_LEN] = {};
-+	char output[TASK_COMM_EXT_LEN] = {};
- 	int j;
- 
- 	j = snprintf(path, MAX_PATH_LEN, "/proc/self/task/%d/comm", pid);
-@@ -74,21 +112,26 @@ int check_name(void)
- 	if (res < 0)
- 		return -errno;
- 
--	return !strcmp(output, name);
-+	return strcmp(output, name);
- }
- 
- TEST(rename_process) {
- 
- 	EXPECT_GE(set_name(CHANGE_NAME), 0);
--	EXPECT_TRUE(check_is_name_correct(CHANGE_NAME));
-+	EXPECT_FALSE(check_is_name_correct(CHANGE_NAME));
-+
-+	EXPECT_GE(set_ext_name(LONG_NAME), 0);
-+	EXPECT_FALSE(check_is_ext_name_correct(LONG_NAME));
-+	EXPECT_FALSE(check_is_name_correct(LONG_NAME_CAP));
-+	EXPECT_FALSE(check_name());
- 
- 	EXPECT_GE(set_name(EMPTY_NAME), 0);
--	EXPECT_TRUE(check_is_name_correct(EMPTY_NAME));
-+	EXPECT_FALSE(check_is_name_correct(EMPTY_NAME));
- 
- 	EXPECT_GE(set_name(CHANGE_NAME), 0);
- 	EXPECT_LT(check_null_pointer(CHANGE_NAME), 0);
- 
--	EXPECT_TRUE(check_name());
-+	EXPECT_FALSE(check_name());
- }
- 
- TEST_HARNESS_MAIN
+Thanks, 
+
+> ---
+> v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
+> v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
+> 
+> QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
+> Found and written with the help of an AI coding assistant.
+> 
+>  arch/x86/include/asm/unwind.h | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
+> index 7cede4dc21f0..b12e1556085c 100644
+> --- a/arch/x86/include/asm/unwind.h
+> +++ b/arch/x86/include/asm/unwind.h
+> @@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
+>  				     unsigned long addr, unsigned long *addr_p)
+>  {
+>  #ifdef CONFIG_RETHOOK
+> -	if (is_rethook_trampoline(addr))
+> -		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
+> +	/*
+> +	 * The rethook and the hook of ftrace_graph can sit on top of each
+> +	 * other in any order, and more than once after a tail call. Stop
+> +	 * after 10 rounds in case a lookup keeps giving the trampoline.
+> +	 */
+> +	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
+> +		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
+>  					     &state->kr_cur);
+> +		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
+> +					     addr, addr_p);
+> +	}
+>  #endif
+>  	return addr;
+>  }
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> -- 
+> 2.39.3 (Apple Git-146)
+> 
+> 
+>
 
 -- 
-2.56.1
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
