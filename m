@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525243;
-	b=Q0adUFtRfFunQsoOqa7JFj9UMNgMYw83+vtasMUbz/cVTkVLwDKpHby7SSXh+YpoYsSA
-	 2bVq7W7umnbJ6TcP95CT4TMJOI/d4Uh04OE4qq+xd03nD2BCwCVfdooRJP8ObMLqePJl2
-	 98egpsvaS5KbyxFYwYwrQH+C/Wjtux+luVYRny3zPOaUghVrrZp+Vut6k1sQWdcNWWNZ0
-	 pn3cJjMQbyY0nBNT2bzOLOnOVtpYuObZndb+VTeI5c6GJy6xBOjFb6PoA+ucGZ/Vl5Pmp
-	 GR3lzQext+nxLBPcVJAynbtfbmxYZYGDsOiWA/jd21d5a8xTtsyfOS67xp0QqwehJxg==
+	t=1796529968;
+	b=d3Vx3/qGsbbbtXL7JaFCUZ5HV2nlzRHvjbJ/MgMQYmnz4icsyn/G06I43jVJeJu+4xs+
+	 o74NCl3DAyrXgMeIE21vGmVjx1G+a6+8BzlD4dj9uYlLYTCJgZOgPlLoUSpkDTYQkFOyl
+	 uzd6kBprmo988Ov7Zi2qWNUp4crb9K96j+2Oybd/fToEXse2P0D6PjmKY6gQqejbLSY/g
+	 1TsYY/KE0c4I9m/0AJkMZqwqRu1A/76WThmNK9S0j38/5KZl3RoJ6uyc+iIzKocJFJnHC
+	 w4U+Zvf1Nd8+dM21JSYEnqTqD7asxOglTYkHmrXespOwjX01juxjTP1aGx48udDV7dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525243;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Djd21xHk80RCqkYK5Cdt/64l/LUckHdztPfZtb0+IiM=;
-	b=IgjUrkv4wV1GL8TFppKMb7yJBJk4Tc3nYY0DpbytYfUyxSQs9/BRrNJZzU8ZyRkQmdYw
-	 OWzdoRtmriTeHJjFFlWvY4Zva3OwQeKz4TZCRdgBkHYzc5YHTb8ARmrSycfH6sN6YgRN7
-	 qmMNREgz2ICYiBjOqiZhNtd0NT+i6ri6cpRFeyxWDcgqz6qtSoqc1CB8mMhUDYbE1oE8s
-	 Y8A7vONYOAXGsboKfrZvjVKkBBfRkrks0Em0MsHnLu+/zACrg0VNASJ1s3zsPh+O7eg2/
-	 HJdEI3xHGmNMtg05xrWp+2AKXnl9mGxwO8a81bEUQOQjyFQFWr1rvtyVBfoJDTlA0Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796529968;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=CwUqvb0J5Myl4+ChZo270NWWxRXWCOrkBKLlfW30KZc=;
+	b=bJwvj+V5UHR7ayHYUZaSh9nkJ8TvTVHB5dV9wUGnQENCQAYO25EzrWPb4/tGr+h/xSh5
+	 fLpNFq/5YKwCb0cpWUbWwScKCOu+xtgdr8lKAXLWQ35JDpTdwgMnkKsZcyAsI8PFDcvTC
+	 afeLfmDwsrfV4EFekmBmFSS9qkZQZWGQvJ81zFgyoy1e4Juv6qLpIIg8YC8m55KW5OS2G
+	 7PY3ADmSKPAEFC/ULiPzseAmbiQ0nFU4/pol6yjarAVrATvfoedqcAuItWJoFdS3QsBEN
+	 /UUYeEYOh3lpfuwGK9xa22hQk1INAWltrGbwg/0Qv4T0eNCRD3Tn7ShY3qCZgbSHCFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGigSDx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ9pCD+E;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCB0606A31F;
-	Sun,  6 Dec 2026 02:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5DB606A31F;
+	Sun,  6 Dec 2026 04:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGigSDx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6F51F0092B;
-	Sun,  6 Dec 2026 02:47:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796525243;
-	bh=Djd21xHk80RCqkYK5Cdt/64l/LUckHdztPfZtb0+IiM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=faGigSDxoIBGDVncurBJuskioJP8BcYaWpe826I7Ze05Y6yxT1ELpxbY8Sc8kdRad
-	 HGZVS54LruMjOtUiKdfbvfAnze/C2sixQ9VW0H3xiIds/aMATihwz28w7fWvC1K80b
-	 4KbPTAB9UBlXlobdPl2F0TKfVeWYOH3otGd+ymdIPxwsobC9YDUP0kPSCZpTanholr
-	 3R967pSgq/5p+COoO4YzwSlmtMXdQu1svQKwFEidodaAoqWf26NQnjmT1b1AoKh4/0
-	 Pz7eCaWfiCa7s9JVMQJ8JFdsq/lQnqL21NAs7YNKTFrnVUD6XWsm0U7FqIYfKr+7to
-	 SsHa1Kz8O0Adg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind a rethook
-Date: Sun, 06 Dec 2026 11:47:18 +0900
-Message-ID: <undine-1796525238419885421-a96019482c7c172f@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261202001852.71375-1-evanfengff@gmail.com>
-References: <20261202001852.71375-1-evanfengff@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ9pCD+E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796529966; x=1828065966;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=CwUqvb0J5Myl4+ChZo270NWWxRXWCOrkBKLlfW30KZc=;
+  b=bJ9pCD+E0CpKYseQdX25xjV5kJiKQdwrShx3ENOGZ1NEquwZOxDdunB9
+   tz7aBTZ7BPH4hZ7m6M/G+K5Gi7NHv/qDYZFjOENfkjmbh2s3nPNRfaDrG
+   PJVjL1f2EGXVKvkSSitoN8e96vePVpuDB6RV6cyzAcz46A1SC+VpTCeCe
+   4xcZcQwj5Y8a7yxYfhoNEeg/wwxlIoAmh3YCzO0gCnERzy4zbkPix59bO
+   VlsXpmr/+3r7/kqt/afw3dGWsxgg0Yzw270eipZtMpThbC1jWF57wC9Wq
+   DyDhRvX13E2Xijw0cV7FHKDEH0VyNNZYSYkneyS2H9daQUdbDmZJTAdfh
+   Q==;
+X-CSE-ConnectionGUID: RVecKybLSBCrz2TFUjaFMg==
+X-CSE-MsgGUID: Hw1RLDI7RTadBHllwaDY8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5484560"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5484560"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 20:06:05 -0800
+X-CSE-ConnectionGUID: aymvd9KIQfORtTTPUj+t9w==
+X-CSE-MsgGUID: 2hb4uQWXRrG2wYfwtY2yDw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14630307"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 05 Dec 2026 20:05:59 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa3Vc-00000001nOX-1aCv;
+	Sun, 06 Dec 2026 04:05:56 +0000
+Date: Sun, 6 Dec 2026 12:05:40 +0800
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
+	mathieu.desnoyers@efficios.com,
+	David Laight <david.laight.linux@gmail.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
+	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
+	Petr Mladek <pmladek@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+	kernel-dev@igalia.com, linux-mm@kvack.org,
+	linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
+Subject: Re: [PATCH v9 6/7] prctl: Add support for long user thread names
+Message-ID: <20261206115743.H5syVLf6-lkp@intel.com>
+References: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,86 +96,68 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
 
-On Tue,  1 Dec 2026 16:18:52 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
-> unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
-> unwind_recover_rethook() for the original return address. That works
-> when the function graph tracer hooks the return of a function after a
-> kretprobe did: the stack has return_to_handler(), the shadow stack of
-> fgraph has arch_rethook_trampoline() and the rethook node has the
-> original address.
-> 
-> When the kretprobe hooks the return last, the stack has
-> arch_rethook_trampoline() and the rethook node has return_to_handler().
-> Nothing translates that address, so the stack trace ends there:
-> 
->   => rw_verify_area
->   => vfs_read
->   => return_to_handler
-> 
-> This happens when the kretprobe is registered before the function_graph
-> tracer or an fprobe exit handler is enabled for the same function. It
-> also happens in the other order when the function is reached by a tail
-> call from a traced function, like ksys_read(): the rethook node then
-> has the return_to_handler() of the caller.
-> 
-> Translate the address found in the rethook node with
-> ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
-> gives the rethook trampoline again. Do it in unwind_recover_rethook(),
-> so that the unwinding from pt_regs gets it, too.
-> 
-> Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Hi André,
 
-This looks good to me.
+kernel test robot noticed the following build errors:
 
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
 
-Thanks, 
+url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
+base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
+patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-6-98244983d8b3%40igalia.com
+patch subject: [PATCH v9 6/7] prctl: Add support for long user thread names
+config: arm64-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206115743.H5syVLf6-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206115743.H5syVLf6-lkp@intel.com/reproduce)
 
-> ---
-> v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
-> v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
-> 
-> QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
-> Found and written with the help of an AI coding assistant.
-> 
->  arch/x86/include/asm/unwind.h | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
-> index 7cede4dc21f0..b12e1556085c 100644
-> --- a/arch/x86/include/asm/unwind.h
-> +++ b/arch/x86/include/asm/unwind.h
-> @@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
->  				     unsigned long addr, unsigned long *addr_p)
->  {
->  #ifdef CONFIG_RETHOOK
-> -	if (is_rethook_trampoline(addr))
-> -		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
-> +	/*
-> +	 * The rethook and the hook of ftrace_graph can sit on top of each
-> +	 * other in any order, and more than once after a tail call. Stop
-> +	 * after 10 rounds in case a lookup keeps giving the trampoline.
-> +	 */
-> +	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
-> +		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
->  					     &state->kr_cur);
-> +		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
-> +					     addr, addr_p);
-> +	}
->  #endif
->  	return addr;
->  }
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> -- 
-> 2.39.3 (Apple Git-146)
-> 
-> 
->
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206115743.H5syVLf6-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from arch/arm64/include/asm/pointer_auth.h:6,
+                    from arch/arm64/include/asm/processor.h:45,
+                    from include/linux/processor.h:6,
+                    from include/linux/interrupt_rc.h:17,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/mmzone.h:8,
+                    from include/linux/gfp.h:7,
+                    from include/linux/slab.h:17,
+                    from include/linux/resource_ext.h:11,
+                    from include/linux/acpi.h:14,
+                    from include/acpi/apei.h:9,
+                    from include/acpi/ghes.h:5,
+                    from include/linux/arm_sdei.h:8,
+                    from arch/arm64/kernel/asm-offsets.c:11:
+>> include/uapi/linux/prctl.h:62:27: error: expected identifier before numeric constant
+      62 | #define TASK_COMM_EXT_LEN 64
+         |                           ^~
+   include/linux/sched.h:326:9: note: in expansion of macro 'TASK_COMM_EXT_LEN'
+     326 |         TASK_COMM_EXT_LEN = 64,
+         |         ^~~~~~~~~~~~~~~~~
+   make[3]: *** [scripts/Makefile.build:185: arch/arm64/kernel/asm-offsets.s] Error 1 shuffle=1059348822
+   make[3]: Target 'prepare' not remade because of errors.
+   make[2]: *** [Makefile:1417: prepare0] Error 2 shuffle=1059348822
+   make[2]: Target 'prepare' not remade because of errors.
+   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=1059348822
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:248: __sub-make] Error 2 shuffle=1059348822
+   make: Target 'prepare' not remade because of errors.
+
+
+vim +62 include/uapi/linux/prctl.h
+
+    61	
+  > 62	#define TASK_COMM_EXT_LEN 64
+    63	
 
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
