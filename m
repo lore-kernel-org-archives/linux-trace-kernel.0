@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796566454;
-	b=lTZmEPtfOdttZxXG73ne6FmRAeseGZ2urE91CZ01lb5hyO8MJXLfUM2kd278sSDJNijW
-	 5zIhF7E49szQBD6rCz0h8Um2nuqWr1URehZ/W2Dwqi8/n7mzuoeR3dndmTETvefwPueqj
-	 fBzsqTSdDhKMNjWRw8CWTeJTZkcjzUpwUWfJP/mmgbJvT0it/RYket41/KobxznwqJe6O
-	 xsJRgE/LuaMLUWCCmv7s4O7seGDPsfgaKN8y3gr68/JOfNsdMg2oLi+gboEQWtHfsZsX5
-	 /gD0kHiGCoOfWdMHAOtKW6osZGKLaQylqU9GjMiEvZzhqQwU5UjbjBMjg4SfJ2K/mqg==
+	t=1796567497;
+	b=XYe/Sp8g+0+hOOtWdiq3agWkhBj0PGU7xBlmxNPvyjeGfaYjWALl/wc0LlNkfj8wYfUg
+	 Qe9VS7BCdTF8csg9HdrXjjNNUb1Wzi6xpQOIc+dLz61X1qE8Im7w7pmGcz1nFZ79CBRAq
+	 PAGSQHSo0I68qAy2nTI4ZhyGuQT0NOEWG6eBsJCELJha0v4pFbkfZd1dAfTHKf4JIFv0S
+	 wEnye9Pki4D098NXoYIWhBQorDDphiXzelJRTMSBrz0g9cXcj0RrTAhkc9xQ9jju4TmpE
+	 BDHWlWpTvWU6C2lFLc+s5onZcx1PxjU3m1wnZ/of3oi7alaVuz9YrGO6IMo3A0wLjRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796566454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567497;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XPdHYd13gF508uI6EDsKsNdsq5r5FgFnfWyrdbwaYVw=;
-	b=yuppHmVVL8PPfifGkCUfhb541bYKgsRHzoE77HuRgjy7QOMt+e21inTsdBv8307JCMpc
-	 mkd3ltpWbgwHZTCOUsfjnhPDs8aFZT7aB9UNgd7UEd7x/3sUOuHAhreg+hrNYcPn2K6Wq
-	 NdOQRMNJPwxMSmJtHtdFsK/O1/F/Z798jq1Y/p3bYrWB88PKq04DJ/RfshI7BlHhfskVk
-	 3XzCk5zlEZ2GRsvXCzflvboDuyRNO5I71r5VqglLU1aCEkcBTFsoznos32y6PVaYsU+rm
-	 q3huYbQopOx+rTJxMnjnsFCHLoCEPfNALqSSCMoxCPe+hkBSUZVQs+eGw0pRUo+p+yw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xWldz81qiVj0ApQeY032xdhg8fqYfT7lbwnCT1uR63k=;
+	b=pgSEi7j+JBom7nT9TereGwDXilbeEWdnTyfWaDfGAwjVsNJMps3KSBEDdymunLXVdg+l
+	 gO6SbJbfUxHFXs07FsrnnyvBKpkfGcEaOxqb5ayv2rNyC7DnVUbusojAaT+L5uxA3HD1a
+	 ypRYktyqJ528VCMErtIpBxKdITmV2jKHXPhWuVbtcL46vKw1Fm4OgZbS0sxNVNbBLv/Ar
+	 miQmz8Zs6jYRWklmD4k01+gY9xtR3hoatK9B/jGcdq0jXClIVKSTFWFlO9AEvYLQk8NtT
+	 mZlSDCChOkOhMRbM1dW1/EqY9EA/mlRTUVUOoL3j5pMzjSFxnXQuCoHkC1lAp1wzT1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WF98/fcQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ89SbIb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85781606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Sun,  6 Dec 2026 14:14:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE96606A31F;
+	Sun,  6 Dec 2026 14:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WF98/fcQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B603A1F0092B;
-	Sun,  6 Dec 2026 14:14:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ89SbIb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6C4F1F0093B;
+	Sun,  6 Dec 2026 14:31:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796566454;
-	bh=XPdHYd13gF508uI6EDsKsNdsq5r5FgFnfWyrdbwaYVw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WF98/fcQxcMX/xKVCWB8zDh2h6iVbBFvmUbvjVk13UXwP8PlIT6DScuxyB1rqBrTC
-	 9ecF0csKBpTDNhi+kxpBfS9/pBTjJMNsEBFrIgQm0E0ySOlNDGg9V7xy2mQ9CCdDAJ
-	 GYSLAdRcaAgYasKHJUK/1ics0gu+CH+R941twVhSNXKksuo4jjMLOTqWTxPU0mOrjK
-	 YgePpNuSFsLJrs9ypL3tSmy7xozwkwXMZlBe5W5kbIVjpoKVNpVVT23ueBzJpGQ2I2
-	 uekpNXPeb5KCGYKeZn0oecMV4pMPAGNwN7sYzHeIiSkKQspwO4q37ypksF/7QEPIL3
-	 KFLKKSjbtT26A==
+	s=k20260515; t=1796567497;
+	bh=xWldz81qiVj0ApQeY032xdhg8fqYfT7lbwnCT1uR63k=;
+	h=From:To:Cc:Subject:Date;
+	b=lQ89SbIbHa6TZv/PHhxMV5DgmkE3vRYRURe79kq0k7Xy1g9hgtxV72RtNaqeUogBg
+	 3TsMjCP/9mHQykhw5BVs7a1PaWxCA+53TrZ9XCtFTmq5RYV11Dr/Hpi6Uh9kANvZBT
+	 SH+UE+t/XA4j2M34bzWs+0qZgG5HzJltSnCd0GqdD2D/ruYnARzc4XSxnc5cUkEusj
+	 gm9m9B6fsVr5AjOnQVTpAq7jYFCvBsrmZ5emKnpIKeZ06CJ7D1k3cEuoggYdxKxmHZ
+	 L5UhuvhFDKcO51+fIsNVHCZWXpchj0vpyfa4FShQNLt6EzOyqdhY6+PBQHF2hTEwYN
+	 477L2sRBeFpgw==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] tracing: Roll back soft-mode and trigger-mode refs on register failure
-Date: Sun, 06 Dec 2026 23:14:12 +0900
-Message-ID: <undine-1796566452050282481-d3dcb716b7738f20@undined.local>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] tracing: Roll back event flags and soft/trigger-mode refs on register failure
+Date: Sun, 06 Dec 2026 23:31:33 +0900
+Message-ID: <20261206142805.70891-1-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
-In-Reply-To: <sashiko-outbox-252417@kernel.org>
-References: <20261206115150.61594-1-mhiramat@kernel.org> <20261206115150.61594-4-mhiramat@kernel.org> <sashiko-outbox-252417@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,35 +58,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, 06 Dec 2026 12:40:06 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
-> 
-> [Severity: Medium]
-> Can trace_buffered_event_enable() be deferred until after call->class->reg()
-> succeeds, instead of rolling it back here with trace_buffered_event_disable()?
+Hi,
 
-Ah, indeed. If we move it after reg(), we don't need to roll it back. yes.
+This 3-patch series fixes flag and reference-count leaks in the event
+enable and trigger registration error paths when
+call->class->reg(call, TRACE_REG_REGISTER, file) fails (for example
+with -ENOMEM, -EBUSY, -ENOENT, or -ENOSPC).
 
-> When trace_buffered_event_ref transitions 0 -> 1 -> 0 on a failed soft-mode
-> registration, this allocates a page per possible CPU and immediately tears
-> them down with two synchronous all-CPU IPIs and two synchronize_rcu() waits
-> while holding event_mutex.
+Changes in v2:
+- [2/3] Call trace_event_trigger_enable_disable(file, 0) in
+  enable_eprobe() on error so the commit is self-contained for bisect
+  and stable backports.
+- [3/3] Defer trace_buffered_event_enable() until after
+  call->class->reg() succeeds, and drop the temporary disable call
+  from enable_eprobe() atomically.
 
-Ah, that's bad...
+Without these fixes, a failed soft-mode or trigger registration leaves
+file->sm_ref, file->tm_ref, trace_buffered_event_ref, and event file
+flags leaked, allowing a subsequent trigger registration to bypass
+TRACE_REG_REGISTER via the refcount fast path and causing a
+use-after-free on trace_event_file when the trace instance is later
+removed.
 
-> 
-> During bulk enablement such as __ftrace_set_clr_event_nolock() ->
-> enable_trace_eprobe() -> enable_eprobe(), that cycle repeats for every
-> failing event, interrupting online CPUs and stalling concurrent tracing
-> operations.
-> 
-> Since trace_event_buffer_lock_reserve() checks trace_buffered_event and falls
-> back to __trace_buffer_lock_reserve() when it is NULL, enabling the buffered
-> event after the registration block avoids both the per-CPU page churn and the
-> IPI/RCU teardown on failure.
+The series is split into three bisect-safe patches for clean stable
+backports:
+- [1/3] Clear EVENT_FILE_FL_RECORDED_CMD_BIT and
+  EVENT_FILE_FL_RECORDED_TGID_BIT when TRACE_REG_REGISTER fails in
+  __ftrace_event_enable_disable() (also affects non-soft-mode enables).
+- [2/3] Check the return value of trace_event_trigger_enable_disable()
+  in enable_eprobe() and roll back the eprobe trigger on failure.
+- [3/3] Defer trace_buffered_event_enable() until after registration
+  succeeds, roll back soft-mode and trigger-mode refcounts/flags on
+  register failure, and update hist_trigger_enable() /
+  event_hist_trigger_parse() and enable_eprobe() so they do not
+  double-decrement tm_ref.
 
-OK. That sounds reasonable. Let me fix it.
+This series is based on linux-trace/trace/fixes (a6a40ab36abb).
 
-Thanks,
+Thank you,
 
+Masami Hiramatsu (Google) (3):
+  tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register
+    failure
+  tracing/eprobe: Handle trace_event_trigger_enable_disable() failure in
+    enable_eprobe()
+  tracing: Roll back soft-mode and trigger-mode refs on register failure
+
+ kernel/trace/trace_eprobe.c         | 14 +++++++++++++-
+ kernel/trace/trace_events.c         | 26 ++++++++++++++++++--------
+ kernel/trace/trace_events_hist.c    | 28 +++++++++++++++-------------
+ kernel/trace/trace_events_trigger.c |  4 ++++
+ 4 files changed, 50 insertions(+), 22 deletions(-)
+
+
+base-commit: a6a40ab36abb91e698b08cc7a0d3dc9455fcfaf4
 -- 
 Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
