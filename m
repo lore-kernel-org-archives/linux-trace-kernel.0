@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598988;
-	b=ED9tfRwBkv/OllQnEs5WWgaizAxvLxZWlSdWIEZVILMWgtQJAg+A977XQpTjK9DubeFU
-	 lM7gNh2nomfmT2B6tv87fa10OIUn8rCAtApsA3cMKRovEZwGF2wQgJ8thXc485K/i92Tg
-	 Nm0JZylahX/MOigR+0UdFlBVqYuBc2jRcaZoTlNcYtglQDzytgEcqhsgvw2CIIXRUTME+
-	 EceQsvUYe/kapAHddLTiFM+uESmDQgNzMu97yg0k0L/CkOT44ppAU0Ke4eSv+b/tfkoPN
-	 /rIFwwAJKihK+IcNnWvUwUlcmCLqgcetAiqWTc6EtO1jb5MAN/sWz3Hzr8/nhkY7c0A==
+	t=1796599036;
+	b=hdE15w1nbL9FaJS+YWfRKN8nnXpK9XFGjMu+6FgCWgGb0Dh6m/J1YgkQHu2D+VJkRUgZ
+	 cGxGX/VwIvlFj1cW4zkRnLWw+VUe1DUlMGEYQn/1CXOuElqcagilrMT1pUcAPAdr2kJJi
+	 0dAYNpVCQT2vnDgJIBWt4zgYbGR45dvW3eAjczyfNMBfoW+Gnt6fBw2jUrnnedx3wJ6kO
+	 fdMTjvYsR4NHytbgYTy5UIz8iNr6BLX9e5rj4Zg65++S3/J7BYuk1pu+GKZ0OYvPrNCpO
+	 QSdTArZYBgd3yP9koueaObOB/QNPRtp26R7kn9iAJ9QmDYZmUQt6MJMteNeMjsziQ9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599036;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T/QSI4wMLGBCaUMghkcU0RCMf3YZXzDAvyJWuOKZ5aQ=;
-	b=Mfn9IH78m+EIfeLb2BX2JsRNaang2TTb8mPym2qd6ghfnbu02TQFVfWAg1rOaBNqqi0X
-	 cNwnY/CbSyJycVjVpBA2SwBmX0sFjFuxglVnXIJjvPnpeIPtMHTjjR8mCD5peVUtsp/JA
-	 FN4UNnBTcMRFthJGS8MOxHPxBHV5jlglxtxDvBUm5aHod/f6OvA2/j0Uy4yN0Yl9PsFgP
-	 7agoW3kwIgTkaL7KsmYWCACyNyicwSQjg+ry0qccFhc2jETxqDegfvh6VbWl6cC5MI624
-	 Lnd1AgHkISNbBtlzDVEiTzkinhvfGWu8Kc3JrYY3LLkbC5hehPJDbTxUoGkc8stRZoQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D7wDMRBAmpK6nxaJW+8xrcJZF0nFxBP8+9beNhM2k/A=;
+	b=icEr3/gZg5ZSFP3rONxlNbcRQMtBFSmzun8cR1QLNZcvbxlC2DMmuFOLKlqgqVu1U6d7
+	 E/dLxOcqavLwQArmCkM05LV5pYSMe+6VDpPGFcxxW0oBqo6K0e0ZCvbWDjhDmuYBKP+Ey
+	 9whmHr3KC+ovWpHpmYADGdGPTiuXBh/aLQ6Odm2i/JVvAJJ1M5zEa7UQsxql6ulxVeKMn
+	 2AiNJuO32ydeODre945Fg7uumkxWGN6NYr0i1qeINZMZ12AYw2p2fREiCx4upPIWpizGU
+	 i6jv1RzJYWY2W2e7vdQLBBfR25jugoSeSNZ/N5qCGuyWROdJJy3WP8t9jCwk9I0aCvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ek4v4nN2;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iQZHfl/0";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577EB606A334
-	for <linux-trace-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 577EB606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E189606A321
+	for <linux-trace-kernel@vger.kernel.org>; Sun,  6 Dec 2026 23:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E189606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ek4v4nN2
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1736590f8f.2
-        for <linux-trace-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:16:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQZHfl/0
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so24625575e9.1
+        for <linux-trace-kernel@vger.kernel.org>; Sun, 06 Dec 2026 15:17:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796598987; x=1797203787; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T/QSI4wMLGBCaUMghkcU0RCMf3YZXzDAvyJWuOKZ5aQ=;
-        b=Ek4v4nN2RKgjjcxb6YC3IwvyXve7U3Mt95vwLl+9CSaciMlO8lYIIWVGezC7UhCyF9
-         PNjNILfyBPMJLosbdx5j13OhDK42yDLSgTboKipKKEOB92wZ5tGM2RJm4CYLgjvYTHce
-         58SUvJKLP88rK/uPJ/v7eWej9cZNjTJjJjz9BcWD8Gg+262FnqMFQEBQt50LSxmn6ct8
-         Fo/Hgbtqf6D1PRUUM2CBUu/Uklqhdt6wj39heVv/pqQMnT+1VVOPllp/aLtc1eGSgHNG
-         Jx1b+6Ct31Yuuvao3G6KzFp2IjOHhEEM8nadZmk7I/tSeJ6uy2Kwi7AiujGKfYgBqlgu
-         YBPw==
+        d=gmail.com; s=20260707; t=1796599035; x=1797203835; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D7wDMRBAmpK6nxaJW+8xrcJZF0nFxBP8+9beNhM2k/A=;
+        b=iQZHfl/0ZPK6avaAKb7qPaxr2St6GvLsW5TjUTb0SwXzyrhQQFZMftKFhSYUYZ3eHV
+         ib9n2ktWV0/RDoT4lP66R2ywpGOkF4RBfbxqZNA1/9Tu5kKhpRPILYeQw78ECAByyHRO
+         n/4LeXH61iY8bL3c1pahnzTG7WgZ1TZoFgclqBbS30y2d+uxkdJqbWHI1KOwVSP7/sjP
+         bpJZiSMn9dhdrBc32+GtsUNcUSA2GKvb7gvrBpPHUr9NBAcQwo47EynM2k2N8obc6MJE
+         3Ome3fe+eKiy6ZKicsg4BBZYVjozIikIaiG7oB5Q5LQoajGlXsCfWW0BBSNw+QzfzmZG
+         /MOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598987; x=1797203787;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T/QSI4wMLGBCaUMghkcU0RCMf3YZXzDAvyJWuOKZ5aQ=;
-        b=lIm8zOVXs/oba0fKh32UieW2roP4GCInuu4Bw/8HKVpP8//ksx8lCFpGkqk6AnnN5p
-         T0ENFmg1VCyVP5jtIs6ceKKm4VkBNjGmmbV27UI+rrFvB9uoWJbe0QaeHMxRehnsVOK3
-         f1hdnjKd2xHLLgxA7V18jb/zJMCSspVi7iicgRdvDEGR5wk7m0KWxm3iU0Z0l8oSFJPg
-         tQ/0aze3bO7zMUhkijM7ygKanFbIBW0W9p2bmfdq7TU0Av6G+Syz2pak0vjTcEOcZb/v
-         kQ3zpBXs3dZrBxnnvj12XTEDRlTQbRkwn6GIW3wPccGkuDfbDCcKflsD8T3oG7/RMn0N
-         XxyA==
-X-Forwarded-Encrypted: i=1; AL+hErHovE55Fvq/KvcJxNG/dQLFa6rM3GBLwA0gdhOfBt/rm/TdatSs8HMC8TfTo5KXbGklNflHdC3Bt5kxXne401rL8pQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rmdLpuqVA3bbKM3tygIJ7BXMFNpGcuDSDKgs0eEqQ/adoyBMD
-	kbTZfUg1vEcZVG82hnqc4X9WGY9tmp4AB8Iya7JU50AgciRBfPFAyFOK
-X-Gm-Gg: AZFdTZfo7UvsCv9ofPLUCi5X8lyvrOw1KDE0Wq1PoktQ+5HSbAvqrzfTXaxh5rRAzPO
-	tWUewXTEmcv+hAsgguTXEZzsGGVcULUCxcsMvfxD5AGESq/dLUqg8SexzUgQx6KcwWiAoRvD94V
-	BIDdN3bHqLyYoeqhDJOYeYpZBuEd1YaIMLb4z9lVb+RZ7K+hnGgozjRvP7uovi19mt/o/lX+8KM
-	6sivTR79KLLiv0JozCfG5tpIIcgr4GWEUhsgGZS9mhSj4apfBywBdq/wwmJJie7oSrmOb9l5U6e
-	uwifXkc/1unohjlW3Q96agYqC+f/xj+hTFON20UnL6MWI10fkSKk/2GjsVfz430BMV4dai/IDAr
-	6Lyo/A5/oCNwWCVHsg5TXd85wFl7ZYJUYJvdmEbtOg3JPpGCLkDTMBGjGDDp4NnSunHypSiaJNZ
-	JRFfjYQQHo252YptOWMvTIw6kQyANMhoWPwd+ebrvCqFduQELVMgfPB4DJMwSnglbPqkNMcrCK+
-	HktlK8CS2L/C97FbitO5BbsaIUsaTB9M+iDqdWOxV2weSbReQAoBfofkHB3HWfvxFK5+LmAEQzl
-	6fteCzQ27CQ9vjI2gTeLqZ687LOQZiQuou3+EkBBtpun0PEnMRLigrharATTs70Y+HSP0LOJiyV
-	Q5wyfgz7/ClQ7GCJRMraA21Q0k9Mn/i5e0v516xmRTOwqCN8STbBdkDvcKXpKe9Gnc4UFtiiOo9
-	HVFN4oPoPV1JLKUMJnVElzVgAuLchdygTbDF0rNYagcZ31vM002HuPHwn4n9mBrGCPX/le/k1yM
-	NAbmRqPDbei8kaslA==
-X-Received: by 2002:a05:600c:8907:b0:4bb:6de4:2f7c with SMTP id 5b1f17b1804b1-4bbeb8d50d3mr135622495e9.20.1796598986642;
-        Sun, 06 Dec 2026 15:16:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796599035; x=1797203835;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D7wDMRBAmpK6nxaJW+8xrcJZF0nFxBP8+9beNhM2k/A=;
+        b=h9wwFhsmZrBIxNj/qy0EuRxjeJY3+AsmvG7C/IBv5IHUccm+hzC2N86EK/eEGWqaYt
+         PfOlZfw+QxV36+0zUE7mos2C2C2LkK8ow5iRdg/eRU3OEjD63OkGmzcU7Fh11W5XVm4a
+         66VUEXN/acpADuk2Gu7YDW/4tWDIjNdcrlf1E37+xCUYIQP1oa2+VqkEKiNiGhpZ28h2
+         B2KxSvL5FgfCroh+rruMO18UowyWLalUVTkdMgXgJrR7aU50Ui1mIc0x8ey+fuWKuJt+
+         gvBBz915pD7OKKvdMi5sgpOojiVlBczPLwOD7Ptetq8AzoKQDxSIOXM8LwzZ2wSOidG9
+         Wdgw==
+X-Forwarded-Encrypted: i=1; AL+hErFWL0RrOm63959mjuCKmD5/2vafzjWbUquWG+dn808u74I8Yd+Apl4FRKUBSpLzoKnnRSt+KFDDv/yvDXE/5hB4RKA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9eZzi6JtDPRlDvztIdt7TiChXpMmwFF20Yw6NNzrn9+YxA198V
+	UkL40hDkLCAxkSVHq12359+Jzstgk+/qJhBXR6GZFzGUkiK3lgzUcNno
+X-Gm-Gg: AZFdTZcVtVpP8cFnGRlyJ682bNVB5EPcfDnHQxD/EjcLP0D1kegfEbWKOnfnE491efA
+	K7AsA6p+OC0SpVe9peFPqdyIB9q/j9U9W+WL04BD1TMctZlw+o9GJeC3eoV7AZiasntzvtkD7ur
+	OViMoZB1ctYu9pr2/P2I76agqZDygmuYoRIJFbfiZHdkSrTDW6n2QqlMXNWz5V8RIP8ypOBVWPK
+	ViCNcevjAbDfPk3YAPqt6CkzEM7OFvWg/TFrRgIsm0RHPWDcvO/JiBzDfsLmFgpLPOOPjOtXGAi
+	xSYfCNaZEK78qA+HEXmFxTAYcJRKj+2/IvnRVW3AgweqhDn22tmIX/nsw4rtTGZmaOlIEkGFZHp
+	q+Svc05HPt86P1cXo8EHAP4/meyRocD4BLudYMRINVGumAx7LKquBB5Ka3Y9H3GIhgf+xbBy4oO
+	Gm7T+2uCBUdIT8JTvytJyBXKfgU4MJzMo9qis1J9wQzaqBF2HPRi7o4WNnYARItTquCWXYcLQpa
+	jJK6zad5LJIiyslWdmpl+iTJz1whOBkl7PAGAbKD2qE98fmfpkjKK5Tr2dRpCGjWA4ovizD0JCJ
+	Ylo05LqVWtsFPkY6PbRBZZ9/yP2co2po6PePu1uImP/gbkXP2dSU3GFVIqLOeH204J6NljxRIOd
+	OYXBmTPq86Nehu3ibJvFaXo7TGX8P2ERC2XjdsnpJf+sgnG62UVaAAvKx0x/3WUnsxoLprmM8yb
+	SKkBdYBA4puWDL3/YJ7JMd7R0N41rz66psgkjyAJ00M4VYLtKcNWk+tDv0pZJIqHi21dt1FECuL
+	4jbsZ6sHHCfxc0wfQ==
+X-Received: by 2002:a05:600c:628b:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bbeb8dc56amr183212725e9.20.1796599034727;
+        Sun, 06 Dec 2026 15:17:14 -0800 (PST)
 Received: from longitude (2a02-8434-fda5-4201-6c6f-935b-8877-4967.rev.sfr.net. [2a02:8434:fda5:4201:6c6f:935b:8877:4967])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm242630585e9.11.2026.12.06.15.16.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d6asm19709978f8f.25.2026.12.06.15.17.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:16:26 -0800 (PST)
+        Sun, 06 Dec 2026 15:17:14 -0800 (PST)
 From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 To: mhiramat@kernel.org
 Cc: rostedt@goodmis.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] tools/bootconfig: Accept K and M buffer sizes in replay
-Date: Mon,  7 Dec 2026 00:16:06 +0100
-Message-ID: <c053d5e8bb34b785edca5dfad537c0e436971ade.1796598966.git.edumucelli@gmail.com>
+Subject: [PATCH 0/2] tools/bootconfig: Fix command exit statuses
+Date: Mon,  7 Dec 2026 00:17:04 +0100
+Message-ID: <cover.1796599025.git.edumucelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796598966.git.edumucelli@gmail.com>
-References: <cover.1796598966.git.edumucelli@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -103,46 +100,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel initializes the tracing buffer with memparse(), which
-accepts K, k, M and m as size suffixes. The replay script recognizes
-only uppercase KB and MB. A bootconfig containing buffer_size = 64K
-therefore fails in the script with an expr error.
+Hi Masami,
 
-Recognize K and M in either case, with or without a trailing B. Keep
-the existing handling of sizes expressed in bytes.
+Thanks for reviewing the earlier bootconfig fixes. These two patches
+fix exit statuses in the bootconfig CLI.
 
-Fixes: 7e66ef0046cc ("tools/bootconfig: Add a script to generate ftrace shell-command from bootconfig")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
----
- tools/bootconfig/scripts/bconf2ftrace.sh | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+The first makes the display modes report a write failure. Redirecting
+their output to /dev/full used to return success in all three modes.
+The second makes an explicit -h request return success after printing
+help. Invocation errors still return failure.
 
-diff --git a/tools/bootconfig/scripts/bconf2ftrace.sh b/tools/bootconfig/scripts/bconf2ftrace.sh
-index 3df9ca78c51c5d..bf90bc8b2cd7e3 100755
---- a/tools/bootconfig/scripts/bconf2ftrace.sh
-+++ b/tools/bootconfig/scripts/bconf2ftrace.sh
-@@ -231,14 +231,14 @@ setup_events() { # prefix("ftrace" or "ftrace.instance.INSTANCE") [instance]
- 	fi
- }
- 
--size2kb() { # size[KB|MB]
--	case $1 in
--	*KB)
--		echo ${1%KB};;
--	*MB)
--		expr ${1%MB} \* 1024;;
-+size2kb() { # size in bytes, kilobytes or megabytes
-+	case "$1" in
-+	*[kK]|*[kK][bB])
-+		echo "${1%[kK]*}";;
-+	*[mM]|*[mM][bB])
-+		expr "${1%[mM]*}" \* 1024;;
- 	*)
--		expr $1 / 1024 ;;
-+		expr "$1" / 1024 ;;
- 	esac
- }
- 
+I tested the patches individually and together on bootconfig/fixes.
+The combined series passed all 111 bootconfig CLI checks.
+
+Thanks,
+Eduardo
+
+Eduardo Mucelli Rezende Oliveira (2):
+  tools/bootconfig: Report stdout write failures
+  tools/bootconfig: Return success for -h
+
+ tools/bootconfig/main.c             | 13 +++++++++++--
+ tools/bootconfig/test-bootconfig.sh | 17 +++++++++++++++++
+ 2 files changed, 28 insertions(+), 2 deletions(-)
+
+
+base-commit: 56bb11fe6aacc7666938e8e6765b44aa0cf1fcdd
 -- 
 2.53.0
 
