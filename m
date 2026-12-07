@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668253;
-	b=YsguyFZlox1fhJ/NYu2H+z72aBLuswWVRkRIB5s6E4xdSwHd2U83c6VijmkFNHNUxZYi
-	 qW3Z94XVX1wiG6jUKHXlDvTmmGvkyRC+b9PzE+4ho4RxI2wHt8cpVvI6qzxDddzlgCRK5
-	 IDxFmmhSHg59AKumVQfLhQkR2rGmcOneSsro0cMdmbIEBvfiHRJMKuIR1uzzIj4fAYOL7
-	 RqyphNJMfrk1gVOZZoM+f6fuQA1w6M9go7qMr5o3tEJ60+4DUv1dQ+gduzO4s7igPat1I
-	 HWFaB5/exhFlhhEmyOa7wPXdOspv26Jp19HFW/5S/RtDtKmtD16oJe5JetaQR928O9g==
+	t=1796668382;
+	b=RfMByOD6N1eo0Q9Ikrk5qDg7PfeDfXQ0JBB4cv3jKtyylLPy5wYfZcexxyUgyfKNeACx
+	 PDQ9K7MIah4Ij6N1o3hPnvIGiT5KVeCpXwM7Ndo6fVY2X9YsKzmgPWQKR6dHiQmNe1DBk
+	 IsScfDB5Lgv5d5KUp/+ZJtRMfi5o6SNzCbO2O4h2yl5+jA1+k1WHtREqRUsjBjyohC69L
+	 2yuh592CTte8fgcagyUwWH+NxF9/miNoo9O338/Qk3b0OOcZQF7+tHmf9Y5xPDraQ5pFr
+	 e4FSCPprmkdjAtRYvLGN09950/xqau8G8AwOIresg3uIW6Z4tw+yauE7vp+xwTbT3ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668253;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MaiE7QxTHPttWuhIZaQyp43I+8cyHk/F6OGczQkwr54=;
-	b=ndjfbBWT+skVVqar4n+NZtxFnz0CDV5iAL8gA4kHnKuZCLD1d5qkEVVL8Kl/rjvBpTii
-	 +rRE/iJQChnV3KQ7OOPRG25u3Iw/L1GfUVrQKEOfjPnNDGGNCQk7Bw8djjTn7Yp+2qRR2
-	 CWjcidBzcdoqULqAi9UEo2os6ok4VXlV4idbo1rqW4I0J8UJWcUKNrgJGMah1ioOIgscq
-	 1rof0dnEraTc2tnB3ttqhBh87d3gUC5uPrv6PeTGeUjeDXP87gYd9xG4TDxtA5VeAm/jR
-	 zwzgxY+8Ik9HfpfDukDRJaV1V3q2GlRRoY7wYj8qfTjMoYJje/DatneUsQ/5v8icc9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668382;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=nRMpMrOMV/hND5axpZJG3nCgHQju2UfR6m0x1noXt5U=;
+	b=2RJ6hGiF+0WQELjkGyG0D/58maK24N3GPwIbBfWyuhDGF50l85HTOpRn40M5/cfAeRjk
+	 GTSv0GCL9lvW2T+joIPi0XLbeKPuTdsK3gRCiYUoF+IWlFpKLd3wXMtZNwkootibUR4rw
+	 J2pEVsWx64w/P+tMKLJf2h7whyBHuxjJ4yFTji6NVY8FGqnYk/NwPUVYyt3lnVlWAj35A
+	 MOE9zhorB4sQ1wzURaP0XaTMq5YLRrN7kA9Op/PaGIvsfaY6OpI96DPdyNJNzlNK9mSLt
+	 gTRIOkOC6nnLNQZPZbUwyDWvf16Li0G1E7uXYAuVcl7LvDkGkOMtuJYBVTo7GZilYNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="A9gp/kIi";
-	arc=none smtp.remote-ip=91.218.175.89
-Received: from mta0.migadu.com (out-89.mta0.migadu.com [91.218.175.89])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=bh5V1GiX;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF29606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:30:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF29606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBC3606A32F;
+	Mon,  7 Dec 2026 18:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBC3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A9gp/kIi
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8usaQfI2VtVuEKloUIBkza8tLdTrp+f7pzhQTPrn5ak=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796668251; v=1; x=1797273051;
- b=A9gp/kIiEywgFrDtTPvVjd31vHd1jO3lCx2mK3VBVRJET9FBFRyVvCE0odqRy0elT/HeJuLP
- 0y8AsrkrHmAeHwC5uAGJbPcxmI6XX2Wi/I3yOdS+q9aiXYzvOIko9c7n1/1bnzSErn/wsAQQqou
- vMQBXRPGgnW1/yVLktxQNCuI=
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d8897aebd6078a23;
-	Mon, 07 Dec 2026 18:30:43 +0000
-X-Mizu-Trace-ID: d8897aebd6078a23
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
-Date: Mon, 7 Dec 2026 10:30:37 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=bh5V1GiX
+Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1DFEB140291;
+	Mon,  7 Dec 2026 18:32:52 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 547AB17;
+	Mon,  7 Dec 2026 18:32:48 +0000 (UTC)
+Date: Mon, 7 Dec 2026 13:32:46 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Stanislaw Gruszka <stf_xl@wp.pl>, deduce@gmail.com, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261207133246.566a3ae9@gandalf.local.home>
+In-Reply-To: <20261207181941.3384cac2@pumpkin>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,192 +71,97 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
- is busy
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, oleg@redhat.com, peterz@infradead.org,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, ljs@kernel.org, surenb@google.com, david@kernel.org,
- vbabka@kernel.org, jannh@google.com, hughd@google.com, kees@kernel.org,
- mingo@redhat.com, tglx@kernel.org, x86@kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Martin Kelly <martin.kelly@crowdstrike.com>,
- Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
-References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
-Content-Language: en-US
-From: JP Kobryn <jp.kobryn@linux.dev>
-In-Reply-To: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 547AB17
+X-Stat-Signature: jix4tfqe91w7mago5835z36tph6hu1ky
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+76jHj/2kAu9MWgnDYOaTXXVnYCDKWJ6A=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=nRMpMrOMV/hND5axpZJG3nCgHQju2UfR6m0x1noXt5U=; b=bh5V1GiXVfpp1zUrH+Au/aLk6suiGXBoyP9igZC/bMidwiOQINjq/4ApjXtkh75PwvL+SGdOL4V//VEBvNtR0N8r+LzEvVeqpyck1n1B75sRs3gLyaSmUEk9NvwaxGpJtfD22Dygx1cVCstVvf8IlSomHGBJ2hQJW4EeshG594U=
+X-HE-Tag: 1796668368-871585
+X-HE-Meta: U2FsdGVkX1+vbHTXRM3sR51hciUMGPt4aDh5BvJ/dH0CBS+7/pBDDzZbB6p5physUNBNpefbgE4Bj3coPUEV2FBUA39x2UXc/4HyV7oUSLsv6WqCBe5QSLikRtMeR76A9Cvb6824CT0X4vGuJFDFykMCDsgjXmuPmSiX9ftNG36Cmj+AQpmVZEY5s13zNrXfwKuB98qTIUAFc/cGOBd/KvFt6vRmSjfFvLrw/a2bkZbRMpzAGDpL4giBA25Mvd6MXsQ5cv8jF5LRMq8vjMJbgPOEk68/fuuvEOvF/SC4ieBHAb1kDCdahQKO915sLsgeVelAI8p2uehNgvE6V4IHQWcbtDXBaMq5l9WG/w6CVSetrAcrVv2ZyQ==
 
-Hi Alexei,
-On 10/21/26 6:57 PM, Alexei Starovoitov wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
+On Mon, 7 Dec 2026 18:19:41 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
+
+> > The one reason I can see is that those function will be traceable if not
+> > overridden by strong symbol. But is is this really worth the additional 
+> > complexity and module load overhead just for 18 kvm symbols and maybe 10 
+> > more from other modules ?  
 > 
-> uprobe_register() and uprobe_unregister() stall every fork() in the system
-> when some process keeps its mmap_lock busy:
-> - register_for_each_vma() sleeps on that mmap_lock with dup_mmap_sem held
->   for writing.
-> - fork() of that process sleeps on that mmap_lock with dup_mmap_sem held
->   for reading. The next register_for_each_vma() waits for it, and other
->   forks wait for the writer. The process doesn't have to map the file.
+> With so few weak symbols to worry about, why worry about the optimisation
+> at all?
+
+I believe the issue is that to find these few weak functions it must
+analyze all functions within a module. For modules with 100,000 functions
+or more, it takes a noticeable time (seconds even). So it's not an
+optimization on the weak functions themselves, it's an optimization on the
+process.
+
+> IIUC all the ftrace requests are first looked up in the symbol table,
+> that lookup won't return a weak symbol so the corresponding ftrace
+> entry is never referenced - or have I missed something 'blindingly obvious'?
 > 
-> We found it the hard way by using uprobes in production. uprobes were
-> attached to libraries and binaries that many processes map, on a large
-> number of hosts. On some of them every fork() was stuck for minutes while
-> uprobe was being registered.
+> I've also been thinking about the table for the kernel itself.
 > 
-> Patch 5 fixes the first one. Patch 6 fixes the second one. Patch 1 is
-> a helper for them and patch 9 is the selftest.
+> AFAICT scripts/recordmcount.pl locates all the relocations to [_]mcount,
+
+Note, most archs use recordmcount.c directly now which does all the updates
+to the .o file in place. I'm not even sure what still uses the perl script.
+Probably some of the more archaic ones.
+
+> build a list of the addresses, and adds it back into the .o file.
+> The kernel link merges all those sections together.
+> For arm/arm64/riscv/s390/x86 the table is sorted at build time (by sorttable)
+> otherwise it is sorted during kernel startup.
+> Kernel startup also patches out all of the 'call mcount' calls.
+
+The sorttable also looks for weak functions that were overwritten and zeros
+them out in the table at build time. These are skipped over linearly at
+start up.
+
+> At run time any ftrace request first looks the symbol up in 'kallsyms' and
+> then does a second lookup in the 'mcount' table to see if it is possible
+> to insert the trace hook (loosely re-instating the 'call mcount').
 > 
-> The rest fix old bugs that patches 5 and 6 make easier to hit:
-> - Patch 2: exit_mmap() runs under dup_mmap_sem.
-> - Patches 3, 4: x86. The removal of optimized uprobe that failed half-way
->   is never finished, and SIGKILL triggers WARN_ON_ONCE().
-> - Patch 7: the child loses the breakpoint of an inherited perf event.
-> - Patch 8: the tracer that is killed leaves its breakpoints behind.
+> Why not add a bit to the kallsyms table to indicate that the function has
+> a patchable 'call mcount' and remove the _mcount_loc[] array from the loaded
+> kernel image.
+
+Note, gcc and clang can build the _mcount_loc[] array and recordmcount.c is
+not even used for x86 and arm (and possibly other architectures).
+
+> It ought to be possible to do this in scripts/kallsyms.c.
+> Still run recordmount.pl, but make the output section not have 'ALLOC' set
+> so that it isn't loaded (is that possible??)
+> I suspect it also ought to be possible to make the table have relative
+> addresses (like the ones kallsyms generates) that ought to make it easier
+> to parse at build time, especially for relocatable kernels.
 > 
-> A process loops over mmap(4G, MAP_POPULATE) and munmap(). Another process
-> calls fork() in a loop. The longest fork() while uprobes are being attached
-> and the time to attach, in msec. 32 cpu VM, HZ=1000, no debug options,
-> median of 15-45 runs:
+> You do need more than one bit, on x86 there might be an ENDBRA and I think
+> ppc might have 4 or 8 bytes between the label an the location to be patched.
+> (I'm not sure what arm64 looks like, it has an offset of -8 for something.)
+> But that is a few bits that could be added to the symbol name entry
+> (I'd probably put them and the symbol type (currently compressed with the
+> name) into a separate byte - cost maybe 4 bits per symbol.)
+> On my x86 kernel mcount_loc[] (8 bytes per mcount call) is pretty nearly
+> exactly 3 bytes for each symbol on kallsyms.
 > 
->                                        fork()          attach
->                                     before  after   before  after
-> the busy process maps the file
->   uprobe_multi, 1 uprobe               201   0.25      217    232
->   uprobe_multi, 4 uprobes              422   0.34     1483   1558
->   perf_event, 4 uprobes                421   0.47     3150   3322
-> it forks and doesn't map the file
->   uprobe_multi, 1 uprobe               198   0.07      212    9.6
->   uprobe_multi, 4 uprobes              203   0.08      213   13.4
->   perf_event, 4 uprobes                419   0.08      630   12.3
-> nobody keeps mmap_lock busy
->   uprobe_multi, 1000 processes        1.93   1.83     4.24   4.49
->   uprobe_multi, 5000 processes        8.88   8.60     8.33   9.23
-> 
-> I don't care which tree it goes through. It targets bpf-next only because
-> BPF CI will run the patches, including the new selftest.
-> 
-> Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-> 
-> Alexei Starovoitov (9):
->   mm: Bring back mmap_write_trylock()
->   uprobes: Don't run exit_mmap() under dup_mmap_sem
->   uprobes/x86: Finish an unoptimization which failed half-way
->   uprobes/x86: Don't WARN if an optimized probe can't be written
->   uprobes: Don't sleep on mmap_lock under dup_mmap_sem
->   uprobes: Don't sleep on mmap_lock with dup_mmap_sem held in dup_mmap()
->   fork: Let the new task point to its mm before uprobes can find it
->   uprobes: Don't leak the breakpoints if the unregistering task is
->     killed
->   selftests/bpf: Test uprobes and fork() with busy mmap_lock
-> 
->  arch/x86/kernel/uprobes.c                     |  23 +-
->  include/linux/mmap_lock.h                     |  12 +
->  include/linux/uprobes.h                       |   5 +
->  kernel/events/uprobes.c                       | 260 ++++++++--
->  kernel/fork.c                                 |  13 +-
->  mm/internal.h                                 |   3 +-
->  mm/mmap.c                                     |  33 +-
->  mm/nommu.c                                    |   3 +-
->  .../selftests/bpf/prog_tests/uprobe_busy_mm.c | 447 ++++++++++++++++++
->  .../selftests/bpf/progs/uprobe_busy_mm.c      |  22 +
->  10 files changed, 766 insertions(+), 55 deletions(-)
->  create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
->  create mode 100644 tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
-> 
+> Does ftrace allocate another larger structure for every traceable symbol?
+> Or just the ones that have been actively traced?
 
-Are there any plans or would any help be needed to move this series along?
-I wanted to share that I tested this series as of e34ea5098071 on
-bpf-next/for-next.
+The _mcount_loc[] is converted into a descriptor table that holds the state
+of each function (what's traced, how many tracers are attached, etc). You
+see this output on each boot:
 
-Baseline results (with the single selftest patch 9 applied):
-uprobe_busy_mm/fork_multi:OK
-uprobe_busy_mm/fork_perf:OK
-test_fork_not_blocked:FAIL:fork_not_blocked unexpected
-fork_not_blocked: got FALSE
-test_attach_not_blocked:FAIL:attach_not_blocked unexpected
-attach_not_blocked: got FALSE
+[    0.095195] ftrace: allocating 46388 entries in 184 pages
+[    0.095198] ftrace: allocated 184 pages with 4 groups
 
-These waiting stacks were observed while the tests were running:
+Each group is sorted by address for quick look ups.
 
-1. fork waiting on dup_mmap_sem for reading
-schedule+0xb2/0x100
-percpu_rwsem_wait+0x113/0x180
-__percpu_down_read+0x70/0x90
-uprobe_start_dup_mmap+0xb4/0xc0
-copy_mm+0x97/0x2a0
-copy_process+0xc9e/0x14e0
-kernel_clone+0xa3/0x310
-__x64_sys_clone+0xb8/0xd0
+Now, I forgot what's the issues to doing sorttable and removing weak
+functions to module code at build time. That would remove the need for this
+patch set.
 
-2. uprobe attach waiting on readers to drain on dup_mmap_sem
-schedule+0xb2/0x100
-percpu_down_write+0xf6/0x140
-register_for_each_vma+0x2f/0x470
-uprobe_register+0x32f/0x450
-bpf_uprobe_multi_link_attach+0x4e6/0x5b0
-link_create+0x453/0x4a0
-__sys_bpf+0x5b4/0x600
-__x64_sys_bpf+0x24/0x80
-
-3. uprobe detach waiting on readers to drain on dup_mmap_sem
-__schedule+0x8d0/0xf80
-schedule+0xb2/0x100
-percpu_down_write+0xf6/0x140
-register_for_each_vma+0x2f/0x470
-uprobe_unregister_nosync+0x5d/0x150
-bpf_uprobe_multi_link_release+0x28/0x90
-bpf_link_free+0x4e/0xe0
-bpf_link_release+0x14/0x20
-__fput+0x112/0x290
-__x64_sys_close+0x39/0x70
-do_syscall_64+0x122/0x400
-entry_SYSCALL_64_after_hwframe+0x4b/0x53
-
-patched results(full series applied. *see note below on rebase conflict):
-uprobe_busy_mm/fork_multi:OK
-uprobe_busy_mm/fork_perf:OK
-uprobe_busy_mm/fork_not_blocked:OK
-uprobe_busy_mm/attach_not_blocked:OK
-uprobe_busy_mm:OK
-
-There's now a rebase conflict. Some code in patch 6 had to be adjusted.
-Between the time the series was submitted and now, a patch (ef694e2d2101)
-landed that fixed a race between memcpy() (in dup_mm()) and a concurrent
-brk(). Basically the source oldmm could mutate so the fix was acquiring
-the mmap_lock before that memcpy(), moving the lock acquisition from
-dup_mmap() to dup_mm(). The notable effect is the acquire/release
-symmetry that existed in do_mmap() is now spread across dup_mm() and
-dup_mmap().
-
-At the time of original submission:
-dup_mm()
-	memcpy(mm, oldmm, sizeof(*mm)); <- oldmm vulnerable
-	dup_mmap(mm, oldmm);
-
-dup_mmap(mm, oldmm)
-	uprobe_start_dup_mmap(); <- acquire dup_mmap_sem (read)
-	mmap_write_lock_killable(oldmm); <- acquire mmap_lock (write)
-	/* copy vma's */
-	mmap_write_unlock(oldmm); <- release mmap_lock
-	uprobe_end_dup_mmap(); <- rlease dup_mmap_sem
-
-After rebase and fix-up:
-dup_mm()
-	uprobe_start_dup_mmap(); <- acquire dup_mmap_sem (read)
-	mmap_write_lock_killable(oldmm); <- acquire mmap_lock (write)
-	memcpy(mm, oldmm, sizeof(*mm)); <- oldmm no longer vulnerable
-	dup_mmap(mm, oldmm);
-
-dup_mmap(mm, oldmm)
-	mmap_assert_write_locked(oldmm)
-	/* copy vma's */
-	mmap_write_unlock(oldmm); <- release mmap_lock
-	uprobe_end_dup_mmap(); <- rlease dup_mmap_sem
-
-Tested-by: JP Kobryn (CrowdStrike) <jp.kobryn@crowdstrike.com>
+-- Steve
