@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680883;
-	b=OH+4qHMdq3xLgqL3nDksTa1P9G8f/EZDcr4hUFcjZiA9wiAXXQ84TKo9BI7I7rwzITha
-	 CL2uK96mbAQOghs6cK3z5nPIJW8qj03Q0WyhdmyWGTUpdSl/1EuvRxlUX7OuejZ2LhPm8
-	 BWVmcHAOY76cxvMSq+/yULh+YswEVBfO7ddzPv5WIOET0NTmsJ8aZBiosLl2OBhMW4h+0
-	 qged/G/bZzEV+S6AeLPgOC3EppT/r8D50I/TwTcdgSa3KPF6g2noLE8r304PiYJnDfPN4
-	 UMwNPmDSsw2E81s7EP2srM8wjVzk8Cv6G8TTUqRIHsNMd/ZMNAmX4EO+9439lbp3MOw==
+	t=1796681713;
+	b=b5IltVyx7WbahY61v2+RzuS2kloHNTgRVH8c320+ugb0ZNCfmohgkVw2/uEXtQRAnpMz
+	 LqRtWDPRq2CIRr6jrcFUUoR7lAnzDUG6sf8AtTAjLV4U0njhFqmG1LVF/iuduqiul05Vj
+	 6zdZdbDAu50XE9mc9+/KCKZCOyS79bPjGU31pTdcgGjvvTI/xSMEDUTSLoB5PciyiriqH
+	 dAA9sOzx9M49746a0djdVCUVGDkGqLih/AMHdZ6JlxIswME9ei4SxkVWrlDN0r4PamUfK
+	 /CFfLuxXKqbV+s0Vau+mGGOgImeu3tDNzZPo/O23LsU55VxvApXzK7nREfdUeoxRywA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681713;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3FONU5f84D8dFVQ400sA64olPTmo/RYn7yWz49aNgZo=;
-	b=sQB50eT67lhTnNdWxLlqXloioZL9EvAAIo0BMSogUdcQC2ToIB7L+5Exkavo+ifI/Q/3
-	 3ipDIeR9AopdadSc+BVVjyodUOvpk5D8G5srzm0I6loAIzvMmPaMHaViX2QtdVMH/Ep1v
-	 rPtsWEpYaAsAyBM6oCoT0Prp7laiUhJ4OY/8KkNo4hFBZxcvttm813s6MpmshjA9vKrql
-	 RpSXnb0xSD3E7bTKbuoWdgQT1phs+GvubkiZuGLd8mTuf1fpgxOXe+A5Z+yXBkqz/wq9P
-	 ZEM6+jsU1563yjJQ9D7TCVpuiT1pLdRHk3imxCTJx0wcIn/5M22qpjkI2HHFdAKcNrQ==
+	bh=e2dxlO/FiBKqqom64+t2Te8VadeVOSyKcGDiC3rJiAY=;
+	b=iVC1ZS4Crl3ab7Bgua6PZ17c/kQvf1Z5NH9zulWV1p6EcNO4Z57f53vfXICFWsA9iN3b
+	 JBuEWminD9zT98nxcsD1EvJUqycihqh3CSY8NaFYVXq4OCoNK58h0n9l4USPRIz6qYfqG
+	 EH/v/2z/VD5wNO7JqWolZFmKz+zwy2S4uM4XCtpmkfB1ERQ2bGqOVp2GnmQlZPZSJzJlx
+	 IbR7IVcPbJEeCZkeOWBBtrVAgcoBnWGkfwhg39D8xWBGiLgsJXz/60fPvAwcwKRhBlX95
+	 +PALZmBMKM7Y4vLMVIovyXKmS8fAxuhl3mN/wmovOXTXJiVd/4GYf1MBDbPb6XLBKSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLC3Zw2s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQfeTU1L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCC9606A31D;
-	Mon,  7 Dec 2026 22:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A422606A334;
+	Mon,  7 Dec 2026 22:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLC3Zw2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA851F00936;
-	Mon,  7 Dec 2026 22:01:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQfeTU1L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2C151F00936;
+	Mon,  7 Dec 2026 22:15:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680882;
-	bh=3FONU5f84D8dFVQ400sA64olPTmo/RYn7yWz49aNgZo=;
+	s=k20260515; t=1796681713;
+	bh=e2dxlO/FiBKqqom64+t2Te8VadeVOSyKcGDiC3rJiAY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KLC3Zw2ss/4RxmPhQrSWoZw6748MXvVJayS5WfOudBZrLc7Ye8LJ5il01KE37RAMP
-	 fnJ5YSkkwrfrR8CeklQrTWy1JRot7facfawfcAfNImeVVhbnhXmiBsySK05fpmhVpG
-	 eP4cj0YMHI3/Vs0IDT5QOPNo+nVXPvGnjxifFE/Z99nfWYVOjcoWnBVeTdr+Y7OSCN
-	 Iyi5lhaMvAyTwvfXTarMvMgh9h5igbAwLLMopMuNPyuwzTgn0BxBkayjmq3PTPn8Bl
-	 JBsCHTvsSDPyWZxyPMfiU3Edjh+hELgahm88AlBdXTLePtTrPvmKj2TtuGu9zD1Iu6
-	 2jsh4dUfsa/BA==
-Message-ID: <sashiko-outbox-255229@kernel.org>
+	b=DQfeTU1LTWLnt9R/X2uX0LLKAvq+JZzOmBrdNqJTJgPzZmI73E8VboAFr4OSMhZ4B
+	 r6CA0zBPPKGTwRDAIDPdSV5OEOCpKpZbRxcKHtfYW1qacrlpwQ4APoiaCL/3NHxvlg
+	 9ea1wHbojkUdy25kUQBqyBO8dfH9aofqb8UO3Q+uHIURqqovpqFy+t/XNT/YoQmTmf
+	 MbdNGwHOeI+o15i9E6YRZVTNeWRSS5JoxQYlyagfisWrisVyASBTOA5Hg8+X9dXFcA
+	 lgfg2e6hLcWW2GcpARjO9cyreJ5HAQmCcwAMPxoo205gGwx0GQVHdSsHcBuQLAkO5O
+	 Zislxs09wrxhw==
+Message-ID: <sashiko-outbox-255259@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 4/8] x86: unwind_user: Support Minimal DWARF CFI
- user unwinding
+Subject: Re: [RFC PATCH v3 6/8] riscv: unwind_user: Support Minimal DWARF
+ CFI and FP user unwinding
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207212625.1532012-5-irogers@google.com>
+In-Reply-To: <20261207212625.1532012-7-irogers@google.com>
 References: <20261207212625.1532012-1-irogers@google.com>
- <20261207212625.1532012-5-irogers@google.com>
+ <20261207212625.1532012-7-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:01:22 +0000
+Date: Mon, 07 Dec 2026 22:15:12 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,91 +61,97 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] x86/unwind_user: unconditional CFI adds per-sample mmap_lock
-  contention
-- [Medium] unwind_user: per-phdr copy_from_user() without early break in
-  ELF parsers
-- [Medium] x86/unwind_user: CFI causes uncached, unbatched, and doubled
-  uaccess
+- [Medium] riscv: unwind_user_sigreturn() misses nested signals at
+  sigret + 4
+- [Low] riscv: stale ra_valid triggers empty vDSO FDE after sigframe
+  failure
 --
 
-commit afb309c733b668257a83dbbaf052294ad70af64c
+commit fe5961f484061b54c96d27d8c469171ef798f167
 Author: Ian Rogers <irogers@google.com>
 
-x86: unwind_user: Support Minimal DWARF CFI user unwinding
+riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
 
-This commit implements unwind_user_cfi_arch() for x86-64 and IA-32 compat
-user tasks and selects HAVE_UNWIND_USER_CFI on X86_64.
+This commit wires up DWARF CFI and frame-pointer user unwinding on
+MMU-enabled RISC-V kernels, adding arch/riscv/include/asm/unwind_user.h
+and rt_sigreturn trampoline unwinding in unwind_user_sigreturn() and
+compat_unwind_user_sigreturn().
 
-> diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-> index 3159852fd6b3e..750aa61fec34c 100644
-> --- a/arch/x86/Kconfig
-> +++ b/arch/x86/Kconfig
-> @@ -300,6 +300,7 @@ config X86
->  	select HAVE_SYSCALL_TRACEPOINTS
->  	select HAVE_UACCESS_VALIDATION		if HAVE_OBJTOOL
->  	select HAVE_UNSTABLE_SCHED_CLOCK
-> +	select HAVE_UNWIND_USER_CFI		if X86_64
->  	select HAVE_UNWIND_USER_FP		if X86_64
->  	select HAVE_USER_RETURN_NOTIFIER
->  	select VDSO_GETRANDOM			if X86_64
+> diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
+> index 6f6f3315bc095..bf798263ac931 100644
+> --- a/arch/riscv/kernel/signal.c
+> +++ b/arch/riscv/kernel/signal.c
 
-[Severity: High]
-Does selecting HAVE_UNWIND_USER_CFI unconditionally introduce per-sample
-mm->mmap_lock contention on x86_64 deferred user unwinding?
+[ ... ]
 
-With HAVE_UNWIND_USER_CFI selected and no opt-out, unwind_user_start() tries
-CFI before lockless frame-pointer unwinding on every deferred perf sample
-(perf_callchain() -> unwind_user_faultable() -> unwind_user()).
-
-Because unwind_user() zeroes its stack-local unwind_user_state on every cal=
-l,
-find_user_eh_frame_hdr() acquires mmap_read_lock_killable(mm) for every
-executable VMA in the trace, and re-acquires it within a walk whenever more
-than 4 executable VMAs thrash the round-robin cfi_cache.
-
-Under multithreaded perf profiling, this bounces mm->mmap_lock across cores,
-serializes against mmap/munmap/mprotect/brk writers, and faults cold
-.eh_frame_hdr and .eh_frame pages even for binaries with frame pointers.
-
-[Severity: Medium]
-Can parse_user_elf64_eh_hdr() and parse_user_elf32_eh_hdr() in
-kernel/unwind/user_cfi.c avoid issuing a separate copy_from_user() for each
-ELF program header?
-
-Both loops iterate through all e_phnum headers (up to USER_CFI_MAX_PHDRS)
-with an unbatched copy_from_user() per entry and never break once both
-PT_LOAD (p_offset =3D=3D 0) and PT_GNU_EH_FRAME have been found.
-
-Because cfi_cache is discarded after every sample, each DSO lookup per perf
-sample incurs up to 65 separate copy_from_user() and SMAP stac()/clac()
-round-trips on x86_64.
-
-Batching the program header reads (or using user_read_access_begin()) and
-breaking once have_load0 && have_eh are set would avoid the repeated
-user-copy transitions.
+> +bool unwind_user_sigreturn(struct unwind_user_state *state)
+> +{
+> +	struct mm_struct *mm =3D current->mm;
+> +	struct rt_sigframe __user *frame;
+> +	struct user_regs_struct sc_regs;
+> +	unsigned long sigret;
+> +
+> +	if (!mm)
+> +		return false;
+> +
+> +	if (IS_ENABLED(CONFIG_COMPAT) && state->ws =3D=3D 4)
+> +		return compat_unwind_user_sigreturn(state);
+> +
+> +	if (state->ws !=3D sizeof(unsigned long) || !mm->context.vdso ||
+> +	    (state->sp & (sizeof(unsigned long) - 1)))
+> +		return false;
+> +
+> +	frame =3D (struct rt_sigframe __user *)state->sp;
+> +	sigret =3D (unsigned long)VDSO_SYMBOL(mm->context.vdso, rt_sigreturn);
+> +	if (state->ip !=3D sigret &&
+> +	    !(state->topmost && state->ip =3D=3D sigret + 4))
+> +		return false;
 
 [Severity: Medium]
-Will enabling CFI-first unwinding on x86_64 cause avoidable per-frame
-uaccess overhead in dwarf_cfi_unwind_user_eh_frame_hdr()?
+Should this check (state->topmost || state->signal) instead of only
+state->topmost?
 
-In kernel/unwind/dwarf_cfi.c, the binary-search loop executes an out-of-line
-8-byte copy_from_user() with SMAP stac()/clac() on every iteration (12 to 22
-calls per frame for typical binaries) instead of bracketing the validated
-table range with user_read_access_begin() and unsafe_get_user().
+If a second signal interrupts a task at the ecall instruction (sigret + 4)
+of __vdso_rt_sigreturn, unwinding the inner sigframe sets
+state->ip =3D sigret + 4, state->signal =3D true, and state->topmost =3D fa=
+lse.
 
-In addition, unwind_user_cfi_cache only stores the VMA bounds and header
-address/size rather than the parsed table_uaddr, fde_cnt, and table_enc, so
-the 28-byte .eh_frame_hdr prefix is re-copied and re-decoded on every frame
-even on a cache hit.
+On the next step this check fails and falls through to the empty
+.cfi_signal_frame FDE in the vDSO, emitting a duplicate trampoline frame
+(or following a stale ra) instead of unwinding the outer sigframe.
 
-Finally, on an -ENOENT miss for a non-topmost frame, unwind_user_next_cfi()
-in kernel/unwind/user_cfi.c repeats find_user_eh_frame_hdr() and the full
-binary search at state->ip just to check row.signal for signal trampolines
-without a leading NOP, doubling the lookup cost before falling back to FP.
+Checking (state->topmost || state->signal) matches unwind_user_next_cfi(),
+and compat_unwind_user_sigreturn() in arch/riscv/kernel/compat_signal.c
+has the same issue.
+
+> +
+> +	if (copy_from_user(&sc_regs, &frame->uc.uc_mcontext.sc_regs,
+> +			   offsetofend(struct user_regs_struct, s0)))
+> +		return false;
+> +
+> +	if ((sc_regs.sp & (sizeof(unsigned long) - 1)) || !sc_regs.pc)
+> +		return false;
+
+[Severity: Low]
+Can returning false here with state->ra_valid still true cause
+unwind_user_next() to self-step through the empty vDSO FDE?
+
+When a task is sampled inside __vdso_rt_sigreturn and sigframe recovery
+fails (for instance sc_regs.pc =3D=3D 0 after a NULL function pointer
+SIGSEGV), falling through to CFI unwinding hits the empty
+.cfi_signal_frame FDE with ra =3D same and sp =3D same.
+
+Because unwind_user_next_common() allows new_sp =3D=3D state->sp when
+state->ra_valid and signal are both true, it advances to state->ra and
+emits a spurious duplicate trampoline frame (or follows a stale ra)
+instead of stopping.
+
+Clearing state->ra_valid or setting state->done =3D true before returning
+false (here and in compat_unwind_user_sigreturn()) would stop the unwind
+cleanly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
-012-1-irogers@google.com?part=3D4
+012-1-irogers@google.com?part=3D6
