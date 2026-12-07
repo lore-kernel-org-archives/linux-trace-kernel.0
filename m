@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679585;
-	b=EPsPA/J4/Ccn0VjHqVua9MnoSwaWO3lvt6xic3d6T6UBOWQu+pScxB2RI1mvGApaUSUK
-	 Wt7Q/Tu5xN3szE+IG213qeytJ4P01QG5RJMqp97HGNyKnaeAVatzaEE1E1Skwf+ycq01b
-	 ywEXRFU6/0vIsnMXhAt+1wOm0LClgBOKUClGdgu8F2EmX+DwTYlEJ8vQ8E8tgMWljmrwv
-	 hzgneH3C557x7kT8Td8fL5Cc37OX0LhlpHzaLcv6NSD81iBZ4OsC4ZuqHK4jskzNJTeYh
-	 x+V86Zf/7IisFtBr34zTXzE6xX4InhZVOPcSj7qCN1Xv/ILj1SYzfQOi3cGO4kCFTfw==
+	t=1796679658;
+	b=UueRzOCBhfqEBznVoWoJaMY3LbfWzBe3xptrkIH1HJ6G2RzL6VRfch4qll+m+o+csY2i
+	 33x57CcfmzBagWKShLR813C9pKbsNnrB9grwH7jJupc8/JHZBrCbglXpRJLxbmFKrwi/i
+	 lvTHV3gBTQmXLRaqyhYPLN5osINOJIx5qTpsAXUzOKHJ7/lUI5ud2sfusIFKmbaAviXiH
+	 ymUHHZE0k5GEBhP2cvylhl71q53H2XMxEA3ZYEVxENr665Gxpt1VaggaWdl2RwlAc48PT
+	 cOaeL3L50/OBwr/maP+owOnwFg/u+SSBeZEgOJnybWKXkeLF4hJcUXhKVFmjM/mOEbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679585;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=rhSdicwfJU/Pc4Q+NDP157mb75h6ZWql/yp3hRDQ5zY=;
-	b=zh3Tl4xo38csI80Gdp4xdPbTBe1y77wQFB0KZAOPa38DiX/3IEOig0gWa5ZZJUrpSCTK
-	 E1l/SiHUATZrwGRln4kPoZA65NelIUr/QqEXOQjx5UJqCOQsMuaCcbULa0vXcmYVjGy2M
-	 hv8TmZ2T534YxpND3eUGdctB+/vK9QO22RZ5uxkQDAR1xDmEaqfCnZr9PBLTRXNE2gZel
-	 aGq/3jvTGWoXk9oiaFmWBFVB8OebMJ0DODf5q346Ou6C96KccNtM3X37QozQIomGuOqyy
-	 WjVmTC2F3pktf8L936guxVG9+QHO1B8rQw5nNZJliOLFM97cUKCOVYP7jMP/jWzT0nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679658;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DjxpCl98vyypv7Kf/S92x3HFUEaO7GTVjAr/Yw84t2w=;
+	b=Pox68FJixd/kt1+DG2zmy4+aXB8DGs+Q/EcMqkxN4/vl7ml10XEZfMNWCQaq0f/pIl2g
+	 uEO+Qw0IU078mC6UTOd4hwP4A1pUF39o8QbHeWvmJ7NB9RW0e3weSipZVz4q8/2fBW2GD
+	 dezmeVgya30CDEuOoTMwQ0QDdkn5LzGmjMkn+DZLDG+1RFy5PiTuDFNaPwR9I+vPiKK42
+	 AZzx0KEFSwcEtBCck+ISVybJaeJrtSaTkZxDk/Ys6+LHDnkSUF0b1Lh9YmathSz/Y57YL
+	 1Rpa135+RxGPatXbB/WdUEtZy2IHuxAkZ/1A74nHFnduombK6onSIBj4NfjCwx8st/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=4ZZFRpNS;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ydt2XgOP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D6E606A33B;
-	Mon,  7 Dec 2026 21:39:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D6E606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC7B606A336;
+	Mon,  7 Dec 2026 21:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=4ZZFRpNS
-Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id AF8A5C0A1C;
-	Mon,  7 Dec 2026 21:39:41 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 6D4C218;
-	Mon,  7 Dec 2026 21:39:37 +0000 (UTC)
-Date: Mon, 7 Dec 2026 16:39:35 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan
- <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai
- Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- linux-s390@vger.kernel.org, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] llist: add __llist_add_ordered()
-Message-ID: <20261207163935.4b062d87@gandalf.local.home>
-In-Reply-To: <20261207210534.47295-1-evanfengff@gmail.com>
-References: <20261207195038.15302-1-evanfengff@gmail.com>
-	<20261207210534.47295-1-evanfengff@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ydt2XgOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DD711F00936;
+	Mon,  7 Dec 2026 21:40:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679658;
+	bh=DjxpCl98vyypv7Kf/S92x3HFUEaO7GTVjAr/Yw84t2w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ydt2XgOPnSxmBweAPmb3c5djxIxVaok6tsHeCOPg/6Gt62z9AhfeRzfMYJdsL8NET
+	 3H8MOiOYMYtYjJrywXnWmsxAWQDR6RxdeKWd4Tc+4PZiOLKPpkCL+y51NF6fAyo+XP
+	 CHFHW2xNH6MXK3HNG7UQR7HtXDmp8JebXjN0/JAR3ELJf/fm/V4SwPfql70j6mbQKw
+	 LGC/nNFDnyO6xduu6nXZKp15XiJ7MPJ1EMKLSb8lEZRVSRrqayWCLqSjBTzzHya5Vq
+	 hiS0UtL2ul5MWM9faARwbkDFkl+M4LFAsRDbsAnVhhcAO7ULWi1bFzArveHgRuHBh2
+	 HWbax1HATlCVw==
+Message-ID: <sashiko-outbox-255190@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v3 2/8] unwind: Add KUnit tests for Minimal DWARF
+ CFI interpreter
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261207212625.1532012-3-irogers@google.com>
+References: <20261207212625.1532012-1-irogers@google.com>
+ <20261207212625.1532012-3-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:40:57 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -67,62 +60,95 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 6D4C218
-X-Stat-Signature: fygwwhers8zdz4nkpi6ig5ef1qyxfq9q
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+3eA1Cn5Lyu3T2SPSRvohs6CJWzxbgq2o=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=rhSdicwfJU/Pc4Q+NDP157mb75h6ZWql/yp3hRDQ5zY=; b=4ZZFRpNSUpPhQOCB1rOtwuvIw8a2t/kZspH5wpePx/PiU0ZPBlGqOAIHgU898Y7t9BCUlWKWyaMoCNePGL7+bopYDm3on+TnDrf3sBJEgVpXtB3aiIJo+Shn9eGbqiNBb/PAZNwve+Fuy/clatJU6vuIPoxsc/Tx6a1dCrqRDvY=
-X-HE-Tag: 1796679577-760866
-X-HE-Meta: U2FsdGVkX18KQRa8ObG2i1au9/x0joHw0nzHirFzdKEWTUtVenF3oS/aj8G3iroYHLfygDpW1CwF6QjUMugTTnlmQVB12WJL6q+Bpm1swQxQSrkiPbpYU9q8R+yfauGwu2YzxBXkfE088Dr01t+O2rcnAxzHjN+/QFI8oBcxYb8J0Jogaf1xEyMXjJj94n1GYeSNR9OG/zHdA47tfBQCd3OjP1KHgfnouNBEudombMXA2TWmG3QqK+SD+Cyvxq+HZ9V+MXWnqGdmTRsEgC7nMhZYrNd+ZhLW/FxyF2Z9vS7zIAGy3xiCqRL5R5pDRqCafdLSmZKfvxcmZqLxQrTdMY0+RkYCy9SaDag/5pf0QQ4AZNl697d+Dw==
 
-On Mon,  7 Dec 2026 13:05:32 -0800
-Yifan Feng <evanfengff@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] unwind: DW_EH_PE_indirect mask breaks DW_EH_PE_omit in
+  dwarf_cfi_parse_cie()
+- [Low] unwind: test_cfi_security_rejections() omits fde < eh_start test
+  case
+--
 
-> __llist_add() adds an entry with two plain stores, which the compiler
-> may reorder.  That is fine as long as nothing else looks at the list
-> meanwhile, but not when an interrupt or NMI handler on the same CPU
-> walks it: the handler could reach the new entry before its next pointer
-> is set.
-> 
-> Add __llist_add_ordered(), which sets the next pointer of the new entry
-> and only then makes the head point to it, with WRITE_ONCE() and a
-> barrier() in between.
-> 
-> rethook_hook() will use it for current->rethooks, which the stack
-> unwinders walk from interrupt and NMI context.
-> 
-> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-> ---
->  include/linux/llist.h | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/include/linux/llist.h b/include/linux/llist.h
-> index 413249764f7b..129f38ee6acf 100644
-> --- a/include/linux/llist.h
-> +++ b/include/linux/llist.h
-> @@ -270,6 +270,14 @@ static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
->  	return __llist_add_batch(new, new, head);
->  }
->  
+commit ddc0fa702b1bf6084ed7f196fd59938f6b734820
+Author: Ian Rogers <irogers@google.com>
 
-Please add kernel doc to why this is special.
+unwind: Add KUnit tests for Minimal DWARF CFI interpreter
 
--- Steve
+This commit adds a built-in KUnit test suite under
+CONFIG_UNWIND_DWARF_CFI_KUNIT_TEST exercising the Minimal DWARF CFI
+interpreter across multiple architectures, frame layouts, .eh_frame_hdr
+lookups, and malformed input rejections.
 
-> +static inline void __llist_add_ordered(struct llist_node *new,
-> +				       struct llist_head *head)
+> diff --git a/kernel/unwind/dwarf_cfi_kunit.c b/kernel/unwind/dwarf_cfi_ku=
+nit.c
+> new file mode 100644
+> index 0000000000000..b409d298ad4dc
+> --- /dev/null
+> +++ b/kernel/unwind/dwarf_cfi_kunit.c
+> @@ -0,0 +1,716 @@
+
+[ ... ]
+
+> +static int eval_blob(const struct test_eh_blob *b, unsigned long pc,
+> +		     const struct dwarf_cfi_arch *arch,
+> +		     struct dwarf_cfi_row *row)
 > +{
-> +	WRITE_ONCE(new->next, head->first);
-> +	barrier();
-> +	WRITE_ONCE(head->first, new);
+> +	memset(row, 0, sizeof(*row));
+> +	return dwarf_cfi_eval_fde_kmem(b->buf + b->fde_off, b->buf,
+> +				       b->buf + b->total_len, pc, arch, row);
 > +}
-> +
->  /**
->   * llist_del_all - delete all entries from lock-less list
->   * @head:	the head of lock-less list to delete all entries
 
+[Severity: Low]
+In commit "unwind: Add Minimal DWARF CFI bytecode interpreter", does
+dwarf_cfi_parse_cie() break DW_EH_PE_omit (0xff) handling for the 'P'
+augmentation by masking out DW_EH_PE_indirect (0x80)?
+
+kernel/unwind/dwarf_cfi.c:dwarf_cfi_parse_cie() {
+	...
+	case 'P':
+		/* Personality encoding + pointer; skipped without deref */
+		err =3D cfi_read_u8(s, &enc, is_user);
+		if (err)
+			return err;
+		psize =3D cfi_encoded_ptr_size(enc & ~DW_EH_PE_indirect,
+					     arch->ws);
+	...
+}
+
+Masking out DW_EH_PE_indirect turns DW_EH_PE_omit (0xff) into 0x7f, so
+the enc =3D=3D DW_EH_PE_omit check in cfi_encoded_ptr_size() is unreachable.
+A CIE with a 'P' augmentation and omitted personality encoding then
+fails with -EINVAL.
+
+Since cfi_encoded_ptr_size() already masks enc & DW_EH_PE_FORM for
+non-omit encodings, passing enc directly preserves skipping indirect
+personality pointers while allowing DW_EH_PE_omit to return 0.
+
+[ ... ]
+
+> +	/* 6. Out-of-bounds FDE pointers (fde >=3D eh_end or fde < eh_start) mu=
+st not underflow */
+> +	build_test_eh_blob(&blob, "zR", /*fde_enc=3D*/0x04, /*init_pc=3D*/0x300=
+0,
+> +			   /*pc_range=3D*/0x20, /*fde_insns=3D*/NULL,
+> +			   /*fde_insns_len=3D*/0);
+> +	memset(&row, 0, sizeof(row));
+> +	KUNIT_EXPECT_EQ(test, -EINVAL,
+> +			dwarf_cfi_eval_fde_kmem(blob.buf + blob.total_len + 64, blob.buf,
+> +						blob.buf + blob.total_len, 0x3004,
+> +						&test_x86_64_arch, &row));
+> +	KUNIT_EXPECT_EQ(test, -EINVAL,
+> +			dwarf_cfi_eval_fde_kmem(blob.buf + blob.total_len, blob.buf,
+> +						blob.buf + blob.total_len, 0x3004,
+> +						&test_x86_64_arch, &row));
+
+[Severity: Low]
+Should this subtest also exercise fde < eh_start to match the comment?
+
+Both assertions pass fde >=3D eh_end, so the fde < eh_start rejection path
+in dwarf_cfi_eval_fde_kmem() is left untested.  Adding a call with
+fde =3D blob.buf and eh_start =3D blob.buf + 8 would cover it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
+012-1-irogers@google.com?part=3D2
