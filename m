@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682874;
-	b=xbhJMho/SesvcThfQriCzX951q/HhpCAPtInO9U34DT0G6BVrxURNiDb9zsuvxppWK5O
-	 2g79w9KBORy6XuxtUuXvDGnin4aiYAlD9z7Tu8yDm2SvzjCRCbntsj7/GxGZilT6Koceb
-	 rDG7j06bgk60OP1l9kp28LhaYPYB3/kcd6Cks5RWXCJ1LpECMT+IMdMYDg6yf6BJYr4HH
-	 aeC9jtmbKm6Z/dnSeVvUmQRJJEeE1+sfFg4zYykqyhc+N0uNoX3KuJ6/BcBwIDC1BT7oS
-	 l7E21MaMimVAk+P921Ki7t8ray81r/1h6Nl13t1asUR/Axfrzjo2RZUpGNxIRAeR4dQ==
+	t=1796682895;
+	b=0jgVM2IXgI27yuZx8+XtXjszAoBo3JQDtSMAsMu/72BD/1gqrI8iD7Ln2Nnt43x0wlyb
+	 uYK/YOBupN0Y/a1yfQjPRf3HVGAtUppTu2ai9Z8+jWsIPiSo5HvR72CFveKyWNJ4KdklZ
+	 xueXXkzihJ85wauR0+BZmV42U//DmM3l4fR5+PRHoyOF9J5IG9h44iSKDTqsJpHo3Ry0A
+	 NMlnFM0w+ESB+HBtwtt3gFzNtdeWSDBkxQNbBx13dzPU8EPIj+ZIWOvXexLAvIXqemg0U
+	 6IQlIZD5LszrlbiElTFoeB1NkgE55LDMJQ1dsYqoYwUsrN8N4VgbJbl7f8HNX+Q4rUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682874;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jFt4Q3/RZpzUHicF2agKVH48gF+PqAVgRqoJvlTXy+A=;
-	b=UMRIZSZQzSvDzS+wDHICvixi/nCeXOvYHtoU2vfb8QKzN8gwjRemn88zY9+7kO62Nace
-	 Aqswrm1HzsuSXv85ry1vIXWRNzIop4oFlrP8lkilEHtRPEt0AGZ2sD60H1lRnG9Avrtox
-	 YakNM0BVbUziuSbtY5MdU2ZZ3ukUU4WwhDZPVWsgV5a9dBxq8NfgUDfc4SBdLwTWrJEw/
-	 VSnPAIVwQvK9zmx2Jtxwt6wmH3i6wJILK3BI2CLb6xNOlQpmT7gGDCpPhc2ODxGyJqZ0q
-	 tKpce0HrsiUR4ufFqSH2SlZyddCf5ygG9usgT5DOnRVPdqY4JXTA65ElJjsfMhYQScg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682895;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1kaSQbNuQhFLmwHZtV616hIbfBfAMddirRMtFfOBRQU=;
+	b=vGiWka2PhA5mUWCc/4DPX3mEyRpRirnVtcBWNbLlzrVZLrGH/757jQ1rD+Q8wDL8zQFV
+	 1ARw36dIABgzS6nFXHI1mwNfK3C1/ScrvzaeoS7iybmaa5cjJzaE3yXPQOdz5YmwepyFE
+	 A+MUDdAc6Hpy037q7/Ap8Xt5cZ5J3iVORQXiYvrTt96TdQ2MuWpAA1Lo+a6bGtm8hv1Dn
+	 swlTj2vVp8KD6Ge5CEdiBA9rMWCFpuLE1HKHzivXPgfdNifP1/X7JGLqSM/I6peonX0Y+
+	 pgbcjzAaUp125XaAb+JRZWGCX5sGSp3VCmIX8G98gh/4LoHIWokxMMxTsKwZ0M3by1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4fRKf9V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDAUakso;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C432606A32D
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28265606A338;
+	Mon,  7 Dec 2026 22:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4fRKf9V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B851F00936;
-	Mon,  7 Dec 2026 22:34:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDAUakso
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6305F1F0093B;
+	Mon,  7 Dec 2026 22:34:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682873;
-	bh=jFt4Q3/RZpzUHicF2agKVH48gF+PqAVgRqoJvlTXy+A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T4fRKf9VsJX5khq6Y88KsUQcnqgaUV2UqwFvYn7F4rsDStsDMGZKykj0+bLw7T3RM
-	 JzeMFU6Qnzcu/ekn4zX3jDrhDoZ4zQ4Bmu3FE9yRhRKgLb9IHvr+1VJ+xemmo8VzNt
-	 iJy5joImUkSeCpr+beTEukDnmihvnqHBd4J9aU+VCxmnDUPe389SZoricrBZ/MsUY0
-	 1/lUYsINPr5hQCMork2V+ZaDH1MWh75eMrKXr/sMnE9qRYfOKJiwFX/UTOpKpwqRS0
-	 unHyGLEv0NZCMhsTrKazf8Cx0KEMX0oMnBYUbLqQ/jUo8CSW6DCx9EFTeCqMj/L0TV
-	 d4xR2qDNSyZ1w==
-Message-ID: <sashiko-outbox-255298@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 23/40] tracing/timekeeping: Add a tracepoint for the
- deviation of auxiliary clocks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261207-auxclock-nanosleep-v1-23-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
- <20261207-auxclock-nanosleep-v1-23-0cd360894879@linutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:34:33 +0000
+	s=k20260515; t=1796682895;
+	bh=1kaSQbNuQhFLmwHZtV616hIbfBfAMddirRMtFfOBRQU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IDAUaksoFhezTyQjUn5lj+ECuE0qt/OEv+6BH6yZPejS8lnCF1gG44pbI46/A9ySP
+	 RCP7sM0IdrpytZ0lzfa8uO3Ok+StNX9lhFt8qjwI9Un0xsNU+fDlO6XGKi5r7W50GT
+	 6wCy81e86k7OzqajV5pK7M3RLJYUDF5e2unC/OjxtMQHAX/8rgJmcG5zpEyK5LFP9m
+	 bBXLosOhjlSFzJB5GjnM3Qd9AeR3yPN4pfAOplwHz6rjmbW9fxVbCaJA9y4ROqveEu
+	 ao0+HQvsxJLmVMOlbh+GS/YgQZDiB+zTxc9Xm3btoeR2G0k97jZ/2HQVzh5ymc1Tk2
+	 fUPxAp1noPFGA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] rethook: split arch_rethook_set_return() out of arch_rethook_prepare()
+Date: Tue, 08 Dec 2026 07:34:49 +0900
+Message-ID: <undine-1796682889471022974-577a3ba78fc15dad@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261207210534.47295-2-evanfengff@gmail.com>
+References: <20261207195038.15302-1-evanfengff@gmail.com> <20261207210534.47295-2-evanfengff@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,168 +57,176 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] tracing/timekeeping: trailing comma in decode_clockid()
-  breaks print_fmt
-- [Medium] timekeeping: mult_was_set_seq incremented after
-  __timekeeping_advance()
-- [Medium] timekeeping: tk_offsets.clock_was_set_seq updated outside
-  tk_core.seq
-- [Low] tracing/timekeeping: unused auxclock tracepoint when
-  POSIX_AUX_CLOCKS is off
---
+On Mon,  7 Dec 2026 13:05:33 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
+> arch_rethook_prepare() does two things: it saves the return address and
+> the frame of the probed function in the rethook node, and it replaces
+> the return address with arch_rethook_trampoline.
+> 
+> Move the second step into a new function, arch_rethook_set_return(), on
+> the five architectures that have rethook, and let it store the
+> trampoline address with WRITE_ONCE().  rethook_hook() calls the two
+> functions one after the other, so nothing changes yet.  The next patch
+> links the node between the two calls.
+> 
 
-commit c525086b437af2d56c076e2d431e72819221d065
-Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
-ronix.de>
+Hmm, can you merge [2/3] and [3/3]? To fix this issue we need both,
+and this does not only split but also adding WRITE_ONCE() for ordering
+the operations. Thus it is natural to reorder the __llist_add() too.
 
-tracing/timekeeping: Add a tracepoint for the deviation of auxiliary clocks
+Thank you,
 
-This commit adds the timekeeping_auxclock_deviation tracepoint and emits it
-from tk_aux_update_core_mono_conv() when checking auxiliary clock conversion
-deviation.
-
-> diff --git a/include/trace/events/timekeeping.h b/include/trace/events/ti=
-mekeeping.h
-> index e982bb179e616..e6fd73ff6741b 100644
-> --- a/include/trace/events/timekeeping.h
-> +++ b/include/trace/events/timekeeping.h
-> @@ -6,6 +6,27 @@
->  #define _TRACE_TIMEKEEPING_H
-> =20
->  #include <linux/tracepoint.h>
-> +#include <trace/misc/timekeeping.h>
+> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+>  arch/loongarch/kernel/rethook.c    |  8 ++++++--
+>  arch/powerpc/kernel/rethook.c      |  8 ++++++--
+>  arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+>  arch/s390/kernel/rethook.c         |  8 ++++++--
+>  arch/x86/kernel/rethook.c          | 10 ++++++++--
+>  include/linux/rethook.h            |  1 +
+>  kernel/trace/rethook.c             |  1 +
+>  7 files changed, 35 insertions(+), 10 deletions(-)
+> 
+> diff --git a/arch/loongarch/kernel/rethook.c b/arch/loongarch/kernel/rethook.c
+> index db1c5f5024fd..0ae0714d2f46 100644
+> --- a/arch/loongarch/kernel/rethook.c
+> +++ b/arch/loongarch/kernel/rethook.c
+> @@ -18,11 +18,15 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+>  {
+>  	rhn->frame = 0;
+>  	rhn->ret_addr = regs->regs[1];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* replace return addr with trampoline */
+> -	regs->regs[1] = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->regs[1], (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  /* ASM function that handles the rethook must not be probed itself */
+>  NOKPROBE_SYMBOL(arch_rethook_trampoline);
+> diff --git a/arch/powerpc/kernel/rethook.c b/arch/powerpc/kernel/rethook.c
+> index 5f5f47ae82cf..70bbdf055549 100644
+> --- a/arch/powerpc/kernel/rethook.c
+> +++ b/arch/powerpc/kernel/rethook.c
+> @@ -32,11 +32,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  {
+>  	rh->ret_addr = regs->link;
+>  	rh->frame = regs->gpr[1];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* Replace the return addr with trampoline addr */
+> -	regs->link = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->link, (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  /* This is called from rethook_trampoline_handler(). */
+>  void arch_rethook_fixup_return(struct pt_regs *regs, unsigned long orig_ret_address)
+> diff --git a/arch/riscv/kernel/probes/rethook.c b/arch/riscv/kernel/probes/rethook.c
+> index 5c27c1f50989..b69c0dbf4242 100644
+> --- a/arch/riscv/kernel/probes/rethook.c
+> +++ b/arch/riscv/kernel/probes/rethook.c
+> @@ -19,9 +19,14 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+>  {
+>  	rhn->ret_addr = regs->ra;
+>  	rhn->frame = regs->s0;
+> +}
 > +
-> +TRACE_EVENT(timekeeping_auxclock_deviation,
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* replace return addr with trampoline */
+> -	regs->ra = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->ra, (unsigned long)arch_rethook_trampoline);
+>  }
+>  
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+> diff --git a/arch/s390/kernel/rethook.c b/arch/s390/kernel/rethook.c
+> index af10e6bdd34e..ce651b66eb4a 100644
+> --- a/arch/s390/kernel/rethook.c
+> +++ b/arch/s390/kernel/rethook.c
+> @@ -7,11 +7,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  {
+>  	rh->ret_addr = regs->gprs[14];
+>  	rh->frame = regs->gprs[15];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* Replace the return addr with trampoline addr */
+> -	regs->gprs[14] = (unsigned long)&arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->gprs[14], (unsigned long)&arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  void arch_rethook_fixup_return(struct pt_regs *regs,
+>  			       unsigned long correct_ret_addr)
+> diff --git a/arch/x86/kernel/rethook.c b/arch/x86/kernel/rethook.c
+> index 85e2f2d16a90..15ec718d4bea 100644
+> --- a/arch/x86/kernel/rethook.c
+> +++ b/arch/x86/kernel/rethook.c
+> @@ -120,8 +120,14 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  
+>  	rh->ret_addr = stack[0];
+>  	rh->frame = regs->sp;
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+> +	unsigned long *stack = (unsigned long *)regs->sp;
+>  
+>  	/* Replace the return addr with trampoline addr */
+> -	stack[0] = (unsigned long) arch_rethook_trampoline;
+> +	WRITE_ONCE(stack[0], (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+> diff --git a/include/linux/rethook.h b/include/linux/rethook.h
+> index ba60962805f6..bf2f8e38c4ae 100644
+> --- a/include/linux/rethook.h
+> +++ b/include/linux/rethook.h
+> @@ -68,6 +68,7 @@ unsigned long rethook_find_ret_addr(struct task_struct *tsk, unsigned long frame
+>  
+>  /* Arch dependent code must implement arch_* and trampoline code */
+>  void arch_rethook_prepare(struct rethook_node *node, struct pt_regs *regs, bool mcount);
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount);
+>  void arch_rethook_trampoline(void);
+>  
+>  /**
+> diff --git a/kernel/trace/rethook.c b/kernel/trace/rethook.c
+> index 87a27f3aa4a6..0ccb4b7c76d7 100644
+> --- a/kernel/trace/rethook.c
+> +++ b/kernel/trace/rethook.c
+> @@ -197,6 +197,7 @@ NOKPROBE_SYMBOL(rethook_try_get);
+>  void rethook_hook(struct rethook_node *node, struct pt_regs *regs, bool mcount)
+>  {
+>  	arch_rethook_prepare(node, regs, mcount);
+> +	arch_rethook_set_return(regs, mcount);
+>  	__llist_add(&node->llist, &current->rethooks);
+>  }
+>  NOKPROBE_SYMBOL(rethook_hook);
+> -- 
+> 2.39.3 (Apple Git-146)
+> 
+>
 
-[Severity: Low]
-Should timekeeping_auxclock_deviation be guarded with
-#ifdef CONFIG_POSIX_AUX_CLOCKS?
-
-kernel/time/timekeeping.c defines CREATE_TRACE_POINTS and includes
-trace/events/timekeeping.h unconditionally, while the sole caller in
-tk_aux_update_core_mono_conv() is compiled only when CONFIG_POSIX_AUX_CLOCKS
-is enabled.  With the default CONFIG_POSIX_AUX_CLOCKS=3Dn, this leaves a de=
-ad
-events/timekeeping/timekeeping_auxclock_deviation entry in tracefs, wastes
-around 5 KB of kernel memory, and triggers an unused-tracepoint warning from
-scripts/tracepoint-update under make UT=3D1.
-
-[ ... ]
-
-> +	TP_printk("clock=3D%s deviation=3D%lldns",
-> +		  decode_clockid(__entry->clock), __entry->deviation)
-> +);
-
-[Severity: Medium]
-Does decode_clockid() emit a trailing comma in print_fmt that breaks
-userspace parsers?
-
-In include/trace/misc/timekeeping.h, decode_clockid() leaves a trailing com=
-ma
-before ')' both when CONFIG_POSIX_AUX_CLOCKS is enabled and when it is
-disabled:
-
-include/trace/misc/timekeeping.h:
-	...
-		{ CLOCK_AUX + 7,	"CLOCK_AUX7"		},
-	...
-#define decode_clockid(type)						\
-	__print_symbolic(type,						\
-		...
-		{ CLOCK_TAI,		"CLOCK_TAI"		},	\
-		_aux_clock_clockid_symbols				\
-	)
-
-Because TP_printk() stringifies __print_symbolic() verbatim into the tracefs
-format file, libtraceevent-based tools such as perf and trace-cmd report a
-parse error on the trailing comma.  Omitting the comma after CLOCK_TAI and
-putting leading commas on the _aux_clock_clockid_symbols entries avoids it =
-in
-both configurations.
-
-> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-> index ef73c7cfa6dd5..2bccb7739cb4b 100644
-> --- a/kernel/time/timekeeping.c
-> +++ b/kernel/time/timekeeping.c
-
-[ ... ]
-
-> @@ -327,6 +328,7 @@ static void tk_aux_update_core_mono_conv(struct timek=
-eeper *aux_tk, bool clock_w
->  		 */
->  		deviation =3D ktime_sub(ktime_mono_to_aux(mono_conv, mono_now), aux_no=
-w);
->  		do_update =3D abs(deviation) >=3D TK_AUX_UPDATE_DEVIATION_THRESHOLD_NS;
-> +		trace_timekeeping_auxclock_deviation(tkid_to_clockid(aux_tk->id), devi=
-ation);
->  	}
-> =20
->  	if (!do_update)
-
-[Severity: Medium]
-Can an auxiliary clock frequency adjustment reach this deviation tracepoint
-instead of updating the conversion parameters?
-
-In __do_adjtimex() (from commit "timekeeping: Update the auxiliary to
-monotonic clock conversion parameters on frequency change"),
-tks->mult_was_set_seq is incremented after __timekeeping_advance():
-
-kernel/time/timekeeping.c:__do_adjtimex() {
-	...
-	if (adv_freq) {
-		if (!aux_clock)
-			tick_nohz_claim_do_timer();
-		result->clock_set |=3D __timekeeping_advance(tkd, TK_ADV_FREQ);
-		if (IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS))
-			tks->mult_was_set_seq++;
-	}
-}
-
-When clock_adjtime() changes an auxiliary clock's frequency,
-__timekeeping_advance() -> timekeeping_update_from_shadow() ->
-tk_aux_update_core_mono_conv() sees aux_tk->mult_was_set_seq =3D=3D
-core_tk->mult_was_set_seq, skips updating tk_offsets.conv_aux[], and emits
-trace_timekeeping_auxclock_deviation() against stale parameters.  If the co=
-re
-clock frequency is also adjusted before the next tick, both counters
-increment by one and match again, leaving the conversion parameters stale
-until the deviation hits 25ns or half of TK_AUX_MONO_CONV_MAX_DELTA_NS
-elapses.  Incrementing tks->mult_was_set_seq before __timekeeping_advance()
-would update the parameters immediately.
-
-[Severity: Medium]
-Is tk_offsets.clock_was_set_seq updated without holding tk_core.seq when
-timekeeping_update_from_shadow() runs for an auxiliary clock?
-
-When an auxiliary clock undergoes a TK_CLOCK_WAS_SET update (for example fr=
-om
-aux_clock_set()), timekeeping_update_from_shadow() holds aux_tkd->seq and
-calls tk_aux_update_core_mono_conv(), which closes tk_core.seq before
-returning.  The subsequent tk_offsets.clock_was_set_seq++ then races with
-lockless readers of tk_offsets.clock_seq (which shares a 64-bit union with
-clock_was_set_seq):
-
-CPU0                                CPU1
-timekeeping_update_from_shadow()
-  write_seqcount_begin(&aux_tkd->seq)
-  tk_aux_update_core_mono_conv()
-    write_seqcount_begin(&tk_core.seq)
-    write_seqcount_end(&tk_core.seq)
-                                    ktime_get_update_offsets_now()
-                                      read_seqcount_begin(&tk_core.seq)
-  tk_offsets.clock_was_set_seq++;     if (clock_seq !=3D tk_offsets.clock_s=
-eq)
-    <-- data race on clock_seq
-
-ktime_get_snapshot_id() and get_device_system_crosststamp() also read
-tk_offsets.clock_was_set_seq under tkd->seq rather than tk_core.seq, so they
-do not serialize against updates from another timekeeper either.  This can
-trigger KCSAN data race warnings and torn or inconsistent reads of
-tk_offsets.clock_seq.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
-anosleep-v1-0-0cd360894879@linutronix.de?part=3D23
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
