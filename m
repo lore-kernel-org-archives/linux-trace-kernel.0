@@ -1,69 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659454;
-	b=JV8GEfPSc5wJ0QQOHWgrB+qqEhO3M9ARIAAP5UVlcdb98hV3v/tmiyqFKZ5mxesAlzyL
-	 xA6LIFcxRLAwRgyVBafEvD3OiMTnWXwrB1kHW45tX/itjuPP5GmA1ookLgAYiqWW4VgjD
-	 31ZAcP0POJo2UjRnyxswL+D0+R7d2LRKdQ4w/J2TdKxECuVcs8AIefC3uxYXRWfvVo4W9
-	 3bTfxFmR+af2VtbxZnMRNnkw0V5Rv+X7oGIleAibYO/f+crKa64kVZ4y8azweBlaEVTFc
-	 Kc9/ERS3wVXsUp56pp6pQCUzMn1+ZALXkpNV8AGvejYU8aKQP5wHa/sul7lYFwFtTdQ==
+	t=1796659507;
+	b=nBmIv0KlU6bCX7Wl4vbyQ7rhr5eFC3EzuH9jViO/hD0SISJafXJB0olaUSsmQWX7PJrD
+	 CIJZaz8bOd7IEinQw1YTWeoJFVjZVa3ATLecBHiwg56xvzcxSgMirSqVVQsIqzYy838gB
+	 O53jiHIjdHGBtukW+iepxqRnC5PP5U9QI+FnIP9ScOWHTQHC/mc2wOomg130Qh/gGZ+Wl
+	 cvLFrInPI6fwzl4jYaQWdHPvUbLDB1MYpgQ90CGUuAbSNGsQ9EAIPiMr5pA8dcN6TsRfM
+	 TM+cSA9bAd3LmO5XS+mK5pARdQRNaRpRKFbcyr9HdiSqRJc1N+QeBGAoIVQ3kNezelA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659454;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=XzmsfSU7Fx1LRnqu5xAn/zQm9u55eOvUqAjBeVGSR3Y=;
-	b=XNj1Hr0rwSNWwEEb7a2SsAGi9MGjrdTlh/axefvIKkLSuPSVSLosfApG5q4qVIjxd5Zy
-	 YgVrmzw+HekixELjAAurK0Knu1YWcqQqj5FBkxQ+qjpXEOa6nMD4n61+SHDtUuglveDGW
-	 nil7vC82wZAMxE6ffytUKshxV619nJ1I8YCIX6SGBQu0+RNCZug4F3vSeTxZ76ux4nGN4
-	 DQWLbg1Ba2SM01ygG6ZtCx1cqgjX5HqF7z5naVVyY3kqjj1K2UWb41B+LazjKWzPdDTOy
-	 8TnD8Zo/mE1L1Mh0Q932nbBKgdfHMn+nOgehfhEb6l25CHdJWwJLgHsmp2YsujkGlKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659507;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=5xU9kN9dDTuo/VHavAYe1XP7aD/T+fa90wPEcfh357Y=;
+	b=WjpL3UjzSHUQRO57qETf6G6J8IOhHAquxiKEeR1EefxFeymB61qqH2FSrHO8gapLYRnq
+	 fUzsw3XjKiXGBV79TFeWq285nyZ1/l7uupBiYjlRl6RuXUgV1G/AEKMZhxmi8OPNIs7Nz
+	 k+WRRJUKe8a1yASa1KBHrnmQI8n/6+0ORSURPDKlujF0OQX3vhufxTzufLbAEPPaKxGPG
+	 9USeD3EapDTQZF6qf0GVwbVQ5mI5262kNSkJMzePOwDgRsmHeb4NzG/faXsGxQId1qNA5
+	 j5lcPHSxEnuICVqnoohW7nkIKwXPaVWUjISCdXfHmlypfLhRizOeL34gyGOKk9XSzsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="6lFgPu/I";
-	arc=none smtp.remote-ip=216.40.44.12
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=p7YtKjrj;
+	arc=none smtp.remote-ip=212.77.101.10
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33376606A332;
-	Mon,  7 Dec 2026 16:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33376606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3E5606A321
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3E5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6lFgPu/I
-Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E03BCA09FF;
-	Mon,  7 Dec 2026 16:04:07 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id 66A3B20010;
-	Mon,  7 Dec 2026 16:04:02 +0000 (UTC)
-Date: Mon, 7 Dec 2026 11:04:00 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Nam Cao <namcao@linutronix.de>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
- linux-perf-users@vger.kernel.org, David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>, Justinien Bouron
- <jbouron@amazon.com>
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-Message-ID: <20261207110400.1032794d@gandalf.local.home>
-In-Reply-To: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-References: <cover.1796634200.git.namcao@linutronix.de>
-	<456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=p7YtKjrj
+Received: (wp-smtpd smtp.wp.pl 48803 invoked from network); 7 Dec 2026 17:05:02 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796659502; bh=5xU9kN9dDTuo/VHavAYe1XP7aD/T+fa90wPEcfh357Y=;
+          h=From:To:Cc:Subject;
+          b=p7YtKjrjVZjX4wSVNEFqu4GJRCTZiiWzimx4UPMKfsb0tn0L4G6+FR/dWI/n/ugsk
+           QVsKpskGtIV+ayCNVpSku41ARL6HQtsz02F/YOqJHgZWSq72RlkTxlhd51dXPDqdb7
+           mCe12E/lSiUrSiIxvwy/klViH9JUzxZ+10yBDPlcO6ShNYnnNppfkm6uExA6KsgvP7
+           D7gOeISqlfLXnHrgoFZV87JNVd+7eWxa6GkKLenvri7RUmGhkFN01+aUWE70HxZ2UZ
+           4B8Sz0F2FOlqrVlIXpYyMrcIJfoFeR+SNXfOIK+6JCPaKpxSMDGlMC7UHe7Kw2q0e/
+           id2x7dFNOZBBQ==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <deduce@gmail.com>; 7 Dec 2026 17:05:02 +0100
+Date: Mon, 7 Dec 2026 17:05:01 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: deduce@gmail.com, Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axbZLf14HnDcko0K@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+ <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -73,35 +78,327 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 66A3B20010
-X-Stat-Signature: iyq1mcy6dba8uk7ocmggkodjrrertg6n
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+WM37eWAl9EzaHaVp9VDxvgLSn6/L1maM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=XzmsfSU7Fx1LRnqu5xAn/zQm9u55eOvUqAjBeVGSR3Y=; b=6lFgPu/I3K7RKlMN5GmkeWIruov10GS7rBVah6ghHfl8IwZHD9kskE1UC+IDrgsWltvdDmUmwU9gQcd+QTBrH33bNI+1suWoOGeD0SgYBtVQmXsA2qJzuS4naWStLaW0F2HWzEeOzUOFrUM+BynYRMhqyTBGgAgTjyLWDdO5UE0=
-X-HE-Tag: 1796659442-374561
-X-HE-Meta: U2FsdGVkX19H9w1NfKYGk48S6J4wko5y+RgfJI/FqnokoMwZ3IYMPnj4PMTeXa70hrHoF6jfeddlMnWrsclcqXDoOgOu7cBKxxnco6EwbP2rY0b2XR+CjNxjFNXt6O11VvPpkiB8V1caUs7MHLkrIfIhObyLmXSvzE/7h7D36IjBuJYGW3TH8MlLU6x4TW61mYgk+O1daO8Bs6KF5QCir4DumQVudW48fgMIASzsEO3dBIqg+jFf4bVfMjqQedS3ATdPasSHCB2QqaQ8Vx/crDIBv473/e3XbGkSsFXOhAvFPhHflXr6EjBeVMncBm8t3RfSADxPgWWdC12Visv74SBdhtmPVcKx3huDh3za/t6iSQgI1lvQ8kqCH4Yh3HGTGKeZlAeSKGs=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+X-WP-MailID: 3dec8693e4eb4b98a0a77b8405428582
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [wTNE]                               
 
-On Mon,  7 Dec 2026 11:01:00 +0100
-Nam Cao <namcao@linutronix.de> wrote:
+Hi,
 
-> The page fault trace points are only implemented for x86 and riscv.
-> However, there is some interest in adding this for arm64 as well.
+On Sun, Dec 06, 2026 at 10:19:15PM -0600, Lawrence Lin via B4 Relay wrote:
+> From: Lawrence Lin <deduce@gmail.com>
 > 
-> Instead of repeating the same code for each architectures, move these trace
-> points into mm_account_fault() and make them available for all
-> architectures.
+> Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
+> adding weak function"), ftrace_module_enable() checked every ftrace record
+> of a module being loaded with test_for_valid_rec(), scanning the whole
+> module symbol table per record under ftrace_lock. Commit 976c208caaf2
+> ("ftrace: Speed up module enable by binary searching module symbols") made
+> that check binary search a sorted copy of the module's symbol addresses
+> instead.
 > 
-> Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
-> Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.com/
-> Signed-off-by: Nam Cao <namcao@linutronix.de>
+> Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
+> mcount_loc table") fixed vmlinux at build time, noting that the real
+> solution is to not add a weak function into the ftrace table in the first
+> place. Modules are not covered by it, and still keep such records: a weak
+> function in virt/kvm that arch/x86 overrides inside the same kvm.ko keeps
+> its mcount location, has no symbol, and stays in the table disabled as an
+> __ftrace_invalid_address___ entry. In an x86_64 distribution build of
+> v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has any.
+>
+> Do the same for modules when they are loaded. In ftrace_process_locs(),
+> after the locations are sorted, find for each symbol of the module, by
+> binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
+> and zero the locations no symbol marked. ftrace_process_locs() already
+> skips zeroed locations, so no record is created for them, and
+> ftrace_module_enable() no longer has to check records or build a sorted
+> symbol array; drop ftrace_mod_syms and the enable-time check. This costs
+> one bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
+> time once at load.
+
+Are there good reasons to have this code at all? Wouldn't it be simpler to
+mark weak functions in modules as notrace, as proposed here
+https://lore.kernel.org/linux-trace-kernel/awFSpF86nx3t1g07@wp.pl/
+?
+
+The one reason I can see is that those function will be traceable if not
+overridden by strong symbol. But is is this really worth the additional 
+complexity and module load overhead just for 18 kvm symbols and maybe 10 
+more from other modules ?
+
+Regards
+Stanislaw
+
+> On a Ryzen 3 3200U (x86_64, v7.2.5, amdgpu loaded from the initramfs,
+> three boots each), amdgpu finishes initializing 6.19 s into boot on the
+> unpatched kernel and 2.00 s with this change, and the kernel part of boot
+> reported by systemd-analyze drops from 6.65 s to 2.46 s. Loading radeon
+> and nouveau, which have no hardware on that machine, goes from 137 ms to
+> 64 ms and from 457 ms to 118 ms. available_filter_functions loses the 18
+> __ftrace_invalid_address___ entries of kvm; its module entries are
+> otherwise unchanged.
+> 
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Lawrence Lin <deduce@gmail.com>
 > ---
-
-BTW, there's been sever requests to me about timing the costs of page
-faults. I currently do it with hacks with kprobes and function tracing but
-it would be really useful if we could have a page fault entry and exit
-tracepoint for timing purposes.
-
--- Steve
+>  kernel/trace/ftrace.c | 204 +++++++++++++++++---------------------------------
+>  1 file changed, 70 insertions(+), 134 deletions(-)
+> 
+> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+> index 958dd7c9bc8c..bd0a4d582734 100644
+> --- a/kernel/trace/ftrace.c
+> +++ b/kernel/trace/ftrace.c
+> @@ -26,7 +26,6 @@
+>  #include <linux/uaccess.h>
+>  #include <linux/bsearch.h>
+>  #include <linux/module.h>
+> -#include <linux/module_symbol.h>
+>  #include <linux/ftrace.h>
+>  #include <linux/sysctl.h>
+>  #include <linux/slab.h>
+> @@ -4451,11 +4450,6 @@ static int print_rec(struct seq_file *m, unsigned long ip)
+>  	return ret == NULL ? -1 : 0;
+>  }
+>  #else
+> -static inline int test_for_valid_rec(struct dyn_ftrace *rec)
+> -{
+> -	return 1;
+> -}
+> -
+>  static inline int print_rec(struct seq_file *m, unsigned long ip)
+>  {
+>  	seq_printf(m, "%ps", (void *)ip);
+> @@ -7618,6 +7612,73 @@ static void test_is_sorted(unsigned long *start, unsigned long count)
+>  }
+>  #endif
+>  
+> +#ifdef FTRACE_MCOUNT_MAX_OFFSET
+> +struct ftrace_mod_locs {
+> +	unsigned long *start;
+> +	unsigned long count;
+> +	unsigned long *valid;
+> +};
+> +
+> +/* Mark the locations that lie at most FTRACE_MCOUNT_MAX_OFFSET after @addr. */
+> +static void ftrace_mark_valid_locs(void *data, unsigned long addr)
+> +{
+> +	struct ftrace_mod_locs *locs = data;
+> +	unsigned long lo = 0, hi = locs->count, mid, ip;
+> +
+> +	/*
+> +	 * ftrace_call_adjust() moves a location forward by at most
+> +	 * FTRACE_MCOUNT_MAX_OFFSET, so start looking that far before @addr.
+> +	 */
+> +	while (lo < hi) {
+> +		mid = lo + (hi - lo) / 2;
+> +		if (locs->start[mid] + FTRACE_MCOUNT_MAX_OFFSET < addr)
+> +			lo = mid + 1;
+> +		else
+> +			hi = mid;
+> +	}
+> +
+> +	for (; lo < locs->count; lo++) {
+> +		if (locs->start[lo] > addr + FTRACE_MCOUNT_MAX_OFFSET)
+> +			break;
+> +		ip = ftrace_call_adjust(locs->start[lo]);
+> +		if (ip >= addr && ip - addr <= FTRACE_MCOUNT_MAX_OFFSET)
+> +			__set_bit(lo, locs->valid);
+> +	}
+> +}
+> +
+> +/*
+> + * A weak function overridden within its module keeps its mcount location but
+> + * has no symbol. Zero such locations before they become records, as sorttable
+> + * does for vmlinux: keep only those with a symbol at most
+> + * FTRACE_MCOUNT_MAX_OFFSET before them.
+> + */
+> +static int ftrace_zero_weak_locs(struct module *mod, unsigned long *start,
+> +				 unsigned long count)
+> +{
+> +	struct ftrace_mod_locs locs = { .start = start, .count = count };
+> +	unsigned long i;
+> +
+> +	locs.valid = bitmap_zalloc(count, GFP_KERNEL);
+> +	if (!locs.valid)
+> +		return -ENOMEM;
+> +
+> +	module_kallsyms_on_each_addr(mod, ftrace_mark_valid_locs, &locs);
+> +
+> +	for_each_clear_bit(i, locs.valid, count)
+> +		start[i] = 0;
+> +
+> +	bitmap_free(locs.valid);
+> +	return 0;
+> +}
+> +#else
+> +static inline int ftrace_zero_weak_locs(struct module *mod,
+> +					unsigned long *start,
+> +					unsigned long count)
+> +{
+> +	return 0;
+> +}
+> +#endif
+> +
+>  static int ftrace_process_locs(struct module *mod,
+>  			       unsigned long *start,
+>  			       unsigned long *end)
+> @@ -7651,6 +7712,9 @@ static int ftrace_process_locs(struct module *mod,
+>  		test_is_sorted(start, count);
+>  	}
+>  
+> +	if (mod && ftrace_zero_weak_locs(mod, start, count))
+> +		return -ENOMEM;
+> +
+>  	start_pg = ftrace_allocate_pages(count, &pages);
+>  	if (!start_pg)
+>  		return -ENOMEM;
+> @@ -8036,129 +8100,8 @@ void ftrace_release_mod(struct module *mod)
+>  	}
+>  }
+>  
+> -#ifdef FTRACE_MCOUNT_MAX_OFFSET
+> -/*
+> - * ftrace_module_enable() validates every record with test_for_valid_rec(),
+> - * which walks the whole symbol table of a module for each address in it, so a
+> - * large module loads in quadratic time.  Search a sorted copy of the symbol
+> - * addresses instead, the way get_symbol_pos() searches the kallsyms table.
+> - * The array is an accelerator only; records it cannot resolve are tested the
+> - * old way, so the verdict does not change.
+> - */
+> -struct ftrace_mod_syms {
+> -	unsigned int	nr;
+> -	unsigned long	addr[];	/* sorted, @nr entries */
+> -};
+> -
+> -static int ftrace_mod_syms_cmp(const void *a, const void *b)
+> -{
+> -	unsigned long va = *(const unsigned long *)a;
+> -	unsigned long vb = *(const unsigned long *)b;
+> -
+> -	return (va > vb) - (va < vb);
+> -}
+> -
+> -static struct ftrace_mod_syms *ftrace_mod_syms_alloc(struct module *mod)
+> -{
+> -	struct mod_kallsyms *kallsyms;
+> -	struct ftrace_mod_syms *syms;
+> -	unsigned int i, nr = 0;
+> -
+> -	/*
+> -	 * mod->kallsyms stays valid until do_init_module() replaces it later
+> -	 * in this thread, so no RCU read-side section is needed.
+> -	 */
+> -	kallsyms = rcu_dereference_raw(mod->kallsyms);
+> -
+> -	if (!kallsyms || kallsyms->num_symtab < 2)
+> -		return NULL;
+> -
+> -	syms = kvmalloc(struct_size(syms, addr, kallsyms->num_symtab),
+> -			GFP_KERNEL);
+> -	if (!syms)
+> -		return NULL;
+> -
+> -	/* The symbols find_kallsyms_symbol() would consider. */
+> -	for (i = 1; i < kallsyms->num_symtab; i++) {
+> -		const Elf_Sym *sym = &kallsyms->symtab[i];
+> -		const char *name = kallsyms->strtab + sym->st_name;
+> -
+> -		if (sym->st_shndx == SHN_UNDEF || !*name ||
+> -		    is_ignored_kernel_symbol(name))
+> -			continue;
+> -
+> -		syms->addr[nr++] = kallsyms_symbol_value(sym);
+> -	}
+> -	syms->nr = nr;
+> -
+> -	if (nr > 1)
+> -		sort(syms->addr, nr, sizeof(syms->addr[0]), ftrace_mod_syms_cmp,
+> -		     NULL);
+> -
+> -	return syms;
+> -}
+> -
+> -/* The verdict test_for_valid_rec() would give, without walking the table. */
+> -static bool ftrace_mod_rec_is_valid(struct module *mod,
+> -				    const struct ftrace_mod_syms *syms,
+> -				    struct dyn_ftrace *rec)
+> -{
+> -	unsigned long base, best;
+> -	unsigned int lo, hi;
+> -
+> -	if (!syms)
+> -		return test_for_valid_rec(rec) != 0;
+> -
+> -	/* A record is in executable memory; anything else kallsyms answers. */
+> -	if (within_module_mem_type(rec->ip, mod, MOD_TEXT))
+> -		base = (unsigned long)mod->mem[MOD_TEXT].base;
+> -	else if (within_module_mem_type(rec->ip, mod, MOD_INIT_TEXT))
+> -		base = (unsigned long)mod->mem[MOD_INIT_TEXT].base;
+> -	else
+> -		return test_for_valid_rec(rec) != 0;
+> -
+> -	/* The closest address at or below @rec->ip, if there is one. */
+> -	best = 0;
+> -	for (lo = 0, hi = syms->nr; lo < hi; ) {
+> -		unsigned int mid = lo + (hi - lo) / 2;
+> -
+> -		if (syms->addr[mid] <= rec->ip)
+> -			lo = mid + 1;
+> -		else
+> -			hi = mid;
+> -	}
+> -	if (lo)
+> -		best = syms->addr[lo - 1];
+> -
+> -	/*
+> -	 * No symbol, or only ones below @base: let kallsyms_lookup() answer,
+> -	 * as it also looks in the BPF and ftrace trampoline tables.
+> -	 */
+> -	if (best < base)
+> -		return test_for_valid_rec(rec) != 0;
+> -
+> -	return rec->ip - best <= FTRACE_MCOUNT_MAX_OFFSET;
+> -}
+> -#else
+> -struct ftrace_mod_syms;
+> -
+> -static inline struct ftrace_mod_syms *ftrace_mod_syms_alloc(struct module *mod)
+> -{
+> -	return NULL;
+> -}
+> -
+> -static inline bool ftrace_mod_rec_is_valid(struct module *mod,
+> -					   const struct ftrace_mod_syms *syms,
+> -					   struct dyn_ftrace *rec)
+> -{
+> -	return test_for_valid_rec(rec) != 0;
+> -}
+> -#endif /* FTRACE_MCOUNT_MAX_OFFSET */
+> -
+>  void ftrace_module_enable(struct module *mod)
+>  {
+> -	struct ftrace_mod_syms *syms __free(kvfree) =
+> -		ftrace_disabled ? NULL : ftrace_mod_syms_alloc(mod);
+>  	struct dyn_ftrace *rec;
+>  	struct ftrace_page *pg;
+>  
+> @@ -8196,13 +8139,6 @@ void ftrace_module_enable(struct module *mod)
+>  
+>  		cond_resched();
+>  
+> -		/* Weak functions should still be ignored */
+> -		if (!ftrace_mod_rec_is_valid(mod, syms, rec)) {
+> -			/* Clear all other flags. Should not be enabled anyway */
+> -			rec->flags = FTRACE_FL_DISABLED;
+> -			continue;
+> -		}
+> -
+>  		cnt = 0;
+>  
+>  		/*
+> 
+> -- 
+> 2.56.0
+> 
+> 
