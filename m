@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607629;
-	b=DKji6JtjM6TqJbIDSPC8cWTmSEYQHyRb2tto5yCpWMrqqLaVIWaNUbKOq19QhCBfX5Em
-	 ZCTr/VUrREjls366OuhD3+qg70x6uI5Q+8DXd15v4IyrK8VSUEJ93kVnStUg0o6Vt1pWJ
-	 Gw6EbbMEUGjjKHKiPQWPvg8q5widOBIqq0tT5JdtRPOqxHGVPlMFf91pbLeNVaOV4ngti
-	 431+V1Vak3jDEnWnKxwMMUFcor7jE8A/vCiGUnRFi6sqa8OBkwM/tGpjWMoX36SJbFR8X
-	 BuljvogBfEbNB9UzuXvCVss3XuIIt/7/GzmkP0EUfR03lZIIyExHuw7vgSrkd4KWBzA==
+	t=1796607631;
+	b=G6WSvdfR+VAet/pjOweIZ893nUDxkHVPvaFe2BFFY46tzpNvWbLuyVq/gamTmsvWl1Dg
+	 2w/+i546XIuqoNj5qlaGSoAL8oxOFKCwfzXh//ZDNnljPPT4+WFP96ed/d7OMqfSrCX+k
+	 f/SqJFvFVBTY1LNrazvHnFtpWluvHinX/On344sUDJYo2q26UViLp5UcghUmLku/wPPxP
+	 ac8RXolK2AiK6lgnR3PYGa6r2R1MfS6AgN/4ugZVjmYSjIrJ1UKBtOtu0zzkJDaFFEo6P
+	 +2XdnBJ2RjgMNyKFJhL/GQIuIzX+kFNvSCTu1IBueTvZpDQeLYvrXK0qEZaEZ0YT6kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607631;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZhG1yM98JRNYcb7Tq/c9wzR1LRGR5yo3UKoaMCbUXAY=;
-	b=PIG/7qIq7Zdy8oLOFFecpvezLRkxtmQP0jglDGNcsZVd9SisPNMsd++rC/J7ej0Ry2JZ
-	 HTlV6k+vWLyL7pZp3i2wtcN10DPbbkFbt5JEetV6DiYVeqM7+rt/giaySDqgWuUCW/u1F
-	 /h6+WSWqNoszkIXXE7f02cIWxK/rgILjuGXNmh0GnGJtciuQxDiZnl2iNUxpLq2EftSaa
-	 NCnhWmWU6maQyxan7SQb7YH7uDezf4Q337xOZfi3b363ngId24tPOHalixPEeXPpe4RpU
-	 Ka2Fn41PnTuVRVsmfZhr4BjPLIgeUoHnAr+BcoQA+0tnnH3lEgRDpf+8/IgaKiUDjDg==
+	bh=kzPuEmNFgYAtdUgaey9L7CsbUYUbrmiYF1q7oRs9W0g=;
+	b=308Qmt5hMRtbOARgVLWWu67WWPGQBvUFpAvnXe4Kp9PM8zt6LtWYOCE3OrOQd0d3bgPL
+	 sfbLJKq0jAEzVA/uQwaQQbOmMr6VcJtGceYKALiLe4AcFXYGyo1taf9ODms8tY1sP8SFV
+	 ZoOrrjcefd7MSyVS2xQmUM0Z+f+Q4KL99EAJUWSCp1H74wM3HCTSz5jVW91y5Y58pi0dK
+	 xXXzOx/pBcT/PySgSnx0ZHQhDCH1uts8TAmCl5aLn0U9K4ddMC/Y23TX/Srmt60RXqNYi
+	 uDSxhVyBLqMwa2sR6hD/OGWrh37wcSxklwETXLOpSz35L4OmmAXFQL4IuUo97h7woHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEHcjpQD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0cdpUKs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CAA606A326
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125C9606A321
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEHcjpQD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA901F0093B;
-	Mon,  7 Dec 2026 01:40:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0cdpUKs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5CC1F00936;
+	Mon,  7 Dec 2026 01:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796607629;
-	bh=ZhG1yM98JRNYcb7Tq/c9wzR1LRGR5yo3UKoaMCbUXAY=;
+	s=k20260515; t=1796607630;
+	bh=kzPuEmNFgYAtdUgaey9L7CsbUYUbrmiYF1q7oRs9W0g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fEHcjpQDhUgn5ILrrzGTF7mDO8n8fDg6/vr+JmoPN2V974e5iYcOXhkakaxV5zsSx
-	 TMb9C/yMBY1q4tJoTJhIy0XMAu6iZ2HBXxhIsKWHlOkspLaYpYpNvbzuW6agoKsQcv
-	 NelgVMvRPE2UqYhnjimRgxHkANfJ7zL+wCWQoczo3T/mbyeaO+tcIGy305wX1eAv3L
-	 4s8X/DdiLo25cLjlEMKtN9eZm5M0+RVvI+cGSgN6+aEL4cXb4KtuslUFmKERUtTlrz
-	 /A5dITReYf7C9tD6FnUYpHCjYwTHL0U+iqzUNeI/EslWiYYDPdUZtX8iQ2NVrLcHAM
-	 vcXL2dScG1AKw==
-Message-ID: <sashiko-outbox-253093@kernel.org>
+	b=C0cdpUKskasxYdgxlN+UtxLsknSGsySGO+QWZP5hfUp4Vqv8+41lga4f4hz+zUwye
+	 prz1X8xgObwPmfTklQRWzV0GKqP+kca6ejSq9wKejGnhmUAC9cTC49A8V2A+ME/WDt
+	 HfR+TJPDx7GKfHqMIHrlq9kd0oDvB4x1l+h+8t3sU/1/4owUI+68N8C9QCaqW+YZVB
+	 rchX74pHkHQC+fVu+pfmhDue6zJfznnrIF5l8ipg55QGJTKYCIfc6RGIQDpFFqjFQ5
+	 M8eZFz1rrDxcmuySD2QeCn1DBELLh1lZyF5FRam7DjXqyypM99Z7FGpOs+7oVjU2st
+	 9k52NGS45/IGw==
+Message-ID: <sashiko-outbox-253094@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 3/7] treewide: Prepare for expanding comm length
+Subject: Re: [PATCH v9 4/7] lib/string_kunit: Add test for copy_task_comm()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
@@ -51,12 +51,12 @@ To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
  Mladek" <pmladek@suse.com>
 Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
+In-Reply-To: <20261205-tonyk-long_name-v9-4-98244983d8b3@igalia.com>
 References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
- <20261205-tonyk-long_name-v9-3-98244983d8b3@igalia.com>
+ <20261205-tonyk-long_name-v9-4-98244983d8b3@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 01:40:28 +0000
+Date: Mon, 07 Dec 2026 01:40:29 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -66,162 +66,103 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] stm: strscpy_pad() in stm_char_write() omits current->comm and
-  breaks build
-- [Medium] drm/i915: intel_display_driver_check_access() misses
-  allowed_task comm cap
-- [Low] drbd: drbd_thread_setup() caps current->comm to TASK_COMM_LEN
-- [Low] treewide: commit message has \n typo and inaccurately describes
-  changes
-- [Low] blktrace: redundant strscpy_pad() under raw spinlock in
-  trace_note_tsk()
+- [Medium] lib/string_kunit: pre-zeroed bigger_buf makes
+  string_copy_task_comm() vacuous
+- [Low] lib/string_kunit: string_copy_task_comm() breaks string_test_*
+  convention
 --
 
-commit 78cf69b4efad616f2cbe2d0c0640f37b21fd0a13
+commit eb77bd007ac0ce885744628ed7b0a7dbd7e2f50c
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-> treewide: Prepare for expanding comm length
->
-> A lot of code make assumes correctly that current->comm has a length of
-> TASK_COMM_LEN. Before expanding struct task_struct::comm, prepare the code
-> to work with only the TASK_COMM_LEN subset of it.
->
-> Use the optional size argument for snprintf to make sure the copy will
-> match the destination size. For strncmps, set the compare to one less byt=
-e,
-> so the compare can work if one string is capped by TASK_COMM_LEN and have
-> a \n as the final byte, while the other string has a character on this
-> position.
->
-> Signed-off-by: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
+lib/string_kunit: Add test for copy_task_comm()
 
-[Severity: Low]
-Is this commit message accurate?  A TASK_COMM_LEN-capped string ends with a
-NUL byte (\0), not \n.  Also, snprintf() does not have an optional size
-argument; the i915 and nouveau hunks add a %.*s precision specifier to the
-format string instead.
+This commit adds a KUnit test for copy_task_comm() in string_kunit.c,
+covering equal, smaller, and larger destination buffers.
 
-The changelog also omits the changes in kernel/trace/blktrace.c,
-kernel/trace/trace_events_filter.c, and drivers/hwtracing/stm/core.c.
-
-> diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_mai=
-n.c
-> index 890d1c898f239..c2f4929a10282 100644
-> --- a/drivers/block/drbd/drbd_main.c
-> +++ b/drivers/block/drbd/drbd_main.c
-> @@ -304,7 +304,7 @@ static int drbd_thread_setup(void *arg)
->  	unsigned long flags;
->  	int retval;
+> diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
+> index 0819ace5b0275..30867eef1dc2a 100644
+> --- a/lib/tests/string_kunit.c
+> +++ b/lib/tests/string_kunit.c
+> @@ -881,6 +881,43 @@ static void string_bench_strrchr(struct kunit *test)
+>  	STRING_BENCH_BUF(test, buf, len, strrchr, buf, '\0');
+>  }
 > =20
-> -	snprintf(current->comm, sizeof(current->comm), "drbd_%c_%s",
-> +	snprintf(current->comm, TASK_COMM_LEN, "drbd_%c_%s",
->  		 thi->name[0],
->  		 resource->name);
-
-[Severity: Low]
-Should this keep sizeof(current->comm) instead of shrinking the bound to
-TASK_COMM_LEN?
-
-drbd_thread_start() creates the thread with kthread_create() using the same
-format string, so copy_process() populates current->comm up to
-sizeof(current->comm).  Once task_struct::comm is expanded, writing only
-TASK_COMM_LEN bytes here truncates names for longer resource->name values a=
-nd
-leaves stale non-zero bytes past index 15, breaking the zero-padding invari=
-ant
-of task_struct::comm.  Keeping sizeof(current->comm) or using set_task_comm=
-()
-avoids both.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_driver.c b/driver=
-s/gpu/drm/i915/display/intel_display_driver.c
-> index 204810a11e463..782d1590e7c67 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_driver.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display_driver.c
-> @@ -443,8 +443,8 @@ bool intel_display_driver_check_access(struct intel_d=
-isplay *display)
->  	    display->access.allowed_task =3D=3D current)
->  		return true;
-> =20
-> -	snprintf(current_task, sizeof(current_task), "%s[%d]",
-> -		 current->comm, task_pid_vnr(current));
-> +	snprintf(current_task, sizeof(current_task), "%.*s[%d]",
-> +		 TASK_COMM_LEN - 1, current->comm, task_pid_vnr(current));
-> =20
->  	if (display->access.allowed_task)
->  		snprintf(allowed_task, sizeof(allowed_task), "%s[%d]",
+> +#define TASK_NAME "task_name"
+> +#define TASK_NAME_LEN 9
+> +#define TASK_MAX_LEN TASK_COMM_LEN
+> +#define SMALLER_LEN (TASK_NAME_LEN - 3)
+> +#define BIGGER_LEN (TASK_MAX_LEN + 3)
+> +
+> +static void string_copy_task_comm(struct kunit *test)
+> +{
+> +	char str[TASK_MAX_LEN] =3D TASK_NAME, copy[TASK_MAX_LEN],
+> +	     smaller_buf[SMALLER_LEN], bigger_buf[BIGGER_LEN] =3D {0};
+> +	static struct task_struct task, *tsk =3D &task;
+> +	int len1, len2, i;
+> +
+> +	/* set and get task name */
+> +	strscpy_pad(tsk->comm, str);
+> +	copy_task_comm(copy, tsk, TASK_COMM_LEN);
+> +
+> +	len1 =3D strlen(str);
+> +	len2 =3D strlen(copy);
+> +
+> +	KUNIT_ASSERT_EQ(test, len1, len2);
+> +	KUNIT_ASSERT_EQ(test, len2, TASK_NAME_LEN);
+> +	KUNIT_ASSERT_EQ(test, copy[len2], '\0');
+> +	KUNIT_ASSERT_TRUE(test, !strcmp(str, copy));
+> +
+> +	/* copy to a smaller dst buffer */
+> +	copy_task_comm(smaller_buf, tsk, sizeof(smaller_buf));
+> +	KUNIT_ASSERT_TRUE(test, !strncmp(str, smaller_buf, SMALLER_LEN - 1));
+> +	KUNIT_ASSERT_EQ(test, smaller_buf[SMALLER_LEN - 1], '\0');
+> +
+> +	/* copy to a bigger dst buffer */
+> +	copy_task_comm(bigger_buf, tsk, sizeof(bigger_buf));
+> +	KUNIT_ASSERT_TRUE(test, !strncmp(str, bigger_buf, TASK_NAME_LEN));
+> +	for (i =3D TASK_NAME_LEN; i < BIGGER_LEN; i++)
+> +		KUNIT_ASSERT_EQ(test, bigger_buf[i], '\0');
+> +}
 
 [Severity: Medium]
-Should the sibling snprintf() for allowed_task also cap
-display->access.allowed_task->comm with %.*s and TASK_COMM_LEN - 1?
+Does pre-zeroing bigger_buf make the larger-buffer test pass vacuously?
 
-allowed_task has the same TASK_COMM_LEN + 16 size as current_task, and
-display->access.allowed_task is a struct task_struct whose comm will expand
-too.  Since drivers/gpu/drm/i915/Makefile enables -Wformat-truncation
-unconditionally (and -Werror under CONFIG_DRM_I915_WERROR), leaving this
-call unbounded will trigger a build warning or error once task_struct::comm
-is expanded and truncate the [pid] suffix in the debug message.
+copy_task_comm() clamps the copy to min(len, TASK_COMM_LEN) and leaves
+bytes past TASK_COMM_LEN untouched.  Because bigger_buf and the static
+task_struct are zero-initialized, asserting bigger_buf[i] =3D=3D '\0' up to
+BIGGER_LEN passes even if the copy skips trailing zeroes or overreads.
 
-[ ... ]
+Pre-filling copy, smaller_buf, and bigger_buf with a non-zero poison byte
+(as string_test_strtomem() does) would catch missing termination under
+CONFIG_INIT_STACK_ALL_ZERO=3Dy and verify that bigger_buf is zeroed only up
+to TASK_COMM_LEN while trailing bytes keep the poison value.
 
-> diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
-> index c7715439964e8..387f7596c0a9f 100644
-> --- a/drivers/hwtracing/stm/core.c
-> +++ b/drivers/hwtracing/stm/core.c
-> @@ -634,7 +634,7 @@ static ssize_t stm_char_write(struct file *file, cons=
-t char __user *buf,
->  		char comm[sizeof(current->comm)];
->  		char *ids[] =3D { comm, "default", NULL };
-> =20
-> -		strscpy_pad(comm, current->comm);
-> +		strscpy_pad(comm, TASK_COMM_LEN);
-
-[Severity: High]
-Does this drop current->comm and break the build when CONFIG_STM is enabled?
-
-The two-argument strscpy_pad(dst, src) treats its second argument as the
-const char * source string and enforces __must_be_cstr(src), so passing
-TASK_COMM_LEN fails to compile.  If the policy lookup is meant to use only
-the TASK_COMM_LEN prefix, declaring char comm[TASK_COMM_LEN] and keeping
-strscpy_pad(comm, current->comm) also avoids leaving uninitialized tail byt=
-es
-in comm once task_struct::comm is expanded.
+Also, checking copy[len2] =3D=3D '\0' right after len2 =3D strlen(copy) is
+tautological, and the boundary cases len =3D=3D 0, len =3D=3D 1, and a full
+TASK_COMM_LEN comm without an early '\0' are not covered.
 
 [ ... ]
 
-> diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
-> index 8cd2520b4c99e..edc1377c3e3cb 100644
-> --- a/kernel/trace/blktrace.c
-> +++ b/kernel/trace/blktrace.c
-> @@ -214,12 +214,14 @@ static void trace_note_tsk(struct task_struct *tsk)
->  {
->  	unsigned long flags;
->  	struct blk_trace *bt;
-> +	char comm[TASK_COMM_LEN];
-> =20
->  	tsk->btrace_seq =3D blktrace_seq;
->  	raw_spin_lock_irqsave(&running_trace_lock, flags);
->  	list_for_each_entry(bt, &running_trace_list, running_list) {
-> -		trace_note(bt, tsk->pid, BLK_TN_PROCESS, tsk->comm,
-> -			   sizeof(tsk->comm), 0);
-> +		strscpy_pad(comm, tsk->comm);
-> +		trace_note(bt, tsk->pid, BLK_TN_PROCESS, comm,
-> +			   sizeof(comm), 0);
->  	}
->  	raw_spin_unlock_irqrestore(&running_trace_lock, flags);
->  }
+> @@ -910,6 +947,7 @@ static struct kunit_case string_test_cases[] =3D {
+>  	KUNIT_CASE(string_bench_strnlen),
+>  	KUNIT_CASE(string_bench_strchr),
+>  	KUNIT_CASE(string_bench_strrchr),
+> +	KUNIT_CASE(string_copy_task_comm),
+>  	{}
+>  };
 
 [Severity: Low]
-Can strscpy_pad(comm, tsk->comm) be hoisted out of the loop and before
-raw_spin_lock_irqsave()?  tsk->comm does not depend on bt or
-running_trace_lock, so copying it once beforehand avoids repeating the copy
-inside the IRQ-disabled global raw spinlock when multiple block devices are
-traced.
+Should this test be named string_test_copy_task_comm and placed before
+the string_bench_* entries?
+
+Commit dde915c5cba1 ("string: Convert KUnit test names to standard
+convention") standardized functional tests here to string_test_*, so
+KUnit filters like string.string_test_* will skip it.  If this test for a
+linux/sched.h helper stays in string_kunit.c, it should follow that rule.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-tonyk-long=
-_name-v9-0-98244983d8b3@igalia.com?part=3D3
+_name-v9-0-98244983d8b3@igalia.com?part=3D4
