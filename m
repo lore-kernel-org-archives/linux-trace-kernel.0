@@ -1,74 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659507;
-	b=nBmIv0KlU6bCX7Wl4vbyQ7rhr5eFC3EzuH9jViO/hD0SISJafXJB0olaUSsmQWX7PJrD
-	 CIJZaz8bOd7IEinQw1YTWeoJFVjZVa3ATLecBHiwg56xvzcxSgMirSqVVQsIqzYy838gB
-	 O53jiHIjdHGBtukW+iepxqRnC5PP5U9QI+FnIP9ScOWHTQHC/mc2wOomg130Qh/gGZ+Wl
-	 cvLFrInPI6fwzl4jYaQWdHPvUbLDB1MYpgQ90CGUuAbSNGsQ9EAIPiMr5pA8dcN6TsRfM
-	 TM+cSA9bAd3LmO5XS+mK5pARdQRNaRpRKFbcyr9HdiSqRJc1N+QeBGAoIVQ3kNezelA==
+	t=1796659883;
+	b=IdUY5O25BULvmia5oN2Bo3NcCvXFPGC9Dnihn3sB2RNQfi5GnHyCPxaCkz6UdoGfV3rG
+	 q0ffP6kG20XzHkcvDU6GUnrMJQKMN0V8olo3TqcqRc+JxqvkDBFPYRNcB4GYZKQ6aZ0me
+	 9i1wOkiT54Jbkv/c6cRPe1YDTmvgysKuo3mhdpo6M1v8qx6u2qIs5eNbIgJWiGAnRhTWt
+	 wBIsnrmmiGdO92zzyR6z3t2/TOICulHr5eorCe6AcVdK/axsiVKHTp3dr0c05Oj4se6ij
+	 UAtJxWcUtD+0Wf3YfLzJOXy0tq3ZviKYy3mC5CpD+mJIXCzpTNz9OnP2zNLLBuBi4EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659507;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=5xU9kN9dDTuo/VHavAYe1XP7aD/T+fa90wPEcfh357Y=;
-	b=WjpL3UjzSHUQRO57qETf6G6J8IOhHAquxiKEeR1EefxFeymB61qqH2FSrHO8gapLYRnq
-	 fUzsw3XjKiXGBV79TFeWq285nyZ1/l7uupBiYjlRl6RuXUgV1G/AEKMZhxmi8OPNIs7Nz
-	 k+WRRJUKe8a1yASa1KBHrnmQI8n/6+0ORSURPDKlujF0OQX3vhufxTzufLbAEPPaKxGPG
-	 9USeD3EapDTQZF6qf0GVwbVQ5mI5262kNSkJMzePOwDgRsmHeb4NzG/faXsGxQId1qNA5
-	 j5lcPHSxEnuICVqnoohW7nkIKwXPaVWUjISCdXfHmlypfLhRizOeL34gyGOKk9XSzsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659883;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=gcHL+l2H8hxwkWn03T70aZnF3M8XCNMuL6ZqOK1HiZs=;
+	b=HugU5Fkn8qbHRb2z1TS6GlUKgJKmwCPQ8nYb/ICSQGhtsJd3XfU0NSX4XzOOVK4EyQcu
+	 poeIJQGlMTNSZgBO5fSh8nmIHFhNJRkMWnRfGX54HNoKYO/ldYQZibSR6plT7TxkuZxJj
+	 vuBD91yUU/1mjblgxFjm8IB09KTK/9k4P3fYpr+BWLOSXsCCQ52J5Gx3tbdN49TuAZEDi
+	 RSJyVp38s+2lYMsEraN4c4N5ujGh78Asg7ofbyO93QTTcvwG92AymQcNeGP9Kzm6U+ZqW
+	 8c4/ZZnNIcnbTU2Ubw7vL4iPvJ+VSnA4Sk0GP3tS3xqiH11DrEjJUUqhSSgn94nYFHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=p7YtKjrj;
-	arc=none smtp.remote-ip=212.77.101.10
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xs94WJlR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gTX9B9IN;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3E5606A321
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3E5606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C111606A31D;
+	Mon,  7 Dec 2026 16:11:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C111606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=p7YtKjrj
-Received: (wp-smtpd smtp.wp.pl 48803 invoked from network); 7 Dec 2026 17:05:02 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796659502; bh=5xU9kN9dDTuo/VHavAYe1XP7aD/T+fa90wPEcfh357Y=;
-          h=From:To:Cc:Subject;
-          b=p7YtKjrjVZjX4wSVNEFqu4GJRCTZiiWzimx4UPMKfsb0tn0L4G6+FR/dWI/n/ugsk
-           QVsKpskGtIV+ayCNVpSku41ARL6HQtsz02F/YOqJHgZWSq72RlkTxlhd51dXPDqdb7
-           mCe12E/lSiUrSiIxvwy/klViH9JUzxZ+10yBDPlcO6ShNYnnNppfkm6uExA6KsgvP7
-           D7gOeISqlfLXnHrgoFZV87JNVd+7eWxa6GkKLenvri7RUmGhkFN01+aUWE70HxZ2UZ
-           4B8Sz0F2FOlqrVlIXpYyMrcIJfoFeR+SNXfOIK+6JCPaKpxSMDGlMC7UHe7Kw2q0e/
-           id2x7dFNOZBBQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <deduce@gmail.com>; 7 Dec 2026 17:05:02 +0100
-Date: Mon, 7 Dec 2026 17:05:01 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: deduce@gmail.com, Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axbZLf14HnDcko0K@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xs94WJlR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gTX9B9IN
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796659880;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=gcHL+l2H8hxwkWn03T70aZnF3M8XCNMuL6ZqOK1HiZs=;
+	b=xs94WJlRlY2JUDpiGkfDv94d+w2WPdU9GTKMc+obXOWsecmQk5Hzw8iwdYHn0Mu5jTEnB9
+	FvwpjY85cpn3dFmbV8/bu77on+WEJMtS0rNB4i2wLOazzl0KSQAJtUWW0p3+WwW5XAVCJ8
+	qrBvIj+ubTTg/3nufCIPalvKh/yofWqr5ZFgZ0wzaHWHS1UK6aen5dZj3BHGYfbkFN6B5a
+	ijxoRHPjVdly/Lzfi+O6GHCVy6NdEzqOpy4IQpmhdnnK+hwVN3vcnL8CcPfkaRbxfAeH3J
+	cYd2COCEUIYhrjAwJkJoIoMLLQ0y+SPu3VP0OJ4XL13mwyJZNZjLlz+qwBlf/A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796659880;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=gcHL+l2H8hxwkWn03T70aZnF3M8XCNMuL6ZqOK1HiZs=;
+	b=gTX9B9ING8GtZ/ACFrSV2GfRc/3MTEH3ECIUg+26yXewpUUuLgtYr9DE2a/sveOrgzTjyf
+	Pt/hLY6T6fFY2oCg==
+Subject: [PATCH 00/40] hrtimer, timekeeping: clock_nanosleep() and hrtimer
+ support for auxiliary clocks
+Date: Mon, 07 Dec 2026 17:10:01 +0100
+Message-Id: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -78,327 +69,148 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-X-WP-MailID: 3dec8693e4eb4b98a0a77b8405428582
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [wTNE]                               
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWN3Y6DIBBGX4VwXURQxPgqm14ATu2kCizgxqTpu
+ y/Wi0m+Mz9n3jRDQsh0Im+a4A8zBl9B3Ah1T+MXYDhXprKVqtWyZ2Y/3Brci3njQ14BImuF7sZ
+ Zq643A62HMcEDj6/0535xgt+9usvVpNZkYCUBTORZSswT5wuW5gXJw9qEtPC4W57dxlf0+8Gvw
+ bnDC8azmppJwQ1S5i4kOP9+rS5sG5aJmN7I0UA7KC2U0nqcByVdZ8HOtsZRCamkAEHvn88/hyu
+ aqwYBAAA=
+X-Change-ID: 20250724-auxclock-nanosleep-01738d7534a6
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+ Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+ Frederic Weisbecker <frederic@kernel.org>, Ingo Molnar <mingo@kernel.org>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
+ Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=6076;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=Ig7Cb3vafhH5NTr7Rtz5prAVYqpViiHFekHZdvmttcE=;
+ b=z5SJKGYl+7Hi/naYmJlys9qp6JSYWzLDrHwM7mhun6i9SCeJ/vXjGA4t2bc+E5kwocNWMl8EQ
+ LXw+9VTuNrXCLFKTOOHUl7ZFqW0vvnlIx5TkgKoz9a8lzBS2Li0+LQp
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-Hi,
+To use auxiliary clocks in application control loops they need to be
+supported by clock_nanosleep(). clock_nanosleep() in turn is backed by
+hrtimers.  Implement CLOCK_AUX support in the hrtimers subsystem and use
+it to implement clock_nanosleep().
 
-On Sun, Dec 06, 2026 at 10:19:15PM -0600, Lawrence Lin via B4 Relay wrote:
-> From: Lawrence Lin <deduce@gmail.com>
-> 
-> Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
-> adding weak function"), ftrace_module_enable() checked every ftrace record
-> of a module being loaded with test_for_valid_rec(), scanning the whole
-> module symbol table per record under ftrace_lock. Commit 976c208caaf2
-> ("ftrace: Speed up module enable by binary searching module symbols") made
-> that check binary search a sorted copy of the module's symbol addresses
-> instead.
-> 
-> Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
-> mcount_loc table") fixed vmlinux at build time, noting that the real
-> solution is to not add a weak function into the ftrace table in the first
-> place. Modules are not covered by it, and still keep such records: a weak
-> function in virt/kvm that arch/x86 overrides inside the same kvm.ko keeps
-> its mcount location, has no symbol, and stays in the table disabled as an
-> __ftrace_invalid_address___ entry. In an x86_64 distribution build of
-> v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has any.
->
-> Do the same for modules when they are loaded. In ftrace_process_locs(),
-> after the locations are sorted, find for each symbol of the module, by
-> binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
-> and zero the locations no symbol marked. ftrace_process_locs() already
-> skips zeroed locations, so no record is created for them, and
-> ftrace_module_enable() no longer has to check records or build a sorted
-> symbol array; drop ftrace_mod_syms and the enable-time check. This costs
-> one bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
-> time once at load.
+Parts of the series:
 
-Are there good reasons to have this code at all? Wouldn't it be simpler to
-mark weak functions in modules as notrace, as proposed here
-https://lore.kernel.org/linux-trace-kernel/awFSpF86nx3t1g07@wp.pl/
-?
+Patch 1:
+  A somewhat unrelated optimization.
 
-The one reason I can see is that those function will be traceable if not
-overridden by strong symbol. But is is this really worth the additional 
-complexity and module load overhead just for 18 kvm symbols and maybe 10 
-more from other modules ?
+Patches 2 - 13:
+  hrtimers operate a snapshot of all clocks, see ktime_get_update_offsets_now().
+  This snapshot is read out under the core timekeeper's sequence lock.
+  To allow a consistent readout of both the system clocks and auxiliary clocks,
+  the snapshot is not maintained in the core timekeeper anymore but in a
+  dedicated structure.
 
-Regards
-Stanislaw
+Patches 14 - 24:
+  hrtimers are designed around the assumption that all covered clocks run with
+  the same rate and only differ in an absolute offset. This is specificially not
+  true for auxiliary clocks as these are intended to run at different rates.
+  A conversion framework between auxiliary clock and monotonic timestamps is
+  added. It uses reprocal divisions to avoid real divisions in the fast path.
 
-> On a Ryzen 3 3200U (x86_64, v7.2.5, amdgpu loaded from the initramfs,
-> three boots each), amdgpu finishes initializing 6.19 s into boot on the
-> unpatched kernel and 2.00 s with this change, and the kernel part of boot
-> reported by systemd-analyze drops from 6.65 s to 2.46 s. Loading radeon
-> and nouveau, which have no hardware on that machine, goes from 137 ms to
-> 64 ms and from 457 ms to 118 ms. available_filter_functions loses the 18
-> __ftrace_invalid_address___ entries of kvm; its module entries are
-> otherwise unchanged.
-> 
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Lawrence Lin <deduce@gmail.com>
-> ---
->  kernel/trace/ftrace.c | 204 +++++++++++++++++---------------------------------
->  1 file changed, 70 insertions(+), 134 deletions(-)
-> 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 958dd7c9bc8c..bd0a4d582734 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-> @@ -26,7 +26,6 @@
->  #include <linux/uaccess.h>
->  #include <linux/bsearch.h>
->  #include <linux/module.h>
-> -#include <linux/module_symbol.h>
->  #include <linux/ftrace.h>
->  #include <linux/sysctl.h>
->  #include <linux/slab.h>
-> @@ -4451,11 +4450,6 @@ static int print_rec(struct seq_file *m, unsigned long ip)
->  	return ret == NULL ? -1 : 0;
->  }
->  #else
-> -static inline int test_for_valid_rec(struct dyn_ftrace *rec)
-> -{
-> -	return 1;
-> -}
-> -
->  static inline int print_rec(struct seq_file *m, unsigned long ip)
->  {
->  	seq_printf(m, "%ps", (void *)ip);
-> @@ -7618,6 +7612,73 @@ static void test_is_sorted(unsigned long *start, unsigned long count)
->  }
->  #endif
->  
-> +#ifdef FTRACE_MCOUNT_MAX_OFFSET
-> +struct ftrace_mod_locs {
-> +	unsigned long *start;
-> +	unsigned long count;
-> +	unsigned long *valid;
-> +};
-> +
-> +/* Mark the locations that lie at most FTRACE_MCOUNT_MAX_OFFSET after @addr. */
-> +static void ftrace_mark_valid_locs(void *data, unsigned long addr)
-> +{
-> +	struct ftrace_mod_locs *locs = data;
-> +	unsigned long lo = 0, hi = locs->count, mid, ip;
-> +
-> +	/*
-> +	 * ftrace_call_adjust() moves a location forward by at most
-> +	 * FTRACE_MCOUNT_MAX_OFFSET, so start looking that far before @addr.
-> +	 */
-> +	while (lo < hi) {
-> +		mid = lo + (hi - lo) / 2;
-> +		if (locs->start[mid] + FTRACE_MCOUNT_MAX_OFFSET < addr)
-> +			lo = mid + 1;
-> +		else
-> +			hi = mid;
-> +	}
-> +
-> +	for (; lo < locs->count; lo++) {
-> +		if (locs->start[lo] > addr + FTRACE_MCOUNT_MAX_OFFSET)
-> +			break;
-> +		ip = ftrace_call_adjust(locs->start[lo]);
-> +		if (ip >= addr && ip - addr <= FTRACE_MCOUNT_MAX_OFFSET)
-> +			__set_bit(lo, locs->valid);
-> +	}
-> +}
-> +
-> +/*
-> + * A weak function overridden within its module keeps its mcount location but
-> + * has no symbol. Zero such locations before they become records, as sorttable
-> + * does for vmlinux: keep only those with a symbol at most
-> + * FTRACE_MCOUNT_MAX_OFFSET before them.
-> + */
-> +static int ftrace_zero_weak_locs(struct module *mod, unsigned long *start,
-> +				 unsigned long count)
-> +{
-> +	struct ftrace_mod_locs locs = { .start = start, .count = count };
-> +	unsigned long i;
-> +
-> +	locs.valid = bitmap_zalloc(count, GFP_KERNEL);
-> +	if (!locs.valid)
-> +		return -ENOMEM;
-> +
-> +	module_kallsyms_on_each_addr(mod, ftrace_mark_valid_locs, &locs);
-> +
-> +	for_each_clear_bit(i, locs.valid, count)
-> +		start[i] = 0;
-> +
-> +	bitmap_free(locs.valid);
-> +	return 0;
-> +}
-> +#else
-> +static inline int ftrace_zero_weak_locs(struct module *mod,
-> +					unsigned long *start,
-> +					unsigned long count)
-> +{
-> +	return 0;
-> +}
-> +#endif
-> +
->  static int ftrace_process_locs(struct module *mod,
->  			       unsigned long *start,
->  			       unsigned long *end)
-> @@ -7651,6 +7712,9 @@ static int ftrace_process_locs(struct module *mod,
->  		test_is_sorted(start, count);
->  	}
->  
-> +	if (mod && ftrace_zero_weak_locs(mod, start, count))
-> +		return -ENOMEM;
-> +
->  	start_pg = ftrace_allocate_pages(count, &pages);
->  	if (!start_pg)
->  		return -ENOMEM;
-> @@ -8036,129 +8100,8 @@ void ftrace_release_mod(struct module *mod)
->  	}
->  }
->  
-> -#ifdef FTRACE_MCOUNT_MAX_OFFSET
-> -/*
-> - * ftrace_module_enable() validates every record with test_for_valid_rec(),
-> - * which walks the whole symbol table of a module for each address in it, so a
-> - * large module loads in quadratic time.  Search a sorted copy of the symbol
-> - * addresses instead, the way get_symbol_pos() searches the kallsyms table.
-> - * The array is an accelerator only; records it cannot resolve are tested the
-> - * old way, so the verdict does not change.
-> - */
-> -struct ftrace_mod_syms {
-> -	unsigned int	nr;
-> -	unsigned long	addr[];	/* sorted, @nr entries */
-> -};
-> -
-> -static int ftrace_mod_syms_cmp(const void *a, const void *b)
-> -{
-> -	unsigned long va = *(const unsigned long *)a;
-> -	unsigned long vb = *(const unsigned long *)b;
-> -
-> -	return (va > vb) - (va < vb);
-> -}
-> -
-> -static struct ftrace_mod_syms *ftrace_mod_syms_alloc(struct module *mod)
-> -{
-> -	struct mod_kallsyms *kallsyms;
-> -	struct ftrace_mod_syms *syms;
-> -	unsigned int i, nr = 0;
-> -
-> -	/*
-> -	 * mod->kallsyms stays valid until do_init_module() replaces it later
-> -	 * in this thread, so no RCU read-side section is needed.
-> -	 */
-> -	kallsyms = rcu_dereference_raw(mod->kallsyms);
-> -
-> -	if (!kallsyms || kallsyms->num_symtab < 2)
-> -		return NULL;
-> -
-> -	syms = kvmalloc(struct_size(syms, addr, kallsyms->num_symtab),
-> -			GFP_KERNEL);
-> -	if (!syms)
-> -		return NULL;
-> -
-> -	/* The symbols find_kallsyms_symbol() would consider. */
-> -	for (i = 1; i < kallsyms->num_symtab; i++) {
-> -		const Elf_Sym *sym = &kallsyms->symtab[i];
-> -		const char *name = kallsyms->strtab + sym->st_name;
-> -
-> -		if (sym->st_shndx == SHN_UNDEF || !*name ||
-> -		    is_ignored_kernel_symbol(name))
-> -			continue;
-> -
-> -		syms->addr[nr++] = kallsyms_symbol_value(sym);
-> -	}
-> -	syms->nr = nr;
-> -
-> -	if (nr > 1)
-> -		sort(syms->addr, nr, sizeof(syms->addr[0]), ftrace_mod_syms_cmp,
-> -		     NULL);
-> -
-> -	return syms;
-> -}
-> -
-> -/* The verdict test_for_valid_rec() would give, without walking the table. */
-> -static bool ftrace_mod_rec_is_valid(struct module *mod,
-> -				    const struct ftrace_mod_syms *syms,
-> -				    struct dyn_ftrace *rec)
-> -{
-> -	unsigned long base, best;
-> -	unsigned int lo, hi;
-> -
-> -	if (!syms)
-> -		return test_for_valid_rec(rec) != 0;
-> -
-> -	/* A record is in executable memory; anything else kallsyms answers. */
-> -	if (within_module_mem_type(rec->ip, mod, MOD_TEXT))
-> -		base = (unsigned long)mod->mem[MOD_TEXT].base;
-> -	else if (within_module_mem_type(rec->ip, mod, MOD_INIT_TEXT))
-> -		base = (unsigned long)mod->mem[MOD_INIT_TEXT].base;
-> -	else
-> -		return test_for_valid_rec(rec) != 0;
-> -
-> -	/* The closest address at or below @rec->ip, if there is one. */
-> -	best = 0;
-> -	for (lo = 0, hi = syms->nr; lo < hi; ) {
-> -		unsigned int mid = lo + (hi - lo) / 2;
-> -
-> -		if (syms->addr[mid] <= rec->ip)
-> -			lo = mid + 1;
-> -		else
-> -			hi = mid;
-> -	}
-> -	if (lo)
-> -		best = syms->addr[lo - 1];
-> -
-> -	/*
-> -	 * No symbol, or only ones below @base: let kallsyms_lookup() answer,
-> -	 * as it also looks in the BPF and ftrace trampoline tables.
-> -	 */
-> -	if (best < base)
-> -		return test_for_valid_rec(rec) != 0;
-> -
-> -	return rec->ip - best <= FTRACE_MCOUNT_MAX_OFFSET;
-> -}
-> -#else
-> -struct ftrace_mod_syms;
-> -
-> -static inline struct ftrace_mod_syms *ftrace_mod_syms_alloc(struct module *mod)
-> -{
-> -	return NULL;
-> -}
-> -
-> -static inline bool ftrace_mod_rec_is_valid(struct module *mod,
-> -					   const struct ftrace_mod_syms *syms,
-> -					   struct dyn_ftrace *rec)
-> -{
-> -	return test_for_valid_rec(rec) != 0;
-> -}
-> -#endif /* FTRACE_MCOUNT_MAX_OFFSET */
-> -
->  void ftrace_module_enable(struct module *mod)
->  {
-> -	struct ftrace_mod_syms *syms __free(kvfree) =
-> -		ftrace_disabled ? NULL : ftrace_mod_syms_alloc(mod);
->  	struct dyn_ftrace *rec;
->  	struct ftrace_page *pg;
->  
-> @@ -8196,13 +8139,6 @@ void ftrace_module_enable(struct module *mod)
->  
->  		cond_resched();
->  
-> -		/* Weak functions should still be ignored */
-> -		if (!ftrace_mod_rec_is_valid(mod, syms, rec)) {
-> -			/* Clear all other flags. Should not be enabled anyway */
-> -			rec->flags = FTRACE_FL_DISABLED;
-> -			continue;
-> -		}
-> -
->  		cnt = 0;
->  
->  		/*
-> 
-> -- 
-> 2.56.0
-> 
-> 
+Patches 25 - 27:
+  Auxiliary clocks can be disabled. Timers for a disabled auxiliary clock
+  expire instantly, either when queing them against a disabled clock are when
+  a previously enabled clock is disabled.
+  This requires changes to the core hrtimer subsystem.
+
+Patches 28 - 34:
+  Auxiliary clock hrtimers.
+
+Patches 35 - 36:
+  clock_nanosleep(CLOCK_AUX).
+
+Patches 37 - 39:
+  Selftests.
+
+Patch 40:
+  A performance optimization.
+
+Based on tip/timers/core.
+
+---
+Thomas Weißschuh (Schneider Electric) (40):
+      hrtimer: Push down the negative expiration normalization in hrtimer_reprogram()
+      timekeeping: Introduce an alias for the core timekeeper lock
+      timekeeping: Use the core timekeeper lock for auxiliary clock timekeepers
+      timekeeping: Move the timerkeeper lock out of per-timekeeper data
+      timekeeping: Use per-timekeeper lockdep classes for their sequence locks
+      hrtimer: Introduce a helper to convert from clockbase to monotonic expiration
+      hrtimer: Switch hrtimer_clock_base::offset to a pointer
+      timekeeping: Introduce a struct for clock offsets
+      hrtimer: Move the clock base offset storage to hrtimer_cpu_base
+      timekeeping: Maintain clock offsets for hrtimers in a static structure
+      timekeeping: Move the clock_was_set sequence into tk_clock_offsets
+      hrtimer: Use the clock_was_set sequence counter in tk_offsets
+      timekeeping: Remove the sequence counter argument from ktime_get_update_offsets_now()
+      timekeeping: Add facilities to convert between monotonic and auxiliary clock timestamps
+      timekeeping: Add a test for auxiliary to monotonic clock conversions
+      timekeeping: Prepare for additional sequence counters in tk_clock_offsets
+      timekeeping: Maintain conversion parameters between auxiliary and the system monotonic clock
+      timekeeping: Deduplicate the frequency adjustment checks
+      timekeeping: Update the auxiliary to monotonic clock conversion parameters on frequency change
+      tracing/timer: Split clock ID decoding into a new header
+      tracing/timekeeping: Decode auxiliary clock IDs
+      tracing/timekeeping: Add tracepoint scaffolding
+      tracing/timekeeping: Add a tracepoint for the deviation of auxiliary clocks
+      tracing/timekeeping: Add a tracepoint for auxiliary clock conversion updates
+      hrtimer: Split up __hrtimer_run_queues()
+      hrtimer: Add a local clock base variable to hrtimer_check_user_timer()
+      hrtimer: Add timer abortion
+      hrtimer: Only notify timerfd subsystem for relevant clock changes
+      hrtimer: Move invalid clock id handling out of the switch statement
+      hrtimer: Actually read clock when checking for future timer expiration
+      hrtimer: Add support for auxiliary clocks
+      timekeeping: Use scoped_guard() in auxiliary clock management functions
+      timekeeping: Notify hrtimers about changes affecting auxiliary clocks
+      timer_list: Add auxiliary clock support
+      hrtimer: Return ENODEV on timer abort during hrtimer_nanosleep()
+      timekeeping: auxclock: Implement clock_nanosleep()
+      selftests: timers: nanosleep: Test auxiliary clocks
+      selftests: timers: nsleep-lat: Test auxiliary clocks
+      selftests: timers: Add selftests for auxiliary clocks
+      timekeeping: Copy only valid auxiliary clock conversion parameters
+
+ MAINTAINERS                                 |   3 +
+ include/linux/hrtimer.h                     |  14 +
+ include/linux/hrtimer_bases.h               |  44 ++-
+ include/linux/hrtimer_types.h               |   2 +
+ include/linux/timekeeper_internal.h         |   4 +-
+ include/linux/timekeeping_types.h           |  66 ++++
+ include/trace/events/timekeeping.h          |  58 +++
+ include/trace/events/timer.h                |   8 +-
+ include/trace/misc/timekeeping.h            |  35 ++
+ kernel/time/.kunitconfig                    |   1 +
+ kernel/time/Makefile                        |   4 +-
+ kernel/time/aux_clock_test.c                | 191 ++++++++++
+ kernel/time/hrtimer.c                       | 304 +++++++++++----
+ kernel/time/tick-internal.h                 |  32 ++
+ kernel/time/timekeeping.c                   | 567 ++++++++++++++++++++++------
+ kernel/time/timekeeping.h                   |  23 +-
+ kernel/time/timer_list.c                    |  30 +-
+ scripts/gdb/linux/timerlist.py              |   2 +-
+ tools/testing/selftests/timers/.gitignore   |   1 +
+ tools/testing/selftests/timers/Makefile     |   2 +-
+ tools/testing/selftests/timers/auxclock.c   | 204 ++++++++++
+ tools/testing/selftests/timers/nanosleep.c  |  13 +-
+ tools/testing/selftests/timers/nsleep-lat.c |   8 +
+ 23 files changed, 1413 insertions(+), 203 deletions(-)
+---
+base-commit: a4a28ae0657155778d652c3bebdbd658512521e1
+change-id: 20250724-auxclock-nanosleep-01738d7534a6
+
+Best regards,
+--  
+Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+
