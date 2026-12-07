@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796619062;
-	b=T7/P9S1rOLezVmlyTNs/UgY9FMs0KZJN0Ri/uB5ulx31g2PLsxI4cRm6c6GoP5meXx7w
-	 rsQX+7U6UIuaCtcEWWs5lCf+K7YjJzvSDaXvAmv/uJ3qsokXTfITzQhOKvvXjWX8UEOho
-	 TRll6dzf7zBOyPCA5xlZzMdMiZfaNNIkkW/1P11W1XLER5fOtMo1IxoAKcFQy+sBacFbL
-	 3RAF0tMYb8tfTAv+8sUg2HRltpylCxlQDRSMQ78J6lgl0hFuFP0Zk/7EJ+ZnnLmGXCrdZ
-	 FC4bbJyCjbwf6Qf6w3rQ8GFzh8KY3Qo/QM3GDeTOE5+AKjUFbHtqx7laYhhucFiRUig==
+	t=1796621387;
+	b=MC/phKYbajdU3fIdPJioNHUSEyKJKDQTQs8LczZWduVOz4dL+Vy97GiQVcT23m+tDvj8
+	 LicgTXZUllE7AlItaafXV10hL6SwBIjywoEMnDmA2sc+L+n1vWkoaxZ647tSrZ8M/vufb
+	 i2BISJd5hDYk9X8LHUa4YLW6nCoZkcyrsnT6vJOFoXQY1uJUlZwiNgJanhqok2U/K2PLv
+	 Ifqpq0fRVK3L6WsudpUSeruKXw/AwKPtwOHEtvrhG1eiRHmv45qHJyA9kWNxKtWjyge3l
+	 HQgkMTAkHISUvTxwjcd1oy3vzz6/vIGatJVtU2uEYt471jTfp5xuKAbMGeAJpaPtV3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619062;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pFpr4LcbGbusP4v6LRAI++cjc4idSLE3lCTUwBcjEJs=;
-	b=nlgi3kOk1qylwbkZYAUUZ4p8z2t3U3FaTVnIjeSqZWELn7tcKoyoU7baywHrlLVK40wJ
-	 dm2Jmwi9U2jvTrgZ/iCvJ5p6kZhNHW5RsU7+fyghGwbCbIUsb5ZD33kR4t079np+dDQAA
-	 vNPDrAG3E+QlEoCHcIhUPQM8nPGXoAfMQfOaDENNSjRqzskC63am27ztjRWo319euARCX
-	 e8MBLigLlSDpD1YeLcBUFMQpr2rrng98p2eE/hZoNocB6tisue5dnv+A/0j5GFl8kKWOE
-	 ZvjosPMrfYJvyQH3QCIiDuVYp3OAETSu6XgUgJDCmyFqT2diJ45fsExe7EdCj/mRAGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621387;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2YK3U/ttpCsU+maJlXkSdqcwejMz0NZAjazd9ambac4=;
+	b=tuwVTEHhWKGPsb9mAv5h9mZk/8H3UTxsYnyUJR0VOXwxwfPHQPMAUZUdOXSeYt3sVcNy
+	 nOmRiBx+YnW6NdJWB7wCs83+9H2PI4mIl5RLFajhtI5EZ1/n/cdm/fItFYj9mf2Y3865u
+	 BRW51Yesj8AOmSpHOdB0m3v4Y91Wk/4Xqbo5IMlLxkrJ/I3+1a/juin7CsHxrQxfxB2Cr
+	 XNKt7Sh2WfRqr63Ym/e2gsjVOH/vRsl5qfZ//8QK5bVJXDAjtncYU+A/ug+f69eW+9pWu
+	 ib7A67//fwsosh4X33F0OuLEOKUAYMVW5Tw8FqJhOBCyYX4oNRYozNTjU1IsUtvkHfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE3t3Y9l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAUSsxdd;
+	arc=none smtp.remote-ip=91.218.175.196
+Received: from mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7527F606A31D;
-	Mon,  7 Dec 2026 04:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747AC606A69D
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 747AC606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE3t3Y9l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234F21F0093B;
-	Mon,  7 Dec 2026 04:51:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796619062;
-	bh=pFpr4LcbGbusP4v6LRAI++cjc4idSLE3lCTUwBcjEJs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iE3t3Y9lzoqReMhAApvNmZw5HkAkG5X5SgfOjzPbbMdiJfMwyyshm0HSes0yJWCeZ
-	 ajl5nFdB4jBmHl1bowhtzcqGG5leLKbq3RxJWi9PlC8w547w270hgjwEDYO0a+2rn6
-	 SFoGhgGVAOBj8+DO/8ieuwwsyXE2/ftDgssB2Lkij1a7QHNwgaqUkM/Ax8EB7UTKGX
-	 cstL1+DyEmXUZhx75iZvBcL1q596EbwyBvoWOKUrjP/dROV1chbWmc7Vk+EMDCF+ZW
-	 KhWSZy42RLJcYs3l5jB/V4j6YI7CXGZkOPXB96wf71jUXm1aOnwI9DdoeSoLEsOmDz
-	 m6QH2brxBKAsQ==
-Message-ID: <sashiko-outbox-253299@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lawrence Lin" <deduce@gmail.com>
-Cc: linux-modules@vger.kernel.org, linux-trace-kernel@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:51:01 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAUSsxdd
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JScpg5MiwjljtRyA1mr3wvuHnwmrrtZq/bdWG2a+nsE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796621382; v=1; x=1797226182;
+ b=dAUSsxdde7lYaJy387UgZEcwlcFsGOt9HJJFdMfNqzMKpLhxCKgOSgVPU96DrOKNy5xSqBqN
+ zsIDMTVizXIN9NsCkfDlcz1PkZyDwXHqll8FwV6ctSdLplQXseahMx+xcdQKO1pUPmDmly0Neca
+ +8uWLZEZMIiyTKJfpC7+JJKg=
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e291fa56b66f7a09;
+	Mon, 07 Dec 2026 05:29:42 +0000
+X-Mizu-Trace-ID: e291fa56b66f7a09
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f6bb9d43-b54c-4bd3-8c99-08695540fe32@linux.dev>
+Date: Mon, 7 Dec 2026 13:29:35 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,152 +57,95 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] rv: Represent uninitialised and dying DA monitors
+To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
+ Steven Rostedt <rostedt@goodmis.org>, Nam Cao <namcao@linutronix.de>,
+ linux-trace-kernel@vger.kernel.org
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+References: <20261201073453.56226-2-gmonaco@redhat.com>
+ <085b03b4-ec33-4032-a50c-9774d4205d6e@linux.dev>
+ <8c22154d094f05c36e2907d16b3ef9931e406ecc.camel@redhat.com>
+Content-Language: en-US
+From: Wen Yang <wen.yang@linux.dev>
+In-Reply-To: <8c22154d094f05c36e2907d16b3ef9931e406ecc.camel@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ftrace: ftrace_mark_valid_locs() passes 0 to
-  ftrace_call_adjust()
-- [Medium] ftrace: ftrace_zero_weak_locs() skips init NOPs in stripped
-  modules
-- [Low] ftrace: commit message benchmarks compare against pre-parent
-  v7.2.5
-- [Low] ftrace: ftrace_process_locs() allocates pages using pre-zeroing
-  count
---
 
-commit c73db95137c540a630919a1583b4360518f85152
-Author: Lawrence Lin <deduce@gmail.com>
 
-ftrace: Drop weak function locations of modules when loading them
+On 12/3/26 22:19, Gabriele Monaco wrote:
+> On Thu, 2026-12-03 at 02:15 +0800, Wen Yang wrote:
+>> Hi Gabriele,
+>>
+>> Thanks, this is exactly what we need.
+>> We v9 series will rebase on top of it.
+>>
+>> One question: started now guards the timer instead of monitoring, which
+>> was published with release/acquire. Should it follow the same pattern?
+>>
+>> 	...
+>> 	smp_store_release(&da_mon->started, true);
+>> 	return smp_load_acquire(&da_mon->started);
+>>
+>> Reviewed-by: Wen Yang <wen.yang@linux.dev>
+>>
+> 
+> Hi Wen,
+> 
+> thanks for the review.
+> 
+> I'm still ruminating on this solution.
+> Certainly we need release/acquire semantics here too.
+> 
+> I'm a bit in doubt with the other reader of started: ha_monitor_init_env()
+> 
+> Here I'm trying to fix another potential race that runs double initialisation by
+> using the same started flag.
+> I got paranoid about it, but I now believe that if there cannot be concurrent
+> start events for the same monitors, this patch should solve that too.
+> 
+> That's already an assumption we have, though I probably need to make it more
+> explicit in a comment.
+> 
+> Thoughts?
+> 
 
-This commit zeroes module mcount locations that have no nearby symbol in
-ftrace_process_locs() instead of filtering them in ftrace_module_enable(),
-removing the ftrace_mod_syms lookup table and enable-time check.
+Hi Gabriele,
 
-> On a Ryzen 3 3200U (x86_64, v7.2.5, amdgpu loaded from the initramfs,
-> three boots each), amdgpu finishes initializing 6.19 s into boot on the
-> unpatched kernel and 2.00 s with this change, and the kernel part of boot
-> reported by systemd-analyze drops from 6.65 s to 2.46 s. Loading radeon
-> and nouveau, which have no hardware on that machine, goes from 137 ms to
-> 64 ms and from 457 ms to 118 ms.
+The flags are the right shape, and my reviewed-by stands for that part.
+Mapping onto Sashiko's report:
 
-[Severity: Low]
-Do these numbers compare against v7.2.5 before commit 976c208caaf2 ("ftrace:
-Speed up module enable by binary searching module symbols") rather than the
-parent commit?
+- release/acauire: as you said, needed.
 
-Commit 976c208caaf2 already replaced the quadratic scan in
-ftrace_module_enable() with binary search, so calling v7.2.5 "the unpatched
-kernel" overstates the incremental speedup of this change.  It would help to
-clarify the baseline or report numbers against commit 976c208caaf2.
+- The timer callback: Karl's nomiss stress test showed it reports on any
+expiry, so a timer armed before a reset can fire into the next session,
+and its trailing reset drops the fresh one.  I would leave your init_env 
+as is -- the setup guard is fine -- and validate where the report happens:
 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 958dd7c9bc8c0..bd0a4d5827345 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
+     time_ns = ha_get_ns();
+     if (ha_verify_invariants(has_monn, curr_state,EVENT_NONE, 
+curr_state,time_ns))
+         return;
 
-[ ... ]
+Every HA monitor already implements it, and the invariant is checked on
+transitions too, so a real timeout is still caught when the state is
+left at the latest. init_env can stay exactly as you have it, and this
+also covers the initial-state false positive Sashiko flagged.
 
-> @@ -7618,6 +7612,73 @@ static void test_is_sorted(unsigned long *start, u=
-nsigned long count)
->  }
->  #endif
-> =20
-> +#ifdef FTRACE_MCOUNT_MAX_OFFSET
-> +struct ftrace_mod_locs {
-> +	unsigned long *start;
-> +	unsigned long count;
-> +	unsigned long *valid;
-> +};
-> +
-> +/* Mark the locations that lie at most FTRACE_MCOUNT_MAX_OFFSET after @a=
-ddr. */
-> +static void ftrace_mark_valid_locs(void *data, unsigned long addr)
-> +{
-> +	struct ftrace_mod_locs *locs =3D data;
-> +	unsigned long lo =3D 0, hi =3D locs->count, mid, ip;
-> +
-> +	/*
-> +	 * ftrace_call_adjust() moves a location forward by at most
-> +	 * FTRACE_MCOUNT_MAX_OFFSET, so start looking that far before @addr.
-> +	 */
-> +	while (lo < hi) {
-> +		mid =3D lo + (hi - lo) / 2;
-> +		if (locs->start[mid] + FTRACE_MCOUNT_MAX_OFFSET < addr)
-> +			lo =3D mid + 1;
-> +		else
-> +			hi =3D mid;
-> +	}
-> +
-> +	for (; lo < locs->count; lo++) {
-> +		if (locs->start[lo] > addr + FTRACE_MCOUNT_MAX_OFFSET)
-> +			break;
-> +		ip =3D ftrace_call_adjust(locs->start[lo]);
-> +		if (ip >=3D addr && ip - addr <=3D FTRACE_MCOUNT_MAX_OFFSET)
-> +			__set_bit(lo, locs->valid);
-> +	}
-> +}
+- The assumption: yes, no concurrent start on one monitor holds for
+stall, nomiss and tlob.
 
-[Severity: High]
-Can this pass 0 to ftrace_call_adjust() and cause a NULL pointer dereferenc=
-e?
+- Sashiko's TOCTOU: it is object lifetime, not timer init. The 4/14 in
+tlob's v8 series covers it (the free-path patch you reviewed, plus
+rcu_barrier());
 
-ftrace_process_locs() allows zero alignment padding entries in start..end,
-which sort() moves to the front of locs->start.  When
-module_kallsyms_on_each_addr() passes addr =3D=3D 0 for an STT_FILE symbol
-(SHN_ABS with st_value =3D=3D 0), this loop reaches locs->start[0] =3D=3D 0=
- and calls
-ftrace_call_adjust(0) without skipping zero entries.
 
-On PowerPC64 Clang out-of-line ftrace builds, ftrace_call_adjust(0) calls
-ppc_inst_read((u32 *)0), directly dereferencing NULL during module loading.
-Skipping zero entries here or advancing past leading zeros in
-ftrace_zero_weak_locs() avoids calling ftrace_call_adjust(0).
+Thanks,
+Wen
 
-[ ... ]
 
-> @@ -7651,6 +7712,9 @@ static int ftrace_process_locs(struct module *mod,
->  		test_is_sorted(start, count);
->  	}
-> =20
-> +	if (mod && ftrace_zero_weak_locs(mod, start, count))
-> +		return -ENOMEM;
 
-[Severity: Medium]
-Does zeroing symbol-less locations here prevent live static functions in
-stripped modules from being patched to NOPs?
+	
 
-Modules installed with INSTALL_MOD_STRIP=3D--strip-unneeded lose their local
-(static) function symbols from .symtab while keeping their __mcount_loc
-entries.  Previously, ftrace_update_code() still ran ftrace_nop_initialize()
-on those records before ftrace_module_enable() disabled them.
-
-With ftrace_zero_weak_locs() zeroing those entries before
-ftrace_update_code(), no record is created and ftrace_nop_initialize() is
-skipped.  On configurations where ftrace_need_init_nop() is true (such as
-PowerPC or x86 without -mnop-mcount), every call to a stripped static
-function will permanently execute the __fentry__ or _mcount call instead of
-a NOP.
-
-> +
->  	start_pg =3D ftrace_allocate_pages(count, &pages);
->  	if (!start_pg)
->  		return -ENOMEM;
-
-[Severity: Low]
-Can passing the pre-zeroing count to ftrace_allocate_pages() trigger an
-unnecessary synchronize_rcu() stall during module loading?
-
-ftrace_zero_weak_locs() zeroes weak entries in place without updating count.
-When zeroed entries leave one or more trailing ftrace_page groups unused (or
-zero all locations in the module), ftrace_process_locs() allocates surplus
-pages, links them under ftrace_lock, and then blocks module loading on
-synchronize_rcu() to free them.
-
-Compacting the valid entries in ftrace_zero_weak_locs() and updating count
-and end (returning 0 early if count becomes 0) avoids both the surplus
-allocation and the RCU grace period.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-ftrace-mod=
--bsearch-v3-0-2c94043621d6@gmail.com?part=3D2
