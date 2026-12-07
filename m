@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659898;
-	b=jHAW9BxxoCA22H/1otDZjvu9L/U4PF0KDws/z0UOEZQY83QN4aEW8YIMN2bLRlO5JkYC
-	 AOHULYCnVzadL3c/oKa48QwXdWBDTTIXNq/GCf8PQR91nUtE+vERTtKnpuSrVB/gejzM7
-	 vXS4ooiYk47EPWku9LnQC8myYq2Jg2Nu2E0FHUc+9ET4QdeywUGMQHOBxpNRnK4CnzlLv
-	 m1ipRqNuK4JYFsgrYTLsidhpjlqmjrmMLMr/FNuwaLVTUHjnObcZ70ncZxWlpuOkMCDWC
-	 uGbtvydE8e/5SapKh4QbajZN1XuN8W+/A/jLwm+3LvOMCVP7EfCehLg1/UcXOviJGNA==
+	t=1796659899;
+	b=kKZ5U0TTQy01fKvN4/+fowRvgPfoBkSpwE3J4kOKABwc4oNttPwrikMgdJ/lGDB+Yx/3
+	 1y7yJZ74urU6/yyK29Rnuju6cN9NNFUVs/K+dzXhafRBKc8MOb5OV4KZOamMVR2fi0DfF
+	 yhHGIXwbhQJfWlBv/geJTvBIfoewveuaz/+CrN3EBrV8LNN7i4VnNRTV40CR28xODqXBd
+	 ElhzcX5v5afwjh08VY0DIGiFN7MqRXIzqyu+xU36+b4js9fp7e0I+B5i2uAYX6LmzLqp6
+	 xPdJoKcKHk5L8HnVxu4RROq6Zss6Sxgh1Ipp1Td8PaZGky+dUiYaaJgB34+pyvJxWew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659899;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=skisxMYkK2ezCwUZj7Wft2Nuh1AIwgZEfEwXwkmIfYs=;
-	b=s1YXOMNKcaVBiSUXqZA3qYf9aZkN3VriU2Zj/MLPskpo1Avmpq8icW4a3xtqMHiwCAKc
-	 XMNp7+xNMkh7aPSUeDX5S4bNd095ay0FBeteV0p4u3yyHOvGJCo5AdtDLQh3AfvmE8FAO
-	 7VBi1eViiL794dJFd62GsKSte2TAdqAy4kWxEVOmoS4bEQAA0frOvcG8D9ACMz5uqKEz8
-	 wyKVaBlT2GXElhNnNLCjznsDyV0AYzjHN9EVQFhJseuxssVecgX7k7s8OIx4/ghu73hAP
-	 7VRmOIa7NY0CnCED+9ZZeyd1NX6+1XDTjR9n4JatxjhokYoqi6buApWRRQaCgeI41uw==
+	bh=S64gj7yAwmcfG4v7V1vG3d2oAfa4NCC+8FW3VJxR+f0=;
+	b=amNjZj0LQvJPkTK5IdtKOA06eSnb9NqlSsz/9yqHLtM4kBn62nS3kV4DkfIWFH4FvaZq
+	 S7o2/T9TqWEaKxmMLBCoqde35AxsFL0Ahssx+4EUYvTsfFTDFXCfxi6vIOJHg/Gn/AiAZ
+	 Tz/Vvh7+BYCHNMxB5HXpEU0Yvk3nG25446xNShdqJaXoBH3TCCBT+qI3gZMr7NEUood8R
+	 kAtQYetCH1iKnVQafkaBOinVBW/zAb1yg5wuvHHSKcmkhucg310HY9MT83QcDoLU5G2Ua
+	 5m04a5F2rDmX3t2whlAgETe9NuOq643Ni8rcbTjvPsoAFLlPN+DjILwT9lSiFIXMwww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1RJD4+Y3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=odz0tBDA;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=GLOdzLt1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MbMu43pE;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD08606B696;
-	Mon,  7 Dec 2026 16:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD08606B696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8832B60739B7;
+	Mon,  7 Dec 2026 16:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8832B60739B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1RJD4+Y3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=odz0tBDA
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=GLOdzLt1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MbMu43pE
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659896;
+	s=2020; t=1796659895;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=skisxMYkK2ezCwUZj7Wft2Nuh1AIwgZEfEwXwkmIfYs=;
-	b=1RJD4+Y32CTSnE/TJzw9Xj38iW6SzuP4Sm0dsxF5/z7dllxaJX+lOAHciDXZ7fbeLziVd0
-	Zc+WoOvKQldqv+OZDeuFYu+3bbs/TquC40+zmhnuTQ1wj63UzIBAzrY8XbKXV4GVJ7nT/z
-	xS/hsf/3P+35Zu7onzWmuHT4ugAV5NIWZ1TWv717uu/idzAW6vrK5//GeBeSyayuSnuAwp
-	iI9s5QoFXJhg513/xFLeZVQOdEMVH6ngc1NWDJ62DDEVqRMLj7z6TxlpOfAFrxyQcGV3I3
-	P+OUbwg6eYCUHXPiYH7f2vmUgayBm11lNWR8B9GFumfUMKL4GGtCjjVgRcS+bg==
+	bh=S64gj7yAwmcfG4v7V1vG3d2oAfa4NCC+8FW3VJxR+f0=;
+	b=GLOdzLt1q8r2Ib5XPnm3sAO0mhcayPNcTEsE+ugqhyNhb2MJBELl57jK2o+WVo4m4Pz9Sj
+	OBhbCBrD4KdHQxh9imZqUjWI7Ddfhn80mY8AnLTXc4Zz0+OxWKfgRl3c97vFCW5GRhZG5c
+	NS9LnDDhwbeV6PIkZslchC5ygF1zcfi/wLdtEbQbVDUlEu2creZB/XT5gt9uXKXPH+LWuF
+	PHRypf8kdU2df2DmRE/hGlrac8tdaPVffNRZYU2lL2ZIwGe2yR862ntpLZqe8uH/Yuv4JP
+	LElWSm92weUP3xxt3rXJRIxigVJjAQe47mnSs6V4gjJanGtYgPNeGILAkBs79g==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659896;
+	s=2020e; t=1796659895;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=skisxMYkK2ezCwUZj7Wft2Nuh1AIwgZEfEwXwkmIfYs=;
-	b=odz0tBDA1xXMkDa8VoTxhaZwcdC9G8AdENs2Kj4pGKTlXBiZJqx0zo2AdlNF0HJe0fBJiK
-	qnz+VCcQZUwqqiCQ==
-Date: Mon, 07 Dec 2026 17:10:23 +0100
-Subject: [PATCH 22/40] tracing/timekeeping: Add tracepoint scaffolding
+	bh=S64gj7yAwmcfG4v7V1vG3d2oAfa4NCC+8FW3VJxR+f0=;
+	b=MbMu43pE4QY8aQ9hjdTnMvRlPPhwlB6n9t5pXwaNC5bxCkLzxlnhsRuuUGb1w2akBEwOcr
+	eSN5da0O5OmAdyDA==
+Date: Mon, 07 Dec 2026 17:10:22 +0100
+Subject: [PATCH 21/40] tracing/timekeeping: Decode auxiliary clock IDs
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -70,7 +70,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-22-0cd360894879@linutronix.de>
+Message-Id: <20261207-auxclock-nanosleep-v1-21-0cd360894879@linutronix.de>
 References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
@@ -83,70 +83,59 @@ Cc: Jan Kiszka <jan.kiszka@siemens.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
  linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=1778;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=1442;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=aqew4YKIe1TxXgL0GVAEIBJaj/SqMlGAxRNS40s1kao=;
- b=l440f+H8E+zh/FSj8LgHGou0KiVT0pg++Pt6m94df0x3f8CUtFuSQkuibV80omWOag2qQF8q4
- wATs11wKYOnBqwJMXPJIOFIINCPysKX6m8ORf2kw2LmRJVjDXRQEsYG
+ bh=RpSb3uj9iP61fr7gQB56irGLzGcarBlXoZrhzlRnTec=;
+ b=STffFvropSLw6FB1h1o1gZVHQlJaehnjDjVS2sWSb/scJHwI3tlKMN002y/doCBINW69ZnmMy
+ 8aCunKJwC4DDUbgIiAaPbOcQfyXW8ut2SZB4hXZXl+qoAx7UBh23HZj
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-A tracepoint is about to be introduced.
+These clock IDs will be used by the timekeeping and hrtimer tracepoints.
 
-Add the necessary scaffolding.
+Make sure they are properly decoded.
 
 Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
 ---
- MAINTAINERS                        |  1 +
- include/trace/events/timekeeping.h | 13 +++++++++++++
- kernel/time/timekeeping.c          |  3 +++
- 3 files changed, 17 insertions(+)
+ include/trace/misc/timekeeping.h | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 12b7d34b13b7..09919273bf69 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -28198,6 +28198,7 @@ F:	include/linux/timekeeper_internal.h
- F:	include/linux/timekeeping.h
- F:	include/linux/timekeeping_types.h
- F:	include/linux/timex.h
-+F:	include/trace/events/timekeeping.h
- F:	include/trace/misc/timekeeping.h
- F:	include/uapi/linux/time.h
- F:	include/uapi/linux/timex.h
-diff --git a/include/trace/events/timekeeping.h b/include/trace/events/timekeeping.h
-new file mode 100644
-index 000000000000..e982bb179e61
---- /dev/null
-+++ b/include/trace/events/timekeeping.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM timekeeping
-+
-+#if !defined(_TRACE_TIMEKEEPING_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_TIMEKEEPING_H
-+
-+#include <linux/tracepoint.h>
-+
-+#endif /*  _TRACE_TIMEKEEPING_H */
-+
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index 5935ed69fe85..ef73c7cfa6dd 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -29,6 +29,9 @@
- #include "timekeeping_internal.h"
- #include "ntp_internal.h"
+diff --git a/include/trace/misc/timekeeping.h b/include/trace/misc/timekeeping.h
+index 28b23a23d385..c1e76f454753 100644
+--- a/include/trace/misc/timekeeping.h
++++ b/include/trace/misc/timekeeping.h
+@@ -5,10 +5,31 @@
  
-+#define CREATE_TRACE_POINTS
-+#include <trace/events/timekeeping.h>
-+
- #define TK_CLEAR_NTP		(1 << 0)
- #define TK_CLOCK_WAS_SET	(1 << 1)
+ #include <uapi/linux/time.h>
  
++#ifdef CONFIG_POSIX_AUX_CLOCKS
++
++#define _aux_clock_clockid_symbols					\
++		{ CLOCK_AUX + 0,	"CLOCK_AUX0"		},	\
++		{ CLOCK_AUX + 1,	"CLOCK_AUX1"		},	\
++		{ CLOCK_AUX + 2,	"CLOCK_AUX2"		},	\
++		{ CLOCK_AUX + 3,	"CLOCK_AUX3"		},	\
++		{ CLOCK_AUX + 4,	"CLOCK_AUX4"		},	\
++		{ CLOCK_AUX + 5,	"CLOCK_AUX5"		},	\
++		{ CLOCK_AUX + 6,	"CLOCK_AUX6"		},	\
++		{ CLOCK_AUX + 7,	"CLOCK_AUX7"		},
++
++static_assert(CLOCK_AUX + 7 == CLOCK_AUX_LAST);
++
++#else /* !CONFIG_POSIX_AUX_CLOCKS */
++
++#define _aux_clock_clockid_symbols
++
++#endif /* CONFIG_POSIX_AUX_CLOCKS */
++
+ #define decode_clockid(type)						\
+ 	__print_symbolic(type,						\
+ 		{ CLOCK_REALTIME,	"CLOCK_REALTIME"	},	\
+ 		{ CLOCK_MONOTONIC,	"CLOCK_MONOTONIC"	},	\
+ 		{ CLOCK_BOOTTIME,	"CLOCK_BOOTTIME"	},	\
+ 		{ CLOCK_TAI,		"CLOCK_TAI"		},	\
++		_aux_clock_clockid_symbols				\
+ 	)
 
 -- 
 2.56.1
