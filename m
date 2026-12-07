@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681713;
-	b=b5IltVyx7WbahY61v2+RzuS2kloHNTgRVH8c320+ugb0ZNCfmohgkVw2/uEXtQRAnpMz
-	 LqRtWDPRq2CIRr6jrcFUUoR7lAnzDUG6sf8AtTAjLV4U0njhFqmG1LVF/iuduqiul05Vj
-	 6zdZdbDAu50XE9mc9+/KCKZCOyS79bPjGU31pTdcgGjvvTI/xSMEDUTSLoB5PciyiriqH
-	 dAA9sOzx9M49746a0djdVCUVGDkGqLih/AMHdZ6JlxIswME9ei4SxkVWrlDN0r4PamUfK
-	 /CFfLuxXKqbV+s0Vau+mGGOgImeu3tDNzZPo/O23LsU55VxvApXzK7nREfdUeoxRywA==
+	t=1796681759;
+	b=bHA/jNTj6KzLq7z9+bmZaLyrdXfXux1epcR00hV0oY1CRJuAnN2D73ipsvX6cF1DF+Fl
+	 NoXbuK8lauAFZm1DwbUYSwCHnN3toj+usAuTGqmdOKN53uwfoGMgzR8CAi666fsTvrANy
+	 AqPkOswz6KbaR9OPu2xwJRj1LaUml/Y1NJ/+XpW3D2O3hruNr3Z4Vnm1uvq/rHy7xHvZ/
+	 TUN4WVpSvu0qItgXWZxWg16wdZvSOScZJjaafeTyL2l2RDI2bLpLi/P7kAQZ8aI/aMK/t
+	 Oms5UWfVsoPIEXSZ93eURxCi22S9iwzWuRw0zY6OWMKpa0mYTwfdkhzaoahrOYf1+0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681759;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=e2dxlO/FiBKqqom64+t2Te8VadeVOSyKcGDiC3rJiAY=;
-	b=iVC1ZS4Crl3ab7Bgua6PZ17c/kQvf1Z5NH9zulWV1p6EcNO4Z57f53vfXICFWsA9iN3b
-	 JBuEWminD9zT98nxcsD1EvJUqycihqh3CSY8NaFYVXq4OCoNK58h0n9l4USPRIz6qYfqG
-	 EH/v/2z/VD5wNO7JqWolZFmKz+zwy2S4uM4XCtpmkfB1ERQ2bGqOVp2GnmQlZPZSJzJlx
-	 IbR7IVcPbJEeCZkeOWBBtrVAgcoBnWGkfwhg39D8xWBGiLgsJXz/60fPvAwcwKRhBlX95
-	 +PALZmBMKM7Y4vLMVIovyXKmS8fAxuhl3mN/wmovOXTXJiVd/4GYf1MBDbPb6XLBKSA==
+	bh=2vfsM0pW4HeP3KAYpjOh9QwF3SKumX+fYolO8ebW2zk=;
+	b=K6L7xO37t6KgCnmXqSHs8vpV0gKuPiSjrlc4sSwVh920GMlUUJM9SWak9megtpTL2n25
+	 iLnR66/0dUwqwBFNZGRckBjYLXevIpxnsFT6fh7dheHoZyDkStPJVxhh6LYwVHTGOAOX2
+	 xL2P2hVdVvlu8FAdDQhuIVbM9UlDpHXjBXRZ/Bb4Qr37awQohBfJN/BWos2mH99jkLqjd
+	 GrKzSSHU/J3Ardg4srYH89ltWC6yHkjiYEnm4PLHDSkNcoT3US0oy5hHg50SsTY6iRwg+
+	 xxpX7QhcaCfG/RZjwmUKBaJDAw/7Ben1kcvQa9v23A8i+OulpQO3+vGh+wiPnWCZXBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQfeTU1L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H8N1B/D+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A422606A334;
-	Mon,  7 Dec 2026 22:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04227606A33A;
+	Mon,  7 Dec 2026 22:15:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQfeTU1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2C151F00936;
-	Mon,  7 Dec 2026 22:15:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H8N1B/D+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6471F00A04;
+	Mon,  7 Dec 2026 22:15:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681713;
-	bh=e2dxlO/FiBKqqom64+t2Te8VadeVOSyKcGDiC3rJiAY=;
+	s=k20260515; t=1796681758;
+	bh=2vfsM0pW4HeP3KAYpjOh9QwF3SKumX+fYolO8ebW2zk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DQfeTU1LTWLnt9R/X2uX0LLKAvq+JZzOmBrdNqJTJgPzZmI73E8VboAFr4OSMhZ4B
-	 r6CA0zBPPKGTwRDAIDPdSV5OEOCpKpZbRxcKHtfYW1qacrlpwQ4APoiaCL/3NHxvlg
-	 9ea1wHbojkUdy25kUQBqyBO8dfH9aofqb8UO3Q+uHIURqqovpqFy+t/XNT/YoQmTmf
-	 MbdNGwHOeI+o15i9E6YRZVTNeWRSS5JoxQYlyagfisWrisVyASBTOA5Hg8+X9dXFcA
-	 lgfg2e6hLcWW2GcpARjO9cyreJ5HAQmCcwAMPxoo205gGwx0GQVHdSsHcBuQLAkO5O
-	 Zislxs09wrxhw==
-Message-ID: <sashiko-outbox-255259@kernel.org>
+	b=H8N1B/D+cGXXvC5Avdnl4kGQ3XLMPKMW52TV/b2iCO5Urj+GIAb+EqpXko41c3iXW
+	 0nphidJlcrnVsMSBNfC8J524ASEhBrCHId8c7GyDpXuc2X1RcATAv1xHU5NpNMvywr
+	 p8z+Aj0Y5VPV5G2o/La+s5dSyKsuVhOoCOwtW2pfcbrOq2MolvuG9TbBCDZdjb9tBF
+	 MQikYMGDWHz+VMPl8+NvoJp51rxSs6sbKYbX6qd0hcWzsc2jY1YhtYfS7bw3XwjIPP
+	 4W7i+HR9FD53p9peYeNtTF2RRxIPThsZjmTLHYe2HqTTk0VByTlmSnGfYCuw7dMTkZ
+	 IiT6sAfwE17ug==
+Message-ID: <sashiko-outbox-255260@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 6/8] riscv: unwind_user: Support Minimal DWARF
+Subject: Re: [RFC PATCH v3 5/8] arm64: unwind_user: Support Minimal DWARF
  CFI and FP user unwinding
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207212625.1532012-7-irogers@google.com>
+In-Reply-To: <20261207212625.1532012-6-irogers@google.com>
 References: <20261207212625.1532012-1-irogers@google.com>
- <20261207212625.1532012-7-irogers@google.com>
+ <20261207212625.1532012-6-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:15:12 +0000
+Date: Mon, 07 Dec 2026 22:15:58 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,95 +63,82 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] riscv: unwind_user_sigreturn() misses nested signals at
-  sigret + 4
-- [Low] riscv: stale ra_valid triggers empty vDSO FDE after sigframe
-  failure
+- [Low] arm64: unwind_user_sigreturn() misses sigtramp + 4 on nested
+  signals
+- [Low] arm64: unlocked plain reads of mm->context.vdso in
+  unwind_user_sigreturn()
 --
 
-commit fe5961f484061b54c96d27d8c469171ef798f167
+commit 3970ee676874ef248aea1a5fbf2328e7384a65ed
 Author: Ian Rogers <irogers@google.com>
 
-riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
 
-This commit wires up DWARF CFI and frame-pointer user unwinding on
-MMU-enabled RISC-V kernels, adding arch/riscv/include/asm/unwind_user.h
-and rt_sigreturn trampoline unwinding in unwind_user_sigreturn() and
-compat_unwind_user_sigreturn().
+This commit enables DWARF CFI and frame-pointer user stack unwinding on
+arm64 by adding arch/arm64/include/asm/unwind_user.h and implementing
+unwind_user_sigreturn() for AArch64 rt_sigreturn frames.
 
-> diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
-> index 6f6f3315bc095..bf798263ac931 100644
-> --- a/arch/riscv/kernel/signal.c
-> +++ b/arch/riscv/kernel/signal.c
+> diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+> index 80398ac83c3b1..1cc4f3992e1a6 100644
+> --- a/arch/arm64/kernel/signal.c
+> +++ b/arch/arm64/kernel/signal.c
 
 [ ... ]
 
 > +bool unwind_user_sigreturn(struct unwind_user_state *state)
 > +{
 > +	struct mm_struct *mm =3D current->mm;
-> +	struct rt_sigframe __user *frame;
-> +	struct user_regs_struct sc_regs;
-> +	unsigned long sigret;
+> +	struct rt_sigframe __user *sf;
+> +	unsigned long sigtramp;
+> +	u64 fp_lr[2], sp_pc[2];
 > +
-> +	if (!mm)
+> +	if (!mm || state->ws !=3D 8 || !state->sp_valid || !mm->context.vdso)
 > +		return false;
 > +
-> +	if (IS_ENABLED(CONFIG_COMPAT) && state->ws =3D=3D 4)
-> +		return compat_unwind_user_sigreturn(state);
-> +
-> +	if (state->ws !=3D sizeof(unsigned long) || !mm->context.vdso ||
-> +	    (state->sp & (sizeof(unsigned long) - 1)))
-> +		return false;
-> +
-> +	frame =3D (struct rt_sigframe __user *)state->sp;
-> +	sigret =3D (unsigned long)VDSO_SYMBOL(mm->context.vdso, rt_sigreturn);
-> +	if (state->ip !=3D sigret &&
-> +	    !(state->topmost && state->ip =3D=3D sigret + 4))
-> +		return false;
+> +	sigtramp =3D (unsigned long)VDSO_SYMBOL(mm->context.vdso, sigtramp);
 
-[Severity: Medium]
-Should this check (state->topmost || state->signal) instead of only
-state->topmost?
+[Severity: Low]
+Can the plain reads of mm->context.vdso race with a concurrent mremap()
+of the vDSO?
 
-If a second signal interrupts a task at the ecall instruction (sigret + 4)
-of __vdso_rt_sigreturn, unwinding the inner sigframe sets
-state->ip =3D sigret + 4, state->signal =3D true, and state->topmost =3D fa=
-lse.
+unwind_user_sigreturn() runs without mmap_read_lock(mm) and reads
+mm->context.vdso twice.  When CONFIG_MSEAL_SYSTEM_MAPPINGS is disabled, a
+sibling thread can call mremap() on the vDSO and update mm->context.vdso
+in vdso_mremap():
 
-On the next step this check fails and falls through to the empty
-.cfi_signal_frame FDE in the vDSO, emitting a duplicate trampoline frame
-(or following a stale ra) instead of unwinding the outer sigframe.
+CPU0                                CPU1
+unwind_deferred_task_work()
+  ...
+  unwind_user_sigreturn()
+    if (!mm->context.vdso)
+                                    mremap() on [vdso]
+                                      mmap_write_lock(mm)
+                                      vdso_mremap()
+                                        mm->context.vdso =3D new_addr
+    VDSO_SYMBOL(mm->context.vdso, ...)  <-- data race
 
-Checking (state->topmost || state->signal) matches unwind_user_next_cfi(),
-and compat_unwind_user_sigreturn() in arch/riscv/kernel/compat_signal.c
-has the same issue.
+This triggers a KCSAN data race report and allows a compiler reload or
+torn read to miss the sigreturn trampoline match.  Reading
+mm->context.vdso once with READ_ONCE() (paired with WRITE_ONCE() in
+vdso_mremap()) or taking mmap_read_lock(mm) would avoid the race.
 
-> +
-> +	if (copy_from_user(&sc_regs, &frame->uc.uc_mcontext.sc_regs,
-> +			   offsetofend(struct user_regs_struct, s0)))
-> +		return false;
-> +
-> +	if ((sc_regs.sp & (sizeof(unsigned long) - 1)) || !sc_regs.pc)
+> +	if (state->ip !=3D sigtramp &&
+> +	    !(state->topmost && state->ip =3D=3D sigtramp + 4))
 > +		return false;
 
 [Severity: Low]
-Can returning false here with state->ra_valid still true cause
-unwind_user_next() to self-step through the empty vDSO FDE?
+Does this miss sigtramp + 4 when unwinding out of a nested signal frame?
 
-When a task is sampled inside __vdso_rt_sigreturn and sigframe recovery
-fails (for instance sc_regs.pc =3D=3D 0 after a NULL function pointer
-SIGSEGV), falling through to CFI unwinding hits the empty
-.cfi_signal_frame FDE with ra =3D same and sp =3D same.
+When a nested signal interrupts an outer __kernel_rt_sigreturn at
+sigtramp + 4 (svc #0), unwinding the inner signal frame restores
+state->ip =3D sigtramp + 4, sets state->signal =3D true, and clears
+state->topmost =3D false.
 
-Because unwind_user_next_common() allows new_sp =3D=3D state->sp when
-state->ra_valid and signal are both true, it advances to state->ra and
-emits a spurious duplicate trampoline frame (or follows a stale ra)
-instead of stopping.
-
-Clearing state->ra_valid or setting state->done =3D true before returning
-false (here and in compat_unwind_user_sigreturn()) would stop the unwind
-cleanly.
+On the next iteration, this check rejects sigtramp + 4 and falls back to
+frame pointers, dropping the outer interrupted PC for leaf functions or
+SA_ONSTACK stacks.  Checking (state->topmost || state->signal), as
+unwind_user_next_cfi() does, would handle nested signals as well.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
-012-1-irogers@google.com?part=3D6
+012-1-irogers@google.com?part=3D5
