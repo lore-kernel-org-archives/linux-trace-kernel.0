@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796679658;
-	b=UueRzOCBhfqEBznVoWoJaMY3LbfWzBe3xptrkIH1HJ6G2RzL6VRfch4qll+m+o+csY2i
-	 33x57CcfmzBagWKShLR813C9pKbsNnrB9grwH7jJupc8/JHZBrCbglXpRJLxbmFKrwi/i
-	 lvTHV3gBTQmXLRaqyhYPLN5osINOJIx5qTpsAXUzOKHJ7/lUI5ud2sfusIFKmbaAviXiH
-	 ymUHHZE0k5GEBhP2cvylhl71q53H2XMxEA3ZYEVxENr665Gxpt1VaggaWdl2RwlAc48PT
-	 cOaeL3L50/OBwr/maP+owOnwFg/u+SSBeZEgOJnybWKXkeLF4hJcUXhKVFmjM/mOEbw==
+	b=VyRToqrIws5pC14GGbNIbxafkxkGmtb+OQ73GfGuvoUkWRuTT66i3l2YzrU7ej2duCaG
+	 f40tIPL6RbfoUACNLvmsnbQulPP6Q+1FC0/ukYGOCZBmsMKvUjEr4gF31XI+PR3Vj4YJ4
+	 /Yh+PRO9ySn/JeZbxx1Jl9FFI3rHISG8J41t2JeEmtMJ49g856Lt6+rnXlE8aGr8Fprx3
+	 wVO9YuCXW2zZp3hhHjLl1UPQmMv365zAsLXpft0fBX3OMuxBi1FhBPD7V4FzFkir2l7Yk
+	 u6z6BfnvkNwi9M+NrbvxAtGuKeFDv8LcKdUjLwfzI0IYhjXa4FcTCJz2rqXhU8ut4rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796679658;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DjxpCl98vyypv7Kf/S92x3HFUEaO7GTVjAr/Yw84t2w=;
-	b=Pox68FJixd/kt1+DG2zmy4+aXB8DGs+Q/EcMqkxN4/vl7ml10XEZfMNWCQaq0f/pIl2g
-	 uEO+Qw0IU078mC6UTOd4hwP4A1pUF39o8QbHeWvmJ7NB9RW0e3weSipZVz4q8/2fBW2GD
-	 dezmeVgya30CDEuOoTMwQ0QDdkn5LzGmjMkn+DZLDG+1RFy5PiTuDFNaPwR9I+vPiKK42
-	 AZzx0KEFSwcEtBCck+ISVybJaeJrtSaTkZxDk/Ys6+LHDnkSUF0b1Lh9YmathSz/Y57YL
-	 1Rpa135+RxGPatXbB/WdUEtZy2IHuxAkZ/1A74nHFnduombK6onSIBj4NfjCwx8st/g==
+	bh=ez2JdtkdUtl2pq9RE2lT1og333gJAUPnmT2Z9N2AuZE=;
+	b=TvRbFT9JjxUzWpruC7Oq5cESjzClew363/skXySEnqPdY6inF9jOyi8LBHDXsu6wpTeO
+	 OjmFs6kXxITuYhfdXOBA5KQgrxjGXJfD9G5JKzE2UtPGNu8XXv9C+Tn+zcv7gGJeCEK3G
+	 LcpIhEXJ7u4wZhb1f8tADrfdw0bL/PjeXg00r7OD2r7ziaDHd8fHSiRUGYIwxopVPOx5g
+	 XnwpygbZB6ih3q0mVpP3t5IptGujeJp4+SCm6ROz3VD7mJ/XtqrgIYJFpV1QuS8b/VvT6
+	 3LNi+Y+5q/Pd5zqHpZLvFfsQwRALh0l/9yIZZikXKnoGs9eD0fk40vECb3+BYX40Blg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ydt2XgOP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U77P6tbA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC7B606A336;
-	Mon,  7 Dec 2026 21:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D802C606A334
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ydt2XgOP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DD711F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U77P6tbA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A181F1F00936;
 	Mon,  7 Dec 2026 21:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796679658;
-	bh=DjxpCl98vyypv7Kf/S92x3HFUEaO7GTVjAr/Yw84t2w=;
+	bh=ez2JdtkdUtl2pq9RE2lT1og333gJAUPnmT2Z9N2AuZE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ydt2XgOPnSxmBweAPmb3c5djxIxVaok6tsHeCOPg/6Gt62z9AhfeRzfMYJdsL8NET
-	 3H8MOiOYMYtYjJrywXnWmsxAWQDR6RxdeKWd4Tc+4PZiOLKPpkCL+y51NF6fAyo+XP
-	 CHFHW2xNH6MXK3HNG7UQR7HtXDmp8JebXjN0/JAR3ELJf/fm/V4SwPfql70j6mbQKw
-	 LGC/nNFDnyO6xduu6nXZKp15XiJ7MPJ1EMKLSb8lEZRVSRrqayWCLqSjBTzzHya5Vq
-	 hiS0UtL2ul5MWM9faARwbkDFkl+M4LFAsRDbsAnVhhcAO7ULWi1bFzArveHgRuHBh2
-	 HWbax1HATlCVw==
-Message-ID: <sashiko-outbox-255190@kernel.org>
+	b=U77P6tbACQrZmBAAmlENw2XBkqoDZwUQq6Rl2X6kRO2SWcTWhwGijnB2n803zwLP2
+	 k1MXu8TMDEUqNFxINXAOla4mUKiOmMn7NbR55paB6Np8mHYrCx5xJEU1rprr/MQi5T
+	 9tN3fHxjQpnnLbMAlBDNdkbrzkD1bsygj0ifndJB5a1t1oW01og6/uaArZVJ5epAPo
+	 eU50ZyYg+5ea+S8wks0WI/3zYb23R+SNlB+fHIPDrvx7p80xKJPuMJHh8mGVzALaUg
+	 TrxgTpeB82BU9gsY+n02B4Q5RCCQ3brLwK+5a58pwuVrfG4mfyjwGfJFEdnYLR3eqH
+	 vcVbknvxgeM6g==
+Message-ID: <sashiko-outbox-255191@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 2/8] unwind: Add KUnit tests for Minimal DWARF
- CFI interpreter
+Subject: Re: [PATCH 20/40] tracing/timer: Split clock ID decoding into a new
+ header
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207212625.1532012-3-irogers@google.com>
-References: <20261207212625.1532012-1-irogers@google.com>
- <20261207212625.1532012-3-irogers@google.com>
+To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261207-auxclock-nanosleep-v1-20-0cd360894879@linutronix.de>
+References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
+ <20261207-auxclock-nanosleep-v1-20-0cd360894879@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:40:57 +0000
+Date: Mon, 07 Dec 2026 21:40:58 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,94 +61,57 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] unwind: DW_EH_PE_indirect mask breaks DW_EH_PE_omit in
-  dwarf_cfi_parse_cie()
-- [Low] unwind: test_cfi_security_rejections() omits fde < eh_start test
-  case
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tracing/timer: trailing comma in decode_clockid() breaks
+  print fmt
 --
 
-commit ddc0fa702b1bf6084ed7f196fd59938f6b734820
-Author: Ian Rogers <irogers@google.com>
+commit 2cca741ac6de147edb94b181221b197e6eb510c9
+Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
+ronix.de>
 
-unwind: Add KUnit tests for Minimal DWARF CFI interpreter
+tracing/timer: Split clock ID decoding into a new header
 
-This commit adds a built-in KUnit test suite under
-CONFIG_UNWIND_DWARF_CFI_KUNIT_TEST exercising the Minimal DWARF CFI
-interpreter across multiple architectures, frame layouts, .eh_frame_hdr
-lookups, and malformed input rejections.
+This commit moves decode_clockid() from include/trace/events/timer.h into a
+new include/trace/misc/timekeeping.h header, updates MAINTAINERS, and
+reformats the macro.
 
-> diff --git a/kernel/unwind/dwarf_cfi_kunit.c b/kernel/unwind/dwarf_cfi_ku=
-nit.c
+> diff --git a/include/trace/misc/timekeeping.h b/include/trace/misc/timeke=
+eping.h
 > new file mode 100644
-> index 0000000000000..b409d298ad4dc
+> index 0000000000000..28b23a23d385f
 > --- /dev/null
-> +++ b/kernel/unwind/dwarf_cfi_kunit.c
-> @@ -0,0 +1,716 @@
+> +++ b/include/trace/misc/timekeeping.h
+> @@ -0,0 +1,14 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Display helpers for timekeeping structures
+> + */
+> +
+> +#include <uapi/linux/time.h>
+> +
+> +#define decode_clockid(type)						\
+> +	__print_symbolic(type,						\
+> +		{ CLOCK_REALTIME,	"CLOCK_REALTIME"	},	\
+> +		{ CLOCK_MONOTONIC,	"CLOCK_MONOTONIC"	},	\
+> +		{ CLOCK_BOOTTIME,	"CLOCK_BOOTTIME"	},	\
+> +		{ CLOCK_TAI,		"CLOCK_TAI"		},	\
+> +	)
 
-[ ... ]
+[Severity: Medium]
+Does the trailing comma after the CLOCK_TAI entry in decode_clockid() break
+tracefs print fmt parsing?
 
-> +static int eval_blob(const struct test_eh_blob *b, unsigned long pc,
-> +		     const struct dwarf_cfi_arch *arch,
-> +		     struct dwarf_cfi_row *row)
-> +{
-> +	memset(row, 0, sizeof(*row));
-> +	return dwarf_cfi_eval_fde_kmem(b->buf + b->fde_off, b->buf,
-> +				       b->buf + b->total_len, pc, arch, row);
-> +}
+In include/trace/stages/stage7_class_define.h, __print_symbolic is undefined
+and TP_printk() stringifies its arguments verbatim, so the trailing comma is
+emitted into /sys/kernel/tracing/events/timer/hrtimer_setup/format.
 
-[Severity: Low]
-In commit "unwind: Add Minimal DWARF CFI bytecode interpreter", does
-dwarf_cfi_parse_cie() break DW_EH_PE_omit (0xff) handling for the 'P'
-augmentation by masking out DW_EH_PE_indirect (0x80)?
-
-kernel/unwind/dwarf_cfi.c:dwarf_cfi_parse_cie() {
-	...
-	case 'P':
-		/* Personality encoding + pointer; skipped without deref */
-		err =3D cfi_read_u8(s, &enc, is_user);
-		if (err)
-			return err;
-		psize =3D cfi_encoded_ptr_size(enc & ~DW_EH_PE_indirect,
-					     arch->ws);
-	...
-}
-
-Masking out DW_EH_PE_indirect turns DW_EH_PE_omit (0xff) into 0x7f, so
-the enc =3D=3D DW_EH_PE_omit check in cfi_encoded_ptr_size() is unreachable.
-A CIE with a 'P' augmentation and omitted personality encoding then
-fails with -EINVAL.
-
-Since cfi_encoded_ptr_size() already masks enc & DW_EH_PE_FORM for
-non-omit encodings, passing enc directly preserves skipping indirect
-personality pointers while allowing DW_EH_PE_omit to return 0.
-
-[ ... ]
-
-> +	/* 6. Out-of-bounds FDE pointers (fde >=3D eh_end or fde < eh_start) mu=
-st not underflow */
-> +	build_test_eh_blob(&blob, "zR", /*fde_enc=3D*/0x04, /*init_pc=3D*/0x300=
-0,
-> +			   /*pc_range=3D*/0x20, /*fde_insns=3D*/NULL,
-> +			   /*fde_insns_len=3D*/0);
-> +	memset(&row, 0, sizeof(row));
-> +	KUNIT_EXPECT_EQ(test, -EINVAL,
-> +			dwarf_cfi_eval_fde_kmem(blob.buf + blob.total_len + 64, blob.buf,
-> +						blob.buf + blob.total_len, 0x3004,
-> +						&test_x86_64_arch, &row));
-> +	KUNIT_EXPECT_EQ(test, -EINVAL,
-> +			dwarf_cfi_eval_fde_kmem(blob.buf + blob.total_len, blob.buf,
-> +						blob.buf + blob.total_len, 0x3004,
-> +						&test_x86_64_arch, &row));
-
-[Severity: Low]
-Should this subtest also exercise fde < eh_start to match the comment?
-
-Both assertions pass fde >=3D eh_end, so the fde < eh_start rejection path
-in dwarf_cfi_eval_fde_kmem() is left untested.  Adding a call with
-fde =3D blob.buf and eh_start =3D blob.buf + 8 would cover it.
+When libtraceevent-based tools such as perf or trace-cmd parse that format
+file, they expect another { value, "string" } entry after the comma and emit
+parse error warnings ("Error: expected type 4 but read 5"), while stricter
+parsers reject the event format altogether.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
-012-1-irogers@google.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
+anosleep-v1-0-0cd360894879@linutronix.de?part=3D20
