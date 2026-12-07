@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664249;
-	b=LnSm4DfEOHPQvTUuMAIoWjjtoqhWcu675ZvtLyOCTpd2ra4IKRGjD33pbTmvZrddaTSV
-	 /IXePP3CGh9y24CF+kkDLzD+xlWd6fH1jqc1W4VS6Aukfa2dZ/of62pglZ2Uoo/BrA8OW
-	 6U3I8FwLjdCeRQxVSyNEDeL61d29N6cANJI3Nd8c+8U10ZZnU2TiP1V5dbzfuuws6y1BS
-	 Z7NQqS5sMDbmVLr39EclredMTOIgXwyZf8Oa/jvJ80Ehd2Hs5uaStNluXPGjoGEaumwiG
-	 xldMB+DKYF0K77trhamPfrfGNorSxmsXoqmDm9vkMzEH+0QDkoVsb5nns/9Xgsf+Ttw==
+	t=1796664273;
+	b=RRrlSy3D4Ga5pqQszqUPg2AswKj8knt86TMA/YiT+ZEUIPzKUIxgPukC547IjX5w3Hw7
+	 McTmEEYjeCyJeFivWEonWaQxQgoGS9ZWGh3dTjvxtbuoja/wZjH1MXSpz1JyBYr/Pzfz8
+	 pWIbcsYYytGRTHecavQZmueP8pq9pkrI5ahjwCIqISfSLFfoFXc48x+WWm5sk2A+lZ+aj
+	 96sovojiGf8dexnV62GlEEixJW9e1STesvVWrk+Yn/XilpYNUJGiFilj2Kizj7wWdfStf
+	 KaiTbN7yIPKjtMFLpH3el37quumK1jrdkl2jNQMOYBwL2NsDpRwzp3e5ToGyjaDQRpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664249;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Kf4xKm9LhndwaFut4diL2h+3MRVe/L+68kXQFZuZTEc=;
-	b=2FnA6t6eWOVzXJGbQBoHAlCV9+XS4CH+YyBr3xtqVf85UZ9ONnl2ODzjDx/3RFpwTIzA
-	 uf++mM5ME7gOtu95cN08s65R78R/wXRpz4Gf7k1MH5v3mvfIx05NcCfJSB4dIMSp4RV6R
-	 6P6HEgiMG2EquujfPBxcfNV5IB5agDruBpZ1xha2A01LmcALssei6y6DNIQAs9h4MO3AX
-	 JBy9CQy+5vAvAITs2Mzl2aM5EUiqd0aUYy32WIsj1qfZUo/IO2m+NorfNddrgg99/zJdu
-	 50gk7knXsjtp7e3fRDG9soWDkvKmHi3x2aVSdohPgpJQzR0tkH//LA2TiJRDcOe+GLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=8VIkNKFdSrgvptKbaTJoGeQyeKZIcplHgeJj/ckQvO0=;
+	b=xKHFwzvGA+y5Ej8E3hEgAs+lZd/aA3QpPTilLTa5uXtKLXMfmM/zfs2iIgRCaQ2Ozd8g
+	 ToeMwo+jcId631pYvPbZWYQXIGv2//wQq4/L2oO8r6gx246asgOMEhFBcuSONTp80voEn
+	 Zx0D0LQE+0Vj3i8qJVGW0F+RNii0SFj/l6gvdLsKnA+2b843CcMScT6Rls9RGtYE9uGCV
+	 M2Ttm+wTiAgUYo6U4Emgjre9W0ixCbyW3IQp8SSb7+T6wKPMODT1agfvXwtZ85fx6DGMJ
+	 thCqqNtUDbcOwaW9A8CQl3VLftf8ah1YoVQ3TZDnhSStpMjEOCO3dOr41dXbwjHtYew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OetR4Ama;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uwKEx7Z+;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BC0606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA01606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA01606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OetR4Ama
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A254F1F00936;
-	Mon,  7 Dec 2026 17:24:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664249;
-	bh=Kf4xKm9LhndwaFut4diL2h+3MRVe/L+68kXQFZuZTEc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OetR4AmaW6nnHRJZZ4dZmGagnEB6mMH1P+l6ByJG4Yz+EelTj4s2e0ScyZNfNQ9mo
-	 sFGPJ8WfQQGI2Szx5MtNYJOaY6r6nS1COUhoPYMOQ7mVd8YEkvLGY7Q6VBpOWg/hYt
-	 tMoXWG/7H4AR/MibkWQVhUmME3OyBZCv3Cnhf9pHsRdxXnY7Cn7khtWvclVPdlBht0
-	 Bs0caHNAk5gbnVlhNdHuLux9MYdVqImiYevuFslUBhkcDJTa647CNtjm5FXPUU2lBJ
-	 s1FtIkWEj2rOICfvN6egqhjIwhrHJGo03KtjIhg4Oxfb8bbPxGeyQd/GBujmYjq1pM
-	 9l/RKQqtVh0mw==
-Message-ID: <sashiko-outbox-254600@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/40] hrtimer: Push down the negative expiration
- normalization in hrtimer_reprogram()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261207-auxclock-nanosleep-v1-1-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
- <20261207-auxclock-nanosleep-v1-1-0cd360894879@linutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:24:09 +0000
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uwKEx7Z+
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55ade1de0b4so37476141cf.3
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:24:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796664272; x=1797269072; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8VIkNKFdSrgvptKbaTJoGeQyeKZIcplHgeJj/ckQvO0=;
+        b=uwKEx7Z+o29TuGVSSWd7irQZ9sg8M6q3vQBtVc55JjtIJRG+TRNo/SC0K33GHEFG+3
+         uEtgjS8r6eWr1Pj9aY1spWkz+IafbJlMYYfb85+MpOvwittJ4u1s9gNQUSUcp+kCAmTe
+         qIG+dSbku0+XawEZgYjbVO6Tt5dA+heBiAXl0VZnfJFgBK+5YemUa+kyBVBL/9KWfkpf
+         RUxfOc4N9fVSn7aRv9s9a2poYud7BCue2lmU1uTKYZt8ipm3NLJdP0q+ysCU+8yKQfOb
+         cGW5VNjaT2Cpz9EQx8AvzQNiNx/zV+mUQYcViRsTUxqUDrj/aNSfSXKLASmW3rdCQXrk
+         RYeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796664272; x=1797269072;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8VIkNKFdSrgvptKbaTJoGeQyeKZIcplHgeJj/ckQvO0=;
+        b=VfRieQtHMTabH73dM2lUrPVHfjQ+rWqGrXPEmEXILCi7owHELykZDThhl2PqpBLN3K
+         Yl7QiS2S7cFkLvgx0zR+iPENgpaFuEpRYLfAOXLd70gchzU3l+8IIqBhsWbLRLn3FD20
+         Ux09sFnYJ6+dVZcWmJ/2TYVhetVjrX6QTripXmrS0Yq1jsg/PESCvYhIFIQbTaQL58Wb
+         IsJHjIGi6/fIkxPlJcjv9EGqI4xq87Paq/iQa1Vpp4oytMPpQ3XMmcLyEVPIGtqFPSJL
+         fs5ytrUODDWiXkc1U1wLIDraYyvCY6PmrAfxFCzfJVch6XKRAVC1kmZitRTFDQVuMhxY
+         eqHw==
+X-Forwarded-Encrypted: i=1; AL+hErFvTzIiV0gRZm/r+E6JClIEoXUB0aksiaD4/cVl4xkFL9SztZCEqLIYoPh3KIqw2Lahob4UlH/xnm9/BwbZcvkLyTo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ssc9ULJ48RSJXqZ6fS5AK5tbzGqjhEUwXLLRnM15IKfOaJ45t
+	mYJDsN1d/10CM0jVDvi4/LB3ywivlQ9UMim/MHXJzPI79pY95YvWe/HH99QXbRbgHQs=
+X-Gm-Gg: AZFdTZctSXpfWdVDOar2Kgau95UL7Qw/3cp2QQfi189ykBBwrkXlXOmcvDTj0MYuGp8
+	7cjvRY02nP96k811D9d3Kq+nQSbhU5WhNQqg9BPMqnNwSBUwprmlGqpa5zKqhIu+0qAlr592Ijp
+	FN87oojEyRK5rggI6MQYFDAD7Fwhzr+k6Ihc0TuYGGh54vcqeDYIZZTimNSdtSNw1yk9rbOOgom
+	N9dh8ZqRUggCMRBysKtsRxGHpItNzkPm1l+9q8I9Yz/c8zZXA11GDCM2BTan0Ns3oYAJf5/ZXH+
+	09HIO7dJDPePgJiHXhLtPRGfcp7ET+L4Utc8p42T/XOyxJ5B+QWcGE4onoC/DxSzXBCYxMwORFv
+	44kdJdRgXhGqVPw0kqByOKOXktNjtcNTfiJJK5pcZhjCaZr5mLn5VNbiEizGyohq20qWiaIYIkp
+	efvLvNBmkhj2RPbiS2JGnDGTXLF7D5O6aT+IqeJaLM2pjV9+5m9TMey7pgrnvyh4RvFAw1Vg8Wb
+	Ghrv85yLrxoeML4wyWQoNL6Z5QK917+GfpoKEHLCnHYChh4xf3PchTmarHpbrwh4GBltHdOE2Ac
+	BmvDPNHbBhwfZ2XXXC05GPw5Ya0zBXlOq5jIjFZ7VeIyhXXmouQtj0k1cU0s7gA2AT2TO9DeuJE
+	APZb9CdnX
+X-Received: by 2002:a05:622a:4017:b0:536:5696:165e with SMTP id d75a77b69052e-55e384a3896mr169053781cf.2.1796664271440;
+        Mon, 07 Dec 2026 09:24:31 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3662391dsm96458761cf.4.2026.12.07.09.24.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:24:31 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,77 +88,98 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yury Norov <yury.norov@gmail.com>
+In-Reply-To: <axbL5UqJuopSuMZ1@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
+ <awuVms9ASXmn3Get@yury>
+ <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
+ <awyhjqBjtnHdsNby@yury> <aw8XThqaTZg_yJWR@yury>
+ <179640678376.2841792.12783333256826172134.b4-reply@b4>
+ <axbL5UqJuopSuMZ1@yury>
+Date: Mon, 07 Dec 2026 12:24:29 -0500
+Message-Id: <179666426957.2841792.12489590114591138616.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] hrtimer: deferred clamp in hrtimer_reprogram() causes
-  redundant reprogramming
---
+On 2026-12-07 11:12 -0500, Yury Norov wrote:
+> On Fri, Dec 04, 2026 at 12:53:03PM -0500, Gregory Price (Meta) wrote:
+> 
+> > if so, calling set_mempolicy() is not particularly hot-path behavior so
+> > this isn't really useful data.
+> 
+> Lorenzo asked if this change has visible userspace effect, so I
+> demonstrated that with the most obvious syscall. I'm sorry it's
+> not a hot path in your workload.
+> 
 
-commit 08ae81cf7209e94dc3e6f520de27a564687ef360
-Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
-ronix.de>
+set_mempolicy and mbind are not hotpath in any reasonable workload.
 
-hrtimer: Push down the negative expiration normalization in hrtimer_reprogr=
-am()
+generally people aren't changing mempolicies at incredible speed,
+and if they are they're likely migrating memory around and that's
+the primary overhead.
 
-This commit moves the clamping of negative expiry times in
-hrtimer_reprogram() from right after subtracting base->offset to just
-before calling __hrtimer_reprogram().
+Patch 5 has a lot of runtime hotpath changes but they were using
+MAX_NUMNODES as a terminator which was likely being returned by
+helper functions when nr_node_ids was already reached anyway.
 
-> diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
-> index d48ffa4946ee7..7b91a2c085d5b 100644
-> --- a/kernel/time/hrtimer.c
-> +++ b/kernel/time/hrtimer.c
-> @@ -854,12 +854,6 @@ static void hrtimer_reprogram(struct hrtimer *timer,=
- bool reprogram)
->  	WARN_ON_ONCE(expires < 0);
-> =20
->  	expires =3D ktime_sub(expires, base->offset);
-> -	/*
-> -	 * CLOCK_REALTIME timer might be requested with an absolute
-> -	 * expiry time which is less than base->offset. Set it to 0.
-> -	 */
-> -	if (expires < 0)
-> -		expires =3D 0;
-> =20
->  	if (timer->is_soft) {
->  		/*
-> @@ -900,6 +894,13 @@ static void hrtimer_reprogram(struct hrtimer *timer,=
- bool reprogram)
-> =20
->  	cpu_base->next_timer =3D timer;
-> =20
-> +	/*
-> +	 * CLOCK_REALTIME timer might be requested with an absolute
-> +	 * expiry time which is less than base->offset. Set it to 0.
-> +	 */
-> +	if (expires < 0)
-> +		expires =3D 0;
-> +
->  	__hrtimer_reprogram(cpu_base, expires);
->  }
+the answer can be "mostly there's no real observable change", and
+that's fine.  However:
 
-[Severity: Medium]
-Does deferring this clamp break the early-return checks against
-cpu_base->expires_next and timer_cpu_base->softirq_expires_next?
+> Nodemask_and() measures like this:
+> 
+>  Configuration  Unpatched        Patched 
+>  1 CPU, 1 node  0.2567 ± 0.0043  0.2580 ± 0.0046
+>  MAXSMP         3.4804 ± 0.0408  1.0016 ± 0.0073
+> 
+> Now you see, the patched kernel uses runtime nr_node_ids, which is 1
+> vs MAX_NUMNODES, which is 1024, and it makes nodemask_and() 3.5x faster.
 
-Both fields are kept non-negative by __hrtimer_get_next_event() and
-__hrtimer_reprogram().  If cpu_base->expires_next is already 0 from an
-earlier past-due timer, a later timer with expires < base->offset bypasses
-expires >=3D cpu_base->expires_next and calls __hrtimer_reprogram(cpu_base,=
- 0).
+Seems great.  I imagine there are some hotpath uses of the ops that
+will benefit.
 
-For soft timers, the unclamped negative value also bypasses the
-softirq_expires_next check and is stored in
-timer_cpu_base->softirq_expires_next, breaking consistency with
-hrtimer_update_next_event().
+Don't see a reason not to go take this as long as the uapi pieces
+are dealt with.
 
-In high-resolution mode, the redundant __hrtimer_reprogram(cpu_base, 0)
-reaches clockevents_program_event(), which unconditionally reprograms
-coupled clockevent hardware (such as an x86 TSC-deadline MSR write) before
-checking dev->next_event_forced.
+> In the HTML attached, you'll find more data points for different
+> NR_CPUS and MAX_NUMNODES combinations. The overall conclusion is:
+> switching to runtime number of nodes would accelerate most nodemask
+> ops 3-4 times with this series, and switching to the sane configs
+> would save another 4x.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
-anosleep-v1-0-0cd360894879@linutronix.de?part=3D1
+There is no HTML attached and I don't open attachments from the list.
+
+-- 
+~Gregory
+
