@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674403;
-	b=QeVfkY9KlT3QUZGj7FmmBipjK5eg8mhhj3y0hF46Gt6HWlAhKhgXJhzvR42PhJt4eedJ
-	 ZiIACUMGK6GpOH03rLdRXvtxGevlITp4XDJfaVJHOqZFBka5LxTwOAdtojj4Fr/ArM9zH
-	 YM474L8tLXrisBIB8v0nOS1GK1WLyG3J3XZpk9avNL53IvshMIHk1xfat6i73vm0U4RMC
-	 OlxsaC/NiSZBX7yQDXG5pHinuS/2TcsSG/CYj9cZMlPiev9tExtBJpwv+pb+stIGDutpM
-	 yRiLsjZs9+zoeEiaPcNPyn0bQyEELGFepSOF1KB8NALO67n4x2ys5NKC97eti1BFQiw==
+	t=1796674507;
+	b=yCjkovYfnBHuoGEKz9YzsK8HPf8ITEpL4S9vVteOpQKz+ae6KETUdMn94ZAjYWUewYxc
+	 5GBnEGI7lacgw0lHUuzjFXtxoAPxsykAEomUjS1GRG38F3+Naxoxiy9y4NgfQO+2Nwzt9
+	 HXH9e6Z5vv9sopEuAi9cQXPX4htktqoRELBtysesjeJ6XYqsAP9simVlK+oTGr2GBOjoO
+	 0yMvk+8qPEHpua02sJACTTh7QsTfVHCyUSvZHfL9Km2uZyYxPjr4FxlfMHM0IbLlNI+bG
+	 E+S2LuHz7skvcIUXyMnCgH+UAgPF2Qfv9N7dmHgkSh2dIwCTuBShahB5mE9lOAnupUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674403;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=X50jQQatiynzlmFk/r33I4rYzQ0VYlZ7EJ2yyuquEvA=;
-	b=doaVd30ZNeT+kf/2Ck2CChvSItPY4y2RgByhyOG9Wr2Xgev5CNPTWkfbcWBR1puTFZcQ
-	 Mj4vUVcTw7GhSXmISpcncB8X9bEns/hXKAXFLozBgdPFuX2WepVQUjUkk3G1tyKKDNZ3E
-	 4fOUM6sjfoa478CM0aROJYYs4vKGQzpx1CIc0RU8vrsAXBlPu/S/YxnUeJMD7vimHMJ1I
-	 BbzvpJ/nUcBT+2db/vPBqp8r6y3e/c7YIN2gV7FYM77wM6PNr4d0BYcyUueRK1JbwAh3P
-	 cFeZPg1xvezWbXEW3HmoRecmRBnyJVpt4iDt4Xnc+F9BTpC6kZ/t5MaETSqCOXQpt+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674507;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=tIIaYr5bVi6AxoAB/FqTBaXBin5Nsvh6jb6p9efEBVo=;
+	b=qdkAFt++oG6Icy98WyaA197VYraJkY6+L9yuTsOJlayrLwjdJ6PAwOuW1AXuOB8+utgX
+	 OegoUM5jUyZS+NfQ/p+i2jKUeX2+zzwoOrOztFCZMKGH86X9ueE/5RTeyHx08FeljKQG2
+	 cnVjN40lXFcmTa/xbRLKo8Om+nY5OXI7DHK76qDf89ZYqQoy7VKzaSs/wylkFZtak+Jxn
+	 /87prxvBCaQGYsXgAPSJjWKqPuK3Zx+9lufC5sjc4vNEFfac+Z+kirjgVbKih9RibK1c8
+	 R2mftqe1zGkjPeJD3BEV9qL393sTTOllfoJjiKDYfcJjy5Q+zAW2t1ZetnmjNqwVq0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=P32OZ8eA;
-	arc=none smtp.remote-ip=216.40.44.12
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOiueGz4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E15606A31C;
-	Mon,  7 Dec 2026 20:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3E15606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE7C606A333
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=P32OZ8eA
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B56B2A0A45;
-	Mon,  7 Dec 2026 20:13:14 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id 3073A2002B;
-	Mon,  7 Dec 2026 20:13:11 +0000 (UTC)
-Date: Mon, 7 Dec 2026 15:13:09 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Stanislaw Gruszka <stf_xl@wp.pl>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com, Masami
- Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261207151259.6856a23e@gandalf.local.home>
-In-Reply-To: <axcMzCDtSkvU_6Oo@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOiueGz4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E97C71F00A07;
+	Mon,  7 Dec 2026 20:15:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796674507;
+	bh=tIIaYr5bVi6AxoAB/FqTBaXBin5Nsvh6jb6p9efEBVo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mOiueGz4Tp1znE6G2C3QLUpUyPPlAVziOKqsDP0wCJG0FfIJp1vq1B48LABygtmKn
+	 r4ZF3B5btBa27dlf7cRZ2k/OvSosUoT4+NDvMUXDRmtGVqH0ycZTXb3GEqY6ErvokK
+	 GgAK/FNPMaDwsTO0NF4+SV+b/QyGFg8/vdeinL7h47UIQJOBpTLMNYf/2L0EmNih1a
+	 wZ0HcNKJ6vXrx+E9L1M2IrhuO3CDXE6SYPf1ljkaQ+d6Co+Q8B58Y8IF73IPQMwLU7
+	 c69RXgdQOZXPBvs92THKTsGNX/0GKA+dhw35j2razljlhZHCDvaKF7Zj2h4KLf+5+b
+	 L+jCEu68d8Awg==
+Message-ID: <sashiko-outbox-254986@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 14/40] timekeeping: Add facilities to convert between
+ monotonic and auxiliary clock timestamps
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261207-auxclock-nanosleep-v1-14-0cd360894879@linutronix.de>
+References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
+ <20261207-auxclock-nanosleep-v1-14-0cd360894879@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:15:06 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -72,47 +60,184 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 3073A2002B
-X-Stat-Signature: wzcpbf5ohqesh94gsnxy5h67gk56wnxg
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18AP/PlBzqxJmStkzB/NqAj68XIR+IA4Pk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=X50jQQatiynzlmFk/r33I4rYzQ0VYlZ7EJ2yyuquEvA=; b=P32OZ8eAilrFz1OGfYbaO422Rwt5LDF2ev8aEg9318LGhVcJvWFovj/My6sa4WbaswjZTm7zJ9ULqhB4UfVeUODqW4AANI9kI71EjKa1XetvpcbgcaRBjcBho9tdM+WG1JSE7GWKf3JkVo7wInv85bfYLftAEWCHwRfsq3oP2GE=
-X-HE-Tag: 1796674391-840638
-X-HE-Meta: U2FsdGVkX185zG9jh+p6ws9FWE2U3LBeX3Pg4BrT7/kTr5AFjjgECKp9vI519M7NRPqS2CsmYT4yP9cqE4hxBRQjuRSSK92m6GI0bayrtpeqQrLopFEn7hAvwU4QZYypYphTG1RXH0RSisbWdyf7MpqlZIXqdguUyx+tOUATWeWNt5XRv7XjQ18fLHFbzq5jouqo1UiYMNa7XO/DMyf+SXDAQ2o/BkAei1LcNmOqww8jbBkyhGzkIB4/jTI+qMt1Ezrpr0xXWd3OoRWLtzaDk0zRPV2HKsZX/2quTKKYxE69H6bELAs6BzVUUWGPAHQK
 
-On Mon, 7 Dec 2026 20:45:16 +0100
-Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] timekeeping: downward rounding in ktime_aux_to_mono() causes
+  hrtimer retries
+- [Medium] timekeeping: off-by-one in tk_aux_mono_conv_mul_shr_ktime()
+  negative path
+- [Medium] timekeeping: u64 overflow in tk_aux_mono_conv_mul_shr_ns()
+  under NTP slew
+- [Low] timekeeping: misuse of lockdep_assert() for arithmetic bounds
+  checks
+- [Low] timekeeping: stale function name and wrong shift exponent in
+  conversion comment
+--
 
-> > Now, I forgot what's the issues to doing sorttable and removing weak
-> > functions to module code at build time. That would remove the need for this
-> > patch set.  
-> 
-> One possible reason is the build-time overhead. It has to be done for
-> any build module (or some program has to be run to filter modules
-> without weak symbols).
+commit 964f2234363b4b3a634bafbfd1523a2f8e2afcc1
+Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
+ronix.de>
 
-That wasn't the reason I had. It needs to do the work at runtime too
-(sorting the tables). The overhead of this is really small for build time.
+timekeeping: Add facilities to convert between monotonic and auxiliary cloc=
+k timestamps
 
-> 
-> What I'm proposing is essentially like:
-> 
-> #define __weak		__attribute__((__weak__)) notrace
+This commit adds struct tk_aux_mono_conv and scaled-math conversion
+helpers ktime_mono_to_aux() and ktime_aux_to_mono() to convert timestamps
+between CLOCK_MONOTONIC and auxiliary clocks.
 
-Yeah, but this then does make it impossible to not trace weak functions
-that are not overridden. It may not be a big deal for you, but it removes
-the tracing scope. There's already work to remove notrace from inline, we
-don't need to add it to something else if there's a better method.
+> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+> index 8421502cde344..328b3f17a768d 100644
+> --- a/kernel/time/timekeeping.c
+> +++ b/kernel/time/timekeeping.c
+> @@ -71,6 +71,192 @@ static inline bool tk_get_aux_ts64(unsigned int tkid,=
+ struct timespec64 *ts)
+>  }
+> =20
+>  static inline struct tk_data *aux_get_tk_data(clockid_t id);
+> +
+> +/*
+> + * We need to convert between auxiliary and monotonic clock timestamps.
+> + *
+> + * ktime_mono_to_aux() and ktime_aux_before_mono_and_convert() utilize c=
+onversion
 
-> 
-> [But have to deal with possibility that __weak can be used on data,
-> so introduce __weak_func define and use it for module weaks functions]
-> 
-> This should eliminate the need for handling of weak functions in 
-> modules, both at build time and at module load time.
+[ ... ]
 
--- Steve
+> + * For the chosen shift value of 26, this gives the following bounds:
+> + *
+> + * conv_mult_max =3D 1.5 << 26 =3D 0x6000000
+> + * conv_range_max =3D (U64_MAX ns) / conv_mult_max =3D ~183s
+> + * conv_error =3D 1 / (1 << 24) =3D ~1.4e-8
+> + * conv_range_max_error =3D ~2.7us
+
+[Severity: Low]
+Two small inaccuracies in this comment: ktime_aux_before_mono_and_convert()
+does not exist (this should be ktime_aux_to_mono()), and conv_error lists
+1 / (1 << 24) instead of 1 / (1 << 26) to match TK_AUX_MONO_CONV_SHIFT and
+the ~1.4e-8 value.
+
+[ ... ]
+
+> +#define TK_AUX_MONO_CONV_SHIFT			26
+> +#define TK_AUX_MONO_CONV_MAX_DELTA_NS		(180LL * NSEC_PER_SEC)
+
+[ ... ]
+
+> +static __always_inline
+> +u64 tk_aux_mono_conv_mul_shr_ns(u64 delta, u32 conv_mult)
+> +{
+> +	lockdep_assert(delta <=3D TK_AUX_MONO_CONV_MAX_DELTA_NS);
+> +
+> +	return (delta * conv_mult) >> TK_AUX_MONO_CONV_SHIFT;
+> +}
+
+[Severity: Medium]
+Can delta * conv_mult overflow u64 here when NTP phase slew is active?
+
+At delta =3D 180 s, the product overflows whenever other_mult / this_mult
+exceeds ~1.5271.  timekeeping_adjust() folds NTP phase slew into
+tk->tkr_mono.mult without clamping to clock->mult +- clock->maxadj, only
+emitting a printk_once() warning.
+
+Opposing ADJ_TICK (+-10%) and ADJ_OFFSET phase slew (+-12.5% at
+ADJ_TIMECONST =3D 0) reach a ratio of ~1.58, and under CONFIG_NTP_PPS a
+PPS phase slew alone reaches +-50% (ratio 2.0 with default ADJ_TICK).
+
+When ktime_aux_to_mono() clamps a far-future auxiliary timer to 180 s,
+the wrapped product yields a monotonic timestamp near mono_base,
+programming the clockevent far too early and breaking timer ordering.
+
+> +
+> +static __always_inline
+> +ktime_t tk_aux_mono_conv_mul_shr_ktime(ktime_t delta, u32 conv_mult)
+> +{
+> +	if (delta >=3D 0)
+> +		return tk_aux_mono_conv_mul_shr_ns(delta, conv_mult);
+> +
+> +	/*
+> +	 * The converted time is expected to be rounded down due to the scaled =
+math.
+> +	 * Due to the negation, a rounded down value will now be effectively ro=
+unded up.
+> +	 * Correct for this by subtracting 1.
+> +	 */
+> +	return -tk_aux_mono_conv_mul_shr_ns(-delta, conv_mult) - 1;
+> +}
+
+[Severity: Medium]
+Does subtracting 1 unconditionally here over-correct by -1 ns whenever
+(-delta) * conv_mult is an exact multiple of 1 << TK_AUX_MONO_CONV_SHIFT?
+
+When mono_mult =3D=3D aux_mult, tk_aux_calc_conv_mult() returns exactly
+1 << TK_AUX_MONO_CONV_SHIFT, so the shift drops no fractional bits on
+any negative delta.  delta =3D -1 then converts to -2 while delta =3D 0
+converts to 0, creating a 2 ns discontinuity across base.
+
+For conv_mult > 0, subtracting 1 from the product before shifting (as in
+ns_to_timespec64()) avoids the extra -1 ns when the remainder is zero.
+
+[ ... ]
+
+> +ktime_t ktime_mono_to_aux(const struct tk_aux_mono_conv *c, ktime_t mono)
+> +{
+> +	ktime_t aux_delta, mono_delta;
+> +
+> +	mono_delta =3D ktime_sub(mono, c->mono_base);
+> +
+> +	lockdep_assert(mono_delta >=3D -TK_AUX_MONO_CONV_MAX_DELTA_NS);
+> +	lockdep_assert(mono_delta <=3D TK_AUX_MONO_CONV_MAX_DELTA_NS);
+
+[Severity: Low]
+Should these range checks (and the duplicate one in
+tk_aux_mono_conv_mul_shr_ns()) use WARN_ON_ONCE() instead of
+lockdep_assert()?
+
+lockdep_assert() expands to non-once WARN_ON(debug_locks && !(cond)), so
+it is disabled when CONFIG_LOCKDEP is off or debug_locks is cleared, and
+can emit repeated warnings from hrtimer_interrupt() on an out-of-range
+delta.
+
+[ ... ]
+
+> +ktime_t ktime_aux_to_mono(const struct tk_aux_mono_conv *c, ktime_t aux)
+> +{
+> +	ktime_t aux_delta, mono_delta;
+> +
+> +	aux_delta =3D ktime_sub(aux, c->aux_base);
+
+[ ... ]
+
+> +	aux_delta =3D clamp(aux_delta, -TK_AUX_MONO_CONV_MAX_DELTA_NS, TK_AUX_M=
+ONO_CONV_MAX_DELTA_NS);
+> +
+> +	mono_delta =3D tk_aux_mono_conv_mul_shr_ktime(aux_delta, c->aux_to_mono=
+_conv_mult);
+> +
+> +	return ktime_add(c->mono_base, mono_delta);
+> +}
+
+[Severity: High]
+Does downward rounding in both tk_aux_calc_conv_mult() and
+ktime_aux_to_mono() create a dead-zone that triggers hrtimer_interrupt()
+retries and false hang detection?
+
+Both multipliers are truncated by div_u64() and both conversions round
+down on the right-shift.  Whenever mono_mult !=3D aux_mult and the division
+is inexact, ktime_mono_to_aux(c, ktime_aux_to_mono(c, T_aux)) < T_aux for
+future expirations.
+
+For example, at 1 ppm (mono_mult =3D 1000000, aux_mult =3D 1000001) and
+T_aux =3D 100 s, this opens a ~1.5 us window where hrtimer_update_next_even=
+t()
+sees expires_next < now while __hrtimer_run_queues() still sees
+basenow < softexpires.  hrtimer_interrupt() then retries and sets
+cpu_base->hang_detected, causing hang-backoff delays in hrtimer_rearm().
+
+Rounding aux_to_mono_conv_mult and the shift in ktime_aux_to_mono()
+upward would keep ktime_mono_to_aux(c, ktime_aux_to_mono(c, T_aux)) >=3D
+T_aux for in-range future expirations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
+anosleep-v1-0-0cd360894879@linutronix.de?part=3D14
