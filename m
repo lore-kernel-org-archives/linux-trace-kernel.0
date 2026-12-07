@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677315;
-	b=QO6XddeQm+MwJ6Eg5ji8e+aXoTUjOQfIclDa18SXQvQDWx2WdYtAZvnQMRI5ghYFcpXG
-	 wZsO+UVxnL569fTuioC95AS9+y6g1OftSKuxYFfEoCqOjjDdN/k7aLdP5nvg5PAqjdn6/
-	 2FIT9wSR1PQqJcRSNBXhMT6iIjMU8K4arW8MpX3JGNiatSZ3gIxqwDCctkyqBIcTg+SFq
-	 jCmCE9klGUEvYIOzzmIxUijLmoA1jqU4zSoBsZPgQBANdU6VoLxXCxBWZJXvtLbf+Wcid
-	 O5wjzv3+7eEwEryRiswFbHuYT4Hyf9ZcnjYEyD5Q2FhcSYpVTdS6VcI7FO4piDsjn6w==
+	t=1796677543;
+	b=j8DTEWHHGp2hgOEx/y/3Q+uNY2huTKWwlqtmNOS9YhvRHD+2gNAaozqqAqC3w8RU4xri
+	 z9P0PKWJ0+ej36in30XpDfNn+WLWmTUEe6gcVfnja2YrpM8nNuUh3ZSObSY2i4JabqMhR
+	 p/4gu7zm2l/flLK0u/PM//7KTS7ez6tMzImbJH1/Fx/1GzrU5Se0v/1Ppt0r5grKEJRK0
+	 onqyr8uA2Oa/pEWrHJBBJT9rdyhCDN3sFF+qB858tL2sVbQGIJkd7u6He96Tk/NDfQ/qd
+	 fAnHWZFB8jRopIDhPiza6iReNAkq1+CI6arGoAgofQUZtHA9wmPq3C3OYHyjdfrtR3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677315;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=2Cpx4QKz0ZaMMfmDXegh6a6S/Vh1sJ3ve+AP2G3VblI=;
-	b=Rj/XZuIKYMQ2oaXlilI5RykU9lctXfAhwu43cOUgTmXJvlSthGl0pvp/2VFO+JCgL+IP
-	 dwqexYH9GSoNNT3dcMYQhwiXkD3UFo1oRngZLA1fIsN1CraaHhvx00ioxVmqmPDEW67qk
-	 ir27GI0r/II/a4IKhaT1G6FRt6JzxaZSgLTilbFhMc+8F4A5Ey7Mgl6M7RH0PjbkLstDU
-	 rHTc/n+9q89/I4TJ3pWfw3wgnQ8e38+ukPe38j6Pf3CROiPyR6fErSqlzS07zZeQ2Wi0n
-	 71IeZhjRsEChDZ7l6tQxyU6SeErTZ8t9+S3EgDClz9SPEc0L066GB+gV+oIHpLNIo6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677543;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CBHgVM20BfkaPCQasJvxwIHa/yBgne5DdUrARICXR3c=;
+	b=NkozckQemZFySIq/q0adjN8ZuMvbwe8DzHgvJLhEqMudZbsO2IFyMdEH4N1Ah6dWKJw/
+	 gqpZGl1h4kzudteQDa4MPR1vaVhOvH1ewxpuuhtqhnqPw9jK2WoW2w0Y6UOHdn1xoTr1Z
+	 sjlwLJHLvx0m+Weqmc7aKteYfjnn0dYJ/m+w2yQ+fLGGWu5p/VB8TPiLLTUUAZxd/qNqw
+	 GTXtb8Tq5H78rTPK25NiH71E0YCr8yIvdZZ6ttJ+KWc8gADYpZMgAnRCHy8YnJGIr0jqC
+	 aVyxL8X3/wothK4OBGKKpuEfpKXI8mtDtHvU5h9f6PCGjuFJ5kR/g8EqNj5MI8rQk9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=oxFayCeD;
-	arc=none smtp.remote-ip=212.77.101.10
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fz2k13/f";
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D83B606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D83B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E1F606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E1F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=oxFayCeD
-Received: (wp-smtpd smtp.wp.pl 42291 invoked from network); 7 Dec 2026 22:01:50 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796677310; bh=2Cpx4QKz0ZaMMfmDXegh6a6S/Vh1sJ3ve+AP2G3VblI=;
-          h=From:To:Cc:Subject;
-          b=oxFayCeDoYDMim9UBH7pftJiZXm9bVPzTBiIX1RVRtyOsfYawiuw+UwumSo5BtdOq
-           k1ze5I8XSPhqYJRG+RY5U7tvePFd1MuJ2HLkrhi0sRymOywF5jydaXSzDSvqj8vcX1
-           RYu85laHVEzovIlb+OGlgh1qW1q+PIknNcGk+CACa0Ra8srJBuByWC41V/++ecs/bB
-           5ZP196lIu5x1KMWS86Y73dbf6SDjBixv9P/fcM8/kDOLoFbNLeFtXHHsiSe1FrU6M0
-           WdO2GZNwUbvXt/inGEmCRWYFAAzUAY83dXf/RhVYewXOjK1IgzCzgQQ5ta3GtHaFfP
-           ggAx48/0TXgNQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <rostedt@goodmis.org>; 7 Dec 2026 22:01:50 +0100
-Date: Mon, 7 Dec 2026 22:01:50 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axcevklltJ7smt4e@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
- <axbZLf14HnDcko0K@wp.pl>
- <20261207181941.3384cac2@pumpkin>
- <20261207133246.566a3ae9@gandalf.local.home>
- <axcMzCDtSkvU_6Oo@wp.pl>
- <20261207151259.6856a23e@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fz2k13/f
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921ddd1c983so43243266d6.2
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:05:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796677541; x=1797282341; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CBHgVM20BfkaPCQasJvxwIHa/yBgne5DdUrARICXR3c=;
+        b=fz2k13/fAKqwWX76CQFailStPiSunT446pRCdD9MLSDKsH6Fbrm7XOqvU89YdS6D4E
+         aYGmZpr46P6QEIRXKLk1MG1MW3aFkWAXi1TGoNoZ5rGIjFP3e1Yme+XxBxtpXzk+pQXo
+         ziOE/M+poKBq403+haG7JP+LsEsJ+s9LTkJ5aIZwN92RYF+Xb+OW0RSE5TqV6CJmN7Jl
+         ryUfb8Y/I+KPaEQITFhl0ysof5tnYnXm+DKqtcBCxZ7xemaTZ5rkZHqFAAm1no4wB+ja
+         l1gEu6Ym7ts7x+Z0zWSZ7NCG4coh3LB+xwQPeeNKnjMlErLuCJQNmd/SVDV3CxLu76lW
+         OXgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677541; x=1797282341;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CBHgVM20BfkaPCQasJvxwIHa/yBgne5DdUrARICXR3c=;
+        b=s4OW1Zc0mNhBWEIIZ5OpR144zMtvNmwCZ7OMbPcKg244jXDCeK7BJ0d8CMsJPLT3qL
+         bczepe0vurE6phzK9m7A8cMrOBXJHiDIxKIyJFvdZj2EyhxWVMlhWBUahBdQRwSuv2du
+         FKNERgV2tjDvgPd4c5kcKS05FwIsFQ4gy5/8Z6jQVHZaixxGNMsesxfN3n6OnVaON6p7
+         g+M5ercRiRFP8R0P7bWNe1/ORDSajkGFYvGT5QIbRm3OsyifhMYYEyKETLJe/KSk5Xqh
+         Aebyl3x8r4OGnCo6h52iGlqkrpQE0p+vuUJnTUzndQdfdwjoVgMInhUMUwt3g1DEWfok
+         Av7Q==
+X-Forwarded-Encrypted: i=1; AL+hErH6y/HWu7sGlOZj799HWf79FKUIYb544yArOMOFpdtGCwemONFw2IppDak8sLdH8dkaaMD/9n98hoFWLyjBbypPHmQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIBnTanJGPIn8UelROwoK0o0bsTnuaxyAWXOZ1Fr7D8P+caxRB
+	WjMj0sZDdfBJJQq97eVRmfxtrBCqlQkfdprtFhl1wRkQSaFVrk9VxUcJ
+X-Gm-Gg: AZFdTZdOrIWJVtvEPEUF/pJb2yjsck0PO5WbXob2YDOLA9JgolU5pGZzu99r+DVtB9x
+	HWi07c4Xeq51Y0P/3mDcPrULOTmkOVbhvGhtrcUzx/ysxnmawqFlXilqLuJevgPFP/S0kTlXAaj
+	pySs4P8OJxBUDa3l6zviZa1DiE2aiTHUxAOCPxNWLyMjFGCE6p6qAbkVGshi1WUBwSyH0R8enIs
+	+zH84Nok+B587DoOpoOLJID64S9w/col03GR61LEIp3dnBMxjQSvRJP3A6rDNWEVnREuxPhvjPu
+	TzPoq5AkzWzDOi2w8168K1iMey2R5qXv46s1OliItNCbXzIm+V8tRkvQkPucdxwNQDw7Ja70SRI
+	vMmrscHJWfjZk6gw2IT+zFIg7iIFXpYEEQWuQcv1RRPCbES6gha8XIw1JjoZvC3b2LdaAfJ3BK6
+	e9jMtzYFNy66S1MzR28uj8nQhWfrxsLavKq5ABFHh9kVznNgNdtM32vUjlUrKoCmuQxDwZOwwna
+	yGDwKRT1cQoUbW+pgKb/7TXYHysBIgw2qQkRjqeOR+cTSYmC5ViicqCuAS/zxBMlr1qYPQQuU6m
+	YCaUXOQUaTUgvOm3JppjU83AHHIsZXj9bUIBgURnT9+/CUC14jt55YZkIyzRC5DCmuqcjeESxet
+	gNumh2YgIDWXihGsw7CL8R3QpMwWhtI+Y3H6QwA==
+X-Received: by 2002:a0c:f08d:0:b0:921:efac:ba70 with SMTP id 6a1803df08f44-921efacd8a7mr122434796d6.25.1796677541047;
+        Mon, 07 Dec 2026 13:05:41 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e2de8sm99716846d6.3.2026.12.07.13.05.38
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 13:05:40 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	x86@kernel.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v2 1/3] llist: add __llist_add_ordered()
+Date: Mon,  7 Dec 2026 13:05:32 -0800
+Message-Id: <20261207210534.47295-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261207195038.15302-1-evanfengff@gmail.com>
+References: <20261207195038.15302-1-evanfengff@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -83,60 +115,46 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207151259.6856a23e@gandalf.local.home>
-X-WP-MailID: d9bb757d8a8c3446c902cb8c710cf1da
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [gQN0]                               
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
-> On Mon, 7 Dec 2026 20:45:16 +0100
-> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> 
-> > > Now, I forgot what's the issues to doing sorttable and removing weak
-> > > functions to module code at build time. That would remove the need for this
-> > > patch set.  
-> > 
-> > One possible reason is the build-time overhead. It has to be done for
-> > any build module (or some program has to be run to filter modules
-> > without weak symbols).
-> 
-> That wasn't the reason I had. It needs to do the work at runtime too
-> (sorting the tables). The overhead of this is really small for build time.
-> 
-> > 
-> > What I'm proposing is essentially like:
-> > 
-> > #define __weak		__attribute__((__weak__)) notrace
-> 
-> Yeah, but this then does make it impossible to not trace weak functions
-> that are not overridden. It may not be a big deal for you, but it removes
-> the tracing scope.
+__llist_add() adds an entry with two plain stores, which the compiler
+may reorder.  That is fine as long as nothing else looks at the list
+meanwhile, but not when an interrupt or NMI handler on the same CPU
+walks it: the handler could reach the new entry before its next pointer
+is set.
 
-Yes, that would make them impossible to trace. But we are talking about
-only ~30 functions. All but four of them either return a default value
-or have an empty body. It might also be possible to make those four
-functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
-that.
+Add __llist_add_ordered(), which sets the next pointer of the new entry
+and only then makes the head point to it, with WRITE_ONCE() and a
+barrier() in between.
 
-> There's already work to remove notrace from inline, we
+rethook_hook() will use it for current->rethooks, which the stack
+unwinders walk from interrupt and NMI context.
 
-FWICT there are tens of thousands of inline functions, so that is
-indeed a big deal. But weak functions in modules, IMHO, are not.
+Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+ include/linux/llist.h | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-> don't need to add it to something else if there's a better method.
+diff --git a/include/linux/llist.h b/include/linux/llist.h
+index 413249764f7b..129f38ee6acf 100644
+--- a/include/linux/llist.h
++++ b/include/linux/llist.h
+@@ -270,6 +270,14 @@ static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
+ 	return __llist_add_batch(new, new, head);
+ }
+ 
++static inline void __llist_add_ordered(struct llist_node *new,
++				       struct llist_head *head)
++{
++	WRITE_ONCE(new->next, head->first);
++	barrier();
++	WRITE_ONCE(head->first, new);
++}
++
+ /**
+  * llist_del_all - delete all entries from lock-less list
+  * @head:	the head of lock-less list to delete all entries
+-- 
+2.39.3 (Apple Git-146)
 
-I hope that method will be simple and fast (no code is the simplest
-and fastest code ;-)
-
-Regards
-Stanislaw
-
-> > [But have to deal with possibility that __weak can be used on data,
-> > so introduce __weak_func define and use it for module weaks functions]
-> > 
-> > This should eliminate the need for handling of weak functions in 
-> > modules, both at build time and at module load time.
-> 
-> -- Steve
