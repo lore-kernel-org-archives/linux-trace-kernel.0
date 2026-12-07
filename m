@@ -1,65 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659915;
-	b=bO5b0Qo1J2lskQT5MenWLF5bTxm2RhvGsPS4gCbXNOqojRCv/aC/eegnIe/UrEKct5Zn
-	 TPjYknljuf6qPACjfneAZIVzFcK4uW4Bl5TbyaQ7MlNZ/iyXyuk/BdsroMrTxfkGgPyEC
-	 HNTM3UY8TCDC5QcpKKRavqQMsV1sQWwmU0/DhfogkmHNaRkU8Fnj/3Bhu4BA0SkYjDCce
-	 SHHrfi7aAicwzpOsytCSpKnpoOusbd4cTZqa/7SrrRDJAzTl6hrNan2D4i6wUBBxCjbDl
-	 yvEur41KR0fyV6ONmJClhK9pkj82Rn4StTJWwziNPyUrRcEwyspDFG2733vgvpsSu2A==
+	t=1796664197;
+	b=TecapoRQu/K2jzl0vzPWSJaf5dZA0m9hBSGEPxZgDLUGqy2DbWFkubqkoyYh2XEKIrBW
+	 lLAtpu7XDhc5yhD05sL/Yx/dnueof01jp9DPikiE7RN8fvLFqUxRy89DElz0QzVbXCVzd
+	 gP5vGR/Gyl6d88D6oN9w0jjYCsQfA5rbOQF2qFtXQSisViV+cj/2sh3hJHM6WhSqf5lCm
+	 ZSRjiUsmbpCXhnZRkpPRNNNnLet5hbXfb3ZgQ4mB/piSlTntFbVcaEC1bb+hGd8kTFAth
+	 XphNIEhUIHnncfq2ksgRuub++dxcyM1SSUeLsxFg8d0+HuS9zwCaf8xJuFnROjEwS+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659915;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=C8ovtBqMCRwUruxXgHetlWlmfRmZSraLNqXcdzezGjE=;
-	b=MQtWFJKDGP72qUF+21CyPOy6G/iqwEfgOCOr3a10EPT9kNbwNlKUV4R/tXuZqiZqGnEG
-	 FR6BOEgce0qF5I5KBxrIG/ALjij7fmMzNevxymOwSj6WoLC6JiEYnabTY5HtWOmzUwst6
-	 tb7N0LoF+TgS581ycQIAW3T6ntyatPUn1YIafTYjslepwTWqlJPqiOnPeiCrcpIfyYqVd
-	 Z62SZbx7UT4eDSdsG95YUIt1AvJU0klTK32F4hpIAaHVLzdaAveXEoE4NzdaMTa53lmb3
-	 NfF6wZZbnFeb+EvLIVX80wRkEtID5AdsqJ9Ujvb3rbIfGvINfk8Aa1cG1UJCQBR3TYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tkGJM1dajQPr3QHdgDb1TfDO/F6hR+NDUL0JRpGHYtk=;
+	b=G6T166SZqHKKKN9ZIsgkXXAlUo2FyQ6oeEDU0fbXVmoim+d5DVXd3ZVDr2ZkTalmNgJ+
+	 UnN1dg7arfnt3/iLA+h1yGjptTqy+bMWAM6axCZOyrhoSd+K/YwtcBGtACcfVj1M3M+H5
+	 Kdn8xggq+jGwm5+oCHSX0k4A6J52NpVNy4fdDHgKJsaHeSKRgsn1AzHk7O022EZQeySPg
+	 l2VT/0IwBVK3KpsF9Qv/C1vDG/u8bym66CQFVCHCdVBPaRGRNaVq/AT2iqfqlLgodNWdi
+	 wFmsI0VxoO9IZvP3hLUWncyOBwaSOubcml/IsK7UXI6puDyOrZP902ZFaUaVRA5/dew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JMAlkpe1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=v9+n4ByS;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwxIlmTC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D87606FC47;
-	Mon,  7 Dec 2026 16:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D87606FC47
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E38606A31F;
+	Mon,  7 Dec 2026 17:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JMAlkpe1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=v9+n4ByS
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=C8ovtBqMCRwUruxXgHetlWlmfRmZSraLNqXcdzezGjE=;
-	b=JMAlkpe1rRaQPMcMAO/+VlMhaUtV/55rSZBqTC/y6hVDUemmhk/N0ZGksrYlhA34w+jxeR
-	4vKHiEv80uiWaMf0/Qa2XB8sg8Zq/jwmvuIachwg3KzZH2FW62IJDi4MPT8IrQKV5+1OCv
-	Vkj4s3fF+pWVpg1Sh8Jouxq5LEw4b97BVly3d0J06SUdfknekV/rscRNmzq/OiBrT/jwFy
-	uOiptnnU6tAdpBNcOQURAVfCAxWLp2/WeKGcNdnf4o2KS9mgmwl895fQV0jLe66Ttgn9Fp
-	VrXkIFobp044KDk+GInGhJkuoPgrn6pa8GZ4qqKeXuSmd1iWLYefo/QbxVEkZQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=C8ovtBqMCRwUruxXgHetlWlmfRmZSraLNqXcdzezGjE=;
-	b=v9+n4BySwZQPJi4PirJ54C06pk8rR62mfajt2RN883KCpDJbJU3bz1xrDEJm7+ReRe6HL8
-	+Gq2yyDcrnnsqZAQ==
-Date: Mon, 07 Dec 2026 17:10:41 +0100
-Subject: [PATCH 40/40] timekeeping: Copy only valid auxiliary clock
- conversion parameters
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwxIlmTC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6E01F00A10;
+	Mon,  7 Dec 2026 17:23:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664197;
+	bh=tkGJM1dajQPr3QHdgDb1TfDO/F6hR+NDUL0JRpGHYtk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dwxIlmTCBNHdWrSlxF+C2M9g03kazdTSZZoJg6DEk18KN7FjB54eTXUbPIDSpdO9J
+	 JjAKbMmQNj9wmzBBep6sB3ZNLYIr+kFwFdXbRzyRiHt63ou0+ncrMRdt/gnOilHw0A
+	 +3H92bslBeq0W9ssnIEOm8hnZpVDkTejNIo04I+kiCgKtFNzVooG1q/mZ7YUKhBa73
+	 D3NpXX+5pcohibkyzuD+pQ/SvE3f28dQl/SLPdRQLm1qH04WVts+M2jVww57VRHnWR
+	 iorcRmENxo01Gc7BBURwOO2j4MiQWsDFG6xpISOZ7O9yTn41ASnPQF3uJGdK0OuBKS
+	 nAkKhwqGIY9pw==
+Date: Mon, 7 Dec 2026 17:23:07 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <axbnQceV3Z-BsCSf@gremlin>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <aw1i4o4RrVpUg3L4@gremlin>
+ <aw1lKtNfLdFQpm9b@gremlin>
+ <axCEQ6dTrixtVh14@gremlin>
+ <axCVcR5O9JY8cQUi@yury>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -69,108 +77,29 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-40-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Anna-Maria Behnsen <anna-maria@linutronix.de>, 
- Frederic Weisbecker <frederic@kernel.org>, Ingo Molnar <mingo@kernel.org>
-Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
- Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=3069;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=acx863nAKvbF4/o/+mbp5JaToL7G2aRHx8PbOM/SZCk=;
- b=A3layuDn1+i9/ErXlSdRvTC+zHBG8oJWhyifLdhCZAUXbMikCXBFCyOLX3/WvO+Td94ZJJUU+
- clkZzdJQOQyBOg8Idun+bA9ZupY4dQkZCCRWlYq8rBycjGQJzAqzEuu
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axCVcR5O9JY8cQUi@yury>
 
-The auxiliary clock conversion parameters take the most space in
-'struct tk_clock_offsets'. As that struct is copied to remote CPUs,
-the amount of copied data should be minimal.
+On Wed, Dec 02, 2026 at 05:02:25PM -0500, Yury Norov wrote:
+> On Wed, Dec 02, 2026 at 08:50:25PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > Yuri - you may have missed the below because it was sent as a follow up to
+> > original feedback, thanks.
+>
+> I tried to answer this and some other questions, and summarized it in the
+> html here:
+>
 
-Only copy the conversion parameters for the valid clocks. Invalid
-conversion parameters can not be used anyways.
+I guess I wasn't clear :) I was asking - what are the user-visible
+i.e. functional _changes_, I didn't ask you to send me a 1.2 MiB HTML
+document :)
 
-Align the conv_aux fields to touch as few cachelines as possible.
-While the size of the structure will increase, its number of cachelines
-will not and the alignment hole will not be copied anyways.
+You make a userspace-visible ABI change here and don't mention it
+(cpuset.mems, tmpfs mpol=, 'N'), or how you tested that everything still
+_functionally_ works, or why you're doing any of this.
 
-Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
----
- include/linux/timekeeping_types.h | 11 ++++++++++-
- kernel/time/timekeeping.c         | 14 +++++++++++++-
- 2 files changed, 23 insertions(+), 2 deletions(-)
+These are basic questions, but I really don't have the time to repeat
+myself over + over so I'll leave the review to others. Thanks!
 
-diff --git a/include/linux/timekeeping_types.h b/include/linux/timekeeping_types.h
-index 790eef8eeff1..2626a664787c 100644
---- a/include/linux/timekeeping_types.h
-+++ b/include/linux/timekeeping_types.h
-@@ -2,6 +2,10 @@
- #ifndef _LINUX_TIMEKEEPING_TYPES_H
- #define _LINUX_TIMEKEEPING_TYPES_H
- 
-+#include <linux/align.h>
-+#include <linux/build_bug.h>
-+#include <linux/cache.h>
-+#include <linux/compiler_attributes.h>
- #include <linux/types.h>
- #include <uapi/linux/time.h>
- 
-@@ -51,7 +55,12 @@ struct tk_clock_offsets {
- 	ktime_t			offs_boot;
- 	ktime_t			offs_tai;
- 	DECLARE_BITMAP(conv_aux_valid, __TK_POSSIBLE_AUX_CLOCKS);
--	struct tk_aux_mono_conv	conv_aux[__TK_POSSIBLE_AUX_CLOCKS];
-+	struct tk_aux_mono_conv	conv_aux[__TK_POSSIBLE_AUX_CLOCKS]
-+		__aligned(IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS) ? SMP_CACHE_BYTES : 1);
- };
- 
-+/* Avoid unnecessarily impacted cachelines. */
-+static_assert(IS_ALIGNED(SMP_CACHE_BYTES, sizeof(struct tk_aux_mono_conv)) ||
-+	      IS_ALIGNED(sizeof(struct tk_aux_mono_conv), SMP_CACHE_BYTES));
-+
- #endif /* _LINUX_TIMEKEEPING_TYPES_H */
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index e1760df5332a..0824c8629411 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -3326,6 +3326,18 @@ void do_timer(unsigned long ticks)
- 	calc_global_load();
- }
- 
-+static void tk_copy_clock_offsets(struct tk_clock_offsets *dst, const struct tk_clock_offsets *src)
-+{
-+	unsigned int id;
-+
-+	/* Always copy system clocks and auxiliary clock validity flags. */
-+	memcpy(dst, src, offsetofend(typeof(*src), conv_aux_valid));
-+
-+	/* Auxiliary clock conversion parameters are only copied as needed. */
-+	for_each_set_bit(id, src->conv_aux_valid, ARRAY_SIZE(src->conv_aux))
-+		dst->conv_aux[id] = src->conv_aux[id];
-+}
-+
- /**
-  * ktime_get_update_offsets_now - hrtimer helper
-  * @tko:	Pointer to a timekeeper offset struct to store the offsets
-@@ -3352,7 +3364,7 @@ ktime_t ktime_get_update_offsets_now(struct tk_clock_offsets *tko)
- 		base = ktime_add_ns(base, nsecs);
- 
- 		if (clock_seq != tk_offsets.clock_seq)
--			*tko = tk_offsets;
-+			tk_copy_clock_offsets(tko, &tk_offsets);
- 
- 		/* Handle leapsecond insertion adjustments */
- 		if (unlikely(base >= tk->next_leap_ktime))
-
--- 
-2.56.1
-
+--
+Cheers, Lorenzo
