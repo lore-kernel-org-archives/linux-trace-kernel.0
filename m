@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.155
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622672;
-	b=4eClrdb7MkUdkhhz3v3UcFfM+vxXHsKDNe16/XFrtozT4v0N22jUs8dApzlw1XTLhBxb
-	 SsUaFDvG8MSokil3NgwUuxOjeupOrDyaGG9GwLXnIBKDabUKTMg4uWNBKcVuuHEVsYrvf
-	 1MBXNfYBAgIjyjIAJImOD2SGE6Qh3Z2aPOPi11ig//zSoofcfnY9/P0DCvmnhDWgj+qZn
-	 6VOgvkQfcUPwx66pPbJXx2Kt12nZuMW9xm6rkJqzfTMhTuJuD0CFEs/KFOUR18pl+Dqq3
-	 9dWT4CKFAzf8qqInO6FCUQaLAQwug2/ysOm0PGpH7KFx1T/1IvgGhC7S0mpGL6+Wt8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622672;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=QeawTGnMtykfaF3w6qtDhp3qO5GLk6LxdU1JrgldDG8=;
-	b=sfIxJgnex0W3E+bkQ5njum79LrDCZ2aeHFkjRR3IWhtv0vA9nIbBT1A5CZCTzAs1BXY3
-	 N9UATHEH2azKf4SveG5ln37bRy9scilokMHqCXozyS1z76sFnUpE6+lbHYlL0YJl/w1J9
-	 rGmX6b8rvUO92NG7HJcTadjwDbcGiP8VZbiMfxgYhESAnEqAU3DCwN+Ts8IQdgz1k0mMZ
-	 r6CVwF1j1LkPE8UvUva04tJwBE1JLpSDPGEqqXyyyjJs+DWzJ2K6adssf8ibBUiMVmOof
-	 tQ9U/JXN1LDiljxSPEgwfI7mwNBFG58jF7Hw3xwFH94FTQnHY8Ilf22ga03rj9YuOYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ew8qexWp;
-	arc=none smtp.remote-ip=91.218.175.155
-Received: from mta0.migadu.com (out-155.mta0.migadu.com [91.218.175.155])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796629897;
+	b=PfdbyqiVf73nOhjuFi4qFIUZyS+um8Qsq8dQdcTtFxzt7KNfZ+kBi3BtxHg4xbMcy1GW
+	 SQ/e1Zv4wsHSxxgBruR+Byv3OyiMONWQ4sHPwiA726FH3N0G7FaRs/rftS5CPiwPhKrso
+	 /UIYfW0aBBOzDBAhAOzhJxeUFlMadOXfZvddpihuUt0KbJvvtbbZEr+P/tdHGw17PP/oM
+	 V+mJMFt7r9+/ragTJ7/McztVYuhMSmvbh/YYw08f/2BvNyhMYn/VQu8+kLI3rALtjWJiE
+	 6ZOHNGabWSzFqPTaZsvk1sGmYKmmDW4VVvYpQ2iGRqNdeyC/q6Zv5akD/Pa7HQZn2xw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629897;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	b=RV3a9+fwZ9v3yRj7Iwi22WDb5n6UTyF2RGiWba5v+T5Gif53Nl3+QgA70H0Wl0/jphWz
+	 wKa1ig6QM1S9fLSyHPK2CwZW7bI53AjfLqA5yuofGixcJhgvgpkdvasoXHzkZ6dy001KH
+	 uzs/AqEKQa8aoa5RtKzASD/M28xhybYEA7x292BKPFiR1UnXNcog0JJ3TXo34LoktM/3J
+	 T7kxm0iKOgZTWjQa/ZKgdYyL3mNQHmboMe0d1MT23JrQABZXcICWbnO1Xglp8aCQy7s2w
+	 nrK7dUscjI8CelHqYiMdLIaRy4cWop9EyqK4vK+Iuj53ee48EstS3JAv03v1UP6jjlw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30A606A32F;
+	Mon,  7 Dec 2026 07:51:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796629897;
+	b=aFj85Y4PjoGMzkyTw94ggaIkRBTAqCwTLrIZjl3u0WzE6ds+52uuWUNmePykPXWSyTFx
+	 TqbHgTze5MdeWan/uVpy8H4V5tlw3W//RU2bUriW/jf6z/93g5q1Gw9lTJkKdWDBoHLRn
+	 mEEc/qyP/Qen3ZAPVhG7Yqxttia0wKxYqJn1eMg/mex3eLfzKPUmv0xZPZGHzVoF1qPyj
+	 Mi/ihIYi0HA1uTM8VEjP4B9NihlqNqs3aTy28+bpWL4YgMh/JI6kQXwts97RvKiQNV+Tj
+	 QJ9qGTlRrTPAmjQDIMX/5VPVNBABn6U8q65LjzPSFFaXiUn71MC0zYMP04bE2X3vjow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796629897;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	b=QrW5H5Gt8lVTWVekcdtDisZzs63KWKBPyYaw00MaQ9jhnsES9gsVgVsJqgcc+V+8ULLO
+	 8zpBVrLS2gxdrmhWvocqAIH/XWlI2rlVNY1CwQixdw2csGRADRAPrJa0FscFaKZncB4+R
+	 E/ie2Aa3FwbB9nSqrsTCiTpChul+e3LifdmOJp04bWeIoIWN3DpBzekOV6ez2SUOXSxfS
+	 zuUDvXlbo5Lv8RHnV336h/qLOgaGmN9d+jCKtrBg39GOtfMYv0PMZLdiA/TNjbNpYGpha
+	 PXrNDmJ36i8dwOYNoCjJJlC0BPAy0JZPVHwCnJ+mzrUorJ1HVZubX9KGN24NjwQfLEw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A73F606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A73F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ew8qexWp
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fp5oxNJfVRMj+65B36/XHByySySKBWlMV9WEnzY160U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796622670; v=1; x=1797227470;
- b=ew8qexWps5jBUR3bKPS/CYPykbNqeum1kRHO5QXRKB0dkCVUYVuQ9tg7l+Q7U0suu+HpFD70
- CyJPFDggSWxk6B+tkKJrOAjKt16/7XIiK2pi6o2dtd39Pt0ww+AtwYpESQyvbthZ8bWzcEe2Kqb
- 4FBC7OdkeyCLgPhD0V8icr6k=
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c98d7fa43d866ad4;
-	Mon, 07 Dec 2026 05:51:10 +0000
-X-Mizu-Trace-ID: c98d7fa43d866ad4
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 07 Dec 2026 00:50:47 -0500
-Subject: [PATCH bpf-next 2/2] tracing/perf: Wait for a normal RCU grace
- period on kprobe unregister
+	by smtp.kernel.org (Postfix) with ESMTPS id B82841F0093B;
+	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796629897;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UpgfSYhTUKvtkkiAheDBrfF1U5AZTuRWxDIZEkdKQbJ/T1oOohfWeusSmDw1ZsDh/
+	 cce+WQpFz6BvpjAUWnC89rUD679ZhS/Ft5l0i1dvoa/5dUbYNHOoTF+780bmXwnyZw
+	 WY7t2E0C4ii+cuSScbZKiZ5E0DpOtFYdXl0s4gEDCOYiTmfWrvXMSViFKxM+c8shpS
+	 iXuDR4KxRlD5Spg4XSk7+IGHndE6meBsOdgcLD17w8veoI32j4OMX91LSjWIfi6eOY
+	 LELtNLis9By7z5VSvERz736V6YaqnwL1yfRPGV9JenjowcqITyDUy6u/tlotDHH9mq
+	 WBgtHwmSjhQ0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4AAAF50B8F;
+	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
+From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/2] kprobes, module/kallsyms: speed up large-module
+ symbol lookups
+Date: Mon, 07 Dec 2026 01:51:34 -0600
+Message-Id: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,87 +86,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-wip-bpf-detach-kprobe-gp-bn-v1-2-8aaad463796d@linux.dev>
-References: <20261207-wip-bpf-detach-kprobe-gp-bn-v1-0-8aaad463796d@linux.dev>
-In-Reply-To: <20261207-wip-bpf-detach-kprobe-gp-bn-v1-0-8aaad463796d@linux.dev>
-To: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Andrii Nakryiko <andrii@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Ihor Solodrai <ihor.solodrai@linux.dev>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Jann Horn <jannh@google.com>, bpf@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBAAf6Xs2YUmgqFeBT/Aa/GQbje69pGQV
+ VFK/92oxxmYWUA5CyvsqwUyP0UlzgXMpgK6+vnCKH1hsLXdGVs7HFKOHStOscfBj6O+J8UUCbf
+ OeTIhNJ4aKHnKHOT1W7dwOh7g/Jf66G5M9+8U1vUDyue+8IEAAAA=
+X-Change-ID: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
+To: Naveen N Rao <naveen@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-modules@vger.kernel.org, Lawrence Lin <deduce@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629894; l=3338;
+ i=deduce@gmail.com; s=default; h=from:subject:message-id;
+ bh=k3cURplXSNgeoU9vCyCISELBq8RGXrAK44O8FEkuisU=;
+ b=SDAAiGNfXY2QYesilitsd0Be37dJFKpJmrzpepi0MIEpKM8aukhy8M3rg+N3uzv6g6Pb3FWpv
+ RbagLBqAxR1CrGFvKMMaDlbmxtcNmRDOWysWucf07jLkFWiIXK3xOwe
+X-Developer-Key: i=deduce@gmail.com; a=ed25519;
+ pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
+X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
+ auth_id=1106
+X-Original-From: Lawrence Lin <deduce@gmail.com>
+Reply-To: deduce@gmail.com
 
-perf_trace_event_unreg() calls tracepoint_synchronize_unregister()
-before it frees the per-CPU perf_events lists of an event, so that no
-callback still walks them. That waits for a tasks-trace RCU grace
-period, which faultable tracepoints need, and for tracepoint_srcu.
+Registering kprobes against large modules such as amdgpu (69,780
+symbols on a Ryzen 3 3200U system running Linux 7.3.6) spends most of
+its time linearly scanning mod->kallsyms->symtab. On that machine,
+writing 500 probes to kprobe_events took 3.92 s (7.85 ms/probe) with
+the module prefix and 200 probes took 2.64 s (13.22 ms/probe) without
+it. Each registration can hit module kallsyms through
+trace_kprobe_address(), __within_notrace_func(), _kprobe_addr(),
+within_kprobe_blacklist(), and is_cfi_preamble_symbol().
 
-Kprobe perf callbacks run from the kprobe handler with preemption
-disabled and need neither, yet every kprobe perf event released waits
-for both, about 20 ms per event.
+Patch 1 returns early from within_kprobe_blacklist() when the target
+address falls in a module that has no blacklist entries. Patch 2 adds a
+lazy RCU index (address and name arrays of u32 symtab indices) to
+core_kallsyms, populated on a workqueue on the first lookup of a live
+module with more than 64 symbols, so module load adds no sorting or
+allocation overhead when symbols are never queried.
 
-Wait for a normal RCU grace period for kprobe events, which covers the
-preemption-disabled handlers, and keep tracepoint_synchronize_unregister()
-for the other events. Update the comment in disable_trace_kprobe() that
-refers to it.
+On v7.4-rc6 in virtme-ng (4 CPUs, non-LOCKDEP config) with a 32,768
+function module (65,550 kallsyms entries):
 
-Exit time of bpftrace after SIGINT with N kprobes attached through perf
-links on a 32 vCPU VM, kernels with the previous patch and with this
-one alternating over 3 rounds of 3 runs, median and range in
-parentheses:
+  kallsyms microbenchmark (2,000 lookups, warm):
+    kallsyms_lookup_name("bigmod:<sym>"): 318,899 -> 14,292 ns/op (22.3x)
+    kallsyms_lookup_name("<sym>"):        317,457 ->  4,359 ns/op (72.8x)
+    lookup_symbol_name(addr):              64,093 ->    159 ns/op (403.1x)
+    (2,000/2,000 address/name round-trip checks matched)
 
-  kprobes      before (ms)        after (ms)   change
-        1    181 (172-200)     164 (157-165)      -9%
-       20    804 (790-823)     598 (566-610)     -26%
-       60  2095 (2057-2152)  1514 (1432-1540)    -28%
+  kprobe_events registration:
+    cold mod  n=100 :  334.93 ms (3.35 ms/probe) ->  197.22 ms (1.97 ms/probe)
+    warm mod  n=500 : 1488.82 ms (2.98 ms/probe) ->  832.81 ms (1.67 ms/probe)
+    warm mod  n=2000: 6169.39 ms (3.08 ms/probe) -> 3395.00 ms (1.70 ms/probe)
+    warm bare n=500 : 1654.80 ms (3.31 ms/probe) ->  887.35 ms (1.77 ms/probe)
+    rmmod bigmod    : 17.05 to 24.24 ms -> 15.71 to 23.33 ms
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Tested with LOCKDEP and PROVE_RCU enabled: ftracetest test.d/kprobe/
+passed 27/27, and 8 insmod/kprobe/rmmod cycles (including immediate rmmod
+after triggering lazy indexing) finished with zero kernel warnings. W=1
+builds cleanly on modified files with MODULES=n and with KALLSYMS=n.
+
+Feedback I would appreciate on this RFC:
+1. Embedding kallsyms_idx_work and kallsyms_idx_state in struct module
+   adds ~40 bytes per loaded module. Would allocating a temporary work
+   wrapper on demand be preferred even though it adds a small GFP_ATOMIC
+   path or falls back when OOM?
+2. Keeping index construction on a work item lets any RCU reader trigger
+   it without sleeping, while a batch sees a brief window of linear
+   lookups until the worker finishes. Is that tradeoff reasonable, or
+   would a synchronous helper for process-context callers make sense?
+
+Signed-off-by: Lawrence Lin <deduce@gmail.com>
 ---
- kernel/trace/trace_event_perf.c | 8 ++++++--
- kernel/trace/trace_kprobe.c     | 5 ++---
- 2 files changed, 8 insertions(+), 5 deletions(-)
+Lawrence Lin (2):
+      kprobes: skip suffix blacklist lookup when module has no blacklist
+      module/kallsyms: lazily index core_kallsyms by address and name
 
-diff --git a/kernel/trace/trace_event_perf.c b/kernel/trace/trace_event_perf.c
-index a549897ee408f..51eed24fd58b4 100644
---- a/kernel/trace/trace_event_perf.c
-+++ b/kernel/trace/trace_event_perf.c
-@@ -163,9 +163,13 @@ static void perf_trace_event_unreg(struct perf_event *p_event)
- 
- 	/*
- 	 * Ensure our callback won't be called anymore. The buffers
--	 * will be freed after that.
-+	 * will be freed after that. Kprobe handlers run with preemption
-+	 * disabled, so a normal RCU grace period is enough for them.
- 	 */
--	tracepoint_synchronize_unregister();
-+	if (tp_event->flags & TRACE_EVENT_FL_KPROBE)
-+		synchronize_rcu();
-+	else
-+		tracepoint_synchronize_unregister();
- 
- 	free_percpu(tp_event->perf_events);
- 	tp_event->perf_events = NULL;
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index 1dd6a6942eb7d..1d08b72551b56 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -438,9 +438,8 @@ static int disable_trace_kprobe(struct trace_event_call *call,
- 	if (file)
- 		/*
- 		 * Synchronization is done in below function. For perf event,
--		 * file == NULL and perf_trace_event_unreg() calls
--		 * tracepoint_synchronize_unregister() to ensure synchronize
--		 * event. We don't need to care about it.
-+		 * file == NULL and perf_trace_event_unreg() waits for an RCU
-+		 * grace period. We don't need to care about it.
- 		 */
- 		trace_probe_remove_file(tp, file);
- 
+ include/linux/module.h   |   6 ++
+ kernel/kprobes.c         |  14 +++
+ kernel/module/internal.h |   2 +
+ kernel/module/kallsyms.c | 247 ++++++++++++++++++++++++++++++++++++++++++++++-
+ kernel/module/main.c     |   2 +
+ 5 files changed, 270 insertions(+), 1 deletion(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
 
--- 
-2.43.0
+Best regards,
+--  
+Lawrence Lin <deduce@gmail.com>
+
 
