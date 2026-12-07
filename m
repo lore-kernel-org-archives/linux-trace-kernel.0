@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796671596;
-	b=hb1IeT6ADmWdvlEef566na5qtImhdaiAjUOc/Ykhm5WIOf9Am7Xm7QJ0RAkcPQJL5bGg
-	 eqqWkCPNXQijgPNb6lWqBFXNHV5YH2vd/eoGc4s36DUunSNB8kkgCLXVeeNEocg9RttU+
-	 yEgmpyxNFeZ6aYR4xrL1F3tn27q2n5X/35l+RMkAkfRCmdeECOUsQ2xDwTqCb/3VCvKbB
-	 8bz6bJhWON0qFDGbUHEBhf6YbTgLqhOKzVbxqGxx6zJvAP/9c50hxhoD6MCtdYujuykbF
-	 bBXxWzygYcIUxmC6bSxGlc/vlC8FuFGLUhU9HaZHSPKz8Vr0HYhCTbt4wn+ew+ziUTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=L6SwYpRIZoU5SdYmm+BDQLS4aobVIC/VUva1hEF2AkU=;
-	b=MBCe3dHf3gBfJKj07kBl53S4KH9J9sxYrv+6adyOW7adkGWGsoiBx0gY11rIKxObgRoZ
-	 X5vgRrj6XhgarOoKB2HkcqstaGp4JsYs5HdcfyfS80nsQNEkG6LKyane7nW8P7e8AjATR
-	 SbYCibT3dUAkwxjNkzJnlofvPiJTeU2T/oC+GegZ/Ja1MyyysSTKxjD2dmIJd76hmgoA5
-	 StMzk3QUQ1zXGgKjh51DEzyVTD7nNMzDTrUmPkv6IK/deLxKPk36YnE8HCm21IA7ILZ4H
-	 M1ZGcny+jsWi/SUJhtVrc9dfnVjksE25fUKxwoNGSH2wSq3pepK+2HxMWROIEpH7fDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gYKOpguT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796671638;
+	b=ZPvZD4I38XHaSdoJQbzr2XX/IaVYubKvtoQFcRtzMcstu2czY0PoFawu44w3u6q6EO3P
+	 4eGYmn8E3MI9altCp1Lzj3ZEGCQa3C2X5xJGpDLRMruvF2CDQD9ewynJtRAIKdXzrAj53
+	 RLovnsVQlmYl4OjFa5F/aUXTtBwvkWXkv8oxXwDx+bOqwjLG15EHPEjjWOq6Jh6yV3zXO
+	 uPFlKwtTtvPgm8+NRtPOfdFxFHKT/gcwoxSZU0T83wWa2agSIvP+kIkYla62VeSm+Fpfw
+	 V8BAOPaqmHNbPox6u77Eq2u95T+x7BDPnckz/ML4c4xFxbCEI9rIjRsFkaIf8wugwtg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671638;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=di2g/HWQ714lRpZDSjakKsA2SKkso4jCsSgjfzwgH9M=;
+	b=idQtNi8NtI9TUDbSj/HIUdoIJf1rBLMhKfdRtc/gVVx+AEfAatqm2t972u+lx9tc/Jxm
+	 pQSaVtBctDQEQVfPAYPJVXP5vudc76VLRhFAeZIy/CjbM3yRrFxtscp5ALMxeoiIYKN+H
+	 dUns8B25hj5q3et9//SMLqek50wrQt3s6bNFZkzCmrrlhqVl3EIs+IxMODWm+RjyaJR+v
+	 3UKyMsXp0H+tHJ9mUMkK6jVUevGHFkrUbwDqgBzdTe8z64JRE3CB/RhsiUdW/88NaQVvC
+	 j/RdYAOQthKpdhcKKrpwaeNBg87NeYDIM/RI0wtBzKoJn5LYFWePdJ7vxg+e5mapqTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOZvdx5U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBE0606A338
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBE0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C2D606A33B
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:27:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gYKOpguT
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55be673e029so39821cf.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:26:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796671595; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fmUMG5I555hZU+WbHMneNKDHuCjeO+x7Bm6V1BL1d1BUG1Mi/sSqAC4n4VzIVlr498
-         Xwy5BuFnMLHE14le12YI0LpVVBTYgN0tKvme/EC2INqzMTukeDDjDWZYTTCHDXa06zJr
-         5x31hUSELKBiretHlY8fekN7WnM7/zymup6EeE9LNGftNWanFftBPohl4YsFuZSpY2QJ
-         tVzMAnYaC0uU6LO6Q8FkwGMzjacI30g3nJGpzTPRIprVltAR6y75lUCsOTC8jSKU1IOE
-         JqOB1e10m8GshQnooHZW2RcaI/DeC1DKcz75fcdPoLrNzHDRnTCeOoABSHAUHaKuY8Z0
-         ijug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=L6SwYpRIZoU5SdYmm+BDQLS4aobVIC/VUva1hEF2AkU=;
-        fh=hAOtzGD701VLSQFUtI4RXWLqXj9qMb1rmJ+ysUWS/KI=;
-        b=dpV5jomsDqfC6+w7+7EMQVHzeTlOlJrWjXK2w3kXbQ0tdDoD8hsvWCCeSFclYMuGUV
-         TgCOM6LP27lRe9+cyB9Pg1H4Zpbou1vV21QDfGi/sV7TQ7g7pzCpGc/XXJAK4zFSSs2K
-         RR/NcIbZ8eJCCfCPtMpmgcUxCqJNIozZh0nQKY4NYwgg2EGPh1hKw56Dp/UoM/zsrN0L
-         lGRBTbJ+k3pPd5/kh7wDaVcH7YGNITOfzg508LRW2J+yuEps8OhMQyGJ57znUZsmUzf2
-         QN+cke0T/xSjZPXsMs+0VhWzhujRMfHTApM6CwGRNUEMEi+/oA6n47nQfB/FFL09FlvC
-         Rvkg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796671595; x=1797276395; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L6SwYpRIZoU5SdYmm+BDQLS4aobVIC/VUva1hEF2AkU=;
-        b=gYKOpguTZhpHlnzp51/DKhMC/mihc0elfdG1D4oIeoQdRxDoVIOrAEI9+bLCmIgAWS
-         dhLGpxmO5eyP0BObYfNYCqnqevIlupl9m+1Equ1c470tV2AD5HoF1Aqz6Ts/EM06kIk9
-         tBQA2KcLgfh2Yro9Z5jBtfCs/D3WUDZq48RAObDbwwIROabxBxqyeyxZ0z3zf+RXIYZ/
-         QixdygSorqHvoa5tLwx5M7AScfxJcWegcb24aZdftxWBcHjvn5+0mtNOe/wccSRKMZBN
-         ZQG4FOhikZgYikTsLJvulUaw66DF8+7v6OzrhkyGsu9JBAZNuPV4k7iSQ9a0YSizlo0B
-         ULag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671595; x=1797276395;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L6SwYpRIZoU5SdYmm+BDQLS4aobVIC/VUva1hEF2AkU=;
-        b=gREaHCjQP3UlQqim5mqDN6n3MS52Olx+FWF5cZa3VLaQsrW2SL+xxXos7EFVCwQOpA
-         MmDzeBw+QlG7xnPRTZi6xHhBw9p9mMuNvbAAP/bdUjIS2//i0lvZyWmEiu/pueEtFrtq
-         0t6c6nb/l0WZN/LAdh7NZ5MCDVuXyRqV6tC2vO18xni5IrGM89x1bDBmyR6I+RTJtm/c
-         xkdSxPNYnq/Z7gy4x/xOhWw3nkRYAADFYdrIh/pIgP7MWibmaPE9R1LLC8htyqCO9thR
-         XhqNROXPTYNCLeVZMfpA3WVpSidABth3nM+IkQ+0b+O6vgJvD9HJJCRZtt8qQ/wBCAf9
-         XWsA==
-X-Forwarded-Encrypted: i=1; AL+hErHXNgUYQh9bmG6vpzd6A/IHzMqABPQCFfORK+gby6nOGmAufRK4eLoAipsNZPCdAcJK4w2SYuolrG1Ut0JgqfzUg0I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dHpHbJarwRsJt6zaml/2XD+MWVjxgFVh+FzBBSvaOJQym/L1s
-	34AWivzG9pAy8fbyeZhTKkwxMBaca3EkJy+AmH3lGdywG9+2JPjAUWfN/1/hFXFs4lkuO4OY6sw
-	TdVHgaHjBr+Ef8C7u9CNQ2lt12e6+50q8g+Fnn5cY
-X-Gm-Gg: AZFdTZeYvXK78pJ8EqGKX9Rs+9uRWqFT9ryuJEqh0s8uBkf33xz+KBTjj3VIolw+iWf
-	2JNLdwfKFhibQAVJ7i1cX0XmVZRRfl2LkMDhhkOifRNd39w+aKszqhF9TqvzRXnEhycqWxGfh93
-	oxNbIDLPvALawqdjI7cLcVrFIiCMX4HGF8rm+eluFKkbf206FRis5iYJDI7l726BVpIK2CgGaWx
-	SmYCVrQSDX+4G3j8I/Rwyt0gUWsTWRznX1zU95NfAWop/QWX5hb8ugLW+ri/KRKN3kUTXb+LZ68
-	s75cmlkZGsgiLnJXsNzN9ORpgOrEpCFhWAS4KgezOmHTSD+Qlz8cxGWjBWHAJNTSBey78tdNJTU
-	R5EF7wfUVX7/2hdcl+S13PvM1cPXNcsjvH0nHBK0pCBXSTjVfG3zfl06jP7UBN1ucezs=
-X-Received: by 2002:a05:622a:5e19:b0:536:97c0:dcd0 with SMTP id
- d75a77b69052e-55e6838c429mr1240021cf.4.1796671594322; Mon, 07 Dec 2026
- 11:26:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOZvdx5U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B03F1F00A14;
+	Mon,  7 Dec 2026 19:27:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671638;
+	bh=di2g/HWQ714lRpZDSjakKsA2SKkso4jCsSgjfzwgH9M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UOZvdx5UtK2UBSvs4ux4Tbs3BLLb4Z4/s41V4m+IfzCBsWwaZNy8eszLiVBWJcm39
+	 kxzFZ36FCO0eTrAqvUWleQ+sfR8PKn3btXGjptXzs6frzSiOg14pyCkwvDc7LqzJ/a
+	 /81yWXTZAIOI25y7gDQ9be3RZa9MAdiRwIiOuQWjsrxMwW5I9pkSRcGGaRPwKFX5D2
+	 82hw4PCyZc0sn38MZZ7WajYzJ2a9A+UZD7X6tLtNEcR8yTuGhMlXvkk55rr+Vu5G7T
+	 kK4yRX8zzxoh6AY4vgJEKqCI5SblMJuYhwUP2y/7F2CIqboN5M0kBnqYxhdiB3o/BE
+	 OjXv+eibnDAsQ==
+Message-ID: <sashiko-outbox-254879@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/40] timekeeping: Move the clock_was_set sequence into
+ tk_clock_offsets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261207-auxclock-nanosleep-v1-11-0cd360894879@linutronix.de>
+References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
+ <20261207-auxclock-nanosleep-v1-11-0cd360894879@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:27:17 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -102,98 +60,135 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-2-irogers@google.com>
- <a98fab70-48fa-4640-88d2-a7a08f523128@linux.ibm.com>
-In-Reply-To: <a98fab70-48fa-4640-88d2-a7a08f523128@linux.ibm.com>
-From: Ian Rogers <irogers@google.com>
-Date: Mon, 7 Dec 2026 11:26:21 -0800
-X-Gm-Features: Aa3M54pdSn1ACXqhMPZocD5LYCVsCwdKA7URQeB_jiDwlVn9sm56fs8g-vdaeU4
-Message-ID: <CAP-5=fWx_4cfutuGh9Ld0Ysz4DOjL24YG7Z7HAbcuWf1F6vF5Q@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 01/30] unwind: Add Minimal DWARF CFI bytecode interpreter
-To: Jens Remus <jremus@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, bp@alien8.de, 
-	dave.hansen@linux.intel.com, x86@kernel.org, catalin.marinas@arm.com, 
-	will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, acme@kernel.org, namhyung@kernel.org, 
-	linux-perf-users@vger.kernel.org, mhiramat@kernel.org, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, 
-	nathan@kernel.org, llvm@lists.linux.dev, nsc@kernel.org, 
-	linux-kbuild@vger.kernel.org, ojeda@kernel.org, 
-	rust-for-linux@vger.kernel.org, ardb@kernel.org, linux-efi@vger.kernel.org, 
-	maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com, wnliu@google.com, 
-	dylanbhatch@google.com
-Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Nov 27, 2026 at 7:37 AM Jens Remus <jremus@linux.ibm.com> wrote:
->
-> Hello Ian,
->
-> great work, I like it!  I am working on adding s390 support on top of
-> your series.  Some early feedback.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] timekeeping: seqcount mismatch and data race on
+  tk_offsets.clock_was_set_seq
+- [Medium] timekeeping: global clock_was_set_seq causes false
+  crosststamp discontinuity
+- [Low] timekeeping: per-tick tk_offsets writes dirty clock_was_set_seq
+  cacheline
+--
 
-Hi Jens,
+commit 89855bd1f5e86caa8cefedfc169600e4baa173a6
+Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
+ronix.de>
 
-Thanks very much for reviewing and working on s390 support! I've
-incorporated all of these suggestions directly into RFC v3 so s390 can
-layer cleanly on top:
+timekeeping: Move the clock_was_set sequence into tk_clock_offsets
 
-> For s390 support I plan to add the following:
->
-> For the implicit DW_CFA_val_offset(SP, -160) rule, as the CFA is defined
-> as SP at call site + 160:
->
->  * @DWARF_CFI_RULE_VAL_OFFSET: Value is CFA + off; only used for SP.
->
-> For DW_CFA_register (mostly used in lead functions to save FP and RA as
-> well as SP):
->
->  * @DWARF_CFI_RULE_REG[ISTER]: Saved in another register.
+This commit moves clock_was_set_seq out of struct timekeeper into the global
+struct tk_clock_offsets (tk_offsets) and updates the timekeeping readers and
+writers accordingly.
 
-Done in v3: added DWARF_CFI_RULE_VAL_OFFSET and DWARF_CFI_RULE_REGISTER
-to enum dwarf_cfi_rule, implemented DW_CFA_val_offset /
-DW_CFA_val_offset_sf (for sp_reg) and DW_CFA_register (for sp/fp/ra) in
-kernel/unwind/dwarf_cfi.c, and added KUnit coverage for s390-style
-sp_off = -160, DW_CFA_val_offset, and DW_CFA_register.
+> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+> index 22e2f7034f058..4a0ed79f3e72b 100644
+> --- a/kernel/time/timekeeping.c
+> +++ b/kernel/time/timekeeping.c
+> @@ -888,7 +888,7 @@ static void timekeeping_update_from_shadow(struct tk_=
+data *tkd, unsigned int act
+>  	}
+> =20
+>  	if (action & TK_CLOCK_WAS_SET)
+> -		tk->clock_was_set_seq++;
+> +		tk_offsets.clock_was_set_seq++;
+> =20
+>  	/*
+>  	 * Update the real timekeeper.
 
-> For s390 support I plan to add:
->
->  * @sp_off: Initial SP offset from the CFA unless a CIE instruction says
->  *          otherwise, caller SP = CFA + @sp_off.
->  *          0 on most ABIs; -160 on s390, where CFA = caller SP + 160.
->
-> That would be used in dwarf_cfi_parse_cie() to initialize the SP rule
-> and offset.
+[Severity: Medium]
+Does incrementing tk_offsets.clock_was_set_seq unconditionally here introdu=
+ce
+a seqcount mismatch and data race when CONFIG_POSIX_AUX_CLOCKS is enabled?
 
-Added s32 sp_off to struct dwarf_cfi_arch and initialized SP to
-DWARF_CFI_RULE_VAL_OFFSET with arch->sp_off in dwarf_cfi_parse_cie()
-when arch->sp_off != 0.
+tk_offsets is protected by tk_core.seq, but timekeeping_update_from_shadow()
+only enters tkd->seq and runs this increment outside the
+timekeeper_is_core_tk(tk) branch.  Auxiliary clock updates such as
+aux_clock_set() pass TK_UPDATE_ALL under aux_tkd->seq, racing with readers
+synchronized on tk_core.seq:
 
-> > + * @cfa_off: Byte offset added to the CFA base register before or as the CFA.
->
-> As a non-native speaker I have a hard time to understand that comment.
-> Wouldn't the following suffice?
->
->  * @cfa_off: Byte offset added to the CFA base register.
+CPU0                                CPU1
+ktime_get_update_offsets_now()
+  read_seqcount_begin(&tk_core.seq)
+  *cwsseq =3D
+    tk_offsets.clock_was_set_seq
+                                    aux_clock_set()
+                                      timekeeping_update_from_shadow(...)
+                                        write_seqcount_begin(&aux_tkd->seq)
+                                        tk_offsets.clock_was_set_seq++
+  *tko =3D tk_offsets  <-- data race
+  read_seqcount_retry(&tk_core.seq, seq)
 
-Agreed, simplified to that exact wording.
+Because ktime_get_update_offsets_now() reads tk_offsets.clock_was_set_seq
+separately for *cwsseq and *tko =3D tk_offsets, *cwsseq and
+tko->clock_was_set_seq can disagree without triggering a tk_core.seq retry.
 
-> > + * @cfa_base: CFA computation mode (&enum dwarf_cfi_base).
->
-> What about renaming to cfa_rule?  That would nicely align with the
-> {sp|fp|ra}_rule and *_reg.
+The reverse race also happens in ktime_get_snapshot_id() and
+get_device_system_crosststamp() for CLOCK_AUX, which read
+tk_offsets.clock_was_set_seq under aux_tkd->seq while core or other
+auxiliary timekeepers increment it under a different seqcount.
 
-Renamed enum dwarf_cfi_base -> enum dwarf_cfi_cfa_rule and cfa_base ->
-cfa_rule throughout, and added sp_reg / fp_reg / ra_reg fields to
-struct dwarf_cfi_row.
+[ ... ]
 
-Also note that following Peter's feedback on x86-64 kernel unwinding,
-RFC v3 is narrowed to the user-space unwind_user series (8 patches),
-with the standalone verifier split into a separate companion series.
+> @@ -1722,7 +1722,7 @@ int get_device_system_crosststamp(int (*get_time_fn)
+>  		now =3D tk_clock_read(&tk->tkr_mono);
+>  		interval_start =3D tk->tkr_mono.cycle_last;
+>  		if (!timestamp_in_interval(interval_start, now, cycles)) {
+> -			clock_was_set_seq =3D tk->clock_was_set_seq;
+> +			clock_was_set_seq =3D tk_offsets.clock_was_set_seq;
+>  			cs_was_changed_seq =3D tk->cs_was_changed_seq;
+>  			cycles =3D interval_start;
+>  			do_interp =3D true;
 
-Thanks again,
-Ian
+[Severity: Medium]
+Can sharing a single global tk_offsets.clock_was_set_seq across core and
+auxiliary timekeepers cause false discontinuity detection in historical
+cross-timestamps?
+
+Previously each struct timekeeper tracked its own clock_was_set_seq, so
+updates to one clock did not affect another.  Now setting or stepping a
+CLOCK_AUX clock during a CLOCK_REALTIME cross-timestamp window (or vice
+versa) causes history_begin->clock_was_set_seq !=3D clock_was_set_seq to set
+discontinuity =3D true.
+
+adjust_historical_crosststamp() then discards exact historical interpolation
+and falls back to approximate multiplier-ratio scaling.  Keeping a
+per-timekeeper clock_was_set_seq in struct timekeeper for snapshots and
+cross-timestamps while limiting tk_offsets.clock_was_set_seq to core updates
+would avoid both this regression and the seqcount mismatch above.
+
+[ ... ]
+
+> @@ -3064,8 +3064,8 @@ ktime_t ktime_get_update_offsets_now(u32 *cwsseq, s=
+truct tk_clock_offsets *tko)
+>  		nsecs =3D timekeeping_get_ns(&tk->tkr_mono);
+>  		base =3D ktime_add_ns(base, nsecs);
+> =20
+> -		if (cwsseq_orig !=3D tk->clock_was_set_seq) {
+> -			*cwsseq =3D tk->clock_was_set_seq;
+> +		if (cwsseq_orig !=3D tk_offsets.clock_was_set_seq) {
+> +			*cwsseq =3D tk_offsets.clock_was_set_seq;
+>  			*tko =3D tk_offsets;
+>  		}
+
+[Severity: Low]
+Does reading tk_offsets.clock_was_set_seq here while
+timekeeping_update_from_shadow() writes tk_offsets.offs_* on every tick
+cause unnecessary cross-CPU cacheline invalidations?
+
+timekeeping_update_from_shadow() unconditionally writes tk_offsets.offs_rea=
+l,
+offs_boot, and offs_tai on every core tick even when TK_CLOCK_WAS_SET is not
+set.  Previously tk_offsets was only read on rare clock-set events, so those
+writes stayed local to the ticking CPU.
+
+Now ktime_get_update_offsets_now() reads tk_offsets on every hrtimer
+interrupt on every CPU, and ktime_get_snapshot_id() and
+get_device_system_crosststamp() also touch this tick-dirtied cacheline in
+addition to tkd cacheline 3.  Gating the tk_offsets.offs_* writes on
+TK_CLOCK_WAS_SET would keep tk_offsets in shared cache state across CPUs
+between clock updates.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
+anosleep-v1-0-0cd360894879@linutronix.de?part=3D11
