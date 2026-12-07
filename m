@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677543;
-	b=j8DTEWHHGp2hgOEx/y/3Q+uNY2huTKWwlqtmNOS9YhvRHD+2gNAaozqqAqC3w8RU4xri
-	 z9P0PKWJ0+ej36in30XpDfNn+WLWmTUEe6gcVfnja2YrpM8nNuUh3ZSObSY2i4JabqMhR
-	 p/4gu7zm2l/flLK0u/PM//7KTS7ez6tMzImbJH1/Fx/1GzrU5Se0v/1Ppt0r5grKEJRK0
-	 onqyr8uA2Oa/pEWrHJBBJT9rdyhCDN3sFF+qB858tL2sVbQGIJkd7u6He96Tk/NDfQ/qd
-	 fAnHWZFB8jRopIDhPiza6iReNAkq1+CI6arGoAgofQUZtHA9wmPq3C3OYHyjdfrtR3Q==
+	t=1796677570;
+	b=AOwXa3nMILO7e5LfPyBMJsa3TfgnRwnHVm6sFtmujuGQmrCcD5omy5MdCmhczq/BlDX4
+	 SMJd3I+IciJpCDp1WFYH6OIM2MzfQJbF+XAGtCNkggGPhDXWAmHd+yqyR60/SP5DhzZ71
+	 by6eqxIATaImj0wgGzPFRQma6q2LN77wxCO+6k38pQ6mMHOMt+LScuOKJ92V0CRLitufc
+	 d3qj8Z0tQ47WPzDtIZqGGVj38p9GoxuNKvsg262crcu5BEL8daSFcyGzdwcG4SMxqgQuG
+	 LgkY8oz6GgJXGrudmM7LWKd/lpbulypiTgVFziPkb3QTze572k10my957hdfmo63Pdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677570;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CBHgVM20BfkaPCQasJvxwIHa/yBgne5DdUrARICXR3c=;
-	b=NkozckQemZFySIq/q0adjN8ZuMvbwe8DzHgvJLhEqMudZbsO2IFyMdEH4N1Ah6dWKJw/
-	 gqpZGl1h4kzudteQDa4MPR1vaVhOvH1ewxpuuhtqhnqPw9jK2WoW2w0Y6UOHdn1xoTr1Z
-	 sjlwLJHLvx0m+Weqmc7aKteYfjnn0dYJ/m+w2yQ+fLGGWu5p/VB8TPiLLTUUAZxd/qNqw
-	 GTXtb8Tq5H78rTPK25NiH71E0YCr8yIvdZZ6ttJ+KWc8gADYpZMgAnRCHy8YnJGIr0jqC
-	 aVyxL8X3/wothK4OBGKKpuEfpKXI8mtDtHvU5h9f6PCGjuFJ5kR/g8EqNj5MI8rQk9Q==
+	bh=Xwm695OCZ/qkOBgX0t+M3NsLBLh2uN2YNNC7T4YsU+s=;
+	b=WokSdVvZoVTnhQ28gy6DNkFlhCWF6JGgkNRJYok51SJFE75iDdN8Q54NFyIJoh57Sv1t
+	 uPxQVraK4L0pan+hqDuV5hbf1LdtpPxgjPd/yutLdgVmk5NOrteECTEne6oHTMtED6fin
+	 EdfsStQg6wwAmBYlVLMM6BCAVBweDHqDJX2/xPbR+5MPVSiVvPrPHhTX2xFDazkw407tR
+	 +30bkWGyhfZRgebJurrGyu0sZBPbiFY1A8PTYgDxZgcvvFxvF+IU8ImNRuM9i+ovnx2Pv
+	 jRNpzBI03ODA36OgcG7AUK+2n7SqVmC7iq62kRh9Y5KPlUrnBFJtiRDt/XGRnH3ezyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fz2k13/f";
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZzB1DiT;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E1F606A32F
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E1F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9671606A32D
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9671606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fz2k13/f
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921ddd1c983so43243266d6.2
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:05:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZzB1DiT
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92123971d1bso35511906d6.1
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:06:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677541; x=1797282341; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796677569; x=1797282369; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CBHgVM20BfkaPCQasJvxwIHa/yBgne5DdUrARICXR3c=;
-        b=fz2k13/fAKqwWX76CQFailStPiSunT446pRCdD9MLSDKsH6Fbrm7XOqvU89YdS6D4E
-         aYGmZpr46P6QEIRXKLk1MG1MW3aFkWAXi1TGoNoZ5rGIjFP3e1Yme+XxBxtpXzk+pQXo
-         ziOE/M+poKBq403+haG7JP+LsEsJ+s9LTkJ5aIZwN92RYF+Xb+OW0RSE5TqV6CJmN7Jl
-         ryUfb8Y/I+KPaEQITFhl0ysof5tnYnXm+DKqtcBCxZ7xemaTZ5rkZHqFAAm1no4wB+ja
-         l1gEu6Ym7ts7x+Z0zWSZ7NCG4coh3LB+xwQPeeNKnjMlErLuCJQNmd/SVDV3CxLu76lW
-         OXgQ==
+        bh=Xwm695OCZ/qkOBgX0t+M3NsLBLh2uN2YNNC7T4YsU+s=;
+        b=LZzB1DiTsjl5jzPcnr8DK25PNagtdcSImnbpvBG8KfvxHyCCUWIBX2hjo1OCtGNWbY
+         4qEayT8iti9Px8bJUe6uZA/L72DHGdZ3RHvFXPNhR++gO+MNxhfVEkOOUA0VoQmFn2Yc
+         TfTYllkpy4cRDkl8Q29m54bdEMLln+cCKAfT2qtQOrNGg11nFbgBueXnEK2BSJnBbM8x
+         W2paXb3gb6XH3O21J1jjj7SkTnRCFo2fQM3Grx82uSjIfYkZXwQUFJRPNSBdKSyspWm3
+         IWVyQnrTwKvK5xeVhGWWcexAKekVVFRMbj2yA9tt8d0sUIkX8osYX2leK3QzVcr95ehy
+         RbXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677541; x=1797282341;
+        d=1e100.net; s=20260707; t=1796677569; x=1797282369;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CBHgVM20BfkaPCQasJvxwIHa/yBgne5DdUrARICXR3c=;
-        b=s4OW1Zc0mNhBWEIIZ5OpR144zMtvNmwCZ7OMbPcKg244jXDCeK7BJ0d8CMsJPLT3qL
-         bczepe0vurE6phzK9m7A8cMrOBXJHiDIxKIyJFvdZj2EyhxWVMlhWBUahBdQRwSuv2du
-         FKNERgV2tjDvgPd4c5kcKS05FwIsFQ4gy5/8Z6jQVHZaixxGNMsesxfN3n6OnVaON6p7
-         g+M5ercRiRFP8R0P7bWNe1/ORDSajkGFYvGT5QIbRm3OsyifhMYYEyKETLJe/KSk5Xqh
-         Aebyl3x8r4OGnCo6h52iGlqkrpQE0p+vuUJnTUzndQdfdwjoVgMInhUMUwt3g1DEWfok
-         Av7Q==
-X-Forwarded-Encrypted: i=1; AL+hErH6y/HWu7sGlOZj799HWf79FKUIYb544yArOMOFpdtGCwemONFw2IppDak8sLdH8dkaaMD/9n98hoFWLyjBbypPHmQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIBnTanJGPIn8UelROwoK0o0bsTnuaxyAWXOZ1Fr7D8P+caxRB
-	WjMj0sZDdfBJJQq97eVRmfxtrBCqlQkfdprtFhl1wRkQSaFVrk9VxUcJ
-X-Gm-Gg: AZFdTZdOrIWJVtvEPEUF/pJb2yjsck0PO5WbXob2YDOLA9JgolU5pGZzu99r+DVtB9x
-	HWi07c4Xeq51Y0P/3mDcPrULOTmkOVbhvGhtrcUzx/ysxnmawqFlXilqLuJevgPFP/S0kTlXAaj
-	pySs4P8OJxBUDa3l6zviZa1DiE2aiTHUxAOCPxNWLyMjFGCE6p6qAbkVGshi1WUBwSyH0R8enIs
-	+zH84Nok+B587DoOpoOLJID64S9w/col03GR61LEIp3dnBMxjQSvRJP3A6rDNWEVnREuxPhvjPu
-	TzPoq5AkzWzDOi2w8168K1iMey2R5qXv46s1OliItNCbXzIm+V8tRkvQkPucdxwNQDw7Ja70SRI
-	vMmrscHJWfjZk6gw2IT+zFIg7iIFXpYEEQWuQcv1RRPCbES6gha8XIw1JjoZvC3b2LdaAfJ3BK6
-	e9jMtzYFNy66S1MzR28uj8nQhWfrxsLavKq5ABFHh9kVznNgNdtM32vUjlUrKoCmuQxDwZOwwna
-	yGDwKRT1cQoUbW+pgKb/7TXYHysBIgw2qQkRjqeOR+cTSYmC5ViicqCuAS/zxBMlr1qYPQQuU6m
-	YCaUXOQUaTUgvOm3JppjU83AHHIsZXj9bUIBgURnT9+/CUC14jt55YZkIyzRC5DCmuqcjeESxet
-	gNumh2YgIDWXihGsw7CL8R3QpMwWhtI+Y3H6QwA==
-X-Received: by 2002:a0c:f08d:0:b0:921:efac:ba70 with SMTP id 6a1803df08f44-921efacd8a7mr122434796d6.25.1796677541047;
-        Mon, 07 Dec 2026 13:05:41 -0800 (PST)
+        bh=Xwm695OCZ/qkOBgX0t+M3NsLBLh2uN2YNNC7T4YsU+s=;
+        b=0m6c1qfhnFnVanBurV7tks67xukdsvJb051b1VEua1I/Cv600854f80Yip94IXS7HH
+         ggha19orOs+WgCAMXhYY8BUBAmLektYKPrpzSBh61aDEmwkw0h0RKPsknMFGNfYhlHMb
+         qOPnbG5jMWA+pSYtVd0+QQyez3quNhRK/anvla5INGhy4pe55dy//hdgS4Op/tmYvSfE
+         Cnkcgb4dNUYhifjcpZHZsQZM5KnCMxdp3UyjCcU01/ymi1iWEeT4rl9ClHzqFDaVrj+D
+         znfVpMqmZoYvww4o+OdIgWTvktBAHBq0tE6fXquq3RInLSYZRvvDqV/lMBibPZ4NS2pm
+         oDIA==
+X-Forwarded-Encrypted: i=1; AL+hErEYIr3JC4Ybs/AMzYSvn1TGlxB0g8e8egr0xOAv4wUFYjXpIxlMn7FDGhnbPfQCpAvu6vFTzbM7W6wnlxl0ageFRpI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXV6lysbiVD9dfBRQiQUp4ryW/QwZysW/KOuDuhURwLwlAOHc+
+	WwKsh2YJpSI1Tk1Bvo8sAiXKaX/p04b8QK3PbNTALx6hYcpD3eWviReh
+X-Gm-Gg: AZFdTZeFEnU1AWDXZmOj3vwCOOdwu7l06mtI0LlK8ZbEyq0EnpEoj4OhfwfTpmOPbVV
+	Atg5GJG65NzFt28gSHcJlcefgUX+2MAvgObgOYT90NbbARpH7uRAYQ7/rEgXaUxqT1UjZQHhoQ0
+	4TadpdziUnY+7GBb6qm4KZnD9Jb3Drs+8SK5t3CrW6ypH5sCWsgokI1ncMWAUy2gJHdmrwDrmjC
+	DxpsS04S5h/nUVzzkwogm6cTPq1vSbJJ0FVLO+fLUKSKoJlpiOeCnpYiW2w+SUZe40VUZqkArWq
+	t7f0NomWAw0Mk6mKeZujtNOCPigV3v7f1I2GwMj7W/2eqW3xQvraznCrT++YdfI4IeX775F00yZ
+	rb1eSmR5RdDgikZyXtNopU1m69qmcv6Jr4uoCCSdEnmVVyg+OUEmLZMSl5O7EppR20XODjA1FRv
+	j4XPOE/OPVIdmaCz/9KyHEbd0akZXZe2VVHB2JnWz6QtVbZoSITT1AfSQVRzBF2MW05psq2lx7P
+	Im6phoMlFowpfLyZ2qXfDODSJGs1FoZ83RERes2CIswzyWoEIPVjMV76+O0mSIE01JWaedMI+xK
+	+NP49tj4W0NgqS0SBNHyrr6JkSK+brBzuzd+Ih2X24fM2mwfzRRSwHQFLGgE87SCTj/rGfGhdc7
+	VcuA9Sql5fapzlSNwz8qiHdAZn5D28kGY7SgaOg==
+X-Received: by 2002:a05:6214:c4c:b0:921:d7e3:afe2 with SMTP id 6a1803df08f44-921e23b0760mr179143376d6.8.1796677568499;
+        Mon, 07 Dec 2026 13:06:08 -0800 (PST)
 Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e2de8sm99716846d6.3.2026.12.07.13.05.38
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e2de8sm99716846d6.3.2026.12.07.13.06.06
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 13:05:40 -0800 (PST)
+        Mon, 07 Dec 2026 13:06:08 -0800 (PST)
 From: Yifan Feng <evanfengff@gmail.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
@@ -100,9 +100,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v2 1/3] llist: add __llist_add_ordered()
-Date: Mon,  7 Dec 2026 13:05:32 -0800
-Message-Id: <20261207210534.47295-1-evanfengff@gmail.com>
+Subject: [PATCH v2 2/3] rethook: split arch_rethook_set_return() out of arch_rethook_prepare()
+Date: Mon,  7 Dec 2026 13:05:33 -0800
+Message-Id: <20261207210534.47295-2-evanfengff@gmail.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261207195038.15302-1-evanfengff@gmail.com>
 References: <20261207195038.15302-1-evanfengff@gmail.com>
@@ -117,44 +117,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__llist_add() adds an entry with two plain stores, which the compiler
-may reorder.  That is fine as long as nothing else looks at the list
-meanwhile, but not when an interrupt or NMI handler on the same CPU
-walks it: the handler could reach the new entry before its next pointer
-is set.
+arch_rethook_prepare() does two things: it saves the return address and
+the frame of the probed function in the rethook node, and it replaces
+the return address with arch_rethook_trampoline.
 
-Add __llist_add_ordered(), which sets the next pointer of the new entry
-and only then makes the head point to it, with WRITE_ONCE() and a
-barrier() in between.
-
-rethook_hook() will use it for current->rethooks, which the stack
-unwinders walk from interrupt and NMI context.
+Move the second step into a new function, arch_rethook_set_return(), on
+the five architectures that have rethook, and let it store the
+trampoline address with WRITE_ONCE().  rethook_hook() calls the two
+functions one after the other, so nothing changes yet.  The next patch
+links the node between the two calls.
 
 Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
- include/linux/llist.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/loongarch/kernel/rethook.c    |  8 ++++++--
+ arch/powerpc/kernel/rethook.c      |  8 ++++++--
+ arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+ arch/s390/kernel/rethook.c         |  8 ++++++--
+ arch/x86/kernel/rethook.c          | 10 ++++++++--
+ include/linux/rethook.h            |  1 +
+ kernel/trace/rethook.c             |  1 +
+ 7 files changed, 35 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/llist.h b/include/linux/llist.h
-index 413249764f7b..129f38ee6acf 100644
---- a/include/linux/llist.h
-+++ b/include/linux/llist.h
-@@ -270,6 +270,14 @@ static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
- 	return __llist_add_batch(new, new, head);
- }
+diff --git a/arch/loongarch/kernel/rethook.c b/arch/loongarch/kernel/rethook.c
+index db1c5f5024fd..0ae0714d2f46 100644
+--- a/arch/loongarch/kernel/rethook.c
++++ b/arch/loongarch/kernel/rethook.c
+@@ -18,11 +18,15 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+ {
+ 	rhn->frame = 0;
+ 	rhn->ret_addr = regs->regs[1];
++}
++NOKPROBE_SYMBOL(arch_rethook_prepare);
  
-+static inline void __llist_add_ordered(struct llist_node *new,
-+				       struct llist_head *head)
++void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
 +{
-+	WRITE_ONCE(new->next, head->first);
-+	barrier();
-+	WRITE_ONCE(head->first, new);
+ 	/* replace return addr with trampoline */
+-	regs->regs[1] = (unsigned long)arch_rethook_trampoline;
++	WRITE_ONCE(regs->regs[1], (unsigned long)arch_rethook_trampoline);
+ }
+-NOKPROBE_SYMBOL(arch_rethook_prepare);
++NOKPROBE_SYMBOL(arch_rethook_set_return);
+ 
+ /* ASM function that handles the rethook must not be probed itself */
+ NOKPROBE_SYMBOL(arch_rethook_trampoline);
+diff --git a/arch/powerpc/kernel/rethook.c b/arch/powerpc/kernel/rethook.c
+index 5f5f47ae82cf..70bbdf055549 100644
+--- a/arch/powerpc/kernel/rethook.c
++++ b/arch/powerpc/kernel/rethook.c
+@@ -32,11 +32,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+ {
+ 	rh->ret_addr = regs->link;
+ 	rh->frame = regs->gpr[1];
++}
++NOKPROBE_SYMBOL(arch_rethook_prepare);
+ 
++void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
++{
+ 	/* Replace the return addr with trampoline addr */
+-	regs->link = (unsigned long)arch_rethook_trampoline;
++	WRITE_ONCE(regs->link, (unsigned long)arch_rethook_trampoline);
+ }
+-NOKPROBE_SYMBOL(arch_rethook_prepare);
++NOKPROBE_SYMBOL(arch_rethook_set_return);
+ 
+ /* This is called from rethook_trampoline_handler(). */
+ void arch_rethook_fixup_return(struct pt_regs *regs, unsigned long orig_ret_address)
+diff --git a/arch/riscv/kernel/probes/rethook.c b/arch/riscv/kernel/probes/rethook.c
+index 5c27c1f50989..b69c0dbf4242 100644
+--- a/arch/riscv/kernel/probes/rethook.c
++++ b/arch/riscv/kernel/probes/rethook.c
+@@ -19,9 +19,14 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+ {
+ 	rhn->ret_addr = regs->ra;
+ 	rhn->frame = regs->s0;
 +}
 +
++NOKPROBE_SYMBOL(arch_rethook_prepare);
+ 
++void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
++{
+ 	/* replace return addr with trampoline */
+-	regs->ra = (unsigned long)arch_rethook_trampoline;
++	WRITE_ONCE(regs->ra, (unsigned long)arch_rethook_trampoline);
+ }
+ 
+-NOKPROBE_SYMBOL(arch_rethook_prepare);
++NOKPROBE_SYMBOL(arch_rethook_set_return);
+diff --git a/arch/s390/kernel/rethook.c b/arch/s390/kernel/rethook.c
+index af10e6bdd34e..ce651b66eb4a 100644
+--- a/arch/s390/kernel/rethook.c
++++ b/arch/s390/kernel/rethook.c
+@@ -7,11 +7,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+ {
+ 	rh->ret_addr = regs->gprs[14];
+ 	rh->frame = regs->gprs[15];
++}
++NOKPROBE_SYMBOL(arch_rethook_prepare);
+ 
++void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
++{
+ 	/* Replace the return addr with trampoline addr */
+-	regs->gprs[14] = (unsigned long)&arch_rethook_trampoline;
++	WRITE_ONCE(regs->gprs[14], (unsigned long)&arch_rethook_trampoline);
+ }
+-NOKPROBE_SYMBOL(arch_rethook_prepare);
++NOKPROBE_SYMBOL(arch_rethook_set_return);
+ 
+ void arch_rethook_fixup_return(struct pt_regs *regs,
+ 			       unsigned long correct_ret_addr)
+diff --git a/arch/x86/kernel/rethook.c b/arch/x86/kernel/rethook.c
+index 85e2f2d16a90..15ec718d4bea 100644
+--- a/arch/x86/kernel/rethook.c
++++ b/arch/x86/kernel/rethook.c
+@@ -120,8 +120,14 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+ 
+ 	rh->ret_addr = stack[0];
+ 	rh->frame = regs->sp;
++}
++NOKPROBE_SYMBOL(arch_rethook_prepare);
++
++void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
++{
++	unsigned long *stack = (unsigned long *)regs->sp;
+ 
+ 	/* Replace the return addr with trampoline addr */
+-	stack[0] = (unsigned long) arch_rethook_trampoline;
++	WRITE_ONCE(stack[0], (unsigned long)arch_rethook_trampoline);
+ }
+-NOKPROBE_SYMBOL(arch_rethook_prepare);
++NOKPROBE_SYMBOL(arch_rethook_set_return);
+diff --git a/include/linux/rethook.h b/include/linux/rethook.h
+index ba60962805f6..bf2f8e38c4ae 100644
+--- a/include/linux/rethook.h
++++ b/include/linux/rethook.h
+@@ -68,6 +68,7 @@ unsigned long rethook_find_ret_addr(struct task_struct *tsk, unsigned long frame
+ 
+ /* Arch dependent code must implement arch_* and trampoline code */
+ void arch_rethook_prepare(struct rethook_node *node, struct pt_regs *regs, bool mcount);
++void arch_rethook_set_return(struct pt_regs *regs, bool mcount);
+ void arch_rethook_trampoline(void);
+ 
  /**
-  * llist_del_all - delete all entries from lock-less list
-  * @head:	the head of lock-less list to delete all entries
+diff --git a/kernel/trace/rethook.c b/kernel/trace/rethook.c
+index 87a27f3aa4a6..0ccb4b7c76d7 100644
+--- a/kernel/trace/rethook.c
++++ b/kernel/trace/rethook.c
+@@ -197,6 +197,7 @@ NOKPROBE_SYMBOL(rethook_try_get);
+ void rethook_hook(struct rethook_node *node, struct pt_regs *regs, bool mcount)
+ {
+ 	arch_rethook_prepare(node, regs, mcount);
++	arch_rethook_set_return(regs, mcount);
+ 	__llist_add(&node->llist, &current->rethooks);
+ }
+ NOKPROBE_SYMBOL(rethook_hook);
 -- 
 2.39.3 (Apple Git-146)
 
