@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678922;
-	b=kILwBKj2JNAyJGLIIn6OKAKuv+8XVUpxCGCVdNAjv4f8+ODXvy6X66uNju0A64i22ayk
-	 hlrxD0kGBzxeFu0f4wEGarHX02Tb2jP59+GizRy4OqFSeGSzJ4jwFO2MN1ReKlXjw2clk
-	 gUUh6EgAOQ99EvfuFab75f3Jw4zmSbOKZ8EwmIMLfqDG35kTz092ZaA2zTmEiMQSMPyme
-	 4GYoz6FMLIHPKdFqLKhiL1pU6z6TCwCL2JNEjvNVGJH7JPjNiPO7lCdlY8soy32KQhYPl
-	 cPLM1lNaG9g1WLdcYBItkA/gZKX2hkPH3Fgen6Se3LjBw8DbJaFIfMUQOyDqCgADBsg==
+	t=1796678926;
+	b=Ehxm7Kg6NJUPv8ie8GdA1T41/9a23vFR4IWBFCTHU0nngbJula3g3tGPn4vUsIWKj+R7
+	 5SyIWzmhH/b9hXORI9hYW11KFLrQ/nYGv65QnwL3GVi0VPshm0TeUm8HRcaSjO2ihr2BU
+	 0Dr0GySJM1Mfk6qfhWWpBg/UuzuFnJK56JQW9Ie0U2bzfU0J3MsDs8TMlWQOsDfBk1BLN
+	 kkwIAUwezzjqtCD4f313V1nOEkJ185Vb2Uk5rHMP1R3KZ35PiE0W3kUVtCo8ur7NbtZHP
+	 eer0UTIKu7gO4e7UPV53M4gf9mefkYkv5OoapE2UcppmQHiYHoF/FY7JZ/AWuLFOzqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=yJLOzl4s+FkzF5kPQ/m4d9jQAkb2122lv5ZPLUxMh6w=;
-	b=jb87oz5YWA+4XhISpV48h6lK+Prw+uCzOPgQ1KnD/14L7wANFLWtVLGami+AR0nPlT4R
-	 yJo22Wv2T1p1UafwUbIJ5hKo0BF2jCb6lnEcNFKHn0Mr+S5yYUKjBzvkMECprQm14Z0bx
-	 KHk7WbrRZq9ZBi8mImSeCTavGBduGNXiTEiPMBQ03JkVW1MTg+oWrpYBgDZKe8mfI4u73
-	 JX7S/xzd4zoHWkhYVDlqNuNVemwJBjWnR1lW79pqDJt3JMZrtf2zOUp+3r/A/OQeOovUx
-	 qWIcR/fimlifVjj56Avgo/N1s9NbSMdbuT1DvFSFshWhKr4yeJFk2WBGZ8xDeMg1Mww==
+	bh=5AfQjhWcoJnQkm/VrdeWWldtEyLnNtgEm+KjCt9IgNQ=;
+	b=lvJMSHIew35u604qoYIvH59Wu9u9WkECrR2Jz97pMUmm/pfrDZ3WVD034wVMhkJF4+um
+	 ljLuE0sOZzycFHiTmCTHPpjO4F6VQ9J2jeWWeNbDqSt+f1Lo42nluLyp6BX32oLoWQozi
+	 Zm7Czdc2eurGt+T55qmLYU2Ki33WKcj8AxrI+tmg3QfCh/t+0BtQsGqKViFwkS6eJejJv
+	 FlfCKZKdE4nRRBqB+noSathT9o3gYd9T8/7uR5UiJWWnD07+ItNKNuocd2884iCyPuJ3e
+	 IAhJgK0NjA8CFvBVpWsq60sSEw67jlSTYoZJjU/AJu7sfj78W0caiBWtm5Agm2R+Drg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U4UfVhYr;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f6w+ldGh;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF94606A335
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF94606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB26606A33B
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB26606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U4UfVhYr
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-382af5cfc58so10272680eec.0
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:28:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f6w+ldGh
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so7556811eec.1
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:28:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796678921; x=1797283721; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796678924; x=1797283724; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yJLOzl4s+FkzF5kPQ/m4d9jQAkb2122lv5ZPLUxMh6w=;
-        b=U4UfVhYrUMOBku68D86NYWn0+amis3HZnF5z4qMyJPvW1lyPyWe6cVdPDaDsak6WDY
-         ZP8HohWhHP8ZwhBPX7s0fDLabItu3hYMpWC7MtRQyg85Wsof5cRWH1BpFmomC0iga6u2
-         tUgYhlwXCJQYIgYgDY5FDD8Fyo+XYAxY7KXp0urSl5wIZB/z56wZtXQtrEteHh3D5cHz
-         c5kOZj80ERZZc5wNTU77oRMW0Asl83TO2x8uI4P1POeS8DhEwTdEvqxaoay4sRD3G2lG
-         FfCWXxKyXV3JrVtHadIEqrAm46lRv+B/RvJSUPPPE8+hUQdeP9P3iW8MHhndb0A1Tizg
-         9Cuw==
+        bh=5AfQjhWcoJnQkm/VrdeWWldtEyLnNtgEm+KjCt9IgNQ=;
+        b=f6w+ldGhpwTG1cGrEEE52F6G4yQDJvjj3+t11WdFYfydk8h7HS/09kX3qnaB9stiAO
+         YI3dEyuTlZ5B4Pr8yK0HIsQeT8E2WovRioCYfOVg79nhHga0MeTNlGfrrPPhH2+g2iJo
+         n2lBrZPkYlRoa5ULAmXgPnb0nEkg7GT/0zHBgizjR1xswsgmbhL2F9cg+WyOnLJd/Xor
+         8lvdGdQfl4sJ2b8See6MwI8lW4l4wyOH5BaYePU6mkRU5hBPMJr/PGr12FWvBhKqEy1q
+         BHcKqdDb3gQwU0hTQ4FhbPBdrq+MjiymjiP+cI3kcb3Y/iKzz1YQH0uVq8vVtmVuVvmm
+         lWkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678921; x=1797283721;
+        d=1e100.net; s=20260707; t=1796678924; x=1797283724;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yJLOzl4s+FkzF5kPQ/m4d9jQAkb2122lv5ZPLUxMh6w=;
-        b=MtzB9z2eVE+Uw6eKLMh4NgWzihyRc6OQMfuE34EnMZkwDqFDuAYMFO0Zj7aKx353/Q
-         ldXeNFm3r8cCBqeNthqJrbnVGxfVBK+T9klFmhhBuUYkk/Pi5ww15cNHxzbiLccHb3G0
-         Oiay4G5CpyCEw8Q8eHe4O+fY7QkbAm2Pzqy1qPPGxV1Ig9Hapybug0K7pFC5KaL0Y7yM
-         sHq+0vJcTq0/OTBxv/h9V8uJ7NjrJaYXTLsspljlQQYQbhLnxj4/Ye3AChsMA8IIxxnl
-         1uwVBwq33SUgxAQOvZzg30e4TAMh1AJQx6+uaZyQCPUpUOb/T8rB4/m+TQWUEbx0gQ1e
-         yDSg==
-X-Forwarded-Encrypted: i=1; AL+hErGnX4DF9BKkLQWgrVB8j0/XRi8jSlthvghT0jwySDSiBlGaJFQveZlve2OdR6DCqpwhD9XSoMTimNHF0p1itguwZ8Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLEqjA2AbW3r1+tlayvwUv03SqE2Ujes3n5ZK8EtNm9Vj81m73
-	tO41VKp+9VnAohWYa9bu/ux0oVFd+wInHEyxnHQI8w4JBV8NnOUB2AnjSl28Ab/3IwgnlXJ7exr
-	afKNppKjT9w==
-X-Received: from dybnj9.prod.google.com ([2002:a05:7300:d089:b0:386:33c7:a7de])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:d0b0:b0:387:49ca:50e5
- with SMTP id 5a478bee46e88-3875219a763mr12721047eec.20.1796678920632; Mon, 07
- Dec 2026 13:28:40 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:28:12 -0800
+        bh=5AfQjhWcoJnQkm/VrdeWWldtEyLnNtgEm+KjCt9IgNQ=;
+        b=W3SjByocu8OcSGhjLg6t1gRrFfm8e+0U7en94XPNuR0D8IjorFgO6UkS/lN/UUqwwU
+         MTGO4TrZTfh3U0hRwx1kw7XF3dIc+0RwxSCjbzXA9KJ9aPy2dttDKcwVKEockKkEVdmU
+         WD0tTgM2nehYdpHXKKvJipfJTTjUbRMTniJSe6d3JGC4W1s+BerGDUCQR2ZMfTrv/CUv
+         ySxseT+HmUj9kb43zR7MYTIHb4DHP1Q2uqxFhdadJK0XTLqf9VG5zHTgaU5r60ZfCx4n
+         U5gf5zE4wsLQKpELcGVPea/hljMUrByCHF0AXsH8r6oLvn6JyNPHZIK73KSVovPnAgVy
+         5tJw==
+X-Forwarded-Encrypted: i=1; AL+hErFyVjpfVLfu493MlUT4Xjk8nLUdbMhxzGJ2vXRerHezGwXquGVvH5hkfm9akrIM7Fa901e2MqYKwEfhfipK/yjio3w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPNu021h+z10OInt/pAzfb93eB/DKR/xXiil0h47nFqlyb6HNJ
+	SCH0W5Hz4auOqGqRq4hisKjXkFgdsFt1kW9We829RbDF+YmyG9L1ztCfdQ0wlmydChxTLwuyKKb
+	wbjqRXgRlUQ==
+X-Received: from dybnj2.prod.google.com ([2002:a05:7300:d082:b0:386:a9a2:8073])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:88db:10b0:388:1c1c:1daa
+ with SMTP id 5a478bee46e88-3881c1c2205mr6417431eec.35.1796678923590; Mon, 07
+ Dec 2026 13:28:43 -0800 (PST)
+Date: Mon,  7 Dec 2026 13:28:13 -0800
 In-Reply-To: <20261207212817.1541814-1-irogers@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207212817.1541814-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207212817.1541814-6-irogers@google.com>
-Subject: [RFC PATCH 5/9] tools/unwind: Add standalone libLLVM unwind verifier (verify_unwind)
+Message-ID: <20261207212817.1541814-7-irogers@google.com>
+Subject: [RFC PATCH 6/9] tools/unwind: Add multi-arch symbolic instruction
+ lifters for verify_unwind
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	linux-perf-users@vger.kernel.org
@@ -96,1183 +97,963 @@ Cc: peterz@infradead.org, jpoimboe@kernel.org, rostedt@goodmis.org,
 	dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add an optional standalone host verification tool
-(tools/unwind/verify_unwind, built via `make -C tools/unwind` or
-`make -C tools unwind` when libLLVM 21+ is detected via
-tools/build/Makefile.feature, and gracefully skipped otherwise) linked
-directly against kernel/unwind/dwarf_cfi.c.
-
-This initial commit implements the CLI harness, host VMA and kmem buffer
-wrappers (dwarf_cfi_host.c), host-architecture include selection via
-tools/scripts/Makefile.arch, and Oracle 1 (verifyOracle1Dwarf()), which
-evaluates libLLVM's full reference DWARFUnwindTable
-(llvm::dwarf::createUnwindTable) and verifies exact agreement with both
-dwarf_cfi_unwind_user_eh_frame_hdr() and dwarf_cfi_unwind_eh_frame_hdr()
-at every FDE start, row-transition boundary (pc - 1 and pc), and end PC.
+Add the symbolic stack/register abstract domain (verify_insn.hpp),
+per-architecture Tier-2 instruction lifters (stepInstructionX86(),
+stepInstructionArm64(), stepInstructionRiscv(), and
+normalizeRiscvControlFlow()), and the conservative Tier-1 MCInstrDesc /
+MCRegisterInfo register-def clobber fallback (clobberGenericDefs()) in
+verify_insn_arch.cpp.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/Makefile                 |  13 +-
- tools/unwind/.gitignore        |   4 +
- tools/unwind/Makefile          | 136 +++++++
- tools/unwind/dwarf_cfi_host.c  |  80 ++++
- tools/unwind/dwarf_cfi_host.h  |  41 ++
- tools/unwind/verify_unwind.cpp | 679 +++++++++++++++++++++++++++++++++
- tools/unwind/verify_unwind.hpp | 105 +++++
- 7 files changed, 1052 insertions(+), 6 deletions(-)
- create mode 100644 tools/unwind/.gitignore
- create mode 100644 tools/unwind/Makefile
- create mode 100644 tools/unwind/dwarf_cfi_host.c
- create mode 100644 tools/unwind/dwarf_cfi_host.h
- create mode 100644 tools/unwind/verify_unwind.cpp
- create mode 100644 tools/unwind/verify_unwind.hpp
+ tools/unwind/Makefile             |   3 +-
+ tools/unwind/verify_insn.hpp      | 104 ++++
+ tools/unwind/verify_insn_arch.cpp | 811 ++++++++++++++++++++++++++++++
+ 3 files changed, 917 insertions(+), 1 deletion(-)
+ create mode 100644 tools/unwind/verify_insn.hpp
+ create mode 100644 tools/unwind/verify_insn_arch.cpp
 
-diff --git a/tools/Makefile b/tools/Makefile
-index cb40961a740f..5ba23c6dc6b4 100644
---- a/tools/Makefile
-+++ b/tools/Makefile
-@@ -37,6 +37,7 @@ help:
- 	@echo '  thermal                - thermal library'
- 	@echo '  tracing                - misc tracing tools'
- 	@echo '  turbostat              - Intel CPU idle stats and freq reporting tool'
-+	@echo '  unwind                 - static unwind table verifier (DWARF CFI / ORC)'
- 	@echo '  usb                    - USB testing tools'
- 	@echo '  virtio                 - vhost test module'
- 	@echo '  mm                     - misc mm tools'
-@@ -70,7 +71,7 @@ acpi: FORCE
- cpupower: FORCE
- 	$(call descend,power/$@)
- 
--counter dma firewire hv guest bootconfig spi usb virtio mm bpf iio gpio objtool leds wmi firmware debugging tracing: FORCE
-+counter dma firewire hv guest bootconfig spi usb virtio mm bpf iio gpio objtool leds wmi firmware debugging tracing unwind: FORCE
- 	$(call descend,$@)
- 
- bpf/%: FORCE
-@@ -127,7 +128,7 @@ all: acpi counter cpupower dma gpio hv firewire \
- 		perf selftests bootconfig spi turbostat usb \
- 		virtio mm bpf x86_energy_perf_policy \
- 		tmon freefall iio objtool kvm_stat wmi \
--		debugging tracing thermal thermometer thermal-engine ynl
-+		debugging tracing thermal thermometer thermal-engine unwind ynl
- 
- acpi_install:
- 	$(call descend,power/$(@:_install=),install)
-@@ -135,7 +136,7 @@ acpi_install:
- cpupower_install:
- 	$(call descend,power/$(@:_install=),install)
- 
--counter_install dma_install firewire_install gpio_install hv_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install:
-+counter_install dma_install firewire_install gpio_install hv_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install unwind_install:
- 	$(call descend,$(@:_install=),install)
- 
- selftests_install:
-@@ -171,7 +172,7 @@ install: acpi_install counter_install cpupower_install dma_install gpio_install
- 		virtio_install mm_install bpf_install x86_energy_perf_policy_install \
- 		tmon_install freefall_install objtool_install kvm_stat_install \
- 		wmi_install debugging_install intel-speed-select_install \
--		tracing_install thermometer_install thermal-engine_install ynl_install
-+		tracing_install thermometer_install thermal-engine_install unwind_install ynl_install
- 
- acpi_clean:
- 	$(call descend,power/acpi,clean)
-@@ -179,7 +180,7 @@ acpi_clean:
- cpupower_clean:
- 	$(call descend,power/cpupower,clean)
- 
--counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean:
-+counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean unwind_clean:
- 	$(call descend,$(@:_clean=),clean)
- 
- libapi_clean:
-@@ -231,6 +232,6 @@ clean: acpi_clean counter_clean cpupower_clean dma_clean hv_clean firewire_clean
- 		freefall_clean build_clean libbpf_clean libsubcmd_clean \
- 		gpio_clean objtool_clean leds_clean wmi_clean firmware_clean debugging_clean \
- 		intel-speed-select_clean tracing_clean thermal_clean thermometer_clean thermal-engine_clean \
--		sched_ext_clean ynl_clean
-+		sched_ext_clean unwind_clean ynl_clean
- 
- .PHONY: FORCE
-diff --git a/tools/unwind/.gitignore b/tools/unwind/.gitignore
-new file mode 100644
-index 000000000000..5a915286cf98
---- /dev/null
-+++ b/tools/unwind/.gitignore
-@@ -0,0 +1,4 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR MIT
-+verify_unwind
-+FEATURE-DUMP*
-+feature/
 diff --git a/tools/unwind/Makefile b/tools/unwind/Makefile
-new file mode 100644
-index 000000000000..8186ad5ffa60
---- /dev/null
+index 8186ad5ffa60..7b40174bfdea 100644
+--- a/tools/unwind/Makefile
 +++ b/tools/unwind/Makefile
-@@ -0,0 +1,136 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR MIT
-+include ../scripts/Makefile.include
-+include ../scripts/Makefile.arch
-+
-+bindir ?= /usr/bin
-+
-+ifeq ($(srctree),)
-+srctree := $(patsubst %/,%,$(dir $(CURDIR)))
-+srctree := $(patsubst %/,%,$(dir $(srctree)))
-+endif
-+
-+ifneq ($(LLVM),)
-+  $(call allow-override,HOSTCXX,$(LLVM_PREFIX)clang++$(LLVM_SUFFIX))
-+else
-+  $(call allow-override,HOSTCXX,g++)
-+endif
-+
-+# verify_unwind is a host analysis tool; ensure feature checks probe the host
-+# compiler even when CROSS_COMPILE is set in the environment.
-+CC  := $(HOSTCC)
-+CXX := $(HOSTCXX)
-+
-+# Auto-discover versioned llvm-config (LLVM 21+ provides DWARFUnwindTable.h)
-+# when the default unversioned binary is absent, and export it for
-+# Makefile.feature.
-+ifeq ($(shell command -v $(firstword $(LLVM_CONFIG)) >/dev/null 2>&1 && echo y),)
-+  LLVM_CONFIG_CANDIDATES := llvm-config-22 llvm-config-21
-+  FOUND_LLVM_CONFIG := $(firstword $(foreach c,$(LLVM_CONFIG_CANDIDATES), \
-+			 $(if $(shell command -v $(c) >/dev/null 2>&1 && echo y),$(c))))
-+  ifneq ($(FOUND_LLVM_CONFIG),)
-+    LLVM_CONFIG := $(FOUND_LLVM_CONFIG)
-+  endif
-+endif
-+export LLVM_CONFIG
-+
-+FEATURE_USER := .verify_unwind
-+# Leave FEATURE_TESTS empty so test-all.bin (C-only) cannot falsely mark
-+# C++ LLVM feature checks as enabled; invoke feature_check explicitly below.
-+FEATURE_TESTS :=
-+FEATURE_DISPLAY :=
-+
-+check_feat := 1
-+NON_CHECK_FEAT_TARGETS := clean
-+ifdef MAKECMDGOALS
-+ifeq ($(filter-out $(NON_CHECK_FEAT_TARGETS),$(MAKECMDGOALS)),)
-+  check_feat := 0
-+endif
-+endif
-+ifeq ($(SKIP_LLVM),1)
-+  check_feat := 0
-+endif
-+
-+ifeq ($(check_feat),1)
-+ifeq ($(FEATURES_DUMP),)
-+include $(srctree)/tools/build/Makefile.feature
-+$(call feature_check,llvm-perf)
-+else
-+include $(FEATURES_DUMP)
-+endif
-+endif
-+
-+LLVM_COMPONENTS := debuginfodwarf object mc mcdisassembler all-targets support
-+
-+ifneq ($(SKIP_LLVM),1)
-+  LLVM_INCDIR := $(shell $(LLVM_CONFIG) --includedir 2>/dev/null)
-+  ifneq ($(wildcard $(LLVM_INCDIR)/llvm/DebugInfo/DWARF/LowLevel/DWARFUnwindTable.h),)
-+    LLVM_CXXFLAGS := $(filter-out -D_GNU_SOURCE -std=%,$(shell $(LLVM_CONFIG) --cxxflags 2>/dev/null))
-+    LLVM_LDFLAGS  := $(shell $(LLVM_CONFIG) --ldflags 2>/dev/null)
-+    LLVM_LIBS     := $(shell $(LLVM_CONFIG) --link-shared --libs $(LLVM_COMPONENTS) 2>/dev/null)
-+    ifeq ($(LLVM_LIBS),)
-+      LLVM_LIBS   := $(shell $(LLVM_CONFIG) --libs $(LLVM_COMPONENTS) 2>/dev/null) \
-+		     $(shell $(LLVM_CONFIG) --system-libs $(LLVM_COMPONENTS) 2>/dev/null)
-+    endif
-+    ifneq ($(LLVM_LIBS),)
-+      ifeq ($(feature-llvm-perf),1)
-+        HAS_LIBLLVM := 1
-+      else ifneq ($(LLVM_CXXFLAGS),)
-+        # Allow LLVM builds without the BPF target (which test-llvm-perf links)
-+        HAS_LIBLLVM := 1
-+      endif
-+    endif
-+  endif
-+endif
-+
-+TOOLS_INCLUDES := -I$(srctree)/tools/include -I$(srctree)/tools/include/uapi \
-+		  -I$(srctree)/tools/arch/$(HOSTARCH)/include
-+
-+SHIM_CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -Wno-maybe-uninitialized \
-+	$(TOOLS_INCLUDES)
-+
-+VERIFY_CXXFLAGS := -O2 -g -Wall -Wextra -std=gnu++20 $(LLVM_CXXFLAGS) \
-+	-I$(CURDIR) $(TOOLS_INCLUDES) $(CXXFLAGS)
-+VERIFY_LDFLAGS  := $(LLVM_LDFLAGS) $(LDFLAGS)
-+
-+KERNEL_CFI_DEPS := $(srctree)/kernel/unwind/dwarf_cfi.c \
-+		   $(srctree)/tools/include/linux/unwind_dwarf_cfi.h
-+
-+ifndef V
-+  QUIET_CXX = @echo '  CXX     '$@;
-+endif
-+
-+VERIFY_OBJS := $(OUTPUT)dwarf_cfi_host.o \
-+		 $(OUTPUT)verify_unwind.o
-+
-+ifeq ($(HAS_LIBLLVM),1)
-+all: $(OUTPUT)verify_unwind
-+else
-+all:
-+ifeq ($(REQUIRE_LLVM),1)
-+	$(error libLLVM 21+ development headers/libraries not found (LLVM_CONFIG=$(LLVM_CONFIG)))
-+else
-+	@echo "  SKIP    verify_unwind (libLLVM 21+ dev files not found; set LLVM_CONFIG=...)"
-+endif
-+endif
-+
-+$(OUTPUT)dwarf_cfi_host.o: dwarf_cfi_host.c dwarf_cfi_host.h $(KERNEL_CFI_DEPS)
-+	$(QUIET_CC)$(HOSTCC) $(SHIM_CFLAGS) -c $< -o $@
-+
-+$(OUTPUT)%.o: %.cpp $(wildcard *.hpp) dwarf_cfi_host.h $(KERNEL_CFI_DEPS)
-+	$(QUIET_CXX)$(HOSTCXX) $(VERIFY_CXXFLAGS) -c $< -o $@
-+
-+$(OUTPUT)verify_unwind: $(VERIFY_OBJS)
-+	$(QUIET_LINK)$(HOSTCXX) $(VERIFY_CXXFLAGS) $(VERIFY_OBJS) \
-+		-o $@ $(VERIFY_LDFLAGS) $(LLVM_LIBS)
-+
-+install: all
-+	@if [ -x "$(OUTPUT)verify_unwind" ]; then \
-+		install -d -m 755 $(DESTDIR)$(bindir); \
-+		install $(OUTPUT)verify_unwind $(DESTDIR)$(bindir); \
-+	fi
-+
-+clean:
-+	$(RM) -r $(OUTPUT)*.o $(OUTPUT)verify_unwind \
-+		$(OUTPUT)feature $(OUTPUT)FEATURE-DUMP*
-+
-+.PHONY: all install clean
-diff --git a/tools/unwind/dwarf_cfi_host.c b/tools/unwind/dwarf_cfi_host.c
+@@ -100,7 +100,8 @@ ifndef V
+ endif
+ 
+ VERIFY_OBJS := $(OUTPUT)dwarf_cfi_host.o \
+-		 $(OUTPUT)verify_unwind.o
++		 $(OUTPUT)verify_unwind.o \
++		 $(OUTPUT)verify_insn_arch.o
+ 
+ ifeq ($(HAS_LIBLLVM),1)
+ all: $(OUTPUT)verify_unwind
+diff --git a/tools/unwind/verify_insn.hpp b/tools/unwind/verify_insn.hpp
 new file mode 100644
-index 000000000000..336ce38107bc
+index 000000000000..c5ce31d46535
 --- /dev/null
-+++ b/tools/unwind/dwarf_cfi_host.c
-@@ -0,0 +1,80 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Host userspace wrapper compiling kernel/unwind/dwarf_cfi.c verbatim against
-+ * tools/include/ headers so verify_unwind exercises the exact kernel Minimal
-+ * DWARF CFI interpreter on both the 128-byte windowed user stream path and the
-+ * direct kmem noinstr path.
-+ */
-+
-+#include <stdbool.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+#include <string.h>
-+
-+#include "dwarf_cfi_host.h"
-+
-+static const struct host_vma_seg *g_segs;
-+static size_t g_nsegs;
-+
-+void host_set_vma_segs(const struct host_vma_seg *segs, size_t nsegs)
-+{
-+	g_segs = segs;
-+	g_nsegs = nsegs;
-+}
-+
-+static unsigned long host_copy_from_vma(void *to, const void *from_ptr,
-+					unsigned long n)
-+{
-+	unsigned long addr = (unsigned long)from_ptr;
-+	unsigned char *dst = to;
-+
-+	while (n > 0) {
-+		bool found = false;
-+		size_t i;
-+
-+		for (i = 0; i < g_nsegs; i++) {
-+			unsigned long start = g_segs[i].vma;
-+
-+			if (addr >= start && (addr - start) < g_segs[i].size) {
-+				unsigned long off = addr - start;
-+				unsigned long avail = g_segs[i].size - off;
-+				unsigned long chunk = n < avail ? n : avail;
-+
-+				memcpy(dst, g_segs[i].data + off, chunk);
-+				dst += chunk;
-+				addr += chunk;
-+				n -= chunk;
-+				found = true;
-+				break;
-+			}
-+		}
-+		if (!found)
-+			return n;
-+	}
-+	return 0;
-+}
-+
-+/*
-+ * In userspace, <linux/limits.h> resolves to the UAPI header rather than
-+ * kernel-internal include/linux/limits.h, and tools/include/linux/kernel.h
-+ * avoids defining fixed-width integer bounds globally because other tools/
-+ * targets define their own U8_MAX/U32_MAX macros.
-+ */
-+#ifndef U8_MAX
-+#define U8_MAX		((u8)~0U)
-+#endif
-+#ifndef U32_MAX
-+#define U32_MAX		((u32)~0U)
-+#endif
-+#ifndef S32_MAX
-+#define S32_MAX		((s32)(U32_MAX >> 1))
-+#endif
-+#ifndef S32_MIN
-+#define S32_MIN		((s32)(-S32_MAX - 1))
-+#endif
-+#ifndef noinstr
-+#define noinstr
-+#endif
-+#define copy_from_user(to, from, n) host_copy_from_vma(to, from, n)
-+
-+#include "../../kernel/unwind/dwarf_cfi.c"
-diff --git a/tools/unwind/dwarf_cfi_host.h b/tools/unwind/dwarf_cfi_host.h
-new file mode 100644
-index 000000000000..55676bc880b1
---- /dev/null
-+++ b/tools/unwind/dwarf_cfi_host.h
-@@ -0,0 +1,41 @@
++++ b/tools/unwind/verify_insn.hpp
+@@ -0,0 +1,104 @@
 +/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+#ifndef _TOOLS_UNWIND_DWARF_CFI_HOST_H
-+#define _TOOLS_UNWIND_DWARF_CFI_HOST_H
-+
-+#include <stdbool.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+
-+/*
-+ * Note: In C++ files using LLVM headers, include this header AFTER <llvm/...>
-+ * headers because tools/include/linux/types.h defines macros such as
-+ * __must_check, __cold, __force, __user, and __bitwise.
-+ */
-+#ifdef __cplusplus
-+extern "C" {
-+#endif
-+
-+#ifndef CONFIG_UNWIND_DWARF_CFI
-+#define CONFIG_UNWIND_DWARF_CFI 1
-+#endif
-+#include <linux/unwind_dwarf_cfi.h>
-+
-+/**
-+ * struct host_vma_seg - Simulated user VMA backing range for host CFI testing
-+ * @vma: Starting virtual address of the ELF section/segment.
-+ * @size: Length in bytes of the backing buffer @data.
-+ * @data: Pointer to in-memory ELF section contents on the host.
-+ */
-+struct host_vma_seg {
-+	unsigned long vma;
-+	size_t size;
-+	const uint8_t *data;
-+};
-+
-+void host_set_vma_segs(const struct host_vma_seg *segs, size_t nsegs);
-+
-+#ifdef __cplusplus
-+}
-+#endif
-+
-+#endif /* _TOOLS_UNWIND_DWARF_CFI_HOST_H */
-diff --git a/tools/unwind/verify_unwind.cpp b/tools/unwind/verify_unwind.cpp
-new file mode 100644
-index 000000000000..0776e60d8014
---- /dev/null
-+++ b/tools/unwind/verify_unwind.cpp
-@@ -0,0 +1,679 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Standalone Multi-Architecture Unwind Table Verifier using libLLVM.
-+ *
-+ * Entry point and Oracle 1 (libLLVM reference DWARFUnwindTable vs. kernel
-+ * Minimal DWARF interpreter across both user-stream and kmem paths).
-+ */
-+
-+#pragma GCC diagnostic push
-+#pragma GCC diagnostic ignored "-Wunused-parameter"
-+#include "llvm/ADT/SmallVector.h"
-+#include "llvm/BinaryFormat/Dwarf.h"
-+#include "llvm/BinaryFormat/ELF.h"
-+#include "llvm/DebugInfo/DWARF/DWARFContext.h"
-+#include "llvm/DebugInfo/DWARF/DWARFDebugFrame.h"
-+#include "llvm/DebugInfo/DWARF/LowLevel/DWARFExpression.h"
-+#include "llvm/DebugInfo/DWARF/LowLevel/DWARFUnwindTable.h"
-+#include "llvm/Object/ELFObjectFile.h"
-+#include "llvm/Object/ObjectFile.h"
-+#include "llvm/Support/InitLLVM.h"
-+#include "llvm/Support/MemoryBuffer.h"
-+#include "llvm/Support/TargetSelect.h"
-+#include "llvm/Support/raw_ostream.h"
-+#pragma GCC diagnostic pop
++#ifndef _TOOLS_UNWIND_VERIFY_INSN_H
++#define _TOOLS_UNWIND_VERIFY_INSN_H
 +
 +#include "verify_unwind.hpp"
 +
-+#include <algorithm>
-+#include <cinttypes>
-+#include <cstdio>
-+#include <cstdlib>
-+#include <cstring>
-+#include <memory>
++/**
++ * enum ValKind - Symbolic lattice value kinds tracked in registers and stack
++ * @VK_UNKNOWN: Clobbered, runtime-dependent, or unmodeled value.
++ * @VK_ENTRY_SP: Value equal to function-entry SP + @off.
++ * @VK_ALIGNED_SP: Post-realignment SP + @off (after `and $-align, sp` DRAP).
++ * @VK_CALLER_FP: Preserved caller frame pointer value at function entry.
++ * @VK_CALLER_RA: Preserved caller return address (@off == 1 when PAC-signed).
++ * @VK_CONST: Known 64-bit integer constant (e.g. >4KB frame size setup).
++ */
++enum ValKind : uint8_t {
++	VK_UNKNOWN = 0,
++	VK_ENTRY_SP,
++	VK_ALIGNED_SP,
++	VK_CALLER_FP,
++	VK_CALLER_RA,
++	VK_CONST,
++};
 +
-+using namespace llvm;
-+using namespace llvm::object;
++struct SymVal {
++	ValKind kind = VK_UNKNOWN;
++	int64_t off = 0;
++
++	bool operator==(const SymVal &o) const
++	{
++		return kind == o.kind && (kind == VK_UNKNOWN || off == o.off);
++	}
++	bool operator!=(const SymVal &o) const { return !(*this == o); }
++};
++
++struct StackKey {
++	uint8_t base; // VK_ENTRY_SP or VK_ALIGNED_SP
++	int64_t off;
++	bool operator<(const StackKey &o) const
++	{
++		return base != o.base ? base < o.base : off < o.off;
++	}
++	bool operator==(const StackKey &o) const
++	{
++		return base == o.base && off == o.off;
++	}
++};
 +
 +/**
-+ * getArchSpec() - Populate target architecture metadata from an ELF ObjectFile
-+ * @Obj: Parsed LLVM ObjectFile under inspection.
-+ * @Out: Output &struct ArchSpec populated on success.
-+ *
-+ * Return: true if @Obj targets a supported architecture (x86_64, aarch64, or
-+ * riscv64); false otherwise.
++ * struct AbsState - Per-PC abstract machine state during CFG symbolic execution
++ * @regs: Symbolic values of DWARF registers 0..31.
++ * @stack: Sparse symbolic stack slots keyed by (ENTRY_SP | ALIGNED_SP) + offset.
 + */
-+static bool getArchSpec(const ObjectFile &Obj, ArchSpec &Out)
++struct AbsState {
++	SymVal regs[32];
++	std::map<StackKey, SymVal> stack;
++
++	SymVal load(const SymVal &addr) const
++	{
++		if (addr.kind != VK_ENTRY_SP && addr.kind != VK_ALIGNED_SP)
++			return {VK_UNKNOWN, 0};
++		auto it = stack.find({(uint8_t)addr.kind, addr.off});
++		if (it == stack.end())
++			return {VK_UNKNOWN, 0};
++		return it->second;
++	}
++
++	void store(const SymVal &addr, const SymVal &val)
++	{
++		if (addr.kind != VK_ENTRY_SP && addr.kind != VK_ALIGNED_SP)
++			return;
++		StackKey k{(uint8_t)addr.kind, addr.off};
++		if (val.kind == VK_UNKNOWN)
++			stack.erase(k);
++		else
++			stack[k] = val;
++	}
++};
++
++int mcRegToDwarf32(const llvm::MCRegisterInfo &MCRI, llvm::MCRegister Reg,
++		   llvm::Triple::ArchType Arch);
++
++SymVal addSymImm(SymVal base, int64_t delta);
++SymVal addSymVals(SymVal a, SymVal b);
++SymVal subSymVals(SymVal a, SymVal b);
++
++void clobberGenericDefs(AbsState &st, const llvm::MCInst &MI,
++			const llvm::MCInstrDesc &Desc,
++			const llvm::MCRegisterInfo &MCRI,
++			const ArchSpec &AS, bool is_call);
++
++bool stepInstruction(AbsState &st, const llvm::MCInst &MI,
++		     llvm::StringRef OpName, const llvm::MCInstrDesc &Desc,
++		     const llvm::MCRegisterInfo &MCRI, const ArchSpec &AS,
++		     bool is_call, uint64_t NextPC,
++		     const llvm::MCInstrAnalysis *MIA, uint64_t CurPC,
++		     uint64_t InsnSize);
++
++void normalizeRiscvControlFlow(const llvm::MCInst &MI, llvm::StringRef OpName,
++			       const llvm::MCRegisterInfo &MCRI,
++			       bool &is_ret_or_ind_jump, bool &is_uncond_branch,
++			       bool &is_call);
++
++#endif /* _TOOLS_UNWIND_VERIFY_INSN_H */
+diff --git a/tools/unwind/verify_insn_arch.cpp b/tools/unwind/verify_insn_arch.cpp
+new file mode 100644
+index 000000000000..ceff4c3631b5
+--- /dev/null
++++ b/tools/unwind/verify_insn_arch.cpp
+@@ -0,0 +1,811 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Per-architecture Tier-2 symbolic instruction lifters (x86_64, arm64, riscv64)
++ * and Tier-1 generic MCInstrDesc register-def clobber fallback for verify_unwind.
++ */
++
++#include "verify_insn.hpp"
++
++using namespace llvm;
++
++/**
++ * mcRegToDwarf32() - Map an LLVM physical MCRegister to DWARF reg 0..31
++ * @MCRI: Target MCRegisterInfo table.
++ * @Reg: Physical register operand from an MCInst.
++ * @Arch: Target architecture type.
++ *
++ * Resolves both full-width registers and sub-registers (e.g. %eax -> %rax on
++ * x86_64, w29 -> x29 on AArch64) via super-register traversal. On AArch64,
++ * LLVM's getDwarfRegNum() maps both XZR/WZR (zero sink) and SP/WSP to DWARF
++ * number 31 because they share architectural 5-bit encoding 31 in different
++ * instruction classes; XZR and WZR are explicitly filtered out so flag-setting
++ * compares (`cmp` -> `SUBS XZR, ...`) never clobber the stack pointer.
++ *
++ * Return: DWARF register number in [0, 31], or -1 if unmapped / zero sink.
++ */
++int mcRegToDwarf32(const MCRegisterInfo &MCRI, MCRegister Reg,
++		   Triple::ArchType Arch)
 +{
-+	auto A = Obj.getArch();
-+	if (A == Triple::x86_64) {
-+		Out = {Triple::x86_64, "x86_64-unknown-linux-gnu", "",
-+		       {0, 8, 7, 6, 16}, 8, true};
++	if (!Reg.isValid() || Reg.id() == 0)
++		return -1;
++	if (Arch == Triple::aarch64) {
++		StringRef N = MCRI.getName(Reg);
++		if (N == "XZR" || N == "WZR")
++			return -1;
++	}
++	int64_t d = MCRI.getDwarfRegNum(Reg, /*isEH=*/true);
++	if (d >= 0 && d < 32)
++		return (int)d;
++	for (MCPhysReg Super : MCRI.superregs(Reg)) {
++		if (Arch == Triple::aarch64) {
++			StringRef SN = MCRI.getName(Super);
++			if (SN == "XZR" || SN == "WZR")
++				continue;
++		}
++		int64_t sd = MCRI.getDwarfRegNum(Super, /*isEH=*/true);
++		if (sd >= 0 && sd < 32)
++			return (int)sd;
++	}
++	return -1;
++}
++
++SymVal addSymImm(SymVal base, int64_t delta)
++{
++	if (base.kind == VK_ENTRY_SP || base.kind == VK_ALIGNED_SP ||
++	    base.kind == VK_CONST)
++		return {base.kind, (int64_t)((uint64_t)base.off + (uint64_t)delta)};
++	return {VK_UNKNOWN, 0};
++}
++
++SymVal addSymVals(SymVal a, SymVal b)
++{
++	if (a.kind == VK_CONST && b.kind == VK_CONST)
++		return {VK_CONST, (int64_t)((uint64_t)a.off + (uint64_t)b.off)};
++	if ((a.kind == VK_ENTRY_SP || a.kind == VK_ALIGNED_SP) &&
++	    b.kind == VK_CONST)
++		return {a.kind, (int64_t)((uint64_t)a.off + (uint64_t)b.off)};
++	if (a.kind == VK_CONST &&
++	    (b.kind == VK_ENTRY_SP || b.kind == VK_ALIGNED_SP))
++		return {b.kind, (int64_t)((uint64_t)b.off + (uint64_t)a.off)};
++	return {VK_UNKNOWN, 0};
++}
++
++SymVal subSymVals(SymVal a, SymVal b)
++{
++	if (b.kind == VK_CONST)
++		return addSymVals(a, {VK_CONST, (int64_t)(-(uint64_t)b.off)});
++	return {VK_UNKNOWN, 0};
++}
++
++/**
++ * clobberGenericDefs() - Tier-1 conservative register-def clobber fallback
++ * @st: Abstract state updated in place.
++ * @MI: Decoded LLVM MCInst.
++ * @Desc: Instruction descriptor providing explicit/implicit register defs.
++ * @MCRI: Target register alias hierarchy.
++ * @AS: Target architecture specification.
++ * @is_call: Normalized call classification (after RISC-V JAL/JALR fixups).
++ *
++ * Marks every architectural DWARF register (0..31) modified by @MI (explicit
++ * def operands, implicit defs, and sub-/super-register aliases) as VK_UNKNOWN,
++ * and clobbers ABI caller-saved registers across call instructions.
++ */
++void clobberGenericDefs(AbsState &st, const MCInst &MI, const MCInstrDesc &Desc,
++			const MCRegisterInfo &MCRI, const ArchSpec &AS,
++			bool is_call)
++{
++	auto clobberPhys = [&](MCRegister R) {
++		if (!R.isValid() || R.id() == 0)
++			return;
++		if (AS.llvm_arch == Triple::aarch64) {
++			StringRef RN = MCRI.getName(R);
++			if (RN == "XZR" || RN == "WZR")
++				return;
++		}
++		for (MCPhysReg Alias : MCRI.sub_and_superregs_inclusive(R)) {
++			if (AS.llvm_arch == Triple::aarch64) {
++				StringRef AN = MCRI.getName(Alias);
++				if (AN == "XZR" || AN == "WZR")
++					continue;
++			}
++			int64_t d = MCRI.getDwarfRegNum(Alias, /*isEH=*/true);
++			if (d >= 0 && d < 32) {
++				if (AS.llvm_arch == Triple::riscv64 && d == 0)
++					continue;
++				st.regs[d] = {VK_UNKNOWN, 0};
++			}
++		}
++	};
++
++	unsigned numDefs = Desc.getNumDefs();
++	for (unsigned i = 0; i < numDefs && i < MI.getNumOperands(); i++) {
++		if (MI.getOperand(i).isReg())
++			clobberPhys(MI.getOperand(i).getReg());
++	}
++	for (MCPhysReg Imp : Desc.implicit_defs())
++		clobberPhys(Imp);
++
++	if (is_call) {
++		for (int d = 0; d < 32; d++) {
++			if (AS.llvm_arch == Triple::x86_64) {
++				if (d == 3 || d == 6 || d == 7 ||
++				    (d >= 12 && d <= 15))
++					continue;
++				st.regs[d] = {VK_UNKNOWN, 0};
++			} else if (AS.llvm_arch == Triple::aarch64) {
++				if ((d >= 19 && d <= 29) || d == 31)
++					continue;
++				st.regs[d] = {VK_UNKNOWN, 0};
++			} else if (AS.llvm_arch == Triple::riscv64) {
++				if (d == 0 || d == 2 || d == 3 || d == 4 ||
++				    d == 8 || d == 9 || (d >= 18 && d <= 27))
++					continue;
++				st.regs[d] = {VK_UNKNOWN, 0};
++			}
++		}
++	}
++}
++
++struct InsnStepCtx {
++	const MCInst &MI;
++	const MCRegisterInfo &MCRI;
++	const ArchSpec &AS;
++	const MCInstrAnalysis *MIA;
++	uint64_t CurPC;
++	uint64_t NextPC;
++	uint64_t InsnSize;
++	bool is_call;
++
++	int regD(unsigned idx) const
++	{
++		if (idx >= MI.getNumOperands() || !MI.getOperand(idx).isReg())
++			return -1;
++		return mcRegToDwarf32(MCRI, MI.getOperand(idx).getReg(),
++				      AS.llvm_arch);
++	}
++
++	SymVal getRegVal(const AbsState &st, int d) const
++	{
++		if (d < 0 || d >= 32)
++			return {VK_UNKNOWN, 0};
++		if (AS.llvm_arch == Triple::riscv64 && d == 0)
++			return {VK_CONST, 0};
++		return st.regs[d];
++	}
++
++	void setRegVal(AbsState &st, int d, SymVal v) const
++	{
++		if (d < 0 || d >= 32)
++			return;
++		if (AS.llvm_arch == Triple::riscv64 && d == 0)
++			return;
++		st.regs[d] = v;
++	}
++};
++
++/**
++ * stepInstructionX86() - Tier-2 symbolic lifter for x86-64 frame instructions
++ * @st: Abstract register/stack state updated in place.
++ * @OpName: LLVM MC opcode name (e.g. "PUSH64r", "SUB64ri8", "LEA64r").
++ * @Desc: Instruction descriptor.
++ * @ctx: Disassembled instruction context.
++ *
++ * Models x86-64 prologue, epilogue, DRAP (`lea 8(%rsp), %r10; and $-64, %rsp;
++ * pushq -8(%r10)`), frame-pointer (`push %rbp; mov %rsp, %rbp; leave`), and
++ * PIC `call next_pc` stack effects.
++ *
++ * Return: true if @OpName was modeled; false to trigger generic clobbering.
++ */
++static bool stepInstructionX86(AbsState &st, StringRef OpName,
++			       const MCInstrDesc &Desc, const InsnStepCtx &ctx)
++{
++	const MCInst &MI = ctx.MI;
++
++	if (ctx.is_call) {
++		uint64_t Target = 0;
++		if (ctx.MIA &&
++		    ctx.MIA->evaluateBranch(MI, ctx.CurPC, ctx.InsnSize,
++					    Target) &&
++		    Target == ctx.NextPC) {
++			st.regs[7] = addSymImm(st.regs[7], -8);
++			st.store(st.regs[7], {VK_UNKNOWN, 0});
++			return true;
++		}
++		clobberGenericDefs(st, MI, Desc, ctx.MCRI, ctx.AS, true);
 +		return true;
 +	}
-+	if (A == Triple::aarch64) {
-+		Out = {Triple::aarch64, "aarch64-unknown-linux-gnu",
-+		       "+all", {0, 8, 31, 29, 30}, 0, false};
++	if (OpName == "PUSH64r" || OpName == "PUSH64rmr") {
++		int src = ctx.regD(0);
++		SymVal v = ctx.getRegVal(st, src);
++		st.regs[7] = addSymImm(st.regs[7], -8);
++		st.store(st.regs[7], v);
 +		return true;
 +	}
-+	if (A == Triple::riscv64) {
-+		Out = {Triple::riscv64, "riscv64-unknown-linux-gnu",
-+		       "+m,+a,+f,+d,+c,+zicsr,+zifencei",
-+		       {0, 8, 2, 8, 1}, 0, false};
++	if (OpName == "PUSH64rmm") {
++		SymVal v{VK_UNKNOWN, 0};
++		if (MI.getNumOperands() >= 5 && MI.getOperand(1).isImm() &&
++		    MI.getOperand(1).getImm() == 1 && ctx.regD(2) < 0 &&
++		    MI.getOperand(3).isImm()) {
++			int base = ctx.regD(0);
++			if (base >= 0)
++				v = st.load(addSymImm(ctx.getRegVal(st, base),
++						      MI.getOperand(3).getImm()));
++		}
++		st.regs[7] = addSymImm(st.regs[7], -8);
++		st.store(st.regs[7], v);
++		return true;
++	}
++	if (OpName == "PUSHF64" || OpName.starts_with("PUSH64i")) {
++		st.regs[7] = addSymImm(st.regs[7], -8);
++		st.store(st.regs[7], {VK_UNKNOWN, 0});
++		return true;
++	}
++	if (OpName == "POP64r" || OpName == "POP64rmr") {
++		int dst = ctx.regD(0);
++		SymVal loaded = st.load(st.regs[7]);
++		st.regs[7] = addSymImm(st.regs[7], 8);
++		ctx.setRegVal(st, dst, loaded);
++		return true;
++	}
++	if (OpName == "POP64rmm") {
++		SymVal loaded = st.load(st.regs[7]);
++		st.regs[7] = addSymImm(st.regs[7], 8);
++		if (MI.getNumOperands() >= 5 && MI.getOperand(1).isImm() &&
++		    MI.getOperand(1).getImm() == 1 && ctx.regD(2) < 0 &&
++		    MI.getOperand(3).isImm()) {
++			int base = ctx.regD(0);
++			if (base >= 0)
++				st.store(addSymImm(ctx.getRegVal(st, base),
++						   MI.getOperand(3).getImm()),
++					 loaded);
++		}
++		return true;
++	}
++	if (OpName == "POPF64") {
++		st.regs[7] = addSymImm(st.regs[7], 8);
++		return true;
++	}
++	if (OpName == "LEAVE64") {
++		st.regs[7] = st.regs[6];
++		st.regs[6] = st.load(st.regs[7]);
++		st.regs[7] = addSymImm(st.regs[7], 8);
++		return true;
++	}
++	if (OpName == "MOV64rr" || OpName == "MOV64rr_REV") {
++		ctx.setRegVal(st, ctx.regD(0), ctx.getRegVal(st, ctx.regD(1)));
++		return true;
++	}
++	if (OpName == "MOV32ri" || OpName == "MOV64ri" ||
++	    OpName == "MOV64ri32") {
++		int dst = ctx.regD(0);
++		if (MI.getNumOperands() >= 2 && MI.getOperand(1).isImm()) {
++			int64_t imm = MI.getOperand(1).getImm();
++			if (OpName == "MOV32ri")
++				imm = (uint32_t)imm;
++			ctx.setRegVal(st, dst, {VK_CONST, imm});
++			return true;
++		}
++	}
++	if (OpName == "XOR32rr" || OpName == "XOR64rr") {
++		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
++		if (s1 >= 0 && s1 == s2) {
++			ctx.setRegVal(st, dst, {VK_CONST, 0});
++			return true;
++		}
++	}
++	if ((OpName == "ADD64ri8" || OpName == "ADD64ri32" ||
++	     OpName == "SUB64ri8" || OpName == "SUB64ri32") &&
++	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
++		int dst = ctx.regD(0), src = ctx.regD(1);
++		int64_t imm = MI.getOperand(2).getImm();
++		if (OpName.starts_with("SUB"))
++			imm = (int64_t)(-(uint64_t)imm);
++		ctx.setRegVal(st, dst, addSymImm(ctx.getRegVal(st, src), imm));
++		return true;
++	}
++	if (OpName == "ADD64rr" || OpName == "SUB64rr") {
++		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
++		ctx.setRegVal(st, dst,
++			      OpName == "ADD64rr"
++				  ? addSymVals(ctx.getRegVal(st, s1),
++					       ctx.getRegVal(st, s2))
++				  : subSymVals(ctx.getRegVal(st, s1),
++					       ctx.getRegVal(st, s2)));
++		return true;
++	}
++	if ((OpName == "AND64ri8" || OpName == "AND64ri32") &&
++	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
++		int dst = ctx.regD(0), src = ctx.regD(1);
++		int64_t mask = MI.getOperand(2).getImm();
++		if (dst == 7 && src == 7 && mask < 0 && (mask & 0x7) == 0) {
++			st.regs[7] = {VK_ALIGNED_SP, 0};
++			return true;
++		}
++	}
++	if (OpName == "LEA64r" && MI.getNumOperands() >= 6) {
++		int dst = ctx.regD(0), base = ctx.regD(1), idx = ctx.regD(3);
++		if (base >= 0 && MI.getOperand(2).isImm() &&
++		    MI.getOperand(2).getImm() == 1 && idx < 0 &&
++		    MI.getOperand(4).isImm()) {
++			ctx.setRegVal(st, dst,
++				      addSymImm(ctx.getRegVal(st, base),
++						MI.getOperand(4).getImm()));
++			return true;
++		}
++	}
++	if (OpName == "MOV64mr" && MI.getNumOperands() >= 6) {
++		int base = ctx.regD(0), idx = ctx.regD(2), src = ctx.regD(5);
++		if (base >= 0 && MI.getOperand(1).isImm() &&
++		    MI.getOperand(1).getImm() == 1 && idx < 0 &&
++		    MI.getOperand(3).isImm()) {
++			st.store(addSymImm(ctx.getRegVal(st, base),
++					   MI.getOperand(3).getImm()),
++				 ctx.getRegVal(st, src));
++			return true;
++		}
++	}
++	if (OpName == "MOV64rm" && MI.getNumOperands() >= 6) {
++		int dst = ctx.regD(0), base = ctx.regD(1), idx = ctx.regD(3);
++		if (base >= 0 && MI.getOperand(2).isImm() &&
++		    MI.getOperand(2).getImm() == 1 && idx < 0 &&
++		    MI.getOperand(4).isImm()) {
++			ctx.setRegVal(st, dst,
++				      st.load(addSymImm(ctx.getRegVal(st, base),
++							MI.getOperand(4).getImm())));
++			return true;
++		}
++	}
++	return false;
++}
++
++/**
++ * stepInstructionArm64() - Tier-2 symbolic lifter for AArch64 instructions
++ * @st: Abstract register/stack state updated in place.
++ * @OpName: LLVM MC opcode name (e.g. "STPXpre", "LDPXi", "PACIASP").
++ * @ctx: Disassembled instruction context.
++ *
++ * Models AAPCS64 frame setup and teardown including Pointer Authentication
++ * (`paciasp`/`autiasp`), >4KB stack-frame constant materialization, and paired
++ * or single stack spills/reloads.
++ *
++ * Return: true if @OpName was modeled; false to trigger generic clobbering.
++ */
++static bool stepInstructionArm64(AbsState &st, StringRef OpName,
++				 const InsnStepCtx &ctx)
++{
++	const MCInst &MI = ctx.MI;
++
++	if (OpName == "PACIASP" || OpName == "PACIBSP" ||
++	    OpName == "AUTIASP" || OpName == "AUTIBSP") {
++		if (st.regs[30].kind == VK_CALLER_RA)
++			st.regs[30].off ^= 1;
++		return true;
++	}
++	if (OpName == "HINT" && MI.getNumOperands() >= 1 &&
++	    MI.getOperand(0).isImm()) {
++		int64_t h = MI.getOperand(0).getImm();
++		if (h == 25 || h == 27 || h == 29 || h == 31) {
++			if (st.regs[30].kind == VK_CALLER_RA)
++				st.regs[30].off ^= 1;
++			return true;
++		}
++	}
++	if ((OpName == "ADDXri" || OpName == "SUBXri") &&
++	    MI.getNumOperands() >= 4 && MI.getOperand(2).isImm() &&
++	    MI.getOperand(3).isImm()) {
++		int dst = ctx.regD(0), src = ctx.regD(1);
++		unsigned sh = (unsigned)MI.getOperand(3).getImm() & 0x3f;
++		int64_t imm = (int64_t)((uint64_t)MI.getOperand(2).getImm() << sh);
++		if (OpName == "SUBXri")
++			imm = (int64_t)(-(uint64_t)imm);
++		ctx.setRegVal(st, dst, addSymImm(ctx.getRegVal(st, src), imm));
++		return true;
++	}
++	if (OpName == "ORRXrs" && MI.getNumOperands() >= 4 &&
++	    MI.getOperand(3).isImm() && MI.getOperand(3).getImm() == 0) {
++		if (MI.getOperand(1).isReg() &&
++		    StringRef(ctx.MCRI.getName(MI.getOperand(1).getReg())) == "XZR") {
++			ctx.setRegVal(st, ctx.regD(0),
++				      ctx.getRegVal(st, ctx.regD(2)));
++			return true;
++		}
++	}
++	if (OpName == "MOVZXi" && MI.getNumOperands() >= 3 &&
++	    MI.getOperand(1).isImm() && MI.getOperand(2).isImm()) {
++		unsigned sh = (unsigned)MI.getOperand(2).getImm() & 0x3f;
++		uint64_t v = ((uint64_t)MI.getOperand(1).getImm()) << sh;
++		ctx.setRegVal(st, ctx.regD(0), {VK_CONST, (int64_t)v});
++		return true;
++	}
++	if (OpName == "MOVNXi" && MI.getNumOperands() >= 3 &&
++	    MI.getOperand(1).isImm() && MI.getOperand(2).isImm()) {
++		unsigned sh = (unsigned)MI.getOperand(2).getImm() & 0x3f;
++		uint64_t v = ~(((uint64_t)MI.getOperand(1).getImm()) << sh);
++		ctx.setRegVal(st, ctx.regD(0), {VK_CONST, (int64_t)v});
++		return true;
++	}
++	if (OpName == "MOVKXi" && MI.getNumOperands() >= 4 &&
++	    MI.getOperand(2).isImm() && MI.getOperand(3).isImm()) {
++		SymVal cur = ctx.getRegVal(st, ctx.regD(1));
++		if (cur.kind == VK_CONST) {
++			unsigned sh = (unsigned)MI.getOperand(3).getImm() & 0x3f;
++			uint64_t u = ((uint64_t)cur.off & ~(0xffffULL << sh)) |
++				     (((uint64_t)MI.getOperand(2).getImm() &
++				       0xffffULL) << sh);
++			ctx.setRegVal(st, ctx.regD(0), {VK_CONST, (int64_t)u});
++			return true;
++		}
++	}
++	if ((OpName == "ADDXrs" || OpName == "SUBXrs" ||
++	     OpName == "ADDXrx" || OpName == "SUBXrx" ||
++	     OpName == "ADDXrx64" || OpName == "SUBXrx64") &&
++	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
++		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
++		SymVal v2 = ctx.getRegVal(st, s2);
++		int64_t imm_arg = MI.getOperand(3).getImm();
++		bool ok_shift = false;
++		if (OpName.ends_with("rs") && (imm_arg & ~0x3f) == 0) {
++			if (v2.kind == VK_CONST)
++				v2.off = (int64_t)((uint64_t)v2.off << imm_arg);
++			ok_shift = (imm_arg == 0 || v2.kind == VK_CONST);
++		} else if (OpName.ends_with("rx64") &&
++			   ((imm_arg >> 3) == 3 || (imm_arg >> 3) == 7)) {
++			unsigned sh = (unsigned)(imm_arg & 7);
++			if (sh <= 4) {
++				if (v2.kind == VK_CONST)
++					v2.off = (int64_t)((uint64_t)v2.off << sh);
++				ok_shift = (sh == 0 || v2.kind == VK_CONST);
++			}
++		} else if (OpName.ends_with("rx") &&
++			   ((imm_arg >> 3) == 2 || (imm_arg >> 3) == 6)) {
++			unsigned sh = (unsigned)(imm_arg & 7);
++			if (sh <= 4 && v2.kind == VK_CONST) {
++				uint64_t ext = ((imm_arg >> 3) == 6)
++						   ? (uint64_t)(int64_t)(int32_t)v2.off
++						   : (uint64_t)(uint32_t)v2.off;
++				v2.off = (int64_t)(ext << sh);
++				ok_shift = true;
++			}
++		}
++		if (ok_shift) {
++			ctx.setRegVal(st, dst,
++				      OpName.starts_with("ADD")
++					  ? addSymVals(ctx.getRegVal(st, s1), v2)
++					  : subSymVals(ctx.getRegVal(st, s1), v2));
++			return true;
++		}
++	}
++	if (OpName == "ANDXri" && ctx.regD(0) == 31) {
++		st.regs[31] = {VK_ALIGNED_SP, 0};
++		return true;
++	}
++
++	auto scaleOf = [](StringRef N) -> int64_t {
++		if (N.size() <= 3)
++			return 1;
++		switch (N[3]) {
++		case 'Q':
++			return 16;
++		case 'X':
++		case 'D':
++			return 8;
++		case 'W':
++		case 'S':
++			return 4;
++		case 'H':
++			return 2;
++		default:
++			return 1;
++		}
++	};
++
++	if ((OpName == "STPXpre" || OpName == "STPWpre" ||
++	     OpName == "STPDpre" || OpName == "STPQpre") &&
++	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
++		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
++		int base = ctx.regD(3);
++		SymVal addr = addSymImm(ctx.getRegVal(st, base),
++					MI.getOperand(4).getImm() * scaleOf(OpName));
++		ctx.setRegVal(st, wb, addr);
++		if (OpName == "STPXpre") {
++			st.store(addr, ctx.getRegVal(st, r1));
++			st.store(addSymImm(addr, 8), ctx.getRegVal(st, r2));
++		}
++		return true;
++	}
++	if ((OpName == "STPXpost" || OpName == "STPWpost" ||
++	     OpName == "STPDpost" || OpName == "STPQpost") &&
++	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
++		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
++		int base = ctx.regD(3);
++		SymVal addr = ctx.getRegVal(st, base);
++		if (OpName == "STPXpost") {
++			st.store(addr, ctx.getRegVal(st, r1));
++			st.store(addSymImm(addr, 8), ctx.getRegVal(st, r2));
++		}
++		ctx.setRegVal(st, wb,
++			      addSymImm(addr,
++					MI.getOperand(4).getImm() * scaleOf(OpName)));
++		return true;
++	}
++	if (OpName == "STPXi" && MI.getNumOperands() >= 4 &&
++	    MI.getOperand(3).isImm()) {
++		int r1 = ctx.regD(0), r2 = ctx.regD(1), base = ctx.regD(2);
++		SymVal addr = addSymImm(ctx.getRegVal(st, base),
++					MI.getOperand(3).getImm() * 8);
++		st.store(addr, ctx.getRegVal(st, r1));
++		st.store(addSymImm(addr, 8), ctx.getRegVal(st, r2));
++		return true;
++	}
++	if ((OpName == "LDPXpost" || OpName == "LDPWpost" ||
++	     OpName == "LDPDpost" || OpName == "LDPQpost") &&
++	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
++		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
++		int base = ctx.regD(3);
++		SymVal addr = ctx.getRegVal(st, base);
++		SymVal v1 = st.load(addr), v2 = st.load(addSymImm(addr, 8));
++		ctx.setRegVal(st, wb,
++			      addSymImm(addr,
++					MI.getOperand(4).getImm() * scaleOf(OpName)));
++		if (OpName == "LDPXpost") {
++			ctx.setRegVal(st, r1, v1);
++			ctx.setRegVal(st, r2, v2);
++		} else {
++			if (r1 >= 0)
++				ctx.setRegVal(st, r1, {VK_UNKNOWN, 0});
++			if (r2 >= 0)
++				ctx.setRegVal(st, r2, {VK_UNKNOWN, 0});
++		}
++		return true;
++	}
++	if ((OpName == "LDPXpre" || OpName == "LDPWpre" ||
++	     OpName == "LDPDpre" || OpName == "LDPQpre") &&
++	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
++		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
++		int base = ctx.regD(3);
++		SymVal addr = addSymImm(ctx.getRegVal(st, base),
++					MI.getOperand(4).getImm() * scaleOf(OpName));
++		ctx.setRegVal(st, wb, addr);
++		if (OpName == "LDPXpre") {
++			ctx.setRegVal(st, r1, st.load(addr));
++			ctx.setRegVal(st, r2, st.load(addSymImm(addr, 8)));
++		} else {
++			if (r1 >= 0)
++				ctx.setRegVal(st, r1, {VK_UNKNOWN, 0});
++			if (r2 >= 0)
++				ctx.setRegVal(st, r2, {VK_UNKNOWN, 0});
++		}
++		return true;
++	}
++	if (OpName == "LDPXi" && MI.getNumOperands() >= 4 &&
++	    MI.getOperand(3).isImm()) {
++		int r1 = ctx.regD(0), r2 = ctx.regD(1), base = ctx.regD(2);
++		SymVal addr = addSymImm(ctx.getRegVal(st, base),
++					MI.getOperand(3).getImm() * 8);
++		SymVal v1 = st.load(addr), v2 = st.load(addSymImm(addr, 8));
++		ctx.setRegVal(st, r1, v1);
++		ctx.setRegVal(st, r2, v2);
++		return true;
++	}
++	if ((OpName == "STRXpre" || OpName == "STRWpre" ||
++	     OpName == "STRQpre" || OpName == "STRDpre" ||
++	     OpName == "STRBpre" || OpName == "STRHpre") &&
++	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
++		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
++		SymVal addr = addSymImm(ctx.getRegVal(st, base),
++					MI.getOperand(3).getImm());
++		ctx.setRegVal(st, wb, addr);
++		if (OpName == "STRXpre")
++			st.store(addr, ctx.getRegVal(st, rt));
++		return true;
++	}
++	if ((OpName == "STRXpost" || OpName == "STRWpost" ||
++	     OpName == "STRQpost" || OpName == "STRDpost" ||
++	     OpName == "STRBpost" || OpName == "STRHpost") &&
++	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
++		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
++		SymVal addr = ctx.getRegVal(st, base);
++		if (OpName == "STRXpost")
++			st.store(addr, ctx.getRegVal(st, rt));
++		ctx.setRegVal(st, wb,
++			      addSymImm(addr, MI.getOperand(3).getImm()));
++		return true;
++	}
++	if ((OpName == "LDRXpost" || OpName == "LDRWpost" ||
++	     OpName == "LDRQpost" || OpName == "LDRDpost" ||
++	     OpName == "LDRBpost" || OpName == "LDRHpost") &&
++	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
++		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
++		SymVal addr = ctx.getRegVal(st, base);
++		SymVal v = (OpName == "LDRXpost") ? st.load(addr)
++						  : SymVal{VK_UNKNOWN, 0};
++		ctx.setRegVal(st, wb,
++			      addSymImm(addr, MI.getOperand(3).getImm()));
++		if (rt >= 0)
++			ctx.setRegVal(st, rt, v);
++		return true;
++	}
++	if ((OpName == "LDRXpre" || OpName == "LDRWpre" ||
++	     OpName == "LDRQpre" || OpName == "LDRDpre") &&
++	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
++		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
++		SymVal addr = addSymImm(ctx.getRegVal(st, base),
++					MI.getOperand(3).getImm());
++		ctx.setRegVal(st, wb, addr);
++		if (rt >= 0)
++			ctx.setRegVal(st, rt,
++				      OpName == "LDRXpre"
++					  ? st.load(addr)
++					  : SymVal{VK_UNKNOWN, 0});
++		return true;
++	}
++	if (OpName == "STRXui" && MI.getNumOperands() >= 3 &&
++	    MI.getOperand(2).isImm()) {
++		st.store(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
++				   MI.getOperand(2).getImm() * 8),
++			 ctx.getRegVal(st, ctx.regD(0)));
++		return true;
++	}
++	if (OpName == "STURXi" && MI.getNumOperands() >= 3 &&
++	    MI.getOperand(2).isImm()) {
++		st.store(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
++				   MI.getOperand(2).getImm()),
++			 ctx.getRegVal(st, ctx.regD(0)));
++		return true;
++	}
++	if (OpName == "LDRXui" && MI.getNumOperands() >= 3 &&
++	    MI.getOperand(2).isImm()) {
++		ctx.setRegVal(st, ctx.regD(0),
++			      st.load(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
++						MI.getOperand(2).getImm() * 8)));
++		return true;
++	}
++	if (OpName == "LDURXi" && MI.getNumOperands() >= 3 &&
++	    MI.getOperand(2).isImm()) {
++		ctx.setRegVal(st, ctx.regD(0),
++			      st.load(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
++						MI.getOperand(2).getImm())));
 +		return true;
 +	}
 +	return false;
 +}
 +
 +/**
-+ * rowsEqual() - Compare two evaluated Minimal DWARF unwind rows for equality
++ * stepInstructionRiscv() - Tier-2 symbolic lifter for RISC-V (RV64GC)
++ * @st: Abstract register/stack state updated in place.
++ * @OpName: LLVM MC opcode name (e.g. "C_ADDI16SP", "C_SDSP", "LUI").
++ * @ctx: Disassembled instruction context.
++ *
++ * Models standard and RVC compressed RISC-V prologue/epilogue sequences.
++ *
++ * Return: true if @OpName was modeled; false to trigger generic clobbering.
 + */
-+bool rowsEqual(const dwarf_cfi_row &a, const dwarf_cfi_row &b)
++static bool stepInstructionRiscv(AbsState &st, StringRef OpName,
++				 const InsnStepCtx &ctx)
 +{
-+	if (a.cfa_rule != b.cfa_rule || a.cfa_off != b.cfa_off ||
-+	    a.sp_rule != b.sp_rule || a.fp_rule != b.fp_rule ||
-+	    a.ra_rule != b.ra_rule || a.signal != b.signal ||
-+	    a.ra_signed != b.ra_signed)
-+		return false;
-+	if (a.cfa_rule == DWARF_CFI_CFA_REGISTER && a.cfa_reg != b.cfa_reg)
-+		return false;
-+	if ((a.sp_rule == DWARF_CFI_RULE_OFFSET ||
-+	     a.sp_rule == DWARF_CFI_RULE_VAL_OFFSET) &&
-+	    a.sp_off != b.sp_off)
-+		return false;
-+	if (a.sp_rule == DWARF_CFI_RULE_REGISTER && a.sp_reg != b.sp_reg)
-+		return false;
-+	if ((a.fp_rule == DWARF_CFI_RULE_OFFSET ||
-+	     a.fp_rule == DWARF_CFI_RULE_FP_OFFSET ||
-+	     a.fp_rule == DWARF_CFI_RULE_SP_OFFSET) &&
-+	    a.fp_off != b.fp_off)
-+		return false;
-+	if (a.fp_rule == DWARF_CFI_RULE_REGISTER && a.fp_reg != b.fp_reg)
-+		return false;
-+	if ((a.ra_rule == DWARF_CFI_RULE_OFFSET ||
-+	     a.ra_rule == DWARF_CFI_RULE_SP_OFFSET) &&
-+	    a.ra_off != b.ra_off)
-+		return false;
-+	if (a.ra_rule == DWARF_CFI_RULE_REGISTER && a.ra_reg != b.ra_reg)
-+		return false;
-+	return true;
-+}
++	const MCInst &MI = ctx.MI;
 +
-+static std::string formatRow(const dwarf_cfi_row &r)
-+{
-+	char buf[160];
-+
-+	snprintf(buf, sizeof(buf),
-+		 "cfa=%u(r%u):%d sp=%u(r%u):%d fp=%u(r%u):%d ra=%u(r%u):%d sig=%d pac=%d",
-+		 r.cfa_rule, r.cfa_reg, r.cfa_off, r.sp_rule, r.sp_reg,
-+		 r.sp_off, r.fp_rule, r.fp_reg, r.fp_off, r.ra_rule, r.ra_reg,
-+		 r.ra_off, (int)r.signal, (int)r.ra_signed);
-+	return buf;
-+}
-+
-+void recordIssue(VerifyStats &st, const VerifyOptions &opts,
-+		 const std::string &reason, const std::string &detail)
-+{
-+	uint64_t cnt = ++st.mismatch_reasons[reason];
-+	if (cnt <= opts.max_samples &&
-+	    st.sample_issues.size() < opts.max_samples * 8)
-+		st.sample_issues.push_back("[" + reason + "] " + detail);
-+}
-+
-+ArrayRef<uint8_t> findExecBytes(const std::vector<ExecSec> &exec_secs,
-+				uint64_t addr, uint64_t len)
-+{
-+	for (const auto &es : exec_secs) {
-+		if (addr >= es.vma && len <= es.bytes.size() &&
-+		    (addr - es.vma) <= es.bytes.size() - len) {
-+			const uint8_t *p =
-+				reinterpret_cast<const uint8_t *>(es.bytes.data()) +
-+				(addr - es.vma);
-+			return ArrayRef<uint8_t>(p, len);
-+		}
-+	}
-+	return {};
-+}
-+
-+/**
-+ * llvmRowToMinimal() - Convert an LLVM reference UnwindRow to Minimal DWARF
-+ */
-+static bool llvmRowToMinimal(const dwarf::UnwindRow &UR, const dwarf::CIE *Cie,
-+			     const dwarf_cfi_arch &arch, dwarf_cfi_row &out)
-+{
-+	memset(&out, 0, sizeof(out));
-+	out.signal = Cie && Cie->getAugmentationString().contains('S');
-+
-+	if (arch.ra_reg == 30) {
-+		if (auto Loc = UR.getRegisterLocations().getRegisterLocation(34)) {
-+			if (Loc->getLocation() == dwarf::UnwindLocation::Constant)
-+				out.ra_signed = (Loc->getConstant() != 0);
-+		}
-+	}
-+
-+	const auto &CFA = UR.getCFAValue();
-+	if (CFA.getLocation() == dwarf::UnwindLocation::RegPlusOffset &&
-+	    !CFA.getDereference()) {
-+		uint32_t r = CFA.getRegister();
-+		if (r > 255)
-+			return false;
-+		if (r == arch.sp_reg)
-+			out.cfa_rule = DWARF_CFI_CFA_SP;
-+		else if (r == arch.fp_reg)
-+			out.cfa_rule = DWARF_CFI_CFA_FP;
-+		else
-+			out.cfa_rule = DWARF_CFI_CFA_REGISTER;
-+		out.cfa_reg = (uint8_t)r;
-+		out.cfa_off = CFA.getOffset();
-+	} else if (CFA.getLocation() == dwarf::UnwindLocation::DWARFExpr) {
-+		auto ExprOpt = CFA.getDWARFExpressionBytes();
-+		if (!ExprOpt)
-+			return false;
-+		SmallVector<DWARFExpression::Operation, 4> Ops;
-+		for (auto &Op : *ExprOpt) {
-+			if (Op.isError())
-+				return false;
-+			Ops.push_back(Op);
-+		}
-+		uint8_t breg_fp = dwarf::DW_OP_breg0 + arch.fp_reg;
-+		uint8_t breg_sp = dwarf::DW_OP_breg0 + arch.sp_reg;
-+		if (CFA.getDereference() && Ops.size() == 1 &&
-+		    (Ops[0].getCode() == breg_fp ||
-+		     Ops[0].getCode() == breg_sp)) {
-+			out.cfa_rule = (Ops[0].getCode() == breg_fp)
-+					   ? DWARF_CFI_CFA_FP_INDIRECT
-+					   : DWARF_CFI_CFA_SP_INDIRECT;
-+			out.cfa_off = (int32_t)(int64_t)Ops[0].getRawOperand(0);
-+		} else if (!CFA.getDereference() && Ops.size() == 2 &&
-+			   (Ops[0].getCode() == breg_fp ||
-+			    Ops[0].getCode() == breg_sp) &&
-+			   Ops[1].getCode() == dwarf::DW_OP_deref) {
-+			out.cfa_rule = (Ops[0].getCode() == breg_fp)
-+					   ? DWARF_CFI_CFA_FP_INDIRECT
-+					   : DWARF_CFI_CFA_SP_INDIRECT;
-+			out.cfa_off = (int32_t)(int64_t)Ops[0].getRawOperand(0);
-+		} else {
-+			return false;
-+		}
-+	} else {
-+		return false;
-+	}
-+
-+	auto mapRegRule = [&](uint32_t reg, uint8_t &rule, uint8_t &reg_out,
-+			      int32_t &off, bool is_sp, bool is_ra) -> bool {
-+		auto setDefault = [&]() {
-+			reg_out = 0;
-+			if (is_sp && arch.sp_off) {
-+				rule = DWARF_CFI_RULE_VAL_OFFSET;
-+				off = arch.sp_off;
-+			} else {
-+				rule = DWARF_CFI_RULE_SAME;
-+				off = 0;
-+			}
-+		};
-+		auto LocOpt = UR.getRegisterLocations().getRegisterLocation(reg);
-+		if (!LocOpt) {
-+			setDefault();
-+			return true;
-+		}
-+		const auto &L = *LocOpt;
-+		switch (L.getLocation()) {
-+		case dwarf::UnwindLocation::Unspecified:
-+			setDefault();
-+			return true;
-+		case dwarf::UnwindLocation::Same:
-+			rule = DWARF_CFI_RULE_SAME;
-+			reg_out = 0;
-+			off = 0;
-+			return true;
-+		case dwarf::UnwindLocation::Undefined:
-+			rule = DWARF_CFI_RULE_UNDEFINED;
-+			reg_out = 0;
-+			off = 0;
-+			return true;
-+		case dwarf::UnwindLocation::CFAPlusOffset:
-+			reg_out = 0;
-+			if (L.getDereference()) {
-+				rule = DWARF_CFI_RULE_OFFSET;
-+				off = L.getOffset();
-+				return true;
-+			}
-+			if (is_sp) {
-+				rule = DWARF_CFI_RULE_VAL_OFFSET;
-+				off = L.getOffset();
-+				return true;
-+			}
-+			return false;
-+		case dwarf::UnwindLocation::RegPlusOffset:
-+			if (!L.getDereference() && L.getOffset() == 0 &&
-+			    L.getRegister() <= 255) {
-+				rule = DWARF_CFI_RULE_REGISTER;
-+				reg_out = (uint8_t)L.getRegister();
-+				off = 0;
-+				return true;
-+			}
-+			return false;
-+		case dwarf::UnwindLocation::DWARFExpr: {
-+			if (!L.getDereference())
-+				return false;
-+			auto ExprOpt = L.getDWARFExpressionBytes();
-+			if (!ExprOpt)
-+				return false;
-+			SmallVector<DWARFExpression::Operation, 4> Ops;
-+			for (auto &Op : *ExprOpt) {
-+				if (Op.isError())
-+					return false;
-+				Ops.push_back(Op);
-+			}
-+			uint8_t breg_fp = dwarf::DW_OP_breg0 + arch.fp_reg;
-+			uint8_t breg_sp = dwarf::DW_OP_breg0 + arch.sp_reg;
-+			if (Ops.size() == 1 &&
-+			    (Ops[0].getCode() == breg_fp ||
-+			     Ops[0].getCode() == breg_sp)) {
-+				int32_t o =
-+					(int32_t)(int64_t)Ops[0].getRawOperand(0);
-+				if (is_sp) {
-+					if (Ops[0].getCode() == breg_sp &&
-+					    out.cfa_rule ==
-+						    DWARF_CFI_CFA_SP_INDIRECT &&
-+					    o == out.cfa_off) {
-+						setDefault();
-+						return true;
-+					}
-+					return false;
-+				}
-+				if (is_ra && Ops[0].getCode() != breg_sp)
-+					return false;
-+				rule = (Ops[0].getCode() == breg_fp)
-+					   ? DWARF_CFI_RULE_FP_OFFSET
-+					   : DWARF_CFI_RULE_SP_OFFSET;
-+				reg_out = 0;
-+				off = o;
-+				return true;
-+			}
-+			return false;
-+		}
-+		default:
-+			return false;
-+		}
-+	};
-+
-+	uint32_t ra_col = Cie ? (uint32_t)Cie->getReturnAddressRegister()
-+			      : arch.ra_reg;
-+	if (!mapRegRule(arch.fp_reg, out.fp_rule, out.fp_reg, out.fp_off,
-+			false, false))
-+		return false;
-+	if (!mapRegRule(ra_col, out.ra_rule, out.ra_reg, out.ra_off,
-+			false, true))
-+		return false;
-+	if (!mapRegRule(arch.sp_reg, out.sp_rule, out.sp_reg, out.sp_off,
-+			true, false))
-+		return false;
-+
-+	return true;
-+}
-+
-+static bool isRelativeEhEncoding(uint8_t enc)
-+{
-+	if (enc == dwarf::DW_EH_PE_omit)
++	if ((OpName == "JAL" || OpName == "C_J") && !ctx.is_call)
 +		return true;
-+	uint8_t adj = enc & 0x70;
-+	return adj == dwarf::DW_EH_PE_pcrel || adj == dwarf::DW_EH_PE_datarel;
++	if ((OpName == "ADDI" || OpName == "C_ADDI" || OpName == "C_ADDI16SP" ||
++	     OpName == "C_ADDI4SPN" || OpName == "ADDIW" ||
++	     OpName == "C_ADDIW") &&
++	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
++		int dst = ctx.regD(0), src = ctx.regD(1);
++		SymVal v = addSymImm(ctx.getRegVal(st, src),
++				     MI.getOperand(2).getImm());
++		if ((OpName == "ADDIW" || OpName == "C_ADDIW") &&
++		    v.kind == VK_CONST)
++			v.off = (int32_t)v.off;
++		ctx.setRegVal(st, dst, v);
++		return true;
++	}
++	if ((OpName == "LUI" || OpName == "C_LUI") &&
++	    MI.getNumOperands() >= 2 && MI.getOperand(1).isImm()) {
++		int dst = ctx.regD(0);
++		int32_t s32 = (int32_t)((uint32_t)MI.getOperand(1).getImm() << 12);
++		ctx.setRegVal(st, dst, {VK_CONST, (int64_t)s32});
++		return true;
++	}
++	if (OpName == "C_LI" && MI.getNumOperands() >= 2 &&
++	    MI.getOperand(1).isImm()) {
++		ctx.setRegVal(st, ctx.regD(0),
++			      {VK_CONST, MI.getOperand(1).getImm()});
++		return true;
++	}
++	if (OpName == "C_MV" && MI.getNumOperands() >= 2) {
++		ctx.setRegVal(st, ctx.regD(0), ctx.getRegVal(st, ctx.regD(1)));
++		return true;
++	}
++	if ((OpName == "ADD" || OpName == "C_ADD" || OpName == "SUB" ||
++	     OpName == "C_SUB") &&
++	    MI.getNumOperands() >= 3) {
++		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
++		ctx.setRegVal(st, dst,
++			      OpName.contains("ADD")
++				  ? addSymVals(ctx.getRegVal(st, s1),
++					       ctx.getRegVal(st, s2))
++				  : subSymVals(ctx.getRegVal(st, s1),
++					       ctx.getRegVal(st, s2)));
++		return true;
++	}
++	if (OpName == "ANDI" && ctx.regD(0) == 2 && ctx.regD(1) == 2) {
++		st.regs[2] = {VK_ALIGNED_SP, 0};
++		return true;
++	}
++	if ((OpName == "SD" || OpName == "C_SDSP") &&
++	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
++		int src = ctx.regD(0), base = ctx.regD(1);
++		st.store(addSymImm(ctx.getRegVal(st, base),
++				   MI.getOperand(2).getImm()),
++			 ctx.getRegVal(st, src));
++		return true;
++	}
++	if ((OpName == "LD" || OpName == "C_LDSP") &&
++	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
++		int dst = ctx.regD(0), base = ctx.regD(1);
++		ctx.setRegVal(st, dst,
++			      st.load(addSymImm(ctx.getRegVal(st, base),
++						MI.getOperand(2).getImm())));
++		return true;
++	}
++	return false;
++}
++
++bool stepInstruction(AbsState &st, const MCInst &MI, StringRef OpName,
++		     const MCInstrDesc &Desc, const MCRegisterInfo &MCRI,
++		     const ArchSpec &AS, bool is_call, uint64_t NextPC,
++		     const MCInstrAnalysis *MIA, uint64_t CurPC,
++		     uint64_t InsnSize)
++{
++	InsnStepCtx ctx{MI, MCRI, AS, MIA, CurPC, NextPC, InsnSize, is_call};
++	bool handled = false;
++
++	if (AS.llvm_arch == Triple::x86_64)
++		handled = stepInstructionX86(st, OpName, Desc, ctx);
++	else if (AS.llvm_arch == Triple::aarch64)
++		handled = stepInstructionArm64(st, OpName, ctx);
++	else if (AS.llvm_arch == Triple::riscv64)
++		handled = stepInstructionRiscv(st, OpName, ctx);
++
++	if (!handled)
++		clobberGenericDefs(st, MI, Desc, MCRI, AS, is_call);
++	return handled;
 +}
 +
 +/**
-+ * verifyOracle1Dwarf() - Cross-check libLLVM DWARFUnwindTable vs. dwarf_cfi.c
++ * normalizeRiscvControlFlow() - Classify RISC-V JAL/JALR control-flow roles
 + */
-+static int verifyOracle1Dwarf(const ObjectFile &Obj, const ArchSpec &AS,
-+			      uint64_t eh_hdr_vma, StringRef eh_hdr_bytes,
-+			      uint64_t min_eh_vma, bool can_test_kmem,
-+			      const std::vector<uint8_t> &kmem_arena,
-+			      const uint8_t *kmem_hdr,
-+			      const uint8_t *kmem_eh_start,
-+			      const uint8_t *kmem_eh_end,
-+			      const VerifyOptions &opts, VerifyStats &st,
-+			      std::vector<FDERange> &fde_ranges)
++void normalizeRiscvControlFlow(const MCInst &MI, StringRef OpName,
++			       const MCRegisterInfo &MCRI,
++			       bool &is_ret_or_ind_jump, bool &is_uncond_branch,
++			       bool &is_call)
 +{
-+	st.has_eh = true;
-+	std::unique_ptr<DWARFContext> DCtx = DWARFContext::create(Obj);
-+	auto EHOrErr = DCtx->getEHFrame();
-+	if (!EHOrErr) {
-+		consumeError(EHOrErr.takeError());
-+		return 1;
-+	}
-+	const DWARFDebugFrame *EH = *EHOrErr;
-+
-+	for (const dwarf::FrameEntry &FE : EH->entries()) {
-+		const auto *Fde = dyn_cast<dwarf::FDE>(&FE);
-+		if (!Fde || Fde->getAddressRange() == 0)
-+			continue;
-+		st.fdes_total++;
-+
-+		uint64_t fstart = Fde->getInitialLocation();
-+		uint64_t fend = fstart + Fde->getAddressRange();
-+
-+		auto UTOrErr = dwarf::createUnwindTable(Fde);
-+		if (!UTOrErr) {
-+			consumeError(UTOrErr.takeError());
-+			st.fdes_outside_minimal++;
-+			fde_ranges.push_back({fstart, fend, false, false});
-+			continue;
-+		}
-+		const dwarf::UnwindTable &UT = *UTOrErr;
-+		if (UT.size() == 0) {
-+			st.fdes_outside_minimal++;
-+			fde_ranges.push_back({fstart, fend, false, false});
-+			continue;
-+		}
-+
-+		bool all_rows_minimal = true;
-+		std::vector<std::pair<uint64_t, dwarf_cfi_row>> exp_rows;
-+		exp_rows.reserve(UT.size());
-+		for (size_t i = 0; i < UT.size(); i++) {
-+			dwarf_cfi_row mr;
-+			if (!llvmRowToMinimal(UT[i], Fde->getLinkedCIE(),
-+					      AS.karch, mr)) {
-+				all_rows_minimal = false;
-+				break;
-+			}
-+			exp_rows.push_back({UT[i].getAddress(), mr});
-+		}
-+
-+		if (!all_rows_minimal) {
-+			st.fdes_outside_minimal++;
-+			fde_ranges.push_back({fstart, fend, false, false});
-+			continue;
-+		}
-+		st.fdes_minimal_supported++;
-+		const dwarf::CIE *Cie = Fde->getLinkedCIE();
-+		bool is_sig = Cie && Cie->getAugmentationString().contains('S');
-+		bool fde_rel = Cie &&
-+			       isRelativeEhEncoding(Cie->getFDEPointerEncoding());
-+		fde_ranges.push_back({fstart, fend, true, is_sig});
-+
-+		SmallVector<uint64_t, 16> check_pcs;
-+		check_pcs.push_back(fstart);
-+		for (auto &pr : exp_rows) {
-+			if (pr.first >= fstart && pr.first < fend) {
-+				if (pr.first > fstart)
-+					check_pcs.push_back(pr.first - 1);
-+				check_pcs.push_back(pr.first);
-+			}
-+		}
-+		check_pcs.push_back(fend - 1);
-+		std::sort(check_pcs.begin(), check_pcs.end());
-+		check_pcs.erase(std::unique(check_pcs.begin(), check_pcs.end()),
-+				check_pcs.end());
-+
-+		for (uint64_t pc : check_pcs) {
-+			const dwarf_cfi_row *exp = &exp_rows[0].second;
-+			for (auto &pr : exp_rows) {
-+				if (pr.first <= pc)
-+					exp = &pr.second;
-+				else
-+					break;
-+			}
-+
-+			dwarf_cfi_row krow_user{};
-+			int err_u = dwarf_cfi_unwind_user_eh_frame_hdr(
-+				(unsigned long)eh_hdr_vma, eh_hdr_bytes.size(),
-+				(unsigned long)pc, &AS.karch, &krow_user);
-+			st.fde_pc_checks++;
-+
-+			if (err_u != 0 || !rowsEqual(krow_user, *exp)) {
-+				st.llvm_vs_kernel_mismatches++;
-+				char buf[384];
-+				snprintf(buf, sizeof(buf),
-+					 "PC=0x%" PRIx64 " err_u=%d kernel(%s) llvm(%s)",
-+					 pc, err_u, formatRow(krow_user).c_str(),
-+					 formatRow(*exp).c_str());
-+				recordIssue(st, opts, "llvm_vs_kernel_dwarf",
-+					    buf);
-+			}
-+
-+			if (can_test_kmem && fde_rel) {
-+				dwarf_cfi_row krow_kmem{};
-+				uintptr_t base_u =
-+					reinterpret_cast<uintptr_t>(kmem_arena.data());
-+				unsigned long kpc = (unsigned long)(
-+					base_u +
-+					static_cast<uintptr_t>(pc - min_eh_vma));
-+				int err_k = dwarf_cfi_unwind_eh_frame_hdr(
-+					kmem_hdr, eh_hdr_bytes.size(),
-+					kmem_eh_start, kmem_eh_end, kpc,
-+					&AS.karch, &krow_kmem);
-+				st.kmem_pc_checks++;
-+				if (err_k != err_u ||
-+				    (err_u == 0 &&
-+				     !rowsEqual(krow_kmem, krow_user))) {
-+					st.kmem_vs_user_mismatches++;
-+					char buf[384];
-+					snprintf(buf, sizeof(buf),
-+						 "PC=0x%" PRIx64 " err_k=%d err_u=%d kmem(%s) user(%s)",
-+						 pc, err_k, err_u,
-+						 formatRow(krow_kmem).c_str(),
-+						 formatRow(krow_user).c_str());
-+					recordIssue(st, opts,
-+						    "kmem_vs_user_dwarf", buf);
-+				}
-+			}
-+		}
-+	}
-+
-+	std::sort(fde_ranges.begin(), fde_ranges.end(),
-+		  [](const FDERange &a, const FDERange &b) {
-+			  return a.start < b.start;
-+		  });
-+	return 0;
-+}
-+
-+static int verifyFile(const char *path, const VerifyOptions &opts)
-+{
-+	auto BufOrErr = MemoryBuffer::getFile(path);
-+	if (!BufOrErr) {
-+		errs() << "Failed to open " << path << "\n";
-+		return 1;
-+	}
-+	auto ObjOrErr =
-+		ObjectFile::createObjectFile(BufOrErr.get()->getMemBufferRef());
-+	if (!ObjOrErr) {
-+		consumeError(ObjOrErr.takeError());
-+		errs() << "Not an object file: " << path << "\n";
-+		return 1;
-+	}
-+	ObjectFile &Obj = *ObjOrErr.get();
-+
-+	if (Obj.is64Bit() && sizeof(unsigned long) < 8) {
-+		errs() << path
-+		       << ": 64-bit ELF verification requires a 64-bit host build\n";
-+		return 1;
-+	}
-+
-+	ArchSpec AS;
-+	if (!getArchSpec(Obj, AS)) {
-+		errs() << "Unsupported architecture in " << path << "\n";
-+		return 1;
-+	}
-+
-+	StringRef eh_bytes, eh_hdr_bytes;
-+	uint64_t eh_vma = 0, eh_hdr_vma = 0;
-+
-+	for (const SectionRef &Sec : Obj.sections()) {
-+		Expected<StringRef> NameOrErr = Sec.getName();
-+		if (!NameOrErr) {
-+			consumeError(NameOrErr.takeError());
-+			continue;
-+		}
-+		StringRef Name = *NameOrErr;
-+		Expected<StringRef> DataOrErr = Sec.getContents();
-+		if (!DataOrErr) {
-+			consumeError(DataOrErr.takeError());
-+			continue;
-+		}
-+		StringRef Data = *DataOrErr;
-+		uint64_t Addr = Sec.getAddress();
-+
-+		if (Name == ".eh_frame") {
-+			eh_bytes = Data;
-+			eh_vma = Addr;
-+		} else if (Name == ".eh_frame_hdr") {
-+			eh_hdr_bytes = Data;
-+			eh_hdr_vma = Addr;
-+		}
-+	}
-+
-+	if (eh_bytes.empty() || eh_hdr_bytes.empty() ||
-+	    eh_hdr_bytes.size() < 12) {
-+		errs() << path << ": missing .eh_frame or .eh_frame_hdr\n";
-+		return 1;
-+	}
-+
-+	host_vma_seg segs[2] = {
-+		{(unsigned long)eh_hdr_vma, eh_hdr_bytes.size(),
-+		 reinterpret_cast<const uint8_t *>(eh_hdr_bytes.data())},
-+		{(unsigned long)eh_vma, eh_bytes.size(),
-+		 reinterpret_cast<const uint8_t *>(eh_bytes.data())},
-+	};
-+	host_set_vma_segs(segs, 2);
-+
-+	bool eh_bounds_ok = eh_hdr_vma <= UINT64_MAX - eh_hdr_bytes.size() &&
-+			    eh_vma <= UINT64_MAX - eh_bytes.size();
-+	uint64_t min_eh_vma = std::min(eh_hdr_vma, eh_vma);
-+	uint64_t max_eh_end = eh_bounds_ok
-+				  ? std::max(eh_hdr_vma + eh_hdr_bytes.size(),
-+					     eh_vma + eh_bytes.size())
-+				  : 0;
-+	std::vector<uint8_t> kmem_arena;
-+	bool can_test_kmem =
-+		eh_bounds_ok && (max_eh_end >= min_eh_vma) &&
-+		(max_eh_end - min_eh_vma) <= (64ULL * 1024 * 1024) &&
-+		isRelativeEhEncoding((uint8_t)eh_hdr_bytes[1]) &&
-+		isRelativeEhEncoding((uint8_t)eh_hdr_bytes[3]);
-+	const uint8_t *kmem_hdr = nullptr;
-+	const uint8_t *kmem_eh_start = nullptr;
-+	const uint8_t *kmem_eh_end = nullptr;
-+	if (can_test_kmem) {
-+		kmem_arena.assign(max_eh_end - min_eh_vma, 0);
-+		memcpy(kmem_arena.data() + (eh_hdr_vma - min_eh_vma),
-+		       eh_hdr_bytes.data(), eh_hdr_bytes.size());
-+		memcpy(kmem_arena.data() + (eh_vma - min_eh_vma),
-+		       eh_bytes.data(), eh_bytes.size());
-+		kmem_hdr = kmem_arena.data() + (eh_hdr_vma - min_eh_vma);
-+		kmem_eh_start = kmem_arena.data() + (eh_vma - min_eh_vma);
-+		kmem_eh_end = kmem_eh_start + eh_bytes.size();
-+		uintptr_t h_addr = reinterpret_cast<uintptr_t>(kmem_hdr);
-+		if (h_addr < 0x80000000ULL ||
-+		    h_addr > UINTPTR_MAX - 0x80000000ULL)
-+			can_test_kmem = false;
-+	}
-+
-+	VerifyStats st;
-+	std::vector<FDERange> fde_ranges;
-+	if (verifyOracle1Dwarf(Obj, AS, eh_hdr_vma, eh_hdr_bytes, min_eh_vma,
-+			       can_test_kmem, kmem_arena, kmem_hdr,
-+			       kmem_eh_start, kmem_eh_end, opts, st,
-+			       fde_ranges) != 0) {
-+		errs() << path << ": LLVM getEHFrame() failed\n";
-+		return 1;
-+	}
-+
-+	bool oracle1_fail = (st.llvm_vs_kernel_mismatches > 0 ||
-+			     st.kmem_vs_user_mismatches > 0);
-+
-+	if (opts.quiet && !oracle1_fail) {
-+		printf("%s: OK (FDEs: %" PRIu64 "/%" PRIu64 ")\n",
-+		       path, st.fdes_minimal_supported, st.fdes_total);
-+		fflush(stdout);
-+		return 0;
-+	}
-+
-+	printf("=== %s (%s) ===\n", path, AS.triple_str);
-+	printf("  [Oracle 1: LLVM Reference DWARF vs Kernel Minimal DWARF]\n");
-+	printf("    FDEs total / Minimal-supported : %" PRIu64 " / %" PRIu64
-+	       " (%.2f%%)\n",
-+	       st.fdes_total, st.fdes_minimal_supported,
-+	       st.fdes_total ? 100.0 * st.fdes_minimal_supported / st.fdes_total
-+			     : 0.0);
-+	printf("    Transition PCs evaluated       : %" PRIu64 "\n",
-+	       st.fde_pc_checks);
-+	printf("    LLVM vs Kernel mismatches      : %" PRIu64 "\n",
-+	       st.llvm_vs_kernel_mismatches);
-+	if (st.kmem_pc_checks > 0)
-+		printf("    kmem vs user stream mismatches : %" PRIu64
-+		       " (%" PRIu64 " PCs)\n",
-+		       st.kmem_vs_user_mismatches, st.kmem_pc_checks);
-+	for (const auto &kv : st.mismatch_reasons)
-+		printf("      - %-28s : %" PRIu64 "\n", kv.first.c_str(),
-+		       kv.second);
-+	for (const auto &s : st.sample_issues)
-+		printf("      sample: %s\n", s.c_str());
-+
-+	printf("\n");
-+	fflush(stdout);
-+	return oracle1_fail ? 1 : 0;
-+}
-+
-+static void printUsage(const char *prog)
-+{
-+	printf("Usage: %s [options] <elf_file> [elf_file...]\n"
-+	       "\n"
-+	       "Options:\n"
-+	       "  --strict           Fail (exit 1) on any instruction or ORC diff\n"
-+	       "                     (Oracle 1 DWARF interpreter mismatches always fail)\n"
-+	       "  --max-samples <N>  Maximum sample diagnostics per category (default: 6)\n"
-+	       "  -q, --quiet        Print single-line summary when verification succeeds\n"
-+	       "  -h, --help         Show this help message\n",
-+	       prog);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	InitLLVM X(argc, argv);
-+	InitializeAllTargetInfos();
-+	InitializeAllTargetMCs();
-+	InitializeAllDisassemblers();
-+
-+	VerifyOptions opts;
-+	std::vector<const char *> files;
-+
-+	for (int i = 1; i < argc; i++) {
-+		StringRef arg(argv[i]);
-+		if (arg == "-h" || arg == "--help") {
-+			printUsage(argv[0]);
-+			return 0;
-+		} else if (arg == "--strict") {
-+			opts.strict = true;
-+		} else if (arg == "-q" || arg == "--quiet") {
-+			opts.quiet = true;
-+		} else if (arg == "--max-samples") {
-+			if (i + 1 >= argc) {
-+				errs() << "--max-samples requires an integer argument\n";
-+				return 1;
-+			}
-+			char *endp = nullptr;
-+			unsigned long v = strtoul(argv[++i], &endp, 10);
-+			if (!endp || *endp != '\0') {
-+				errs() << "Invalid --max-samples value: "
-+				       << argv[i] << "\n";
-+				return 1;
-+			}
-+			opts.max_samples = (size_t)v;
-+		} else if (arg.starts_with("-")) {
-+			errs() << "Unknown option: " << arg << "\n";
-+			printUsage(argv[0]);
-+			return 1;
++	int rd = (MI.getNumOperands() >= 1 && MI.getOperand(0).isReg())
++		     ? mcRegToDwarf32(MCRI, MI.getOperand(0).getReg(),
++				      Triple::riscv64)
++		     : -1;
++	if (OpName == "JAL") {
++		if (rd == 0) {
++			is_uncond_branch = true;
++			is_call = false;
 +		} else {
-+			files.push_back(argv[i]);
++			is_call = true;
 +		}
++	} else if (OpName == "C_J") {
++		is_uncond_branch = true;
++		is_call = false;
++	} else if (OpName == "JALR") {
++		if (rd == 0) {
++			is_ret_or_ind_jump = true;
++			is_call = false;
++		} else {
++			is_call = true;
++		}
++	} else if (OpName == "C_JR") {
++		is_ret_or_ind_jump = true;
++		is_call = false;
++	} else if (OpName == "C_JALR") {
++		is_call = true;
 +	}
-+
-+	if (files.empty()) {
-+		printUsage(argv[0]);
-+		return 1;
-+	}
-+
-+	int rc = 0;
-+	for (const char *f : files)
-+		rc |= verifyFile(f, opts);
-+	return rc;
 +}
-diff --git a/tools/unwind/verify_unwind.hpp b/tools/unwind/verify_unwind.hpp
-new file mode 100644
-index 000000000000..04bf8e914f17
---- /dev/null
-+++ b/tools/unwind/verify_unwind.hpp
-@@ -0,0 +1,105 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+#ifndef _TOOLS_UNWIND_VERIFY_UNWIND_H
-+#define _TOOLS_UNWIND_VERIFY_UNWIND_H
-+
-+#pragma GCC diagnostic push
-+#pragma GCC diagnostic ignored "-Wunused-parameter"
-+#include "llvm/ADT/ArrayRef.h"
-+#include "llvm/ADT/StringRef.h"
-+#include "llvm/MC/MCDisassembler/MCDisassembler.h"
-+#include "llvm/MC/MCInstPrinter.h"
-+#include "llvm/MC/MCInstrAnalysis.h"
-+#include "llvm/MC/MCInstrInfo.h"
-+#include "llvm/MC/MCRegisterInfo.h"
-+#include "llvm/MC/MCSubtargetInfo.h"
-+#include "llvm/TargetParser/Triple.h"
-+#pragma GCC diagnostic pop
-+
-+#include <cstddef>
-+#include <cstdint>
-+#include <map>
-+#include <string>
-+#include <vector>
-+
-+#include "dwarf_cfi_host.h"
-+
-+/**
-+ * struct VerifyOptions - Command-line configuration for verify_unwind
-+ * @strict: Return exit status 1 if Oracle 2 or Oracle 3 finds any instruction
-+ *          or ORC discrepancy (Oracle 1 mismatches always return exit status 1).
-+ * @quiet: Emit a single-line summary per verified file when no failure occurs.
-+ * @max_samples: Maximum number of diagnostic mismatch samples printed per kind.
-+ */
-+struct VerifyOptions {
-+	bool strict = false;
-+	bool quiet = false;
-+	size_t max_samples = 6;
-+};
-+
-+/**
-+ * struct ArchSpec - Target architecture parameters for LLVM MC and kernel CFI
-+ * @llvm_arch: LLVM Triple::ArchType identifier.
-+ * @triple_str: Target triple passed to LLVM TargetRegistry / MCDisassembler.
-+ * @features: Subtarget feature string enabling ISA extensions in disassembly
-+ *            (e.g. PAC/BTI on AArch64, compressed RVC on RISC-V).
-+ * @karch: Kernel DWARF register mapping passed to kernel/unwind/dwarf_cfi.c.
-+ * @entry_cfa_off: Byte offset from entry SP to caller's SP (8 on x86_64 where
-+ *                 CALL pushes the 8-byte return address; 0 on arm64/riscv64).
-+ * @ra_on_entry_stack: True if the return address starts at *(entry_SP + 0)
-+ *                     rather than in @karch.ra_reg.
-+ */
-+struct ArchSpec {
-+	llvm::Triple::ArchType llvm_arch;
-+	const char *triple_str;
-+	const char *features;
-+	dwarf_cfi_arch karch;
-+	int32_t entry_cfa_off;
-+	bool ra_on_entry_stack;
-+};
-+
-+/**
-+ * struct VerifyStats - Aggregated verification counters and diagnostic samples
-+ */
-+struct VerifyStats {
-+	// Oracle 1: LLVM Reference DWARF vs Kernel Minimal DWARF
-+	bool has_eh = false;
-+	uint64_t fdes_total = 0;
-+	uint64_t fdes_minimal_supported = 0;
-+	uint64_t fdes_outside_minimal = 0;
-+	uint64_t fde_pc_checks = 0;
-+	uint64_t kmem_pc_checks = 0;
-+	uint64_t kmem_vs_user_mismatches = 0;
-+	uint64_t llvm_vs_kernel_mismatches = 0;
-+
-+	std::map<std::string, uint64_t> mismatch_reasons;
-+	std::vector<std::string> sample_issues;
-+};
-+
-+struct FDERange {
-+	uint64_t start;
-+	uint64_t end;
-+	bool supported;
-+	bool signal;
-+};
-+
-+struct ExecSec {
-+	std::string name;
-+	uint64_t vma;
-+	llvm::StringRef bytes;
-+};
-+
-+struct FuncSym {
-+	uint64_t addr;
-+	uint64_t size;
-+	std::string name;
-+};
-+
-+bool rowsEqual(const dwarf_cfi_row &a, const dwarf_cfi_row &b);
-+
-+void recordIssue(VerifyStats &st, const VerifyOptions &opts,
-+		 const std::string &reason, const std::string &detail);
-+
-+llvm::ArrayRef<uint8_t> findExecBytes(const std::vector<ExecSec> &exec_secs,
-+				      uint64_t addr, uint64_t len);
-+
-+#endif /* _TOOLS_UNWIND_VERIFY_UNWIND_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
