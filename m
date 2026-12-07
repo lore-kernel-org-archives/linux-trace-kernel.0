@@ -1,81 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639995;
-	b=qLc05vjXQSTJISTNqDImTBFrPzIoeC4akdfbkIt0s8szqX3cAg0oV3YhN8/DfXMUFH77
-	 GnVAVp4CNSQtrt7xx19COOUDp+k4BnRiWzWsbOtUlFWb+/ExoRDDPTbjf1H2pRj+lcyBR
-	 x2cPpakuLpdsO3P6g4IoKgv9XVpWDh5rDn4UbSZ5eYcMFlkRp5BsCEMTY8QJTHOJKPxEJ
-	 tgSN8uNW2pHJ4egThfDOXDpRHTVQd49RrLQ286ysNCfUR+iMMbpCwc8eLY1AX1w42tPlf
-	 2X413W8hgDD8Z6oJU0ziyHKP6HZScE/oQDwVzZSD9dWgdYMiL5iZF6rW9wP7QxExivQ==
+	t=1796642072;
+	b=lPKkTHXHtS3/uOFXWltnsybgmYfYCIU1eLhZ5D+nEuOtO4+Ph7r4g2HLI8Ni/zmYiRT3
+	 XPooozDiDHkRD0B4tjqDSFVT60UG9WQBkixFMsbiImQ0VTWj30mNIjX83AuxD+u0igbZb
+	 WoJgbhXnUap/2eLaQe0spUSVqzU3bGsm7jTvXeyulD5WG+ZKHDUyI2pjvFrYRRS8E4O0n
+	 Hga/HAY5YMUBNWHmd0g4uq3hqBldPUN3/4hcFbpK9nbZNzH/MbtmzgKh0p6A0ggN7NAc1
+	 mWNgn9Q1Xxg7/cXI3odV8lTnSoD3nbvNn8WBXwqj0IPx+DUZWjDf5Bh1/dtTqnA95NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639995;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=0DqM8oyfS6hUIAD28w/MHTx0EvijSzg3hhGtQzZ+Y3E=;
-	b=oQhSnrSOOJzdmlUELl/yKO8MZmEjMss3mD/yRTH78SyXVlj2lIroK2N/afW4SqOnalVE
-	 qKqonBiU5k4lC46W4QCyrfDTrnctzEqKtJkdqaTkF4AQU/aE0DEa5EzBeSuf97tqYosKI
-	 AR1/U5OKvZd0TnlEbXaFZlnYL2pGUDME0mr04x6wA10DmhPWMUFXm/bsRekliMhkUo1VD
-	 1UNSqGpTdQM/4OG+JqpLcibms/6kCH7IH4eT9jTWVk23ZjkUY3QhGHUDnJO5qvj5ST/Ln
-	 taoB0Fk++s9MIzXcihHJltBtQ90+7D9vCZ0FwDlB8zUg0X2vWzNS3NovpOwZnjLqvdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642072;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SB6lv+LWGLILTOo4SiUg6ux0lsnk7W47dLMWZ1nXwXA=;
+	b=5emyUIColqKe90M2KxzsNkD4gTwTf7yQTnhZoHk99mkxi0l22B15dOSjxVwrriNGjgta
+	 zsan35jLdkbvi5uNtTEtzDhf/zazz2qBejUYEoHtNUKIwBC2ENFGSFSS/TIHAFjkz3oLD
+	 nLuR4gitxTQ2TmZXSr7CxKSegBEv64VDaXYo5Ab4s75eVrgzfbwIaexRH9FIQecBQvDig
+	 wSC43hT6ePr0KQe6xUikN++sRVJctRPRhPDntROVt9LHFQ9kfiRW6sNWSO/0EMW6jBMGO
+	 jhRJvxMNmq/bG6tmKmCHBCffoUyKfMtBTADKBmcXr1Rz2sJ01vAIN5EQDwWnglEX7Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=OpOmGgqM;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tnag2aMJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7A4606A31D;
-	Mon,  7 Dec 2026 10:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7A4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36FF606A31D;
+	Mon,  7 Dec 2026 11:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=OpOmGgqM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=0DqM8oyfS6hUIAD28w/MHTx0EvijSzg3hhGtQzZ+Y3E=; b=OpOmGgqMbvnWrk3TDdZsCGZCtn
-	lpNC8fehiFXuUj2+FWecDCKdNuOPrMyJ2eazI2NUW+M1WuHAE59y5+oTFPTp4dA59HFtVlslxnOTZ
-	5NmpFhXvC0IvOEcyjvi6u9RgM37ElQPStsEMALUMWtG+iK8t3kjz02xaGMbtZwlBUtG9+BSMECNbl
-	QzSE3LQusqfbgY+KKT6tdTsMcSHsqd52F3Ef0nQ69HFT9okl7XLrQ9Erc+v1NNUgVSaMhfoWh+Qtj
-	KA13l1/YISZ2Yzblwlwsk5IlfQYykOfk50+xZCAA2CmGaBC72yb6s+Bt7a3g9+8beRmRpZcBCqSkA
-	uEzZnF/g==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaW6B-00000007Zm5-2niv;
-	Mon, 07 Dec 2026 10:37:35 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 110BE300323; Mon, 07 Dec 2026 11:37:35 +0100 (CET)
-Date: Mon, 7 Dec 2026 11:37:35 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Nam Cao <namcao@linutronix.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
-	Justinien Bouron <jbouron@amazon.com>
-Subject: Re: [PATCH 0/2] Clean up pagefault perf sw event & tracepoints
-Message-ID: <20261207103735.GL2668564@noisy.programming.kicks-ass.net>
-References: <cover.1796634200.git.namcao@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tnag2aMJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755031F00A13;
+	Mon,  7 Dec 2026 11:14:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796642072;
+	bh=SB6lv+LWGLILTOo4SiUg6ux0lsnk7W47dLMWZ1nXwXA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Tnag2aMJCww5YV9/nG6GVI+4CAxrVAtek5uMjD4Wbaigtjcv4ntWcwdrfYVqwIri0
+	 4dzbanDvHvKF65DRXAXRwiIjxW+yMzbLqUJ8k20n8GhxauiGAWFGSax9YTIWkVRYg9
+	 IQVRU7cvtBOxlK0gsxj7CJZs0rgxKsVb8jv9PXF006UEa2slgiMQgdIcZvEx48q/72
+	 BMwaaI3jNczyi7RYqqvgiWXizTCTuLAK4eigK4fs7ltP5x7x+Bbac2kpJRv6iLV9Jg
+	 MiInIsNe6hgGCB4yfCF9w0t6sKk/+bYHBlyPuuL8QW+NUQ6H5N5XtgP2SdEaJF1irB
+	 y5cjhbPmBVCJg==
+Date: Mon, 7 Dec 2026 11:14:21 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrii Nakryiko <andrii.nakryiko@gmail.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
+	selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
+Message-ID: <axaU7-trEVIOxi5b@gremlin>
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+ <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
+ <fb398f5a-713c-46c5-ad45-3500d5c925e0@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -87,31 +75,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1796634200.git.namcao@linutronix.de>
+In-Reply-To: <fb398f5a-713c-46c5-ad45-3500d5c925e0@kernel.org>
 
-On Mon, Dec 07, 2026 at 11:00:58AM +0100, Nam Cao wrote:
-> Hi,
-> 
-> This series is motivated by multiple rejected attempts in the past to
-> add the page fault tracepoints for arm64, on the ground that each
-> architectures should not have to call multiple different tracers (perf
-> sw event, tracepoint) consistently with each other:
-> 
-> https://lore.kernel.org/lkml/554038c996662282df8a9d0482ef06f8d44fccc5.1745999587.git.namcao@linutronix.de/
-> https://lore.kernel.org/lkml/20260520045524.75670-1-jbouron@amazon.com/
-> https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
-> 
-> A common helper was suggested which would call all the tracers. That
-> common helper already exists: mm_account_fault().
-> 
-> This series move the perf pagefault sw event and pagefault tracepoint
-> into that. This simplifies things, and also make the tracepoint
-> available for arm64 and other architectures.
-> 
-> Nam Cao (2):
->   mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
->   mm: Generalize page fault trace points
+On Mon, Dec 07, 2026 at 10:43:19AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/4/26 22:30, Andrii Nakryiko wrote:
+> > so my AI asked me to point out that on GCC mk_vma_flags() is not
+> > inlined nicely unlike with Clang, and that mm folks might want to look
+> > into making this GCC-friendly.
+>
+> Ack, that's something for Lorenzo.
+>
 
-I suppose this is aimed at the mm tree, so:
+Yup, let me investigate that separately, thanks for the report!
 
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+--
+Cheers, Lorenzo
