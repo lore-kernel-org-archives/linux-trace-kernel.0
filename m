@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673045;
-	b=jo6YIoy9jVnZ8HCcgIxAKGvMidsaIIpt1x59ZysvUi6nj5EFB1GMCuG5MIusEIBAZNQB
-	 fsb3ApskPkTmziJ7KYhxs/DwPTLVvWx8F2zwSh8mk1WSUNW4jlIOcsunTXwnF3H2vU5YF
-	 LKB6O1f9Oi23F80Sd1ILa/JsvkJDbzwXCb2Y4u8Imh9i5DHPwjI8qHqQg6a2IR8Ic+Xav
-	 +LW2MJcsR3TrFH/pNDSisdJKO4zjbnQjv6/oILCvjPXmdUr5O6ulQaZdSkpOmEDDtYnGI
-	 wdMDsMdGlpv7+AutxaHxmXFEhHYMn1956tVeXG6cmQq8OAUki6ZbZroUw9XYhC4PntQ==
+	t=1796673184;
+	b=RXk2Szbszsv+ITd0uNe/o8NgqTa9wtahkPcR7PVQeaCvGRyrAGCK3U/pgoQWqip9kAE1
+	 E99kkW5sTW9Ci+b+Fc3o5yq5Vg0Z5B04xOF8k8taE3lnEnV0IeOUtFkjaJ0hh9+ricLgp
+	 K1uHJY6Lgt0kJ5YyhQeROwXlaldfhJLWr7PUwrhZXK/svVIK6nNUeWOnpsuqbmWZfH7gw
+	 2yfsIf79pOH/dT4YPRZUth9kWGvQw8tw7tehCCdVnJ+pfAfSxIILQLNDrZ7aNDtIyot6G
+	 UpRLbNYtoQjfB9x/aivDqqz7QQ6NnmoylokWc5hytYR9jLqfuIlcA0k6QCG7sOqdafg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673045;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
-	b=iCkznBqo/xCL/jwgB0sugJ98kn8o8BHHXP0LsVDUdt4CXrCY7fbl32Wx3wPhddLwYVi0
-	 XmoY8APKLJGgz0H7U7DbwKxkiD2dcnbsokFRXzp655p4NExFsq5fKxFVaXY6dwi581bvl
-	 DTtVzq2FnBfrSvui8V4arUlKTH33IdXR5QEOs2x0A03UHJ+jKfHbUnVcUj28AtR8d8KCM
-	 UygBJql1g8ju8IKy7sCex3V+GAUp9GllnCiExQwwruYlhzVVrDXZttlS9sDU2sTi/kGAK
-	 fGqUMql8tmx75JiNdiHBde1Q9ABYBODShfA++1mfcSSE5PZd8NqyWSUrRcnPdIyR8Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673184;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=feQE0D9tFuIPHYVBp681hP3Mm5uaUD5jFNlk0WxnpD4=;
+	b=e4QM4mLeu/0lSTV9B2Qwcdcdqc8ZClqVZ0gh49r6xsUV9hrXjlF4luXOAEx/58ZCRrB6
+	 JAL2s9y8T+vRhwbHt45tEJLePJZjl0/3CWr2v3Alr+s4qY2pfpeUNqPp4SGXHUlR5Fkrd
+	 hVRpcUOmpa+Ik1kn7GZs0dvsKbdjaAjgRo9fbtoqhpK+H9GR8/HYPt87b4qDk9UlwNQzs
+	 uDpD/hJiHPomcWpWE1EgCXIy3ifCcRuIRiXfXGZvrLzphc4VjKTx5JM1cMgwASBxCISGA
+	 iHjkxV/S+1iMy+foZVhOgvz4fau+vAaycbkwxTPoOezcr/o8Iz1vJPSvQVD8Rv1tnKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6Z+QMTn;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bECbJ04v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04DC606A32F
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04DC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB88606A334
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6Z+QMTn
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-930c0f9c1b1so413180385a.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:50:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796673044; x=1797277844; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
-        b=I6Z+QMTnFpN0qrj497qBDa5qfRJS8cP5Wpa4Ghx+sbrXWv5cDDfPZBmARYzzpi12ON
-         D1pusOZConLXQVNc76pfNrbs6gO0/p9zNJDNwWuPt4Sj9d89rS5vpYtTr/E2Z2hzgEL9
-         VERUVeLqM6HHmsoHq4Tp5RRthhQDjsAMwgCJuNAPto5MV8fjkiowOx8OlfJGDgWquQYF
-         /Zfrx9bE8YhWdS4RJM0oiruf/B+lO222slLSX5pKiF2teVQITG0WJUmVm/uhfr8eG6EQ
-         fWiiEJsNFiEoKKOSekq92ONTQt2kMRJAxjz5+LGndSGfPMYkruAG3CeRay1O/GFOWTwB
-         DEcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796673044; x=1797277844;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
-        b=Q6ELVVG8vyGiWKyBST45xUyFZ52Dy79Rl8xgZnKCH1V7Z6dAD7Kt+WJPKRP3fhHT0g
-         R9E/xu9h/0go50kBEPZTi4HtbsRKH4mZbQo93+bHdog2m8MpXRaoelXAwtbH91yuFTvH
-         W++FsM52ZJFcto/7zboVgLezU42TV4mAnaBNbvnUN6CRG3VulXJOQrbaU3Hmr72tbjmh
-         Dz3rsUMJ3XcKHFCvsqPXPZA0M0Q4OjtSW2GCN+Tid0VuGtk6E4gLG4Ys/Iixjeg6UnzE
-         JkPiC/OjJnMGHwnbOnC8x4IPwQuw/100yiNlhkW2YL7g6S8pTCHNB/sdyxin6scHQEJ+
-         eL9A==
-X-Forwarded-Encrypted: i=1; AL+hErHF7lKKMp43qnaEXEb2pTqcKc7TXj89OSJzVxAQuAHnp5ZF06VHWTBvezayprnCoXwHmWatBcAxaYqGclY8sIb9A70=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8305NDkdNx1o3VLTZyR1DfQNlVWkGpRjV0Tg5KzoeGsy2raMl2
-	KYhVpBP0g8UKOR+MKajRgWN96LsOzayeIL/a5gMzbaxbHW1Q56A8uRgk
-X-Gm-Gg: AZFdTZeOyPRSzSBVOnURRb7WHjZHSaR6eCX0vIbnlBYqfilYGRCHOuma0FHMV8VoNtF
-	HwlJl9ZkqiXrrLIdKEpFjUJSnjoEa0UTRKtj+RQxhB9logSvY4Tsq/d6CxJ9ryGM3m6Gopq9ViP
-	0W0A+DQepN1Pty++V6TpKl9ui+XO+yoaIyXZ7vloJXtNnaiD+rBTAHdiV/hR5f16xTOCCEaSJdF
-	vw3w5qAzJH4LNKVaafMCtRLMEPWxs/plG+sMJvyB0W9V51Uy2ySXJFjSs9uBNRrW3qBqzuzOluq
-	LFwRO7sibFCR3RBeYvWG6J5F7/AVyoWt342EeALImV+3JnsPHq5AAoZWfCXSLZ4BaNArytcex/Z
-	TnPNFbm6/D3cf6D7jgBUDjDqrp0DbZLb4AdJf4r5B8bvkkDMw426EQ1cCduonGmq2AcaffGS72y
-	VJKAm5oscSwZch1QSu2g8sROTEvb6q/ufC0pi/3Arez/2I1gkdGqOzBT0NizGvlV6q9NmOCCFs7
-	+HZELMFgsO/0l4p/pdP77kjS8sCoSPChlRQ25JUkU6BUUvOPjYPHZKD37G3QPthjcYrSOOpiRNz
-	kujdqlXJB1rMJKTe8ekIGbOfD+d/+FVpY+HPEyDkdRQvLyg+uiPLsRPRMuODfpKBoUrrZ+UUHlu
-	e2SSZuAIoMm/Q1EnMED5+HBiMGA3GN45u1Cc3sg==
-X-Received: by 2002:a05:620a:a209:b0:94a:a844:6481 with SMTP id af79cd13be357-94aa8446542mr493712785a.26.1796673043545;
-        Mon, 07 Dec 2026 11:50:43 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f51b655sm1001366585a.40.2026.12.07.11.50.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 11:50:43 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	x86@kernel.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v2 0/3] rethook: link the node before replacing the return address
-Date: Mon,  7 Dec 2026 11:50:35 -0800
-Message-Id: <20261207195038.15302-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bECbJ04v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03D571F00A10;
+	Mon,  7 Dec 2026 19:53:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673184;
+	bh=feQE0D9tFuIPHYVBp681hP3Mm5uaUD5jFNlk0WxnpD4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bECbJ04vDkk2Vp2j/vCY1YxLwxm5t37Q1/BNMIYLkedBuyQBHSubt3rZfrMxC6REO
+	 9RghqofEZq57dD5BaZ0XMMmS3fFciAwuO6Ces/U4VvwNU6FqKzTKKRsUWZ17pzGrki
+	 +u6z3T4H42WzpdeWMraKJ5LUw2GnPlYxL10MTP+N1rseDv7JO3Gs4zbRk3PGC5L+8l
+	 zLIqWy1tb3TGptmrwc9KKtcRvWTh7Ogk9QszGQhBeLWP+JXTBiJKalNipR9QrU2BDq
+	 BxL4+i1XgbbxjVjrn9+01TTuUgkWjlLu1HPZP7I+VDb1sVgL1RyWLc0SGVIe7vVKc7
+	 ZqOyWC+Oo2Dow==
+Message-ID: <sashiko-outbox-254942@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 13/40] timekeeping: Remove the sequence counter argument
+ from ktime_get_update_offsets_now()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261207-auxclock-nanosleep-v1-13-0cd360894879@linutronix.de>
+References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
+ <20261207-auxclock-nanosleep-v1-13-0cd360894879@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:53:02 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -111,72 +60,74 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-rethook_hook() replaces the return address of the probed function with
-arch_rethook_trampoline before the node that holds the real address is
-on current->rethooks.  A stack unwinder that runs in between, from an
-interrupt or an NMI, finds the trampoline address but no node for it,
-and the stack trace ends at the probed function.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] timekeeping: unsynchronized tk_offsets.clock_was_set_seq
+  across aux clocks
+--
 
-Version 1 linked the node first, with placeholder values in it.  Masami
-Hiramatsu asked for a cleaner order [1]: save the real return address
-in the node, link the node with ordered stores, and only then replace
-the return address.  This version does that:
+commit f6a2b850f8776a301b4d311f2bc81418e0e6bfd4
+Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
+ronix.de>
 
-  Patch 1 adds __llist_add_ordered() to llist.h.
-  Patch 2 moves the store of the trampoline address out of
-          arch_rethook_prepare() into a new arch_rethook_set_return(),
-          on the five architectures that have rethook.  No change in
-          behaviour.
-  Patch 3 is the fix: prepare the node, link it, set the return
-          address.
+timekeeping: Remove the sequence counter argument from ktime_get_update_off=
+sets_now()
 
-Testing, on v7.4-rc5 without and with the series:
+This commit drops the separate sequence counter pointer argument from
+ktime_get_update_offsets_now() and reads and updates clock_was_set_seq
+directly through the passed-in struct tk_clock_offsets.
 
-x86-64 (KVM guest): return probes on 44 functions, call chains sampled
-by a cycles perf event for 60 seconds.  Chains cut short in
-rethook_hook(): 214 of 59777 without the series, 356 of 53630 with
-patches 1 and 2, 0 of 54696 with all three.  The kprobes KUnit test
-and the kprobe, dynevent and ftrace selftests give the same results
-without and with the series.  A KASAN and lockdep kernel with the
-series reports nothing under the same load.
+> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+> index 4a0ed79f3e72b..8421502cde344 100644
+> --- a/kernel/time/timekeeping.c
+> +++ b/kernel/time/timekeeping.c
+[ ... ]
+> @@ -3064,10 +3063,8 @@ ktime_t ktime_get_update_offsets_now(u32 *cwsseq, =
+struct tk_clock_offsets *tko)
+>  		nsecs =3D timekeeping_get_ns(&tk->tkr_mono);
+>  		base =3D ktime_add_ns(base, nsecs);
+> =20
+> -		if (cwsseq_orig !=3D tk_offsets.clock_was_set_seq) {
+> -			*cwsseq =3D tk_offsets.clock_was_set_seq;
+> +		if (cwsseq_orig !=3D tk_offsets.clock_was_set_seq)
+>  			*tko =3D tk_offsets;
+> -		}
 
-riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
-(TCG).  The kprobes KUnit test passes without and with the series.
+[Severity: Medium]
+Can reading tk_offsets.clock_was_set_seq under tk_core.seq race with
+auxiliary timekeeper updates?
 
-loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
-QEMU that I have.
+Since commit "timekeeping: Move the clock_was_set sequence into
+tk_clock_offsets", tk_offsets is protected by tk_core.seq, but
+timekeeping_update_from_shadow() still increments
+tk_offsets.clock_was_set_seq outside if (timekeeper_is_core_tk(tk)).  With
+CONFIG_POSIX_AUX_CLOCKS enabled, auxiliary clock updates such as
+aux_clock_set() modify it while holding only aux_tkd->seq:
 
-Changes in v2:
-- New approach, as suggested by Masami Hiramatsu.  The placeholder
-  values of v1 are gone, and the stores are ordered with WRITE_ONCE()
-  and barrier(), which the Sashiko review of v1 had asked for.
-- Patches 1 and 2 are new.
+CPU0                                CPU1
+ktime_get_update_offsets_now()      aux_clock_set()
+  read_seqcount_begin(&tk_core.seq)   timekeeping_update_from_shadow(...)
+                                        write_seqcount_begin(&aux_tkd->seq)
+  if (cwsseq_orig !=3D
+      tk_offsets.clock_was_set_seq)     tk_offsets.clock_was_set_seq++;
+    *tko =3D tk_offsets; <-- data race
+                                        write_seqcount_end(&aux_tkd->seq)
+  read_seqcount_retry(&tk_core.seq)
 
-v1: https://lore.kernel.org/r/20261127184037.71903-1-evanfengff@gmail.com
-[1] https://lore.kernel.org/r/undine-1796530688909648146-b5c7d6691b4b3d6f@undined.local
+Because tk_core.seq is not opened by the auxiliary writer, this is an
+unsynchronized data race without seqcount retry protection, and auxiliary
+clock updates also spuriously trigger hrtimer offset reloads on all CPUs.
 
-Found and written with the help of an AI coding assistant.
+Sharing the single global counter also causes ktime_get_snapshot_id() and
+get_device_system_crosststamp() to race across different tkd->seq locks and
+falsely detect clock discontinuities when an unrelated clock changes.
 
-Yifan Feng (3):
-  llist: add __llist_add_ordered()
-  rethook: split arch_rethook_set_return() out of arch_rethook_prepare()
-  rethook: link the node before replacing the return address
+Keeping a per-timekeeper clock_was_set_seq for snapshots and
+cross-timestamps while updating tk_offsets.clock_was_set_seq only inside
+if (timekeeper_is_core_tk(tk)) would keep tk_offsets strictly under
+tk_core.seq.
 
- arch/loongarch/kernel/rethook.c    |  8 ++++++--
- arch/powerpc/kernel/rethook.c      |  8 ++++++--
- arch/riscv/kernel/probes/rethook.c |  9 +++++++--
- arch/s390/kernel/rethook.c         |  8 ++++++--
- arch/x86/kernel/rethook.c          | 10 ++++++++--
- include/linux/llist.h              |  8 ++++++++
- include/linux/rethook.h            |  1 +
- kernel/trace/rethook.c             |  3 ++-
- 8 files changed, 44 insertions(+), 11 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.39.3 (Apple Git-146)
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
+anosleep-v1-0-0cd360894879@linutronix.de?part=3D13
