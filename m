@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629898;
-	b=xHPUv7hvDvN7OKzPmITQhjMW/bMTu4PpHLA93rGuzfIAvdji1ca6w/1t6zkcAByWvow1
-	 kvgHtfmSlf0wGH+uQyCIEWNX2KIv4iHYar8LS/6h9W76rR+2gYA1qeQNfSupU5bdJMX/3
-	 he7B/RpPFSWrrFC/F0n6TS5kwcxEZEURL3YmJ4SV1aILGv2YPsCXZy0amE801E+trHG5L
-	 DHq6q8W5TrFX43agc08rBAnGprF3ltasg2XssAZL4AipS7LsaZE1SQFTm46EMUb8H/RLs
-	 Gig7uBqQho260Qw4yU0gpd2CFZF0UiRbAZR8ZHZqs+Wrn6BGNFNFeMp6I6xhOKmlBYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629898;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xzN6wRhXkjr8zjhzItRu3EkwAK+YJosN6derWMFxSQE=;
-	b=dDb/aschu+v9iOBO7r7jLtzyLGV4Ywh2e2GgW+UY5fWP7OborizfvEuWLYXgNXSO1A2Q
-	 O8zFFdAzMsON9w34Mp4yv2gf/a/AKeU8cb4dEYGlA2N7C6eovASiekR09mx9fsGR4QWGY
-	 zmN4pLwOA6O05Ingmlm2L1mt2DxaO3yLV/Ga86NDMH/vrRokysNtPcSuOQeKHF27CtG9N
-	 UaF64J/re/u16O/r3JABIjNwM8HrADSoWyi+vaQ0qAg9Kph7xdFGf3aRxF/6tcjmTMa0q
-	 BmyeKcMz1vOCiK5rhp8gTO/gF0JMOY14AuMTe0zG+a/tmeYyAJhulKQw9Zsn/p1CMcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIhTHxFO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796632373;
+	b=mlN7nghaUS05/Z+VIbgUepox2WzcrmPyJ6bpS+OoJ2EbUIuIMRE6motA0/a9zM8AJtEQ
+	 Yzo77S8PKRYCkRRZThyqILKCFwkBujsuaVcsY1pyIaJlCzhZnn4Bx1IQLeNfTJXxs2VyR
+	 sZ0xJ0Dwzzx9cXaCZ5+hbwM2UNWA0EwBJ49X5J4v0TiuRfFYhmQqmwjngK4OeVSNhLhL2
+	 g6XtMDvJDIOmOTjDN8DTvq0Iua6jl1vwDg3++HzsaK5OlC6HDbyg9S6gomV5paIszUAUd
+	 tZ1x3xl1W26DmU4z68FsVX/DHItJmwt2RTusuVpqC/JlM0TRHywSHTHFOofsKpXr7VQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632373;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=TQ6oIJzbxginaJlhY3sFYHNFBn6odwGpbMQUtIIjOTg=;
+	b=A7ZmnMJn8CIe9Wo+uUsEQBSdJ6Gb9zFWQpiDwRx+LBZQfyaT0IUhrYIlG6hiyGENqrer
+	 TfCjOp+own0YHzOeTezYt9SkOnYGzdE4ytUrZS9UcKuXSb3LKITcpmIY6nlzlxLeZSvq+
+	 rTJJ7OKZoqG4T/lv6dCPazHJFr3doD6R3p9TJ6Hi7H1VwWqx5aXLGRv82y/PwMnk79tKj
+	 oaWJrxv+jEROmGBebIWFMXKCSEORp77psvgLLMtIhmmv7ZGW30Vx+7f84hRDB7dOi+cR0
+	 RBa0AtEQKXQRs1/w2eVrKb9d+RCRvbiIMeiJEanUDYWxwAh8lgRzz32s5cBYoe6/BIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1x3g096;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983F2606A68A;
-	Mon,  7 Dec 2026 07:51:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF73D606A31D;
+	Mon,  7 Dec 2026 08:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIhTHxFO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796629898;
-	b=bBiaOXu676l/zJ/sDdxVKnheVOQESaofX4P5DWMNeyG02RhsgOC6eXZcEwBHCW/rRUSl
-	 zZLemkcZBpUwTbsGzJ2RX9qMQA7D+jTCT0sygkuFkBGPlEKxiuZRydU1HAglIo2j/Bb5+
-	 Zr/FnZDptlR4eQjkRHlrGfY47mBTuRRDGZotwKAsofcMK3KCfglAcuGtan7JhmOsXS9Gx
-	 iuHslxKNtHyhMXHT7/uwcH6otuo/mfjLC4YXpp/ANr5P2QntyQvNDlewXBl+i4Hg7NA8M
-	 BRP2rSfsFM8fGuH6q5BMh5LWdAo30rtxOcO/JMdv55PzaWYb0ZIuUeBVOWWV3KwWkyA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796629898;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xzN6wRhXkjr8zjhzItRu3EkwAK+YJosN6derWMFxSQE=;
-	b=zxdqsy4rAuH+gabDpSOV5NQcUjgDYX0IV45fRl56RZYyY/4AJm1UZXTx5NTMhRm5+qjN
-	 wfsHdDRDyW4uL8QKmzbMyObvVEBXCBrpLbNlvNuiYhNBztQKdPj0v+eWgtOK9LffMT+JT
-	 JX+05/YCQ2wSnnnARte9GSvg2MGYZbpfLxVM0RHCt8zVcRL/1ljuBJKqSEkZutpCYhcwK
-	 Fvtfl999FakHS8D0fSMrePIOBWlkvPq0Dcksjg52BcU8KUISbNRP4Tl2NO/icvfXrMa6A
-	 kuuhtAQZGOwpD1l3mjPRrQe/RvSFMk/yAPC0vnwMFjrgIaAFBymaklzMZNv0GcFc/vg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0BC641F00A07;
-	Mon,  7 Dec 2026 07:51:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1x3g096
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432FE1F00936;
+	Mon,  7 Dec 2026 08:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629898;
-	bh=xzN6wRhXkjr8zjhzItRu3EkwAK+YJosN6derWMFxSQE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RIhTHxFOlVFpsBmbWfqo3LuON2nH0TqXvlc+/awvTJwdvFS31gGAZYJ4Aoye8JsQI
-	 naBfaIopSjt8piK7CUDwj2jKJ0zXRJh3NAYwekC05zoNdb/LU1HcyPFfZNC4uYopDm
-	 Emx1oQP7HdkRMh+LAdKVcfGnSQGzrws0YbC8obXnJ9YooyIdTqb2wMQHfPXQdS4CMS
-	 bwaNRmJXIz7of3qQ5ai3UmuTYkSklv7mq9IS4cfncvMErhS5TK78sfkY/RA64V79TN
-	 YoC+uzOy5ai82Ii4lSX9hS1Wd4Gi7Q4kJ3qB4kC2jzi3heovdlysOuvybSf5z34f/D
-	 frHldh5nvq20g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 930A550B93;
-	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
-From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 01:51:36 -0600
-Subject: [PATCH RFC 2/2] module/kallsyms: lazily index core_kallsyms by
+	s=k20260515; t=1796632373;
+	bh=TQ6oIJzbxginaJlhY3sFYHNFBn6odwGpbMQUtIIjOTg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k1x3g096hMj/oxc6qCEC1sSM/Xt+zjxjBlSIE/yRNT1La6bNjblmpCa/i7fcLNydG
+	 vZuupNIkocF5NgQy1dX35iNWMMTD2eg1y8pDBcsxKo+JdlUkx9nqM+npygSgvPWl5d
+	 FqeVLchNp/0qdNbKqx/yT7zDkbYIdhJxiXCr9iVORwYPai+xdiT/atMeLgKNSSPB4l
+	 1xREYb5yu/1V2qq2ffUhCGNRwXO6Du0ZLv39v9Qph16pfhJtU/AAtSgu2LPTLAW6vx
+	 48r5VSakzAY1s+e18MelX2LaW0M39PGv+AqWK4iFdvIMFrFdRm9lp+250IvQZWOxd/
+	 O+D+7UffoBXWw==
+Message-ID: <sashiko-outbox-253577@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 2/2] module/kallsyms: lazily index core_kallsyms by
  address and name
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lawrence Lin" <deduce@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207-kprobes-mod-kallsyms-poc-v1-2-0964708222f3@gmail.com>
+References: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
+ <20261207-kprobes-mod-kallsyms-poc-v1-2-0964708222f3@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:32:52 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -82,447 +61,162 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-kprobes-mod-kallsyms-poc-v1-2-0964708222f3@gmail.com>
-References: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
-In-Reply-To: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
-To: Naveen N Rao <naveen@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-modules@vger.kernel.org, Lawrence Lin <deduce@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629894; l=12449;
- i=deduce@gmail.com; s=default; h=from:subject:message-id;
- bh=3qAdngmaZzFgvNRCjZ8e+h7Ey5n2t68Vk5LEsdBzpqI=;
- b=o7vbx8FhRt5NqGMUgUXLsDDvn3G8PojxdHTsaHHW2GtYnlHDHfvORmmJ9aYoUiy/jsa0MK3yD
- VZTxMs6FI+rB9nX9VmJFYXMCj6upZ45xkLz0Pf9q6OY/QAdol9iEB0F
-X-Developer-Key: i=deduce@gmail.com; a=ed25519;
- pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
-X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
- auth_id=1106
-X-Original-From: Lawrence Lin <deduce@gmail.com>
-Reply-To: deduce@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Lawrence Lin <deduce@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] module/kallsyms: livepatch st_value updates corrupt addr_idx
+  and sort_r()
+- [Medium] module/kallsyms: non-preemptible sort_r() queued on per-CPU
+  system_percpu_wq
+- [Medium] module/kallsyms: unqualified lookups fan out permanent
+  dual-array indexing
+--
 
-find_kallsyms_symbol() and __find_kallsyms_symbol_value() scan
-mod->kallsyms->symtab linearly on each lookup. On large modules such as
-amdgpu (~70k symbols), registering hundreds of kprobes spends several
-seconds in repeated linear scans.
+commit 4f932f99d5d3d0ec16eb5e95c06ae3b3b936eb06
+Author: Lawrence Lin <deduce@gmail.com>
 
-Add an RCU-published struct mod_kallsyms_idx on core_kallsyms holding
-u32 index arrays sorted by symbol value and by symbol name (breaking
-ties by symtab index to keep first-match behavior). Leave it NULL in
-add_kallsyms() so modules whose symbols are never queried pay no sort
-time or memory at load.
+module/kallsyms: lazily index core_kallsyms by address and name
 
-On the first lookup of a live module's core_kallsyms with more than 64
-symbols in task context (with IRQs enabled and not in an oops), queue
-a work item to build and publish the index with rcu_assign_pointer().
-Subsequent lookups binary search the index under RCU.
+This patch adds an RCU-published index of sorted address and name arrays to
+struct mod_kallsyms, built lazily by a workqueue item on the first lookup o=
+f a
+live module with more than 64 symbols, so subsequent kallsyms lookups can
+binary search instead of scanning linearly.
 
-In free_module(), cancel any pending work and free the index after
-synchronize_rcu() has completed and before free_mod_mem() releases
-core_kallsyms.
+> diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
+> index 1ff8ce857d925..b809b0c736d13 100644
+> --- a/kernel/module/kallsyms.c
+> +++ b/kernel/module/kallsyms.c
 
-Signed-off-by: Lawrence Lin <deduce@gmail.com>
----
- include/linux/module.h   |   6 ++
- kernel/module/internal.h |   2 +
- kernel/module/kallsyms.c | 247 ++++++++++++++++++++++++++++++++++++++++++++++-
- kernel/module/main.c     |   2 +
- 4 files changed, 256 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/include/linux/module.h b/include/linux/module.h
-index 76f4f3596477..61c0f9e5dd39 100644
---- a/include/linux/module.h
-+++ b/include/linux/module.h
-@@ -26,6 +26,7 @@
- #include <linux/rbtree_latch.h>
- #include <linux/tracepoint-defs.h>
- #include <linux/srcu.h>
-+#include <linux/workqueue.h>
- #include <linux/static_call_types.h>
- #include <linux/dynamic_debug.h>
- #include <linux/panic.h>
-@@ -370,11 +371,14 @@ struct module_memory {
- #define __module_memory_align
- #endif
- 
-+struct mod_kallsyms_idx;
-+
- struct mod_kallsyms {
- 	Elf_Sym *symtab;
- 	unsigned int num_symtab;
- 	char *strtab;
- 	char *typetab;
-+	struct mod_kallsyms_idx __rcu *idx;
- };
- 
- #ifdef CONFIG_LIVEPATCH
-@@ -469,6 +473,8 @@ struct module {
- 	/* Protected by RCU and/or module_mutex: use rcu_dereference() */
- 	struct mod_kallsyms __rcu *kallsyms;
- 	struct mod_kallsyms core_kallsyms;
-+	atomic_t kallsyms_idx_state;
-+	struct work_struct kallsyms_idx_work;
- 
- 	/* Section attributes */
- 	struct module_sect_attrs *sect_attrs;
-diff --git a/kernel/module/internal.h b/kernel/module/internal.h
-index 061161cc79d9..6f3a7bf928d3 100644
---- a/kernel/module/internal.h
-+++ b/kernel/module/internal.h
-@@ -356,6 +356,7 @@ static inline void kmemleak_load_module(const struct module *mod,
- void init_build_id(struct module *mod, const struct load_info *info);
- void layout_symtab(struct module *mod, struct load_info *info);
- void add_kallsyms(struct module *mod, const struct load_info *info);
-+void module_kallsyms_free_idx(struct module *mod);
- 
- static inline bool sect_empty(const Elf_Shdr *sect)
- {
-@@ -365,6 +366,7 @@ static inline bool sect_empty(const Elf_Shdr *sect)
- static inline void init_build_id(struct module *mod, const struct load_info *info) { }
- static inline void layout_symtab(struct module *mod, struct load_info *info) { }
- static inline void add_kallsyms(struct module *mod, const struct load_info *info) { }
-+static inline void module_kallsyms_free_idx(struct module *mod) { }
- #endif /* CONFIG_KALLSYMS */
- 
- #ifdef CONFIG_SYSFS
-diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
-index 1ff8ce857d92..b809b0c736d1 100644
---- a/kernel/module/kallsyms.c
-+++ b/kernel/module/kallsyms.c
-@@ -10,8 +10,23 @@
- #include <linux/kallsyms.h>
- #include <linux/buildid.h>
- #include <linux/bsearch.h>
-+#include <linux/irqflags.h>
-+#include <linux/preempt.h>
-+#include <linux/printk.h>
-+#include <linux/slab.h>
-+#include <linux/sort.h>
-+#include <linux/workqueue.h>
- #include "internal.h"
- 
-+#define MOD_KALLSYMS_IDX_THRESHOLD 64
-+
-+struct mod_kallsyms_idx {
-+	unsigned int num_addr;
-+	unsigned int num_name;
-+	u32 *addr_idx;
-+	u32 *name_idx;
-+};
-+
- /* Lookup exported symbol in given range of kernel_symbols */
- static const struct kernel_symbol *lookup_exported_symbol(const char *name,
- 							  const struct kernel_symbol *start,
-@@ -172,6 +187,8 @@ void layout_symtab(struct module *mod, struct load_info *info)
-  * be appended to the init section.  Later we switch to the cut-down
-  * core-only ones.
-  */
-+static void module_kallsyms_idx_workfn(struct work_struct *work);
-+
- void add_kallsyms(struct module *mod, const struct load_info *info)
- {
- 	unsigned int i, ndst;
-@@ -219,6 +236,11 @@ void add_kallsyms(struct module *mod, const struct load_info *info)
- 		strtab_size -= ret + 1;
- 	}
- 
-+	RCU_INIT_POINTER(kallsyms->idx, NULL);
-+	RCU_INIT_POINTER(mod->core_kallsyms.idx, NULL);
-+	atomic_set(&mod->kallsyms_idx_state, 0);
-+	INIT_WORK(&mod->kallsyms_idx_work, module_kallsyms_idx_workfn);
-+
- 	/* Set up to point into init section. */
- 	rcu_assign_pointer(mod->kallsyms, kallsyms);
- 	mod->core_kallsyms.num_symtab = ndst;
-@@ -244,11 +266,156 @@ void init_build_id(struct module *mod, const struct load_info *info)
- }
- #endif
- 
--static const char *kallsyms_symbol_name(struct mod_kallsyms *kallsyms, unsigned int symnum)
-+static const char *kallsyms_symbol_name(const struct mod_kallsyms *kallsyms,
-+					unsigned int symnum)
- {
- 	return kallsyms->strtab + kallsyms->symtab[symnum].st_name;
- }
- 
-+static int mod_ksym_addr_cmp(const void *a, const void *b, const void *priv)
-+{
-+	const struct mod_kallsyms *ks = priv;
-+	u32 ia = *(const u32 *)a;
-+	u32 ib = *(const u32 *)b;
-+	unsigned long va = kallsyms_symbol_value(&ks->symtab[ia]);
-+	unsigned long vb = kallsyms_symbol_value(&ks->symtab[ib]);
-+
-+	if (va < vb)
-+		return -1;
-+	if (va > vb)
-+		return 1;
-+	if (ia < ib)
-+		return -1;
-+	return ia > ib;
-+}
-+
-+static int mod_ksym_name_cmp(const void *a, const void *b, const void *priv)
-+{
-+	const struct mod_kallsyms *ks = priv;
-+	u32 ia = *(const u32 *)a;
-+	u32 ib = *(const u32 *)b;
-+	int ret = strcmp(kallsyms_symbol_name(ks, ia), kallsyms_symbol_name(ks, ib));
-+
-+	if (ret)
-+		return ret;
-+	if (ia < ib)
-+		return -1;
-+	return ia > ib;
-+}
-+
-+static void module_kallsyms_idx_workfn(struct work_struct *work)
-+{
-+	struct module *mod = container_of(work, struct module, kallsyms_idx_work);
-+	struct mod_kallsyms *ks = &mod->core_kallsyms;
-+	struct mod_kallsyms_idx *idx;
-+	unsigned int n_addr = 0, n_name = 0;
-+	unsigned int i, ai = 0, ni = 0;
-+
-+	idx = kzalloc_obj(*idx, GFP_KERNEL);
-+	if (!idx) {
-+		atomic_set(&mod->kallsyms_idx_state, 2);
-+		return;
-+	}
-+
-+	for (i = 0; i < ks->num_symtab; i++) {
-+		const Elf_Sym *sym = &ks->symtab[i];
-+		const char *name;
-+
-+		if (sym->st_shndx == SHN_UNDEF)
-+			continue;
-+
-+		n_name++;
-+		if (i == 0)
-+			continue;
-+
-+		name = kallsyms_symbol_name(ks, i);
-+		if (*name != '\0' && !is_ignored_kernel_symbol(name))
-+			n_addr++;
-+	}
-+
-+	if (n_addr) {
-+		idx->addr_idx = kvcalloc(n_addr, sizeof(*idx->addr_idx), GFP_KERNEL);
-+		if (!idx->addr_idx)
-+			goto err_free;
-+	}
-+
-+	if (n_name) {
-+		idx->name_idx = kvcalloc(n_name, sizeof(*idx->name_idx), GFP_KERNEL);
-+		if (!idx->name_idx)
-+			goto err_free;
-+	}
-+
-+	for (i = 0; i < ks->num_symtab; i++) {
-+		const Elf_Sym *sym = &ks->symtab[i];
-+		const char *name;
-+
-+		if (sym->st_shndx == SHN_UNDEF)
-+			continue;
-+
-+		idx->name_idx[ni++] = i;
-+		if (i == 0)
-+			continue;
-+
-+		name = kallsyms_symbol_name(ks, i);
-+		if (*name != '\0' && !is_ignored_kernel_symbol(name))
-+			idx->addr_idx[ai++] = i;
-+	}
-+
-+	idx->num_addr = ai;
-+	idx->num_name = ni;
-+
-+	if (ai > 1)
-+		sort_r(idx->addr_idx, ai, sizeof(*idx->addr_idx),
-+		       mod_ksym_addr_cmp, NULL, ks);
-+	if (ni > 1)
-+		sort_r(idx->name_idx, ni, sizeof(*idx->name_idx),
-+		       mod_ksym_name_cmp, NULL, ks);
-+
-+	rcu_assign_pointer(ks->idx, idx);
-+	atomic_set(&mod->kallsyms_idx_state, 2);
-+	return;
-+
-+err_free:
-+	kvfree(idx->addr_idx);
-+	kvfree(idx->name_idx);
-+	kfree(idx);
-+	atomic_set(&mod->kallsyms_idx_state, 2);
-+}
-+
-+static void module_kallsyms_maybe_index(struct module *mod,
-+					struct mod_kallsyms *ks)
-+{
-+	if (ks != &mod->core_kallsyms ||
-+	    ks->num_symtab <= MOD_KALLSYMS_IDX_THRESHOLD)
-+		return;
-+
-+	if (!in_task() || irqs_disabled() || oops_in_progress ||
-+	    READ_ONCE(mod->state) != MODULE_STATE_LIVE)
-+		return;
-+
-+	if (atomic_read(&mod->kallsyms_idx_state) != 0)
-+		return;
-+
-+	if (atomic_cmpxchg(&mod->kallsyms_idx_state, 0, 1) == 0)
-+		schedule_work(&mod->kallsyms_idx_work);
-+}
-+
-+void module_kallsyms_free_idx(struct module *mod)
-+{
-+	struct mod_kallsyms_idx *idx;
-+
-+	if (atomic_read(&mod->kallsyms_idx_state) != 0)
-+		cancel_work_sync(&mod->kallsyms_idx_work);
-+
-+	idx = rcu_dereference_raw(mod->core_kallsyms.idx);
-+	if (idx) {
-+		RCU_INIT_POINTER(mod->core_kallsyms.idx, NULL);
-+		kvfree(idx->addr_idx);
-+		kvfree(idx->name_idx);
-+		kfree(idx);
-+	}
-+}
-+
- /*
-  * Given a module and address, find the corresponding symbol and return its name
-  * while providing its size and offset if needed.
-@@ -261,6 +428,7 @@ static const char *find_kallsyms_symbol(struct module *mod,
- 	unsigned int i, best = 0;
- 	unsigned long nextval, bestval;
- 	struct mod_kallsyms *kallsyms = rcu_dereference(mod->kallsyms);
-+	struct mod_kallsyms_idx *idx;
- 	struct module_memory *mod_mem = NULL;
- 
- 	for_each_mod_mem_type(type) {
-@@ -281,6 +449,57 @@ static const char *find_kallsyms_symbol(struct module *mod,
- 	nextval = (unsigned long)mod_mem->base + mod_mem->size;
- 	bestval = (unsigned long)mod_mem->base - 1;
- 
-+	idx = rcu_dereference(kallsyms->idx);
-+	if (idx) {
-+		unsigned int lo = 0, hi = idx->num_addr;
-+		unsigned int pos, l, r;
-+
-+		while (lo < hi) {
-+			unsigned int mid = lo + (hi - lo) / 2;
-+			unsigned long thisval =
-+				kallsyms_symbol_value(&kallsyms->symtab[idx->addr_idx[mid]]);
-+
-+			if (thisval <= addr)
-+				lo = mid + 1;
-+			else
-+				hi = mid;
-+		}
-+
-+		if (!lo)
-+			return NULL;
-+
-+		pos = lo - 1;
-+		bestval = kallsyms_symbol_value(&kallsyms->symtab[idx->addr_idx[pos]]);
-+		if (bestval < (unsigned long)mod_mem->base)
-+			return NULL;
-+
-+		/* Keep the smallest symbol index on address ties, matching linear scan. */
-+		l = 0;
-+		r = pos;
-+		while (l < r) {
-+			unsigned int m = l + (r - l) / 2;
-+			unsigned long mval =
-+				kallsyms_symbol_value(&kallsyms->symtab[idx->addr_idx[m]]);
-+
-+			if (mval < bestval)
-+				l = m + 1;
-+			else
-+				r = m;
-+		}
-+		best = idx->addr_idx[l];
-+
-+		if (lo < idx->num_addr) {
-+			unsigned long cand =
-+				kallsyms_symbol_value(&kallsyms->symtab[idx->addr_idx[lo]]);
-+
-+			if (cand < nextval)
-+				nextval = cand;
-+		}
-+		goto found;
-+	}
-+
-+	module_kallsyms_maybe_index(mod, kallsyms);
-+
- 	/*
- 	 * Scan for closest preceding symbol, and next symbol. (ELF
- 	 * starts real symbols at 1).
-@@ -311,6 +530,8 @@ static const char *find_kallsyms_symbol(struct module *mod,
- 	if (!best)
- 		return NULL;
- 
-+found:
-+
- 	if (size)
- 		*size = nextval - bestval;
- 	if (offset)
-@@ -411,6 +632,30 @@ static unsigned long __find_kallsyms_symbol_value(struct module *mod, const char
- {
- 	unsigned int i;
- 	struct mod_kallsyms *kallsyms = rcu_dereference(mod->kallsyms);
-+	struct mod_kallsyms_idx *idx;
-+
-+	idx = rcu_dereference(kallsyms->idx);
-+	if (idx) {
-+		unsigned int lo = 0, hi = idx->num_name;
-+
-+		while (lo < hi) {
-+			unsigned int mid = lo + (hi - lo) / 2;
-+			const char *sname = kallsyms_symbol_name(kallsyms, idx->name_idx[mid]);
-+
-+			if (strcmp(sname, name) < 0)
-+				lo = mid + 1;
-+			else
-+				hi = mid;
-+		}
-+
-+		if (lo < idx->num_name &&
-+		    strcmp(kallsyms_symbol_name(kallsyms, idx->name_idx[lo]), name) == 0)
-+			return kallsyms_symbol_value(&kallsyms->symtab[idx->name_idx[lo]]);
-+
-+		return 0;
-+	}
-+
-+	module_kallsyms_maybe_index(mod, kallsyms);
- 
- 	for (i = 0; i < kallsyms->num_symtab; i++) {
- 		const Elf_Sym *sym = &kallsyms->symtab[i];
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204ea37c..deb2e819bd79 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -1468,6 +1468,8 @@ static void free_module(struct module *mod)
- 		       mod->name);
- 	mutex_unlock(&module_mutex);
- 
-+	module_kallsyms_free_idx(mod);
-+
- 	/* This may be empty, but that's OK */
- 	module_arch_freeing_init(mod);
- 	percpu_modfree(mod);
+> @@ -244,11 +266,156 @@ void init_build_id(struct module *mod, const struc=
+t load_info *info)
 
--- 
-2.56.0
+[ ... ]
 
+> +static void module_kallsyms_idx_workfn(struct work_struct *work)
+> +{
 
+[ ... ]
+
+> +	for (i =3D 0; i < ks->num_symtab; i++) {
+> +		const Elf_Sym *sym =3D &ks->symtab[i];
+> +		const char *name;
+> +
+> +		if (sym->st_shndx =3D=3D SHN_UNDEF)
+> +			continue;
+> +
+> +		n_name++;
+> +		if (i =3D=3D 0)
+> +			continue;
+> +
+> +		name =3D kallsyms_symbol_name(ks, i);
+> +		if (*name !=3D '\0' && !is_ignored_kernel_symbol(name))
+> +			n_addr++;
+> +	}
+
+[Severity: High]
+Can livepatch symbol resolution corrupt addr_idx and race with sort_r()?
+
+For livepatch modules, is_core_symbol() keeps SHN_LIVEPATCH symbols in
+core_kallsyms.symtab, which copy_module_elf() aliases as klp_info's symtab.
+Because module_kallsyms_idx_workfn() only skips SHN_UNDEF, those symbols
+enter idx->addr_idx sorted by their live st_value.
+
+When a target module later loads or reloads, klp_module_coming() -> ... ->
+klp_resolve_symbols() updates sym->st_value in place without invalidating
+core_kallsyms.idx.  That breaks addr_idx ordering, so the immediately
+following klp_init_object_loaded() lookup can fail with -ENOENT.
+
+If target module loading runs concurrently with indexing,
+klp_resolve_symbols() also writes sym->st_value while sort_r() compares it:
+
+kworker                           CPU1
+module_kallsyms_idx_workfn()
+  sort_r(idx->addr_idx, ...)
+    mod_ksym_addr_cmp()
+      read sym->st_value
+                                  klp_module_coming()
+                                    ...
+                                      klp_resolve_symbols()
+                                        sym->st_value =3D addr  <-- data ra=
+ce
+
+Skipping SHN_LIVEPATCH symbols when building addr_idx, or skipping indexing
+for livepatch modules in module_kallsyms_maybe_index(), avoids both issues.
+
+[ ... ]
+
+> +	if (ai > 1)
+> +		sort_r(idx->addr_idx, ai, sizeof(*idx->addr_idx),
+> +		       mod_ksym_addr_cmp, NULL, ks);
+> +	if (ni > 1)
+> +		sort_r(idx->name_idx, ni, sizeof(*idx->name_idx),
+> +		       mod_ksym_name_cmp, NULL, ks);
+
+[ ... ]
+
+> +static void module_kallsyms_maybe_index(struct module *mod,
+> +					struct mod_kallsyms *ks)
+> +{
+
+[ ... ]
+
+> +	if (atomic_cmpxchg(&mod->kallsyms_idx_state, 0, 1) =3D=3D 0)
+> +		schedule_work(&mod->kallsyms_idx_work);
+> +}
+
+[Severity: Medium]
+Should this use sort_r_nonatomic() on an unbound workqueue instead of calli=
+ng
+sort_r() from schedule_work()?
+
+schedule_work() targets system_percpu_wq, which expects short per-CPU work,
+and sort_r() never calls cond_resched().  On a ~70k-symbol module like amdg=
+pu,
+sorting both arrays runs without yielding on PREEMPT_NONE/PREEMPT_VOLUNTARY
+kernels, stalling per-CPU work and triggering WQ_CPU_INTENSIVE_REPORT.
+
+Using sort_r_nonatomic() and queuing onto system_dfl_wq or system_dfl_long_=
+wq
+would avoid pinning and stalling the triggering CPU.
+
+[ ... ]
+
+> @@ -411,6 +632,30 @@ static unsigned long __find_kallsyms_symbol_value(st=
+ruct module *mod, const char
+>  {
+>  	unsigned int i;
+>  	struct mod_kallsyms *kallsyms =3D rcu_dereference(mod->kallsyms);
+> +	struct mod_kallsyms_idx *idx;
+
+[ ... ]
+
+> +	module_kallsyms_maybe_index(mod, kallsyms);
+> =20
+>  	for (i =3D 0; i < kallsyms->num_symtab; i++) {
+
+[Severity: Medium]
+Won't unqualified symbol lookups trigger permanent dual-array indexing acro=
+ss
+every traversed module?
+
+Without a module: prefix, __module_kallsyms_lookup_name() walks the modules
+list and calls __find_kallsyms_symbol_value() on each module until a match =
+or
+miss.  Calling module_kallsyms_maybe_index() before matching schedules sort=
+ing
+on every visited module over 64 symbols, or every loaded module on a miss.
+
+In addition, module_kallsyms_idx_workfn() always allocates and retains both
+addr_idx and name_idx (~8 bytes per symbol until module unload), even for
+single-direction lookups such as a stack trace.
+
+Also, mod->kallsyms_idx_state sets state 2 on both success and allocation
+failure even though no reader distinguishes state 2 from state 1, so a
+transient allocation failure permanently disables indexing.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-kprobes-mo=
+d-kallsyms-poc-v1-0-0964708222f3@gmail.com?part=3D2
