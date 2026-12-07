@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659909;
-	b=g/ia4/x6MYfVfgjpM9769cABM55yPPMgRZbKMhGqiucMs3qiz9k1ByttGITTje5t+2qA
-	 aTCdWWw9IVCiGKKonf3WMuipdSzn5CpOK+dGQUE1TipjawDMlHuDxVugpB0qSsPp0Kau9
-	 2J43bQwvQo8hrSUL/W+Qt0NQ1C7i3jQltnwXKQ48JhRprdwqVG79ZD1Xk3lh5QRr3ICtJ
-	 BQZWfM7Mb+eTEUJ0yVhQjTpa8XQH1XMZ1TbmyhGAIKgFQpu4WMWmNFItYvuN40daZcfNe
-	 oDguc8PJ+VNmwUPpt828mr57kAX3utlZ0/YvTY+D3BZTdoauMkcvPQDBrBoVlPImcjg==
+	t=1796659910;
+	b=O9pvkXu+fNFcDJ38AECJKuTirxyToWckzkVmGO4R0jUZ6P6WQYPv0ckgktjb4+tC178M
+	 E5zqHD+3QA5IRN01gR10vrmd3rSXMp0/6ZXBogita3anvz1vZNEDX7KQyLRSN0kMQN2xj
+	 IXt2yYJ2BZtNA6c5AdZNIdLI9eZFAzemc71pU2ESzy8i6WSTNO3stpsUAdE88YY/3vpTT
+	 lB7UEVwkuNDybmK7bYFWPVp8r1t3jG+4VLNk7dgxV12Gf6ToRToMwnRLya1PhVMvc4vlh
+	 vIXHOwDeUgQGw420zu7ulcLc4j+JKJpWYVNqPOM0eyAtoAnAjwqli/U8VP0Z1xv5Pkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659910;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=2XOwPf4Yt0pjeWmEQPW22U6gFjQUb/MEWvrOC5QRTLQ=;
-	b=NOedvgCLSt6hGvuS9ZZU8sfuJW4jVTvpVPWqFpdWfEL4JL2IrQKDfspJXZ0m2lZrG1xa
-	 D43bhrh8RFlez3T/2msSj+taXhAKxbyPs2psgX3v669a4kxPix/RmYYCPB3wtm2MqGNgZ
-	 8f7+G5BArbHxmFbCiQfDYBNND+0+OH7k28j4JI89FZroD22lftj4SPleHMmt68/f5wVP5
-	 N0kUTQ6JrNZDqpfmlijgCfX8D/SGgMKqdx05LtGZJqdWt4mj1p0kVi0DZz+z3t5/Y8kM0
-	 MOgAZ0fus5UjKJ8tfj1zjne7yX07fP3i2ZX4tQA7OaCme359kPCa1Wy7DvNkDrGUx7g==
+	bh=CjmGfkIcXA8D9H8yqdq/fFUwSOB5f0KUyfX6y8Yvqek=;
+	b=uvBmHtPGxBisD/ekfcb0G2czyYqeNs5n47Efya18wBdfxoq8cwEwcXbiZjRpnIP1hkul
+	 8hZqVcowZRsg6sE8kfxho/ziM5nxQ/jMfRedvcrwTGMv2Dorg+EWH9ybqRR+O5tWPk7mk
+	 17CneBaOIaAvBdcWTH6nYh/e+QSnWMMPwbIw2JyLQh6C2lm/KUqYsyBW9xd+gF2L5LvY6
+	 o17h4sROzJEdAnMH87mlG/lqfDjQTZDGZrvgku7uCC9HBYCdt9l6dzM341o9uwu9pFXBv
+	 FaeLyP6aaM6EOqAi6Cu0Loocn5GjrlNTLB6RVqugYoZYr3/Uwy9yFEcAJhAdRUBzH5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=BPVe7TOP;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=QSuUE1DW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zSm4eglc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7rh1RyXg;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D05606D6C9;
-	Mon,  7 Dec 2026 16:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D05606D6C9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF49606D6E5;
+	Mon,  7 Dec 2026 16:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF49606D6E5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=BPVe7TOP;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=QSuUE1DW
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zSm4eglc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7rh1RyXg
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659907;
+	s=2020; t=1796659908;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=2XOwPf4Yt0pjeWmEQPW22U6gFjQUb/MEWvrOC5QRTLQ=;
-	b=BPVe7TOPmGhKow2qUy6wtHCAkGMY64j3gRkdA/1nV9rEDO/eshtB4AnPJl53/F4mt4IgJ7
-	7zzYzDN0m4eOhfkkvuXd0/a9vrMgBuNtnur6dHKA0nPTSQd/CvLvfmFU5fIZy/7rdsjumi
-	fcyUeySwbM2gnKzm7aDQfGzQtznWgOzKH8kVxE6QjOXPG10T5cvNzQOZBIs17BpTHHwzZz
-	y3W5bN14oW41y5EwkqZ27ZfYp6C3WIYZD9z5EUoeGiW4MzpvHTBUD95ztwO3eiZpvJFj8O
-	PfpJjq7YLvLD8qbKdv0Je5gn/ibKfdAYKSqKCl0YCCyChu04m7BaKhzMifOXEQ==
+	bh=CjmGfkIcXA8D9H8yqdq/fFUwSOB5f0KUyfX6y8Yvqek=;
+	b=zSm4eglcwhH8dZhPlJ5vDonj0KErvZy2udG724hlwZUQwn3ZB8wh5e5+kELM8E69koBF3n
+	2lxdlicnsVP2wQNHzW7gOSygB2ErO7PQg2xSf5LvK4Fs6lDGOSPxwj6Hcy6A257kMZCSG+
+	X/UhAfgZR+lG78xQokjEFrI6kiXreZweMNU+HgBXmWdjkgfyb46sRAqhzM5R8iNSm2DYP+
+	Ia0KnYBGBUGpzPKMdbynLxqEd51bVe21HcFfWCJIs/PEvJXEqoGqhctxlVXJIEoACakAJS
+	zV1jfxHdad5jwjAQlSI9RZIcgznZcfCSJ6aONbDWSvXHBkq6pDAubk9MUJSgmA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659907;
+	s=2020e; t=1796659908;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=2XOwPf4Yt0pjeWmEQPW22U6gFjQUb/MEWvrOC5QRTLQ=;
-	b=QSuUE1DW0v6YvM+XGyRrI25L+BgLmG3aeqOzheFdnUE03m6/fCaw7fWSVCaJTuGKp8wvFw
-	9KQgtjNYzbwjCNBg==
-Date: Mon, 07 Dec 2026 17:10:34 +0100
-Subject: [PATCH 33/40] timekeeping: Notify hrtimers about changes affecting
- auxiliary clocks
+	bh=CjmGfkIcXA8D9H8yqdq/fFUwSOB5f0KUyfX6y8Yvqek=;
+	b=7rh1RyXg2tDxDzVdNxjlYSBQqrbQ9k68BiiKiZVvWLI4v1czE3XWu+wDAtkOzjIe8vtggk
+	QaUc5fVL84pAo8CQ==
+Date: Mon, 07 Dec 2026 17:10:35 +0100
+Subject: [PATCH 34/40] timer_list: Add auxiliary clock support
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -71,7 +70,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-33-0cd360894879@linutronix.de>
+Message-Id: <20261207-auxclock-nanosleep-v1-34-0cd360894879@linutronix.de>
 References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
@@ -84,115 +83,74 @@ Cc: Jan Kiszka <jan.kiszka@siemens.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
  linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=3342;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=2260;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=6u6A+WlOKaleBZQasEndGgWFUcHVqhFOfDlO0xgYeLc=;
- b=GEw+qfsuCc0R7s2W2ngLgcZbd0akb0142iVLaEX0j1amMsvEKxg2rtHctp4hvR6UODI9tJjIq
- g/Fs0+OjOSGDqwXfuJiDnLn2fyXJiSXY3V5aRHOxsq5hmPZr+L4A+WY
+ bh=w6e3P83XOpSc+5QmgGMciwSUV6Ff9g9s1MwXA8/3oiU=;
+ b=RzlZ6SDGaKFd/ferPs4XXgqNzJgkNeDP7x+bQGpuMibz7N+JVQ9uRkLiZgEEuDdCkI9fGRlvp
+ J5qPJcNRytRAbfCnW2B3mFE3m8HyfEJYdHWQHwJqn0jvIOCPFDy8qWI
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-Make sure that changes to auxiliary clocks or a frequency update of the
-monotonic clock trigger a re-evaluation of armed hrtimers, like it is
-done for regular clocks.
+Auxiliary clock timers do not only have a single offset but a more
+complex conversion calculation.
+
+Handle this in timer_list.
 
 Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
 ---
- kernel/time/tick-internal.h | 17 +++++++++++++++++
- kernel/time/timekeeping.c   | 23 +++++++++++++++++------
- 2 files changed, 34 insertions(+), 6 deletions(-)
+ kernel/time/timer_list.c | 30 +++++++++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/time/tick-internal.h b/kernel/time/tick-internal.h
-index 343eda839c89..4a5d8e1a5817 100644
---- a/kernel/time/tick-internal.h
-+++ b/kernel/time/tick-internal.h
-@@ -221,6 +221,23 @@ void timer_clear_idle(void);
- #define CLOCK_SET_BOOT							\
- 	(BIT(HRTIMER_BASE_BOOTTIME) | BIT(HRTIMER_BASE_BOOTTIME_SOFT))
- 
-+#define CLOCK_SET_TIMERFD						\
-+	(BIT(HRTIMER_BASE_REALTIME) | BIT(HRTIMER_BASE_REALTIME_SOFT) |	\
-+	 BIT(HRTIMER_BASE_TAI) | BIT(HRTIMER_BASE_TAI_SOFT) |		\
-+	 BIT(HRTIMER_BASE_BOOTTIME) | BIT(HRTIMER_BASE_BOOTTIME_SOFT))
-+
-+#define CLOCK_SET_AUX(clock_id)						\
-+	(BIT(HRTIMER_BASE_AUX0 + clock_id - CLOCK_AUX) |		\
-+	 BIT(HRTIMER_BASE_AUX0_SOFT + clock_id - CLOCK_AUX))
-+
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+#define CLOCK_SET_AUX_ALL	(GENMASK(HRTIMER_BASE_AUX7, HRTIMER_BASE_AUX0) | \
-+				 GENMASK(HRTIMER_BASE_AUX7_SOFT, HRTIMER_BASE_AUX0_SOFT))
-+static_assert(CLOCK_AUX + 7 == CLOCK_AUX_LAST);
-+#else
-+#define CLOCK_SET_AUX_ALL      0
-+#endif
-+
- void clock_was_set(unsigned int bases);
- void clock_was_set_delayed(void);
- 
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index 3e65bfa4f162..d29768bf6d33 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -3569,7 +3569,7 @@ int do_adjtimex(struct __kernel_timex *txc)
- 	audit_ntp_log(&result.ad);
- 
- 	if (result.clock_set)
--		clock_was_set(CLOCK_SET_WALL);
-+		clock_was_set(CLOCK_SET_WALL | CLOCK_SET_AUX_ALL);
- 
- 	ntp_notify_cmos_timer(result.delta.tv_sec != 0);
- 
-@@ -3773,6 +3773,7 @@ static int aux_clock_set(const clockid_t id, const struct timespec64 *tnew)
- 		timekeeping_update_from_shadow(aux_tkd, TK_UPDATE_ALL);
- 	}
- 
-+	clock_was_set(CLOCK_SET_AUX(id));
- 	return 0;
+diff --git a/kernel/time/timer_list.c b/kernel/time/timer_list.c
+index ecea9cd6fcf2..fd2fedcf0e35 100644
+--- a/kernel/time/timer_list.c
++++ b/kernel/time/timer_list.c
+@@ -95,6 +95,18 @@ static void print_active_timers(struct seq_file *m, struct hrtimer_clock_base *b
+ 	raw_spin_unlock_irqrestore(&base->cpu_base->lock, flags);
  }
  
-@@ -3780,12 +3781,18 @@ static int aux_clock_adj(const clockid_t id, struct __kernel_timex *txc)
++static ktime_t base_now(const struct hrtimer_clock_base *base, ktime_t mono_now)
++{
++	if (clockid_is_aux_clock(base->clockid)) {
++		if (hrtimer_base_is_disabled(base))
++			return KTIME_MAX;
++
++		return ktime_mono_to_aux(base->aux_mono_conv, mono_now);
++	}
++
++	return ktime_add(mono_now, *base->offset);
++}
++
+ static void
+ print_base(struct seq_file *m, struct hrtimer_clock_base *base, ktime_t now)
  {
- 	struct tk_data *aux_tkd = aux_get_tk_data(id);
- 	struct adjtimex_result result = { };
-+	int ret;
+@@ -103,11 +115,23 @@ print_base(struct seq_file *m, struct hrtimer_clock_base *base, ktime_t now)
  
--	/*
--	 * @result is ignored for now as there are neither hrtimers nor a
--	 * RTC related to auxiliary clocks for now.
--	 */
--	return __do_adjtimex(aux_tkd, txc, &result);
-+	ret = __do_adjtimex(aux_tkd, txc, &result);
-+	if (ret < 0)
-+		return ret;
+ 	SEQ_printf(m, "  .resolution: %u nsecs\n", hrtimer_resolution);
+ #ifdef CONFIG_HIGH_RES_TIMERS
+-	SEQ_printf(m, "  .offset:     %lld nsecs\n",
+-		   (long long) *base->offset);
++	if (clockid_is_aux_clock(base->clockid)) {
++		bool enabled = !hrtimer_base_is_disabled(base);
++		const struct tk_aux_mono_conv *conv = base->aux_mono_conv;
 +
-+	if (result.clock_set)
-+		clock_was_set(CLOCK_SET_AUX(id));
-+
-+	/* No RTC related to auxiliary clocks for now. */
-+
-+	return ret;
++		SEQ_printf(m, "  .enabled:      %d\n", enabled);
++		if (enabled) {
++			SEQ_printf(m, "    .mono_base:  %lld nsecs\n", (long long)conv->mono_base);
++			SEQ_printf(m, "    .aux_base:   %lld nsecs\n", (long long)conv->aux_base);
++			SEQ_printf(m, "    .mono_mult:  %u\n", conv->mono_mult);
++			SEQ_printf(m, "    .aux_mult:   %u\n", conv->aux_mult);
++		}
++	} else {
++		SEQ_printf(m, "  .offset:     %lld nsecs\n", (long long)*base->offset);
++	}
+ #endif
+ 	SEQ_printf(m,   "active timers:\n");
+-	print_active_timers(m, base, ktime_add(now, *base->offset));
++	print_active_timers(m, base, base_now(base, now));
  }
  
- const struct k_clock clock_aux = {
-@@ -3828,6 +3835,8 @@ static void aux_clock_enable(clockid_t id)
- 		 */
- 		set_bit(id - CLOCK_AUX, &aux_timekeepers);
- 	}
-+
-+	clock_was_set(CLOCK_SET_AUX(id));
- }
- 
- static void aux_clock_disable(clockid_t id)
-@@ -3838,6 +3847,8 @@ static void aux_clock_disable(clockid_t id)
- 		aux_tkd->shadow_timekeeper.clock_valid = false;
- 		timekeeping_update_from_shadow(aux_tkd, TK_UPDATE_ALL);
- 	}
-+
-+	clock_was_set(CLOCK_SET_AUX(id));
- }
- 
- static DEFINE_MUTEX(aux_clock_mutex);
+ static void print_cpu(struct seq_file *m, int cpu, ktime_t now)
 
 -- 
 2.56.1
