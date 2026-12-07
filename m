@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796605039;
-	b=EiiPh0vU0ob6yqJCT3xnKB1Dz9864DFfswoz5xLux2qeL3h0PkaMpueWEsMZmyP83PN+
-	 V3kKQGLAe2cGRhBAEVUmw9nzIXvg2+2iFDNGeMQcuyacdoBXJJfYBDSOyF6Ivjd0fnBsB
-	 bbMMeSNOC+bmABnxrCzk5RzzoJeKi6NG9khp6wI/vAank3ibWBicoNWkglED79tLYyRt5
-	 7Vc8yfazkIHYEY7wr0V089WmG2zEQfHvHku1IwcxKQoDsNE2QYidyTgsfZqF8dGJarJBi
-	 PVGw7TnqVX6CsVkCwOX+IFyYzvgw8NPD+JIDLp9sftS2QINrFRbQq7b6rTXWrLK/qCg==
+	t=1796607628;
+	b=SA+0ME/TZkO27BFcSWKAIkwrrd+g5BnjdDflyuLAKbDRe0t4fcd7EJINL0IE37loFGXK
+	 Ld6LUdux9DcSpLwxqsHiC4JE94FzBwabRbPMQH5wl5ygFw33F6jxUD9P5Blh2oQRqTDVJ
+	 87tIyryWb+3eWME2WytxqllbFHTG5BDR7DTvIzOnEdld+kUR3q5QBsh5D4/XmjoLuncC0
+	 5Ig29KBXul1ZXyKjbPDe3TwLwOFWIpzQYApBz1NbM0JIffTA6pdGe/pR2hDTJMsiAWG8i
+	 8XeXj3xq6Q6jmmqmolKzQyddYItrtFaXa0TB4mQCSc1fzFJIe9XGw9fzqV8MPcLYjvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607628;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ig8Yi7JcoHf8nZF6VrL5K9TOEwwRiDG/eKyh8Xx0yW4=;
-	b=YsbMDWV266Vy/dEEZMEK3YPoqkTWHXW3KEoTZ4VTlmeYaLC4Gzxuj3+j183IJDdY8MaV
-	 CCi574f+8nYaXBjcKY/Tt1DvIkrMeXih5YhxbPeVlp+uzO6Mn5+V4LGpgH9aQlgFCyFBP
-	 b6pkkxNsqIeExfqZoKwrE1u6LGOGQ9xqH58m/7jKm4SzIsPdLz5+P4G1ulTM2vEUg8W9i
-	 W3mDpiE4EhBPLyyQ0Ada4beJ8VXgYf3AjWb5QkkzGaILqd2CCMbNObMab5LHq1+Ei69fB
-	 Jg920nFtIim+URn0kxWzi26uMtX58fOiUZJNo5En+jVUnthx4iW0LmlQ3v2uG705Dng==
+	bh=pYxBjvBqcXjC5U1QlokB+p1rcqort77xkE92fXi+CfI=;
+	b=4U4UOVrbxDhL0QruIlyb9x0DEnW8F+FltdpL9PfkuU+y0F2tMuuzoiadMWHp4UM0ETqT
+	 aVZD2QZ5OPbD9XUBQqyfMpSug5K+oCMO+lm7azuqZKyK9GXY/rQurfGDfntk8jLrnchzb
+	 KXP1iewNsl9Yu/NkssYlsNMc011PNR5TnN1wmzIUlQJOackFpoe99q6dqy82MkE6B68hI
+	 9M5IXLTg1idb6Cac9AyWTend2ejGuuFoz/OUHHWQP0k2ld2AN91YDpvL72+qVIqy8SqvM
+	 GCnbynREq2qG7QR+66Yz65spjbTvKCZfOKUAhrtigbpRlT4lyJ0ik7qaNRPMEAd8MNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBvFROUi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkfhjvzX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6B1606A31F;
-	Mon,  7 Dec 2026 00:57:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70537606A324
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBvFROUi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75CD21F00936;
-	Mon,  7 Dec 2026 00:57:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkfhjvzX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70D581F0093B;
+	Mon,  7 Dec 2026 01:40:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796605039;
-	bh=Ig8Yi7JcoHf8nZF6VrL5K9TOEwwRiDG/eKyh8Xx0yW4=;
+	s=k20260515; t=1796607628;
+	bh=pYxBjvBqcXjC5U1QlokB+p1rcqort77xkE92fXi+CfI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YBvFROUijEOmxV1Qrsd86g801/Y8r9X9llkywdRJKY/0Z2lIXgQ2gOQc4fWJYEOYu
-	 7+KRR6cMHEfCuxuzAqpPeJG1aVyvpk+v80TVdsL/tcgF60IP7cBOo5Y1Sh3RGZwkRB
-	 AlmqV+iVkd4iFqeFlptt7Pi/amqqwiytAY71kVo54IN+r1PJWNKKTITGen7Q3i/jyo
-	 jZc8w0fAPbnzy+G0+jt6CFN37zca8EQhDAg7iasX2WbtfDNkMpzVOwkqPGw5ZT4EbY
-	 SrT3jBTcW3LsKakSVdeb3nX6IufkHDN5+UxZ8bLj8gXJH5z1Y+YSWQa21w2RZCdF5a
-	 Y+OJmkOMGC7EA==
-Message-ID: <sashiko-outbox-253075@kernel.org>
+	b=LkfhjvzXIBOqPGnyz5e3KKVPymmZTWeu0pEOL2yPovCb1U20d4OyfXZI/Xh1lKuja
+	 YTLOphA6udLoLjrBnOCN3TRgCPguqTvRn//kyCRaxe+i78Pf1u9mUTI9RNAwCLx6NQ
+	 sNA6gYfJMMIcMO0be7gaAcQUrynkOMkkBiuMsk5K6cVstsSbtVP1A2IkmwqxweL1oh
+	 l189j0nSx/rzp4eu9CmXDkXHa4ghhsifHLCldGmnSvLqVuUsOV4S5+pxXMQJzqEMo8
+	 +qk4cZL62Q6cSTIKAdIx/tv0C5kmOBd+CJZzxU09N3yh9J/mu8GYBEcxHyqf9oamVm
+	 6okgFaUpnsk3g==
+Message-ID: <sashiko-outbox-253091@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tracing: Reject event references on coming modules
+Subject: Re: [PATCH v9 1/7] treewide: Get rid of get_task_comm()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>
-Cc: linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <1796591148.1.3519.0@kernel.org>
-References: <20261204130200.15208-1-mason@kernel.org>
- <20261206143426.6f1d5b35@gandalf.local.home>
- <1796591148.1.3519.0@kernel.org>
+To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
+ Guittot" <vincent.guittot@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Christian
+ Brauner" <brauner@kernel.org>, "Kees Cook" <kees@kernel.org>, "Shuah Khan" <shuah@kernel.org>, willy@infradead.org, mathieu.desnoyers@efficios.com, "David
+ Laight" <david.laight.linux@gmail.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, akpm@linux-foundation.org, "Yafang
+ Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
+ Mladek" <pmladek@suse.com>
+Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261205-tonyk-long_name-v9-1-98244983d8b3@igalia.com>
+References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
+ <20261205-tonyk-long_name-v9-1-98244983d8b3@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 00:57:16 +0000
+Date: Mon, 07 Dec 2026 01:40:27 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,130 +66,61 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] tracing: missing Signed-off-by trailer in commit message
-- [Medium] tracing: try_module_get_live() leaves sibling callers and
-  core UAF unfixed
-- [Low] tracing: raw email reply format and incomplete commit changelog
-- [Low] module: try_module_get_live() naming conflicts with
-  module_is_live()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] smack: copy task comm before rc <=3D 0 fast-path exit in
+  smk_bu_tsk_to_obj()
 --
 
-commit 18288564cbf4d20252f7a04a3eab4b7f9410b6d7
-Author: Chris Mason <mason@kernel.org>
+commit 90c49dc467d9278729c5fc63554bf504bd68042c
+Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-> tracing: Reject event references on coming modules
->
-> On Sun, Dec 6, 2026, at 2:34 PM, Steven Rostedt wrote:
-> > >  static inline bool trace_event_try_get_ref(struct trace_event_call *=
-call)
-> > >  {
-> > > +   struct module *mod;
-> > > +
-> > >     if (call->flags & TRACE_EVENT_FL_DYNAMIC)
-> > >             return trace_event_dyn_try_get_ref(call);
-> > > -   else
-> > > -           return try_module_get(call->module);
-> >
-> > Hmm, isn't this a bug in the module code?
-> >
-> > I mean really? It's not up to the callers to know the module state to k=
-now
-> > that it got a reference or not. If it returns true, the caller should
-> > assume that the module WILL NOT GO AWAY!
->
-> Yeah, it looks like one.  A failed load frees the module without checking=
- for
-> references.  Mahanta Jambigi has a patch that waits for them first:
->
-> https://lore.kernel.org/all/20261204104104.1711861-1-mjambigi@linux.ibm.c=
-om/
->
-> The bots tried v3 of that without mine.  If the init function fails, the =
-load
-> hangs until the perf event is closed.  If the load fails earlier, on a bad
-> parameter for example, the use-after-free is still there.  With both patc=
-hes,
-> neither of these happens, so it looks like we need both.
->
-> The check can also move to module.h, so that tracing doesn't have to know=
- the
-> module state.  It can't go into try_module_get() itself, because add_disk=
-()
-> needs that to scan for partitions while a driver is still loading.  This =
-tested
-> the same:
+treewide: Get rid of get_task_comm()
 
-[Severity: High]
-This patch is missing a Signed-off-by: trailer from the author, which is
-required by Documentation/process/submitting-patches.rst.
+This commit removes the get_task_comm() macro and replaces its callers
+across the tree with direct strscpy_pad() calls on task->comm.
 
-[Severity: Low]
-The commit message is formatted as a mailing-list reply rather than a
-standalone changelog.  It does not explain the use-after-free when a
-MODULE_STATE_COMING module fails to load after trace_module_notify() regist=
-ers
-its events, nor does it name or describe the new try_module_get_live() help=
-er.
+Link: https://lore.kernel.org/lkml/CAHk-=3Dwi5c=3D_-FBGo_88CowJd_F-Gi6Ud9d=
+=3DTALm65ReN7YjrMw@mail.gmail.com/
 
-> diff --git a/include/linux/module.h b/include/linux/module.h
-> index 76f4f35964773..4dd1df232d1c2 100644
-> --- a/include/linux/module.h
-> +++ b/include/linux/module.h
-> @@ -734,6 +734,22 @@ static inline void __module_get(struct module *modul=
-e)
+[ ... ]
+
+> diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
+> index 3a4a33568297b..9c6d51318f945 100644
+> --- a/security/smack/smack_lsm.c
+> +++ b/security/smack/smack_lsm.c
+> @@ -138,6 +138,8 @@ smk_bu_tsk_to_obj(struct task_struct *tsk, const stru=
+ct task_smack *tsp,
+>  	char acc[SMK_NUM_ACCESS_TYPE + 1];
+>  	char comm[TASK_COMM_LEN];
 > =20
->  #endif /* CONFIG_MODULE_UNLOAD */
+> +	strscpy_pad(comm, tsk->comm);
+> +
+>  	if (rc <=3D 0)
+>  		return rc;
+>  	if (rc > SMACK_UNCONFINED_OBJECT)
+> @@ -147,7 +149,7 @@ smk_bu_tsk_to_obj(struct task_struct *tsk, const stru=
+ct task_smack *tsp,
 > =20
-> +/**
-> + * try_module_get_live() - take module refcount if the module is live
-> + * @module: the module we should check for
-> + *
-> + * Like try_module_get(), but this also fails for a module that is still=
- being
-> + * loaded. A failed load frees the module despite references.
-> + *
-> + * Returns true if the reference count was successfully incremented.
-> + */
-> +static inline bool try_module_get_live(struct module *module)
-> +{
-> +	if (module && module->state !=3D MODULE_STATE_LIVE)
-> +		return false;
-> +	return try_module_get(module);
-> +}
+>  	pr_info("Smack %s: (%s %s %s) %s %s\n", smk_bu_mess[rc],
+>  		smk_of_task(tsp)->smk_known, oskp->smk_known,
+> -		acc, get_task_comm(comm, tsk), note);
+> +		acc, comm, note);
+>  	return 0;
+>  #else
+>  	return rc;
 
 [Severity: Medium]
-As reported by Steven Rostedt on v1 [1], does adding an opt-in
-try_module_get_live() helper leave the underlying module lifetime bug and
-sibling tracing callers exposed?
+Should strscpy_pad(comm, tsk->comm) be moved after the rc <=3D 0 check?
 
-Both load_module() and do_init_module() free the module on failure without
-checking for active references from try_module_get().  Opting only
-trace_event_try_get_ref() into try_module_get_live() leaves other tracing
-callers on MODULE_STATE_COMING modules vulnerable to a use-after-free.
+Previously get_task_comm() only ran for pr_info() when rc > 0.  Hoisting
+strscpy_pad() above the early return adds an out-of-line sized_strscpy()
+call and memset() to every normal check, including the receiver loop
+under ipc_lock_object in pipelined_send() -> security_msg_queue_msgrcv().
 
-For example, bpf_event_notify() exposes coming modules to
-bpf_get_raw_tracepoint_module(); if parse_args() or mod->init() fails, the
-module is freed while the BPF link stays open, and bpf_raw_tp_link_release()
-then accesses freed memory.
-
-The same pattern exists in get_modules_for_addrs(),
-__find_tracepoint_module_cb(), filter_match_callback(), and
-try_module_get_by_name().
-
-[Severity: Low]
-Does the name try_module_get_live() conflict with module_is_live() in the
-same header?
-
-module_is_live() checks mod->state !=3D MODULE_STATE_GOING, returning true =
-for
-MODULE_STATE_COMING and MODULE_STATE_UNFORMED, whereas try_module_get_live()
-requires MODULE_STATE_LIVE.  A less ambiguous name, or noting the difference
-in the kernel-doc, would help avoid caller confusion.
-
-[1] https://lore.kernel.org/r/20261206143426.6f1d5b35@gandalf.local.home
+Moving it alongside smk_bu_mode(mode, acc) keeps the rc <=3D 0 fast path
+free of the copy.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1796591148.1.3519.0=
-@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-tonyk-long=
+_name-v9-0-98244983d8b3@igalia.com?part=3D1
