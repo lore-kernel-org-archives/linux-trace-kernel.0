@@ -1,115 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643051;
-	b=fdx0DRn1KqeLWlRN3VmfnyeIane75sk6MIlKYT6x9tLBwfWGiybaub3LeDJA5EYw/d75
-	 xrnDg/H8GuCW7KlY6o6NYg9p/9kh/x4M0hoFc61U4RW5CdVAhX5iU1jtIRqQ+TzTX1teC
-	 ueKFrGiaGlTgWW/1kairZ+bKX6/3ogttyJW3S4MqobmiJAlvGgDiTbin2ocZbDUT0BOSA
-	 uAtgWF6+C3SUPDM9PiNt9SgJooHWaTm6q40s4e4HHT8lUa7yNQ+yUNY7XJVQLRqO8OqQb
-	 XyfAhdvWB22VRADCXUdoecvn1BXhkSh751ZbVIkRvKjz1TcgyHl2M3EvfvZVQLlbmNQ==
+	t=1796645385;
+	b=GtEj8VyMZxgspW6CMFZUKikRg+vG0Gv+7+TCfmWN7QvmIbTHGVLaMLGRNZxeOeDsH86i
+	 kIqQZp84xobenwVn1jsIE4qsiZOxChOVZ9R+n81O0gtwNn+dj9E/Ejqn0Fu0lYDUhL1ik
+	 h5IPKnjGrR78CcxwKtWvEe7Y6DG/2pGOygHErqpfr+aI9IDY6eavYhEfzjDaTlZGgJBaU
+	 0zqu5By5M/sEJfHdlSVi38DGzrHpkwQ3xXmmxt+olK6yLksUmOYF5txYeMOlCwJqqaEQu
+	 APfAn56LdjKSwnJ+454yPSrk+pdIh2syyyZHR2451+ATJlYXD/zFGy2BzkHlUUI5PVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643051;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=33aRYA28kzVE2I9UeoseQuuxFsb4ik3R9cq6P8UfRQc=;
-	b=iIE52ERGx5E/myBkg2mtTc1rpWNeqTEHBs43CGFU984NE4E/DQtpIADa+OvonTms8zdg
-	 +ZzknNJHa7aolI6QjWQV1/Q4JNmuTVPY359yG7imz7LyqgyNyF7oH0Zu8IVk27H7szjsq
-	 H6amONDMxXEgiM8aKIzkrh9DtFPSI8hLqZ6mKblNEWZ0t1PV3joijlnbp5N5b9B6BZHGp
-	 g0OSyMgZGRP68/IWxSwG/+VU1qfnhoP6V02ZcIT0P/6WVGErqlRrUTDemBsgvAOHIczRA
-	 S+J+NDuO0A/xk4Fujj48AazNjykWdhz+nzu2f5bTMyLYwrNJ38MgLfMhFQW7S8XgzHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645385;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=RNGv8qMKM5ut4axKtRhvuG7qS5ZxUWdElDEr3shPEfo=;
+	b=2zU9M7PwLL4M+wKdYGY27Cw+nlBDMfYyQ/KoJWZ2xGlZ06Fcw9G8XOqFIH665VrwdZs/
+	 zVk1PCnyF+PJCc0oHAbfPYIzVXQrPKwh2CVAAoGdP50W9OGDYHXfZDP/YkU7bOxcZFq7L
+	 1p6b08gsBWicUobTZGYNG8Jg6gp/x1h1A4EahEb/G7TMYIO7xkHz+5dPKn+3FB2CZg141
+	 BReOVYStU7HAbgI5G7I6T/JBagMSpFj0/u+iQKzonKEiXZW75azVPHDZNS/BpOclt7bJk
+	 7D+j768x6A6Ymi5ZS8gan1O1TfyfX0jTS5RKjk/RONoahnY1lL2PgvH8n3OrUTPNQLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aFMvmUxu;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CADStTvR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="1Vpk/TW5";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46EA0606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46EA0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A087606A31F;
+	Mon,  7 Dec 2026 12:09:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A087606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aFMvmUxu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796643050;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CADStTvR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1Vpk/TW5
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796645383;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=33aRYA28kzVE2I9UeoseQuuxFsb4ik3R9cq6P8UfRQc=;
-	b=aFMvmUxuxsojhL2a8VOjXvfbIPgCbZbY3lMq/QfZA1hWKDGfsmcAH73UZoIAwuZbM9NZnv
-	wsjA4Xk7BUpwf6CR8LunNntUdfaf5merGDx15KtqxQfgjqdqpxbfzN+rK7zpzxMfqzbol/
-	WMjqnkeNpF5xBUfq6CeND5Kjsiw/hWw=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-633-rk6rGVHRNrGMFkvSTJTesw-1; Mon, 7 Dec 2026 11:30:48 +0000
-X-MC-Unique: rk6rGVHRNrGMFkvSTJTesw-1
-X-Mimecast-MFC-AGG-ID: rk6rGVHRNrGMFkvSTJTesw_1796643047
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso23408135e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:30:48 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643047; x=1797247847;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=33aRYA28kzVE2I9UeoseQuuxFsb4ik3R9cq6P8UfRQc=;
-        b=eFA00Kl/nmGFaEAAmWDF5vyCmq9Mw8iqhLdzrxQDjrQXF33HWnACpryJfPRJUSBhO4
-         ncAQIVdEwhgiRRG3l36N9CU3MJUVVMGJzCPuBl1mAQRsldPiBeZLtjee3Whvyk86rJ1C
-         hxxNdyL3gjMU1gdS1/KkHLwxeQbuVJBKz4A6dI6vu1qE6dlH4WlH6sVLagrmGTD1r9zh
-         ZxmzaIsJXluHehLJWD2g4CnkYjLk3Fv4e30LZBCCsNendo7mVZIT1gNVCMRr/2srC4Ys
-         ddLvEha3XPZJ1DktxYL1PH1WhkFjs/Y+mFdZQtvBr0D2I7kZ8KLZbCDYjyh65a0N/FTT
-         f0EQ==
-X-Forwarded-Encrypted: i=1; AL+hErGOCcGnQD3cdt36i9xK0/XusTuxLUERWrg4ic/xlBQNiiDeM/ezLgFqDXEZ0vuOMKblnorthZRFKj/X8J7BAG+/LKk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8UfjOAI2M89CHr6DemSR/zt2gVYpuD6b8pHqsm4geacf638Ird
-	6OoUtZQdcWdIEvCPa0jZ+Z1mJeXYzOaIjLZKA/Mtt8Zo1S3FuL5CHA2dws//ByUurU+ajnxEF+C
-	QVzv0X+kdNwVQCToT2h6tkc4PVZBXK8fO/ObsIHytZvsms8xzZl6Ain6enU0hvG+PNmxMY8d9bA
-	==
-X-Gm-Gg: AZFdTZdu2afEwOd7Sxkdtl/zziYdlh976T2xRn8FkJ5z8TIJ/DqdXiHCJwpU1qbQONU
-	lji1wffnZD5RqHbMaDYktMc5UThKeRI9Sv4BLrJt+VNyTJdlpVB/TaErQP0KmXQ5tO2vSSMgOHu
-	724C4lkkTkijKVS+aR+V7uN0q98C4+u3ZxoyPsgSjCKNeSb+ylNIBAQkSVC73L5QgdETwWUkiDO
-	DTgA7P5zoMjNgg8VC8ppsokPYma1gyt9Y6OOkysF6ljCFlr3UdEQjyjVJsa+IYu9BGQFA00FvAF
-	FgIjKDNUTNpE8rG3iSRLRhp68oMENt4g9fydbDEa4o/6Z7cwplmVokO2G2rNDEdfdq1/5wCLCWz
-	E+z+o0Bps9NDSRigr9YpGrCgmYcMVWjDOALGp28oTaZ1x1I/hiIFfRtPNwDoA2OjXacRGgiY4Oy
-	3ZVw==
-X-Received: by 2002:a05:600c:3d9a:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bbeb6eede6mr208516395e9.3.1796643047409;
-        Mon, 07 Dec 2026 03:30:47 -0800 (PST)
-X-Received: by 2002:a05:600c:3d9a:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bbeb6eede6mr208515835e9.3.1796643047081;
-        Mon, 07 Dec 2026 03:30:47 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm316646515e9.14.2026.12.07.03.30.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:30:46 -0800 (PST)
-Message-ID: <d564bd3195c5199cce78144001a211c9f8513862.camel@redhat.com>
-Subject: Re: [PATCH] rv: Fix BTF confusion in rv.h
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Nam Cao <namcao@linutronix.de>, linux-kernel@vger.kernel.org, Steven
- Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	linux-trace-kernel@vger.kernel.org
-Cc: Tobias Schaffner <tobias.schaffner@siemens.com>
-Date: Mon, 07 Dec 2026 12:30:44 +0100
-In-Reply-To: <8733sayyrh.fsf@yellow.woof>
-References: <20261123083709.62502-1-gmonaco@redhat.com>
-	 <8733sayyrh.fsf@yellow.woof>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
+	 in-reply-to:in-reply-to:references:references;
+	bh=RNGv8qMKM5ut4axKtRhvuG7qS5ZxUWdElDEr3shPEfo=;
+	b=CADStTvRJFmJZsNFFt8pZubl+zyk9RStnMqVz7jORRXoyN/rws8djniQTWt5tYCcUVmZL7
+	QSWdQ33dOOiulyrzCBRsv8MspjXQBelyTlPGo/DjF+YhhGJh/icbTv78nNVqjIJAc85/HI
+	3VkX2JIRMsrJ8/Ibe9X6UDN41/vG+LcSXwUyBaH1OgI9biCIuoggB8yYeMKG/v4j9z+zSx
+	9KKs8uQxPs64JHGJ2h1QoqlQwwgdu5FQIfhNRiU9CNgpj82i3JZ2jyCjSYGfZSPuqCbdrR
+	Olf3HTCcNAcTL+M15l73Jss+hO/5UeGTAuqnAyc6tGz5CRsiN42HXFXxA8QUmw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796645383;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RNGv8qMKM5ut4axKtRhvuG7qS5ZxUWdElDEr3shPEfo=;
+	b=1Vpk/TW57mTvMqhQoDgSQDE52dh3JDpvP7vLzvmEWCHN2cjDS9OGLtRVEBAe+zvkssYn0N
+	OvFhKjQcvEOj6VDg==
+To: Gabriele Monaco <gmonaco@redhat.com>, Karl Mehltretter
+ <kmehltretter@gmail.com>, Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rv: Normalize opid IRQ state to a boolean
+In-Reply-To: <2ba80e37f3e5c025e5c0fb61a1a8d59c2859e741.camel@redhat.com>
+References: <20261020035158.90190-1-kmehltretter@gmail.com>
+ <87zeuixj7t.fsf@yellow.woof>
+ <2ba80e37f3e5c025e5c0fb61a1a8d59c2859e741.camel@redhat.com>
+Date: Mon, 07 Dec 2026 13:09:41 +0100
+Message-ID: <87y0a1s35m.fsf@yellow.woof>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -119,31 +75,59 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: cMbl9-Yve49Jcv3QxfpIFeH_nWB8SRgTg3w0msUMQGw_1796643047
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Sun, 2026-12-06 at 20:50 +0100, Nam Cao wrote:
-> Gabriele Monaco <gmonaco@redhat.com> writes:
-> > The private rv.h header includes directly the private ../trace.h header=
-,
-> > this brings a series of unneeded dependencies and, if included with
-> > da_monitor.h, may cause failures for duplicated symbols in BTF (namely,
-> > the events symbol).
->=20
-> I presume this is only an issue with the BPF series applied? Should we
-> stick this patch into that series then?
+Gabriele Monaco <gmonaco@redhat.com> writes:
+> I think I would still send this patch in the next pull request, probably in the
+> next couple of days after a few public holidays.
+>
+> Do you believe this should be dropped for now until there's a clear Ack/Nack to
+> your change to bool?
 
-My bad, I should have dropped a link, this fixes a build failure in [1].
-I'm going to send both during this merge window (you can see it on my for-s=
-teve
-branch).
+No, go for this one. Waiting for that will probably take a while.
 
-Apologies for the confusion,
-Gabriele
+Although thinking about this again, I think perhaps we should do the
+"usual" bool evaluation and not compare to 1, see the diff below. But
+I'm okay with taking this patch for now, I will think about this later.
 
-[1] -
-https://lore.kernel.org/lkml/20261127113609.650286-1-tobias.schaffner@sieme=
-ns.com
+diff --git a/Documentation/trace/rv/monitor_sched.rst b/Documentation/trace/rv/monitor_sched.rst
+index d3ba7edc202f..27b5784d9613 100644
+--- a/Documentation/trace/rv/monitor_sched.rst
++++ b/Documentation/trace/rv/monitor_sched.rst
+@@ -355,8 +355,8 @@ constraints when processing the events::
+    |
+    |
+    v
+- #=========#   sched_need_resched;irq_off == 1
+- H         H   sched_waking;irq_off == 1 && preempt_off == 1
++ #=========#   sched_need_resched;irq_off
++ H         H   sched_waking;irq_off && preempt_off
+  H   any   H ------------------------------------------------+
+  H         H                                                 |
+  H         H <-----------------------------------------------+
+diff --git a/tools/verification/models/sched/opid.dot b/tools/verification/models/sched/opid.dot
+index 511051fce430..04192f709403 100644
+--- a/tools/verification/models/sched/opid.dot
++++ b/tools/verification/models/sched/opid.dot
+@@ -5,7 +5,7 @@ digraph state_automaton {
+ 	{node [shape = doublecircle] "any"};
+ 	"__init_any" -> "any";
+ 	"any" [label = "any", color = green3];
+-	"any" -> "any" [ label = "sched_need_resched;irq_off == 1\nsched_waking;irq_off == 1 && preempt_off == 1" ];
++	"any" -> "any" [ label = "sched_need_resched;irq_off\nsched_waking;irq_off && preempt_off" ];
+ 	{ rank = min ;
+ 		"__init_any";
+ 		"any";
+diff --git a/tools/verification/rvgen/rvgen/automata.py b/tools/verification/rvgen/rvgen/automata.py
+index fd37ce304276..7d7a42329ba4 100644
+--- a/tools/verification/rvgen/rvgen/automata.py
++++ b/tools/verification/rvgen/rvgen/automata.py
+@@ -215,7 +215,7 @@ class ConstraintRule:
+ 
+         OP: "&&" | "||"
+ 
+-        condition: ENV CMP_OP VAL UNIT?
++        condition: ENV (CMP_OP VAL UNIT?)?
+ 
+         ENV: CNAME
+ 
