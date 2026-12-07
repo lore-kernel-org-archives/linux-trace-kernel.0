@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632373;
-	b=mlN7nghaUS05/Z+VIbgUepox2WzcrmPyJ6bpS+OoJ2EbUIuIMRE6motA0/a9zM8AJtEQ
-	 Yzo77S8PKRYCkRRZThyqILKCFwkBujsuaVcsY1pyIaJlCzhZnn4Bx1IQLeNfTJXxs2VyR
-	 sZ0xJ0Dwzzx9cXaCZ5+hbwM2UNWA0EwBJ49X5J4v0TiuRfFYhmQqmwjngK4OeVSNhLhL2
-	 g6XtMDvJDIOmOTjDN8DTvq0Iua6jl1vwDg3++HzsaK5OlC6HDbyg9S6gomV5paIszUAUd
-	 tZ1x3xl1W26DmU4z68FsVX/DHItJmwt2RTusuVpqC/JlM0TRHywSHTHFOofsKpXr7VQ==
+	t=1796636615;
+	b=tnR3DI3KpL3BzS/tfn0M+UzuaBbBpLMKB5wYRarxcx1hGgaus2N1LOxo8VLpi6tEIqsn
+	 HWFQZPTDTKedQpiFIs0I+5Oin/c2kKuolZ/01RfAEi9daYdyehGippUn8BEWjqMTIeS+3
+	 A3LUww2E9oAZs1LunhRmhAL81JHkEz9ZmfaxXLPF7VjbIVgywoheRkX+GLn3a4CKB0rHo
+	 FZqvE9feLrMgXu5vJU+nyQ3SKpye7Yjj5rihNUlr3Z1hHTy0MkFW7JyAQHxUh/XVKxLLz
+	 4I8E8kUtJCzv+QNZ6fZRMWkOeQJE1FEfWFVU+HL2NqRyO09tKAozWBajpg3WARBLIKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632373;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TQ6oIJzbxginaJlhY3sFYHNFBn6odwGpbMQUtIIjOTg=;
-	b=A7ZmnMJn8CIe9Wo+uUsEQBSdJ6Gb9zFWQpiDwRx+LBZQfyaT0IUhrYIlG6hiyGENqrer
-	 TfCjOp+own0YHzOeTezYt9SkOnYGzdE4ytUrZS9UcKuXSb3LKITcpmIY6nlzlxLeZSvq+
-	 rTJJ7OKZoqG4T/lv6dCPazHJFr3doD6R3p9TJ6Hi7H1VwWqx5aXLGRv82y/PwMnk79tKj
-	 oaWJrxv+jEROmGBebIWFMXKCSEORp77psvgLLMtIhmmv7ZGW30Vx+7f84hRDB7dOi+cR0
-	 RBa0AtEQKXQRs1/w2eVrKb9d+RCRvbiIMeiJEanUDYWxwAh8lgRzz32s5cBYoe6/BIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636615;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YPI9D38VIGtzsIFOVzzZESH5PsE5hRbWbRQ6bLI3QAo=;
+	b=yMspQT0Pzf6wJeJWGumHwtv4RatReAU1DEuLb0a9sieFwVM5xEbsHedyktA2Q0ilNcDk
+	 Ye7vTuILYmMpOp3qDoKy4Jxw5VUzcaqhw9ryVbZQ+bIdIN5rGz1CuiBAFS5bjWfLGuKm4
+	 wZf2SDY42+4RhVUrKy0vFIRZJyrgwXPeSbZnfLBwgHCNka2K1bUdrUHHy2OzqxvbJzK1C
+	 0ugrA6o5TT/w+cPAl7+CVTOlMe4A/SRSLelJAawokwmBKVu3M5m774BL48+4XGLuvKmcV
+	 S5n94bINDQtnNVGvQ82cDZ9c9ZbdKsR3OuFSIU21Dn03jFu5xG95e6+OrF463y9WKug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1x3g096;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqoFTdxc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF73D606A31D;
-	Mon,  7 Dec 2026 08:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C767606A31F;
+	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1x3g096
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432FE1F00936;
-	Mon,  7 Dec 2026 08:32:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqoFTdxc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AEE1F00936;
+	Mon,  7 Dec 2026 09:43:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796632373;
-	bh=TQ6oIJzbxginaJlhY3sFYHNFBn6odwGpbMQUtIIjOTg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k1x3g096hMj/oxc6qCEC1sSM/Xt+zjxjBlSIE/yRNT1La6bNjblmpCa/i7fcLNydG
-	 vZuupNIkocF5NgQy1dX35iNWMMTD2eg1y8pDBcsxKo+JdlUkx9nqM+npygSgvPWl5d
-	 FqeVLchNp/0qdNbKqx/yT7zDkbYIdhJxiXCr9iVORwYPai+xdiT/atMeLgKNSSPB4l
-	 1xREYb5yu/1V2qq2ffUhCGNRwXO6Du0ZLv39v9Qph16pfhJtU/AAtSgu2LPTLAW6vx
-	 48r5VSakzAY1s+e18MelX2LaW0M39PGv+AqWK4iFdvIMFrFdRm9lp+250IvQZWOxd/
-	 O+D+7UffoBXWw==
-Message-ID: <sashiko-outbox-253577@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] module/kallsyms: lazily index core_kallsyms by
- address and name
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lawrence Lin" <deduce@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207-kprobes-mod-kallsyms-poc-v1-2-0964708222f3@gmail.com>
-References: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
- <20261207-kprobes-mod-kallsyms-poc-v1-2-0964708222f3@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:32:52 +0000
+	s=k20260515; t=1796636615;
+	bh=YPI9D38VIGtzsIFOVzzZESH5PsE5hRbWbRQ6bLI3QAo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QqoFTdxcNiCWgpu/FiK9kjP1eWHcL0poKuF+VbvVY60uXJysOUgk7HXcyCerIggcZ
+	 OwNFxTj0D/dIQiTeaUWH1h3ST66fYbiITP+kdNMhRPG46rSFg/ZcKGzsxbz+5m7qyK
+	 lUIhbRjDn0NvasY2QbBf3Y/94ChcwgaTaLmH6Vov2o+4+sXTwkg7OApL2dkKEXBgYF
+	 K+P3QDa5v1D2LkPVwGXBaTuELr9lioM5tvBjqNlml3vUrNym1OUGY/4Am9xociNY3W
+	 +srPUGFAv8F4gqCrOC4VZjuosfZGaH3Nyq0BgSiHn0ywxJNdESBXSqqzXWZFhBbdZm
+	 aiY84gK6UpLgg==
+Message-ID: <fb398f5a-713c-46c5-ad45-3500d5c925e0@kernel.org>
+Date: Mon, 7 Dec 2026 10:43:19 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,162 +50,163 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
+To: Andrii Nakryiko <andrii.nakryiko@gmail.com>,
+ "Lorenzo Stoakes (Arm)" <ljs@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+ <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] module/kallsyms: livepatch st_value updates corrupt addr_idx
-  and sort_r()
-- [Medium] module/kallsyms: non-preemptible sort_r() queued on per-CPU
-  system_percpu_wq
-- [Medium] module/kallsyms: unqualified lookups fan out permanent
-  dual-array indexing
---
+On 12/4/26 22:30, Andrii Nakryiko wrote:
+> On Thu, Dec 3, 2026 at 4:33 AM David Hildenbrand (Arm) <david@kernel.org> wrote:
+>>
+>> Uprobe writes breakpoints and updates the reference counters of SDT
+>> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
+>> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
+>> "struct page".
+>>
+>> However, valid_vma() and valid_ref_ctr_vma() never excluded such
+>> mappings. For example, cramfs XIP file mappings use either
+>> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
+>> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
+>> enabled before such a mapping appeared fails with -EFAULT as well,
+>> leaking the uprobe.
+>>
+>> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
+>> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
+>> the VMA flags, assuming that a trap instruction in a VMA implies that we
+>> installed a breakpoint there. But we never install breakpoints into
+>> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
+>> trap instruction at the offset of a uprobe, executing it in such a VMA
+>> will find the uprobe, and instead of delivering SIGTRAP, we let the task
+>> loop on that trap instruction forever.
+>>
+>> Let's fix it by only considering VMAs managed by core mm, using
+>> vma_is_mm_managed().
+>>
+>> Move the existing VMA flag checks in valid_vma() into a new helper
+>> valid_vma_flags(), and call vma_is_mm_managed() from there.
+>>
+>> Then, check valid_vma() also in find_active_uprobe_rcu(), and
+>> valid_vma_flags() in find_active_uprobe_speculative(), essentially
+>> reverting 83e3dc9a5d4d.
+>>
+>> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
+>> valid_vma_flags() would be wrong as we don't need exec permissions.
+>>
+>> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
+>> covers VM_IO mappings as well for anything we would probe. For example,
+>> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
+>>
+>> This has low urgency and is likely not stable-worthy.
+>>
+>> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
+>> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
+>> Cc: Andrii Nakryiko <andrii@kernel.org>
+>> Cc: Oleg Nesterov <oleg@redhat.com>
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+>>  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
+>>  1 file changed, 20 insertions(+), 10 deletions(-)
+>>
+>> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+>> index 6015289fd92c6..a6c178f99ea11 100644
+>> --- a/kernel/events/uprobes.c
+>> +++ b/kernel/events/uprobes.c
+>> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+>>         pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
+>>  }
+>>
+>> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
+>> +{
+>> +       vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
+>> +                                            VMA_MAYSHARE_BIT);
+> 
+> so my AI asked me to point out that on GCC mk_vma_flags() is not
+> inlined nicely unlike with Clang, and that mm folks might want to look
+> into making this GCC-friendly.
 
-commit 4f932f99d5d3d0ec16eb5e95c06ae3b3b936eb06
-Author: Lawrence Lin <deduce@gmail.com>
+Ack, that's something for Lorenzo.
 
-module/kallsyms: lazily index core_kallsyms by address and name
+> 
+> just FYI. But also because modern AI is notorious overachiever, here's
+> what it proposed and "validated" (I loled at "one-word request for
+> David's v3"):
 
-This patch adds an RCU-published index of sorted address and name arrays to
-struct mod_kallsyms, built lazily by a workqueue item on the first lookup o=
-f a
-live module with more than 64 symbols, so subsequent kallsyms lookups can
-binary search instead of scanning linearly.
+Sorry, no time for unfiltered AI schlop ;)
 
-> diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
-> index 1ff8ce857d925..b809b0c736d13 100644
-> --- a/kernel/module/kallsyms.c
-> +++ b/kernel/module/kallsyms.c
+-- 
+Cheers,
 
-[ ... ]
-
-> @@ -244,11 +266,156 @@ void init_build_id(struct module *mod, const struc=
-t load_info *info)
-
-[ ... ]
-
-> +static void module_kallsyms_idx_workfn(struct work_struct *work)
-> +{
-
-[ ... ]
-
-> +	for (i =3D 0; i < ks->num_symtab; i++) {
-> +		const Elf_Sym *sym =3D &ks->symtab[i];
-> +		const char *name;
-> +
-> +		if (sym->st_shndx =3D=3D SHN_UNDEF)
-> +			continue;
-> +
-> +		n_name++;
-> +		if (i =3D=3D 0)
-> +			continue;
-> +
-> +		name =3D kallsyms_symbol_name(ks, i);
-> +		if (*name !=3D '\0' && !is_ignored_kernel_symbol(name))
-> +			n_addr++;
-> +	}
-
-[Severity: High]
-Can livepatch symbol resolution corrupt addr_idx and race with sort_r()?
-
-For livepatch modules, is_core_symbol() keeps SHN_LIVEPATCH symbols in
-core_kallsyms.symtab, which copy_module_elf() aliases as klp_info's symtab.
-Because module_kallsyms_idx_workfn() only skips SHN_UNDEF, those symbols
-enter idx->addr_idx sorted by their live st_value.
-
-When a target module later loads or reloads, klp_module_coming() -> ... ->
-klp_resolve_symbols() updates sym->st_value in place without invalidating
-core_kallsyms.idx.  That breaks addr_idx ordering, so the immediately
-following klp_init_object_loaded() lookup can fail with -ENOENT.
-
-If target module loading runs concurrently with indexing,
-klp_resolve_symbols() also writes sym->st_value while sort_r() compares it:
-
-kworker                           CPU1
-module_kallsyms_idx_workfn()
-  sort_r(idx->addr_idx, ...)
-    mod_ksym_addr_cmp()
-      read sym->st_value
-                                  klp_module_coming()
-                                    ...
-                                      klp_resolve_symbols()
-                                        sym->st_value =3D addr  <-- data ra=
-ce
-
-Skipping SHN_LIVEPATCH symbols when building addr_idx, or skipping indexing
-for livepatch modules in module_kallsyms_maybe_index(), avoids both issues.
-
-[ ... ]
-
-> +	if (ai > 1)
-> +		sort_r(idx->addr_idx, ai, sizeof(*idx->addr_idx),
-> +		       mod_ksym_addr_cmp, NULL, ks);
-> +	if (ni > 1)
-> +		sort_r(idx->name_idx, ni, sizeof(*idx->name_idx),
-> +		       mod_ksym_name_cmp, NULL, ks);
-
-[ ... ]
-
-> +static void module_kallsyms_maybe_index(struct module *mod,
-> +					struct mod_kallsyms *ks)
-> +{
-
-[ ... ]
-
-> +	if (atomic_cmpxchg(&mod->kallsyms_idx_state, 0, 1) =3D=3D 0)
-> +		schedule_work(&mod->kallsyms_idx_work);
-> +}
-
-[Severity: Medium]
-Should this use sort_r_nonatomic() on an unbound workqueue instead of calli=
-ng
-sort_r() from schedule_work()?
-
-schedule_work() targets system_percpu_wq, which expects short per-CPU work,
-and sort_r() never calls cond_resched().  On a ~70k-symbol module like amdg=
-pu,
-sorting both arrays runs without yielding on PREEMPT_NONE/PREEMPT_VOLUNTARY
-kernels, stalling per-CPU work and triggering WQ_CPU_INTENSIVE_REPORT.
-
-Using sort_r_nonatomic() and queuing onto system_dfl_wq or system_dfl_long_=
-wq
-would avoid pinning and stalling the triggering CPU.
-
-[ ... ]
-
-> @@ -411,6 +632,30 @@ static unsigned long __find_kallsyms_symbol_value(st=
-ruct module *mod, const char
->  {
->  	unsigned int i;
->  	struct mod_kallsyms *kallsyms =3D rcu_dereference(mod->kallsyms);
-> +	struct mod_kallsyms_idx *idx;
-
-[ ... ]
-
-> +	module_kallsyms_maybe_index(mod, kallsyms);
-> =20
->  	for (i =3D 0; i < kallsyms->num_symtab; i++) {
-
-[Severity: Medium]
-Won't unqualified symbol lookups trigger permanent dual-array indexing acro=
-ss
-every traversed module?
-
-Without a module: prefix, __module_kallsyms_lookup_name() walks the modules
-list and calls __find_kallsyms_symbol_value() on each module until a match =
-or
-miss.  Calling module_kallsyms_maybe_index() before matching schedules sort=
-ing
-on every visited module over 64 symbols, or every loaded module on a miss.
-
-In addition, module_kallsyms_idx_workfn() always allocates and retains both
-addr_idx and name_idx (~8 bytes per symbol until module unload), even for
-single-direction lookups such as a stack trace.
-
-Also, mod->kallsyms_idx_state sets state 2 on both success and allocation
-failure even though no reader distinguishes state 2 from state 1, so a
-transient allocation failure permanently disables indexing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-kprobes-mo=
-d-kallsyms-poc-v1-0-0964708222f3@gmail.com?part=3D2
+David
