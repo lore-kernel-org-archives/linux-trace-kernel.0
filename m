@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639588;
-	b=S4BM0DuQDcUqQfWzed7HsIfXrU8DbadbNhya66VGVf8N5LSL7GNiIVXoWUQWw01SneHy
-	 BYVC6C+xWYxNq6x3fS32p95IGHDa7sKKet4zv+rhD9NpL3OjxxHhUqWUbhqe8yN5dMw5F
-	 Avq7+2GqBRFCE2lF0iVn6pvVt66oRLH8D+2nLsilMO+an8y+YuLqxpvNThliwMFhHexjJ
-	 Z7mgpSfQ6lidOb/Yb6K7vcilEKOlRMXQIvUqdKKB4ZsesKZShnEOX3ZLroBZhSNYR+smW
-	 eFcBV83s9/kHQTvNZVl/JhwC1ce9KuLbomlSHrPvgHMh52pHWxk7vvhKPZnGe2cBtBA==
+	t=1796639590;
+	b=OTWYiX8dRPdM8Htpz3vXiTvtr/cKOLFJN5u1aOrGOSX0lyg2mQwgkEgDHDOa7burH5S/
+	 RB+qiRXCOsTym0NwNE++sfNNuZZzO1OTgZeCvKsEaKhESsQMw71dA041CTULrm8RaDnL5
+	 Pdywm9ZKe8s/V+6zlaBmDf0X1iQMNAYucc+7BfVBYl+3YWdaBDG3ottE/UyDrHECCYEnS
+	 3vcFSTPipP29zFvn6fp+sqx/FyXAYwa8MtSrg1cNUpkUnv0lgXVR5cW9AE5YlbsI9kfRk
+	 09k1BwHD+6b3IWtv0RweHdUw6AoixA3PlN74w4x1FRfReE5J0oJmzH/sebc99TvI2ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KNV2r4hBP5pzhKCiyxlDvedBJUQFUjveUH+idWSvTbk=;
-	b=O5MAGUOq0ejQDPlPWiXjlypG0YZdhRxlhDsGgTcvJe+Va/p3JYUbzMWO6fiE+KUKR0P4
-	 O+XIe0noe/D5iLxVflZQ1QO5J6tA2Lyo0j11hMTKflAFHlXPC0rJgyFvmWmSfPW2l9sgy
-	 Br4jQt5AmR7lw1uaVwQohj/jdzcf/+9WiMFkqJ67/hWXcsb4pMKhZObIMJYpMGKD8a763
-	 rH3xaMVsZUUCa9Uc0C4vQ+ikhUiTRq95dlmxzOsdgQNxBMeBmyGrAQxXY7rbUooYvUf0M
-	 D3HyOxNMqcwDWKwaA8zQo+XCLKj+CpOD5KD1HQ8YmhcD8DUmOUVAl9UURNs+3j5kZmA==
+	bh=Ik2KkV6dGYEdFCSNZG09vu/rWZSmZIvlM0b8tJif9xI=;
+	b=5EZj2iIlKTqOtfZ/AGYZMOUmO1cwI3jCErKf59tko4d6Ilz2lt6SJ0syKTPi1Axstf47
+	 RTQbFhKGKXBA08mtvjr4RTEINtCzF0zPRdZjVdQeHV9QT3pdxqVCp8s/g/5QwEwtu988N
+	 34tLtWY6F+sNOm55Ow65MzvKlrZtJguEnRY0m5fTjDCRvq74f+3RSeqd+MkOulY6j0Cqt
+	 Q11YwWWMYkejCf83NblMZEDkcBYjbR/ATP3jZ4shxtZd5QREE7AsL3ZK2J4AAqxyJ+u+d
+	 DFkjWKK1m1G7cZQjs31n++jE1aJEDdr/G+Zs+us9GXJo6s3z82FJOJfROT9EFWx/BKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ULJjwqZl;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wW6YYSAH;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025D7606A339
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 025D7606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B241606A32D
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B241606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ULJjwqZl
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so2624321f8f.3
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:33:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wW6YYSAH
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso28081285e9.1
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:33:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639586; x=1797244386; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796639588; x=1797244388; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KNV2r4hBP5pzhKCiyxlDvedBJUQFUjveUH+idWSvTbk=;
-        b=ULJjwqZlrR8GheiTIkLhyY87BnwXpgsLJeJB0X7DLqWW9OJJs0knfpaKwY7NPG2A84
-         /4dr2l/LfCVl0+oCId9ubrl6VTpfeXy+TDrUs/Yk1RdiZqahJ6ICjDv4uEWFc58ErqG1
-         eNnwFze3QH6bm+TuUGNlY6gaHWjW7H21sxOFFmqUFm3zoGArLM71lir3rt7mjW8Kyq8o
-         f2Xx7yMBSutudcTJazwhZORBc9Y2g33I1X9VqWEdrnQ/Y4s+SV9eyakWK4AIs7+IBcW/
-         j5rznJ7VMhluGyX/Q8a4e3MIsudx+vWUOaT67Iv9Qu52+l0T9JOtDcdpQ06ZM6C88VhG
-         ZIgA==
+        bh=Ik2KkV6dGYEdFCSNZG09vu/rWZSmZIvlM0b8tJif9xI=;
+        b=wW6YYSAHOvnfvrDp1SWQBOB/ULsMtM2lNIfyS0B2ltWyAhY8m27bvak9ty9ROo+14c
+         K9YhXq6BrxoO4Il9bBMNJvTjWo2Tx3S6KyqCbnHXZrKbM1pjYaz1s0pIxFSlx6lkQkLS
+         P6eovI/fulCObNxaBSfS3JcZJB8SHykfPj4WMlYwtcw7S8iUOBybYEKLhPXLC+yngNfz
+         pjQRoOw4zcbfGUeT10uOLkI8BOydScCdgEiCs2eMNHi5BH+5P7KRPkAw1ZEKwu8fqw4N
+         TMYKoqicn+PnDHiftBD4Wpu3PQDI0usaP+pOhDCOKxZw4CiexGkIeG8kzG2U1kKJDRdh
+         3Ogg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639586; x=1797244386;
+        d=1e100.net; s=20260707; t=1796639588; x=1797244388;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KNV2r4hBP5pzhKCiyxlDvedBJUQFUjveUH+idWSvTbk=;
-        b=ZB/nl8Qrbe8W2UUMY1ishqGaK/515EGAhDHaa5V7NXeS7Z1DVxuinNeTioKaQE6yK3
-         /jJLBryVpYmX2ct0Ixm6l5DJfnM0YSrEyLNDGg7l0dRbi9otwj/eQcQcLHwbg7Kn8C71
-         3/WcPLvvmT9zUBuV+rteEcsNdu07tfMwqjTU9iomnFbCFUslDVcJjDYhIl/DPGM+KW33
-         CSpjPFo4gaO6EqjNbFFJKBlcnq5Kao2BJtoPH4i59aEst2GfTqrXYgO4LL/+JFUBOngg
-         3S/7m710c7SHRmpLvxeI0StOk1/RC8T682L4rcdnZzlQfnRJWw2JG0VX+lxNJ99V6YNi
-         GWew==
-X-Forwarded-Encrypted: i=1; AL+hErH8Kf3nmOegsb7cj8Y1OA5DqTAsyxJrh7WB0vWJAlNwSEGu7Xw0CANVFR5vru01gDFQ/B8A7SiiIH65nfohp2454WU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gBN2Nm9rhIjXgEeeq5m1N1hazTqjbDvaIFXCNA4xHznTj3C8N
-	lwIZC7gRp51zWFiy/lIO4vreT7dfFghchhKMmp5jWrN468LHsFZmvdgA
-X-Gm-Gg: AZFdTZcTwp+YXMVcDPaozsgYWVA3Z9Tv/7XI62cOg2i4RETCW740AnvXkyvVpK/1z9x
-	ILVGd9QQdLxdCvRSuyj8mE29kK3Tel7U981ob0ojOgzlZPZCTM3CTRHK57AhnFIAbrYsQJs7LWV
-	kMaXSTF+lwXLxziM8W6FPc4TW4fwkPDnNtl1Aff9DXmoj48mNwql6hthxOm/A7y0/gkHlIpBfRT
-	cG3ISyf+kQ5BnNJu5+6ApOGYxLf1DV0PYw+NTQmiwZT3bS6g1NjUnIUAHgCXkDFc7RU7FXSxTyJ
-	n1LwyzMbBLRJIo+adInUFqo67HjZ2GuwaEXGzMes3vvRLtQ58lEVfKFUAhzT6P5kmstifcH6jTs
-	LctrlJ4SnztLhRhOieE3XGbQ8khhQuKGCcVJZJJPahbdx/UehlqSg8fb+c9IeCUb8O+arwkVuMX
-	/0qWt1gur0Y+dLv8I9YtlRFzCJ6JtEdGqMv0ZkHrhH+7Q7Asw7pXlK+qXXdJDuoAUlcgqrmNWqd
-	qCE4G1UBnuOlB/QsnoAf/1/+sVXAOzssqSSvCOXA+Hj1tavF+kb3tLm97byre1nxdJLMXqJuYQE
-	Vtr01clszDIL6oAT5G0kF9/A0+Nh8KVAQFuPVM11bQvTFw9byElyelNqFjKhzf6EkPwxVS5ylt5
-	kzZVgiNzu5PfKT29o3mNh+ro3/HxFJXwwvLhxsOGsl85+FzkdJfvjg3K51Askxzcwxo0JLiWpvK
-	dYHJdnx/3eBxN4BvaoSwfIs4cqyOLFJbfPuWMNh4BCzwZc+G2ZN0uCDK/ztP/qY9J14/tSQyEip
-	5qazxNTuS8ClnjFVA==
-X-Received: by 2002:a05:600c:310f:b0:4bb:aa4f:c022 with SMTP id 5b1f17b1804b1-4bbeb6caa00mr209217735e9.2.1796639586052;
-        Mon, 07 Dec 2026 02:33:06 -0800 (PST)
+        bh=Ik2KkV6dGYEdFCSNZG09vu/rWZSmZIvlM0b8tJif9xI=;
+        b=Re0gh0OrgGGpuO+ORxKGb+U06EimA57kIKsNvRKXVqqinL7vTHgylhhJD5a8zDbhxQ
+         6lgZwpVgfjLPWVsbv18GZl8ovDq2YzRXX5jSjCMjWvEpGTnLsHan03ux8t1gMXvQgZBL
+         0PyBO5Ebqjh8nwlto65xBMmOMh90CImC6GBlZRVhBdcy/GQVUYjU3JC6K9UFoXhUrI5o
+         onm6/6TZciojkdERZFjxX5NWFJIi5VDRbDo5wZF63pAjxvy/dtwgT30ZJZvhbGizO/bf
+         tUYfgI/3/SgP74Wo6GGGrsobQG0KNCwgZBGvr6UFVz23AZdK2TUPfCl/jOcfsEENaTmY
+         qhBg==
+X-Forwarded-Encrypted: i=1; AL+hErEtyoYT/BAV1Wz/+Hxu0vin0VzHGHXXyH2tU/Tnmu87Z3WOvg/UL9MkMv5f9H+JrCfIX/kMl4Zd+nmimA7U+635TS4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+RWQN3QyDM9GYstY5RdOg7Oi7nZLiABgikgMnrJIHe4RUwPh4F
+	bfaijFrbNvBuwV0/S4FbA4WTd9f5E+n/EESHHl+RIqLIAYbXH5csdowQ
+X-Gm-Gg: AZFdTZcoEAc6VHaQIzniJ7hSXzKMvXZlzMCovkWGRNXuSZJ+tWiaJkPNwi3ilK/Pt26
+	ahizCcwMKKjAtY+Yu16NPkJjVig+6BF3ORIUaPOqRerB1UPV5Py54p8bj3czy2uMZfcCKKPjbFq
+	HljQcUAcyJM2+nXMLxzPJhCmppofbGFa8kIQ32BTuJoajNFKelJ4t3ScVPEwIYrGAfdHI6XdrLu
+	VoWDIz0D1trP8CO7PCADv22LjJG2dpWQJQEPFvC4zeH5Bxhh7CtK0j9GCUptThzFQTAcK2DSn0M
+	nkuPiGc21c5z+5V9ooR6zIZoXnloygoTtYh3q3it8cnR7HhD4CYaY3hUnf/qOqu/TWzfDPghsTf
+	14YcOSrqKzyfcZ0aUkTNCWkLxI6Az+P3kUHf1N82viVXX4EM3HwOmNiRPOE0dznuRwagCcGxGVW
+	qjxtQdj0jsahLM/oT46Q8wC4AfyArzIu54Ax3j4HOau4X3K1vqz2EW+M621uTA5C4boIewYYiMU
+	1/AYQps6FD2/8p5YDYtjoLfYwMk+3P8cP1EtosFKAkWJr4K6VZiQVpBau9+LsvjZpfBT+7gJ1y8
+	IIaVPXJYftahsrcRk7IufEtCe07PcWr/bBmy8DWanuDg5/WEZ9J/u8WPo90u+TjePM32bzsRFKm
+	K2rUulPvXdAN7z3e0dM425iLztRj2yvibs1VZeySeSotNEnnJfv0/p3BuiFmSlFwg/21l28XU/G
+	WDn2dxOh6RM4CoqOuNPEaR1yeqK4RCbZPGnf3GKz6BGOZHItagOEUhAEECPTzfMpRA7/lSKHIwj
+	CNSNNDp+nY5+hsCqw==
+X-Received: by 2002:a05:600c:4f47:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bbeb89d91amr203218855e9.18.1796639587616;
+        Mon, 07 Dec 2026 02:33:07 -0800 (PST)
 Received: from longitude (2a02-8434-fda5-4201-1522-cbbd-1bcd-6dbe.rev.sfr.net. [2a02:8434:fda5:4201:1522:cbbd:1bcd:6dbe])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm24841047f8f.44.2026.12.07.02.33.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm24841047f8f.44.2026.12.07.02.33.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:33:05 -0800 (PST)
+        Mon, 07 Dec 2026 02:33:07 -0800 (PST)
 From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 To: mhiramat@kernel.org
 Cc: rostedt@goodmis.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] tools/bootconfig: Report stdout write failures
-Date: Mon,  7 Dec 2026 11:32:48 +0100
-Message-ID: <9ad7345e3a5a51a572dbb35b0c8c2d452e34b71c.1796639569.git.edumucelli@gmail.com>
+Subject: [PATCH v2 2/2] tools/bootconfig: Return success for -h
+Date: Mon,  7 Dec 2026 11:32:49 +0100
+Message-ID: <075c4754f9116b96487b72f48d7df3929151550f.1796639569.git.edumucelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796639569.git.edumucelli@gmail.com>
 References: <cover.1796599025.git.edumucelli@gmail.com> <cover.1796639569.git.edumucelli@gmail.com>
@@ -103,72 +103,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The display modes can return success even when their standard output
-cannot be written. A small valid configuration sent to /dev/full shows
-the same false success with compact output, -l and -C. Scripts can then
-treat incomplete output as a usable result.
+An explicit request for help prints the usage text and exits with the
+same failure status as an invalid command. Shell scripts that check
+whether bootconfig supports -h therefore report a failure after it
+prints help successfully.
 
-Flush stdout before returning success from the display path and account
-for errors reported by the stream earlier. Leave successful output
-unchanged. Add regressions for all three display modes.
+Advertise -h in the usage text and return success when the output is
+written. Share the stdout check with the display modes so -h also
+returns failure if stdout rejects the help text. Keep the existing
+failure status for invocation errors.
+
+Test a successful help request, a missing operand and a help request
+redirected to /dev/full.
 
 Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
 Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 ---
- tools/bootconfig/main.c             | 10 ++++++++--
- tools/bootconfig/test-bootconfig.sh | 13 +++++++++++++
- 2 files changed, 21 insertions(+), 2 deletions(-)
+ tools/bootconfig/main.c             | 21 ++++++++++++++++-----
+ tools/bootconfig/test-bootconfig.sh |  5 +++++
+ 2 files changed, 21 insertions(+), 5 deletions(-)
 
 diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index c85e58fcb6b0b7..1a0ac55ba3eaca 100644
+index 1a0ac55ba3eaca..4f736934805ce3 100644
 --- a/tools/bootconfig/main.c
 +++ b/tools/bootconfig/main.c
-@@ -560,7 +560,7 @@ int main(int argc, char **argv)
- 	char *apply = NULL;
- 	bool render_cmdline = false;
- 	bool delete = false, list = false;
--	int opt;
-+	int opt, ret;
+@@ -538,12 +538,23 @@ out_rollback:
+ 	goto out;
+ }
  
- 	while ((opt = getopt(argc, argv, "hda:lC")) != -1) {
- 		switch (opt) {
-@@ -599,5 +599,11 @@ int main(int argc, char **argv)
- 	else if (delete)
- 		return delete_xbc(path);
- 
--	return show_xbc(path, list, render_cmdline);
-+	ret = show_xbc(path, list, render_cmdline);
-+	if (!ret && (fflush(stdout) == EOF || ferror(stdout))) {
++static int flush_stdout(void)
++{
++	if (fflush(stdout) == EOF || ferror(stdout)) {
 +		pr_err("Failed to write bootconfig output.\n");
 +		return -EIO;
 +	}
 +
-+	return ret;
- }
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index a93a40d11d278f..05d88b20a251fc 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -280,6 +280,19 @@ for i in samples/good-* ; do
- done
- 
- 
-+bootconfig_to_full() {
-+  "$BOOTCONF" "$@" > /dev/full
++	return 0;
 +}
 +
-+if [ -c /dev/full ]; then
-+  echo "Report errors writing bootconfig output"
-+  printf "%s\n" "kernel.bootconfig_output_test = on" > "$TEMPCONF"
-+  xfail bootconfig_to_full "$TEMPCONF"
-+  xfail bootconfig_to_full -l "$TEMPCONF"
-+  xfail bootconfig_to_full -C "$TEMPCONF"
-+fi
+ static int usage(void)
+ {
+ 	printf("Usage: bootconfig [OPTIONS] <INITRD>\n"
+ 		"Or     bootconfig <CONFIG>\n"
+ 		" Apply, delete or show boot config to initrd.\n"
+ 		" Options:\n"
++		"\t\t-h : Show this help\n"
+ 		"		-a <config>: Apply boot config to initrd\n"
+ 		"		-d : Delete boot config file from initrd\n"
+ 		"		-l : list boot config in initrd or file\n"
+@@ -577,6 +588,8 @@ int main(int argc, char **argv)
+ 			render_cmdline = true;
+ 			break;
+ 		case 'h':
++			usage();
++			return flush_stdout();
+ 		default:
+ 			return usage();
+ 		}
+@@ -600,10 +613,8 @@ int main(int argc, char **argv)
+ 		return delete_xbc(path);
+ 
+ 	ret = show_xbc(path, list, render_cmdline);
+-	if (!ret && (fflush(stdout) == EOF || ferror(stdout))) {
+-		pr_err("Failed to write bootconfig output.\n");
+-		return -EIO;
+-	}
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	return flush_stdout();
+ }
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index 05d88b20a251fc..262a379742219d 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -41,6 +41,10 @@ xfail() { # fail test command
+   NO=$((NO + 1))
+ }
+ 
++echo "Help command test"
++xpass $BOOTCONF -h
++xfail $BOOTCONF
 +
-+
- echo
- echo "=== Summary ==="
- echo "# of Passed: $(expr $NO - $NG - 1)"
+ echo "Basic command test"
+ xpass $BOOTCONF $INITRD
+ 
+@@ -290,6 +294,7 @@ if [ -c /dev/full ]; then
+   xfail bootconfig_to_full "$TEMPCONF"
+   xfail bootconfig_to_full -l "$TEMPCONF"
+   xfail bootconfig_to_full -C "$TEMPCONF"
++  xfail bootconfig_to_full -h
+ fi
+ 
+ 
 -- 
 2.53.0
 
