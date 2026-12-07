@@ -1,79 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655606;
-	b=OGwht2eWnMBkvW0WGHKlSIPLTRwbY6iMGLJzzPT91hvYFIkp8Mhs3NsjUT1fNii1fR5y
-	 ZOCqNHRpdjaQR2TTErMzQSMlEk0FSSC8gK0p1inKGqZJF6fgO9MNBflzQW4+Jyk6PgXro
-	 07nxN2tMtHaV4CUe/8zwyN3mw+G9VZF/dDLvudddqYdEoFxzlhaWUNq3ckMEfEc9ywg1d
-	 15IY5iO3BO8Jamdy5usrCUEiH8r/VIDTk/FLnhgrD4eVEqqEKvT6h7fu8NIJ7W3oEbeC1
-	 LfIAInk7Axgx5d8EGHylnB2k3O3QsIrEuCTYZzHyV4zCYYCcX7UmkMQxBPs7ugEMD4g==
+	t=1796656414;
+	b=F+KcrgmBRDmrehGu0TQbBQxSeTdyDmlAAFJDmgK2oXA/g9TBZT/+1zXjJd1k8tB6bCZL
+	 sYkql93zLbl96Olecc0ZjQrhSmXIguVUxKSnkqLgC/snT5EZQNhw10pMBm1ocQyBNXNpN
+	 DdNpVTNUgCPLVe6c7DkL0BYUK0XffYG4B4SdGHJyuAgwoE6gNPLV18FQ6iMI8Zu5IwEpF
+	 R0cVndLUUhCddaGMW4mNAtf/jXBx86cIB6NvkJQjw2al9tR35+adNInNxeZegJwWeO83D
+	 FP77remjRbSmj4BhprUwVoJ6IOW+UbCKQ83Ae0qOWluUfCbjGC/EuWYgoCF9W73T7mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655606;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=buZszJokapdH8sLG5XuPXvCD94beDzT6diYDuK140yo=;
-	b=wdrtvn0UR4VbsjPDtIsuahTD8FT9m8vHn6rQWASc2c9Y0nHc3gR1BNeHrDHp/uuuMPhr
-	 8ghPueYMiBA2cMAXMeyqCpMNOmN+9KpZ1nLpmgHuhAL3Gvttu/TV6iD7PM4e5/kpTXX5t
-	 0aCNa8Jf9O3mZv71gLuqxWP6OsLxuYwKTgLJnUBBSfKtedW13VG7G5leVYEkkOwWYXAIg
-	 C3c7xMvZcRvCwM0WfKkg/8UtyBkupGj9L9t2hCbt7wsVPeIB1vr0oGgLJQpjzXrPQqhBq
-	 UWEU/xD0wOgLgqSUPb+vFZCl68C17xmjRC7CV4Rd4uu3SWMJprL6p6xiphPVzpjSKJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656414;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=1WUV+GpZeCSCJnckGM96NY0DwBZNcRIfzwu8r0yR8DA=;
+	b=AzUE8mAHiOSVMnzlayEJfG3hFRIxK8TLqCr7TSSteelgiSofmuq+H9yphURwxpqehOlr
+	 /KUVC1Ln0vaUAwLIzEUMzT8KSdMrJefOTA7GE+Y7cDaXh/GHexGEEgWEh7H7aJhVOJcAe
+	 UDyASZWraqUKkge9u5o0NFHKooyeWJOvi49o6R1Grt9TQ5NLCQYDq3IG9ITtFSX/teO++
+	 6NTP3Yr6dzQ8Qo7GRGOchv0eoYlvokzmF9l5Y3mEMUj7KkEdf/a3NEJzyestxIaBygWTM
+	 WlYI+7lNMTmMXUOPMTmuyzy3DwkGyocnmtq0yeWhIsWh8V7Bgd+7iB5Yir/3Pvn5PFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="gR4m/L3+";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeOEsKf0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F033606A688
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:59:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F033606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DC3606A6B1;
+	Mon,  7 Dec 2026 15:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gR4m/L3+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796655597;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=buZszJokapdH8sLG5XuPXvCD94beDzT6diYDuK140yo=;
-	b=gR4m/L3+enmHz70n/Ayesu2xmu7Gb5/up8DXG4P8TKhtJWXt5eq1AyyEmtdlW2+XqH5drZ
-	aoPMj86AA/Gupx+UPG2esMKdbL4doEenHQg+G7gzrV7Oti6rsZhaLesApg0XRUPS7UaIak
-	peytWNk6mSMqxLBherQuaHhTV8T/RwU=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-301-CTUbSHsXNbKBSf_ma7Aezw-1; Mon,
- 7 Dec 2026 14:59:49 +0000
-X-MC-Unique: CTUbSHsXNbKBSf_ma7Aezw-1
-X-Mimecast-MFC-AGG-ID: CTUbSHsXNbKBSf_ma7Aezw_1796655585
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3E5431964CF4;
-	Mon,  7 Dec 2026 14:59:45 +0000 (UTC)
-Received: from tglozar-thinkpadt14gen5.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 850B71955DA4;
-	Mon,  7 Dec 2026 14:59:42 +0000 (UTC)
-From: Tomas Glozar <tglozar@redhat.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Tomas Glozar <tglozar@redhat.com>
-Cc: John Kacur <jkacur@redhat.com>,
-	Luis Goncalves <lgoncalv@redhat.com>,
-	Crystal Wood <crwood@redhat.com>,
-	Costa Shulyupin <costa.shul@redhat.com>,
-	Wander Lairson Costa <wander@redhat.com>,
-	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
-	linux-trace-kernel <linux-trace-kernel@vger.kernel.org>
-Subject: [PATCH 1/3] rtla: Always reset stop tracing before starting instances
-Date: Mon,  7 Dec 2026 15:58:51 +0100
-Message-ID: <20261207145853.727801-1-tglozar@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeOEsKf0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDAC1F00936;
+	Mon,  7 Dec 2026 15:13:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656414;
+	bh=1WUV+GpZeCSCJnckGM96NY0DwBZNcRIfzwu8r0yR8DA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=QeOEsKf0dbRGFDA/NaGayerxzVO8lwhJ5XASQXvJDVb4dZUx1rK4DIhIwsqAAHLuB
+	 fuP/OgAGdHPvWHRUpxd8eppIUbuLvDvqjNWK6vYUf5HRC+9qXdzNPYcQ+fxG7KrkIn
+	 yPEbxVHy9PIWTkspdX53Eg+60WbfM3O8ym29JrUG9n+ZyFJ/g3Ob67lxPr6APdpv9P
+	 gkyHUIcHagsmAY0HkXVyclDZL8eUIWvrcXxCYgtaLf/BImFM7EpIl3tpV/PtIOs0P9
+	 uhG4u4Ur7F+ojwNSbmcaMSIGO2IB3ChQ2MsE8XVFjWqy6MNhbJVznOvRQN+7e7zdJ2
+	 G78eq9bJTrQMw==
+Content-Type: multipart/mixed; boundary="===============3926558726156543322=="
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -83,120 +49,55 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 7dn6rUDfYduRm8bCAoo6-Nbozo0VDnB2NAOlfcF2LEI_1796655585
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Message-Id: <284da99424288e5dcf33a50343ad21bfbed312dc3dd535f14ca33cf3fac45527@mail.kernel.org>
+In-Reply-To: <20261207143634.40150-3-leon.hwang@linux.dev>
+References: <20261207143634.40150-3-leon.hwang@linux.dev>
+Subject: Re: [PATCH bpf-next v2 2/4] bpf: Add log support for kprobe_multi link_create
+From: bot+bpf-ci@kernel.org
+To: leon.hwang@linux.dev,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,kpsingh@kernel.org,matt@bobrowski.net,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,shuah@kernel.org,leon.hwang@linux.dev,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 15:13:31 +0000 (UTC)
 
-Commit c219d4ee1d63 ("rtla: Set stop threshold after all instances are
-enabled") moved setting the osnoise options stop_tracing_us and
-stop_tracing_total_us from osnoise_apply_config() /
-timerlat_apply_config() to osnoise_enable() / timerlat_enable() right
-after the tracefs instances are started.
+--===============3926558726156543322==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This fixed a race where tracing stopped prematurely when not all
-instances have been started. However, a pre-set value of
-stop_tracing_us / stop_tracing_total_us may still interfere with the
-measurement.
+> bpf: Add log support for kprobe_multi link_create
 
-To prevent pre-set values from interfering, unconditionally set both
-stop tracing options to 0 in common_apply_config(). If stop tracing is
-needed, the existing code will set it later, after all instances are
-enabled.
+TL;DR: Nit-level question: the !cnt check in bpf_kprobe_multi_link_attach()
+still returns a bare -EINVAL with no log message, though the commit message
+claims failed checks are identified. Add a log or narrow the claim?
 
-Fixes: c219d4ee1d63 ("rtla: Set stop threshold after all instances are enabled")
-Signed-off-by: Tomas Glozar <tglozar@redhat.com>
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+> --- a/kernel/trace/bpf_trace.c
+> +++ b/kernel/trace/bpf_trace.c
+
+[ ... ]
+
+>  	cnt = attr->link_create.kprobe_multi.cnt;
+>  	if (!cnt)
+>  		return -EINVAL;
+> -	if (cnt > MAX_KPROBE_MULTI_CNT)
+> +	if (cnt > MAX_KPROBE_MULTI_CNT) {
+> +		bpf_log(log, "kprobe_multi.cnt %u is larger than limit %u.\n",
+> +			cnt, MAX_KPROBE_MULTI_CNT);
+>  		return -E2BIG;
+> +	}
+
+The commit message says the patch will "Identify the failed check", and
+every other -EINVAL return in bpf_kprobe_multi_link_attach() now logs a
+reason.  The !cnt branch still returns a bare -EINVAL with an empty log,
+while the upper-bound check right after it gets a message.
+
+Should the !cnt branch also log, for example "kprobe_multi.cnt must be
+non-zero.\n"?  Otherwise, could the commit message be narrowed so it does
+not claim every failed check is identified?
+
+
 ---
- tools/tracing/rtla/src/common.c   | 16 +++++++++++++---
- tools/tracing/rtla/src/common.h   |  2 +-
- tools/tracing/rtla/src/osnoise.c  |  2 +-
- tools/tracing/rtla/src/timerlat.c |  2 +-
- 4 files changed, 16 insertions(+), 6 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/tools/tracing/rtla/src/common.c b/tools/tracing/rtla/src/common.c
-index ac4172bcc4444..fa653fc74f3e3 100644
---- a/tools/tracing/rtla/src/common.c
-+++ b/tools/tracing/rtla/src/common.c
-@@ -118,6 +118,16 @@ common_apply_config(struct osnoise_tool *tool, struct common_params *params)
- 		goto out_err;
- 	}
- 
-+	/*
-+	 * Reset stop tracing thresholds before starting the tracers.
-+	 *
-+	 * This prevents a pre-set value from stopping tracing prematurely. Stop
-+	 * tracing is set later after starting all instances if needed.
-+	 */
-+	retval = osn_set_stop(tool, true);
-+	if (retval)
-+		goto out_err;
-+
- 	return 0;
- 
- out_err:
-@@ -421,18 +431,18 @@ int hist_main_loop(struct osnoise_tool *tool)
- 	return retval;
- }
- 
--int osn_set_stop(struct osnoise_tool *tool)
-+int osn_set_stop(struct osnoise_tool *tool, bool unset)
- {
- 	struct common_params *params = tool->params;
- 	int retval;
- 
--	retval = osnoise_set_stop_us(tool->context, params->stop_us);
-+	retval = osnoise_set_stop_us(tool->context, unset ? 0 : params->stop_us);
- 	if (retval) {
- 		err_msg("Failed to set stop us\n");
- 		return retval;
- 	}
- 
--	retval = osnoise_set_stop_total_us(tool->context, params->stop_total_us);
-+	retval = osnoise_set_stop_total_us(tool->context, unset ? 0 : params->stop_total_us);
- 	if (retval) {
- 		err_msg("Failed to set stop total us\n");
- 		return retval;
-diff --git a/tools/tracing/rtla/src/common.h b/tools/tracing/rtla/src/common.h
-index ec2f6f86ec3a0..294f3bb0cfa04 100644
---- a/tools/tracing/rtla/src/common.h
-+++ b/tools/tracing/rtla/src/common.h
-@@ -192,7 +192,7 @@ bool osnoise_trace_is_off(struct osnoise_tool *tool, struct osnoise_tool *record
- int common_apply_config(struct osnoise_tool *tool, struct common_params *params);
- int top_main_loop(struct osnoise_tool *tool);
- int hist_main_loop(struct osnoise_tool *tool);
--int osn_set_stop(struct osnoise_tool *tool);
-+int osn_set_stop(struct osnoise_tool *tool, bool unset);
- 
- void common_usage(const char *tool, const char *mode,
- 		  const char *desc, const char * const *start_msgs, const char * const *opt_msgs);
-diff --git a/tools/tracing/rtla/src/osnoise.c b/tools/tracing/rtla/src/osnoise.c
-index 19b22a65fe72c..de149f9c8a1e2 100644
---- a/tools/tracing/rtla/src/osnoise.c
-+++ b/tools/tracing/rtla/src/osnoise.c
-@@ -1016,7 +1016,7 @@ int osnoise_enable(struct osnoise_tool *tool)
- 		}
- 	}
- 
--	retval = osn_set_stop(tool);
-+	retval = osn_set_stop(tool, false);
- 	if (retval)
- 		return retval;
- 
-diff --git a/tools/tracing/rtla/src/timerlat.c b/tools/tracing/rtla/src/timerlat.c
-index 169aa9a6569d6..4961538ebb46e 100644
---- a/tools/tracing/rtla/src/timerlat.c
-+++ b/tools/tracing/rtla/src/timerlat.c
-@@ -199,7 +199,7 @@ int timerlat_enable(struct osnoise_tool *tool)
- 	 * on threshold
- 	 */
- 	if (params->mode != TRACING_MODE_BPF) {
--		retval = osn_set_stop(tool);
-+		retval = osn_set_stop(tool, false);
- 		if (retval)
- 			return retval;
- 	}
--- 
-2.56.1
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47847360087
+--===============3926558726156543322==--
