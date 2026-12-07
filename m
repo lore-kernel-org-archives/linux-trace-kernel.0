@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654218;
-	b=SQ+AsMNkqg9t4/dkoBoIGy+aqLZNj1Gw4rhtqFlqYef/PRw7SNA3hyC3zQ3RTRGeA5Q/
-	 /By6j+c8tqY3pJCz/TU/1JPc1e+0DwBfIFTazKnxlsY9RqvjSsNNwCAw8R3GItzhhGoi1
-	 7d2evMOy1L7fvY61+piXUj9HvVLtkbUNz10Xcw3QMSM7Rq7WPggXwyTfWkqHbXgu5l4MR
-	 IB5YdJdT5dzzYiofz46XIHnWBfejrIk0ai0aEeVwVy6o+Ii5wy5vgzPCYS+VWCHJ1W91T
-	 +q761XyJsxLBxq3FmTNyYGtbDBKfSXHO0PhmMuRdPYiBgU7+KYpfY0gdUgVS8w8Nzrw==
+	t=1796654228;
+	b=iVHLrcLuL/H32AKZ001Yf8s+zcqsTcm6JatyPqGh4I+RNm0H1A2NAah+DpmeqUWqgWJy
+	 qn7Fgi4SeVl5iIfaLsix1UOsG1CyTgdneCIWnKGrnk/fitQ2d5dnjgaHYnD/pxSK6vM2n
+	 lSa8KHed8MDnSqs+STFEymnD97EEXCfq+9gPT3kQ3CGgSzegGf4vSpcnu2tHK2Y4abiSB
+	 h5ZjjmIGLYM3rnKj6MAVrbiLp0DXfos4pUEOXWOj8P3AYIMcPOFBbGHpq6b5wyagdGGar
+	 JiBMe2dZl3lr/a5EEPiCDp2c7NTYSoFBEkOrLXJqPx0nlepytOAqdc1IVpiqO7vXfXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654228;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fcL4rdkt0Cbxhuo5iABgcszSHedBwl7F2jlNJcWvlIA=;
-	b=ofxexiEwlhW9YnBuaOhY9IlRI18hfV9WjAywEEKYmLfRLM90ySJfY9FHum51SOfBk+7C
-	 ylyldUGbKukuUEByxBpETSXcK2U7CnXnbdquL4i4WAS7dlQYReqGQFs5JAKPHRKgkZr3P
-	 XET84SPAQdm5gnAqwL1cd1iaERN9XNz8pnv1gRmR2o1eu6klTizCHbI8dWNuy5iHHqbF1
-	 F+YJ8aTzK2G5ePnz9ShqEpLPvLLDlIg3EaMwuaAOzaSLDkZ9+Pvf+KVW7No33sBwIE9Ud
-	 RuEuK1G4ZfJMcEpeuPUpkUawWaTmmR4nZLkUNWVBJgM8XBBTYwgiDOR5OHemcAp4AIQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Dl86M5HiDKSYkGWh/7L7WWpg2q+ymecHCYZqBmvPcPs=;
+	b=a8iBY5zMm/pgDhwcEM/8fKIOtggkCGE9ocOFo3pd4JImWR4hYbSj/3zZ1Id06XkM2FLG
+	 uPFrqiHiAMQcUysbTggJQ6sHSUMqQwDhggxgglZxTTb8wBYgxFjtpYjmNaPrDZoILSLpW
+	 oN78yUewibgO9TfZDt4WQXnWBzzTmpWNRjouw/fDOZLHeXyhNwnhezLjwB1y4PgtCoM6T
+	 6GLigIyW3pLcMchf/AyK9fOb4+8YvoZCjCQqhKTlQ+teAqpLKWP42aZZSJ1frZCYZnpOI
+	 Yc5my0fT36xOYDP771SJ7aXPWQDAVpugqW9wcjntpaNp6u7fL6uU1PPwQTfbIAMYFow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tV+WzaDn;
-	arc=none smtp.remote-ip=91.218.175.197
-Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PTcUjVFu;
+	arc=none smtp.remote-ip=91.218.175.209
+Received: from mta0.migadu.com (out-209.mta0.migadu.com [91.218.175.209])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32338606A68A
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32338606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D147D606A322
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D147D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tV+WzaDn
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PTcUjVFu
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tU/sU0BSiXDoV/4utsrifERUntpSOJUzFmhcZO+ziKY=;
+DKIM-Signature: a=rsa-sha256; bh=L3/9Guy1q9d4Cics3hsHp288gooqeoWt0n2hg/NTWMg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796654215; v=1; x=1797259015;
- b=tV+WzaDnab17ISpNSxchD33JDVPWkspwlWLw1L8zi9Ng9SfuemPKiT+e+WlW/NEH9UfA6fcL
- 9axE3Bwj60xbbuJhVwhgbSx365P3aZ2N7w2ucko9Bn2F4kRfrrgDPl3IrF3ZzEfzDhcoIc75eCo
- 5e1o0DRBSMUooCELNXBO7IDY=
+ t=1796654225; v=1; x=1797259025;
+ b=PTcUjVFuRMkgPUwvfLxmeeX2HJuJctWTl1m9QgCuLCETuth4p/IJKgI+Bm95ZCNVDBtmxK5Z
+ hw3usZHLUGKkb7I13TS96lNi+Hf5eUnDqmiQy9ccDc3rYQ9E4huee/oXKhQWPnCj6f8D1FWlmAb
+ N6gAnAIivfPBChtZYd0K36ZI=
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a5df9f425b3a60e7;
-	Mon, 07 Dec 2026 14:36:54 +0000
-X-Mizu-Trace-ID: a5df9f425b3a60e7
+Received: by smtp.migadu.com with ESMTPS id acf5f40cbe0b7927;
+	Mon, 07 Dec 2026 14:37:04 +0000
+X-Mizu-Trace-ID: acf5f40cbe0b7927
 X-Migadu-Flow: FLOW_OUT
 From: Leon Hwang <leon.hwang@linux.dev>
 To: bpf@vger.kernel.org
@@ -70,10 +71,12 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v2 0/4] bpf: Add log support for perf link_create
-Date: Mon,  7 Dec 2026 22:36:30 +0800
-Message-ID: <20261207143634.40150-1-leon.hwang@linux.dev>
+Subject: [PATCH bpf-next v2 1/4] bpf: Log invalid flags and target fds for perf link_create
+Date: Mon,  7 Dec 2026 22:36:31 +0800
+Message-ID: <20261207143634.40150-2-leon.hwang@linux.dev>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207143634.40150-1-leon.hwang@linux.dev>
+References: <20261207143634.40150-1-leon.hwang@linux.dev>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -85,28 +88,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-I'm planning to add syscall common attrs support for BPF_LINK_CREATE cmd.
+BPF_LINK_CREATE rejects nonzero flags and invalid perf event fds
+with -EINVAL and -EBADF, respectively.
 
-This is the third series for the plan, that adds syscall common attrs
-support for BPF_LINK_CREATE of perf_event, tracepoint, and kprobe progs.
+Pass the link creation log to bpf_perf_link_attach() and report
+which argument failed the check.
 
-Changes:
-v1 -> v2:
-* Update the selftest of perf_event link_create in patch 4.
-* Drop the change in kernel/events/core.c in patch 1. (Alexei)
-* v1: https://lore.kernel.org/bpf/20261202153739.57959-1-leon.hwang@linux.dev/
+Don't pass the log to perf_event_set_bpf_prog() to avoid adding bpf_log()
+callsites in kernel/events/core.c.
 
-Leon Hwang (4):
-  bpf: Log invalid flags and target fds for perf link_create
-  bpf: Add log support for kprobe_multi link_create
-  bpf: Add log support for uprobe_multi link_create
-  selftests/bpf: Test perf event and multi-probe link creation logs
+Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+---
+ kernel/bpf/syscall.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
- include/linux/trace_events.h                  |  12 +-
- kernel/bpf/syscall.c                          |  22 ++-
- kernel/trace/bpf_trace.c                      | 143 +++++++++++++-----
- .../selftests/bpf/prog_tests/link_log.c       |  33 +++-
- 4 files changed, 157 insertions(+), 53 deletions(-)
-
---
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index b9cd3d50dee5..f06260cf26ad 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -4548,7 +4548,8 @@ static const struct bpf_link_ops bpf_perf_link_lops = {
+ 	.show_fdinfo = bpf_perf_link_show_fdinfo,
+ };
+ 
+-static int bpf_perf_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
++static int bpf_perf_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
++				struct bpf_verifier_log *log)
+ {
+ 	struct bpf_link_primer link_primer;
+ 	struct bpf_perf_link *link;
+@@ -4556,12 +4557,16 @@ static int bpf_perf_link_attach(const union bpf_attr *attr, struct bpf_prog *pro
+ 	struct file *perf_file;
+ 	int err;
+ 
+-	if (attr->link_create.flags)
++	if (attr->link_create.flags) {
++		bpf_log(log, "flags must be zero.\n");
+ 		return -EINVAL;
++	}
+ 
+ 	perf_file = perf_event_get(attr->link_create.target_fd);
+-	if (IS_ERR(perf_file))
++	if (IS_ERR(perf_file)) {
++		bpf_log(log, "Invalid target_fd.\n");
+ 		return PTR_ERR(perf_file);
++	}
+ 
+ 	link = kzalloc_obj(*link, GFP_USER);
+ 	if (!link) {
+@@ -4594,7 +4599,8 @@ static int bpf_perf_link_attach(const union bpf_attr *attr, struct bpf_prog *pro
+ 	return err;
+ }
+ #else
+-static int bpf_perf_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
++static int bpf_perf_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
++				struct bpf_verifier_log *log)
+ {
+ 	return -EOPNOTSUPP;
+ }
+@@ -6224,11 +6230,11 @@ static int link_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_a
+ #endif
+ 	case BPF_PROG_TYPE_PERF_EVENT:
+ 	case BPF_PROG_TYPE_TRACEPOINT:
+-		ret = bpf_perf_link_attach(attr, prog);
++		ret = bpf_perf_link_attach(attr, prog, log);
+ 		break;
+ 	case BPF_PROG_TYPE_KPROBE:
+ 		if (attr->link_create.attach_type == BPF_PERF_EVENT)
+-			ret = bpf_perf_link_attach(attr, prog);
++			ret = bpf_perf_link_attach(attr, prog, log);
+ 		else if (attr->link_create.attach_type == BPF_TRACE_KPROBE_MULTI ||
+ 			 attr->link_create.attach_type == BPF_TRACE_KPROBE_SESSION)
+ 			ret = bpf_kprobe_multi_link_attach(attr, prog);
+-- 
 2.55.0
+
