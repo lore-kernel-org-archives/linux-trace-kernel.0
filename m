@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682061;
-	b=advWKqyyh4BJeHYAFOi4uCm5mm4IRiZ8U4S9YSvHpGQeGu4hwqjgsH/f7XZhuMspmjER
-	 WPnTi+mQDgEl30z9vwmF8KdvwC4W84MdiFoXzAUe/zlYYAtOJ4KtGMMW3L5bo2LDDdd9X
-	 dhy6eoxQKaG91B7QrGJTiETojamw7j9LC3W+gkOel5Epjky/oQLbBQi3fwt9oPMvdNsbp
-	 V+YNB+9R/xXaSkSvldS/ZrR0X0yFOPdb9mXJinqf4art26ic5okeaqD7P0gJIEJGAJ7hB
-	 aWcElVHjN9xrZ8OpzH12oOnTEECQJQghPca4mS/3PrKCfGa8QtVvSkFOUC5f4M/aNIw==
+	t=1796682363;
+	b=MgjRYTDhRteCJkJquE1njOEs56VWXD24+4fAEJdwvxtoGdqt/rcAHTTuFLiVKi72FU6w
+	 ziY9ZwzhGmwmBvPUBadUlikq7rKsN0y0xpSz8YWL+rDuvIvy69aWoGq31hM2Mtiv+ZjjD
+	 vUGF0TJ2BZErcbVGPxVGefW9Bzg+6upjRlvNQdaBhhamAFfyXxTz9vFOJnClkeekRfJzS
+	 en5FhQmQsIVrrRo4Yy2ZfD4NTb53cyxHMe0DTxBTTNQo9Gvo5MMTWg7ycaf2LterxoXo7
+	 Sci/xnwNkMtc3TMq2tS9T/7+ex8utDo8NOumbH4Z+a01gviPjS+YZzPwIPHNBtUVYtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682363;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XQFIMOds9/F+gYfPd+8xX8R6l809Z+q9e0egNkzAITs=;
-	b=rP6FNapKCWIaS2mkvXmu+YoqSz+kHkCwh1WeWJCy/l8hx3mU5T8YrBfXSRT5Z5h30quN
-	 9CqdjCqN/vR6WEWl90umcn2OlZu9ZRptF5zrTDZOt5+QejlwIWOBFnzimfc9tTGNAYmc7
-	 lBu541G2etLY13BsjOHczqvZk8bJd2iwyaDllVX/cNzGoimrl4Frnr+J0xfmcaHDjv0Cc
-	 qGzf9PyrCf0GHnnQg9D9Pvrv4ocNNOUKEaFNDtEcu/udEispq0kfNh86uNnLP92PjgXj5
-	 jZMF1IaRApLooG5mGDeBu7a2A29jho5mqvUSce7pXJjwraVxl/VpFa43Sad+aTE6V3A==
+	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
+	b=wBNSxfQlTxcQUJ2JsgP0UTShmXYLQmYBl2G6v5JGLV3AMf0LIwXXJRilRYB90R2/heVm
+	 pah9jHVk1YV0bhLbOD/stzfSTqm59ZQhTn+vLLwZ+GVjjHMH+E/CeUJSyJa26z9RY1Ouh
+	 SUzu5K0fAN5IQzyQxhVK8b3agXVb0DmCp8YEforACgcrb4w/zgm0jtJ1+3r7uNpoJKDEz
+	 wJ3etpdpecRy0hXp0vywX/Ec3FWMMKeifVK19QhKMRomiN+mUIgG1zJ0X5SvdPyncWLDo
+	 OS3Rx143nJjpM+bRHvVpYRt2vmmY5tESH67v4h/wmp3Roo39Y1wokm9aWhEC1hlIPOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcPhxFfT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DDR53L1/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1D6606A336;
-	Mon,  7 Dec 2026 22:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915E5606A68A;
+	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcPhxFfT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62EB1F00936;
-	Mon,  7 Dec 2026 22:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDR53L1/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8EA1F00936;
+	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682060;
-	bh=XQFIMOds9/F+gYfPd+8xX8R6l809Z+q9e0egNkzAITs=;
+	s=k20260515; t=1796682363;
+	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mcPhxFfT/g9aiqQvfxQcFcS5eRYas67Xx0W9Ju1yQN6cWC3vW55ujpOXHAIbkCY7h
-	 1fcymhcvMdoK+Dyc1as05YpTJlYfUhzY0uQ25MnmEDcH/YqidIrclmqUGYuFlvxdgf
-	 skoOfG5EiqnQhW/eL8Jo3+YbXy34tfcGn/V3U/Ew/B6JEmQjmbGYeVJt4o7siBLZC8
-	 4MvJTzZCQGgK4K5RLgHFS/eu7oAQpIQya5H6A0D2UZzN59XckSCedAnmg1/fkTvgeD
-	 /unvCZFrqH98iGJ421TiMgT5nogZVivRGpXlYVLPCugXtgWt0yFkrIJaQISlVat85i
-	 rdST5BkIkziQg==
-Message-ID: <sashiko-outbox-255269@kernel.org>
+	b=DDR53L1/rCpaIN4jMw+w3n/F2inXrRXSvykRiPJ9PFDlaPbb/p8xZEaX9Qsc//Rr3
+	 tnF9/pID3PjZUf9RAwno3XeSVq7DWx0FOd+NPQKTLMVYzfSW3Txmj1CDEBKYj19IeK
+	 MwGfa459J4/DEylVHjJNvGJ6qQIYnyLmaRYNRBXkZcqLY1lbLrrmQTs8y6GkSerX/2
+	 60s6z1rGxDN/h+cTWV6oKCf8IxNiFt4cXOT8LfPLP6K1qFgy9dgjgTXnBIxc5GFvTJ
+	 jwdVEkhE/hjWoPPbJUG66DOvhAliTOl+leIs0JhBQ/yjhBUqueaei6aSZ96me58A90
+	 cP8xQY/fSB86w==
+Message-ID: <sashiko-outbox-255287@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 7/8] selftests/perf_events: Add Minimal DWARF CFI
- deferred user unwind test
+Subject: Re: [PATCH v2 2/4] module: Move strong_try_module_get() to module.h
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207212625.1532012-8-irogers@google.com>
-References: <20261207212625.1532012-1-irogers@google.com>
- <20261207212625.1532012-8-irogers@google.com>
+To: "Chris Mason" <mason@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
+Cc: bpf@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207201254.15208-3-mason@kernel.org>
+References: <20261207201254.15208-1-mason@kernel.org>
+ <20261207201254.15208-3-mason@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:21:00 +0000
+Date: Mon, 07 Dec 2026 22:26:02 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,154 +60,70 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] selftests/perf_events: caller_return_ip() keeps Thumb bit 0
-  on __arm__
-- [Medium] selftests/perf_events: unconditional skip masks missing
-  deferred callchains
-- [Medium] selftests/perf_events: undefined __always_inline on
-  caller_return_ip()
-- [Medium] selftests/perf_events: 64-bit __atomic_load_n() breaks 32-bit
-  linking
-- [Low] selftests/perf_events: report setup errors via
-  ksft_test_result_error()
-- [Low] selftests/perf_events: errno clobbered before check on main()
-  error paths
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] module: strong_try_module_get() lacks !CONFIG_MODULES no-op stub
 --
 
-commit c28fdaffbb579dcab695b1f40c41c7558e98e83d
-Author: Ian Rogers <irogers@google.com>
+commit f38c2ccaa3382de995248e647382d3f97723fbc6
+Author: Chris Mason <mason@kernel.org>
 
-selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
+module: Move strong_try_module_get() to module.h
 
-This commit adds the unwind_user_cfi kselftest under
-tools/testing/selftests/perf_events/ to exercise deferred user-space
-callchain unwinding across SP-based, VLA, stack-realigned, shrink-wrapped,
-and anonymous JIT frame-pointer frames.
+This commit moves strong_try_module_get() from kernel/module/main.c into
+include/linux/module.h as a __always_inline helper so tracing code can
+call it.
 
-> diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tool=
-s/testing/selftests/perf_events/unwind_user_cfi.c
-> new file mode 100644
-> index 0000000000000..fdf6ece237b0f
-> --- /dev/null
-> +++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-
-[ ... ]
-
-> +static __always_inline uintptr_t caller_return_ip(void)
-
-[Severity: Medium]
-Can this fail to build on musl toolchains because __always_inline is not
-defined?
-
-Unlike noinline, __noclone, and __aligned, __always_inline is not defined
-locally, and neither kselftest.h nor tools/include/uapi/linux/types.h
-defines it.
-
-Even with exported kernel headers, include/uapi/linux/stddef.h only defines
-__always_inline as plain inline, leaving __attribute__((always_inline))
-unenforced so caller_return_ip() could capture the wrong return address.
-Defining it locally as inline __attribute__((always_inline)) fixes both.
-
+> diff --git a/include/linux/module.h b/include/linux/module.h
+> index 76f4f35964773..1b386d48a7440 100644
+> --- a/include/linux/module.h
+> +++ b/include/linux/module.h
+> @@ -892,6 +892,32 @@ static inline void add_taint_module(struct module *m=
+od, unsigned flag,
+>  }
+>  #endif /* CONFIG_MODULES */
+> =20
+> +/**
+> + * strong_try_module_get() - take a reference to a module that has loaded
+> + * @mod: the module, or NULL for built-in code
+> + *
+> + * Unlike try_module_get(), this fails while @mod is still loading, beca=
+use a
+> + * failed load frees the module despite references.
+> + *
+> + * The caller must keep @mod from being freed during the call.
+> + *
+> + * Return: 0 on success, -EBUSY if @mod is in MODULE_STATE_COMING, -ENOE=
+NT
+> + *         otherwise.
+> + */
+> +static __always_inline int strong_try_module_get(struct module *mod)
 > +{
-> +	return (uintptr_t)__builtin_extract_return_addr(__builtin_return_addres=
-s(0));
+> +	if (mod && mod->state =3D=3D MODULE_STATE_COMING)
+> +		return -EBUSY;
+> +	/* try_module_get() accepts MODULE_STATE_UNFORMED */
+> +	if (mod && mod->state !=3D MODULE_STATE_LIVE)
+> +		return -ENOENT;
+> +	/* With __always_inline, the module_get trace event shows our caller */
+> +	if (try_module_get(mod))
+> +		return 0;
+> +	else
+> +		return -ENOENT;
 > +}
 
-[Severity: Medium]
-Does caller_return_ip() leave Thumb bit 0 set on 32-bit ARM Thumb-2 builds?
-
-This test enables __arm__, but on Thumb-2 link register return addresses
-have bit 0 set and __builtin_extract_return_addr() leaves it intact.  In
-contrast, arch/arm64/include/asm/unwind_user.h:unwind_user_strip_pac()
-clears bit 0 (ip & ~1UL) on every unwound compat frame.
-
-As a result, all expect_ip_* globals are odd while kernel-reported
-rec->ips[i] entries are even, causing every exact IP comparison in main()
-to fail on AArch32 compat tasks.  Masking with ~(uintptr_t)1 under #ifdef
-__arm__ aligns the expected return addresses with the unwinder.
-
-[ ... ]
-
-> +	fd =3D (int)sys_perf_event_open(&attr, /*pid=3D*/0, /*cpu=3D*/-1,
-> +				      /*group_fd=3D*/-1, /*flags=3D*/0);
-> +	if (fd < 0) {
-> +		if (jit_page !=3D MAP_FAILED)
-> +			munmap(jit_page, page_sz);
-> +		if (errno =3D=3D EACCES || errno =3D=3D EPERM || errno =3D=3D EINVAL ||
-> +		    errno =3D=3D ENOSYS) {
-> +			ksft_test_result_skip("perf_event_open(defer_callchain) unavailable: =
-%s\n",
-> +					      strerror(errno));
-> +			ksft_finished();
-> +		}
-> +		ksft_exit_fail_msg("perf_event_open failed: %s\n", strerror(errno));
-> +	}
-> +
-> +	mpage =3D mmap(/*addr=3D*/NULL, mmap_len, PROT_READ | PROT_WRITE,
-> +		     MAP_SHARED, fd, /*offset=3D*/0);
-> +	if (mpage =3D=3D MAP_FAILED) {
-> +		if (jit_page !=3D MAP_FAILED)
-> +			munmap(jit_page, page_sz);
-> +		close(fd);
-> +		ksft_exit_fail_msg("mmap failed: %s\n", strerror(errno));
-> +	}
-
 [Severity: Low]
-Can munmap() or close() clobber errno before it is checked and printed on
-these error paths?
+Should strong_try_module_get() live inside #ifdef CONFIG_MODULES with a
+return 0 stub in the #else block, alongside try_module_get()?
 
-Saving errno right after sys_perf_event_open() and mmap() fail preserves
-the original failure code for both the skip-condition checks and
-strerror().
+As written, CONFIG_MODULES=3Dn callers passing a struct module pointer load=
+ed
+from memory cannot constant-fold the call to 0.
 
-[Severity: Low]
-Should these setup failures use ksft_test_result_error() followed by
-ksft_finished() instead of ksft_exit_fail_msg()?
-
-Since ksft_set_plan(1) has already been called, ksft_exit_fail_msg() emits
-"Bail out!" with a planned-vs-run count mismatch instead of recording a
-setup error distinct from a failure of the unwinding behavior under test.
-
-[ ... ]
-
-> +	ring =3D (uint8_t *)mpage + page_sz;
-> +	head =3D __atomic_load_n(&mpage->data_head, __ATOMIC_ACQUIRE);
-
-[Severity: Medium]
-Will this 64-bit __atomic_load_n() fail to link on 32-bit targets without
-native 64-bit atomic loads?
-
-mpage->data_head is a 64-bit __u64, so on targets such as RV32 or
-arm-linux-gnueabi this lowers to __atomic_load_8 from libatomic, which
-Makefile does not link.  Because the architecture check is a runtime skip
-that keeps __arm__, __i386__, and __riscv enabled, this breaks linking.
-
-Following tools/include/linux/ring_buffer.h:ring_buffer_read_head(), a
-volatile load paired with __atomic_thread_fence(__ATOMIC_ACQUIRE) avoids
-the libatomic dependency.
-
-[ ... ]
-
-> +	if (!got_deferred) {
-> +		ksft_test_result_skip("No PERF_RECORD_CALLCHAIN_DEFERRED records\n");
-> +		ksft_finished();
-> +	}
-
-[Severity: Medium]
-Can this unconditional skip mask a regression when deferred callchain
-delivery breaks on a kernel with CONFIG_UNWIND_USER enabled?
-
-perf_event_open() accepts defer_callchain even without CONFIG_UNWIND_USER,
-but PERF_RECORD_SAMPLE callchains distinguish the two cases: supported
-kernels emit PERF_CONTEXT_USER_DEFERRED with a cookie, while unsupported
-kernels emit PERF_CONTEXT_USER.
-
-Inspecting PERF_RECORD_SAMPLE records allows skipping only when the kernel
-lacks CONFIG_UNWIND_USER, while failing if deferred delivery was promised
-but no PERF_RECORD_CALLCHAIN_DEFERRED record arrived.
+In commit "tracing: Reject event references on coming modules", switching
+trace_event_try_get_ref() from try_module_get() to strong_try_module_get()
+retains dead pointer checks, mod->state comparisons, and unreachable error
+branches in CONFIG_MODULES=3Dn builds.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
-012-1-irogers@google.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207201254.1520=
+8-1-mason@kernel.org?part=3D2
