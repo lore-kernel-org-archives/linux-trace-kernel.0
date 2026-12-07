@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683699;
-	b=UZSWKRiAe7iQFdtm2PrjaqMJUpVkIzGnL0pMdtm6n9n76jageFZkARsVUzU4fdUYO+q7
-	 aqkxyqdf8u/EjJvifRWFnpQYvg6XBo8M5vtvq0567tgFjRRatxD7/GsQzy377lRL3GjBV
-	 eatXJdFS0kizbL+ELtN3IJubKdA2M56XC8C4izY9VCOFI4VehbviFf1mi1E00iRzIUJPH
-	 aTcUUxVShYJfKEmgvv6HyuGilLW+uNmSC9DP8yTl5GlB5tMUZxNXdm/nf0mGKm7lCDQkc
-	 pidqs1v5Ntb/iY7Wvx48qW/HjI3vi7+871JjtdaBUMyeK3kg3DNRPFMs2lnhtGAE+DA==
+	t=1796684217;
+	b=Mk/gZoHgsFnvpGIXQFXVkINSnOjpQa3A0fKjWHPbyCpzkU3Lgp8rqZso/AIFkt3pntjY
+	 aAjok9qtV85fpYOQ2NSMdALPsirwZYfJesPfo+0oYCL0hfq/erUKbCmF+4BBnWDhpcBU+
+	 PY4zu2hiFUzyASlcUSk7cEhBXGsDJHA7B622jYLNmTy/8NyH++VASOVTt5LpSf+aKWRe2
+	 3o1tGxzH2cM18kZcSAb5oMu4IdahWYVx2MXZGxH66qV1vjNm9Sjm6AXYvgYgBHKAJCW+v
+	 vLmo7gMg2dHSauBm7JtjFqogsIuZpcEDB71ORXMvjfbh9p6z3sMx4RRQNfy9xJx/MTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683699;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2hOI76V1eX0cxs7VP3VV3ateIUWZOxzNrJi0GpCqWHs=;
-	b=E4sKOH0lDGPlfkf8VEs875kgeOE6UmoBMEmoenmI1RlQ7zhkltOyImz+FB9GxbuvXwhP
-	 wx/NebiWFumLHI2LKQBe5L/pfBVKFwa2i5PN26fizGsWqJzmy095iX46T9jopQe7hWu4P
-	 XAzSKoFhQulzM+uZE7Umj1ctsBr0EzAK/Y7rvkd3KQ1JEhm4zHIm7CpNMfRnoyNs3s1QS
-	 FiKggyG1Kl0cJlVZSjuFhU4M2PBMxZTZkjYdqMWWCtiCUxBw9UtQaBTDY/hUlzIMvRI9/
-	 5Cv0TNl1v6sXL92b/hizV8rEwfzDnRjPNPiVDg6lOYV8OW45+mc7OlrnIRkXgLxGJWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684217;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=H9DnxuIb2FD7oEk5ToV3Bt1nsCILvKLu9WtTShx5BLs=;
+	b=J96t+QUVCHg/AByKQHphT/Vst2AF2KHac1frGLOnYJgR+nW7UDcwAZadewz2X37KYMOi
+	 rAyJXCxzLsOeNzdsIBD+lokksI6cOX+Bty/svgpMs7yScNf+A1Ss8Jb3GI7DSvuZy1PSa
+	 uJzaQ2va7gfVJjCtXlvmbNwCPrq707BnaoEhKHcAtt0wvRSZZEpHpwji8Rz9EC5VE7V9p
+	 AcQXM6FbcoM0fsU92xsD6hZomFD0MDq3j8uMyguatyKjB/OniUiyf/UiJDQ0em8jU+5hd
+	 ojutRxd04FI9eNEVieOCK3Y4v5WY1RNAlu0w/uACEUNYcY2C9qGoDn7hDAe0mnPvZDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dh0IK0k0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMXqIHHE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA724606A336
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89FF606A335
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:56:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dh0IK0k0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 758031F00936;
-	Mon,  7 Dec 2026 22:48:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMXqIHHE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A56E1F00A10
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:56:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683698;
-	bh=2hOI76V1eX0cxs7VP3VV3ateIUWZOxzNrJi0GpCqWHs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dh0IK0k0ulhIaIjRDjk9ZO+CjqtfrASRK1VukX5LF+c7MxYQAEXwOUeTEPtfbBE1f
-	 wdmPRvYArwbBmcQJIZ3O6B84unfVJ9hlhZ+y4YN6XgMh/0G7vCCe1MKcgYbZ8WPNR6
-	 g6e4YiH5IQnjjhz6CRwxM9pvU42fBYLTKQt48e5kdLA7iEHvzWhuCEevgGhGFKsPjQ
-	 Wosq7ObpxOxP29pEVapproCy+XUtQKk9NQCPBP4KdG6a5ZpMexnoRSJrKeETHVeoCO
-	 L5OL126cu4eEL0mAuBUlAnTobi6DfJiOn0iZnCdv+YBq4h57TjCZlSgp7XqucLW+6Z
-	 Kf5EQN4iEfmhQ==
-Message-ID: <sashiko-outbox-255330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 24/40] tracing/timekeeping: Add a tracepoint for
- auxiliary clock conversion updates
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261207-auxclock-nanosleep-v1-24-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
- <20261207-auxclock-nanosleep-v1-24-0cd360894879@linutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:48:18 +0000
+	s=k20260515; t=1796684217;
+	bh=H9DnxuIb2FD7oEk5ToV3Bt1nsCILvKLu9WtTShx5BLs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LMXqIHHEQXOE6JIicfRb001iR4pQpSrKF9yGj6ZbWSJcE5NaB7zBDiK2/5wKTBJxc
+	 D+jMqv3Z4XoMXtX4GxhT+zTkWRYyIHNfKIivYT9Vsy/ZAoCX6X1vEA9eMiks+fBAyw
+	 m8aGXvAkgV+5+FmxFq8n2C4e+QkeM3RUxRMjJDFXqs1y+gtU04QGguEVp2/iA3LJ6O
+	 LcOD6hPtLaYEk7BofUuGKfK7df+NteNBb+UhJOT9PUjBBGpv9G+FVjqApzeLIgMzmG
+	 3A2M7LYcHwXr58tGwhJj4qoORTXDc9rkZxVTiqpfp/8D4WOJUvO7mvGMywQl7IlqFH
+	 FsNcXH+i31JDw==
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-92110499585so36098816d6.0
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:56:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEJinUrK1uBXdK180x/N6WpLk6tXW/4Qpgv9GwP2s86q9Q2sZlht7e5f2hjam2wrO0qKw4Z6mVyymfb3qEVcYwEg5o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyqqNfPOwt3GzprFkluKh+KTNy74U3rvd33F0hBLQg7Wt4DT5U
+	Wo/gWmn4PmO2celM2B11YMcW99SV/+i6qhoOoVqGCRdk9FF6lce3e6oqXDWTH9GikLMnFH+v7YC
+	Hy3PGqM/FNQvAynWumFCpvi4wkqqCMjQ=
+X-Received: by 2002:ad4:5aac:0:b0:921:d697:9f51 with SMTP id
+ 6a1803df08f44-921e267fd2bmr167203346d6.48.1796684216672; Mon, 07 Dec 2026
+ 14:56:56 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,181 +58,90 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+ <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
+ <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+ <undine-1796351292985256604-4bff1b4983af2813@undined.local>
+ <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
+ <undine-1796398914565982910-3410a3bada702b0f@undined.local>
+ <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com> <20261207150759.0c42485d@gandalf.local.home>
+In-Reply-To: <20261207150759.0c42485d@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Mon, 7 Dec 2026 14:56:45 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
+X-Gm-Features: Aa3M54oUNi3y-EbRvpXI653lfcq5z1PL9fs4LNShBwGBy6AUA93cHi4GfiEMbhc
+Message-ID: <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] tracing/timekeeping: opaque __field_struct in conversion
-  update tracepoint
-- [Medium] timekeeping: late mult_was_set_seq increment drops aux clock
-  conv updates
-- [Medium] timekeeping: clock_was_set_seq updated outside tk_core.seq
-  for aux clocks
-- [Low] tracing/timekeeping: unguarded auxclock tracepoint when
-  POSIX_AUX_CLOCKS=3Dn
---
+Hi Steven,
 
-commit 89c0c43ccf9d688cb5e36d25e26cc136b2e78af3
-Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
-ronix.de>
+On Mon, Dec 7, 2026 at 12:08=E2=80=AFPM Steven Rostedt <rostedt@goodmis.org=
+> wrote:
+[...]
+> Note, all of kernel/trace has notrace by default, unless you enable the n=
+ew
+> config CONFIG_FUNCTION_SELF_TRACING, which does selective enabling of fil=
+es
+> in the directory and makes sure all functions that should not be traced a=
+re
+> marked with notrace.
+>
+> There are likely a few places in ftrace.h that needs no trace that
+> currently has inline (like function_graph_enter()).
+>
+> > > Yes, I think that approach should work. In any case, I believe it wou=
+ld
+> > > be better to introduce a post-build tool that performs static analysi=
+s.
+> > > Steve, what do you think?
+> >
+> > Thanks Masami!
+> >
+> > To ensure we are on the same page, the next step would be:
+> >
+> > 1. Thoroughly review all instances of "inline" in the tracing subsystem=
+.
+> >    Add necessary "notrace" to functions that should not be traced.
+>
+> You shouldn't need to look at the kernel/trace directory, as that's
+> something that shouldn't be bothered with it.
 
-tracing/timekeeping: Add a tracepoint for auxiliary clock conversion updates
+To confirm, we mostly need to look at ftrace.h and trace functions in
+arch/*. Is this correct?
 
-This commit adds the timekeeping_auxclock_conversion_update tracepoint
-and emits it from tk_aux_update_core_mono_conv() whenever auxiliary clock
-conversion parameters are updated.
+> > 2. Move notrace from "inline" to "__always_inline". This is just like t=
+he
+> >    set does now.
+>
+> Well, notrace shouldn't need to be part of __always_inline as an inlined
+> function is never traced ;-)
 
-> diff --git a/include/trace/events/timekeeping.h b/include/trace/events/ti=
-mekeeping.h
-> index e6fd73ff6741b..6e82043b27117 100644
-> --- a/include/trace/events/timekeeping.h
-> +++ b/include/trace/events/timekeeping.h
+It appears to me that __always_inline doesn't guarantee there is no
+out-of-line version of the function. There are multiple reasons for this:
+1. An __always_inline function can be called via a function pointer, for
+   example, tcp6_gro_receive.
+2. An __always_inline function defined in .c file can be called from anothe=
+r
+   file, for example, current_obj_cgroup.
 
-[ ... ]
+Therefore, I think we still need notrace in __always_inline. 22/22 of v2 he=
+re
+actually includes this change. WDYT?
 
-> @@ -28,6 +29,29 @@ TRACE_EVENT(timekeeping_auxclock_deviation,
->  		  decode_clockid(__entry->clock), __entry->deviation)
->  );
-> =20
-> +TRACE_EVENT(timekeeping_auxclock_conversion_update,
-
-[Severity: Low]
-Should this tracepoint be guarded with #ifdef CONFIG_POSIX_AUX_CLOCKS?
-
-kernel/time/timekeeping.c unconditionally instantiates the tracepoints
-from this header, while tk_aux_update_core_mono_conv() is only compiled
-when CONFIG_POSIX_AUX_CLOCKS=3Dy.  On default CONFIG_POSIX_AUX_CLOCKS=3Dn
-builds with CONFIG_TRACEPOINTS=3Dy, this triggers an unused-tracepoint
-warning under make UT=3D1, consumes up to ~5 KB of kernel memory, and
-exposes an unreachable event in tracefs.
-
-> +
-> +	TP_PROTO(clockid_t clock, bool clock_valid, const struct tk_aux_mono_co=
-nv *conv),
-> +
-> +	TP_ARGS(clock, clock_valid, conv),
-> +
-> +	TP_STRUCT__entry(
-> +		__field(	clockid_t,			clock		)
-> +		__field(	bool,				clock_valid	)
-> +		__field_struct(	struct tk_aux_mono_conv,	conv		)
-> +	),
-> +
-> +	TP_fast_assign(
-> +		__entry->clock		=3D clock;
-> +		__entry->clock_valid	=3D clock_valid;
-> +		__entry->conv		=3D *conv;
-> +	),
-> +
-> +	TP_printk("clock=3D%s valid=3D%d mono_base=3D%lld aux_base=3D%lld mono_=
-mult=3D%u aux_mult=3D%u",
-> +		  decode_clockid(__entry->clock), __entry->clock_valid, __entry->conv.=
-mono_base,
-> +		  __entry->conv.aux_base, __entry->conv.mono_mult, __entry->conv.aux_m=
-ult)
-> +);
-
-[Severity: Medium]
-Can userspace parsers and in-kernel filters handle __field_struct() for
-struct tk_aux_mono_conv here?
-
-__field_struct() exports conv as a single opaque 32-byte field in the
-tracefs format file without member names or offsets, so libtraceevent,
-trace-cmd, and perf cannot resolve REC->conv.mono_base and friends from
-print fmt.  In-kernel filters and histograms also cannot match on the
-conversion fields, and options/fields prints <INVALID-SIZE> for a
-32-byte field.
-
-Copying *conv also writes mono_to_aux_conv_mult and aux_to_mono_conv_mult
-(8 unused bytes) into every ring-buffer record and ties the trace format
-to an internal kernel struct layout.  Using individual scalar __field()
-entries for the printed values would avoid both problems.
-
-[ ... ]
-
-> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-> index 2bccb7739cb4b..035e211008ff7 100644
-> --- a/kernel/time/timekeeping.c
-> +++ b/kernel/time/timekeeping.c
-> @@ -349,6 +349,9 @@ static void tk_aux_update_core_mono_conv(struct timek=
-eeper *aux_tk, bool clock_w
->  	if (clock_valid)
->  		*mono_conv =3D updated_mono_conv;
->  	write_seqcount_end(&tk_core.seq);
-> +
-> +	trace_timekeeping_auxclock_conversion_update(tkid_to_clockid(aux_tk->id=
-), clock_valid,
-> +						     mono_conv);
->  }
-
-[Severity: Medium]
-Does the late increment of tks->mult_was_set_seq in __do_adjtimex()
-(introduced in commit "timekeeping: Update the auxiliary to monotonic
-clock conversion parameters on frequency change") cause auxiliary clock
-frequency adjustments to miss updating tk_offsets.conv_aux[] and emitting
-this tracepoint?
-
-kernel/time/timekeeping.c:__do_adjtimex() {
-	...
-	if (adv_freq) {
-		if (!aux_clock)
-			tick_nohz_claim_do_timer();
-		result->clock_set |=3D __timekeeping_advance(tkd, TK_ADV_FREQ);
-		if (IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS))
-			tks->mult_was_set_seq++;
-	}
-
-__timekeeping_advance() calls timekeeping_update_from_shadow() ->
-tk_aux_update_core_mono_conv() and copies shadow_timekeeper into
-timekeeper before mult_was_set_seq is incremented.  As a result,
-aux_tk->mult_was_set_seq still equals core_tk->mult_was_set_seq during
-TK_ADV_FREQ, leaving conversion parameters stale until the next tick or
-deviation threshold.
-
-Leaving shadow_timekeeper.mult_was_set_seq ahead of timekeeper also lets
-an intervening timekeeping_restore_shadow() (e.g. a rejected
-ADJ_SETOFFSET) discard the increment, or a core frequency adjustment
-before the next tick advance core_tk->mult_was_set_seq to the same value
-and cancel both updates.  In tk_aux_update_core_mono_conv(), syncing
-aux_tk->mult_was_set_seq =3D core_tk->mult_was_set_seq only in the third
-else-if branch similarly leaves it unsynced when clock_was_set or the
-max-delta check triggers an update.
-
-Incrementing tks->mult_was_set_seq before __timekeeping_advance() and
-syncing aux_tk->mult_was_set_seq whenever do_update is true would avoid
-these missed updates.
-
-[Severity: Medium]
-Can updating tk_offsets.clock_was_set_seq outside tk_core.seq in
-timekeeping_update_from_shadow() (introduced in commit "timekeeping: Move
-the clock_was_set sequence into tk_clock_offsets") race with readers of
-tk_offsets?
-
-For auxiliary timekeepers, timekeeping_update_from_shadow() holds
-aux_tkd->seq, not tk_core.seq.  After tk_aux_update_core_mono_conv()
-closes tk_core.seq, timekeeping_update_from_shadow() increments
-tk_offsets.clock_was_set_seq when TK_CLOCK_WAS_SET is set:
-
-CPU0 (aux clock update)             CPU1 (reader)
-timekeeping_update_from_shadow()
-  write_seqcount_begin(&aux_tkd->seq)
-  tk_aux_update_core_mono_conv()
-    write_seqcount_begin(&tk_core.seq)
-    ...
-    write_seqcount_end(&tk_core.seq)
-                                    ktime_get_update_offsets_now()
-                                      read_seqcount_begin(&tk_core.seq)
-  tk_offsets.clock_was_set_seq++      if (clock_seq !=3D tk_offsets.clock_s=
-eq)
-                                        *tko =3D tk_offsets;  <-- data race
-                                      read_seqcount_retry(&tk_core.seq, seq)
-
-Because tk_offsets.clock_was_set_seq shares a union with the 64-bit
-tk_offsets.clock_seq, a concurrent reader on 32-bit architectures can
-observe a torn clock_seq or inconsistent tk_offsets copy without
-retrying.  ktime_get_snapshot_id() and get_device_system_crosststamp()
-similarly read tk_offsets.clock_was_set_seq under their own tkd->seq and
-race with cross-timekeeper updates.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
-anosleep-v1-0-0cd360894879@linutronix.de?part=3D24
+Thanks,
+Song
