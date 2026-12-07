@@ -1,77 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672721;
-	b=frPcR0aX0dBDf5pjc6xbdUTQ+RwI2RtP4cpJ77n4L/IZz9PQnKAxpfm2DcYIGcsQoj5w
-	 cUsR4hunNZ7t9lun3Z+iSH9ZctIKjN1KItc+DmBqCY7TFzQKT1j4qJUreU+xUBABt2kpm
-	 dBiXEAhYWwbjE8bzGArqPDyXepQCbiRh+2NagAKPfOgG/1l2PLRDHaWqCYBCE0VF44ck3
-	 UuqRCHV4f8AClYfeX1zn+4F3ZFAll7S1TVS4QzX3dpRDSdYzD+P5zjVQ/dmszpIHzntye
-	 C6Ckh/vIEsiY8rWhqbH45L5JnikRBXzA5gaLenw8Utlsl9Tyjc7sUJso59mPjGvhiAQ==
+	t=1796673045;
+	b=jo6YIoy9jVnZ8HCcgIxAKGvMidsaIIpt1x59ZysvUi6nj5EFB1GMCuG5MIusEIBAZNQB
+	 fsb3ApskPkTmziJ7KYhxs/DwPTLVvWx8F2zwSh8mk1WSUNW4jlIOcsunTXwnF3H2vU5YF
+	 LKB6O1f9Oi23F80Sd1ILa/JsvkJDbzwXCb2Y4u8Imh9i5DHPwjI8qHqQg6a2IR8Ic+Xav
+	 +LW2MJcsR3TrFH/pNDSisdJKO4zjbnQjv6/oILCvjPXmdUr5O6ulQaZdSkpOmEDDtYnGI
+	 wdMDsMdGlpv7+AutxaHxmXFEhHYMn1956tVeXG6cmQq8OAUki6ZbZroUw9XYhC4PntQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672721;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=ZqViTPsiTU4L8b54KYdz1v5S8BldeFAnA0/tJ65Ld+o=;
-	b=bmYb6/jBkiBvU3tSF22ZsM+CcyfFLj1B/6PblSOvg2Hd5a6Ez36Qggezwgwpgt5jEuxI
-	 waRpZEtkju+bnTlpf/bbQTGxcgQjofbRdeBokt737+pobvyii2X07DLCZmaN5F+suB793
-	 WZUd+zoc/s0C26Ozgz0Nl5F012qPJD6ULYZfG1bUCK4CWP9LOw4oeIHSENWLojEH5sxFC
-	 rwKSStto47l+GBkg56h5iKsXIBessyVGqBHiDCPx/eNVP5Ybr7gawYl7O3cyj930Vbe+a
-	 jZwB7SpboT54qglB7qry+DRsaiv6XcarUJdQa50fTlvgkbrXG9oQYIolVbFFFn4M3xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
+	b=iCkznBqo/xCL/jwgB0sugJ98kn8o8BHHXP0LsVDUdt4CXrCY7fbl32Wx3wPhddLwYVi0
+	 XmoY8APKLJGgz0H7U7DbwKxkiD2dcnbsokFRXzp655p4NExFsq5fKxFVaXY6dwi581bvl
+	 DTtVzq2FnBfrSvui8V4arUlKTH33IdXR5QEOs2x0A03UHJ+jKfHbUnVcUj28AtR8d8KCM
+	 UygBJql1g8ju8IKy7sCex3V+GAUp9GllnCiExQwwruYlhzVVrDXZttlS9sDU2sTi/kGAK
+	 fGqUMql8tmx75JiNdiHBde1Q9ABYBODShfA++1mfcSSE5PZd8NqyWSUrRcnPdIyR8Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=iQ8lhOxe;
-	arc=none smtp.remote-ip=212.77.101.10
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6Z+QMTn;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34170606A32D
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34170606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04DC606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:50:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04DC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=iQ8lhOxe
-Received: (wp-smtpd smtp.wp.pl 5045 invoked from network); 7 Dec 2026 20:45:17 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796672717; bh=ZqViTPsiTU4L8b54KYdz1v5S8BldeFAnA0/tJ65Ld+o=;
-          h=From:To:Cc:Subject;
-          b=iQ8lhOxe8nYr4VPl+HaSeJqTrLruP/w1awI2ckOGLBhTesbOomQ1r6hBcQzlJNxAQ
-           0orxvNLNZmCCK96tcSOEOAs5oAa6syFuH6GDIQ5i2VElDnsu55L5TvmJ0DLDKu8ywB
-           W88Ji19eWHtIAaSnmgNEOH+U/MAEXMKaJvfiAeGoKI//KCCZ1e9aWYOeWwpJv6Y0XE
-           19HPGZQhRtXl58fOV7Uhq/eBLgMFQJBeXXXUw6cj8n2SerRdGMVBxRzzG+34lR+M1g
-           1YPiizJtkKEWqH7l4hJknDhQpP/j0AlPshB5LXi9jpKs+NGX7gPu2jBu9652FzOCMd
-           EcTdyHMR7zAaQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <rostedt@goodmis.org>; 7 Dec 2026 20:45:17 +0100
-Date: Mon, 7 Dec 2026 20:45:16 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axcMzCDtSkvU_6Oo@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
- <axbZLf14HnDcko0K@wp.pl>
- <20261207181941.3384cac2@pumpkin>
- <20261207133246.566a3ae9@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6Z+QMTn
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-930c0f9c1b1so413180385a.1
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:50:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796673044; x=1797277844; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
+        b=I6Z+QMTnFpN0qrj497qBDa5qfRJS8cP5Wpa4Ghx+sbrXWv5cDDfPZBmARYzzpi12ON
+         D1pusOZConLXQVNc76pfNrbs6gO0/p9zNJDNwWuPt4Sj9d89rS5vpYtTr/E2Z2hzgEL9
+         VERUVeLqM6HHmsoHq4Tp5RRthhQDjsAMwgCJuNAPto5MV8fjkiowOx8OlfJGDgWquQYF
+         /Zfrx9bE8YhWdS4RJM0oiruf/B+lO222slLSX5pKiF2teVQITG0WJUmVm/uhfr8eG6EQ
+         fWiiEJsNFiEoKKOSekq92ONTQt2kMRJAxjz5+LGndSGfPMYkruAG3CeRay1O/GFOWTwB
+         DEcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796673044; x=1797277844;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
+        b=Q6ELVVG8vyGiWKyBST45xUyFZ52Dy79Rl8xgZnKCH1V7Z6dAD7Kt+WJPKRP3fhHT0g
+         R9E/xu9h/0go50kBEPZTi4HtbsRKH4mZbQo93+bHdog2m8MpXRaoelXAwtbH91yuFTvH
+         W++FsM52ZJFcto/7zboVgLezU42TV4mAnaBNbvnUN6CRG3VulXJOQrbaU3Hmr72tbjmh
+         Dz3rsUMJ3XcKHFCvsqPXPZA0M0Q4OjtSW2GCN+Tid0VuGtk6E4gLG4Ys/Iixjeg6UnzE
+         JkPiC/OjJnMGHwnbOnC8x4IPwQuw/100yiNlhkW2YL7g6S8pTCHNB/sdyxin6scHQEJ+
+         eL9A==
+X-Forwarded-Encrypted: i=1; AL+hErHF7lKKMp43qnaEXEb2pTqcKc7TXj89OSJzVxAQuAHnp5ZF06VHWTBvezayprnCoXwHmWatBcAxaYqGclY8sIb9A70=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8305NDkdNx1o3VLTZyR1DfQNlVWkGpRjV0Tg5KzoeGsy2raMl2
+	KYhVpBP0g8UKOR+MKajRgWN96LsOzayeIL/a5gMzbaxbHW1Q56A8uRgk
+X-Gm-Gg: AZFdTZeOyPRSzSBVOnURRb7WHjZHSaR6eCX0vIbnlBYqfilYGRCHOuma0FHMV8VoNtF
+	HwlJl9ZkqiXrrLIdKEpFjUJSnjoEa0UTRKtj+RQxhB9logSvY4Tsq/d6CxJ9ryGM3m6Gopq9ViP
+	0W0A+DQepN1Pty++V6TpKl9ui+XO+yoaIyXZ7vloJXtNnaiD+rBTAHdiV/hR5f16xTOCCEaSJdF
+	vw3w5qAzJH4LNKVaafMCtRLMEPWxs/plG+sMJvyB0W9V51Uy2ySXJFjSs9uBNRrW3qBqzuzOluq
+	LFwRO7sibFCR3RBeYvWG6J5F7/AVyoWt342EeALImV+3JnsPHq5AAoZWfCXSLZ4BaNArytcex/Z
+	TnPNFbm6/D3cf6D7jgBUDjDqrp0DbZLb4AdJf4r5B8bvkkDMw426EQ1cCduonGmq2AcaffGS72y
+	VJKAm5oscSwZch1QSu2g8sROTEvb6q/ufC0pi/3Arez/2I1gkdGqOzBT0NizGvlV6q9NmOCCFs7
+	+HZELMFgsO/0l4p/pdP77kjS8sCoSPChlRQ25JUkU6BUUvOPjYPHZKD37G3QPthjcYrSOOpiRNz
+	kujdqlXJB1rMJKTe8ekIGbOfD+d/+FVpY+HPEyDkdRQvLyg+uiPLsRPRMuODfpKBoUrrZ+UUHlu
+	e2SSZuAIoMm/Q1EnMED5+HBiMGA3GN45u1Cc3sg==
+X-Received: by 2002:a05:620a:a209:b0:94a:a844:6481 with SMTP id af79cd13be357-94aa8446542mr493712785a.26.1796673043545;
+        Mon, 07 Dec 2026 11:50:43 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f51b655sm1001366585a.40.2026.12.07.11.50.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 11:50:43 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	x86@kernel.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v2 0/3] rethook: link the node before replacing the return address
+Date: Mon,  7 Dec 2026 11:50:35 -0800
+Message-Id: <20261207195038.15302-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -81,109 +112,71 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207133246.566a3ae9@gandalf.local.home>
-X-WP-MailID: 3923df2bb97661067d2ae300a5d56c80
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [weMU]                               
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 01:32:46PM -0500, Steven Rostedt wrote:
-> On Mon, 7 Dec 2026 18:19:41 +0000
-> David Laight <david.laight.linux@gmail.com> wrote:
-> 
-> > > The one reason I can see is that those function will be traceable if not
-> > > overridden by strong symbol. But is is this really worth the additional 
-> > > complexity and module load overhead just for 18 kvm symbols and maybe 10 
-> > > more from other modules ?  
-> > 
-> > With so few weak symbols to worry about, why worry about the optimisation
-> > at all?
-> 
-> I believe the issue is that to find these few weak functions it must
-> analyze all functions within a module. For modules with 100,000 functions
-> or more, it takes a noticeable time (seconds even). So it's not an
-> optimization on the weak functions themselves, it's an optimization on the
-> process.
-> 
-> > IIUC all the ftrace requests are first looked up in the symbol table,
-> > that lookup won't return a weak symbol so the corresponding ftrace
-> > entry is never referenced - or have I missed something 'blindingly obvious'?
-> > 
-> > I've also been thinking about the table for the kernel itself.
-> > 
-> > AFAICT scripts/recordmcount.pl locates all the relocations to [_]mcount,
-> 
-> Note, most archs use recordmcount.c directly now which does all the updates
-> to the .o file in place. I'm not even sure what still uses the perl script.
-> Probably some of the more archaic ones.
-> 
-> > build a list of the addresses, and adds it back into the .o file.
-> > The kernel link merges all those sections together.
-> > For arm/arm64/riscv/s390/x86 the table is sorted at build time (by sorttable)
-> > otherwise it is sorted during kernel startup.
-> > Kernel startup also patches out all of the 'call mcount' calls.
-> 
-> The sorttable also looks for weak functions that were overwritten and zeros
-> them out in the table at build time. These are skipped over linearly at
-> start up.
-> 
-> > At run time any ftrace request first looks the symbol up in 'kallsyms' and
-> > then does a second lookup in the 'mcount' table to see if it is possible
-> > to insert the trace hook (loosely re-instating the 'call mcount').
-> > 
-> > Why not add a bit to the kallsyms table to indicate that the function has
-> > a patchable 'call mcount' and remove the _mcount_loc[] array from the loaded
-> > kernel image.
-> 
-> Note, gcc and clang can build the _mcount_loc[] array and recordmcount.c is
-> not even used for x86 and arm (and possibly other architectures).
-> 
-> > It ought to be possible to do this in scripts/kallsyms.c.
-> > Still run recordmount.pl, but make the output section not have 'ALLOC' set
-> > so that it isn't loaded (is that possible??)
-> > I suspect it also ought to be possible to make the table have relative
-> > addresses (like the ones kallsyms generates) that ought to make it easier
-> > to parse at build time, especially for relocatable kernels.
-> > 
-> > You do need more than one bit, on x86 there might be an ENDBRA and I think
-> > ppc might have 4 or 8 bytes between the label an the location to be patched.
-> > (I'm not sure what arm64 looks like, it has an offset of -8 for something.)
-> > But that is a few bits that could be added to the symbol name entry
-> > (I'd probably put them and the symbol type (currently compressed with the
-> > name) into a separate byte - cost maybe 4 bits per symbol.)
-> > On my x86 kernel mcount_loc[] (8 bytes per mcount call) is pretty nearly
-> > exactly 3 bytes for each symbol on kallsyms.
-> > 
-> > Does ftrace allocate another larger structure for every traceable symbol?
-> > Or just the ones that have been actively traced?
-> 
-> The _mcount_loc[] is converted into a descriptor table that holds the state
-> of each function (what's traced, how many tracers are attached, etc). You
-> see this output on each boot:
-> 
-> [    0.095195] ftrace: allocating 46388 entries in 184 pages
-> [    0.095198] ftrace: allocated 184 pages with 4 groups
-> 
-> Each group is sorted by address for quick look ups.
-> 
-> Now, I forgot what's the issues to doing sorttable and removing weak
-> functions to module code at build time. That would remove the need for this
-> patch set.
+rethook_hook() replaces the return address of the probed function with
+arch_rethook_trampoline before the node that holds the real address is
+on current->rethooks.  A stack unwinder that runs in between, from an
+interrupt or an NMI, finds the trampoline address but no node for it,
+and the stack trace ends at the probed function.
 
-One possible reason is the build-time overhead. It has to be done for
-any build module (or some program has to be run to filter modules
-without weak symbols).
+Version 1 linked the node first, with placeholder values in it.  Masami
+Hiramatsu asked for a cleaner order [1]: save the real return address
+in the node, link the node with ordered stores, and only then replace
+the return address.  This version does that:
 
-What I'm proposing is essentially like:
+  Patch 1 adds __llist_add_ordered() to llist.h.
+  Patch 2 moves the store of the trampoline address out of
+          arch_rethook_prepare() into a new arch_rethook_set_return(),
+          on the five architectures that have rethook.  No change in
+          behaviour.
+  Patch 3 is the fix: prepare the node, link it, set the return
+          address.
 
-#define __weak		__attribute__((__weak__)) notrace
+Testing, on v7.4-rc5 without and with the series:
 
-[But have to deal with possibility that __weak can be used on data,
-so introduce __weak_func define and use it for module weaks functions]
+x86-64 (KVM guest): return probes on 44 functions, call chains sampled
+by a cycles perf event for 60 seconds.  Chains cut short in
+rethook_hook(): 214 of 59777 without the series, 356 of 53630 with
+patches 1 and 2, 0 of 54696 with all three.  The kprobes KUnit test
+and the kprobe, dynevent and ftrace selftests give the same results
+without and with the series.  A KASAN and lockdep kernel with the
+series reports nothing under the same load.
 
-This should eliminate the need for handling of weak functions in 
-modules, both at build time and at module load time.
+riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
+(TCG).  The kprobes KUnit test passes without and with the series.
 
-Regards
-Stanislaw
+loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
+QEMU that I have.
+
+Changes in v2:
+- New approach, as suggested by Masami Hiramatsu.  The placeholder
+  values of v1 are gone, and the stores are ordered with WRITE_ONCE()
+  and barrier(), which the Sashiko review of v1 had asked for.
+- Patches 1 and 2 are new.
+
+v1: https://lore.kernel.org/r/20261127184037.71903-1-evanfengff@gmail.com
+[1] https://lore.kernel.org/r/undine-1796530688909648146-b5c7d6691b4b3d6f@undined.local
+
+Found and written with the help of an AI coding assistant.
+
+Yifan Feng (3):
+  llist: add __llist_add_ordered()
+  rethook: split arch_rethook_set_return() out of arch_rethook_prepare()
+  rethook: link the node before replacing the return address
+
+ arch/loongarch/kernel/rethook.c    |  8 ++++++--
+ arch/powerpc/kernel/rethook.c      |  8 ++++++--
+ arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+ arch/s390/kernel/rethook.c         |  8 ++++++--
+ arch/x86/kernel/rethook.c          | 10 ++++++++--
+ include/linux/llist.h              |  8 ++++++++
+ include/linux/rethook.h            |  1 +
+ kernel/trace/rethook.c             |  3 ++-
+ 8 files changed, 44 insertions(+), 11 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.3 (Apple Git-146)
+
