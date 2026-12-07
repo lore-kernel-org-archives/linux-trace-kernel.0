@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673184;
-	b=RXk2Szbszsv+ITd0uNe/o8NgqTa9wtahkPcR7PVQeaCvGRyrAGCK3U/pgoQWqip9kAE1
-	 E99kkW5sTW9Ci+b+Fc3o5yq5Vg0Z5B04xOF8k8taE3lnEnV0IeOUtFkjaJ0hh9+ricLgp
-	 K1uHJY6Lgt0kJ5YyhQeROwXlaldfhJLWr7PUwrhZXK/svVIK6nNUeWOnpsuqbmWZfH7gw
-	 2yfsIf79pOH/dT4YPRZUth9kWGvQw8tw7tehCCdVnJ+pfAfSxIILQLNDrZ7aNDtIyot6G
-	 UpRLbNYtoQjfB9x/aivDqqz7QQ6NnmoylokWc5hytYR9jLqfuIlcA0k6QCG7sOqdafg==
+	t=1796673444;
+	b=PYWSoLAEagsP/yUR7Ys7RKR8QwhKuVGhgJZZ967pte6DSz93YehrV6e3cXYQbGYr2nj8
+	 SLzZZOK+BiH8zanr651ziUMikdXQ5vWMDlFGlF0snCPDPFF9FG5lZfiwyIfCvjZWPb+m0
+	 b5ZWiRyU23W8brbbopdTUKl0RIMZQrTgTaQWIicKb+SDykaF3Mdo4ODQkQBpPCdXDLBov
+	 8ksXnPAqyteTfbmoJ2mgsur+1BACMKj/hF4W1KXsF076MnXTf9PWBi5ojpoTevNABZ/FM
+	 vkv1az/9TALBVsRUz9Y3QItriKMI/y6m6mF8RKLFlJp11iTzBPOoZpbUGXehHW+calg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673184;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=feQE0D9tFuIPHYVBp681hP3Mm5uaUD5jFNlk0WxnpD4=;
-	b=e4QM4mLeu/0lSTV9B2Qwcdcdqc8ZClqVZ0gh49r6xsUV9hrXjlF4luXOAEx/58ZCRrB6
-	 JAL2s9y8T+vRhwbHt45tEJLePJZjl0/3CWr2v3Alr+s4qY2pfpeUNqPp4SGXHUlR5Fkrd
-	 hVRpcUOmpa+Ik1kn7GZs0dvsKbdjaAjgRo9fbtoqhpK+H9GR8/HYPt87b4qDk9UlwNQzs
-	 uDpD/hJiHPomcWpWE1EgCXIy3ifCcRuIRiXfXGZvrLzphc4VjKTx5JM1cMgwASBxCISGA
-	 iHjkxV/S+1iMy+foZVhOgvz4fau+vAaycbkwxTPoOezcr/o8Iz1vJPSvQVD8Rv1tnKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673444;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
+	b=psPkHOXMuxuo1hEYK6LerAQz8rpzUM64X0TBBtqv8AQyKp2o5I33+zBPXQA4EzxGeoj5
+	 jBRLf9oV2ZYmcK+xavL4tE5ygBijNGQCoK/7qBPLOGHyTPEZU+Hntvpmg+BEn//DKE/AN
+	 bkm9cKhX3b/ZphnDR2XWmLYiMnd44KyhzgDeqIvS8I7lpUVaEFTnA0JfwdS3lOG887f6V
+	 tQ0ftcsVwbAlJgcqk0xeWq8PNnyJjT5c54xv2/Cy6PKkq5ibwq4vCcZpgaA2r5/4Q9o1+
+	 P7fM9CKBt5YjzEBV6KU1/96jIgp5XjqHtZS50zl1QrwPX23aTGfb6Ul1MP3Ks90N84Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bECbJ04v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Zp3qz8AS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BNEBMmma;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB88606A334
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743AD606A32D;
+	Mon,  7 Dec 2026 19:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743AD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bECbJ04v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03D571F00A10;
-	Mon,  7 Dec 2026 19:53:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673184;
-	bh=feQE0D9tFuIPHYVBp681hP3Mm5uaUD5jFNlk0WxnpD4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bECbJ04vDkk2Vp2j/vCY1YxLwxm5t37Q1/BNMIYLkedBuyQBHSubt3rZfrMxC6REO
-	 9RghqofEZq57dD5BaZ0XMMmS3fFciAwuO6Ces/U4VvwNU6FqKzTKKRsUWZ17pzGrki
-	 +u6z3T4H42WzpdeWMraKJ5LUw2GnPlYxL10MTP+N1rseDv7JO3Gs4zbRk3PGC5L+8l
-	 zLIqWy1tb3TGptmrwc9KKtcRvWTh7Ogk9QszGQhBeLWP+JXTBiJKalNipR9QrU2BDq
-	 BxL4+i1XgbbxjVjrn9+01TTuUgkWjlLu1HPZP7I+VDb1sVgL1RyWLc0SGVIe7vVKc7
-	 ZqOyWC+Oo2Dow==
-Message-ID: <sashiko-outbox-254942@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/40] timekeeping: Remove the sequence counter argument
- from ktime_get_update_offsets_now()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261207-auxclock-nanosleep-v1-13-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
- <20261207-auxclock-nanosleep-v1-13-0cd360894879@linutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:53:02 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Zp3qz8AS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BNEBMmma
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796673441;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
+	b=Zp3qz8ASzc6J3jnFuZTKF50C8yZI6W1iJjg6Fw1K0/S6gY0UmAER24QQf7R7GgQRMv66pB
+	QP1PWM8jaj8Xyzifwg68A973RxyErqmdi9yutz4kU5ehQ7cMFK3kgeOy79zmFGwfQ7USBH
+	NNkLJ1phbOPwmNxehFa9v8QNhsGzaHb1RYYMuh7Blwco0uCeEpaREU/wyRAstr3yDjdl17
+	S6ZOIx7BARJJZimB0Z8gkPhiH/2O+lWZ+R3dZIwSx6YTwO7ES2VcXUavipMC7gMZe2A4X/
+	aSnmuaEPXJsIiazSwGcgjgiPaQGkAj5QHR4tudprHCsFNtuaLmTuNXlwtEYTEA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796673441;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
+	b=BNEBMmmaNAW+6joVgR79tZmyMDGbsSOe8qlrQ9Y+gwlXCn9s3o5DMjAgT0AYHk3MWNgmOo
+	QFfuoCkP8kXe4HAw==
+To: Gabriele Monaco <gmonaco@redhat.com>, Alexei Starovoitov
+ <alexei.starovoitov@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven Rostedt
+ <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Wen Yang <wen.yang@linux.dev>, Tobias Schaffner
+ <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>, Peter
+ Zijlstra <peterz@infradead.org>, John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+In-Reply-To: <6c37d10c13281d6d2bee7480500ebb54d7e14389.camel@redhat.com>
+References: <20261126130004.127155-1-gmonaco@redhat.com>
+ <20261126130004.127155-6-gmonaco@redhat.com>
+ <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+ <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+ <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+ <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
+ <DN9PPGBRV63F.21DUTL1IQVKIV@gmail.com>
+ <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
+ <875wx6yyz2.fsf@yellow.woof>
+ <6c37d10c13281d6d2bee7480500ebb54d7e14389.camel@redhat.com>
+Date: Mon, 07 Dec 2026 20:57:19 +0100
+Message-ID: <87mrqguan4.fsf@yellow.woof>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,74 +84,26 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] timekeeping: unsynchronized tk_offsets.clock_was_set_seq
-  across aux clocks
---
+Gabriele Monaco <gmonaco@redhat.com> writes:
+> What other types of model not fitting this pattern do you have in mind?
 
-commit f6a2b850f8776a301b4d311f2bc81418e0e6bfd4
-Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
-ronix.de>
+Nothing concrete yet. I have been having an eye on property
+specification language for quite a while, but I haven't looked deep into it.
 
-timekeeping: Remove the sequence counter argument from ktime_get_update_off=
-sets_now()
+I just wanted to raise the point that we should keep potential future
+monitor types into consideration.
 
-This commit drops the separate sequence counter pointer argument from
-ktime_get_update_offsets_now() and reads and updates clock_was_set_seq
-directly through the passed-in struct tk_clock_offsets.
+> The error tracepoints are still fundamentally different though, so we may need
+> to have separate tracepoints per class anyway.
 
-> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-> index 4a0ed79f3e72b..8421502cde344 100644
-> --- a/kernel/time/timekeeping.c
-> +++ b/kernel/time/timekeeping.c
-[ ... ]
-> @@ -3064,10 +3063,8 @@ ktime_t ktime_get_update_offsets_now(u32 *cwsseq, =
-struct tk_clock_offsets *tko)
->  		nsecs =3D timekeeping_get_ns(&tk->tkr_mono);
->  		base =3D ktime_add_ns(base, nsecs);
-> =20
-> -		if (cwsseq_orig !=3D tk_offsets.clock_was_set_seq) {
-> -			*cwsseq =3D tk_offsets.clock_was_set_seq;
-> +		if (cwsseq_orig !=3D tk_offsets.clock_was_set_seq)
->  			*tko =3D tk_offsets;
-> -		}
+I am not a huge fan of that. Suppose we have some scheduler monitors,
+some written using DA while others using LTL. It would be unfortunate to
+separate them due to their internal implementation details.
 
-[Severity: Medium]
-Can reading tk_offsets.clock_was_set_seq under tk_core.seq race with
-auxiliary timekeeper updates?
+But I don't have anything much better than that to propose :/ I will
+yell if I come up with anything.
 
-Since commit "timekeeping: Move the clock_was_set sequence into
-tk_clock_offsets", tk_offsets is protected by tk_core.seq, but
-timekeeping_update_from_shadow() still increments
-tk_offsets.clock_was_set_seq outside if (timekeeper_is_core_tk(tk)).  With
-CONFIG_POSIX_AUX_CLOCKS enabled, auxiliary clock updates such as
-aux_clock_set() modify it while holding only aux_tkd->seq:
-
-CPU0                                CPU1
-ktime_get_update_offsets_now()      aux_clock_set()
-  read_seqcount_begin(&tk_core.seq)   timekeeping_update_from_shadow(...)
-                                        write_seqcount_begin(&aux_tkd->seq)
-  if (cwsseq_orig !=3D
-      tk_offsets.clock_was_set_seq)     tk_offsets.clock_was_set_seq++;
-    *tko =3D tk_offsets; <-- data race
-                                        write_seqcount_end(&aux_tkd->seq)
-  read_seqcount_retry(&tk_core.seq)
-
-Because tk_core.seq is not opened by the auxiliary writer, this is an
-unsynchronized data race without seqcount retry protection, and auxiliary
-clock updates also spuriously trigger hrtimer offset reloads on all CPUs.
-
-Sharing the single global counter also causes ktime_get_snapshot_id() and
-get_device_system_crosststamp() to race across different tkd->seq locks and
-falsely detect clock discontinuities when an unrelated clock changes.
-
-Keeping a per-timekeeper clock_was_set_seq for snapshots and
-cross-timestamps while updating tk_offsets.clock_was_set_seq only inside
-if (timekeeper_is_core_tk(tk)) would keep tk_offsets strictly under
-tk_core.seq.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
-anosleep-v1-0-0cd360894879@linutronix.de?part=3D13
+Nam
