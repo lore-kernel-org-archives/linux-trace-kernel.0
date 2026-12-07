@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796629897;
-	b=PfdbyqiVf73nOhjuFi4qFIUZyS+um8Qsq8dQdcTtFxzt7KNfZ+kBi3BtxHg4xbMcy1GW
-	 SQ/e1Zv4wsHSxxgBruR+Byv3OyiMONWQ4sHPwiA726FH3N0G7FaRs/rftS5CPiwPhKrso
-	 /UIYfW0aBBOzDBAhAOzhJxeUFlMadOXfZvddpihuUt0KbJvvtbbZEr+P/tdHGw17PP/oM
-	 V+mJMFt7r9+/ragTJ7/McztVYuhMSmvbh/YYw08f/2BvNyhMYn/VQu8+kLI3rALtjWJiE
-	 6ZOHNGabWSzFqPTaZsvk1sGmYKmmDW4VVvYpQ2iGRqNdeyC/q6Zv5akD/Pa7HQZn2xw==
+	b=o/AVAUD2O2s8tjmLphlQE4SpJudNBY8nN4l+IjUTZ8Uly42IOfxzQrEjW95bhHFzV28n
+	 EOjGrQdOreDsQWxVCRTv4wDLnxI3dS8icUyB256ZQUvFERDiODRF67BD5oFg3QL3xqTyJ
+	 NcY163uGKuKasvHheIq6a75NTwJokO7Xg/2bxaqpNn6hQG2nzKW8lUq1bO2d8S+y0FK+9
+	 qVTY0MwHdw8e7NVaFsH2J9o5WlabypFRgHpWMVVsYaN2p5dJiZWvLSb7t8kq3COC6s5S/
+	 c7SURcp83OhEglx/kw+eiXDa1qX4kN8LPrpR5yZSe0VgS/6QAq6CyAW3JZmdjVPC0zQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796629897;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
-	b=RV3a9+fwZ9v3yRj7Iwi22WDb5n6UTyF2RGiWba5v+T5Gif53Nl3+QgA70H0Wl0/jphWz
-	 wKa1ig6QM1S9fLSyHPK2CwZW7bI53AjfLqA5yuofGixcJhgvgpkdvasoXHzkZ6dy001KH
-	 uzs/AqEKQa8aoa5RtKzASD/M28xhybYEA7x292BKPFiR1UnXNcog0JJ3TXo34LoktM/3J
-	 T7kxm0iKOgZTWjQa/ZKgdYyL3mNQHmboMe0d1MT23JrQABZXcICWbnO1Xglp8aCQy7s2w
-	 nrK7dUscjI8CelHqYiMdLIaRy4cWop9EyqK4vK+Iuj53ee48EstS3JAv03v1UP6jjlw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jLaf9/FF3wmYNvjZ6377bXpL+zt/nBmODEltT2eXMJc=;
+	b=WD9auaLMcGmRJL6K73pd5XjvnD1QAO9cZkdu7Jr4kqwzfsbnd07JPnBRh72Jrgb3fK3K
+	 hJX81++ZeQ+g+l21X3lrfB+qHtiy5l13beznh/oQfNoua5Qr8jSmjvlNdP9N8Qt3cyiCg
+	 DkkohtwMf1pHMA4mw7QriJUna8/XDVoFzxCnEgRVB1mjr6XxIBHOtvucn52HtNHHOqNy9
+	 Xf4bewwRv0ofXg590Ribg6qgH5I8X6UGPCbK6Oy+7UStI2vJKYliPopU6wBIw1sBGLEiL
+	 r/FOHoZTQCupzw+l4SSBXSVTt7LENDbLx+d8DWMiiGa7BcvSJJNgd++kzSFJ4lpUqFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBN2SIfm;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30A606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7684606A335;
 	Mon,  7 Dec 2026 07:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBN2SIfm
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796629897;
-	b=aFj85Y4PjoGMzkyTw94ggaIkRBTAqCwTLrIZjl3u0WzE6ds+52uuWUNmePykPXWSyTFx
-	 TqbHgTze5MdeWan/uVpy8H4V5tlw3W//RU2bUriW/jf6z/93g5q1Gw9lTJkKdWDBoHLRn
-	 mEEc/qyP/Qen3ZAPVhG7Yqxttia0wKxYqJn1eMg/mex3eLfzKPUmv0xZPZGHzVoF1qPyj
-	 Mi/ihIYi0HA1uTM8VEjP4B9NihlqNqs3aTy28+bpWL4YgMh/JI6kQXwts97RvKiQNV+Tj
-	 QJ9qGTlRrTPAmjQDIMX/5VPVNBABn6U8q65LjzPSFFaXiUn71MC0zYMP04bE2X3vjow==
+	b=x5Lr9faQ7rTKKA12CYB2G6xNbB07fsu7oZtd/w1RJI1VPrE1RtPMLGfCZ++Sq3dTs616
+	 ay9QrKwlACe8dOm2H9EHaW8Ilq+uZocPXmqyJhYHNP2UKDS2sbKHr3eU4yIjvsJNga1Qn
+	 N3WEQG8m34HeRLdPU86Ebv6LFzuXSxtDiKzYi0/3p0Jcc0joPx76vnag9+P7yFjAlQFlT
+	 RYKxmiB83WBbJwo1PmMb3J2fsJtjdAnSP3DxcgFj23bWijn4PsvNDFK+k26yP3F9xzBz/
+	 w7CObrkSt18fotk6dpl1OxIj4MGSVJZWhzIQr5UO6zB4zoIYKZMed+bX1TRBcdl8MBg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796629897;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
-	b=QrW5H5Gt8lVTWVekcdtDisZzs63KWKBPyYaw00MaQ9jhnsES9gsVgVsJqgcc+V+8ULLO
-	 8zpBVrLS2gxdrmhWvocqAIH/XWlI2rlVNY1CwQixdw2csGRADRAPrJa0FscFaKZncB4+R
-	 E/ie2Aa3FwbB9nSqrsTCiTpChul+e3LifdmOJp04bWeIoIWN3DpBzekOV6ez2SUOXSxfS
-	 zuUDvXlbo5Lv8RHnV336h/qLOgaGmN9d+jCKtrBg39GOtfMYv0PMZLdiA/TNjbNpYGpha
-	 PXrNDmJ36i8dwOYNoCjJJlC0BPAy0JZPVHwCnJ+mzrUorJ1HVZubX9KGN24NjwQfLEw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jLaf9/FF3wmYNvjZ6377bXpL+zt/nBmODEltT2eXMJc=;
+	b=BiwjqJLaJWOv3xLL4jvKghrDPFGvsLoe1DeX7BUxpfXBnhPAxXn5pGgRgO+GcflJZ8L3
+	 i38xHyGYNraewRIraDQcRxKOZ443a1G3XM3AFq9qoc42qWPbrsT8lqSp5vFmzSxi8YIVm
+	 Mk7aO+CPyOoOcd1ZAMz3IdswcE604xlpvdyiYPWTmtwCazNsD0HIG7/OXg48Sdu2O6nbF
+	 iVtxMDqYdwdIGv0Pw3crXDYQKiB1kFQa8c9tof+dpAIfs4Abu2YU09tfE/wT6r8md3X/I
+	 Ln0dacWiqmjq7bdIC9b+U8w1b9FapRtRk/rer+gYfYUEVJFhq+J6CshW6EQw8C4TLbA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B82841F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id DC9791F00936;
 	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796629897;
-	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=UpgfSYhTUKvtkkiAheDBrfF1U5AZTuRWxDIZEkdKQbJ/T1oOohfWeusSmDw1ZsDh/
-	 cce+WQpFz6BvpjAUWnC89rUD679ZhS/Ft5l0i1dvoa/5dUbYNHOoTF+780bmXwnyZw
-	 WY7t2E0C4ii+cuSScbZKiZ5E0DpOtFYdXl0s4gEDCOYiTmfWrvXMSViFKxM+c8shpS
-	 iXuDR4KxRlD5Spg4XSk7+IGHndE6meBsOdgcLD17w8veoI32j4OMX91LSjWIfi6eOY
-	 LELtNLis9By7z5VSvERz736V6YaqnwL1yfRPGV9JenjowcqITyDUy6u/tlotDHH9mq
-	 WBgtHwmSjhQ0A==
+	bh=jLaf9/FF3wmYNvjZ6377bXpL+zt/nBmODEltT2eXMJc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SBN2SIfmgkUeZN4y7r8OuGJiPtNpHSVZ28otUpw50CA115v4DuXqGNGOYhmcpn/SW
+	 HX0dj4HlXSvoc0hooOFOBQ+zcFC3L4WX4h4MJNvOpPxSLy1Utx2gGVgarS40v8lehT
+	 APFwAcOdxBY193wH+ARcYj1MwxvizNH6nEBtWkc+vd7i6nGtjGzd9tKkyy70qn9jsd
+	 O+ONpdi3nQsX40UxX6d83CrkrFMFXn3yqpwcVgQpD0tX7DZQj8l3HARs39l7g/8idX
+	 XsOLcXyHPN4C6xNv0+nJkcdpzKDfZNS/HvEkg6AWh1E57b7iMB/As8BLVeUiFOTRaD
+	 NXYXuRJPMZ3dg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4AAAF50B8F;
+	by lkml.kernel.org (Postfix) with ESMTP id 6FDBB50B8B;
 	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
 From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
-Subject: [PATCH RFC 0/2] kprobes, module/kallsyms: speed up large-module
- symbol lookups
-Date: Mon, 07 Dec 2026 01:51:34 -0600
-Message-Id: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
+Date: Mon, 07 Dec 2026 01:51:35 -0600
+Subject: [PATCH RFC 1/2] kprobes: skip suffix blacklist lookup when module
+ has no blacklist
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBAAf6Xs2YUmgqFeBT/Aa/GQbje69pGQV
- VFK/92oxxmYWUA5CyvsqwUyP0UlzgXMpgK6+vnCKH1hsLXdGVs7HFKOHStOscfBj6O+J8UUCbf
- OeTIhNJ4aKHnKHOT1W7dwOh7g/Jf66G5M9+8U1vUDyue+8IEAAAA=
-X-Change-ID: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
+Message-Id: <20261207-kprobes-mod-kallsyms-poc-v1-1-0964708222f3@gmail.com>
+References: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
+In-Reply-To: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
 To: Naveen N Rao <naveen@kernel.org>, 
  "David S. Miller" <davem@davemloft.net>, 
  Masami Hiramatsu <mhiramat@kernel.org>, 
@@ -99,83 +96,62 @@ To: Naveen N Rao <naveen@kernel.org>,
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  linux-modules@vger.kernel.org, Lawrence Lin <deduce@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629894; l=3338;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629894; l=1381;
  i=deduce@gmail.com; s=default; h=from:subject:message-id;
- bh=k3cURplXSNgeoU9vCyCISELBq8RGXrAK44O8FEkuisU=;
- b=SDAAiGNfXY2QYesilitsd0Be37dJFKpJmrzpepi0MIEpKM8aukhy8M3rg+N3uzv6g6Pb3FWpv
- RbagLBqAxR1CrGFvKMMaDlbmxtcNmRDOWysWucf07jLkFWiIXK3xOwe
+ bh=MCgaLh9nYWIXh9OHv7DJWPGE15z5rFEXSUg0RGU6h0A=;
+ b=/aTmAronk6BSprtk3S81r/4vtlWbW4rfbTOsN8hePosfJ7wpZGD0jkWl/AJ99J93IU3cUxhEl
+ tZivBNbaKRMCk2wPol8jB1YEDWqFU0kfxxhkpfVMRFOpbrs224AK4DT
 X-Developer-Key: i=deduce@gmail.com; a=ed25519;
  pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
 X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
  auth_id=1106
 X-Original-From: Lawrence Lin <deduce@gmail.com>
 Reply-To: deduce@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Registering kprobes against large modules such as amdgpu (69,780
-symbols on a Ryzen 3 3200U system running Linux 7.3.6) spends most of
-its time linearly scanning mod->kallsyms->symtab. On that machine,
-writing 500 probes to kprobe_events took 3.92 s (7.85 ms/probe) with
-the module prefix and 200 probes took 2.64 s (13.22 ms/probe) without
-it. Each registration can hit module kallsyms through
-trace_kprobe_address(), __within_notrace_func(), _kprobe_addr(),
-within_kprobe_blacklist(), and is_cfi_preamble_symbol().
+From: Lawrence Lin <deduce@gmail.com>
 
-Patch 1 returns early from within_kprobe_blacklist() when the target
-address falls in a module that has no blacklist entries. Patch 2 adds a
-lazy RCU index (address and name arrays of u32 symtab indices) to
-core_kallsyms, populated on a workqueue on the first lookup of a live
-module with more than 64 symbols, so module load adds no sorting or
-allocation overhead when symbols are never queried.
+When __within_kprobe_blacklist(addr) returns false,
+within_kprobe_blacklist() resolves @addr via lookup_symbol_name(),
+strips any '.' suffix, and re-checks the base symbol.
 
-On v7.4-rc6 in virtme-ng (4 CPUs, non-LOCKDEP config) with a 32,768
-function module (65,550 kallsyms entries):
-
-  kallsyms microbenchmark (2,000 lookups, warm):
-    kallsyms_lookup_name("bigmod:<sym>"): 318,899 -> 14,292 ns/op (22.3x)
-    kallsyms_lookup_name("<sym>"):        317,457 ->  4,359 ns/op (72.8x)
-    lookup_symbol_name(addr):              64,093 ->    159 ns/op (403.1x)
-    (2,000/2,000 address/name round-trip checks matched)
-
-  kprobe_events registration:
-    cold mod  n=100 :  334.93 ms (3.35 ms/probe) ->  197.22 ms (1.97 ms/probe)
-    warm mod  n=500 : 1488.82 ms (2.98 ms/probe) ->  832.81 ms (1.67 ms/probe)
-    warm mod  n=2000: 6169.39 ms (3.08 ms/probe) -> 3395.00 ms (1.70 ms/probe)
-    warm bare n=500 : 1654.80 ms (3.31 ms/probe) ->  887.35 ms (1.77 ms/probe)
-    rmmod bigmod    : 17.05 to 24.24 ms -> 15.71 to 23.33 ms
-
-Tested with LOCKDEP and PROVE_RCU enabled: ftracetest test.d/kprobe/
-passed 27/27, and 8 insmod/kprobe/rmmod cycles (including immediate rmmod
-after triggering lazy indexing) finished with zero kernel warnings. W=1
-builds cleanly on modified files with MODULES=n and with KALLSYMS=n.
-
-Feedback I would appreciate on this RFC:
-1. Embedding kallsyms_idx_work and kallsyms_idx_state in struct module
-   adds ~40 bytes per loaded module. Would allocating a temporary work
-   wrapper on demand be preferred even though it adds a small GFP_ATOMIC
-   path or falls back when OOM?
-2. Keeping index construction on a work item lets any RCU reader trigger
-   it without sleeping, while a batch sees a brief window of linear
-   lookups until the worker finishes. Is that tradeoff reasonable, or
-   would a synchronous helper for process-context callers make sense?
+If @addr belongs to a module with no kprobe blacklist entries
+(num_kprobe_blacklist, kprobes_text_size, and noinstr_text_size are all
+zero), the base symbol cannot be blacklisted by that module. Return
+false right away and avoid the symbol lookup.
 
 Signed-off-by: Lawrence Lin <deduce@gmail.com>
 ---
-Lawrence Lin (2):
-      kprobes: skip suffix blacklist lookup when module has no blacklist
-      module/kallsyms: lazily index core_kallsyms by address and name
+ kernel/kprobes.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
- include/linux/module.h   |   6 ++
- kernel/kprobes.c         |  14 +++
- kernel/module/internal.h |   2 +
- kernel/module/kallsyms.c | 247 ++++++++++++++++++++++++++++++++++++++++++++++-
- kernel/module/main.c     |   2 +
- 5 files changed, 270 insertions(+), 1 deletion(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index f14f7ff45961..a62dc9c3c8a4 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -1767,6 +1767,20 @@ bool within_kprobe_blacklist(unsigned long addr)
+ 	if (__within_kprobe_blacklist(addr))
+ 		return true;
+ 
++#ifdef CONFIG_MODULES
++	/*
++	 * A suffixed symbol inside a module cannot have a blacklisted base
++	 * symbol if the module contributed no kprobe blacklist entries at all.
++	 */
++	scoped_guard(rcu) {
++		struct module *mod = __module_text_address(addr);
++
++		if (mod && !mod->num_kprobe_blacklist &&
++		    !mod->kprobes_text_size && !mod->noinstr_text_size)
++			return false;
++	}
++#endif
++
+ 	/* Check if the address is on a suffixed-symbol */
+ 	if (!lookup_symbol_name(addr, symname)) {
+ 		p = strchr(symname, '.');
 
-Best regards,
---  
-Lawrence Lin <deduce@gmail.com>
+-- 
+2.56.0
 
 
