@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678991;
-	b=iLILlm/UcUykkxH/3IP7Q0kCEl46jGlf4fEwLb2Z8zVj4mNrPAf62QbqgkTzqXxjW3Hy
-	 gabulDHIFS0Pytyf8jAOO5QvYvKhJWfcW4daXZjs84PMm/89g8gdSlOBQKA3El/mP1/XI
-	 WTMWRkY0WjRByCtw633vf5CXRM0OVtzdytOl6GMkWMFbyqbBVPG7H2Unc4S5LHGpxrRP7
-	 6Yreh5dpN0GneNru7Qu3qAHjNAzjK8VsOhnJOvYFtCPjgxOsXCx4D8Ntics9U//BLQ89E
-	 06PkBKiqID5EweR9e+hfwp24aXOUcQzVxR2VuDFFfBCv7psZfN2edb7sJnCW7tXgSZA==
+	t=1796679585;
+	b=EPsPA/J4/Ccn0VjHqVua9MnoSwaWO3lvt6xic3d6T6UBOWQu+pScxB2RI1mvGApaUSUK
+	 Wt7Q/Tu5xN3szE+IG213qeytJ4P01QG5RJMqp97HGNyKnaeAVatzaEE1E1Skwf+ycq01b
+	 ywEXRFU6/0vIsnMXhAt+1wOm0LClgBOKUClGdgu8F2EmX+DwTYlEJ8vQ8E8tgMWljmrwv
+	 hzgneH3C557x7kT8Td8fL5Cc37OX0LhlpHzaLcv6NSD81iBZ4OsC4ZuqHK4jskzNJTeYh
+	 x+V86Zf/7IisFtBr34zTXzE6xX4InhZVOPcSj7qCN1Xv/ILj1SYzfQOi3cGO4kCFTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678991;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oEnpz8i5x3cMstpbE3fNqzacqvw6K6BWEmuImaic5IA=;
-	b=hPuGkgoaxW7v8WXArHSPE+XhX8850oVNyKG80Z+po5J2lNodvA9rvb8HXs0HcqWR7h9/
-	 Z7DZ7PnGO8Z6BjCiXoLI0ecafrAMtY6xxO0YSG8+BaEXDG/gF60UXyLkgYSBtp1YW0kzc
-	 HCDIdm07MEROA4DJpgW3p3OQf1umu5G/dC82BDvQPQlIne+hIo5TqAyhSzpx3biy6euM/
-	 d48bjbhyWgzuR6i+S4i+DW1TtAz0M3L3dQRI56aphqb7F29fHf3x0LKlWJLSr7uWHxGC0
-	 zHNGADTKHY+ML5gRJygYqaHLDas1uqOgnpO7CklXu2by2A7ohhyQ5KkoqEfCIQC1sgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679585;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=rhSdicwfJU/Pc4Q+NDP157mb75h6ZWql/yp3hRDQ5zY=;
+	b=zh3Tl4xo38csI80Gdp4xdPbTBe1y77wQFB0KZAOPa38DiX/3IEOig0gWa5ZZJUrpSCTK
+	 E1l/SiHUATZrwGRln4kPoZA65NelIUr/QqEXOQjx5UJqCOQsMuaCcbULa0vXcmYVjGy2M
+	 hv8TmZ2T534YxpND3eUGdctB+/vK9QO22RZ5uxkQDAR1xDmEaqfCnZr9PBLTRXNE2gZel
+	 aGq/3jvTGWoXk9oiaFmWBFVB8OebMJ0DODf5q346Ou6C96KccNtM3X37QozQIomGuOqyy
+	 WjVmTC2F3pktf8L936guxVG9+QHO1B8rQw5nNZJliOLFM97cUKCOVYP7jMP/jWzT0nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bqgWMq/z";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=4ZZFRpNS;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9D7606A31C
-	for <linux-trace-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:29:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D6E606A33B;
+	Mon,  7 Dec 2026 21:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D6E606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqgWMq/z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD941F00A13;
-	Mon,  7 Dec 2026 21:29:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678990;
-	bh=oEnpz8i5x3cMstpbE3fNqzacqvw6K6BWEmuImaic5IA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bqgWMq/zaUs0TI+trpIk/Un2bg9cjt4hxGpERyx0e/aU8Yuv3vUoFGTlXJOtlZsJH
-	 uGvWOIMX1k+3+b+Kc2CH/FvAs48SuE+mGq+q2Ueqrvh/QNpVpNJOe4PLtW9GvaYk3I
-	 s+CPMlu4YN/QJD0oJXI3IhtCEN1yGr7sh22Q0G0CMw93c04Gv4c3JgJ91Kg0iH5/i4
-	 Z8bCRdgzHCQ8hq2aPPASuc4FuqSWWLboa6XbE65yHaVklZNPTBcIonWzuAh0UPNxVj
-	 eBO+kiZFDTwUxGwpJTVszxGWbo5MV1KYiIfRQzM3FTffpKvvfSFhrei+VDre3zsQu/
-	 VmhL+XFAG2vjQ==
-Message-ID: <sashiko-outbox-255164@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 19/40] timekeeping: Update the auxiliary to monotonic
- clock conversion parameters on frequency change
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261207-auxclock-nanosleep-v1-19-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
- <20261207-auxclock-nanosleep-v1-19-0cd360894879@linutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:29:50 +0000
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=4ZZFRpNS
+Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id AF8A5C0A1C;
+	Mon,  7 Dec 2026 21:39:41 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 6D4C218;
+	Mon,  7 Dec 2026 21:39:37 +0000 (UTC)
+Date: Mon, 7 Dec 2026 16:39:35 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan
+ <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
+ <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai
+ Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+ linux-s390@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] llist: add __llist_add_ordered()
+Message-ID: <20261207163935.4b062d87@gandalf.local.home>
+In-Reply-To: <20261207210534.47295-1-evanfengff@gmail.com>
+References: <20261207195038.15302-1-evanfengff@gmail.com>
+	<20261207210534.47295-1-evanfengff@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,158 +67,62 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: 6D4C218
+X-Stat-Signature: fygwwhers8zdz4nkpi6ig5ef1qyxfq9q
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+3eA1Cn5Lyu3T2SPSRvohs6CJWzxbgq2o=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=rhSdicwfJU/Pc4Q+NDP157mb75h6ZWql/yp3hRDQ5zY=; b=4ZZFRpNSUpPhQOCB1rOtwuvIw8a2t/kZspH5wpePx/PiU0ZPBlGqOAIHgU898Y7t9BCUlWKWyaMoCNePGL7+bopYDm3on+TnDrf3sBJEgVpXtB3aiIJo+Shn9eGbqiNBb/PAZNwve+Fuy/clatJU6vuIPoxsc/Tx6a1dCrqRDvY=
+X-HE-Tag: 1796679577-760866
+X-HE-Meta: U2FsdGVkX18KQRa8ObG2i1au9/x0joHw0nzHirFzdKEWTUtVenF3oS/aj8G3iroYHLfygDpW1CwF6QjUMugTTnlmQVB12WJL6q+Bpm1swQxQSrkiPbpYU9q8R+yfauGwu2YzxBXkfE088Dr01t+O2rcnAxzHjN+/QFI8oBcxYb8J0Jogaf1xEyMXjJj94n1GYeSNR9OG/zHdA47tfBQCd3OjP1KHgfnouNBEudombMXA2TWmG3QqK+SD+Cyvxq+HZ9V+MXWnqGdmTRsEgC7nMhZYrNd+ZhLW/FxyF2Z9vS7zIAGy3xiCqRL5R5pDRqCafdLSmZKfvxcmZqLxQrTdMY0+RkYCy9SaDag/5pf0QQ4AZNl697d+Dw==
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] timekeeping: mult_was_set_seq collides between core and aux
-  clocks
-- [Medium] timekeeping: mult_was_set_seq incremented after
-  __timekeeping_advance()
-- [Medium] timekeeping: tk_aux_update_core_mono_conv() skips
-  mult_was_set_seq sync
-- [Medium] timekeeping: non-adjtimex multiplier updates skip
-  mult_was_set_seq
-- [Medium] timekeeping: data race on tk_offsets.clock_was_set_seq for
-  aux clocks
---
+On Mon,  7 Dec 2026 13:05:32 -0800
+Yifan Feng <evanfengff@gmail.com> wrote:
 
-commit 89daa23300690dc8305cac061a0f10c7759dc67a
-Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
-ronix.de>
+> __llist_add() adds an entry with two plain stores, which the compiler
+> may reorder.  That is fine as long as nothing else looks at the list
+> meanwhile, but not when an interrupt or NMI handler on the same CPU
+> walks it: the handler could reach the new entry before its next pointer
+> is set.
+> 
+> Add __llist_add_ordered(), which sets the next pointer of the new entry
+> and only then makes the head point to it, with WRITE_ONCE() and a
+> barrier() in between.
+> 
+> rethook_hook() will use it for current->rethooks, which the stack
+> unwinders walk from interrupt and NMI context.
+> 
+> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+>  include/linux/llist.h | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/include/linux/llist.h b/include/linux/llist.h
+> index 413249764f7b..129f38ee6acf 100644
+> --- a/include/linux/llist.h
+> +++ b/include/linux/llist.h
+> @@ -270,6 +270,14 @@ static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
+>  	return __llist_add_batch(new, new, head);
+>  }
+>  
 
-timekeeping: Update the auxiliary to monotonic clock conversion parameters =
-on frequency change
+Please add kernel doc to why this is special.
 
-This commit adds a mult_was_set_seq counter to struct timekeeper,
-incremented in __do_adjtimex(), so tk_aux_update_core_mono_conv()
-recalculates the auxiliary-to-monotonic conversion parameters when either
-clock has its multiplier changed.
+-- Steve
 
-> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-> index 06e3e515c277c..5935ed69fe850 100644
-> --- a/kernel/time/timekeeping.c
-> +++ b/kernel/time/timekeeping.c
-> @@ -310,6 +310,11 @@ static void tk_aux_update_core_mono_conv(struct time=
-keeper *aux_tk, bool clock_w
->  		 */
->  		do_update =3D true;
-> =20
-> +	} else if (aux_tk->mult_was_set_seq !=3D core_tk->mult_was_set_seq) {
-> +		/* The core or auxiliary timekeeper had its multiplier changed explici=
-tly. */
-> +		do_update =3D true;
-> +		aux_tk->mult_was_set_seq =3D core_tk->mult_was_set_seq;
+> +static inline void __llist_add_ordered(struct llist_node *new,
+> +				       struct llist_head *head)
+> +{
+> +	WRITE_ONCE(new->next, head->first);
+> +	barrier();
+> +	WRITE_ONCE(head->first, new);
+> +}
 > +
->  	} else {
+>  /**
+>   * llist_del_all - delete all entries from lock-less list
+>   * @head:	the head of lock-less list to delete all entries
 
-[Severity: Medium]
-Can independent increments of mult_was_set_seq on core_tk and aux_tk
-collide and silently drop multiplier updates?
-
-Starting from core_tk->mult_was_set_seq =3D=3D aux_tk->mult_was_set_seq =3D=
-=3D N,
-an auxiliary adjustment in __do_adjtimex() increments aux_tk to N + 1, and
-a core adjustment before the next tick increments core_tk to N + 1.  On
-the next tick, tk_aux_update_core_mono_conv() sees (N + 1) =3D=3D (N + 1) a=
-nd
-skips updating tk_offsets.conv_aux until drift reaches 25 ns or half of
-TK_AUX_MONO_CONV_MAX_DELTA_NS elapses.
-
-Moving the increment before __timekeeping_advance() fails in the opposite
-order (core then aux), because aux_tk->mult_was_set_seq cannot act as both
-a cached snapshot of core_tk and an independent counter.  Tracking core
-and auxiliary changes separately would avoid the collision.
-
-[Severity: Medium]
-Should aux_tk->mult_was_set_seq also be synced to core_tk->mult_was_set_seq
-when the clock_was_set or base-age branches trigger do_update?
-
-Those earlier branches already refresh tk_offsets.conv_aux with the
-current multipliers, but leave aux_tk->mult_was_set_seq stale.  If aux_tk
-was ahead of core_tk (for example after aux_clock_adj() followed by
-aux_clock_set()), the next core adjustment increments core_tk to match it
-and is silently missed.
-
-Conversely, if core_tk was already ahead, the stale sequence forces a
-redundant conversion update and tk_core.seq write lock on the next tick.
-
-[Severity: Medium]
-In timekeeping_update_from_shadow(), does incrementing
-tk_offsets.clock_was_set_seq for an auxiliary clock race with readers
-holding only tk_core.seq?
-
-Since commit "timekeeping: Move the clock_was_set sequence into
-tk_clock_offsets", clock_was_set_seq lives in the global tk_offsets
-(unioned with clock_seq) and is protected by tk_core.seq.  For auxiliary
-clocks, timekeeping_update_from_shadow() only holds aux_tkd->seq after
-tk_aux_update_core_mono_conv() releases tk_core.seq:
-
-CPU0                                 CPU1
-timekeeping_update_from_shadow(...)
-  write_seqcount_begin(&aux_tkd->seq)
-  tk_aux_update_core_mono_conv()
-    write_seqcount_begin(&tk_core.seq)
-    ...
-    write_seqcount_end(&tk_core.seq)
-                                     ktime_get_update_offsets_now()
-                                       read_seqcount_begin(&tk_core.seq)
-  tk_offsets.clock_was_set_seq++       if (clock_seq !=3D tk_offsets.clock_=
-seq)
-    <-- data race on tk_offsets
-
-This causes a data race on tk_offsets and can produce torn 64-bit
-clock_seq reads on 32-bit architectures in ktime_get_update_offsets_now(),
-leading to missed or inconsistent offset copies.  ktime_get_snapshot_id()
-and get_device_system_crosststamp() also read tk_offsets.clock_was_set_seq
-under their own tkd->seq rather than the writer's seqcount.
-
-[ ... ]
-
-> @@ -3530,6 +3535,8 @@ static int __do_adjtimex(struct tk_data *tkd, struc=
-t __kernel_timex *txc,
->  		if (!aux_clock)
->  			tick_nohz_claim_do_timer();
->  		result->clock_set |=3D __timekeeping_advance(tkd, TK_ADV_FREQ);
-> +		if (IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS))
-> +			tks->mult_was_set_seq++;
->  	}
-
-[Severity: Medium]
-Does incrementing tks->mult_was_set_seq after __timekeeping_advance()
-leave conversion parameters stale and shadow_timekeeper out of sync with
-tkd->timekeeper?
-
-Inside __timekeeping_advance(tkd, TK_ADV_FREQ),
-timekeeping_update_from_shadow() runs tk_aux_update_core_mono_conv() and
-copies shadow_timekeeper to tkd->timekeeper before the increment runs.
-clock_adjtime() on an auxiliary clock therefore returns with stale
-conversion multipliers in tk_offsets.conv_aux until a later tick.
-
-Because shadow_timekeeper.mult_was_set_seq is left ahead of
-tkd->timekeeper.mult_was_set_seq, any failing do_settimeofday64() or
-__timekeeping_inject_offset() that calls timekeeping_restore_shadow()
-overwrites and loses the increment.
-
-In addition, if an auxiliary adjustment follows a core adjustment before
-the next tick, tk_aux_update_core_mono_conv() already captures both
-multipliers and syncs mult_was_set_seq, so the post-advance increment
-forces a redundant conversion update on the next tick.
-
-[Severity: Medium]
-Do non-adjtimex multiplier changes in timekeeping_adjust() bypass
-mult_was_set_seq?
-
-second_overflow() decays and ends active ADJ_OFFSET and ADJ_ADJTIME slews
-at second boundaries, stepping skew_delta back to zero (up to 500 ppm)
-without calling __do_adjtimex().  hardpps() frequency and skew updates,
-TK_CLEAR_NTP slew cancellations, and err_drain changes also alter
-tkr_mono.mult without touching mult_was_set_seq.
-
-tk_offsets.conv_aux then remains stuck on the old skewed multiplier until
-drift reaches 25 ns or half of TK_AUX_MONO_CONV_MAX_DELTA_NS elapses.
-Tracking multiplier changes inside timekeeping_adjust() before
-timekeeping_update_from_shadow() would cover all of these paths uniformly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
-anosleep-v1-0-0cd360894879@linutronix.de?part=3D19
