@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765417;
-	b=HSF7glPZYnC3aVN3zMJtYjdTqKV8MlL5QLsDIV+KRKCrdUUeZe75tLxB+0MWq0tBB2di
-	 O6nnS2aoCmD9DkcxfXjPJUt1ItI8U5Ox/Z7Bkjd2Q/NpM1IVxktaS+c8PtdXI+N2ZwuOA
-	 yaepTGSN0efk0xBVp2261BexaGZTwtAM7ct0cKviTeEo4GdzEwUqKLdC8UzNVHPGL5K5t
-	 0ihWfkVc72342S3wYR8ZjD9ZWXDhRzDD/0VF3e0ilzJ8PGNQc/fY2gh3p/ucCdvF2rClI
-	 Lwtek/MoC+EN/Hv6DjvPQ+vl2ERDgnp2DvD7HdgTy0crAB9mbPAj131QaSfPjPbjU3g==
+	t=1796765424;
+	b=TWa/jM8W1wsQkKysHuu8y8FjeI1Mzye9neDPRd1bqwW+7HQSZ8gtrMrUt626EUH7+ZfG
+	 +/NTaYM6MSRU+d+DXOudjsswiVQOn4mN1uePlVdKSP3YCenXO1i+/EXwelihHoxzGZpHq
+	 5K+FJSTv5jBT8YSK8wQBDkN7Ijjg6XnyB+BL7/usBm3/H/DY+99d8UkYorV7+8QVXyHLF
+	 X9HYD+CUCYNXhRm6XgfXGLxWHsFafzGV74OyicWbKKXTcD2VigYQxMYDHF+KSOW3raNXD
+	 0rhx0PFY9FkJkk8eiBdddFp7ahhZSYat1un2tNcQSY09ZmgEQguwxuGNtXCr/+SACbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765424;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
-	bh=9KnEUGMsS9P4Ieq761ofRecgM8CA60Y/Q2LQivsM24o=;
-	b=Hk+/QEyGm7CWS4MhYzf8sHApltPpMF1tNS+Zr11xG4B5MTU0+YJZ7TiL4U0Tjdd6wvns
-	 Ox/yXlIKiXtu9cTnEtSmEVewjQtIYQra5/gjwfKnHVGywUBfszc0TzUGt75l7lJHIOIgt
-	 8gqsBPq/iNz4Pz4qZLMPFVMnUR557qPiEPyV3Ffr+4VjaIyWyc6+AWkqDK0Z9VbIO7FpD
-	 jyTomRV5RSQNDayWW4IiRUuKyIRtz2zDE7CaUbS5KCtowyao+sX4TqmLOzIHpSWo3elle
-	 GvteE3ps0HbxDTVcYKNdzRULF1DifUK8Hby6jR74DssKJYxyXiA4Ia4T6QtSmrLp63A==
+	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type;
+	bh=p1LhfdUl2h+1pms2P/xtgibZAPg+iy1Tzg7BrTfac5U=;
+	b=IpwtXYxMlRpZIz7PuYzMwvFASzB8GoZL3JkYzq257uBRzZXwGfDbpespZ4iF4Nx3RF9w
+	 5sNaApRRjLkL5A14jWS6V+1AOPxV2XzpphrC/CQM+2SeMH9vbaqR+qLT8FTi0SW5Mx3pF
+	 FkflIZhPKDtp1mDgEwhIPMjMNYjGI8IeXNV7LtlG1kIDGoYkhYNHQ83Z0ykFjfGXzzrFE
+	 BDApMcZaIhjqaaG/KSEN10mYKmeuZU+U7ySE0s14OhUNNOSfP4uef0Qr8RccHKrY5dpvn
+	 23sj+VKq7i2ol96wITnhd7wuG0OIm84LiO5eb15//+NFXo7Ac/SIG6xnnn9jJ/49MCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NAvOsOCw;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LVVR2WUQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB462606A334
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:30:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB462606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C33B606A33B
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C33B606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NAvOsOCw
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LVVR2WUQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796765416;
+	s=mimecast20190719; t=1796765423;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=9KnEUGMsS9P4Ieq761ofRecgM8CA60Y/Q2LQivsM24o=;
-	b=NAvOsOCwMhqrrekYiLevunRtO+GrFMyABlsZHGY7IXF+HXtxwl8RSoJ8xKPcUFrLUPtMjq
-	+OjzlRHAB2I/LAX1+4iZQ6r70S0TclPHALgQxf5OHbWltGJ/F4u7DvJjAaqWFPBxqT34Hb
-	zwstkqV7Yg6UhELepTuDOoiXcrHcovM=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p1LhfdUl2h+1pms2P/xtgibZAPg+iy1Tzg7BrTfac5U=;
+	b=LVVR2WUQ55ciYXCQ80wcbRj6HwmbTxUMAA1WqNDzmDuvZr2L3flqL3z5Tgov9gms+Ttwj6
+	6mPUrXT9CbcI5iNMqNMnOCs7Udn4aE5uCvfrIuzyJisLOaseNH0Ysz3nkR/05Zo29B2aHl
+	xWwycEoce7xYHAthJU3k/zhEStZW8UI=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-504-0s6aE-w1OwGwYUAhRWqF1w-1; Tue,
- 8 Dec 2026 21:30:10 +0000
-X-MC-Unique: 0s6aE-w1OwGwYUAhRWqF1w-1
-X-Mimecast-MFC-AGG-ID: 0s6aE-w1OwGwYUAhRWqF1w_1796765408
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-571-aFaVclpCOSSK_8bdAOeW1g-1; Tue,
+ 8 Dec 2026 21:30:15 +0000
+X-MC-Unique: aFaVclpCOSSK_8bdAOeW1g-1
+X-Mimecast-MFC-AGG-ID: aFaVclpCOSSK_8bdAOeW1g_1796765413
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 497521800549;
-	Tue,  8 Dec 2026 21:30:07 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CDE11193A7D4;
+	Tue,  8 Dec 2026 21:30:11 +0000 (UTC)
 Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A9D947D8;
-	Tue,  8 Dec 2026 21:30:01 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9A29A7C6;
+	Tue,  8 Dec 2026 21:30:07 +0000 (UTC)
 From: Derek Parker <deparker@redhat.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -79,9 +81,11 @@ Cc: ast@kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH bpf-next 0/5] bpf: Read user floating-point registers from uprobes
-Date: Tue,  8 Dec 2026 13:29:55 -0800
-Message-ID: <20261208213000.2441599-1-deparker@redhat.com>
+Subject: [RFC PATCH bpf-next 1/5] simd: Add architecture API for reading user registers
+Date: Tue,  8 Dec 2026 13:29:56 -0800
+Message-ID: <20261208213000.2441599-2-deparker@redhat.com>
+In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
+References: <20261208213000.2441599-1-deparker@redhat.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -92,83 +96,100 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-X-Mimecast-MFC-PROC-ID: 2AFr1-Jwa5bzke7nW5lRd0LjTGbe29eYvrNqBhvm_GM_1796765408
+X-Mimecast-MFC-PROC-ID: rXIbr6imGGTXBMqoKMNccHkDJqhgogA6w7shNOm6Cx4_1796765413
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
 
-Tracing tools that use BPF uprobes can't read a floating-point parameter
-if its only copy is in a SIMD register. The uprobe sees the general-purpose
-registers in pt_regs, and there's nothing on the stack for
-bpf_probe_read_user() to read.
+A uprobe gets the general-purpose registers in pt_regs. Give tracing code
+a way to read a SIMD register from the current task's user state.
 
-Add a kfunc to read the current task's user SIMD registers:
+Let the architecture define the register numbers and supported widths.
+Copy the requested number of low-order bytes and return the byte count.
+Leave the destination untouched on error. Use -EINVAL for a bad register
+or width, -EAGAIN if user state is unsafe to read, and -EOPNOTSUPP for
+the stub on architectures without an implementation.
 
-	int bpf_get_user_simd_reg(void *dst__uninit, u32 dst__sz, u32 regno);
-
-The architecture API defines the register numbers and supported widths.
-On x86-64, regno 0-15 selects XMM0-XMM15. An 8- or 16-byte read gets
-the low bytes even for AVX and AVX-512 code. The upper YMM/ZMM bits
-aren't returned. A bad register number or width gives -EINVAL.
-
-Legacy perf-event uprobes and kprobes use the same BPF program type.
-At runtime, the kfunc checks that the active BPF frame is the one the
-uprobe dispatcher recorded. This also covers uprobe multi and session
-attachments. A call from a kernel probe returns -EAGAIN before reading
-any register state.
-
-On x86, the accessor saves live user registers without changing
-TIF_NEED_FPU_LOAD. If it cannot safely read the user state, it returns
--EAGAIN so the tracer can drop that sample.
-
-The focused register, context and verifier selftests passed under KVM
-on normal, noxsave and PREEMPT_RT boots, with no skips or failures.
-
-Earlier discussions [1, 2] asked to keep the FPU code out of bpf_trace.c.
-This series implements x86-64 only. It doesn't query vector length. An
-arm64 implementation and a query for variable-length state can follow
-separately.
-
-Based on bpf-next f7d8db28387b. I'd like to take the series through
-bpf-next with an x86 ack for patch 2.
-
-I used an AI coding assistant to improve and harden the initial
-implementation and to edit the documentation and commit messages.
-
-[1] https://lore.kernel.org/bpf/20220512074321.2090073-1-davemarchevsky@fb.com/
-[2] https://lore.kernel.org/bpf/CAO658oXvAN12PFQhAQR2UXs78K-1vF3tAefd6-ToEzzQucNM=Q@mail.gmail.com/
-
-Derek Parker (5):
-  simd: Add architecture API for reading user registers
-  x86/fpu: Implement user SIMD register access
-  bpf: Add kfunc to read current user SIMD registers
-  selftests/bpf: Test current user SIMD register access
-  selftests/bpf: Refuse SIMD register reads from kernel probes
-
- Documentation/bpf/kfuncs.rst                  |  39 +++++++
- MAINTAINERS                                   |   1 +
- arch/Kconfig                                  |   7 ++
- arch/x86/Kconfig                              |   1 +
- arch/x86/kernel/fpu/core.c                    |  74 ++++++++++++
- include/linux/bpf.h                           |   2 +
- include/linux/simd_regs.h                     |  36 ++++++
- include/linux/uprobes.h                       |   3 +
- kernel/trace/bpf_trace.c                      |  69 +++++++++++-
- kernel/trace/trace_uprobe.c                   |   2 +-
- .../bpf/prog_tests/uprobe_user_simd.c         | 105 ++++++++++++++++++
- .../bpf/prog_tests/user_simd_context.c        |  24 ++++
- .../selftests/bpf/prog_tests/verifier.c       |   2 +
- .../selftests/bpf/progs/uprobe_user_simd.c    |  53 +++++++++
- .../selftests/bpf/progs/user_simd_context.c   |  22 ++++
- .../selftests/bpf/progs/verifier_user_simd.c  |  90 +++++++++++++++
- 16 files changed, 528 insertions(+), 2 deletions(-)
+Signed-off-by: Derek Parker <deparker@redhat.com>
+---
+ MAINTAINERS               |  1 +
+ arch/Kconfig              |  7 +++++++
+ include/linux/simd_regs.h | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 44 insertions(+)
  create mode 100644 include/linux/simd_regs.h
- create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_user_simd.c
- create mode 100644 tools/testing/selftests/bpf/prog_tests/user_simd_context.c
- create mode 100644 tools/testing/selftests/bpf/progs/uprobe_user_simd.c
- create mode 100644 tools/testing/selftests/bpf/progs/user_simd_context.c
- create mode 100644 tools/testing/selftests/bpf/progs/verifier_user_simd.c
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b430b29..a00a843 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5122,6 +5122,7 @@ F:	include/linux/bpf*
+ F:	include/linux/btf*
+ F:	include/linux/buildid.h
+ F:	include/linux/filter.h
++F:	include/linux/simd_regs.h
+ F:	include/trace/events/xdp.h
+ F:	include/uapi/linux/bpf*
+ F:	include/uapi/linux/btf*
+diff --git a/arch/Kconfig b/arch/Kconfig
+index 1163736..d5f5878 100644
+--- a/arch/Kconfig
++++ b/arch/Kconfig
+@@ -459,6 +459,13 @@ config HAVE_FUNCTION_ARG_ACCESS_API
+ 	  the API needed to access function arguments from pt_regs,
+ 	  declared in asm/ptrace.h
+ 
++config HAVE_USER_SIMD_REG_ACCESS
++	bool
++	help
++	  Select this if the architecture implements arch_read_user_simd_reg().
++	  BPF tracing uses it to read floating-point parameters that the
++	  traced function receives in registers.
++
+ config HAVE_HW_BREAKPOINT
+ 	bool
+ 	depends on PERF_EVENTS
+diff --git a/include/linux/simd_regs.h b/include/linux/simd_regs.h
+new file mode 100644
+index 0000000..81e856f
+--- /dev/null
++++ b/include/linux/simd_regs.h
+@@ -0,0 +1,36 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _LINUX_SIMD_REGS_H
++#define _LINUX_SIMD_REGS_H
++
++#include <linux/errno.h>
++#include <linux/types.h>
++
++/**
++ * arch_read_user_simd_reg - Read one of the current task's user SIMD registers
++ * @regno: architecture-defined SIMD register number
++ * @dst: destination buffer, at least @len bytes
++ * @len: architecture-defined number of bytes to read
++ *
++ * Copy the low-order @len bytes of the register's in-memory representation.
++ * Aliases such as XMM, YMM and ZMM share a register number. Each architecture
++ * defines the register numbers, supported lengths and CPU requirements.
++ * Validate the request before writing. Leave @dst untouched on error.
++ *
++ * The caller must be handling a user breakpoint or return probe for the
++ * current task, with interrupts enabled. A probe on kernel code is not
++ * a valid caller: the task may be in the middle of restoring user state.
++ *
++ * Return: number of bytes written on success, -EINVAL for an invalid
++ * register or length, -EAGAIN if user state cannot be read on this
++ * call, or -EOPNOTSUPP when the architecture has no implementation.
++ */
++#ifdef CONFIG_HAVE_USER_SIMD_REG_ACCESS
++int arch_read_user_simd_reg(u32 regno, void *dst, u32 len);
++#else
++static inline int arch_read_user_simd_reg(u32 regno, void *dst, u32 len)
++{
++	return -EOPNOTSUPP;
++}
++#endif
++
++#endif /* _LINUX_SIMD_REGS_H */
 -- 
 2.56.1
 
