@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753426;
-	b=Wd8Ue2HvbkA3YP2PhFcO6Y5NknQ3Tg9kR9a4WieaSA8P+C0Vk425Wxx1SiHUSIeykug6
-	 ZfWGY5RC7KprnPa3IuW+Bj3VC5F+25cpRttC/MXS4O6v7KoqRj/qoudWrOWeWiY2qbqE9
-	 0xWy4B6jrK0c81wCw6gcp3OiIhs6P/RtQp9nLQRfB9mXIXzdDazMcSzvZLHC+KAtuu7aw
-	 VrnztsxLGedwqs7nU/7yZJbekZHlset8vra6aGDWqv3ro1H1dCmbV7/owJgqXAn0WMIij
-	 +ScfyYFHbpxCwe70DNt8omMNsm2rKnTnlXZgaNo3phIDthlgrjv0DSTb2vTgsClvXhw==
+	t=1796764136;
+	b=wRrj/8CL/M6A3nWAgh1nBbw1UId5t2DyEX9v+c/CCFctWEbdsJMtWQxQMkBBrEb+3zgW
+	 5TgJbG9vXFf5gDYSUWX1HASn57odnBXFTNSMbCuTHZ8a9Uxk/BapwJI/hHFn/IG2Jrunb
+	 zsf3yRK6htQu3h8A4FdE/2gtzVfvCwRYEvszKza7rRSGhKJ7qEWqo6L9o7OR6VToR7Cnd
+	 G1kkQt555tfqBU6Qbv2X3ZmyhaTXUtqwb8accLYvDP7ME2yU/iYs4ZAhtbZKwKSgLmGh3
+	 YZM6Si4/IInnmUv+n16YwjII9VNy3D0t/w3GllJ6HfMWHaogiAHJr2DHTP35oAY/kuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753426;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=SO6I0HCmsSq22ylzmbt/i3w5TpdetSZH57y96b6Ure4=;
-	b=eo7cxWWqnOW84ZIf/QTrDomv1MvMwWtsbABvCDV6K6Trdhg0U3zh+PTYSx6H4uHCtUSG
-	 7UoaY/o8rcBmVXbs9FotRzycTQE/AthkO17qPaNKVpREqkOwcucfArnc7rpqJeV4iCUQ/
-	 d4wzIZVirn/w9tdk8Kyb3pMDU3iSKWhzsRlPRTPd7XXexlwDTCOxLvYNap1xxRBRvhWeG
-	 qTTHMbJRGuf2a7R5SHJ7grDHk1O/0mhBn6PjYyDwguCX0PJgowMVu0ZpbJoKO243ONASC
-	 yM+L978eauFBzE1zx7lRm/myQ2leiEablhAzRiScybCrSb6b6JUJBAp/czLZ8YWQ1yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764136;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=30/E63dJG6vUt/FwkEfIirqrFaanqfgOsbyRT1l6lDQ=;
+	b=ELcuhncMVAwYtLFO39HS6oZ93PUKamEBBJXUnpfZGleEo2XAOl89yB4L2aSjJLom9XuL
+	 OwFpJRRFxGLrnUGuFfwOnXT90sZHWZ+MYZndxkXYA4EsWHJMx6e0PEb1LFQEkp3lFccNl
+	 YF8ns4r3elu/Ilpe+9XY5MzdbayiRARI504trV/tYQGp0SxRCybjs5mY5ksinZlCDzKu4
+	 QLB7SEM6BwhcQNCyS4BsI5ATzZ2XN1tb61e4yABy7RHdAFdxXu0WprIffQRKhTZ14gOsm
+	 v725Xx9GJ4WwdXwTSiAA38zsuv6OvAVSFRYtra89C3QDcXFZ5IKzJcz5ZM6nKXEhErw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=QMikrSqs;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IQxHaKYH;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D82606A31D;
-	Tue,  8 Dec 2026 18:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D82606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F6B606A31D;
+	Tue,  8 Dec 2026 21:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F6B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=QMikrSqs
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 75B21A6811;
-	Tue,  8 Dec 2026 18:10:22 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id A413280011;
-	Tue,  8 Dec 2026 18:10:18 +0000 (UTC)
-Date: Tue, 8 Dec 2026 13:10:17 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Stanislaw Gruszka <stf_xl@wp.pl>, deduce@gmail.com, Masami Hiramatsu
- <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261208131017.2c70c746@gandalf.local.home>
-In-Reply-To: <20261208154003.4de9ed25@pumpkin>
-References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-	<20261207151259.6856a23e@gandalf.local.home>
-	<axcevklltJ7smt4e@wp.pl>
-	<20261207233121.3be2a7f0@pumpkin>
-	<axfbqM9a1IV-qRjg@wp.pl>
-	<20261208112914.689f047c@pumpkin>
-	<axf6aCvtRMOljYGi@wp.pl>
-	<20261208093217.78d9ac07@gandalf.local.home>
-	<20261208154003.4de9ed25@pumpkin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IQxHaKYH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796764133;
+	bh=P+fi2SzJIUVoDQJBfkNs5DSl23m+n8IaWwNA05bBfWo=;
+	h=From:Subject:Date:To:Cc:From;
+	b=IQxHaKYHceWmrsukpbged0WNE3XhxOgYmQZxzxfjhYHgahaY0qvNGmvvId+zOwFOR
+	 LOV+tRdNnQ/IKNkcMuSlKWvuU5qg15mcHpNLj/8OKsClSzEkyVcvw5KQ2e2bcTbNGN
+	 3jTdpJkuYJ8GUnf55gTgESP4myAtcQ5JSP7j5w+3aMz8CdRbvwr2Mk8p6vWo4T4iPu
+	 GjFTPXmHVyVBkCX9T7SK8Y1NbQ2vqS251qvw3xzKQ3JBdd1rvKso9zrARLK1kgDcTK
+	 IsQQrr2qyN+6PLYt4wrFOGJE19yoQainSHULiV0Gc+6gPaCaveXFnkUh8mpZCc0HEb
+	 Vj8hA0ROS8jJA==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DA1CA17E03C7;
+	Tue, 08 Dec 2026 22:08:51 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v5 0/8] v4l2: Add tracing for stateless codecs
+Date: Tue, 08 Dec 2026 16:08:32 -0500
+Message-Id: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -80,68 +63,179 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: A413280011
-X-Stat-Signature: 69krz1di4i1kdw9mxad9yioncj8bxx6r
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+olVRQ+8m+WLJZyp5eDYe/NDiDF2gwsXE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SO6I0HCmsSq22ylzmbt/i3w5TpdetSZH57y96b6Ure4=; b=QMikrSqszpRJRIcomoHffN1SBV1Zcj6cFCjdvwdZDtZJqGvSdyAb/Jra699mU2S+B9Qe/cOiOSSjBR6U08oe0mZIprYkfV5yKPuwS4DZlJn3UVqdNZscnsaZjk4qvdmC5Wb9Aa0n2w8SZIFxrgOmbAfnm3upMzqodYyGMZ9S5+E=
-X-HE-Tag: 1796753418-583269
-X-HE-Meta: U2FsdGVkX1+KouRA/1BWSgFqPmvAdxO3chjn7MyfsUigQy14m/o8rCfiG1AEYrGHFC8uOAKIWWq3/kWZ7azHXe68akMTbWftM9uid3tisUu/VLB2bl3JPNRdoqdbGsMYDR+nuhOVKsdXNVNBug+U+wJI8MgN2sDj2Avps92RNwi3Y6L9hhBaZJIquU1YCHV3Dxee95vn/DyxtlfDpEMHxU/8j1SZVMjGOBWkDqWYwjE/38ikfijHIYmTpc9j35bLSnBYbS2Gp2sf2A1neRed4kVkMC8Dl+KEv99uoGPV/dDbfIVhlTmyAIe15yacuOF5uo/CgCDONjlru0GGyVT/Q4EvpsTIf09Z
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23QwU7EIBAG4FdpOIuBgULbk+9hPAwwuJhuu9Juo
+ 9nsu0u3Ro3d4yTDN/z/hU2UE02sqy4s05KmNA5lqB8q5g84vBJPocwMBBhhRMMX3QPHEHicM3r
+ iSN6QjUag8ay8OmWK6eMmPr9s83R2b+TnlVk3Dmmax/x5O7nAuvetS7HTF+CCt7Y2FKIF9PLJj
+ 32Pbsz46McjWy8s6seQEuq9oYohgwxON8oChXuG/mvYvaGLAVqqRttWCIj/jesWNdP7uXQ4b/l
+ /K+yqOxFDGuLIsYDREzoFbbeYtSGHE/HCHtPcVUJYC+AakDJap3QMEaSTZLD1CnRrjVKE0JY/X
+ L8ALqVSQs8BAAA=
+X-Change-ID: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
 
-On Tue, 8 Dec 2026 15:40:03 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
+Hi !
 
-> > 
-> > The thing is, the tables have to be ordered by address not name. The
-> > setting of the events are done by name but that's the slow path as it's
-> > human controlled. Finding ftrace locations is done at run time by kprobes
-> > and other functions at execution time (hot path) based on the address of
-> > the function so the way the data is stored is optimized for that.  
-> 
-> Does that need to find all possibly locations, or just those that
-> have already had a trace attached (normally much smaller).
+This patchset aims to improve codec event tracing in v4l2.
 
-It usually is to find if the location is managed by ftrace or not.
+The traces added in visl by Daniel Almeida are moved to the global trace
+events.
+They are adapted to trace each field separately and not just the
+whole struct so that userspace can filter on different fields and
+libraries like libtracefs and libtraceevent can be used to list the
+fields instead of parsing the trace printk's.
 
-> 
-> > I really do not see the advantage of storing tracing data with kallsyms
-> > especially as a lot of symbols are not traced.  
-> 
-> The kallsyms code has three big tables:
-> 1) Symbol addresses offsets in address order, 4 bytes per symbol.
-> 2) Symbol names, variable length records in the same order as (1).
-> 3) Sorted symbol names, indexes into (1) (current kernel) or (2)
->    (with my speedups).
-> There is a much smaller table that contains the offsets into (2) for
-> every 'nth' symbol. Currently every 256th, but 64 is a better choice.
-> The kernel I'm running has 124k symbols.
-> 
-> The mcount_loc table is 8 bytes per call and has 47k entries.
-> So you could add 3 bytes to every kallsyms symbol for the same memory use.
-> All you need is the offset to the place to be patched.
+The trace event templates are also reworked to avoid long lines, but
+quoted string splits are kept as they don't cut words.
 
-Note that some architectures (arm and powerpc on some configs) extend the
-dyn_ftrace structure with another pointer.
+A client_id field is also added to each trace event, helping userspace
+track different decoding sessions (contexts). It matches the
+v4l2-client-id value exposed in the fdinfo of the corresponding file
+descriptor.
 
-> 
-> kernel startup reports 46k symbols and allocates 184 pages (16 bytes per symbol).
-> In total that is about 1MB of memory that is rarely used.
-> I'm sure that could be allocated 'on demand'.
+This series is based on the v4l2 fdinfo series [2], which provides the
+client_id.
 
-Possibly. That would be a bit of work though. I'm guessing you would
-suggest that the kallsyms save the locations that have mcount. Note, that
-the addresses are not necessarily at the start of the function. Before
-"fentry", it used to be at mcount locations, which is after the frame is
-set up. This is architecture specific. The kallsyms tables may need to save
-the offset of where the mcount call is as well.
+Also for better tracking, stream on and stream off events are added as
+well as HW run and HW done events to track decoder core usage.
 
-It would also have to separate the conversion of call mcount to nop from
-the pages. That's usually done at the same time the pages are created.
+The main focus is to be able to generate perfetto traces to show VPU usage,
+a perfetto producer using this can be found at [1].
+Other controls can be traced later as well, this patch set only focuses on
+mem2mem type drivers.
 
-I'm not saying it can't be done, but it would be a pretty big effort with a
-lot of invasive updates.
+checkpatch.pl --strict reports alignment issues in the trace headers,
+they are intentional. No other warnings should be reported.
 
--- Steve
+[1]:
+https://gitlab.collabora.com/detlev/v4l2-perfetto.git
+[2]:
+https://lore.kernel.org/all/20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com/
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+---
+Changes in v5:
+- Base the series on the v4l2 fdinfo series [2]
+- Drop "media: Add tgid and fd fields in v4l2_fh struct"
+- Replace tgid/fd with the v4l2_fh client_id in all trace events, matching
+  v4l2-client-id in fdinfo
+- Rename the v4l2_fh_class event class to v4l2_client_class
+- Trace all controls of a cluster, not only the master
+- Only trace active H.264 reference list entries (by slice type), valid
+  H.264 DPB entries and active HEVC DPB entries
+- Add the entry index to the HEVC DPB entry trace
+- Add missing AV1 frame fields (frame_type, interpolation_filter, tx_mode,
+  global_motion, segmentation feature_data)
+- Add missing HEVC decode params num_delta_pocs_of_ref_rps_idx field
+- Fix missing flags, field types and print formats in control traces
+- hantro: Use the cycle count from the fdinfo metrics series instead of
+  reading it in the driver
+- hantro: Trace hw_done on VP9 prepare errors to keep run/done paired
+- Document that hw_cycles is 0 when the driver cannot provide it
+- Document client_id in visl.rst
+- Reword commit messages and fix typos
+- Link to v4: https://patch.msgid.link/20261127-v4l2-add-ftrace-v4-0-24138479002f@collabora.com
+
+Changes in v4:
+- Update visl doc with new trace names
+- hantro: Move hw_cycles in vpu to avoid ctx race in irq with watchdog
+- hantro: trace run before starting watchdog and done after canceling watchdog
+- Trace controls from p_new instead of p_cur
+- Trace controls if there was no errors
+- Add missing EXT_SPS_LT and EXT_SPS_ST tracing
+- Allow fd to be 0
+- Also report queue type in run trace
+- Move v4l2_ctrl_vp9_frame tracepoint symbol to the VP9 code block
+- Use s32 instead of u32 for file descriptors
+- Fix a HEVC flag print in trace
+- Link to v3: https://patch.msgid.link/20261125-v4l2-add-ftrace-v3-0-1d1db48372ed@collabora.com
+
+Changes in v3:
+- Rebased on master
+- Fixed sps_st field size in traces
+- Fixed checkpatch issues (except parenthesis alignment in trace headers)
+- Link to v2: https://patch.msgid.link/20260610-v4l2-add-ftrace-v2-0-9756edf72ac1@collabora.com
+
+Changes in v2:
+- Don't modify the printk format
+- Trace all fields of the structs instead of the whole struct as a buffer
+- Remove fdinfo patches (they will come in another patch set)
+- Fix long lines
+- Rename v4l2_requests.h trace header to v4l2_controls.h
+- Add basic documentation
+
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: kernel@collabora.com
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Detlev Casanova (8):
+      media: Move visl traces to v4l2-core
+      media: Map each struct field to its own trace field
+      media: Add client id to the v4l2_controls trace fields
+      media: Add missing types to v4l2_ctrl_ptr
+      media: v4l2-ctrls: Trace stateless controls when they are set
+      media: Add stream on/off traces and run them in the ioctl
+      media: Add HW run/done trace events
+      media: hantro: Add v4l2_hw run/done traces
+
+ Documentation/admin-guide/media/visl.rst           |   28 +-
+ drivers/media/platform/verisilicon/hantro_drv.c    |    8 +
+ .../media/platform/verisilicon/hantro_g2_vp9_dec.c |    4 +
+ drivers/media/test-drivers/visl/Makefile           |    2 +-
+ drivers/media/test-drivers/visl/visl-dec.c         |   76 -
+ drivers/media/test-drivers/visl/visl-trace-av1.h   |  314 ---
+ drivers/media/test-drivers/visl/visl-trace-fwht.h  |   66 -
+ drivers/media/test-drivers/visl/visl-trace-h264.h  |  349 ---
+ drivers/media/test-drivers/visl/visl-trace-hevc.h  |  464 ----
+ drivers/media/test-drivers/visl/visl-trace-mpeg2.h |   99 -
+ .../media/test-drivers/visl/visl-trace-points.c    |   11 -
+ drivers/media/test-drivers/visl/visl-trace-vp8.h   |  156 --
+ drivers/media/test-drivers/visl/visl-trace-vp9.h   |  292 ---
+ drivers/media/v4l2-core/v4l2-ctrls-api.c           |   15 +
+ drivers/media/v4l2-core/v4l2-ctrls-core.c          |  143 ++
+ drivers/media/v4l2-core/v4l2-ioctl.c               |   22 +-
+ drivers/media/v4l2-core/v4l2-trace.c               |   50 +
+ include/media/v4l2-ctrls.h                         |   19 +
+ include/trace/events/v4l2.h                        |   83 +
+ include/trace/events/v4l2_controls.h               | 2708 ++++++++++++++++++++
+ 20 files changed, 3069 insertions(+), 1840 deletions(-)
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+prerequisite-change-id: 20260610-v4l2-add-fdinfo-a790fceab329:v6
+prerequisite-patch-id: 67cc947b66df690df25d2d46632f221c26c5cbc7
+prerequisite-patch-id: 936e19d965caf476d82f90b230f9a7be5a7056bf
+prerequisite-patch-id: 087431e5b4edafc657446a5104c99eccc2641e94
+prerequisite-patch-id: 15fe104c6da3e977496e8c160d033f92bc44a8f1
+prerequisite-patch-id: 4e26c408287d32dff9a88d3d1a8ad77143949c9a
+prerequisite-patch-id: b04912566b050f39e0e08ca643726a502839ca9d
+
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
+
