@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767215;
-	b=H9328BgbKl3RHIlVy2s/nOrccG/XUm3aHBeWBm4KGrAFjS9Qc9Rbqe8/aIe5I5V42g1d
-	 903hqkmg8GQZiBkeOOl57PXoKNsIaroUp+iox0eSGjgJrDsmbkIAKrOl+62iMM2L+q0xQ
-	 0tqElQiKjjhI0nhloFDd+FaeIjd5ouT1IOrE016VdJku7/4A1yT0nWkijiY3Y5D4wtdhV
-	 3SwAaQsfVBfytabbW3K57FP80G/9iuc6FaIFR91IysKK6+hxewUjbSgeiVxd1zEPTr06T
-	 ybWdGt3DPe9ZWF1dPnGpcDhIDCrFqpia35D3R2+vXHVehUAFnJfBL5CSAoCvDxyHuJQ==
+	t=1796767852;
+	b=L+jDf8ptmCKEHSSSZfAgOTaJNE3g7rgamBvfil5UO87J33wa04dWWu1lvGm9hXPWuQk0
+	 6YQKUOJTf+OAxwgGmemnCsJ2NZxxvXxBn8r+f2vC+5P+BWqfRodNuvWtfYtyS17uC86O7
+	 NrvXFkAbTyCu2sDiqrwRPNSXz4950U1LawmFVlCSCog+qsq/YrVlvMBw5ZhU8Z59UtPTB
+	 pRsp08b5fKULAkRodS+WtUTcwSEkl/8G/bMS3SaG6O98j2+i578fikp43JRbwN2S5Pwfq
+	 f/zDpiDBYBR0R0oUN0IL4SfJ1AwxEXNuIOkuh/Xo25j6xGZ+tiB0vHMP+n+jXg1+dPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767215;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+wSKeHfb/cGF3HoqqMv5J9jKdmyVnpKzY3F/MEYMfGQ=;
-	b=DyCQS7h2gv74Xyfc11IhujX7KZh0apV15tDT5jGpgkiOT5x3eo7RrWs0fwdVtwLNHv0D
-	 m9icX8sIaqSznK4TupDXFOlAPEYpVMF5y4AAKZDoPuwM15JIjaLl613pliZG0xHy9t25U
-	 rio0QaGHlsXbeu3d/wblbumTUUdQ7LW273D/UZH7C3xXNrE/XNkrUWWxrdp8TuHHHMHzI
-	 vk8/u+72rV39xzeidhegLVC2MxslH6bG80UrHH99vupgvwglCvWQzDsox3lwksNyIJMxT
-	 NWkEfMXyNJANZVC8h3hQpUreyPXxFHvI7QGkR3D0Tdr2qk6a6UuGb1pSLHIfwLLWN6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767852;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=+6lZ4P+SppzCpKx7GVg7JyediY4+DGNyOEhL/JEiks4=;
+	b=j+Z9GzB7NOCcTLoIAtcVKDLT/rCddL+CUQhCKbOT7FhnnBpZGsoTf5r1EeAS7DV2zykL
+	 jNknsLUTWXNFc2zTaCbQL61TeKsukGcPWulTFOKcHaa5Kyu836bmZXxkzYtS3iYjf17Fs
+	 CUxcpATEOUB34DYP8ZP1yUduhvuL7j0S2b+kOLH/T98bzSVfL/ATteBB74gcL6Ro70rIF
+	 BrQCXjeEItl/QW2xHwkFlDrr4zSeAY4vZ/qlWdJwgk0srCwZccgQRKymHTzyjztgvLlWx
+	 eGzoiATBkdkabGf/SzK86VTh5uzKoh+Z8lQRZj/Rza1pq1JcfHczqbK4b1HQ9yMb3ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2RrxDYI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B5G/HAwf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF70E606A334;
-	Tue,  8 Dec 2026 22:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDE3606A31D;
+	Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2RrxDYI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321041F0092B;
-	Tue,  8 Dec 2026 22:00:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5G/HAwf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18FFA1F00A12;
+	Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767215;
-	bh=+wSKeHfb/cGF3HoqqMv5J9jKdmyVnpKzY3F/MEYMfGQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U2RrxDYIT3KPcaWkNJbXKcCBAkKMRlYTlLmouVZCkUZb0YGfKtsXqs42mw8DlpLmB
-	 rTRLzsJGc0DXKzTiUUqBs9XV0cowim6roAFhalcOd8pgp34F6THXYUOKUfAUhrwWsE
-	 SlWoi8+icaEAC3kmZ1kWirCINqV8VNOGlPVhHIhbRVZgVSdDrkTz0vjsQjEgd0yPmF
-	 V5Sf0+3mV7Eo09+SinzTSkY4e+Ie+UkKU3PK594HnSL+QXBRIy23cT9Rm1/VLVRjM5
-	 6Ci6Mhtx1LpmsHWhP+GfJsu9MpPTaQZimzcsb04pkSxD9sNhmG3lHB9UA8MPirHFrT
-	 1sitsb8c/URPg==
-Message-ID: <sashiko-outbox-257573@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
- access
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek Parker" <deparker@redhat.com>, bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261208213000.2441599-3-deparker@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
- <20261208213000.2441599-3-deparker@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796767852;
+	bh=+6lZ4P+SppzCpKx7GVg7JyediY4+DGNyOEhL/JEiks4=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=B5G/HAwfP15fpmruxrjYc2iNZ14TDY58kmGAbz0llHivt3DfLdoqQ4BSaJNQV4WaN
+	 awCljjeOdCvqDw27aEuKIJITXR+ygYMhY9fpBIG3HRAxj69HrmUpwFnLNpHPFetpNa
+	 iokWXvRcA5kinIfsTwOlISzfaV2amPsRa/h9ROQBlRl9bnkvkfHnRr95pCUiC9GfyG
+	 cGbbd0FryaFlEd/ifzcaz/Az1yECZyNV5dOAK27w5fXccepyLDGc0biZ1qYmkRK5xh
+	 MBlgUUa5BucVleZqNm/IPES+PVtyuxStB3vu4F3fkDllYJGKK1B9uYmZFO0+G98TBB
+	 uupJW4Mq2Pblw==
+Content-Type: multipart/mixed; boundary="===============5591920491707235219=="
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,104 +49,87 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:00:14 +0000
+Message-Id: <421dd61287aae10c0d538f0fea47eb9e099a2a5542b7670e0cdd47a4ab5dbdce@mail.kernel.org>
+In-Reply-To: <20261208213000.2441599-4-deparker@redhat.com>
+References: <20261208213000.2441599-4-deparker@redhat.com>
+Subject: Re: [RFC PATCH bpf-next 3/5] bpf: Add kfunc to read current user SIMD registers
+From: bot+bpf-ci@kernel.org
+To: deparker@redhat.com,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,tglx@kernel.org,mingo@redhat.com,bp@alien8.de,dave.hansen@linux.intel.com,x86@kernel.org,mhiramat@kernel.org,oleg@redhat.com,peterz@infradead.org,rostedt@goodmis.org,linux-trace-kernel@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] x86/fpu: arch_read_user_simd_reg() repeats full os_xsave() on
-  every read
-- [Low] x86/fpu: arch_read_user_simd_reg() comment falsely claims kprobe
-  safety
---
+--===============5591920491707235219==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 8ef95283b12bd513624218c4d88010b02d3dded4
-Author: Derek Parker <deparker@redhat.com>
+> bpf: Add kfunc to read current user SIMD registers
 
-x86/fpu: Implement user SIMD register access
+TL;DR: Nits only: the commit message doesn't say why the
+in_task()/irqs_disabled() and KF_PERFMON checks are still needed beside the
+frame check, and the is_user_task() test in bpf_get_user_simd_reg() may be
+redundant.
 
-This commit implements arch_read_user_simd_reg() on x86-64 to read the
-low 8 or 16 bytes of XMM0-XMM15 from the current task's fpstate, and
-selects HAVE_USER_SIMD_REG_ACCESS.
+>     bpf: Add kfunc to read current user SIMD registers
+>
+>     A floating-point parameter passed in a register may never reach the
+>     stack. Add bpf_get_user_simd_reg() so a uprobe can read it. Use dst__sz
+>     to bound the write and select the register width.
+>     Legacy perf-event uprobes and kprobes both load as KPROBE programs.
+>     Record the BPF frame while dispatching a uprobe program. Check that the
+>     current frame matches before reading the register. A kernel probe on the
+>     same task can have uprobe task state, but it runs in a different frame.
+>     The same check covers multi and session uprobes without casting between
+>     run-context layouts. Keep the task and interrupt checks and KF_PERFMON.
+>     Keep register numbering and FPU handling in architecture code, as
+>     requested in the earlier discussions below. Document the x86 widths
+>     and the weak kfunc declaration for use on older kernels.
+>     Link: https://lore.kernel.org/bpf/20220512074321.2090073-1-davemarchevsky@fb.com/
+>     Link: https://lore.kernel.org/bpf/CAO658oXvAN12PFQhAQR2UXs78K-1vF3tAefd6-ToEzzQucNM=Q@mail.gmail.com/
+>     Signed-off-by: Derek Parker <deparker@redhat.com>
 
-> diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-> index 80a7f41cf3ad9..07062cf56ff07 100644
-> --- a/arch/x86/kernel/fpu/core.c
-> +++ b/arch/x86/kernel/fpu/core.c
+This isn't a bug, but the sentence "Keep the task and interrupt checks and
+KF_PERFMON." reads as a note relative to an earlier revision.  Someone
+reading git log will not know what the checks are kept relative to, or why
+they are still needed next to the frame check.
+
+Could the changelog say why in_task()/irqs_disabled() and KF_PERFMON are
+still needed alongside the frame check?  For example, irqs_disabled()
+rejects a call made inside a bpf_local_irq_save() region.
+
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
 
 [ ... ]
 
-> @@ -492,6 +493,79 @@ int fpu_copy_uabi_to_guest_fpstate(struct fpu_guest =
-*gfpu, const void *buf,
->  EXPORT_SYMBOL_FOR_KVM(fpu_copy_uabi_to_guest_fpstate);
->  #endif /* CONFIG_KVM */
-> =20
-> +#ifdef CONFIG_HAVE_USER_SIMD_REG_ACCESS
-> +/*
-> + * fpregs_lock() disables bottom halves, or preemption on RT. Check the
-> + * corresponding nesting count before taking it. An unrelated critical
-> + * section can set the same count. In that case we drop a sample.
-> + */
-> +static bool fpregs_lock_active(void)
+> +__bpf_kfunc int bpf_get_user_simd_reg(void *dst__uninit, u32 dst__sz, u32 regno)
 > +{
-> +	if (IS_ENABLED(CONFIG_PREEMPT_RT))
-> +		return preempt_count() & PREEMPT_MASK;
-> +	return softirq_count();
-> +}
+> +	if (!in_task() || irqs_disabled() || !bpf_running_uprobe())
+> +		return -EAGAIN;
 > +
-> +/*
-> + * Read 8 or 16 bytes of one of the current task's user XMM registers.
-> + *
-> + * Save live user registers to fpstate as fpu_sync_fpstate() does, witho=
-ut
-> + * changing TIF_NEED_FPU_LOAD or forcing a restore on return to user spa=
-ce.
-> + *
-> + * A kprobe can run in the middle of an FPU state change. For example, on
-> + * guest exit fpu_swap_kvm_fpstate() switches the fpstate pointer back to
-> + * the task before restoring its registers. Reject nested fpregs_lock()
-> + * sections before taking a snapshot. Under the lock, kernel_fpu_allowed
-> + * and is_guest tell us whether the kernel or a guest owns the registers.
-> + */
+> +	/* Only user tasks have user SIMD state; the architecture checks too. */
+> +	if (!is_user_task(current))
+> +		return -EAGAIN;
+> +
+> +	return arch_read_user_simd_reg(regno, dst__uninit, dst__sz);
+> +}
 
-[Severity: Low]
-Is this comment accurate in claiming that fpregs_lock_active() makes
-arch_read_user_simd_reg() safe to call from a kprobe?
+This isn't a bug, but can is_user_task(current) be false here once
+bpf_running_uprobe() has returned true?
 
-include/linux/simd_regs.h requires a user probe with interrupts enabled
-and forbids kernel probes.  fpregs_lock_active() only checks PREEMPT_MASK
-or softirq_count(), missing irqs_disabled(), in_hardirq(), and in_nmi().
+A uprobe program only runs on behalf of a task that hit a user breakpoint
+or return probe, so a kthread or PF_USER_WORKER should not get this far.
+The x86 arch_read_user_simd_reg() also repeats the check:
 
-An x86 INT3 kprobe runs in NMI context with interrupts disabled via
-exc_int3() -> irqentry_nmi_enter() -> do_int3(), where fpregs_unlock() ->
-__local_bh_enable_ip() would hit lockdep_assert_irqs_enabled().  FPU
-transitions with interrupts disabled also skip fpregs_lock().
+	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
+		return -EAGAIN;
 
-Updating this comment and the commit message to match
-include/linux/simd_regs.h, or also rejecting !in_task() || irqs_disabled(),
-would keep the contract consistent.
+If it cannot be false, could this test and its comment go, leaving the
+frame check and the architecture check?
 
-[ ... ]
 
-> +	if (!test_thread_flag(TIF_NEED_FPU_LOAD))
-> +		save_fpregs_to_fpstate(fpu);
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-[Severity: Medium]
-Does leaving TIF_NEED_FPU_LOAD clear cause arch_read_user_simd_reg() to
-repeat a full os_xsave() on every register read in the same uprobe hit?
-
-save_fpregs_to_fpstate() saves all enabled fpstate->xfeatures (including
-AVX-512 and 8 KB AMX tile state), and XSAVEOPT/XSAVES modified tracking is
-only cleared by XRSTOR/XRSTORS.  When a uprobe reads XMM0-XMM7, every call
-re-saves the full xstate buffer just to copy 8 or 16 bytes.
-
-Calling update_fpu_state_and_flag() without invalidating
-fpu_fpregs_owner_ctx or fpu->last_cpu does not force a restore on return
-to user space on the same CPU, because fpregs_restore_userregs() skips
-restore_fpregs_from_fpstate() while fpregs_state_valid(fpu, cpu) holds.
-
-Using update_fpu_state_and_flag() would limit a probe hit to one save, or
-reading the live XMM register directly would avoid os_xsave() altogether.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208213000.2441=
-599-1-deparker@redhat.com?part=3D2
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48169198490
+--===============5591920491707235219==--
