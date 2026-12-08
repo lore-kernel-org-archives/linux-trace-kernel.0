@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701907;
-	b=YJEAt9Y683WRtBPB62aCdB6LZy0mkNuphDGAQnwQNP8/xlx5zG+F9Stym9fn6N3c9xgh
-	 vQksW4+OGpYZwt2oTUPPVIA6ZbP6NQ8VRFlAMqsYrzev1+eBcgF/sBRTEyYplILJWoxzn
-	 dZzTH7gb9n4Guaz5Onoz3Dfhwgqn25s29WX626aTL5wg3uub+x6jFJCsWeXh8PPiWvqlX
-	 58OmFGS3MnwEVXxAhB17qgJ8zkL40KC0g2LPrNBHipTeKNYUoFlxEjTHAlUfDNzXAvfRm
-	 iktH7punT/t8R33V1V/keGJ4NRYiO6CncxyP/uhKKh+12Tpuwn94XOIe61YiVxCYCMQ==
+	t=1796701917;
+	b=hx9RxoNlqa328XdK8c1kbw16LcoHpFrATrnimdoUuY2SDkkzJtalCIjOxpKOLel9ROOV
+	 QptxaZ6pRJmiqcSoKGvLUFebKixNZ7Z96eIvK0IkQQT7DtBU2fZAG98VLPmFSmFEV28ts
+	 bOSKcvn9gUKX9szEpMDNB8ZRcaPs14816vgG2EkiRcX8xVG750sreR76BT98fyKuG+9XK
+	 unJhW8WGlceSeokLuvRHKe/e3vD1FQ0zi/yl/4fIMuu7js9B+88RO2N/D9zMfl3/lU9dS
+	 l5CJnEV3akVk4BnzB6cLEY7oR5JS1dg4YYK3b5JW5PZCp1WMI2vekw043FSN95T0aPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
-	b=gqRTqKx9PeAOVBrllqukr9xwxxaPjnmkBcyUTMTfOslijJSmiYTxzPayBQIJpswCZY+B
-	 vmVQD2I9C9GmDejKkzzZ0TCnCnJPgvqiJqYWLTNqN1WoFg48+fmLdLjj0QbC8uBZzpHpg
-	 A84m/Yu4DNtTDYk8euTlxgqsMlDVGKDZQZuMMwaelzPH3SlK29TtWDSrlHgYHrhjPTy8Q
-	 ZUGOTjZA+2xY2Af47SK7dat+1f3lCKfgyfh4xsy7EbXb9LCx609tY9NXxiVdFYL0JfXh5
-	 MT32B1TlrhdXlO0z1tYlQOyidSCDknW4XP8AuU8U1b7VQ9wILkwVh/ZfSagviOeaTZg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KQrCuchII0lhOqI2YFPWdbVlGwfaWcO3aHfFl4743wc=;
+	b=vzq07H896+BDfj4ly9c6EFDBJsnv7yV3SGZ/YObUUEMELq1HmKI1Ftuq8OgLaer8QsrQ
+	 PenyfPv9LcYufN5ig7h2Tyh6Kr94BEXaxUvv1CTdY7e0hFM9ndFmZ98C0fy3U81a+BgA4
+	 pZ3tKyTh3XZ0BH18PHgsxaAVlgNeuTRf05Jnb4YAKpQkrYURXybyxfJdRmVUK+WxuFg3B
+	 OiT3oFSfIZs8Jl/Nyniy+koEDHHpXMwv0aAFZ5TEdufT5fns0US4WwLMPEku5p/S2p8rr
+	 CyHoKeZvUshf4uIAZaagDJiJ2qkUwsqjSx3aeHQc0nWoDM2lC1V7slhUM033xnLbmkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1q1GZKC;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7XJZ4Wn;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E45606A330
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E45606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4A360A2618
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:51:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B4A360A2618
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1q1GZKC
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f04ad2c46dso1981375ad.2
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:51:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7XJZ4Wn
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f045b921caso28263755ad.3
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:51:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701906; x=1797306706; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
-        b=Y1q1GZKC74wHPlyIAm7FAs4+OwHx/7ZGFIt4mH5ghgStVhM/rDLXDQ001lRk4T+fqg
-         yiRHWjv/vnxL6lDFAebz2Fl67TwgugK1v1fs0bsdyff3YxiUauOR/t8sYwFq3QYjqIyS
-         bZa6/Gs3MwwSTcQlGhVvO/GH1hxA1WWPeow/tlU6dDQLggatUTinV5ZHhDq2M5NzLAd4
-         dtD4d9CbVrrJe8ArqSzFheJKRMvwQl37y3p29IkCC7eKu7vCR2CmLmysutHZlqbS4Ktb
-         n6zwLvUc+IhlIbHkGorKPE9e3CgkE1xh7pK2UsgiwSwJFoC9Ui/KHt0yZMPdzd4eelON
-         ATqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701906; x=1797306706;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796701916; x=1797306716; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
-        b=Puq4QlhYmnbDt31iLcs5htc8gbw20uCJiibvvjo+0yGw71zJqO0N+ETW5S2gAq3FvC
-         09Eaj9cP0DmQ3B9yM6L9Bcnx8va8cVM5aqC/h7mZw5HySN/04epM3GXWsc0joNL+cvH1
-         Lnoa6xFyC9Affs08Ufg+lahAuqJJqp7qKOYIsUbF7EcBnlmTwc/Qpg6O8uaOMCqNno0I
-         iMQ67SWz9BfTpN0FYo2pkVkPeqBpm74e7ybUqsKYf1uhM38TGWHK/b6fOKaRoiLs/MDm
-         CLG1d8GR+vEsjcqU8F+s9kHzXDfKpaNpXe1oxI2qtdSF/xvrqAfOPAg/jpHlDRsTU9WM
-         yWjA==
-X-Forwarded-Encrypted: i=1; AL+hErGpRHP0ty3nhwQBlqBk8DrNyXkrCjpB6hrX69s9oJC2LnZOSYeodQn0mqPZAnDFnKBnPb1yFmppxx2X7DLOMul2hhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBYFXnVKgqfRzSTfvB9uAh8TscT5xyrgH64k5z4CVH6oHH/xmr
-	bUD69OpCYFnb58CEr5mcQRiugxHUl+pUo8HqDwOm0qj4SFRlMyidJGNI
-X-Gm-Gg: AZFdTZd3e27okfnD3rnfv5padtfdu+915Hyl7tvulArA07JEvfAolrBUmwCuooaQqK9
-	daKaSARGvpWBJrNIKgXW3tUhc+ysmJppNgRBzBIy0Tz6MAeZwrXTMSDiBVfO4/NgOfvrfbEJdrz
-	PrU9BzD+DpD1uipe7XmR8ibK6LsQ++4hJ+tDxGS00egbBrehukEkdPo1B3oDiJ8LuTYkz43SFr5
-	TRfiriZ5JJ+DmtLIigVfAOYI8twxV+gHI/3LC8tC4Lq08vzhUHTt7kQhZt2NYWY6vrljbTbHPJQ
-	rvBQlqwJOKDEaghWABiSfIzxKi9ayiswS7gMU8WGxp8BoxyQd260yv1luoodBnppU4oxhY9+yx+
-	EIAAW6p1ZpXdeIe5PXHUqCQ0caOHSirD+B64OxxPfVFWJ3/vchYXPCJnyRuVCkuBn4vF+peQaji
-	pzQpcQC34NpOkKfXTU5QtGv8NBTCeIyCWNQkF+lymv6ir8FxniUlEgd11KKHumVs+Qu7ohJnIJn
-	5HQCQZ/m5ATzYh/yNZ2OtjICsHhGPO0s1I7H+ABBvickzlTCeR2kj1CEBw+w3I/nIsQmHqgvALw
-	AQRFsU5jO6KcFRQJVt/ijW0pJ/cOX9vwXpipEms1OvLnx9++5sFmRjwUEUqA6FaVuW7a9AA=
-X-Received: by 2002:a17:902:ec92:b0:2f1:8f60:3b88 with SMTP id d9443c01a7336-2f1ba224ce7mr135785045ad.53.1796701906281;
-        Mon, 07 Dec 2026 19:51:46 -0800 (PST)
+        bh=KQrCuchII0lhOqI2YFPWdbVlGwfaWcO3aHfFl4743wc=;
+        b=Q7XJZ4Wnpnu8BJLk3Suuu0yK93xIi2ORZBOC2if57xowi2iJmYRZGp15hZ5pw3hGAp
+         X/WJFmDU6pBaKJnSfr23YfaTbcFbxD/ZcpUU/B5tucKAXFngqCev4vs7SQOQNvHqML8D
+         R6rH2iKiw6/LYPTfj4iIEs2vAPaBvJfVltC0w+S6Wgm9Il56wHgeQa9ABIPm7UrvFzba
+         gfPCB8PqNBefp8Y5SQUjmEfJuQFHOH2g09nrJZm46xxZZn9slYbGM8TaTDQEng7e0mN6
+         3vRxgvcv/Gc/DJYqUtfszqXwnZem2GxbG/8j9hWYE1FHUuUyAwcqaCz3gIQYnlbcsQU1
+         TPSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701916; x=1797306716;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KQrCuchII0lhOqI2YFPWdbVlGwfaWcO3aHfFl4743wc=;
+        b=GljJmjgyyy1TFQs5T77XScOSN4iHuHDy0y4j7UCz7PS/8kjS44ydM8OmVwus979BcX
+         kOunxQwoJuSoqcPZdcT5xmZT01CO8dwG2cfQMW3f3j58jUS08Q5Bn0Qo0UtF0bNJPvRe
+         C7tLAMfgLKg6Uof0UytcygSJyKCEIz6MVmiLHpw/O65vfXaz0N73O/aq9ZYECIAnr7tL
+         YM9yYK2HHJYO8X50JjCDlxSb2PtsaRzupaFq9ZTwnU8ExLWnLFH+CAXNxN9fDmiAKqIL
+         iosXqDo1mfbKBtqdjuE4PCNfUPGHp99BbvwFgmZokfB1OiH/ZqE+0QLT7UO65pKyInMs
+         iTfQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdsl0qgKUoFKsdtvQrrIBbI8tYPMhCgdZ3jfBK66ytq84Sl6/uCqdz8xsRy5/An3htggQytENYaA0DGUvh5xyf92c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3Okg9zl7LltxkUnBIBMEgue4Tab1niRfHcNxoDi7s8VYsQCJY
+	KWGRik6asdlH17wtNqRs+69mTHVprA1idTuFU0JgDYcLJ3EEVJqHl7Q5
+X-Gm-Gg: AZFdTZcMo6lXl0moNjq1SJlE275RrWfBZnqYaSeHYHREEdr6vWSsDYLQj7oq3IiQjbL
+	G0y5pKg/zOORr+NrzKgIdvfUW8aHjVMfuj+34W4+2jEZiWlTE+QeU2FRF6CZ0YDFeENdfXXPQt9
+	Mxko3RLpr0+TAw8CRmglhX1B2Sf4MJekj45r3LTREjhIETOPSRJ2j2sw75UPGZ2H3AEn2ssOIgn
+	5VvFq69b6bN9X8OtOlg3N97ajkFmgGHmhWG+uofDFjBvWAX99NNhXNtGFAsXuXNwkrwEczTJ9l5
+	0ZZ5SImcf2rxJRnfpSRPas+KYcBo/6S3RrAljzND13BI2xXGLc0AlICRXk1MzIoZkfaerTcmmSh
+	gCQekdWnnm7slcLBmp0kTRVI0jLrkwfzG63LOm8HtEwMXi6iyfs6aW0mvoj4VOeLNgvGPP+l1+f
+	UsIpRDdgicKYyXxoJJkxRT/xZ9HjhRDMjiV2Jke8shZql8dXCVuU/zKzbInjJAsnnw341k7wz2R
+	i1WyLBBPK4u+L3Lo8k6vtYJVdXWuMNpiGf7v3xlWPXwxVOVZYgKsrgaApYIo6xI9Ib2RXiK8Y7j
+	CMKwGen8pAVSxfq78rTBWrVYz1no6W7Nz4NzJ31yKAepjBV7aHOi7fGY7fOs6A19gGh0ZzY=
+X-Received: by 2002:a17:902:dacf:b0:2eb:3522:99f9 with SMTP id d9443c01a7336-2f1ba12d041mr123070175ad.17.1796701915698;
+        Mon, 07 Dec 2026 19:51:55 -0800 (PST)
 Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:9507:148b:5e4e:9e0c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.51.38
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.51.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:51:45 -0800 (PST)
+        Mon, 07 Dec 2026 19:51:55 -0800 (PST)
 From: Li Pengfei <ljdlns1987@gmail.com>
 X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
 To: rostedt@goodmis.org,
@@ -91,10 +92,12 @@ Cc: mathieu.desnoyers@efficios.com,
 	linux-kselftest@vger.kernel.org,
 	zhangbo56@xiaomi.com,
 	Pengfei Li <lipengfei28@xiaomi.com>
-Subject: [PATCH v9 0/5] tracing: Add stack trace deduplication for the ring buffer
-Date: Tue,  8 Dec 2026 11:51:08 +0800
-Message-Id: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+Subject: [PATCH v9 1/5] tracing: Add lock-free stackmap for stack trace deduplication
+Date: Tue,  8 Dec 2026 11:51:09 +0800
+Message-Id: <20261208035113.853398-2-lipengfei28@xiaomi.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+References: <20261208035113.853398-1-lipengfei28@xiaomi.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -108,134 +111,498 @@ Content-Transfer-Encoding: 8bit
 
 From: Pengfei Li <lipengfei28@xiaomi.com>
 
-Hi Steven, Masami,
+A kernel stack costs 80-160 bytes per ftrace event, and the same stacks
+recur. Add a preallocated hash map that stores each distinct stack once
+and returns a 64-bit cookie, made of the map generation and the table
+slot, that the stack recording path can record instead of the stack.
 
-With options/stackmap set, ftrace records a 64-bit cookie (map
-generation << 32 | slot) instead of a full stack. A stack stored in the
-map is kept once per generation and exported as text in stack_map, with
-counters in stack_map_stat. A stack the map cannot store is recorded in
-full as before; a stack recorded while RCU is not watching is discarded.
-A cookie only resolves against stack_map records of the same generation.
+Lookup and insert are lock-free and may run in NMI context, so the map
+depends on ARCH_HAVE_NMI_SAFE_CMPXCHG like tracing_map. Reset clears the
+map in place and bumps the generation so that old cookies stop matching.
+The stack_map file that resolves cookies is created by the next patch.
 
-Use case: long tracing on phones, e.g. slab allocations with stacks from
-early boot on, where the ring buffer and the storage are small and the
-buffer fills with the same stacks over and over. With
-trace_options=stackmap, stacks are deduplicated from tracefs
-initialization on.
-
-Measured with v8 on QEMU arm64 (4 CPUs, buffer_size_kb=512 per CPU),
-kmem_cache_alloc with options/stacktrace, the same fixed workload in
-both runs (100 rounds of 500 open()/close() of /proc/self/stat). v9
-does not change the recording path.
-
-                  events retained   retained bytes/event
-  stackmap off           4,867             107.4
-  stackmap on           10,552              49.8
-
-Bytes/event is the ring buffer data kept divided by the events kept, not
-the size of one event. The gain depends on how often stacks repeat. This
-measures retention only, not the CPU cost of the hash lookup; I only have
-QEMU here, where timing numbers would not mean much.
-
-This series is the core, the recording path, the statistics, the
-documentation and a selftest. The binary export from v7, its parser and
-the capacity boot parameter will follow as a separate series once the
-core and the cookie format settle.
-
-I used an LLM for a lot of this, the code and tests as well as the
-comments and changelogs. The design is mine, and I went over every
-change and the test results myself. The patches keep the Assisted-by
-tag.
-
-Design notes
-============
-
-- The hash table is modeled on tracing_map, the map behind hist
-  triggers. The documentation lists where it differs: the slot index is
-  the cookie, an insert that meets an unpublished element records the
-  stack in full instead of spinning, and the map can be reset while
-  tracing runs.
-- The lookup hashes the stack and probes a shared table on every
-  recorded stack. That cost is only paid with options/stackmap set.
-- Reset and free wait for an RCU grace period under trace_types_lock.
-  Both are control paths written from tracefs, not the recording path.
-- Only the top level trace array is supported. A map per instance would
-  multiply the memory, and boot-mapped instances could not resolve
-  cookies against the running kernel's map.
-- The capacity is fixed at 16384 stacks; stack_map_stat shows when that
-  is too small. A boot parameter for the size comes with the follow-up.
-- Turning the option off keeps the map, so the trace already in the
-  buffer can still be resolved; writing "free" releases it. free waits
-  until the stack_map files opened on the old map are closed, so a reader
-  that started before it reads a complete map.
-- The trace output prints the cookie, not the stack, including in
-  ftrace_dump_on_oops.
-- Elements have a fixed size, so an insert only takes one atomic index
-  increment; a variable-size pool would need an allocator usable from
-  NMI.
-
-Changes since v8
-================
-
-- Fix the build with GCC < 10: trace.c used rcu_dereference_sched() on
-  tr->stackmap, whose type is only complete in trace_stackmap.c.
-  ftrace_stackmap_get_cookie() now takes the trace_array and reads the
-  map itself (kernel test robot).
-- Count a fallback when a stack meets a slot that was claimed but got no
-  element because the pool ran out (sashiko).
-- selftest: clear the trace while the writer is stopped and tracing is
-  off, so the last reset round cannot drop the cookies the later checks
-  look for (sashiko).
-- Rebased onto current mainline.
-
-v8: https://lore.kernel.org/linux-trace-kernel/20261107055139.3138633-1-lipengfei28@xiaomi.com/
-
-Known limitations
-=================
-
-- Top level trace array only.
-- Fixed capacity of 16384 stacks, about 8.6 MiB on 64-bit while allocated.
-- Kernel stacks only.
-
-Testing
-=======
-
-- Each patch builds on x86_64, and on arm32 with and without
-  CONFIG_FTRACE_STACKMAP. The series builds with GCC 8.5, 10.5 and 11.4.
-- QEMU arm64, with and without KASAN and lockdep: the selftest in patch
-  5, boot with trace_options=stackmap,stacktrace, and a 60 s stress run
-  of tracing with resets, stack_map and stack_map_stat readers, and free
-  with and without an open reader. No warnings.
-
-Pengfei Li (5):
-  tracing: Add lock-free stackmap for stack trace deduplication
-  tracing: Use the stackmap from the ftrace stack recording path
-  tracing: Add stackmap statistics interface
-  Documentation: tracing: Document the ftrace stackmap
-  selftests/ftrace: Add a stackmap basic functionality test
-
- Documentation/trace/ftrace-stackmap.rst       | 192 +++++++
- Documentation/trace/ftrace.rst                |   6 +
- Documentation/trace/index.rst                 |   1 +
- kernel/trace/Kconfig                          |  13 +
- kernel/trace/Makefile                         |   1 +
- kernel/trace/trace.c                          | 127 ++++-
- kernel/trace/trace.h                          |  15 +
- kernel/trace/trace_entries.h                  |  16 +
- kernel/trace/trace_functions_graph.c          |   1 +
- kernel/trace/trace_output.c                   |  24 +
- kernel/trace/trace_selftest.c                 |   1 +
- kernel/trace/trace_stackmap.c                 | 503 ++++++++++++++++++
- kernel/trace/trace_stackmap.h                 |  23 +
- .../ftrace/test.d/ftrace/stackmap-basic.tc    | 221 ++++++++
- 14 files changed, 1141 insertions(+), 3 deletions(-)
- create mode 100644 Documentation/trace/ftrace-stackmap.rst
+Assisted-by: LLM
+Signed-off-by: Pengfei Li <lipengfei28@xiaomi.com>
+---
+ kernel/trace/Kconfig          |  13 ++
+ kernel/trace/Makefile         |   1 +
+ kernel/trace/trace.h          |   3 +
+ kernel/trace/trace_stackmap.c | 386 ++++++++++++++++++++++++++++++++++
+ kernel/trace/trace_stackmap.h |  22 ++
+ 5 files changed, 425 insertions(+)
  create mode 100644 kernel/trace/trace_stackmap.c
  create mode 100644 kernel/trace/trace_stackmap.h
- create mode 100644 tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
 
-
-base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+diff --git a/kernel/trace/Kconfig b/kernel/trace/Kconfig
+index 35d043b19332..3f8e9a8053f2 100644
+--- a/kernel/trace/Kconfig
++++ b/kernel/trace/Kconfig
+@@ -420,6 +420,19 @@ config STACK_TRACER
+ 
+ 	  Say N if unsure.
+ 
++config FTRACE_STACKMAP
++	bool "Ftrace stack map deduplication"
++	depends on TRACING
++	depends on STACKTRACE
++	depends on ARCH_HAVE_NMI_SAFE_CMPXCHG
++	help
++	  Store each distinct kernel stack recorded by ftrace once, in a
++	  table allocated when options/stackmap is enabled, and record a
++	  64-bit cookie in the ring buffer instead of the full stack.
++	  See Documentation/trace/ftrace-stackmap.rst.
++
++	  If unsure, say N.
++
+ config TRACE_PREEMPT_TOGGLE
+ 	bool
+ 	help
+diff --git a/kernel/trace/Makefile b/kernel/trace/Makefile
+index b0c44f438999..bcd928b39367 100644
+--- a/kernel/trace/Makefile
++++ b/kernel/trace/Makefile
+@@ -86,6 +86,7 @@ obj-$(CONFIG_HWLAT_TRACER) += trace_hwlat.o
+ obj-$(CONFIG_OSNOISE_TRACER) += trace_osnoise.o
+ obj-$(CONFIG_NOP_TRACER) += trace_nop.o
+ obj-$(CONFIG_STACK_TRACER) += trace_stack.o
++obj-$(CONFIG_FTRACE_STACKMAP) += trace_stackmap.o
+ obj-$(CONFIG_MMIOTRACE) += trace_mmiotrace.o
+ obj-$(CONFIG_FUNCTION_GRAPH_TRACER) += trace_functions_graph.o
+ obj-$(CONFIG_TRACE_BRANCH_PROFILING) += trace_branch.o
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index 32997b58a8a0..7f1ad917d932 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -454,6 +454,9 @@ struct trace_array {
+ 	struct cond_snapshot	*cond_snapshot;
+ #endif
+ 	struct trace_func_repeats	__percpu *last_func_repeats;
++#ifdef CONFIG_FTRACE_STACKMAP
++	struct ftrace_stackmap __rcu	*stackmap;
++#endif
+ 	/*
+ 	 * On boot up, the ring buffer is set to the minimum size, so that
+ 	 * we do not waste memory on systems that are not using tracing.
+diff --git a/kernel/trace/trace_stackmap.c b/kernel/trace/trace_stackmap.c
+new file mode 100644
+index 000000000000..75ea3704ee35
+--- /dev/null
++++ b/kernel/trace/trace_stackmap.c
+@@ -0,0 +1,386 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Stack trace deduplication for ftrace: each distinct stack is stored once,
++ * and the ring buffer records a cookie (map generation << 32 | slot).
++ */
++
++#include <linux/kernel.h>
++#include <linux/slab.h>
++#include <linux/jhash.h>
++#include <linux/seq_file.h>
++#include <linux/vmalloc.h>
++#include <linux/atomic.h>
++#include <linux/random.h>
++#include <linux/rcupdate.h>
++#include <linux/refcount.h>
++
++#include "trace.h"
++#include "trace_stackmap.h"
++
++#define FTRACE_STACKMAP_BITS		14
++#define FTRACE_STACKMAP_MAX_PROBE	64
++
++struct stackmap_elt {
++	u32		nr;
++	atomic_t	ref_count;
++	unsigned long	ips[FTRACE_STACKMAP_MAX_DEPTH];
++};
++
++struct stackmap_entry {
++	u32			key;
++	struct stackmap_elt	*val;
++};
++
++struct ftrace_stackmap {
++	unsigned int		map_bits;
++	unsigned int		map_size;
++	unsigned int		max_elts;
++	u32			hash_seed;
++	atomic_t		next_elt;
++	struct stackmap_entry	*entries;
++	struct stackmap_elt	*elts;
++	atomic_t		resetting;
++	u32			generation;
++	refcount_t		ref;
++};
++
++/* Serializes tracefs readers against reset. */
++static DEFINE_MUTEX(stackmap_lock);
++
++static u32 stackmap_next_gen = 1;
++
++static struct ftrace_stackmap *stackmap_locked(struct trace_array *tr)
++{
++	return rcu_dereference_protected(tr->stackmap,
++					 lockdep_is_held(&trace_types_lock));
++}
++
++static struct stackmap_elt *stackmap_load_elt(struct stackmap_entry *entry)
++{
++	/* Pairs with smp_store_release() in ftrace_stackmap_get_cookie(). */
++	return smp_load_acquire(&entry->val);
++}
++
++static struct stackmap_elt *stackmap_get_elt(struct ftrace_stackmap *smap)
++{
++	int idx;
++
++	idx = atomic_fetch_add_unless(&smap->next_elt, 1, smap->max_elts);
++	return idx < smap->max_elts ? &smap->elts[idx] : NULL;
++}
++
++static void ftrace_stackmap_destroy(struct ftrace_stackmap *smap)
++{
++	vfree(smap->elts);
++	vfree(smap->entries);
++	kfree(smap);
++}
++
++static struct ftrace_stackmap *ftrace_stackmap_create(void)
++{
++	struct ftrace_stackmap *smap;
++
++	smap = kzalloc_obj(*smap, GFP_KERNEL);
++	if (!smap)
++		return ERR_PTR(-ENOMEM);
++
++	smap->map_bits = FTRACE_STACKMAP_BITS;
++	smap->max_elts = 1U << FTRACE_STACKMAP_BITS;
++	smap->map_size = 1U << (FTRACE_STACKMAP_BITS + 1);
++
++	smap->entries = __vcalloc(smap->map_size, sizeof(*smap->entries),
++				  GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN);
++	if (!smap->entries)
++		goto fail;
++
++	smap->elts = __vcalloc(smap->max_elts, sizeof(*smap->elts),
++			       GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN);
++	if (!smap->elts)
++		goto fail;
++
++	smap->hash_seed = get_random_u32();
++	smap->generation = stackmap_next_gen;
++	refcount_set(&smap->ref, 1);
++	return smap;
++
++fail:
++	ftrace_stackmap_destroy(smap);
++	return ERR_PTR(-ENOMEM);
++}
++
++int ftrace_stackmap_alloc(struct trace_array *tr)
++{
++	struct ftrace_stackmap *smap;
++
++	if (stackmap_locked(tr))
++		return 0;
++
++	smap = ftrace_stackmap_create();
++	if (IS_ERR(smap))
++		return PTR_ERR(smap);
++
++	rcu_assign_pointer(tr->stackmap, smap);
++	return 0;
++}
++
++static struct ftrace_stackmap *stackmap_get(struct trace_array *tr)
++{
++	struct ftrace_stackmap *smap;
++
++	guard(mutex)(&trace_types_lock);
++	smap = stackmap_locked(tr);
++	if (smap)
++		refcount_inc(&smap->ref);
++	return smap;
++}
++
++static void stackmap_put(struct ftrace_stackmap *smap)
++{
++	if (!smap)
++		return;
++	if (refcount_dec_and_test(&smap->ref))
++		ftrace_stackmap_destroy(smap);
++}
++
++static void stackmap_reset(struct trace_array *tr)
++{
++	struct ftrace_stackmap *smap = stackmap_locked(tr);
++
++	if (!smap)
++		return;
++
++	/* Keep new callers out, then wait for the ones already inside. */
++	atomic_set(&smap->resetting, 1);
++	synchronize_rcu();
++
++	scoped_guard(mutex, &stackmap_lock) {
++		memset(smap->entries, 0, sizeof(*smap->entries) * smap->map_size);
++		memset(smap->elts, 0, sizeof(*smap->elts) * smap->max_elts);
++		atomic_set(&smap->next_elt, 0);
++		smap->generation++;
++	}
++
++	/* Pairs with atomic_read_acquire() in ftrace_stackmap_get_cookie(). */
++	atomic_set_release(&smap->resetting, 0);
++}
++
++bool ftrace_stackmap_get_cookie(struct trace_array *tr,
++				unsigned long *ips, unsigned int nr_entries,
++				u64 *cookie)
++{
++	struct ftrace_stackmap *smap = rcu_dereference_sched(tr->stackmap);
++	u32 key_hash, idx, test_key, trace_len;
++	struct stackmap_entry *entry;
++	struct stackmap_elt *val;
++	int probes = 0;
++
++	if (!smap)
++		return false;
++
++	/* Pairs with atomic_set_release() in stackmap_reset(). */
++	if (atomic_read_acquire(&smap->resetting))
++		return false;
++
++	trace_len = nr_entries * sizeof(unsigned long);
++	key_hash = jhash2((const u32 *)ips, trace_len / sizeof(u32),
++			  smap->hash_seed);
++	/* Zero marks a free slot. */
++	if (key_hash == 0)
++		key_hash = 1;
++
++	idx = key_hash >> (32 - (smap->map_bits + 1));
++
++	while (probes < FTRACE_STACKMAP_MAX_PROBE) {
++		idx &= smap->map_size - 1;
++		entry = &smap->entries[idx];
++		test_key = READ_ONCE(entry->key);
++
++		if (test_key == key_hash) {
++			val = stackmap_load_elt(entry);
++			/* Insert in progress; from NMI it may be the interrupted one. */
++			if (!val)
++				return false;
++			if (READ_ONCE(val->nr) == nr_entries &&
++			    memcmp(val->ips, ips, trace_len) == 0) {
++				atomic_add_unless(&val->ref_count, 1, INT_MAX);
++				goto found;
++			}
++		} else if (!test_key) {
++			if (atomic_read(&smap->next_elt) >= smap->max_elts)
++				break;
++			/* Lost the race; the slot may now hold this stack. */
++			if (cmpxchg(&entry->key, 0, key_hash) != 0)
++				continue;
++
++			val = stackmap_get_elt(smap);
++			if (!val)
++				break;
++
++			val->nr = nr_entries;
++			atomic_set(&val->ref_count, 1);
++			memcpy(val->ips, ips, trace_len);
++			/* Pairs with stackmap_load_elt(). */
++			smp_store_release(&entry->val, val);
++			goto found;
++		}
++
++		idx++;
++		probes++;
++	}
++
++	return false;
++found:
++	*cookie = ((u64)smap->generation << FTRACE_STACKMAP_COOKIE_GEN_SHIFT) | idx;
++	return true;
++}
++
++struct stackmap_seq_private {
++	struct trace_array	*tr;
++	struct ftrace_stackmap	*smap;
++};
++
++static struct stackmap_entry *stackmap_seq_seek(struct ftrace_stackmap *smap,
++						loff_t *pos)
++{
++	loff_t i;
++
++	for (i = *pos; i < smap->map_size; i++) {
++		if (READ_ONCE(smap->entries[i].key) &&
++		    stackmap_load_elt(&smap->entries[i])) {
++			*pos = i;
++			return &smap->entries[i];
++		}
++	}
++	/* Advance past the end or seq_read() repeats the last entry. */
++	*pos = smap->map_size;
++	return NULL;
++}
++
++static void *stackmap_seq_start(struct seq_file *m, loff_t *pos)
++{
++	struct stackmap_seq_private *priv = m->private;
++
++	mutex_lock(&stackmap_lock);
++	if (!priv->smap)
++		return NULL;
++	return stackmap_seq_seek(priv->smap, pos);
++}
++
++static void *stackmap_seq_next(struct seq_file *m, void *v, loff_t *pos)
++{
++	struct stackmap_seq_private *priv = m->private;
++
++	(*pos)++;
++	return stackmap_seq_seek(priv->smap, pos);
++}
++
++static void stackmap_seq_stop(struct seq_file *m, void *v)
++{
++	/* seq_file calls stop() even when start() returned NULL. */
++	mutex_unlock(&stackmap_lock);
++}
++
++static int stackmap_seq_show(struct seq_file *m, void *v)
++{
++	struct stackmap_entry *entry = v;
++	struct stackmap_seq_private *priv = m->private;
++	struct stackmap_elt *elt;
++	u32 idx = entry - priv->smap->entries;
++	u32 i, nr;
++
++	elt = stackmap_load_elt(entry);
++	if (!elt)
++		return 0;
++
++	nr = READ_ONCE(elt->nr);
++	if (nr > FTRACE_STACKMAP_MAX_DEPTH)
++		nr = FTRACE_STACKMAP_MAX_DEPTH;
++
++	seq_printf(m, "stack_id %u gen %u ref %u depth %u\n",
++		   idx, priv->smap->generation, atomic_read(&elt->ref_count), nr);
++	for (i = 0; i < nr; i++) {
++		unsigned long ip = elt->ips[i];
++
++		if (ip == FTRACE_TRAMPOLINE_MARKER)
++			seq_puts(m, " => [FTRACE TRAMPOLINE]\n");
++		else
++			seq_printf(m, " => %pS\n", (void *)ip);
++	}
++	return 0;
++}
++
++static const struct seq_operations stackmap_seq_ops = {
++	.start	= stackmap_seq_start,
++	.next	= stackmap_seq_next,
++	.stop	= stackmap_seq_stop,
++	.show	= stackmap_seq_show,
++};
++
++static int stackmap_open(struct inode *inode, struct file *file)
++{
++	struct trace_array *tr = inode->i_private;
++	struct stackmap_seq_private *priv;
++	struct seq_file *m;
++	int ret;
++
++	ret = tracing_check_open_get_tr(tr);
++	if (ret)
++		return ret;
++
++	ret = seq_open_private(file, &stackmap_seq_ops,
++			       sizeof(struct stackmap_seq_private));
++	if (ret) {
++		trace_array_put(tr);
++		return ret;
++	}
++
++	m = file->private_data;
++	priv = m->private;
++	priv->tr = tr;
++	if (file->f_mode & FMODE_READ)
++		priv->smap = stackmap_get(tr);
++	return 0;
++}
++
++static int stackmap_release(struct inode *inode, struct file *file)
++{
++	struct seq_file *m = file->private_data;
++	struct stackmap_seq_private *priv = m->private;
++	struct ftrace_stackmap *smap = priv->smap;
++	struct trace_array *tr = priv->tr;
++	int ret;
++
++	ret = seq_release_private(inode, file);
++	stackmap_put(smap);
++	trace_array_put(tr);
++	return ret;
++}
++
++static ssize_t stackmap_write(struct file *file, const char __user *ubuf,
++			      size_t count, loff_t *ppos)
++{
++	struct seq_file *m = file->private_data;
++	struct stackmap_seq_private *priv = m->private;
++	char buf[8];
++
++	if (count >= sizeof(buf))
++		return -EINVAL;
++	if (copy_from_user(buf, ubuf, count))
++		return -EFAULT;
++	buf[count] = '\0';
++
++	if (sysfs_streq(buf, "0")) {
++		guard(mutex)(&trace_types_lock);
++		stackmap_reset(priv->tr);
++		return count;
++	}
++	return -EINVAL;
++}
++
++const struct file_operations ftrace_stackmap_fops = {
++	.open		= stackmap_open,
++	.read		= seq_read,
++	.write		= stackmap_write,
++	.llseek		= seq_lseek,
++	.release	= stackmap_release,
++};
+diff --git a/kernel/trace/trace_stackmap.h b/kernel/trace/trace_stackmap.h
+new file mode 100644
+index 000000000000..9fccea9eeec6
+--- /dev/null
++++ b/kernel/trace/trace_stackmap.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _TRACE_STACKMAP_H
++#define _TRACE_STACKMAP_H
++
++#include <linux/types.h>
++
++#define FTRACE_STACKMAP_MAX_DEPTH	64
++
++/* A cookie holds the generation in its high half and the slot below. */
++#define FTRACE_STACKMAP_COOKIE_GEN_SHIFT	32
++
++struct trace_array;
++struct ftrace_stackmap;
++
++int ftrace_stackmap_alloc(struct trace_array *tr);
++bool ftrace_stackmap_get_cookie(struct trace_array *tr,
++				unsigned long *ips, unsigned int nr_entries,
++				u64 *cookie);
++
++extern const struct file_operations ftrace_stackmap_fops;
++
++#endif /* _TRACE_STACKMAP_H */
 -- 
 2.34.1
 
