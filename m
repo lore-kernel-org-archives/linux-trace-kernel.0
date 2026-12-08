@@ -1,102 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796742495;
-	b=Bvir0GOuSsOkXcGlIL4KOri2shBg6m7LLi65zef5WGAx3D+oFet4msceEEKe3HtrjHle
-	 b8HCdTmwyX+ZCg83r4XE9i0UDAsvf4H0k0XL/fsuA3GnASMkAy1uf2kcQcAfpakKo+nQY
-	 JAXsdEJWxoyxvaRdO91i1AHpKA+VtYmuI54Ouadw4/OIX8WThy0Lha/1oeoLrk2+aEOXS
-	 v5pYXLu+2BJ+xS44kdu1kgT/IvJ5Z7MGsyqLChgxdoQ3CyMTtYMKEGepH9NcHJCPbZViG
-	 WCkn1UvHIeyJu+4nzvALXG9tQ3iuMPDwQCdocidHqnOQESnT4KAFqfx45RRzh2ImaVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742495;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796742550;
+	b=Vw6gMiokzSbV/X/8/PVRhKE2f171XqopMYj/JNlLkLwbcX9i+PxOSV/Qgjy2QvnKoxYa
+	 kv98CgbPRvau3eBwkzNjnNfuJ8eIbJZTJdbwL7PveYLz62KjlHpjFKY1brQ336+rGfz+V
+	 GrGvW8Xul0aDvdi61m8jWm7G4zYBuRdojVcXo/0AWF00lpFT0qN9ULCJKb7X4QxHJ7zLO
+	 gSc/tTokyHBSkkW22nDrIJzV3zRnbwGZJJ8rIawe/Jdg+rakPYW7ES1tiPdmTYnooI2h8
+	 xco50IUEniDCYo5vdiKKJMKh2/mDCknvgarQPMbAYGmxUzqwMOST2fcrWTXFLJkV+qw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742550;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6RSNA28cnu96i9Xn+oZzp8R4Clo9XjO4+8tZik66NPE=;
-	b=QShjkCJBAdt7fbzM3BBfszZ0hvgnX/LG0wQErRzTnPVFQp5tVx1WYfdanFtk8TK8MDk7
-	 5NhixMnAq5kaPpqpnVOIFNuueuZ63RjbrTkhqgHY9r18Uw8C1Oi9e6JeA9xJs+UfT2FXQ
-	 HkxS/QXJDGbsH5bx5ZJDaIIPoLgpka47N081C9+NrBA6TgQcMm9eoeBrtNbX+ODsAc01U
-	 ZRo0cXM1OLbZJvqDxHetHI6Qnxidkjsp8B2xlwb0hp3SvL4/L2Kc6grCqoeVisHAEoaU2
-	 4Xd9OKBQxGKFBpElWn7/ecWqtybghY3TG1RhOFkUVSEwPvjGL/60yt254UV0inwHDYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tmOsuG/g6f9m61j1WKsVx/v2iHcm90wv6lebOP2WR7w=;
+	b=P/A35dxEqFNqnFjsRMjj/3cm6pMCfNe1cyY1fINacwWfNc6Cvt7sC2iMAH+IjlsFCoZL
+	 ptl1qK37vMbkQnLo4Ga+NELUJLv2qy+yNeXeGNbci4kyNLypWJ/Ws9Ilnmkq3uV/VOlNS
+	 ttnNHtXN3wa/Nc/BuZdehDsKqPqFTg83/vx/VWeGgXHgKpu56zKPBPrzqU40Wj2HkrjrQ
+	 lZyUC6LgbXG4Vk40mQdmgmjisyFBn8lnycFNvLYQl32A35TQT+itcPSLd2MLla+vcSaaS
+	 95vhNT905ca6OENqDKTNU6WcmVUR0bA8jAS6VsXv20hE6i40UNDJE2dFRp6+De/ZKbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mf4H7yCF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtRsuhss;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D4F606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D4F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B885606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B885606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mf4H7yCF
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f04cf66b67so163164e0c.3
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:08:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796742494; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SgZarurJARG00seys8yY3eSWcsJxmcM2UffRUcTwdKopF5Y5rR5WP6j6QrbBsJrY8+
-         IJ8XRXmt+bYGyH5RL5WO6S8v0HXcLGfq777vDmpBW9RlIFuwZpOIogTu3idkAN6v//TF
-         Wsu4PnNXqLIE9qiZ9Fzl3PDJvRh5asrgm7MQRTx56JET3E4qdn54PQqmeSwczxk2JWGC
-         /bdHlwRy9Vq8CXrMfzq3ACjgJA3HZqauc+aVBj6hcmPABGdhUlMFzgKpHLnsYXzDE6/2
-         X37Slq7o6C3aUCXTCdgrg9GBp2FGwWBkPLHotTSST9NmSl2JUCSPyE81KO09EnlvQICH
-         /qsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6RSNA28cnu96i9Xn+oZzp8R4Clo9XjO4+8tZik66NPE=;
-        fh=k7DnesuKQNB0b4HS40QTMgoZ6zA+T2FXYXbCr2gYusc=;
-        b=hvVtoC9uYb5sSzaXG4a8EOWu9DLic3bWLV9C0Xyqk9GbFFgYzCRRWSt+akUZ10Kszs
-         t/VwGNt6U5wkBW5khgNCByyzbDF4MZDI1aXZDOtNr6+ixIZfMJMQttmLNnABkoTMUP8e
-         ipR8Cea4TrlYm0gJ6JujIPsztI1zSrIBDWlgGWUNAXGkMj0D3/AhjIsHKA5HkhEklMnM
-         s/a+Z6G2c4EYjd0NmP6k0SAJj89ZwPGaU1zHL3EdhIpd+cOBuo9kFY/jkE9xtTIDrdOe
-         e709MmgSL0fC0TRUTfzmcK7w11b3DKFq9hgS7qOm/BeJvhf+P/h5wJaKwqU3lXgo7R5l
-         X9fg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtRsuhss
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so3103180f8f.3
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:09:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796742494; x=1797347294; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796742549; x=1797347349; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6RSNA28cnu96i9Xn+oZzp8R4Clo9XjO4+8tZik66NPE=;
-        b=Mf4H7yCF5Iv94UxP1oe85qU++uf5WHqNJP63J36ryAzbCGN5p0m7hJBVyA69UczPo7
-         B3xlmZLpGMeuR6Jw7tE3BAaE8eQ4Eh2BTyA3+4vw+LGmsHgt2jqQJbD6bVpnKBvy6Qrb
-         l3xreT311vT9btpOWTWCuna5MGf9IqvjwTFDnv2OrjRChtHhiDWLv4S6wxB2ODa5ATUn
-         MifAVThmeBu4JdArNb0B3tNq7xAhSTg1/BGWsXqHRSXT5sVQBOqiZAHTeqxb6Z+eSiI8
-         3Ou384gzED8YdMXq2r7xQSLggCvIIeDobXy716DsP01EZgfZyRZ+DSInBEtJ96RWnMbk
-         MWUw==
+        bh=tmOsuG/g6f9m61j1WKsVx/v2iHcm90wv6lebOP2WR7w=;
+        b=XtRsuhssH7fwYaJPOywgxrAOUDTCoWRQpS5QwW8a1FZZsqY1hmQNZczhvlBrDelbCD
+         lT22tWS5rmCMzA/kC2C5MCirPAkpkJivVbapRBno0vlDjB1SFYKxI8y5YOfBDTeMvmpq
+         /VdMh7tmRIvDbVOW3IqRAcXnxGJ3vXQLmSL/CDjV5QvboWtcnMkyr4q75psk2FX6KA/z
+         HtqAlDiOHts6HiSj67s5AV9yv8pt8MSQM18BdUqJiKjpoLrGYwXcE2UaGp1vBaRNB/v1
+         noZrPp1rPsJLMd7ROcOzFyZ9WCloZV9Vmgd5V7mTOroToD7JkZy8DCv+O2mdxuKUrD2o
+         uF6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796742494; x=1797347294;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796742549; x=1797347349;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6RSNA28cnu96i9Xn+oZzp8R4Clo9XjO4+8tZik66NPE=;
-        b=OaalAF5SgzrP/2KTUFYK3t7faJjNUcG6+FdYlTRZc+8kzr1+5RWU0LSlY1E3OOQyFj
-         63IKMIe4FG6thPyohkb3/N0ILr1F6sOGR1eXszMrnmghndwXZoo/Fs+nURNQKPyHsHxJ
-         0oC8ggqvngAt+TgNh8VqPFjL1+ZDlGShKsOh1fkPv+aM7mIipt+OoEhCuWLAr41Fg/bd
-         QDuOl3fvtLec+Ffix1YsEbt5SYghGT38A8v+u9lSKmWHBZl0xMMCsJ5Paxy/QbQfkBnA
-         L4OBh17VoPpeP0T/mJq/kMML8rsc2FTjuAYMkPeaJZc5gnx88zepbigDMiN4cpsFp7zZ
-         RkEg==
-X-Forwarded-Encrypted: i=1; AL+hErFISuC6ziDdYRWWIHChZTpGrH5fWI5o51V0Wr1JA1hV3m3WvqStiJ74CtcRIakUhK9TY3zi1MMy8dim8qCxTJBf6to=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAqlOajbn+Opcz5G1t5AIROOU3BtPG1XC1FN6IkyG0Bgjjmee+
-	M4MPZIIN+nttrN3iObtaQ6VHiqh+CpqcJL36nnWgG6jLFt6iBpYTZMDXB6VVVxy/cUfoMxzRFe8
-	Qbbsyth+ZNkQWD/5R1FppSzZSvQAiI6eRIQ==
-X-Gm-Gg: AZFdTZccoiNPPOuBByxWn/4yORN0scFo+we3Y09fgTpBMjUxYoWD+PttacARj7IUzMS
-	XtQ0ACnuh6dXmVP5saJnSt5ofH8aiwMw3ARq16CJaBpNs0nXwIsb/Q7mg/F7wT8Xl7Sq9gU6jo0
-	nD8q+UkXRNp3IPCIALyHO5jJ9EMvBqn8bH4LkWH8mcNEmIbGJyuFPgg6UaC5q0UCzrESZt+U+Ov
-	9+KgxmmwavqdUnDq5LfQGW7PvKYeVw9sMqiKn4qbgEqn6cAznLgAujHxeIT62vHptkNga/f3oP0
-	qaWYur1YXf/8NkDkO1ZUW+zD1q3DsOWbwZ/iAhEulsEsx0ITv6enWjAvevwI+59T6tt1281vbir
-	wWB18acpg4KSJZ8sqe5mWkzszJGbRVBGuPAH+ozAd3y6IoZ11+dt1squ/XDGC8XVG2btAGZC37I
-	sS9DkvEqHY9NuZPK/x5/hDd9qRdUizdEBokAIyrsfQRuZr91+VMwaPHCYGczN40NF2Ntr3lG3Sm
-	UO20gplFeDKu5llDZcWgI1SHwjdNHaSg5LJwcrZ0r1CrbhEAGyPCaeXv4J+YdRsr7cGG8dO
-X-Received: by 2002:a05:6122:3402:b0:5eb:2a6e:d3a7 with SMTP id
- 71dfb90a1353d-5f01cfade3cmr12382070e0c.12.1796742494028; Tue, 08 Dec 2026
- 07:08:14 -0800 (PST)
+        bh=tmOsuG/g6f9m61j1WKsVx/v2iHcm90wv6lebOP2WR7w=;
+        b=ICOI0NCJJ+HmJDO3E5clzN7Rr6zBpXvk3DsgXAV65OcRmzBjIFc81YFQp9LEkUDjF8
+         52dYOknTqZTsYZhVcaaHa4PewPSA0gqRy2XVh6CcfZrxd4xYN1fI8s5jsmuxENWNmZDr
+         m4IMbx53gcJHAmOnEjlWbS5xY5LMXeVYTTCFNo7LVxpZ/OaESUb61dZ5sXZpMpx24QDo
+         MA7OvZiv2Cvn8cFp8Fk9eBQokjDeupsHxphYAC4JSzaufNJ3xInAzjYJVwdoFdXykkuB
+         IZXlYGfhKEe6U2HVvFVRxQDSA80LdH8KmPiRs22XPWzKPPfjVQIt04IOAHSfIjR4tDkr
+         tS1g==
+X-Forwarded-Encrypted: i=1; AL+hErExE9BMeKDf+Ry3/R3xmllyh3uMIMwp5tlChXXVwx7cnQIJ2ZbJcZCId9FBODX/V9eDK1PwCKcrXLqfrKGMfTJWQiI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgQUx6dpCMqGMM0MRvTQ35lPMc48Ep+WZ2kTq/GQXnsb5KCcMO
+	3NUfTZOMeetAZmRlI9Sh0tsXf+yl7DeG+fmGmeQ5Tk4ddXFZn/TMKEcU
+X-Gm-Gg: AZFdTZefpCsoQMOF76NX1gtZ3no00qtrRw4G+Idu4vZsausL+nu8HXOK/2qeCEAYGUb
+	x/Vdic4xNsB673nRoCrAci7i5a6D9aRCK4lsP4EbKDU5r0bmhoYdRrRrSIVoQNvghykIQEDwlm6
+	+lCw2MLIrcylRDendNhRXhE7bLRJ/Iwun93l/19aosQCMbTfY3637ni3ziLVB1GA6g1mT61H+CT
+	p2JRy4vnqAhR2zi9Ppn2qgqVWlj01zKUblVqpuoUYGYpZcAf/rJxJv/qqJ9mAiJmplPAuBLGiOY
+	FsqOji011x/WSsYZnV56zQHe4ec8NBMjA2XM3SUIjLCJfeaL+am4hTE+ZKCTNwoEMb+CWsLvxjy
+	ro/P6H2fEIcRIbZ0EhTw6U+V/+E5lIhKGlz1pOGo1WiLzihGIveNrMXZWo/5zCuUzbrZAiCj+PU
+	WQHqEkDQCpRXWX9rk2YAFKr6ZhGp9gL8wnLFt+d+LlAxM9gEgj7+6dL40xu2m0AYi8UMWOjNAxR
+	PnzECOG8H2BH05eNJLnWHqLAyXaRXce110PINhlw9aTNpZMIlmkgGrtGrzyqCM8rOaXF9ldoM34
+	9jQJlIua5RMcY3PPf2APyKBb4YLPR+1EsIectjZsvSFkMuycUCpDidEv938tAIlh
+X-Received: by 2002:a05:6000:455c:b0:4ac:f79a:28ab with SMTP id ffacd0b85a97d-4d1e2b0791dmr21354479f8f.8.1796742548631;
+        Tue, 08 Dec 2026 07:09:08 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm32427998f8f.11.2026.12.08.07.09.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:09:08 -0800 (PST)
+Date: Tue, 8 Dec 2026 15:09:05 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261208150905.4498ed75@pumpkin>
+In-Reply-To: <axf6aCvtRMOljYGi@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<axcMzCDtSkvU_6Oo@wp.pl>
+	<20261207151259.6856a23e@gandalf.local.home>
+	<axcevklltJ7smt4e@wp.pl>
+	<20261207233121.3be2a7f0@pumpkin>
+	<axfbqM9a1IV-qRjg@wp.pl>
+	<20261208112914.689f047c@pumpkin>
+	<axf6aCvtRMOljYGi@wp.pl>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,141 +117,138 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796599025.git.edumucelli@gmail.com> <cover.1796639569.git.edumucelli@gmail.com>
- <075c4754f9116b96487b72f48d7df3929151550f.1796639569.git.edumucelli@gmail.com>
- <undine-1796741964365578949-89ac709a399787cc@undined.local>
-In-Reply-To: <undine-1796741964365578949-89ac709a399787cc@undined.local>
-From: Eduardo Mucelli <edumucelli@gmail.com>
-Date: Tue, 8 Dec 2026 16:07:36 +0100
-X-Gm-Features: Aa3M54rsfTkWwvkmfZhvCzUR3O2JX28JVbgdsFseebZ72tlf7kDss4NPsUIVE-U
-Message-ID: <CAK0NWSOnw-gtp4+YtWpfbokzdqpx+1em4cjBJ2ceEf643gX4ug@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] tools/bootconfig: Return success for -h
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Masami,
+On Tue, 8 Dec 2026 13:39:04 +0100
+Stanislaw Gruszka <stf_xl@wp.pl> wrote:
 
-No problems, appreciate your review.
+> On Tue, Dec 08, 2026 at 11:29:14AM +0000, David Laight wrote:
+> > On Tue, 8 Dec 2026 11:27:52 +0100
+> > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> >   
+> > > On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:  
+> > > > On Mon, 7 Dec 2026 22:01:50 +0100
+> > > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > > >     
+> > > > > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:    
+> > > > > > On Mon, 7 Dec 2026 20:45:16 +0100
+> > > > > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > > > > >       
+> > > > > > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > > > > > functions to module code at build time. That would remove the need for this
+> > > > > > > > patch set.        
+> > > > > > > 
+> > > > > > > One possible reason is the build-time overhead. It has to be done for
+> > > > > > > any build module (or some program has to be run to filter modules
+> > > > > > > without weak symbols).      
+> > > > > > 
+> > > > > > That wasn't the reason I had. It needs to do the work at runtime too
+> > > > > > (sorting the tables). The overhead of this is really small for build time.
+> > > > > >       
+> > > > > > > 
+> > > > > > > What I'm proposing is essentially like:
+> > > > > > > 
+> > > > > > > #define __weak		__attribute__((__weak__)) notrace      
+> > > > > > 
+> > > > > > Yeah, but this then does make it impossible to not trace weak functions
+> > > > > > that are not overridden. It may not be a big deal for you, but it removes
+> > > > > > the tracing scope.      
+> > > > > 
+> > > > > Yes, that would make them impossible to trace. But we are talking about
+> > > > > only ~30 functions. All but four of them either return a default value
+> > > > > or have an empty body. It might also be possible to make those four
+> > > > > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> > > > > that.    
+> > > > 
+> > > > Aren't those the functions that are overridden my a real function (with the
+> > > > same name).
+> > > > The ones that aren't overridden still get called and you might want to
+> > > > trace them..    
+> > > 
+> > > Well, yes, my concern is the cost of keeping those few functions
+> > > traceable.
+> > >   
+> > > > I'm not sure whether you can use a weak symbol inside a loadable module
+> > > > as a stub for one that may be in the kernel.
+> > > > I'm pretty sure that works for userspace shared libraries.    
+> > > 
+> > > FWICT a weak function defined in a module can only be overridden
+> > > by a strong definition at module build time. So from the .ko file
+> > > we already know whether the weak or strong definition is used.
+> > > 
+> > > What is causing the problem, and being root issue here, is that
+> > > the linker leaves the weak function's code and its corresponding
+> > > entry in symtab.  
+> > 
+> > But doesn't the tracing code have to look up the names in the symbol
+> > table in order to return the names to the user?  
+> 
+> Yes, and for an overridden weak function, the kallsym lookup returns
+> a different symbol name. More details about the issue can be found
+> in this thread:
+> https://lore.kernel.org/all/20250102190105.506164167@goodmis.org/
 
-Thanks,
+Ok, so an application needs to be able to read the 'list of functions'
+and then select the 'nth' one.
+If the list is generated by a filtering scan of the kallsyms table then
+you just need a lookup table to index back into the full symbol table.
+Like some of the other lookups that could use a sparse (1 in 256 or 1 in 64)
+table followed by a short linear scan.
 
-On Tue, Dec 8, 2026 at 3:59=E2=80=AFPM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
->
-> On Mon,  7 Dec 2026 11:32:49 +0100, Eduardo Mucelli Rezende Oliveira <edu=
-mucelli@gmail.com> wrote:
-> > An explicit request for help prints the usage text and exits with the
-> > same failure status as an invalid command. Shell scripts that check
-> > whether bootconfig supports -h therefore report a failure after it
-> > prints help successfully.
-> >
-> > Advertise -h in the usage text and return success when the output is
-> > written. Share the stdout check with the display modes so -h also
-> > returns failure if stdout rejects the help text. Keep the existing
-> > failure status for invocation errors.
-> >
-> > Test a successful help request, a missing operand and a help request
-> > redirected to /dev/full.
-> >
->
-> Also, NAK. I think this is over-engineering.
->
-> Thanks,
->
-> > Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-> > Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-> > ---
-> >  tools/bootconfig/main.c             | 21 ++++++++++++++++-----
-> >  tools/bootconfig/test-bootconfig.sh |  5 +++++
-> >  2 files changed, 21 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-> > index 1a0ac55ba3eaca..4f736934805ce3 100644
-> > --- a/tools/bootconfig/main.c
-> > +++ b/tools/bootconfig/main.c
-> > @@ -538,12 +538,23 @@ out_rollback:
-> >       goto out;
-> >  }
-> >
-> > +static int flush_stdout(void)
-> > +{
-> > +     if (fflush(stdout) =3D=3D EOF || ferror(stdout)) {
-> > +             pr_err("Failed to write bootconfig output.\n");
-> > +             return -EIO;
-> > +     }
-> > +
-> > +     return 0;
-> > +}
-> > +
-> >  static int usage(void)
-> >  {
-> >       printf("Usage: bootconfig [OPTIONS] <INITRD>\n"
-> >               "Or     bootconfig <CONFIG>\n"
-> >               " Apply, delete or show boot config to initrd.\n"
-> >               " Options:\n"
-> > +             "\t\t-h : Show this help\n"
-> >               "               -a <config>: Apply boot config to initrd\=
-n"
-> >               "               -d : Delete boot config file from initrd\=
-n"
-> >               "               -l : list boot config in initrd or file\n=
-"
-> > @@ -577,6 +588,8 @@ int main(int argc, char **argv)
-> >                       render_cmdline =3D true;
-> >                       break;
-> >               case 'h':
-> > +                     usage();
-> > +                     return flush_stdout();
-> >               default:
-> >                       return usage();
-> >               }
-> > @@ -600,10 +613,8 @@ int main(int argc, char **argv)
-> >               return delete_xbc(path);
-> >
-> >       ret =3D show_xbc(path, list, render_cmdline);
-> > -     if (!ret && (fflush(stdout) =3D=3D EOF || ferror(stdout))) {
-> > -             pr_err("Failed to write bootconfig output.\n");
-> > -             return -EIO;
-> > -     }
-> > +     if (ret)
-> > +             return ret;
-> >
-> > -     return ret;
-> > +     return flush_stdout();
-> >  }
-> > diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/tes=
-t-bootconfig.sh
-> > index 05d88b20a251fc..262a379742219d 100755
-> > --- a/tools/bootconfig/test-bootconfig.sh
-> > +++ b/tools/bootconfig/test-bootconfig.sh
-> > @@ -41,6 +41,10 @@ xfail() { # fail test command
-> >    NO=3D$((NO + 1))
-> >  }
-> >
-> > +echo "Help command test"
-> > +xpass $BOOTCONF -h
-> > +xfail $BOOTCONF
-> > +
-> >  echo "Basic command test"
-> >  xpass $BOOTCONF $INITRD
-> >
-> > @@ -290,6 +294,7 @@ if [ -c /dev/full ]; then
-> >    xfail bootconfig_to_full "$TEMPCONF"
-> >    xfail bootconfig_to_full -l "$TEMPCONF"
-> >    xfail bootconfig_to_full -C "$TEMPCONF"
-> > +  xfail bootconfig_to_full -h
-> >  fi
-> >
-> >
-> >
->
-> --
-> Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Placeholders for the 'weak' symbols could even be added to the kallsyms table.
+The minimal cost is 5 bytes - 4 for the address and 1 for a zero length name.
 
+> > That is a slow(ish) path and the symbol table has the weak symbol flag.
+> > What you need is a marker in the symbol table that the function is
+> > traceable - then you can scan the symbol table and return the function
+> > names that have the marker set.
+> > 
+> > It wouldn't even matter if the 'call mcount' weren't patched out of the
+> > weak functions - they shouldn't be called anyway.
+> > 
+> > The combination of the 8 byte mcount entry plus the 16 byte per-tracepoint
+> > data is about 1MB on my system.
+> > Pretty much never used.
+> > Yes, if I trace all kernel functions I need all the per-tracepount data.
+> > But that is a very slow path and slows the kernel down significantly.
+> > (I've only ever done that to find a call graph.)
+> > Even if traces are added, they will usually be to a small number of
+> > functions (to my mind anyway).
+> > 
+> > That is really true for both kernel symbols and modules.
+> > 
+> > Big modules probably ought to have the compression (etc) done by
+> > scripts/kallsyms.c done on them.
+> > Ideally at build time, but I suspect it is doable at load time.
+> > The patches I posted (did you look at them?) speed up 'lookup by name'
+> > by a factor of 18 for kernel symbols as well as improving the compression.  
+> 
+> I haven't looked at the patches yet.
 
+The big speedup came from making the 'sorted by name' table index the
+list of names (rather than being the ordinal of the symbol which requires
+a linear scan to find the name from the 1/256 index table).
+I also 'stole' one bit from that index table to indicate that the symbol
+name is the same as the previous one.
 
---=20
-Eduardo Mucelli R. Oliveira -- http://eduar.do
+> The idea of storing traceability
+> information in kallsyms sounds reasonable to me, but it would also
+> require quite amout of rework.
+
+Driving the whole thing from kallsyms and just using the mcount_loc
+relocation information to mark which symbols are traceable would seem
+reasonable.
+I'm probably the current expert on the kallsyms code (not the module bits).
+It'll be a few months before I forget how it all works.
+(Or, more to the point, obvious ways it could be make more useful/easier
+to use.)
+
+David
+
+> I think Steven should comment on that.
+> 
+> Regards
+> Stanislaw
+> 
+
