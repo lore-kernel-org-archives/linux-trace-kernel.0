@@ -1,74 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740352;
-	b=xMeDjgOEM/h/kHtqIyaewrWHDU3jtMh+eGDxlcNvlepAyCfylcM9PoMBQo9EU9/n9Llk
-	 oM5az/nw0MciBcNAA87OWC48LLjfX3tJfkbIT20t4u5Jog75g4hqj5TxzAmTHiBhYJRZO
-	 vch7CEbMYzPgEX58otCWMk7Rnmvs6gSofy48EO1P6UmVOaRSDRR/4C6IK07FbqMD1Gfdq
-	 wvhv5QR2s/ox+/smxRWEnZ1j9Ia5/PsiqnnxkCjSFykRrSnA6Nu/8Ww714dV3Z2ZV1PY4
-	 d+tx/ugoLYJ9SpmRFFDjdX/I/J6fMY7MtPsOvBnY/wmk24HhlHiaGs+Q02zOzlwcBJw==
+	t=1796741607;
+	b=qbSUrlL4iaoJ9v0s9MxXQKQlU4wAtIKfInMheBoYS6k/FpZ1a5Ofw0x0/ILDmlyRp1O0
+	 6aiFfdpy3YEoNIpzZggqI/qj8+VXVhAr93/xKLS4RQFL/l0VXqUMU9fzKX5/FRuYxaFGc
+	 iP6Nh4aTxcO4LIbsvqQeNob0BZzbX5npHlXTxn/XeqKPi4z9kb2ZptbUoQxa+8TQ5s6pl
+	 QUzNGT1XvwDMP83s+/YIRNYKYGaSY822OhaAKJ5UksZZ80R86hmZCgUXTLOa2wwro+BQ9
+	 0NCnzsHFqUTc1oYOlIQjhE6QdokZySf/UIpRjkvOxweCVKpPUvEXfOFBlVxmbTJCs/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740352;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=KtJwhyYIDD2cypQh4pYvRsC2Ayh8JAORPxwpFOFzykM=;
-	b=qb3X48vbioSZvnsw85xtKv1tk4seuVoJ8ZXL3dmi1D+gNHhCCVXJK95Q2jkWMIXEC1Oo
-	 fcJac5WnSTrvJfWiWN338YwtyDjVN2O6lW1PinqYVlVS8suCf3YlliBT3XKmzMC9cbN9A
-	 fC2+cyjuyC/mLKoGpicHtW++SZf1jts0KEwQYFpC8U2l9p02J41Q/E44Vqf7upyLMVN9A
-	 XV3x6VFAlSI1k/HiDEWBgpC0XiOPi6CJnTas47vcXh/oLyeed4iBEBCaj9+PFmOFbJ4wV
-	 teQJib4T8Ys31P2vCh6+Xp1pNYplhlYITnDaRkyJw9C5M2sthCTovWJ8fTxpsaSeSsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741607;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
+	b=jJcwTO6n65eJHIysd/LnmMMpJ51nACy48ZW89LS+3p8XtynhAxrL92ySCP/47rmm9TRC
+	 RlSbOVctC+4ev8An8ZP/XXMaE2OduHjFOj1aldadA6LfrRooDbYZ7qSMu1aPd5Az27TLe
+	 o8Mo57h+17Omo0aTm9Vaeux5IazJ9rvQGj3wOS1mzgwUqTgvtSPUfrjYoVHBpLI0UkQ8g
+	 CKco7rplLwT1MV93356NZ2LdjcKbS2HS/3bo7CVMQLtLEQLrejG1LLvBjlFIJVYSUdar/
+	 c5NW4F4B8ZrwMJCdhhcTyxOQibiPNPRFTEL2tPKQpZ5pmvuiageX85dh5eActmXbpxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=cMog0Z8g;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JkAfDzMa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="MgJZlV/q";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C16606A31D;
-	Tue,  8 Dec 2026 14:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C16606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C67B606A334;
+	Tue,  8 Dec 2026 14:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C67B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=cMog0Z8g
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DF8FDC0C78;
-	Tue,  8 Dec 2026 14:32:22 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 343BA20015;
-	Tue,  8 Dec 2026 14:32:19 +0000 (UTC)
-Date: Tue, 8 Dec 2026 09:32:17 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Stanislaw Gruszka <stf_xl@wp.pl>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com, Masami
- Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261208093217.78d9ac07@gandalf.local.home>
-In-Reply-To: <axf6aCvtRMOljYGi@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-	<20261207151259.6856a23e@gandalf.local.home>
-	<axcevklltJ7smt4e@wp.pl>
-	<20261207233121.3be2a7f0@pumpkin>
-	<axfbqM9a1IV-qRjg@wp.pl>
-	<20261208112914.689f047c@pumpkin>
-	<axf6aCvtRMOljYGi@wp.pl>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JkAfDzMa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MgJZlV/q
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796741605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
+	b=JkAfDzMau039BJNEvIFZK1TKuvYZAR+fDLr1nlQIp5RijDk1Hcpgrkozk6jbWcUvMtnGht
+	st6dIElHkiZA3wjqeO3pamHAxTuD6PhaO7oetAk0JN0/82b9bEjvYu8ZMqIBomq3DFhU7s
+	txcgKjUCMnNfnEiDZc+MN/2qSHS1tuCyCnznf0h8PSg7K28fNZQict4kzbd844OP8LX22p
+	4ScuBwV4/Z0/990n0d8KIAXSyIjwfr5N0qpGO2Cwevsqnbn9Vk1k5f9t+5IUUuwKhaZd6u
+	sGFGb6NgDvJudJbZm0IJzx3Kt6idWikhwGpmKfXqO6fz4dh0bI1Ugj8iNbHOAA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796741605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
+	b=MgJZlV/quSCbTo5e8esTZujGW3WUu+m1nk4Ks33tpaO3W+yBrJLYMoOz0U36MeWnsEevz0
+	v7AxUj5i8UlNJVAQ==
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Alexander Shishkin
+ <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian
+ Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Andrew Morton
+ <akpm@linux-foundation.org>, linux-mm@kvack.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Balbir Singh
+ <balbirs@nvidia.com>, Justinien Bouron <jbouron@amazon.com>
+Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
+In-Reply-To: <20261207110400.1032794d@gandalf.local.home>
+References: <cover.1796634200.git.namcao@linutronix.de>
+ <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
+ <20261207110400.1032794d@gandalf.local.home>
+Date: Tue, 08 Dec 2026 15:53:23 +0100
+Message-ID: <87o6avj02k.fsf@yellow.woof>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -78,31 +86,20 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 343BA20015
-X-Stat-Signature: nsh8ordhhdsish4cgx64pwhuhdcjw116
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19MpUTsLAbCyGPGuUkw3hkFw2KtCILt+0Q=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=KtJwhyYIDD2cypQh4pYvRsC2Ayh8JAORPxwpFOFzykM=; b=cMog0Z8gz7pRlyWiP4wttKDvSWT66bAevXfFgqH4aEuJzZn7Y5emOdqXmfTa1K7YzKX5oY/3dJs1hqZ201AcRaextvhAGcP2Cj81ZaeGwZZWuK59N29AO2lN7rg8043nz2YHswdOP4/p15eUTjxfNEXa+hx/gM2RiAR0J5SvA+g=
-X-HE-Tag: 1796740339-431474
-X-HE-Meta: U2FsdGVkX18K4E2ma7d/yiDmBhOxi2HpbmS2TeoBTossNNMwuh3Ve0cKOv/S3TW3hsmQxIhTEmtzLEXmJxBuFsWs2S0OetAbSYbq4BLYAprLwTSuDYMH9Z72MF8vD8uxWPKtS0DrFNtteikE2HTO5VavvRaLgZZ/7qltyUAvBswAhkuDfOdRL1ZAoc84wsz8BmhAN42tppRacU+2g+wO4DLwhyrrPpdYQUYz/yp+Yja9tUbOcIaFbqnKqG0lZ1ub/YRbvyJU1o42Y7V0OOILfz6V1Uj+dXvAW60MpoQGvwdfGjANErMRI2q/XbsyqqXC
+Content-Type: text/plain
 
-On Tue, 8 Dec 2026 13:39:04 +0100
-Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+Steven Rostedt <rostedt@goodmis.org> writes:
+> BTW, there's been sever requests to me about timing the costs of page
+> faults. I currently do it with hacks with kprobes and function tracing but
+> it would be really useful if we could have a page fault entry and exit
+> tracepoint for timing purposes.
 
-> I haven't looked at the patches yet. The idea of storing traceability
-> information in kallsyms sounds reasonable to me, but it would also
-> require quite amout of rework. I think Steven should comment on that.
+I think the best places for those tracepoints would be
+kernel/entry/common.c so that we can avoid the work for every single
+archs. We can create irqentry_exception_[enter|exit]() which would be
+wrappers around irqentry_[enter|exit]() with the tracepoints.
 
-The thing is, the tables have to be ordered by address not name. The
-setting of the events are done by name but that's the slow path as it's
-human controlled. Finding ftrace locations is done at run time by kprobes
-and other functions at execution time (hot path) based on the address of
-the function so the way the data is stored is optimized for that.
+That would be more involved, I don't think I want to include that in
+this series.
 
-I really do not see the advantage of storing tracing data with kallsyms
-especially as a lot of symbols are not traced.
-
--- Steve
+Nam
