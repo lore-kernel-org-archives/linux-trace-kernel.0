@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766032;
-	b=KtPSu/vucpRkHFHZ08vAaWF3MOUmNej2HV3aIDCd7h2WTqXRmkIczeHXGuS2wyn97+2c
-	 aUTKQbKk0mEE+URF3tjeBhbhCXfB2qekM6YanoxHzjmeOK8Yet5tMUi2I6YC1lOQcmjtD
-	 lpIagiLAoUDYdKcQDR6V5hLFu8z+MOmlJ1H5OmKhIxi3J3oF00KUrGd9NbdMAvFCss9O/
-	 ITCAdUtrBw7k8MTfLxuQZPiscuv0Z4cQoeUbK467A3CMqOPRnKEPIVOKN6oFBUkzlmced
-	 bfIBUkPXTQCty8Z0l5pFo+ErvbxjeF7tSEVYFeJkyfHtlo27plmyM6k0gvt4QpUqPdA==
+	t=1796766713;
+	b=xjUE9aeJEj6Pnowpx12W7zQh5mhIgE477tfpTBt0kZpIYeUy+ZaEr4WroZGz8RsufjMU
+	 hDIRAnV98tTlr/foXxdN9BQHxFVWDYHr2RMHo4hFs85ToeY+w+5FLcAf64WnwnXvIJVtf
+	 jIpX0hxZzy7qQjI2oHYqP8Wz74wFJ88TdCRGZiwIDnXZz/BBEAtUwTXfFBY3PI2aVIvXI
+	 asl4fl2QHpqOY3bpYbzO+qJDSB2NhGe/wE520KC5luDPKk6Q8WyCUyKeLIIwMr2MSRn5x
+	 ujpXRKVfdFp+AjC9s+f5lAQCeHruNlinpueqt+1RTviaFmTJx0fttHqTCAP9bgtbSHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766032;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Tdls4UqLm1NGDVUJSgBtkh16/ZG2fvAwQHgN7WGpJWA=;
-	b=XaEoDVbhgbSSCT3dGzEpIkRbZRuQ3FX/srjfZArm9HcnJBEvjGaR+aFltBhuQWRYMOUK
-	 +6fgw3Fm1ma13S8DJO44cZQ3pWlLxC22b2WD+QwA/TMnDggKxUH1Hp2UXKM/YkRb6jkvf
-	 hgzcAqcMfqCjv387Wa4kB0T/tGfNzG6+/GZi/NSWHUGgHW+jCxMJiJfa9dwliuJ/+mA+a
-	 ioVQ06A56NR4JTxoOmHUKKgiWQjJtiL7GEyFzPboyJ4tdXWfv5QQk2n8I94rQZuTVSfGd
-	 oTOGaX/JzVl6twEeLecslej2BixZvX14Svb5IT6j6tculf1XWYLizk3SHuQAK03HeMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766713;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=n18WBdB43e1CqRN1jexE5qSqQ5Z3UVnEsuNBUn1C/2w=;
+	b=xULliFNCwoKHSqORgioOs6pDPQbg6BfCBWL8WVpHAJU8a5M0nrvjQTprdHS8ALcrfJVI
+	 K+hpTiTsoPSiG9OXyanKl/dVrt8KCOOwp07avmNkeus1MhzOc0UC8+t+cKN76xW4GpWe2
+	 k/TBulK7ZRe0D2z7hgE418j+9qniQVL9InHSn9eJLqc/uG03SiU1Ym17MEm9SR+aD7o3t
+	 pfegxCWgJSHFNqTq5tzHTTuoGUpT5O8uX9dQA+7P/D1FWgv6/oKx7KqSYWWz9z3lRxfA2
+	 Zxdby+SXKhYrEu9H4SgFuhEThf9G7bJ5U8+aAvCMBTK81VFra6jDmQmS6HpeSp9UfwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEah2l8W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JTPFEEDm;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D06606A31D;
-	Tue,  8 Dec 2026 21:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26E9606A33B;
+	Tue,  8 Dec 2026 21:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26E9606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEah2l8W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E4B1F0092B;
-	Tue,  8 Dec 2026 21:40:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766032;
-	bh=Tdls4UqLm1NGDVUJSgBtkh16/ZG2fvAwQHgN7WGpJWA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cEah2l8WvxHpNah5YJuQbRVdeTfBmZpxHt6LIuB12c7t2emU/5duCYpE7s7xjDFID
-	 BmHaNWkZ/Oy5B/Zq+SzXAieoMzQRiSZh/D7O34wEjXqT8+rfoQM7YlRgnth1NufXbG
-	 8OjBk0h/OFSzKIXauQ1LjWJDDwuKM21X9yWPvT7EB45yjvDtLVw+qhr9H+87ADvT1O
-	 Yq1PgL1JIrmHC0Ek1lejoq81m+0qq76Ms4l7VCxxTD18YiMoYxrXj0EURxzhe5fWFG
-	 kzFPFfacUF1wM6Qo8A8NlfrLA3Z5vS1PcLXkXEhylm/hzowJ2BBqaFv40SfGH7YIJd
-	 5A4tiKrs70TLA==
-Message-ID: <sashiko-outbox-257538@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next 1/5] simd: Add architecture API for reading
- user registers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek Parker" <deparker@redhat.com>, bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261208213000.2441599-2-deparker@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
- <20261208213000.2441599-2-deparker@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JTPFEEDm
+Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 94B7112022A;
+	Tue,  8 Dec 2026 21:51:44 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id 8C20E6000D;
+	Tue,  8 Dec 2026 21:51:42 +0000 (UTC)
+Date: Tue, 8 Dec 2026 16:51:41 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, kernel-team@android.com,
+ linux-kernel@vger.kernel.org, leitao@debian.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] ring-buffer: Let the reader spin on head page
+ update
+Message-ID: <20261208165141.5016f74d@gandalf.local.home>
+In-Reply-To: <20261208154602.828769-2-vdonnefort@google.com>
+References: <20261208154602.828769-1-vdonnefort@google.com>
+	<20261208154602.828769-2-vdonnefort@google.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,58 +62,58 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:40:31 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 8C20E6000D
+X-Stat-Signature: pqq6hq61nnzw8kxbmforoxgrdc9k5khp
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/FcdDokFrS2H6ZCQiTrBe/4RPxlRqIZDE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=n18WBdB43e1CqRN1jexE5qSqQ5Z3UVnEsuNBUn1C/2w=; b=JTPFEEDm36mWnjzp9iLPJbnef///zsmGZR73Cqrqwu0sd5rEG8aiA4e4r2EQFQckPWFMIY+hJOXNtsRVMH0MFGhqDj048WJHuD5W/SW/vhwDh0/ty2SVgg4/IF3Jv+tlkw3UW4aw7GkC3bnBRqypBJXr3ENvMgiZzbnZMDWJ5o4=
+X-HE-Tag: 1796766702-697868
+X-HE-Meta: U2FsdGVkX1/Efm30kciq12ExMq12iVwI2Ti1MUOc9yoIprutzqp1RlCWkw3ikjhRPirQxEAbSpgr/NRotq2kggn3+NF74uCeQZE8FEBh5lXDVzV0fJ5Lan58+Js4hNVZLfAbfq73xQ1Ig1TZnBJCxUBZOCxkCL2+mVOkpfeLL+CWltF292NGXhA9ngpZpQsQt2otvUw+vqByudcs55ZFNZBhLIOXHZ/CKcb/zaRNQSohw1f0HFo6nmKBpMzaZtwOdxaQWFH/q8NvAEFPXARGaZiPJQWMW9hJaLnGb/xbwbQ/E9PhJ53E2rQ9Rq3eDp/vdETj3LXkTvw4QumKoUt3pTXwMbRAeTK2
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] simd: arch_read_user_simd_reg() omits sleepability and locking
-  contract
---
+On Tue,  8 Dec 2026 15:46:01 +0000
+Vincent Donnefort <vdonnefort@google.com> wrote:
+>  
+> +	/*
+> +	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
+> +	 * to HEAD, effectively releasing the reader.
+> +	 */
+> +	if (type == RB_PAGE_HEAD) {
+> +		struct buffer_page *prev_page = next_page;
+> +
+> +		do {
 
-commit 21b5b010452658d5b854bee5d3a18a0713295e1c
-Author: Derek Parker <deparker@redhat.com>
 
-simd: Add architecture API for reading user registers
+I always get nervous with loops that can turn infinite.
 
-This commit adds the HAVE_USER_SIMD_REG_ACCESS Kconfig symbol and the
-arch_read_user_simd_reg() interface in include/linux/simd_regs.h so tracing
-code can read user SIMD registers for the current task.
 
-> diff --git a/include/linux/simd_regs.h b/include/linux/simd_regs.h
-> new file mode 100644
-> index 0000000000000..81e856ff425d0
-> --- /dev/null
-> +++ b/include/linux/simd_regs.h
-> @@ -0,0 +1,36 @@
-[ ... ]
-> +/**
-> + * arch_read_user_simd_reg - Read one of the current task's user SIMD re=
-gisters
-> + * @regno: architecture-defined SIMD register number
-> + * @dst: destination buffer, at least @len bytes
-> + * @len: architecture-defined number of bytes to read
-> + *
-> + * Copy the low-order @len bytes of the register's in-memory representat=
-ion.
-> + * Aliases such as XMM, YMM and ZMM share a register number. Each archit=
-ecture
-> + * defines the register numbers, supported lengths and CPU requirements.
-> + * Validate the request before writing. Leave @dst untouched on error.
-> + *
-> + * The caller must be handling a user breakpoint or return probe for the
-> + * current task, with interrupts enabled. A probe on kernel code is not
-> + * a valid caller: the task may be in the middle of restoring user state.
+> +			/* Interrupts might have moved the head further  */
+> +			while (!rb_is_head_page(new_head, &prev_page->list)) {
 
-[Severity: Low]
-Should this kernel-doc also state that arch_read_user_simd_reg() must not
-sleep and may be called under rcu_read_lock(), migrate_disable(), and
-(on !CONFIG_PREEMPT_RCU) with preemption disabled?
+There should be no update hit here too. We should probably add something here like:
 
-Regular uprobe handlers can sleep, but non-sleepable BPF uprobe programs in
-uprobe_prog_run() and bpf_prog_run_array_uprobe() run under rcu_read_lock()
-and migrate_disable().  Without this requirement documented, future
-architecture implementations could sleep and hit sleep-in-atomic bugs.
+> +				prev_page = new_head;
+> +				rb_inc_page(&new_head);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208213000.2441=
-599-1-deparker@redhat.com?part=3D1
+				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
+					return;
+
+
+> +			}
+> +
+> +			/* Try to release the reader */
+> +			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
+> +						    RB_PAGE_HEAD_UPDATE);
+
+And here:
+
+			if (RB_WARN_ON(ret != RB_PAGE_NORMAL))
+				return;
+
+?
+
+> +		} while (ret != RB_PAGE_HEAD_UPDATE);
+> +	}
+> +
