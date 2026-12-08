@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741607;
-	b=qbSUrlL4iaoJ9v0s9MxXQKQlU4wAtIKfInMheBoYS6k/FpZ1a5Ofw0x0/ILDmlyRp1O0
-	 6aiFfdpy3YEoNIpzZggqI/qj8+VXVhAr93/xKLS4RQFL/l0VXqUMU9fzKX5/FRuYxaFGc
-	 iP6Nh4aTxcO4LIbsvqQeNob0BZzbX5npHlXTxn/XeqKPi4z9kb2ZptbUoQxa+8TQ5s6pl
-	 QUzNGT1XvwDMP83s+/YIRNYKYGaSY822OhaAKJ5UksZZ80R86hmZCgUXTLOa2wwro+BQ9
-	 0NCnzsHFqUTc1oYOlIQjhE6QdokZySf/UIpRjkvOxweCVKpPUvEXfOFBlVxmbTJCs/g==
+	t=1796741854;
+	b=S5YjQ4Y+XzjWmIPFAqZ81K+kcl4qw65DNnYuiryoKIj6DXgnr9s9Me+dzsb+MvIYk1tT
+	 7hY79cjvEDZAbyJSAN/9DR8llwTnFhZrzTNt3QmStcoFL4PZql3MC7V7zFSDfUF6NvlBQ
+	 ktAi1agybGHYymoWfk1hnXJTSk2LmmxHx3k7sg9LVlzYO/NO6fQ3tjitrpMKA1SZcnC1Z
+	 uPalWyFHwgZ004umGPwKzEZVXmAN5AslhQD6xVuvCU+fAbsMvCTek2KX81QNRt6loA4YC
+	 M/xBFUVeOqrowIWbHmJr18xGzHTe0VIPu+VjjumfgT5/F0SMhR3Fp12p03GlCzozFfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741607;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
-	b=jJcwTO6n65eJHIysd/LnmMMpJ51nACy48ZW89LS+3p8XtynhAxrL92ySCP/47rmm9TRC
-	 RlSbOVctC+4ev8An8ZP/XXMaE2OduHjFOj1aldadA6LfrRooDbYZ7qSMu1aPd5Az27TLe
-	 o8Mo57h+17Omo0aTm9Vaeux5IazJ9rvQGj3wOS1mzgwUqTgvtSPUfrjYoVHBpLI0UkQ8g
-	 CKco7rplLwT1MV93356NZ2LdjcKbS2HS/3bo7CVMQLtLEQLrejG1LLvBjlFIJVYSUdar/
-	 c5NW4F4B8ZrwMJCdhhcTyxOQibiPNPRFTEL2tPKQpZ5pmvuiageX85dh5eActmXbpxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741854;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=v3Ae8YMR2rIJRqZpc4mJAVXordiskj3DazRnzC7CBxo=;
+	b=s7R+3dr9d7E65GBy1V2yZCE+1HArO2YiRe5gjVrwlPS/kqvXT0KNbrMXP7awmFaDxNIP
+	 oi2Bu5fOVEOQfsjh5J2+AsuSIGfcQNPX3jQ56wEmZedEo5oVj7ryP7JfQ1mHZUmBkxld9
+	 cLRbrJBa41rRuDUamERSeMUpTPGXHKeeO7jPzRwhukYmcRbmNOEzGZgngmU0tSHIII5En
+	 XO+kZGPfe1Mxs3GErssEqvGyA1SPjYrhw2SmkPW/ObImhsmPJU+2a3Fz1FB1umWZHvF+d
+	 ngqbaxgPMllWqyiBgeqVz/aEr+D7Qu59OsQ4sYxMbovfr7Wv6XGtVkYSHFZ23sg6LPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JkAfDzMa;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="MgJZlV/q";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkFpDxQS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C67B606A334;
-	Tue,  8 Dec 2026 14:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C67B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D786B606A684;
+	Tue,  8 Dec 2026 14:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JkAfDzMa;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MgJZlV/q
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796741605;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
-	b=JkAfDzMau039BJNEvIFZK1TKuvYZAR+fDLr1nlQIp5RijDk1Hcpgrkozk6jbWcUvMtnGht
-	st6dIElHkiZA3wjqeO3pamHAxTuD6PhaO7oetAk0JN0/82b9bEjvYu8ZMqIBomq3DFhU7s
-	txcgKjUCMnNfnEiDZc+MN/2qSHS1tuCyCnznf0h8PSg7K28fNZQict4kzbd844OP8LX22p
-	4ScuBwV4/Z0/990n0d8KIAXSyIjwfr5N0qpGO2Cwevsqnbn9Vk1k5f9t+5IUUuwKhaZd6u
-	sGFGb6NgDvJudJbZm0IJzx3Kt6idWikhwGpmKfXqO6fz4dh0bI1Ugj8iNbHOAA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796741605;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5+Zo22SQmONTGRCVoXmhIxjmysMOIZ75mKvnZwUZqPY=;
-	b=MgJZlV/quSCbTo5e8esTZujGW3WUu+m1nk4Ks33tpaO3W+yBrJLYMoOz0U36MeWnsEevz0
-	v7AxUj5i8UlNJVAQ==
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Alexander Shishkin
- <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian
- Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Andrew Morton
- <akpm@linux-foundation.org>, linux-mm@kvack.org, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Balbir Singh
- <balbirs@nvidia.com>, Justinien Bouron <jbouron@amazon.com>
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-In-Reply-To: <20261207110400.1032794d@gandalf.local.home>
-References: <cover.1796634200.git.namcao@linutronix.de>
- <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
- <20261207110400.1032794d@gandalf.local.home>
-Date: Tue, 08 Dec 2026 15:53:23 +0100
-Message-ID: <87o6avj02k.fsf@yellow.woof>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkFpDxQS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9FD01F00A04;
+	Tue,  8 Dec 2026 14:57:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741854;
+	bh=v3Ae8YMR2rIJRqZpc4mJAVXordiskj3DazRnzC7CBxo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OkFpDxQS5OTLAzAFLI7puIorpZv0DMyb9voKc5CEhNh8r0IoGJhN7JQ326zbgLbW2
+	 bucM1dTANzf3CKy8nzMH36sWxQPfmFgQveP5dF17HMqmixQlZw5A6J4w6JHOqsq3El
+	 7VGHp89p7I9DVoXOhxax/rUXylp4kHaKzRcUkn7s0ArtFN6B3ggOQekGMC6DQHY6SY
+	 UdzRr01OG+8zus15FL0+fK5/yAGUnrVeEprGEEk9uAX1bMohNakX0IbsryrHy1rzah
+	 JVRnclCrY5XcYMo7iBLEcEuqwID/y9/fA/9r1bm1dCbfGS18Iu4oJOo3asC1AoocO9
+	 RAjw4wG8bmx4g==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Cc: rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] tools/bootconfig: Report stdout write failures
+Date: Tue, 08 Dec 2026 23:57:32 +0900
+Message-ID: <undine-1796741852166545366-9bc54e53dd81dc95@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <9ad7345e3a5a51a572dbb35b0c8c2d452e34b71c.1796639569.git.edumucelli@gmail.com>
+References: <cover.1796599025.git.edumucelli@gmail.com> <cover.1796639569.git.edumucelli@gmail.com> <9ad7345e3a5a51a572dbb35b0c8c2d452e34b71c.1796639569.git.edumucelli@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -86,20 +58,83 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Steven Rostedt <rostedt@goodmis.org> writes:
-> BTW, there's been sever requests to me about timing the costs of page
-> faults. I currently do it with hacks with kprobes and function tracing but
-> it would be really useful if we could have a page fault entry and exit
-> tracepoint for timing purposes.
+On Mon,  7 Dec 2026 11:32:48 +0100, Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com> wrote:
+> The display modes can return success even when their standard output
+> cannot be written. A small valid configuration sent to /dev/full shows
+> the same false success with compact output, -l and -C. Scripts can then
+> treat incomplete output as a usable result.
+>
+> Flush stdout before returning success from the display path and account
+> for errors reported by the stream earlier. Leave successful output
+> unchanged. Add regressions for all three display modes.
 
-I think the best places for those tracepoints would be
-kernel/entry/common.c so that we can avoid the work for every single
-archs. We can create irqentry_exception_[enter|exit]() which would be
-wrappers around irqentry_[enter|exit]() with the tracepoints.
+I think this is too corner case. If this happen, your system is already
+full and may cause another issue. To simplify the code, Nak this.
 
-That would be more involved, I don't think I want to include that in
-this series.
+Thanks,
 
-Nam
+>
+> Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+> Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+> ---
+>  tools/bootconfig/main.c             | 10 ++++++++--
+>  tools/bootconfig/test-bootconfig.sh | 13 +++++++++++++
+>  2 files changed, 21 insertions(+), 2 deletions(-)
+>
+> diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+> index c85e58fcb6b0b7..1a0ac55ba3eaca 100644
+> --- a/tools/bootconfig/main.c
+> +++ b/tools/bootconfig/main.c
+> @@ -560,7 +560,7 @@ int main(int argc, char **argv)
+>  	char *apply = NULL;
+>  	bool render_cmdline = false;
+>  	bool delete = false, list = false;
+> -	int opt;
+> +	int opt, ret;
+>  
+>  	while ((opt = getopt(argc, argv, "hda:lC")) != -1) {
+>  		switch (opt) {
+> @@ -599,5 +599,11 @@ int main(int argc, char **argv)
+>  	else if (delete)
+>  		return delete_xbc(path);
+>  
+> -	return show_xbc(path, list, render_cmdline);
+> +	ret = show_xbc(path, list, render_cmdline);
+> +	if (!ret && (fflush(stdout) == EOF || ferror(stdout))) {
+> +		pr_err("Failed to write bootconfig output.\n");
+> +		return -EIO;
+> +	}
+> +
+> +	return ret;
+>  }
+> diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+> index a93a40d11d278f..05d88b20a251fc 100755
+> --- a/tools/bootconfig/test-bootconfig.sh
+> +++ b/tools/bootconfig/test-bootconfig.sh
+> @@ -280,6 +280,19 @@ for i in samples/good-* ; do
+>  done
+>  
+>  
+> +bootconfig_to_full() {
+> +  "$BOOTCONF" "$@" > /dev/full
+> +}
+> +
+> +if [ -c /dev/full ]; then
+> +  echo "Report errors writing bootconfig output"
+> +  printf "%s\n" "kernel.bootconfig_output_test = on" > "$TEMPCONF"
+> +  xfail bootconfig_to_full "$TEMPCONF"
+> +  xfail bootconfig_to_full -l "$TEMPCONF"
+> +  xfail bootconfig_to_full -C "$TEMPCONF"
+> +fi
+> +
+> +
+>  echo
+>  echo "=== Summary ==="
+>  echo "# of Passed: $(expr $NO - $NG - 1)"
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
