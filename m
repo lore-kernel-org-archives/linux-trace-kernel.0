@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765437;
-	b=NAtbQN+I+1KhH/2J9bzHewCoF9B70ruqkmJ2YfFlaz3oNo2SeZ86KXjmsZVrVPCpI5Mu
-	 AMz9N1CMvvefEB/FOfYt8PcCNEak0gr8XsHvGp8yz7DxKAjF35YwUmmTCe++kD3nLC5MG
-	 F1Xi8O0VeEN7LYGyPqtDq6J3Zy1fAXHzOkvbb2JOzO5lRH6SPLkAF+fOFq9fuADGnkItJ
-	 tjqXu8ypoP/FeepMzBl5GClcF3h/mC71Oc6dpCWh9MoLoJrpbYb3LXum1o33r2jK/ctyz
-	 6n03o6X/p5TIi+9a7ZpRI19AxFBf1p432O0ezF3Iz2v5neoSPhFLhr8wFw89q0LHRjg==
+	t=1796765494;
+	b=XwydAePhxLCM9TmIuCGq3cGULR0IGI3pQBnlSQrskWgiKK4dJEk1wrMmjtCZse1iWfn8
+	 86V092ki22FpNWLnvYhkILr1vlmMFwe22gy0ak1K5DpyfZQgNoqpwIndLI/UVOzepH+3f
+	 8qkUo1OlcfmcM5fS6eG+fCzQljNLWArKA1lbMXyLbn7Ye1259UEyp0u0j2G8bktD3qL96
+	 ol8ktc8pgLhhiLU6kXwcRIVjosFlIrPjGoV0ry9dZ8iD72wxrtUuOWeyaC0KZlkZ3H+S6
+	 Jjv/LGOBSh7Z6vMf1DFZ1ZCyUJ4MZvzlAevSo1BDIR0+h3VLgyAfYdGBzZckD0oTnLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765437;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=hlkX1btE2+r5ho3FZSzkO5GMRgB+Jq5XJyvB1hUN9Es=;
-	b=U3Y60p4Bu2mhRKulHqQZKismSHfXTZbzL9rXPEQziwbIgwNQWyO1pr+GZ9T8H3Vj7SUx
-	 weOkF0S09BViWp7ndo+O5sA2kqBi/kaRnI+HNpH0JYEXFFcls76gptmgIjga8rR0iS9u5
-	 vkLHcOADclz0Qh9p3ZD76AbYPheckZRj7V/Qa2msm4SqGY59u65EI/6lJZjrbgAAqx8/7
-	 fnLWCnMRmlGiBIiNdeooJYv+ilwyy0dLlUoIrN2VMV1qDlXYzKISzyDZt8f72GvgTKJsL
-	 qXuTk+PnuW2wJbUdd8tozvARyDvqOWfLgSxiTYnibN/nsZfZ1cyjo1c70zOTOxAB/qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765494;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Na/JRavxRToR8yUJaO3VjiC3t/51lK1F2XLLh4lNplg=;
+	b=qaznoL6MX3RSstK021DltMBdeg00GqvRvEwaPSzatimvSUHXR2wmHcKanWhQNsWHHBsC
+	 SFU7jIMsDRHAQcp2EB6/gXRz1x2Z4enJONclF/1iUhQvFZPJq2jKLuA1CN7Y1murfDTvB
+	 odOZ7hp/AsmbhchhL9sPsw0hze3Rr4WELl4xujwLdii0KIxWDppsg8544mlhYus6xayEc
+	 02ywaWhGs3tEM9Qx7nnxZtBzZ5R1hQlSKuyg1LqMTSrMzsbkptkaxhjGsVVRbTRTAWpWd
+	 PfKHzTVqbRWXtXv6FHbMp3kTqZrcFJa8NS6Xq83x+/7Amrr6XCGlA6MXyN+RNl7E8XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A6rwYou+;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WoP/rvsW";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF0E606A686
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF0E606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626FB606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A6rwYou+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796765437;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hlkX1btE2+r5ho3FZSzkO5GMRgB+Jq5XJyvB1hUN9Es=;
-	b=A6rwYou+nm8mKCGRnEzUIYztNBcEBMlI613gkDo6aH6DF8VzW+tt/4ZsKm+CMEN/Rnzz/4
-	WZ5iqLZ2K/uNRhpiltMEGiODueQYPY9nWoW210K4r+YowtfDJhg73EmQJfXcZjh9rrGt7x
-	Jb0hms5LW+eURSRTOKP4MYDet+6iPEQ=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-711-JAXIUwUKPBm9LxszLoHE_Q-1; Tue,
- 8 Dec 2026 21:30:31 +0000
-X-MC-Unique: JAXIUwUKPBm9LxszLoHE_Q-1
-X-Mimecast-MFC-AGG-ID: JAXIUwUKPBm9LxszLoHE_Q_1796765429
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 53DBE191272B;
-	Tue,  8 Dec 2026 21:30:29 +0000 (UTC)
-Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 518A57C6;
-	Tue,  8 Dec 2026 21:30:25 +0000 (UTC)
-From: Derek Parker <deparker@redhat.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	mhiramat@kernel.org,
-	oleg@redhat.com,
-	peterz@infradead.org,
-	rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH bpf-next 5/5] selftests/bpf: Refuse SIMD register reads from kernel probes
-Date: Tue,  8 Dec 2026 13:30:00 -0800
-Message-ID: <20261208213000.2441599-6-deparker@redhat.com>
-In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoP/rvsW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FC7C1F0092B;
+	Tue,  8 Dec 2026 21:31:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796765494;
+	bh=Na/JRavxRToR8yUJaO3VjiC3t/51lK1F2XLLh4lNplg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WoP/rvsWUY8/nHqu2zjgYz+vk8Aak7l+gS51DnDZJX8WUlw8nlrIVUpox2oCjD3oJ
+	 Mf23N5RItIpQofRAFc1PYEU6tS6Ys4v4nYnjsJJ8bZijXuCaCvVjcBXEaUnQkCQoh8
+	 r1iSUHGjyYb9FSYZRQ+JR4/bdPd0dSMhKo21Qv5RNJNs3jAKUf63OwtVPpQVI0+BZg
+	 kYQLaOZendK6x1VPm6izwjbzqmKWNNJ2DzerAh3mtXhT+AEy5xE0tHDqqIF7YQnxiI
+	 fziSV6jN9bv++S0PyHUiKxWS/JeiPGa4xqz7Jk+eb6JnqayJoSABErEWM6maTEaobl
+	 wAoL8eh106sLQ==
+Message-ID: <sashiko-outbox-257511@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/8] media: Map each struct field to its own trace
+ field
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Detlev Casanova" <detlev.casanova@collabora.com>
+Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208-v4l2-add-ftrace-v5-2-4ae586a6635a@collabora.com>
+References: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
+ <20261208-v4l2-add-ftrace-v5-2-4ae586a6635a@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -95,82 +61,144 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-X-Mimecast-MFC-PROC-ID: 4pBMjPXaHRa5mm7ZTZCvyBqSY0JnTDqLEvO3vhLD5K0_1796765429
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Date: Tue, 08 Dec 2026 21:31:33 +0000
 
-Run a kprobe on getpgid from the test thread. Check that the kfunc
-returns -EAGAIN and leaves the destination untouched before the syscall
-returns. A probe that never runs leaves both results at zero.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] media: missing TRACE_DEFINE_ENUM() for AV1 enums in
+  v4l2_ctrl_av1_frame_tmpl
+- [Medium] media: ARRAY_SIZE() and sizeof() in v4l2_controls TP_printk()
+  break print_fmt
+- [Low] media: commit message misdescribes prior traces and omits
+  signature changes
+- [Low] media: v4l2_controls: missing TRACE_DEFINE_ENUM() for AV1 enums
+--
 
-Signed-off-by: Derek Parker <deparker@redhat.com>
----
- .../bpf/prog_tests/user_simd_context.c        | 24 +++++++++++++++++++
- .../selftests/bpf/progs/user_simd_context.c   | 22 +++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/user_simd_context.c
- create mode 100644 tools/testing/selftests/bpf/progs/user_simd_context.c
+commit 70edd581ffb4826174c8b88296de48dcdcd0e375
+Author: Detlev Casanova <detlev.casanova@collabora.com>
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/user_simd_context.c b/tools/testing/selftests/bpf/prog_tests/user_simd_context.c
-new file mode 100644
-index 0000000..9e020f2
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/user_simd_context.c
-@@ -0,0 +1,24 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <errno.h>
-+#include <sys/syscall.h>
-+#include <test_progs.h>
-+#include "user_simd_context.skel.h"
-+
-+void test_user_simd_context(void)
-+{
-+	struct user_simd_context *skel;
-+	int err;
-+
-+	skel = user_simd_context__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	skel->bss->tid = syscall(__NR_gettid);
-+	err = user_simd_context__attach(skel);
-+	if (!ASSERT_OK(err, "attach"))
-+		goto out;
-+	syscall(__NR_getpgid, 0);
-+	ASSERT_EQ(skel->bss->rc, -EAGAIN, "kernel_probe_refused");
-+	ASSERT_EQ(skel->bss->value, 42, "destination_unchanged");
-+out:
-+	user_simd_context__destroy(skel);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/user_simd_context.c b/tools/testing/selftests/bpf/progs/user_simd_context.c
-new file mode 100644
-index 0000000..8ce2f20
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/user_simd_context.c
-@@ -0,0 +1,22 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_misc.h"
-+
-+extern int bpf_get_user_simd_reg(void *dst, __u32 dst__sz, __u32 regno) __ksym;
-+
-+int tid;
-+int rc;
-+__u64 value;
-+
-+SEC("kprobe/" SYS_PREFIX "sys_getpgid")
-+int kernel_probe(void *ctx)
-+{
-+	if ((__u32)bpf_get_current_pid_tgid() != tid)
-+		return 0;
-+	value = 42;
-+	rc = bpf_get_user_simd_reg(&value, sizeof(value), 0);
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
--- 
-2.56.1
+> media: Map each struct field to its own trace field
+>
+> The trace events, moved from the visl driver, are simply using the
+> passed struct pointer to print the event in the trace.
+>
+> This approach doesn't allow userspace to filter on fields, but also only
+> exposes the value of the pointer when using libtraceevent, which can't
+> be used to retrieve the control fields, forcing userspace to parse the
+> trace output.
+>
+> To avoid that, list all fields from each passed struct in the trace.
+>
+> Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 
+[Severity: Low]
+Is this commit message accurate about the previous trace events and the full
+scope of the change?
+
+The removed code used __field_struct() with __entry->s =3D *s to copy each
+control struct by value into the ring buffer as a single opaque struct fiel=
+d,
+rather than storing and exposing a pointer value.  The commit also omits th=
+at
+it changes the prototype of the exported v4l2_hevc_dpb_entry tracepoint to
+add an index argument (updating visl_trace_ctrls()), adds previously untrac=
+ed
+fields and flags, and fixes several formatting issues such as switching VP9
+ref_frame_sign_bias from __print_symbolic() to __print_flags().
+
+[ ... ]
+
+> diff --git a/include/trace/events/v4l2_controls.h b/include/trace/events/=
+v4l2_controls.h
+> index 003122152dba9..5065a4536c5a9 100644
+> --- a/include/trace/events/v4l2_controls.h
+> +++ b/include/trace/events/v4l2_controls.h
+
+[ ... ]
+
+> @@ -85,100 +271,117 @@ DECLARE_EVENT_CLASS(v4l2_ctrl_av1_frame_tmpl,
+>  		  V4L2_FLAG(AV1_SEGMENTATION, UPDATE_DATA),
+>  		  V4L2_FLAG(AV1_SEGMENTATION, SEG_ID_PRE_SKIP)),
+> -		  __entry->f.segmentation.last_active_seg_id,
+> -		  __print_array(__entry->f.segmentation.feature_enabled,
+> -				ARRAY_SIZE(__entry->f.segmentation.feature_enabled),
+> -				sizeof(__entry->f.segmentation.feature_enabled[0])),
+> -		  __print_flags(__entry->f.loop_filter.flags, "|",
+> +		  __entry->segmentation_last_active_seg_id,
+> +		  __print_array(__entry->segmentation_feature_enabled,
+> +				ARRAY_SIZE(__entry->segmentation_feature_enabled),
+> +				sizeof(__entry->segmentation_feature_enabled[0])),
+> +		  __print_array(__entry->segmentation_feature_data,
+> +				ARRAY_SIZE(__entry->segmentation_feature_data),
+> +				sizeof(__entry->segmentation_feature_data[0])),
+
+[Severity: Medium]
+Can passing ARRAY_SIZE() and sizeof() inside TP_printk() break libtraceevent
+format parsing?
+
+Stage 7 trace event generation macro-expands and stringifies TP_printk()
+arguments into call->print_fmt.  Because ARRAY_SIZE() expands
+__must_be_array() into C11 _Static_assert, anonymous struct, typeof, and
+__builtin_types_compatible_p constructs alongside unevaluated sizeof(REC->.=
+..)
+expressions, libtraceevent cannot parse the resulting format files, and the
+expansion adds roughly 16 KB of .rodata across the __print_array() calls in
+this header.
+
+The __print_hex_dump() calls in TP_printk() similarly embed unevaluated
+sizeof(REC->...) expressions and the unregistered DUMP_PREFIX_NONE enum.
+Passing plain integer constants or macros for the element count and size
+would avoid this.
+
+[ ... ]
+
+> @@ -200,34 +403,108 @@ DECLARE_EVENT_CLASS(v4l2_ctrl_av1_frame_tmpl,
+>  		  V4L2_FLAG(AV1_FRAME, FRAME_SIZE_OVERRIDE),
+>  		  V4L2_FLAG(AV1_FRAME, BUFFER_REMOVAL_TIME_PRESENT),
+>  		  V4L2_FLAG(AV1_FRAME, FRAME_REFS_SHORT_SIGNALING)),
+> +		  __print_symbolic(__entry->frame_type,
+> +		  {V4L2_AV1_KEY_FRAME, "KEY_FRAME"},
+> +		  {V4L2_AV1_INTER_FRAME, "INTER_FRAME"},
+> +		  {V4L2_AV1_INTRA_ONLY_FRAME, "INTRA_ONLY_FRAME"},
+> +		  {V4L2_AV1_SWITCH_FRAME, "SWITCH_FRAME"}),
+
+[Severity: Medium]
+Are these AV1 enum constants missing TRACE_DEFINE_ENUM() declarations?
+
+V4L2_AV1_KEY_FRAME through V4L2_AV1_SWITCH_FRAME (as well as the
+V4L2_AV1_INTERPOLATION_FILTER_* and V4L2_AV1_TX_MODE_* values below) are C
+enums in include/uapi/linux/v4l2-controls.h rather than preprocessor macros,
+so TP_printk() stringifies their literal identifier names into print_fmt.
+Without TRACE_DEFINE_ENUM(), update_event_printk() will not substitute their
+numeric values, breaking libtraceevent parsing of the v4l2_ctrl_av1_frame
+format file.
+
+> +		  __entry->order_hint,
+> +		  __entry->upscaled_width,
+> +		  __print_symbolic(__entry->interpolation_filter,
+> +		  {V4L2_AV1_INTERPOLATION_FILTER_EIGHTTAP, "INTERPOLATION_FILTER_EIGHT=
+TAP"},
+> +		  {V4L2_AV1_INTERPOLATION_FILTER_EIGHTTAP_SMOOTH,
+> +		   "INTERPOLATION_FILTER_EIGHTTAP_SMOOTH"},
+> +		  {V4L2_AV1_INTERPOLATION_FILTER_EIGHTTAP_SHARP,
+> +		   "INTERPOLATION_FILTER_EIGHTTAP_SHARP"},
+> +		  {V4L2_AV1_INTERPOLATION_FILTER_BILINEAR, "INTERPOLATION_FILTER_BILIN=
+EAR"},
+> +		  {V4L2_AV1_INTERPOLATION_FILTER_SWITCHABLE, "INTERPOLATION_FILTER_SWI=
+TCHABLE"}),
+> +		  __print_symbolic(__entry->tx_mode,
+> +		  {V4L2_AV1_TX_MODE_ONLY_4X4, "TX_MODE_ONLY_4X4"},
+> +		  {V4L2_AV1_TX_MODE_LARGEST, "TX_MODE_LARGEST"},
+> +		  {V4L2_AV1_TX_MODE_SELECT, "TX_MODE_SELECT"}),
+
+[Severity: Low]
+Do enum v4l2_av1_interpolation_filter and enum v4l2_av1_tx_mode also need
+TRACE_DEFINE_ENUM() entries as used in include/trace/events/v4l2.h?
+
+Leaving these unexported C enum identifiers in print_fmt prevents userspace
+tools such as libtraceevent, trace-cmd, and perf from decoding
+interpolation_filter and tx_mode from the tracefs format file.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v4l2-add-f=
+trace-v5-0-4ae586a6635a@collabora.com?part=3D2
