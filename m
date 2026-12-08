@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724091;
-	b=alh9fCPG2+6ct6KLv7emJAazWU5WfRnY/YmDZigfish6dSl5fMzd+d7zUvU8jv4oOjIk
-	 DTMCkjnmueVYG0kJu08VPKXx0m5yedbIbmXg1fyhd+FbERoPBeVvXjTKzVAaPQyg9iZ2r
-	 VU0E7xYAJOe3l6BitjkET6GqKn66QTlBoouHcogf1QkCxGZb7vR5hjfgbEEWV2RObd+/C
-	 v1LtXa9kPKx6wjHd/xwfAmYbIIxDaLlpLzUtdmW+1KyTq1CPEVMGkRHnxA9xdgXIWxXmu
-	 gfIdOfm9Qo2oIH5UH6KzmVG8YLnxtiosvupMmJ0/FFatjYDUp+v+IbhevtrD1t9MReg==
+	t=1796724093;
+	b=06ZRqgOTQG+Tj4IFPL2FHfGv35fNI5kPnASTzj2sphl+RKvM17BhZMIIk7JxZ/kwH1sD
+	 uruus0FAZNhx9XaqQX9h0A18Vy1L82xYnSn5Fgzrtrv9yt3hNUTzw8beR1SNA+kFdWTs2
+	 H3SrBklHO/djpQQzT/GGJynbwmQAvpgDgeefWmM8T8qGM4Ti8rXVLXV2r3AjSXqkSs5io
+	 xEQoUJh7YPtQVCAfRqSG8M3Dd5pj5AnG6nC9+cLWYXf5QZuQGqgz4lYXWW8JU8AzjlNDP
+	 17t6zGbdoHGsJzExNJx25kHB2F+I2oegSF/4Fu02kXEG14iKQ4qiye/Xbplu8+CCSxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724093;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZCeez9FaE08u92DlL0utyg7oWygYh5aJefwmUG7wodo=;
-	b=rPD+uE3ZW9b6TOIRcSrYR6OpCyr3UHkgEyRPDc6N1VU29utYk0gCZVfL350HAdum7wou
-	 kwHKn6n3jeo4F4CSMs7Hjh7BaZqrNWLqU36FAgSQOuDMfzSI/PONt4QMCl1UuXuSp0anj
-	 jElrKcJItGkjw+eA/qD9/5+sQvMx6E8HNmjUVDSNmpzNhxZp5l+vMagL2qQHDEi4ZJmTD
-	 QkwF4nYbSDEZk7rPNMOj5FGIrcIgNsNq25qxWeKpKHHDEscs5jeI4RhZzi4gi/8P1Lx1+
-	 smyaw2Gw+NMcL6pQFks5qGDODE3pg3qbs+8t+FcboqRwPvCambNvgXC5zHkaXe2CmxQ==
+	bh=TeewtjwoBatxzQORmJ2cPKifSnZX20TRgLzi3U4MIFY=;
+	b=0J6dieluzRmQ+0ML+/oeKJ62chv8vYW9zu2ChjJX3uCtkVhVVEXE2h1fzrLb1F80GKKf
+	 YB3Uk3hyQ5MhzzU4m10bPNCoUukvJfIjPiZvTS6PcovD5oS6SLLF3Sm5FZJtkjPePKaiW
+	 YmOtuznEpuySLFLvbdSmM3ZrLIp9paLFoaIDQ0nb67GcGHv9uatIwFI6JoXTOXi3TdhuM
+	 hpn6vg7CC/GT/e0kS5EGBCytqUnnEy8K80JXDgpb+5eI9lQ585+0hFcxuXLxE91/bvDh7
+	 EwL2+7U3dpnBWW025M4gogm/0iNebjwj73neDpb8yhLTrGgEMLDc5K6IU62fUwySE3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/paSBWD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khjs4zTv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9761E606A31D;
-	Tue,  8 Dec 2026 10:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AA6606A31D;
+	Tue,  8 Dec 2026 10:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/paSBWD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36EE71F00A04;
-	Tue,  8 Dec 2026 10:01:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khjs4zTv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA571F00A04;
+	Tue,  8 Dec 2026 10:01:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796724091;
-	bh=ZCeez9FaE08u92DlL0utyg7oWygYh5aJefwmUG7wodo=;
+	s=k20260515; t=1796724092;
+	bh=TeewtjwoBatxzQORmJ2cPKifSnZX20TRgLzi3U4MIFY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B/paSBWDOp9kyOuBZywPznZ4rjE0IW89fq5c6g9Abr607HUXs5CHWFrux1xT1UfCh
-	 /+CfObtisfFrBZ0/2jIrjsZvKZsJN5iAY6AUfSwTHzHJoB153feZDCRf2KTIZNkvRr
-	 Y40fdaZYWhAVXbOw48qxVRC7/gDO+6mte7qlKPagPrCqq87ArrTW5BIp8CqpvT9rLf
-	 lRDP95cSt7B78IZybXXqgfFYSe4P829FNYsBIcVXNhRXA5VaALOKSG8/RAd6GD2tbx
-	 qwHLq4Z4Q7M4fbBJPXfpL04HuOIRoXDbHxQYA7CxK3okpxdkfhjVrX7T1wAfB6epFm
-	 hsHTLhxxtQYcQ==
-Message-ID: <sashiko-outbox-256131@kernel.org>
+	b=Khjs4zTvTXb/MGha4I/8iImW9i25D4Hlxy8uOYuT/Wz/3eNnjL6VaEQsOK+lTTpsa
+	 T7ODytvpTdnWYCxi4MZJyD1iw8vOXjF+wImFZZ3zRyGNZ6M5Va/8yLiCXFUG8BZF0h
+	 t6ZULVp2t4pNMV52+h+OkY/ovzEE7B1bVhTmczQfWc7q9fLbQ1GhLYLjgGP4m9DT6a
+	 UYbt/ZN/ghlafSZiXDcvVbrSP8dRK4hKIbsln38Tyllbnke5XXd5TlIo5jvBFswQ9r
+	 wWzAZv4zxKtpJ/iMJih+CdMJh6t2piINrgIc5Ht7DtnzOeMFl79/Vt4XHoJXHX3oRh
+	 WGf7Nffegj8+Q==
+Message-ID: <sashiko-outbox-256132@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nam Cao" <namcao@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
  Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, "Peter
@@ -55,11 +55,10 @@ To: "Nam Cao" <namcao@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "M
  Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
  Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
 Cc: "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Balbir
- Singh" <balbirs@nvidia.com>, "Justinien Bouron" <jbouron@amazon.com>, "Peter
- Xu" <peterx@redhat.com>
-In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+ Singh" <balbirs@nvidia.com>, "Justinien Bouron" <jbouron@amazon.com>
+In-Reply-To: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
 References: <cover.1796634200.git.namcao@linutronix.de>
- <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+ <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -71,131 +70,155 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:01:29 +0000
+Date: Tue, 08 Dec 2026 10:01:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] arm: do_page_fault() masks addr on mmap_lock path for perf
-  faults
-- [Medium] mm: moving PERF_COUNT_SW_PAGE_FAULTS to mm_account_fault()
-  changes UAPI
-- [Low] mm: mm_account_fault() kernel-doc omits
-  PERF_COUNT_SW_PAGE_FAULTS
+- [High] mm: passing FAULT_FLAG_* as error_code breaks page_fault
+  tracepoint ABI
+- [High] mm: mm_account_fault() drops kernel/failed faults and delays
+  tracing
+- [Medium] rv/pagefault: post-fault tracing races with RT/PI-boost state
+  changes
+- [Low] mm: mm_account_fault() skips page_fault tracepoints when regs is
+  NULL
 --
 
-commit bd1b4e471302ad875f3f720211fa19a580005da7
+commit 3ee73ef90149400e18092dbc8fe5268e4ae5058c
 Author: Nam Cao <namcao@linutronix.de>
 
-mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+mm: Generalize page fault trace points
 
-This commit removes the per-architecture PERF_COUNT_SW_PAGE_FAULTS perf
-event calls from arch/*/mm/fault.c and emits the event centrally in
-mm_account_fault().
+This commit removes the page_fault_user and page_fault_kernel tracepoint
+calls from the x86 and RISC-V page fault handlers and moves them into
+mm_account_fault() in mm/memory.c so all architectures share them.
 
-Link: https://lore.kernel.org/lkml/20200707225021.200906-1-peterx@redhat.co=
+Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.=
+com/
+Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.co=
 m/
 
-[ ... ]
-
-> diff --git a/arch/arm/mm/fault.c b/arch/arm/mm/fault.c
-> index 0a09d4ff77185..a177aff4d0d5b 100644
-> --- a/arch/arm/mm/fault.c
-> +++ b/arch/arm/mm/fault.c
+> diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
+> index 6e769477bf4db..a6cda486ee153 100644
+> --- a/arch/x86/mm/fault.c
+> +++ b/arch/x86/mm/fault.c
 
 [ ... ]
 
-> @@ -382,8 +381,6 @@ do_page_fault(unsigned long addr, unsigned int fsr, s=
-truct pt_regs *regs)
->  					 mm, addr, fsr, regs);
->  	}
+> @@ -1454,22 +1451,10 @@ void do_user_addr_fault(struct pt_regs *regs,
+>  }
+>  NOKPROBE_SYMBOL(do_user_addr_fault);
 > =20
-> -	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, addr);
+> -static __always_inline void
+> -trace_page_fault_entries(struct pt_regs *regs, unsigned long error_code,
+> -			 unsigned long address)
+> -{
+> -	if (user_mode(regs))
+> -		trace_page_fault_user(address, regs, error_code);
+> -	else
+> -		trace_page_fault_kernel(address, regs, error_code);
+> -}
 > -
->  	/*
->  	 * Privileged access aborts with CONFIG_CPU_TTBR0_PAN enabled are
->  	 * routed via the translation fault mechanism. Check whether uaccess
+>  static __always_inline void
+>  handle_page_fault(struct pt_regs *regs, unsigned long error_code,
+>  			      unsigned long address)
+>  {
+> -	trace_page_fault_entries(regs, error_code, address);
+> -
+>  	if (unlikely(kmmio_fault(regs, address)))
+>  		return;
 
-[Severity: Medium]
-Does removing this call cause 32-bit ARM to lose the sub-page offset in
-PERF_SAMPLE_ADDR on the mmap_lock path?
+[Severity: High]
+Does moving these tracepoints out of fault entry and into mm_account_fault()
+drop kernel-address faults, failed faults, and signal-aborted retries while
+shifting the remaining events from fault entry to fault exit?
 
-Later in do_page_fault(), the per-VMA lock path passes the unmasked addr to
-handle_mm_fault(), while the mmap_lock fallback masks it:
+mm_account_fault() runs only at the end of handle_mm_fault() and returns
+early on VM_FAULT_RETRY and VM_FAULT_ERROR.  On x86, kernel-address faults
+go through do_kern_addr_fault() and never reach handle_mm_fault().
 
-arch/arm/mm/fault.c:do_page_fault() {
-	...
-	fault =3D handle_mm_fault(vma, addr & PAGE_MASK, flags, regs);
-	...
-}
+As a result, exceptions:page_fault_kernel stops firing for kernel addresses
+(such as 32-bit vmalloc_fault() or get_kernel_nofault() fixups) and only
+fires for successful kernel accesses to user VMAs.  RISC-V similarly loses
+vmalloc_fault(), no_context(), and supervisor SR_SUM faults.
 
-With PERF_COUNT_SW_PAGE_FAULTS now emitted from mm_account_fault(), faults
-that fall back to mmap_lock (such as kernel uaccess faults or VMA-lock
-misses) report a page-aligned address instead of the exact faulting address.
-
-Since __handle_mm_fault() already masks vmf.address internally while keeping
-vmf.real_address unmasked, passing unmasked addr to handle_mm_fault() here
-would avoid the regression.
-
-[ ... ]
+Faults rejected before handle_mm_fault() (such as !vma or access_error()),
+faults returning VM_FAULT_ERROR, and retries aborted by a fatal signal are
+also dropped.  This creates blind spots for the in-tree RV rtapp/pagefault
+monitor and inverts trace ordering relative to nested kmem or block events.
 
 > diff --git a/mm/memory.c b/mm/memory.c
-> index 124b816b066c6..f9dd5b084880e 100644
+> index f9dd5b084880e..a1a36dcdf0b2e 100644
 > --- a/mm/memory.c
 > +++ b/mm/memory.c
-> @@ -6866,8 +6866,7 @@ static vm_fault_t __handle_mm_fault(struct vm_area_=
-struct *vma,
->   *
->   * This will take care of most of the page fault accounting.  Meanwhile,=
- it
->   * will also include the PERF_COUNT_SW_PAGE_FAULTS_[MAJ|MIN] perf counter
-> - * updates.  However, note that the handling of PERF_COUNT_SW_PAGE_FAULT=
-S should
-> - * still be in per-arch page fault handlers at the entry of page fault.
-> + * updates.
->   */
->  static inline void mm_account_fault(struct mm_struct *mm, struct pt_regs=
- *regs,
->  				    unsigned long address, unsigned int flags,
-
-[Severity: Low]
-This comment still says mm_account_fault() only updates
-PERF_COUNT_SW_PAGE_FAULTS_[MAJ|MIN], omitting PERF_COUNT_SW_PAGE_FAULTS
-itself.  Should it be updated to something like
-PERF_COUNT_SW_PAGE_FAULTS[_MAJ|_MIN]?
 
 [ ... ]
 
-> @@ -6916,6 +6915,8 @@ static inline void mm_account_fault(struct mm_struc=
-t *mm, struct pt_regs *regs,
+> @@ -6915,6 +6919,11 @@ static inline void mm_account_fault(struct mm_stru=
+ct *mm, struct pt_regs *regs,
 >  	if (!regs)
 >  		return;
+
+[Severity: Low]
+Will the early return on !regs leave these tracepoints silent on
+architectures that pass NULL for regs?
+
+arch/um/kernel/trap-mmu.c:handle_page_fault() unconditionally calls
+handle_mm_fault() with regs =3D NULL, so UML exposes both tracepoints in
+tracefs without ever emitting events.  sparc32 force_user_fault() likewise
+passes NULL for regs and skips tracing on that path.
+
+A few smaller gaps remain for the generalization: 32-bit ARM's
+do_page_fault() passes addr & PAGE_MASK on the mmap_lock path instead of
+unmasked addr, the comments in mm_account_fault() still claim !regs only
+skips perf events, and RV_MON_PAGEFAULT still depends on X86 || RISCV.
+
 > =20
-> +	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
-> +
->  	if (major)
->  		perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS_MAJ, 1, regs, address);
->  	else
+> +	if (user_mode(regs))
+> +		trace_page_fault_user(address, regs, flags);
+> +	else
+> +		trace_page_fault_kernel(address, regs, flags);
+
+[Severity: High]
+Does passing mm's internal flags as the third argument break the ABI of
+exceptions:page_fault_user and exceptions:page_fault_kernel?
+
+include/trace/events/exceptions.h records the third argument as the
+user-visible error_code field.  Previously x86 passed the hardware
+X86_PF_* error_code and RISC-V passed regs->cause.
+
+FAULT_FLAG_* bit positions collide with those hardware codes (on x86 bit 0
+changes from X86_PF_PROT to FAULT_FLAG_WRITE, and bit 1 from X86_PF_WRITE
+to FAULT_FLAG_MKWRITE) and drop attributes like X86_PF_PROT and X86_PF_PK.
+
+Because enum fault_flag is also an unstable kernel-internal bitmask encoding
+retry and locking state, existing perf, trace-cmd, and eBPF consumers will
+misdecode every traced fault event.
 
 [Severity: Medium]
-Can moving PERF_COUNT_SW_PAGE_FAULTS into mm_account_fault() break userspace
-that relies on counting faults not resolved in handle_mm_fault()?
+Can firing these tracepoints after handle_mm_fault() completes race with
+scheduling or priority-inheritance changes in the RV pagefault monitor?
 
-Since commit bce617edecad ("mm: do page fault accounting in
-handle_mm_fault"), PERF_COUNT_SW_PAGE_FAULTS has been emitted at fault entry
-across architectures so it covers all faults, not only resolved ones.
+In kernel/trace/rv/monitors/pagefault/pagefault.c, ltl_atoms_fetch() checks
+rt_or_dl_task(current) when the tracepoint fires.  Because handle_mm_fault()
+can sleep, current->prio can change on another CPU before mm_account_fault()
+runs:
 
-Because mm_account_fault() runs at the end of handle_mm_fault() and skips
-VM_FAULT_RETRY and VM_FAULT_ERROR, this drops intentional userspace-handled
-faults such as PROT_NONE write barriers and UFFD_FEATURE_SIGBUS faults.
+CPU0 (PI-boosted task)            CPU1 (RT waiter)
+handle_mm_fault()
+  __handle_mm_fault()
+    ... sleeps on I/O or lock
+                                  waiter times out / drops PI boost
+                                  task->prio reverts to normal
+  mm_account_fault()
+    trace_page_fault_user()
+      ltl_atoms_fetch()
+        rt_or_dl_task(current)    <-- false negative (sees non-RT)
 
-Making PERF_COUNT_SW_PAGE_FAULTS identical to MAJ + MIN removes the only
-perf software event that can observe permission-denied or failed faults.
-
-Emitting the event at fault completion also shifts PERF_SAMPLE_TIME past
-mmap_lock contention or blocking waits, can record samples on a different
-CPU after task migration, and changes kernel callchains from fault entry to
-mm_account_fault().
+Conversely, a non-RT task promoted via sched_setscheduler() while blocked in
+handle_mm_fault() triggers a false-positive violation (and any configured RV
+reactor) when it wakes up and completes the fault.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796634200.gi=
-t.namcao@linutronix.de?part=3D1
+t.namcao@linutronix.de?part=3D2
