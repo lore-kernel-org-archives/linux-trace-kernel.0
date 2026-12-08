@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764933;
-	b=CsDz13ax8viqfZGllLkl7rwdPwmc/1EdWMe1FCJmlCwHpIRpgRO+Zou8SrPkLeJFrZt2
-	 xPdkcl4uptQ1JIn2hgVao4GeHRmnSwBpBc3EBsEKZgzV4UCDaY/gR4t842zQsYmTB9ftq
-	 iZC0IOzU5IbDr43n7TDptelzVpZTAMRv0GIbqLjCB67QZhQckM07K6eRWv9DiCAl57JWu
-	 I6FFDqf+7A5TWmNE6lWmrhacVQuRqIu5PfXbs8gnyl9mkP2OXe25BmKmMmq/opzBpOKj4
-	 Etr/8Se744HNkVcnTF/3EMKXXaiK3ymYMXNezQdCFy6j/VPcmfFVIA/oaXGfdl5A5DA==
+	t=1796764945;
+	b=0u3aMi5hC/Zbwnk5Xz6h8xaKo3ecgi4bMgUzy6zPWGjBTrsNHqeXLoW9LWqgA/XIfUE6
+	 WMVmOygd5Kt2adn+YvYtMMENYcejSR3u21jQaCPzwNZL5UxfOG8RzVx0DQ9e7JoC3bfr0
+	 9HhtWg1eI87ibT24VTmWe5U7uniq4KvhLOc/TNXw7wFgtnh1gxob6VtUzDU9S++9uwOyS
+	 HpaniqyktamHCcppEO+YbUD6mMKtq3Gt1+DVRMiLASvtmoA6IqADfkrL4wiaZncZKKGZB
+	 rBynP9cdxYqVO1iriM90AVuLe/L9snDQ29iLo6qH6g6s5jfG+b7WLgNWCzJFl64U9WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vy22kFzeHw2hBuPTs+ECBFbF8KXSNMH3849eC/vpeJ4=;
-	b=Lipq6fD2T82dWjUwlTmUZsEh45SlnWvG7uUAKdoTGgfwqPAqYYnl0ekfN8yaxDPLi4dz
-	 /n51JrYqzM9V7XNokkoqQqQ6HVPkep5paebHwEaYOIfPIDf00qv0ll8DdWOhz18UAAQjE
-	 u517gfjhxAjsJAurH3oZcgAPzlMmAyInEBE2hpfSFH+HdFL4VLlktIBhSeI8+2Vvk/yh7
-	 WtwEs46XpKWnPDjk1wUzMKcTC2ge+NAs7ptoIyK92v+Ct4yApiEjWm4HRZMtjTOTGpN/b
-	 N8PtKWQlFlNnSFYvC6ALp/fc/9MQcz+aTKpEHJbHNlSZf4qlGhHbyb87M+3t6jZ5xOg==
+	bh=gG0er3WQ2b5vmqVxzCp5C0XaVnHs52+Q7/YFKS/8udY=;
+	b=GJfrlVK01nnk9ToWP4O6GfFSws/EGl3h/xo369ztI2SDLFw8AIX6TQjURkC/4/9DaOv5
+	 uFJSujg4bONyfzGWEyGVK1Z/XigDhnY92RT80Ufo4+twwVLZlNcj5r43lB0hoiFoMUkhA
+	 z28T+/tDtykCZXqlg3lRZKqJqqUgE79eevM/awSvrydl29B5D4EbjE7Yz4fVOn1mNlSXj
+	 usegeZF9uKPAC25bGJ7W5khgGV9jBleg/Y70Dgnh9SNacpveP42/6tV89na1/alevgx7u
+	 m89xc2hCt4xUDanNT3Q/ht267jEjlyOkbPV9EPy4peO3jUWRGe3ezpankLMMwO+s5xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijw2ltgM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5t2zmiO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752CC606A334;
-	Tue,  8 Dec 2026 21:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0371606A334;
+	Tue,  8 Dec 2026 21:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijw2ltgM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E401F0092B;
-	Tue,  8 Dec 2026 21:22:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5t2zmiO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64DC01F00A1B;
+	Tue,  8 Dec 2026 21:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764933;
-	bh=vy22kFzeHw2hBuPTs+ECBFbF8KXSNMH3849eC/vpeJ4=;
+	s=k20260515; t=1796764945;
+	bh=gG0er3WQ2b5vmqVxzCp5C0XaVnHs52+Q7/YFKS/8udY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ijw2ltgMPSUd0Sep+b0JuJI+1BJ9miGSi3AUKQdqiNZepm8JcMF8xXuYWDD4pRQ3F
-	 3YLElOGWKYODH11NwdxAhxlI8ASKURDR3gxBBSlncECWz/sCga8TsIQPjTEdHVMKZ6
-	 GuQS4ZrItNVtLhx+ww0kSnBVkv1vALbMMpP3+NFMFOWisEGc0keJdCMNowxSv90Aky
-	 SBLg4gPPAcQtuGRhvIVQYkfMCw0RO0uSvABkSVRhQ+10/3/v7FLInR6jeU8R6DfpxL
-	 kFsMWu3aiRsYaYVjKX0dgxlLlGgoKHdML5Ww3k81MDLFCgOOKzrxor0haCYV1CaWfz
-	 YzLoqUJnMPdAA==
+	b=Y5t2zmiO26/kTbjv0/q6SKOOcdGN1q3yrl6WgTghC4hvbfNYsnqI1fxRRK02MTIFp
+	 04PxyyYOnc8gwjdr8y8EV9kNoCgBTr6T9PRxablKRcORHBOejUSRPEwdu4g9uC0W+m
+	 cq0J4jo6nfz9ymQFAYatRjEn6KB6qa+ElfT/yW/wVbq+MtxbSCZ19c8N2mElEtIR/u
+	 olaixulUsaoIs7THS5yLpjMPhKRnEjQskfj9lhgWcTKuxs46HXYPMWuvjI+jv6c5e9
+	 9pznWd7OpKE7Fir70Sbhy3PCeT1SSvj2rLe3jWusWizz1p/smUTn1Cky7p5bGQfFRA
+	 tEbbNsvGytb/A==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,9 +52,9 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v4 17/31] tracing: Make the tracing_gen_ctx helpers __always_inline
-Date: Tue,  8 Dec 2026 13:20:09 -0800
-Message-ID: <20261208212023.2149318-18-song@kernel.org>
+Subject: [PATCH v4 19/31] ftrace: Make function_graph_enter() and related helpers __always_inline
+Date: Tue,  8 Dec 2026 13:20:11 -0800
+Message-ID: <20261208212023.2149318-20-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -69,52 +69,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tracing_gen_ctx() and tracing_gen_ctx_flags() are called by ftrace
-callbacks before they take any recursion protection, for example
-function_test_events_call() in kernel/trace/trace_events.c, which is
-built with ftrace flags when CONFIG_FUNCTION_SELF_TRACING=y. They are
-plain inline functions, so an out-of-line copy is untraced only because
-inline implies notrace.
+The architecture function graph code, usually prepare_ftrace_return(),
+calls ftrace_graph_is_dead() and function_graph_enter() before
+function_graph_enter_regs() takes the recursion protection. Without
+CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS, ftrace_get_regs(), which ftrace
+callbacks such as kprobe_ftrace_handler() use, calls the generic
+arch_ftrace_get_regs(). These are plain inline functions. Most of
+their callers are in files built without ftrace flags, but the
+function graph helpers run before the recursion protection, and an
+out-of-line copy of arch_ftrace_get_regs() in csky's
+kprobe_ftrace_handler() is untraced only because inline implies
+notrace.
 
-Make them __always_inline, which implies notrace. tracing_gen_ctx_dec()
-is not called that early, but make it __always_inline too, for
-consistency. No functional change.
+Make them __always_inline, which implies notrace. No functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/trace_events.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/linux/ftrace.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 7a0aa23825de..6199cc20305f 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -197,13 +197,13 @@ enum trace_flag_type {
- 	TRACE_FLAG_BH_OFF		= 0x80,
- };
- 
--static inline unsigned int tracing_gen_ctx_flags(unsigned long irqflags)
-+static __always_inline unsigned int tracing_gen_ctx_flags(unsigned long irqflags)
+diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
+index bdb6ee6bc3b9..887b21085b28 100644
+--- a/include/linux/ftrace.h
++++ b/include/linux/ftrace.h
+@@ -166,7 +166,7 @@ struct ftrace_regs {
+  * arch_ftrace_get_regs() where it only returns pt_regs *if* it is fully
+  * populated. It should return NULL otherwise.
+  */
+-static inline struct pt_regs *arch_ftrace_get_regs(struct ftrace_regs *fregs)
++static __always_inline struct pt_regs *arch_ftrace_get_regs(struct ftrace_regs *fregs)
  {
- 	unsigned int irq_status = irqs_disabled_flags(irqflags) ?
- 		TRACE_FLAG_IRQS_OFF : 0;
- 	return tracing_gen_ctx_irq_test(irq_status);
+ 	return &arch_ftrace_regs(fregs)->regs;
  }
--static inline unsigned int tracing_gen_ctx(void)
-+static __always_inline unsigned int tracing_gen_ctx(void)
- {
- 	unsigned long irqflags;
+@@ -1298,8 +1298,8 @@ function_graph_enter_regs(unsigned long ret, unsigned long func,
+ 			  unsigned long frame_pointer, unsigned long *retp,
+ 			  struct ftrace_regs *fregs);
  
-@@ -211,7 +211,7 @@ static inline unsigned int tracing_gen_ctx(void)
- 	return tracing_gen_ctx_flags(irqflags);
+-static inline int function_graph_enter(unsigned long ret, unsigned long func,
+-				       unsigned long fp, unsigned long *retp)
++static __always_inline int function_graph_enter(unsigned long ret, unsigned long func,
++						unsigned long fp, unsigned long *retp)
+ {
+ 	return function_graph_enter_regs(ret, func, fp, retp, NULL);
  }
+@@ -1334,7 +1334,7 @@ extern void unregister_ftrace_graph(struct fgraph_ops *ops);
+  */
+ DECLARE_STATIC_KEY_FALSE(kill_ftrace_graph);
  
--static inline unsigned int tracing_gen_ctx_dec(void)
-+static __always_inline unsigned int tracing_gen_ctx_dec(void)
+-static inline bool ftrace_graph_is_dead(void)
++static __always_inline bool ftrace_graph_is_dead(void)
  {
- 	unsigned int trace_ctx;
- 
+ 	return static_branch_unlikely(&kill_ftrace_graph);
+ }
 -- 
 2.53.1-Meta
 
