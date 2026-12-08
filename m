@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692536;
-	b=xJnafRJ1vr2A7uN3bsBeAB1V6PBpzseI+3qQtayzs0PPB20Rszl3oaq6oUYezO+kSRX6
-	 Cj0jb0bMfxGlOggu+DtYXRU7ORN6fv1Zoz0Lj5/QGAoBan4z4il9L1ISiincScJwgWyEr
-	 JeNequ7mr71zshNOHHqKTbukKzCvxEzfmLkEqIfSmn3wKESrGEldx3A+n0e0vvAnPPNEE
-	 WWk9OuZtIgDUWacJ59/WqPJIO3t2Zc90xvVkyPBSHXNtqvePI/VZYwJLSzve4e2Fqgc4O
-	 uATeFMvRMCdMdYCQNcap0YEpdVSkOT5RBKUonn/Y3FOU8QKBiApjoGt6tw1GPOM4I0w==
+	t=1796694147;
+	b=SEZ19KqUqPSDdX/q/faSZBG6UYMh5ghKdmSGE4iFRafqTI5YgymlSdi9y5DUFuedR5SX
+	 dmk0mMfAbLtAC7eso86wHjLOU3gOQfsBgS3XzdLN4v3DdEogpxotM6eEV1ua8bOgSuCan
+	 2fXnJ+2AaZmfViLSxY0ZJHxXPOVMF+jW6UsgS0UI+nWnxIhKLEMAw3GDefY7cc+Jgxm/P
+	 xy5p4hDJ++dNg2fu8b7cpq4exLiTsc5x4ZM0c+Sp6AK5Roa/RK0sPxYEsJ/SGCKQEXJhJ
+	 u8zU4vLzvnrlHixvKDZaiqu+Wge7NaOfMTXpo0ozh7R9gTwZ1VuOWb5lWiI8oqyVAdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692536;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=jtgWlcO6gHTYTriwnFEkMFnOdwe8zuDpbeHKHWSLliY=;
-	b=KRAG5rKFfETdF3oVdqRu8U2WTKiXehglwj02ONzRHc8T3PSMtnItFntbK3g9JN5Ddz3b
-	 DorMdPSg7XLA/co1aAAJ7dVL4qxKFSzgcKauFamhqfnXWU8aPPAB/Crzfl/edJE2IUtYR
-	 qbxQoK+Nrbp4hKXB9NpxNKm2vpoFr+u/bBo5qneQiO413bnHWxuDY9wEuVMR0kELSZRVz
-	 KWod+zUNfMyiezXXAG2FU+EbRnivFjMUHRmVbhamlI1Zvwg8b+SF56B+A1Jydft/dqtiT
-	 /4rsLNtat0OZJrYPyC1urj78ykRMoIYzNxC+Xu7Ta+SC1bArxgpBlDNS8lectVyj8Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694147;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ipQ+85j/lcSXteXgRZBGSFlLSMs9cqG+Kn1tx5Ycd7g=;
+	b=5RhwxBO6ovsI8PNpo4fK2e9P3pLo3liDOsM3Ai7kI0Sy7yi4lbvRRE+RDX/UtkYqYuKL
+	 2jyOSz+T0flJcJfWV1RgT0Sv+Ep11eBKkF0Uwo4E4fjpNipiSMAogr18I9uWj8XbaQXo7
+	 YHpRHMpTRL8J9fETWdyUiQFKdD17IA66JLfZOIM12gR1V2RIZUwiY7GGiBesymAPGyTn8
+	 UcW8IPPtwWK55qoLmUwWIN0ipvEKHr9e9P+6JGMs0ochfC8Sh+htmrfDHV/LxRKyow6tC
+	 JKvcEfxSNaWph6SdHHpfs2pbWtr2Vy3HFiHn7nyXYY59wO/9Z61DfP/Hu72Au2C+lJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Flhjmwh1;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxaxY3PV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85DB606A31D;
-	Tue,  8 Dec 2026 01:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E85DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18B7606A32D
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 01:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Flhjmwh1
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5244D120B11;
-	Tue,  8 Dec 2026 01:15:31 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id A13E820025;
-	Tue,  8 Dec 2026 01:15:24 +0000 (UTC)
-Date: Mon, 7 Dec 2026 20:15:21 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: song@kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org,
- tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
- catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
- kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261207201521.7db95063@robin>
-In-Reply-To: <undine-1796691122241716059-d89128f96377d57d@undined.local>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
-	<20261202121150.15e37fc8@gandalf.local.home>
-	<undine-1796261589185057774-8ff3144da289638c@undined.local>
-	<CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-	<undine-1796351292985256604-4bff1b4983af2813@undined.local>
-	<CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-	<undine-1796398914565982910-3410a3bada702b0f@undined.local>
-	<CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com>
-	<20261207150759.0c42485d@gandalf.local.home>
-	<CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
-	<undine-1796691122241716059-d89128f96377d57d@undined.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxaxY3PV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 626A51F0092B;
+	Tue,  8 Dec 2026 01:42:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796694146;
+	bh=ipQ+85j/lcSXteXgRZBGSFlLSMs9cqG+Kn1tx5Ycd7g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cxaxY3PVTyNR/2Pg+4pOm4HUKXOut/XZ7kTviQcaHZX9TUKA+ozYvmrBIIBO2+hi9
+	 IKSzbep+4rl5XrqW5ws08Bohj1kMytQmzCbfwo/ZJKi821l+aF2DtNAgpkNbYwTuPG
+	 EajWcNTHXAX0stZNcLVJPPP2l/zI+o2YhsKf4JjEKwwYkuC5MM44fxNRiGWr53AfSn
+	 Go3ixMdCG/nfMMNHzS8DoaICO8f13LEp9W1X/pgKrsduw90KnsTL0EaBF6x2vnjGBm
+	 yZYT61+ToL4cCIjk0s8H1FQYcRtwmm3CuPp1QhioIST6idinHmu7kzBXuOxgHb9Yii
+	 1+drEC5g3uZlQ==
+Message-ID: <sashiko-outbox-255546@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 35/40] hrtimer: Return ENODEV on timer abort during
+ hrtimer_nanosleep()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWggKFNjaG5laWRlciBFbGVjdHJpYyk=?= <thomas.weissschuh@linutronix.de>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261207-auxclock-nanosleep-v1-35-0cd360894879@linutronix.de>
+References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
+ <20261207-auxclock-nanosleep-v1-35-0cd360894879@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -79,67 +61,146 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: A13E820025
-X-Stat-Signature: tbnswgaqyeu5oaranqgab3n9fp54ck8x
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+wfrVGg3UrlcO1MF1hxxBusd9elSRLBcM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=jtgWlcO6gHTYTriwnFEkMFnOdwe8zuDpbeHKHWSLliY=; b=Flhjmwh1WNL7mp/dpOWo22QVkLd5l387t7Pjd8jgwB2R/Ho4hddTYkJC84N/gssv20gwhKLR595mibf9GNgxwjk7Qk+jr0viC8CzedfDVJhLozekSBekYTYD2W9DXdtOSI5WTpQjCVoZCJCXBrwOFNOstnVtLNJ/XZYffAwsUp8=
-X-HE-Tag: 1796692524-353732
-X-HE-Meta: U2FsdGVkX19HBpSp1tGrcpip3U/tG7QzRiskHiHxPrqEOWatRlVctsuHWrr2Z6XgmALsmLonZbLSYfVvfdKdeaXs1YJK/sJ/2eYGIcqaWHF1pM9xJqCBoncYan/93Y2pLbTRWl9xx3aoET+8/mPgd1QDYIxrHox2GPPaIu//g3rHU6IcnoSj78s5BmoW60peyosjOaPMD6wUU1L9ElGl/9wbRvkkCIyl6nJVtdFd6y4E9GsB8+Jqtu6U1CKlYv6ZMsSgfvBxx4a00102Xcy40lm2vTGyOd6hZh8PxtJsAJQFkWPI8NegY7vBLgd/0ICMcv39B4F6ReueN7NWl0dKDdNU7AboDuoA
+Date: Tue, 08 Dec 2026 01:42:26 +0000
 
-On Tue, 08 Dec 2026 09:52:02 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] hrtimer: do_nanosleep() returns 0 on signal with disabled aux
+  clock
+- [Medium] hrtimer: stale disabled_bases makes do_nanosleep() return 0
+  not -ENODEV
+- [Medium] hrtimer: hrtimer_suitable_target() converts disabled aux
+  clock base
+- [Medium] hrtimer: hrtimer_reprogram() converts disabled soft aux clock
+  base
+--
 
-> Hi Song,
-> 
-> On Mon, 7 Dec 2026 14:56:45 -0800
-> Song Liu <song@kernel.org> wrote:
-> 
-> > > You shouldn't need to look at the kernel/trace directory, as that's
-> > > something that shouldn't be bothered with it.  
-> > 
-> > To confirm, we mostly need to look at ftrace.h and trace functions in
-> > arch/*. Is this correct?  
-> 
-> Not only ftrace.h and arch/* trace functions: we also need to cover the
-> inline helpers in non-tracing headers that are called from notrace code
-> or before ftrace's recursion protection is acquired.
-> 
-> For example:
-> - tracing_gen_ctx() / tracing_gen_ctx_flags() (used before
->   preempt_disable_notrace() and recursion checks) call
->   arch_local_save_flags() and arch_irqs_disabled_flags() in
->   arch/*/include/asm/irqflags.h.
-> - trace_test_and_set_recursion() uses current / current_thread_info()
->   before setting current->trace_recursion.
-> - is_kernel_text() (called via core_kernel_text() in MIPS
->   prepare_ftrace_return()) calls in_gate_area_no_mm().
+commit 63bc01c3832efbecac056092836e074c9d584506
+Author: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@linut=
+ronix.de>
 
-Probably best to convert them all to __always_inline as they are
-usually done in very hot paths anyway and this would be a performance
-improvement.
+hrtimer: Return ENODEV on timer abort during hrtimer_nanosleep()
 
-> 
-> > > Well, notrace shouldn't need to be part of __always_inline as an inlined
-> > > function is never traced ;-)  
-> > 
-> > It appears to me that __always_inline doesn't guarantee there is no
-> > out-of-line version of the function. There are multiple reasons for this:
-> > 1. An __always_inline function can be called via a function pointer, for
-> >    example, tcp6_gro_receive.
-> > 2. An __always_inline function defined in .c file can be called from another
-> >    file, for example, current_obj_cgroup.
-> > 
-> > Therefore, I think we still need notrace in __always_inline. 22/22 of v2 here
-> > actually includes this change. WDYT?  
-> 
-> Agreed. If that happens, keeping notrace on __always_inline preserves the
-> existing guarantee that those helpers stay untraced.
+This commit returns -ENODEV from do_nanosleep() when the sleeper hrtimer
+is marked as aborted due to a disabled auxiliary clock.
 
-Sure, I have no qualms with adding notrace to __always_inline. Most of
-the time it's a nop anyway.
+> diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
+> index 60b7c5d5d0a08..6cc9549ffd09f 100644
+> --- a/kernel/time/hrtimer.c
+> +++ b/kernel/time/hrtimer.c
+> @@ -2595,6 +2595,11 @@ static int __sched do_nanosleep(struct hrtimer_sle=
+eper *t, enum hrtimer_mode mod
+> =20
+>  	__set_current_state(TASK_RUNNING);
+> =20
+> +	if (hrtimer_is_aborted(&t->timer)) {
+> +		/* Disabled auxiliary clock. */
+> +		return -ENODEV;
+> +	}
+> +
+>  	if (!hrtimer_sleeper_task_get(t))
+>  		return 0;
+> =20
 
--- Steve
+[Severity: Medium]
+Can do_nanosleep() still return 0 instead of -ENODEV when a signal wakes
+a relative sleep concurrently with disabling the auxiliary clock?
+
+If the signal cancels the timer before the clock abort runs,
+hrtimer_is_aborted() stays false and do_nanosleep() falls into the
+restart->nanosleep.type !=3D TT_NONE path:
+
+CPU0                              CPU1
+do_nanosleep()
+  schedule()
+  <signal wakes task>
+  hrtimer_cancel(&t->timer)
+                                  aux_clock_disable()
+                                    clock_valid =3D false
+                                    timekeeping_update_from_shadow()
+  hrtimer_is_aborted() -> false
+  hrtimer_expires_remaining()
+    hrtimer_cb_get_time() -> KTIME_MAX
+  rem <=3D 0  <-- returns 0
+
+Because __hrtimer_cb_get_time() returns KTIME_MAX once ktime_get_aux()
+sees clock_valid =3D=3D false, hrtimer_expires_remaining() produces a
+non-positive remainder and do_nanosleep() reports normal sleep completion
+without writing rmtp instead of returning -ENODEV.
+
+[Severity: Medium]
+Does a stale cpu_base->disabled_bases cache cause do_nanosleep() to
+return 0 immediately on a disabled auxiliary clock?
+
+In hrtimer_check_user_timer(), is_aborted is read from the cached
+cpu_base->disabled_bases bitmap, while the expiry comparison reads the
+live timekeeper via ktime_get_aux():
+
+kernel/time/hrtimer.c:hrtimer_check_user_timer() {
+	is_aborted =3D hrtimer_base_is_disabled(base);
+	...
+	else if (expires > hrtimer_cb_get_time(timer))
+		return true;
+
+	debug_hrtimer_deactivate(timer);
+	__remove_hrtimer(timer, base, HRTIMER_STATE_INACTIVE, false);
+	hrtimer_set_aborted(timer, is_aborted);
+	trace_hrtimer_start_expired(timer);
+	return false;
+}
+
+When !hrtimer_highres_enabled() && !tick_nohz_is_active(),
+clock_was_set() skips updating cpu_base->disabled_bases until the next
+tick (and on SMP there is also a window before clock_was_set() updates
+remote bases, or on CPU online in hrtimers_cpu_starting()).
+hrtimer_cb_get_time() then returns KTIME_MAX so the timer is deactivated
+with is_aborted =3D=3D false, hrtimer_sleeper_start_expires() clears t->tas=
+k,
+and do_nanosleep() returns 0 instead of -ENODEV.
+
+[Severity: Medium]
+Can starting the unpinned sleeper timer in do_nanosleep() hit
+WARN_ON_ONCE(hrtimer_base_is_disabled(base)) in
+hrtimer_expires_to_monotonic()?
+
+On SMP with timer migration enabled, __hrtimer_start_range_ns() calls
+switch_hrtimer_base() -> hrtimer_suitable_target() before
+hrtimer_check_user_timer() runs whenever a remote CPU base is elected
+(for instance if the task migrated CPUs after
+hrtimer_setup_sleeper_on_stack()).  hrtimer_suitable_target() calls
+hrtimer_expires_to_monotonic(new_base, ...) without checking
+hrtimer_base_is_disabled(new_base), triggering the warning and running
+ktime_aux_to_mono() with zeroed or stale conversion parameters, which can
+also migrate the disabled-clock timer to the remote CPU instead of
+aborting it locally.
+
+[Severity: Medium]
+Can disabling a soft auxiliary clock while hrtimer_run_softirq() is
+running trigger WARN_ON_ONCE in hrtimer_expires_to_monotonic() and delay
+the -ENODEV wakeup?
+
+CPU0                              CPU1
+hrtimer_run_softirq()
+  __hrtimer_run_queues()
+    snapshot active disabled
+    __run_hrtimer() drops lock
+                                  aux_clock_disable(CLOCK_AUX0)
+                                    clock_was_set()
+                                      sets AUX0_SOFT in disabled_bases
+  softirq_activated =3D false
+  hrtimer_update_softirq_timer()
+    __hrtimer_get_next_event() -> 0
+    hrtimer_reprogram()
+      hrtimer_expires_to_monotonic()  <-- WARN_ON_ONCE
+
+Because softirq_activated is true during __hrtimer_run_queues(),
+retrigger_next_event() skips soft bases, and the loop finishes over its
+stale active snapshot.  hrtimer_update_softirq_timer() then discards the
+0 returned by __hrtimer_get_next_event() and calls hrtimer_reprogram(),
+which converts the disabled base using stale aux_mono_conv parameters
+instead of 0, potentially skipping hardware reprogramming and leaving the
+sleeping task un-aborted.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-auxclock-n=
+anosleep-v1-0-0cd360894879@linutronix.de?part=3D35
