@@ -1,98 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744128;
-	b=2vpfMQXWuCipnJZ3cAw1VQWkvUi0bsYQTUUBaR/h3DN1zqZ+F/ZOAQAUVeEdkx+58Nti
-	 btJQjTjRB6D4yJVEdPr2kmMnNkPAsZ9uO1l78uyRbiunXbK5IRBMzj/ffnocMky13cdPl
-	 RDw1KO23fUyzm/0o1zNzBLNJyRXgQlHpJChwR3Pnwv0GhZQpW9JOUvO6/dLSTjZokN/2y
-	 eIkp7JbmGbnPCgbjHZse1lbSqv/Z960mnBYe3dZUuyzJl2slF3oyvrsUKhp2Esv/dYUU0
-	 pcSIdxkDQ736gZHTUf68VXWXf54IxZIZwqUTLArkOrWFj+n+3tQ4q3YX1UlbkvjMOVg==
+	t=1796744407;
+	b=tED3Q5yIkW9c3nQEF3yS+aciT6wIUlLVKERl+2muta8kczsGuuo+kbTDPhgTqkaYGgRu
+	 tQ1Xrc2N938UnHg8g1FuN57Ngwq3Eab1bxYhlkdbG9fZg3HGD5/GXG3ALYUUCDMz+BrHJ
+	 WHq5ngcV1+2nRjwhziAQjcJCl2c2OwnO8B65EV3K8NzFvfqu0jxStc77zqMVej60hzp8Z
+	 bwpaTXezzKAX4k5lR1j059Q7bdNTIzC9AX/Bpl46GWz79cOGnMoPg4bsFraVZPb1xiOPK
+	 YyCNrjNYu2UZgsFkKM06iOZPDoTpLK8B9r6jWxGQ2665Qbce5V4PKXXYUaCF0Knzt+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744407;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xvY862QYi0zXthKPrOqepbzgU2/psdMV8NOgg4KUWVY=;
-	b=YgL+ym7+5bxG+5weAcuHAl30ylbKAR4EEREwxKhjEq9pqSuVoxI319gMDzVKePBvW+xP
-	 KBZu9n955F2q/PKWnQwNCJ3DIID1yHuPgm5TTflBwurGQlVc1C7QcVXSBsjJj/UyB5uwc
-	 4T/pIsTYNMAEZ7FB2hdiMM/wQ4TMlHjnFfcm9/f18ciGMeCldeaISHvmj/MXo8ZzdI0hc
-	 aupA5avAinQiVX8WQ9kXhk/fX29rBRkCjVY74LDqQ424q3920VykxoVuzii2+nVy4qbiW
-	 Laiea6s9cls7zVsvdW2rsQGc/uxZFCo4tWnAYj0jUOjXCKLnw0UidJCh0nwoRLi60rw==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
+	b=OdQp/pP24MS+HmbtUpPDNL4276edW8M7tA+Bwz/6TM8lxXd0p/PXZ/y9+Apm8EteCltn
+	 AQCWv3Kf5NjHBpPg/8tFyP9NFlhXwVm+vQ6B1nEWmBF/TiwIgGlQoDB+zqTokUHOZS4L8
+	 ehxGvlm1PK3H6CE/2EM17QH6PsoWOA59lDeLvEydNnm6DSZxYXk5ngc0mMC/zsE6A0tzr
+	 V5Y88LJmKhjz0Wmqil7xBKLnUGO7c23U1iDL6tTUWGpI3xMDcfm0fq1/JpXZgkJNtlGx/
+	 /70+MV2x0VON5CqCi5cDxqh3fAqyGhDT54VMk4dWlAUZMCe7o1LsjM63ojLIUE1gDyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIqa4FYG;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVfAjCAR;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8A3606A32D
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC8A3606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E9B606A32D
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E9B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIqa4FYG
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so620559f8f.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:35:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVfAjCAR
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4b467581b98so36092215e9.0
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 08 Dec 2026 07:40:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796744126; x=1797348926; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xvY862QYi0zXthKPrOqepbzgU2/psdMV8NOgg4KUWVY=;
-        b=eIqa4FYGCTLwH/yS2bU03ueVm5j81OJuvFDHdm9+YsGeatDaRcNvmYnaX12XWWOdJh
-         CYgItgS/2GmBl2c5RCi32fQQasxw+z8vkb2LT8ztdEOpFB3agVgGNS+o7pHLmoVkJCnK
-         K5FXN9J7QB9mhnzxqh8lelRJxtBzXIySocrsKv1dkVZoF5NwWfedtIN66iKqXExA6cAf
-         CmFsYmI264ZyYmSo5PUuhYY/QmZB345ad6Zf/PpV24YGEPCGAGrFDo6ncBHc/V3VPzAI
-         faTif2YhH0gKvDWxWFt9PXtU7+V48gP7zsMRuq4YUiFoksdJynP4wmFkD4Mtcqdkm/+v
-         e2AA==
+        d=gmail.com; s=20260707; t=1796744405; x=1797349205; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
+        b=mVfAjCARCx5cJMBReAm2pZKZOSU60gQwSaqgM3gdeVz98m8qyTwKQu2yA0tLuN4E35
+         5/v1OUIBtJLk+NA1MljpvGpY1uw+3NYStgY8UCII7owaQQl+MGIcO7bUnXPcXHHuRtsA
+         Ju44bESgI7sk0FY5pFcWJFdlPuj7oz6o1tLP8fhy3wgWxSj4oYO80K80yFvA5sfZ79Zq
+         rdSEkmbmu6BjhVMGI4ZxwjiQcb+Wq36H+ElhnHLd3Vzn7+aQzVnladrBB/Vwy+dJhl9Y
+         XfdaYoTCeIPv5gEQ/BSV/NFNRy+zVqc8nrJbeRp9NrALwuijD9SZvu9o0tD5xNLc5NPl
+         e2Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744126; x=1797348926;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xvY862QYi0zXthKPrOqepbzgU2/psdMV8NOgg4KUWVY=;
-        b=HafEAqMfikWvEqIKcAiVbSGDSB/CbJzdW915VmPNTxkr3H4o9NThNddtszFRHwUyRa
-         TE2Efvr8WzcXrLWh3chdv8CZMOz3kpIZn1kFNf9D1BYWurjNawPxkZFpw5mMCojrx7Ke
-         cV48Dc1sSuwy7MbCKA+ThFQVu7MoA8Webq1PDyISw2aYUaDNFrY6dk/KO7jJTQ7PIdHn
-         xdvypmhxpKrmx7bEpDMB0e8VPvNRWZJifv6PAeaR/QlOiS3UvMVSs33PaMSXECR6zxf6
-         6jNGOHH1uZRqkb3pic3O3RJArnSsz3azIqElSYhXQy4O8g7kelRtIWWy2UBs1h+/IrXQ
-         xC6A==
-X-Forwarded-Encrypted: i=1; AL+hErEz5bFEHpeeD9JzRfVUN3w3MqrN3SCfS4uMJjx/m6PXPg5BKJeHUrJJYDLWcs/BcTGLPlpjX4vFIQKEJxOXzF9m1MM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83lTH41btuQ1vcXAy8wBEDe+fE//G1QgEa76kSqVo2SnqYsbEw
-	S0f3eHfw55UvWevaSbupD/ivrd4sa/gt2Qu41JcIZoYsaaNIeq2Nnm3dn/ggKw==
-X-Gm-Gg: AZFdTZeinnsrBAxr4m+28dyxjY49YClEvo+JISI5+aPmq2UlKWPsVuIvwHmNDv+D+Ar
-	ttqCzBldTfiLGgcYgdEWpkmxbDHqZVPhvi+0Lmw9BBGMDKMJvsqql75qmOgCKA8LrPZ6s0rwJso
-	G57Ph9vThDQkiwt/UOrlypcYoOJ9gqBKZ1ZxrtflIX5xvBFGZdSu6WXt10ChT6WttnT91tSfcBM
-	4GxD4UrPnAkdevlBuHlRHxzRUncr9448e/puj14LPG0DXkiIEg7QG7vo189Bja2DVfE4rc7jIS/
-	l0ckDnlMVNdcwBAyZLAxzZTQjFvOLXIKWKre3/e5kQuKIkYPgLKUdE6ux7r0WNhM0gPKzaxpZ9W
-	SJJz+Zpwh/ogQ+RMy3Or+/fyfFZRxve3yW2V5eM0VrtulCeyOyqc6fo5Bjo5dEQS1cT+BSMEQa3
-	XdLIsl1NKz2PVrlr4qkIfK7wIgSU5LWneTpgAd4XCufkmOIWsDEUoQtUM31MFkHbO3Jf0VefA5+
-	hTLZiS2xEAxGDjS2HYOiCKa4VQ5LD2+euEaUbw0MIheFOMDC85EpzvArro/4QbGTr2h8O7x8gsJ
-	11iKuTUpsru5ZqzvcR0B197v/6GD4c8Ph9Rw+gdYdEft4aQ9s0HXbTja6OdQMH6nBivL7wtKqi6
-	ucnER3cEid+hcqVZJ9l2jydmtp1qCQmNFSuTGrdmyoIeJUcr6Kwy/nA+iwjWKApATG06kY2gh/Q
-	U9E5tk+jSb5n/IIrkDLP6IMm3m8p8lubZWUZWFOkBPV/8mawyEJ68qnJXlJFCGqOe20O4Posh5A
-	dkXBp1j14h3F6AQyg==
-X-Received: by 2002:a05:600c:8b56:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bc06ba0276mr64535125e9.1.1796744125905;
-        Tue, 08 Dec 2026 07:35:25 -0800 (PST)
-Received: from longitude (2a02-8434-fda5-4201-2846-239e-c306-fd67.rev.sfr.net. [2a02:8434:fda5:4201:2846:239e:c306:fd67])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba1898sm123554295e9.2.2026.12.08.07.35.25
+        d=1e100.net; s=20260707; t=1796744405; x=1797349205;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
+        b=bnCTiUtXmYjcUM1WMMx3y9t9ZbkTKvJijts45Op6B8JSfE0LORo3DZlir+JWMBdCHZ
+         vERSBrvM9B0ahFQ3xcFr4n1GfMBpujBOkwAcAS5aqojXsaaB3eL1K5Y2BcpA67Ix0+GH
+         QRDqThISdiLDqWzLY1+p+4ermQ6HX43lsCbCNoQ7OAC8XIWIlb5lSPkaF5143tBXKIKr
+         zCsuNYjtfW37TcX/NqAzOBfVjGb57H7S+swuluk+j4kOITdrVfxuixT88RjZ2YqXqgdE
+         7YG4F+7oe0uklSd2nH2l4y/dKh0wFFVOgm8rXI3vli9YeOanKFfxd+8zxfIVh62sbNK8
+         x5cQ==
+X-Forwarded-Encrypted: i=1; AL+hErF91yH4VxzsCozGFoZ7z7o6bnWVdcBHyuH20k4h1Q7DsFkU4PpQ32lhvW5vgeUN7CH6+HX+BCh/+iSq8LSkYDpwn8g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ksqgbwMNvyskk5G9AhHwjdazx+71vLNW6fZWtrh4SUVXlmHYh
+	HsSbvk6vadp5mOjPVrbMP2bI6O7CCivoECpzlMNte1pMX75EwDXPT5mr
+X-Gm-Gg: AZFdTZePYQwwNrrqGv/uIa0x1cOF8RBgmBJ8WGTy8s3OPTjgOjeYObPEffpUBcJoWhF
+	yHQvtb4Iaf1ARfzmVg4+pIQK0A4EnxQQci/lXr3KY27ovyhwwUXddAcBRw3QtarMT8KUfzKKevp
+	jHYKeH8dhG+ykb5vBa8e28e0yIxIp8f4PmNMmPp3UaOAK76KyIRuUDpFWgmhNm7x4eUCGqz1TRf
+	anFKZrWjydk0+nsveaVWWqCFr5UcBmKQnZ/x5MgD5PjzAFRkkAHyAZvhTVgZ51mdCZ2vRGTP9UD
+	Lho0TmScW3KSbv341Cyvr/ZqLnNZuoFVjDSp2nWLNDOxGKtJIDfZFSFgG6aBae6Tosow4UeFCPJ
+	yaVoF41vhdwSRrFf8o1FMUESRbNnHaf/jMpB4JZchOJT+sy0IyF4PABuAWSlK9pKK2eFhWLElsV
+	dnNPoyXwReXmWuq0zS6TgHiRXbQiZcHZsU08cGNWVUDuRGqV4IhnUXTWNm0b5xifrRlAEAXBm40
+	cJoBBmflS7aUKaBjUaEjsJGAcJ5wjYHW35kctOYVLuUrl8JIAnDY87PE6Y0AMl/YDlzZqWI3CkO
+	jv/CPJmvJicD4dqd+bz3Z9tfjQt7uonR5FwdILlgmJP+MRfUX420liYEpC74E3R1
+X-Received: by 2002:a05:600c:848d:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bbeb8eb88amr246457895e9.20.1796744405063;
+        Tue, 08 Dec 2026 07:40:05 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bae488sm95804195e9.4.2026.12.08.07.40.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:35:25 -0800 (PST)
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-To: mhiramat@kernel.org
-Cc: anoo@us.ibm.com,
-	rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] tools/bootconfig: Makefile: Create destination directory
-Date: Tue,  8 Dec 2026 16:35:14 +0100
-Message-ID: <59a5d7371b55a65e09b53273c283c51327d4cd5c.1796744114.git.edumucelli@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1584373766-3509-1-git-send-email-anoo@linux.ibm.com>
-References: <1584373766-3509-1-git-send-email-anoo@linux.ibm.com>
+        Tue, 08 Dec 2026 07:40:04 -0800 (PST)
+Date: Tue, 8 Dec 2026 15:40:03 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Stanislaw Gruszka <stf_xl@wp.pl>, deduce@gmail.com, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261208154003.4de9ed25@pumpkin>
+In-Reply-To: <20261208093217.78d9ac07@gandalf.local.home>
+References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<axcMzCDtSkvU_6Oo@wp.pl>
+	<20261207151259.6856a23e@gandalf.local.home>
+	<axcevklltJ7smt4e@wp.pl>
+	<20261207233121.3be2a7f0@pumpkin>
+	<axfbqM9a1IV-qRjg@wp.pl>
+	<20261208112914.689f047c@pumpkin>
+	<axf6aCvtRMOljYGi@wp.pl>
+	<20261208093217.78d9ac07@gandalf.local.home>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -102,54 +118,55 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Adriana Kobylak <anoo@us.ibm.com>
+On Tue, 8 Dec 2026 09:32:17 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-The DESTDIR path may not be available to the caller, such as
-when compiling the bootconfig tool from a Yocto native recipe. If
-the parent directory exists but bindir does not, install instead
-creates an executable file named after the directory.
+> On Tue, 8 Dec 2026 13:39:04 +0100
+> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> 
+> > I haven't looked at the patches yet. The idea of storing traceability
+> > information in kallsyms sounds reasonable to me, but it would also
+> > require quite amout of rework. I think Steven should comment on that.  
+> 
+> The thing is, the tables have to be ordered by address not name. The
+> setting of the events are done by name but that's the slow path as it's
+> human controlled. Finding ftrace locations is done at run time by kprobes
+> and other functions at execution time (hot path) based on the address of
+> the function so the way the data is stored is optimized for that.
 
-Create the destination directory before installing bootconfig.
+Does that need to find all possibly locations, or just those that
+have already had a trace attached (normally much smaller).
 
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-Link: https://lore.kernel.org/lkml/1584373766-3509-1-git-send-email-anoo@linux.ibm.com/
-Signed-off-by: Adriana Kobylak <anoo@us.ibm.com>
-Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
----
-Hi Masami,
+> I really do not see the advantage of storing tracing data with kallsyms
+> especially as a lot of symbols are not traced.
 
-I noticed this install issue while testing bootconfig/fixes and found
-Adriana's 2020 patch when I looked through the mailing list archive.
-Thanks for reviewing it back then. The issue still reproduces, so I
-rebased her patch onto the current Makefile.
+The kallsyms code has three big tables:
+1) Symbol addresses offsets in address order, 4 bytes per symbol.
+2) Symbol names, variable length records in the same order as (1).
+3) Sorted symbol names, indexes into (1) (current kernel) or (2)
+   (with my speedups).
+There is a much smaller table that contains the offsets into (2) for
+every 'nth' symbol. Currently every 256th, but 64 is a better choice.
+The kernel I'm running has 124k symbols.
 
-I tested the install with a fresh staging directory, with only usr/
-present, with usr/bin/ already present, and with a custom bindir. The
-bootconfig CLI suite also passed.
+The mcount_loc table is 8 bytes per call and has 47k entries.
+So you could add 3 bytes to every kallsyms symbol for the same memory use.
+All you need is the offset to the place to be patched.
 
-Thanks,
-Eduardo
+kernel startup reports 46k symbols and allocates 184 pages (16 bytes per symbol).
+In total that is about 1MB of memory that is rarely used.
+I'm sure that could be allocated 'on demand'.
 
- tools/bootconfig/Makefile | 1 +
- 1 file changed, 1 insertion(+)
+I just looked at amdgpu.ko.
+About 18k symbols in .text, all but 250 of which have mcount_loc entries.
+Most of those are perf_trace_xxx, trace_event_raw_xxx, trace_raw_output_xxx
+and __bpf_trace_xxx.
 
-diff --git a/tools/bootconfig/Makefile b/tools/bootconfig/Makefile
-index 3cb8066d5141bb..c147ec6bbcb55b 100644
---- a/tools/bootconfig/Makefile
-+++ b/tools/bootconfig/Makefile
-@@ -24,6 +24,7 @@ test: $(ALL_PROGRAMS) test-bootconfig.sh
- 	./test-bootconfig.sh $(OUTPUT)
- 
- install: $(ALL_PROGRAMS)
-+	install -d $(DESTDIR)$(bindir)
- 	install $(OUTPUT)bootconfig $(DESTDIR)$(bindir)
- 
- clean:
+David
 
-base-commit: 56bb11fe6aacc7666938e8e6765b44aa0cf1fcdd
--- 
-2.53.0
+> 
+> -- Steve
 
