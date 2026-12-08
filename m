@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765397;
-	b=LuHuEDeZTup1cMHrLmXa58KOSekTKRhbAgXvzwrDULryy/pm3oPzdPPIDYMKxQsg1WEu
-	 MNvk3p8tPkhVZkK+2bfhYH9n/Apin1fLtlvz1cCRsm4KqX18FPpZsq+PHTFrakfIpc5mI
-	 z2G5CWsVsZhMhb2AENsvOfh8X1FEsL3B+t0sMaTTQ5sAibZGfUM9tBnYIk4y7iRvR78ei
-	 0KCT5GXqpNEhzzrtOgjagmd9YUbBvuwuy+rx2/4I5W6nPDDT4LpiFIBzze+PErUnLBXuu
-	 VuJtgkfLd79/TQYzp72XBeXbWJi8vrnO4BkFHSBPnuAKWXqjiJJeK8KKGExqnPwGoIA==
+	t=1796765400;
+	b=IJFkjRm5lqS55YiTR5lhU3O3rUpj5d9VWbxGKtYfetyvoKfHkG33UDnwQRFO0Y7B32Z/
+	 Zx60MSd1e+9Zeb4fbyA5CYaI48YdA0c9rbqJTuT5kCgkihfUelrMWUprtJ6mzdv9OggFG
+	 Ok9LWsToF5x3XXk3v+Z7UYwIo5UnGvfb4I0SiwFQJx763COlzgSxOI9sJAZCkXrBvhZXQ
+	 Cey7gHr4nCyXFzrYkuJEquvo4MTG7cfnvQY549P2J8YXBTOLi6hDI6JSHnhwfbvRFZHc8
+	 CP89ybEWveusaETqZn3y6rbkkoSnYese2kuLvN46M5iRGoo0vYgDtlq6uEshUJ47nDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765400;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=aW6kzpPSqzc/0ucpd2BB9yeEfeeKnCW2S78R4UaQ85g=;
-	b=pIq3R3hb+CCz9EHwIdM+4vurqKNit5dLGLgLgiNuPXFPUV8+9u3Qpda8/VhqAFsyM4IQ
-	 ZtX4+5/XyCQGjYx+wHZ+7MF746RX5mq29zfEkTaJQX4bfA8+5Dp7bcUpoQc/+I+Q2MpC3
-	 uoCvVb7e2HUnLQ38pQZU/+WqK3CMptZ8HC1SWOoDp0+oV0F6fTx0TANNloF6fwFFCmOrD
-	 QqzpWP1oPjDsCrl3i2/MHw03y3ZGwS/AD7YoQlpBm6ffSbiLuWUADCOGOtvuDBI8dix9R
-	 Oy2k2bSNNn+a2Y2zCo0ekcJJagAAIGuhE7J7QAeP7AQ1nb2g19PjXlQJkytzmGpziXQ==
+	bh=+FmOdBV3Lw3krUeayIyfs2abbqCLO80iFtAv1YG+J98=;
+	b=uvb3g25vQEFbmvzLAkmhz1AM1mfLHQ0QbmvKz/+74SWlJdOVuAWrjzswirgwDk1D2+YE
+	 V7KYPB5I2Tfdgx2/jbRGFOCY2GKLpDDkxcJteq2tlGj8/BZF45tpcMxQ+2cmVDWgYTgp6
+	 do8+qZ33kJnacVueEsTYcIhd02nO+i94sDrK4krpe2aqpbwsRiHHXfiFIhKUFDJwhFRXu
+	 1UFmeEs10EnDHZeD4eubgJLAeGtBmPnQ43dgLxNh+itgTJE1Nu646Xy9oPI7BlUOEqssu
+	 oVObTrPyQJuq6sNzwHfEm+lI0weqKv9jDWzqtK6iMDs9fXQ8iZqoL77CpEqrLYuT8aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ew5hSrUN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUbzM+b6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E02606A68A
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA104606A33A;
+	Tue,  8 Dec 2026 21:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ew5hSrUN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334E41F0092B;
-	Tue,  8 Dec 2026 21:29:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUbzM+b6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89EB21F00A12;
+	Tue,  8 Dec 2026 21:29:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765396;
-	bh=aW6kzpPSqzc/0ucpd2BB9yeEfeeKnCW2S78R4UaQ85g=;
+	s=k20260515; t=1796765399;
+	bh=+FmOdBV3Lw3krUeayIyfs2abbqCLO80iFtAv1YG+J98=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Ew5hSrUNnYIJhRjKWtnzMlRAN2X0mTWaocrZSxkfzVLPm0oMP1lWUGZVVIT6tYz8b
-	 n5Rvi5ri2LVERNoX+kf553rCTO+MJsD67bJcCCIqQ3q/fmZkiJ7gwOw04TVj1/J/w6
-	 +vKpeOJh2HXmPE/oa8XD3m7mRX5eiMc9g8hisPtAAcMh8UdqW24Rqy3xQAkx163IRF
-	 x9rwv329Is+5vg7IooKA8xk5ok1+0kQ0q0Z8YWW/vZN/qHBlEmTRHUNASjCOkq02Mm
-	 WykXj77QhEc8zO0hoF8cWyPKbOW1fsOXAcSORbaLkY5ZEBNqCnxVKlBKF+llJ3e7/6
-	 +wOMBRMSp69oQ==
+	b=PUbzM+b6gsSnhjdbgV/pWKeBMWY0wLBrkUjK0ZfvjgP9krtla+I/5nQA7Ygf2NtUD
+	 fkplTIpJkVIlJb7iui27g9TgMcCx0F3ECHJR/+xUciByweCKMsAs2CQEzjht4yuwSs
+	 L76A5eB860q4mR97jGXO08F6/ULGzDRZJZXMAoug98qnyE8JMkbOk+ui888ieW6gMh
+	 hS1097K1L6qt02bCPdn5sx5ZxNynxF/nV1NK3tqH5NGqwKtptjIw8ZiD5CsI4TeAYz
+	 LMg2PQ/u9FVmO6NcKXPGaNileWqgrKuBhkyqCR2nKCrIZGaTT7VRSbh6HaBollS1Kx
+	 p/87U+MSSysRA==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id BD5D1780043;
-	Tue,  8 Dec 2026 16:29:55 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 1AC70780043;
+	Tue,  8 Dec 2026 16:29:59 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:29:55 -0500
-X-ME-Sender: <xms:03YYawc1JabzkyyO_Ha_oFq7XmavJx35-ef2oLymMlPQRRxpxqlC0w>
-    <xme:03YYa9CxfvsKQ6iVAHOuLS-YyNo4-AHtubHHqd61ahkWPDazroeacmX5hTKz80QtA
-    cghAtOgU-bGQv-CBQx_4OoHJLb6lSlXD0x9ZK31BIC5G18DfexEbEw>
+  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:29:59 -0500
+X-ME-Sender: <xms:1nYYa3J2aeTw6n2OBU78HhxJt7TDEQG1c3W5RDCgZPBoU2019zQdRg>
+    <xme:1nYYa1-u-Ok3pA5oHAKFCHMBd-EWqfr842o3oAJLW6Uv_qTq1tlDPdHaeuOhx_IIh
+    HNnH9gOPxC7xpsIThrAE2Jz4XlVJV3niM9uEp5OlRPp-hksbZAmyQ>
 X-ME-Proxy-Cause: dmFkZTFEylaQ8g0XRlM9zDFMjKewDB576g7scnXouO4jgwsW/uFBMJYqNiQszrrnVEgYeP
     rJcnI0+nRdUtGlkehfHkcW1nFrF7OSWIu/ASSBYSBIRsC/mERt3SiJQEpVceDHd7r23CrE
     QgFfRpwx8ETXV+s2mqHeVZW8ESVockA/pfl8W9mGeMcrKy/uVynLNBGb9tp2MzHRARqlb3
     n4hlLTo5eBcQUOfjuOz16SNxrEtEHL5WE9vny/osT3NpcojLXVeBXZdBjhS0syGXbdB4/y
-    UIxRHJpRLKlfwi7arPGYfB32lx+kaiHNSFvZB9DOw0oFZOodrlLIo5lDZwHllGdUlGRGgd
-    kUi1+QNMikcRjvHUF9d4/eCtlF6sIMSaeAwlgx7tVnQu7AuUd4EuL5KPrChvKmJd3zAWY4
-    ipNzrzxbF20nGlLH55ZeBvcbGK+xJE+OA2hMUX4KbiE4XM1GfFWmjSl9TyuOz0zhHlfq2V
-    x8OU5Y5vubkOsKvQZyBTWbtZ769VkAjFO6kVSqOJvgS8NIWf4EDpQaXxIXJy2UrzxbBPUx
-    H/Waew3EQpre1Rk69djxJSJeu1EXxXGi+S3O1STslA7KpIUAz4eDb4tqQSxNE2Girq+RZm
-    5B7gL0cpURlR6TTlB+u/YdmJg5wJTePN76tj79aoA8D2Y7FXVHObmPo4q/Jw
-X-ME-Proxy: <xmx:03YYa2lEonRMPWQYzmxjQQaKsW8lfKZyGPndZz6LvMjAxzwO7JvBfQ>
-    <xmx:03YYa5SIopB4m3nYGCDY9tQWdnw_HOm4QtGrAhTHrWoW3jVCX7wxBw>
-    <xmx:03YYazVFSiwAu9MZCLcdBfa7BaBKZ93TE6xOWcSspaCDlDsN3wDDYw>
-    <xmx:03YYa3tES7FpPmv7ipGhz9d2OUhDmLYWtv-DT6MhjdM2QQiW2j4LCw>
-    <xmx:03YYa7P2QBDa1UIqw0cyHxVeyzYJOtU5cx7GcozQjD60Oyr7XGKuK6z_>
+    UIxRHJpRLKlfwi7arPGYfB32lx+kaiHNSFvZB9DOw0oFZOodrlLIo5lDZwHllGdUlGRGDo
+    xkKTkmSgpI6SZRiZP3i34+5ibmv4ZSXfh2pgd22uLvwPMzTsrGlTzu+dzsf3eq9Fv1l976
+    lV2+YyQ3cVccmsM7vUNV4EL2XlDGAtMzqD5i5Ecf8dtlckRxPQzFtZx8rYN3hmWtud81l4
+    6QOXYSsp9wWcu4yQjOQQdsInLD8P03yslqH9tqnd70YtDI+nYPXFAwm3EyKF83E2WPKgy+
+    D8qE9NOreH9ho4EwxI3tUPjUMndG8bUKHQa6eI/++yImktZ4rRJhcE2bLDVjPn99wzrKrU
+    ak4iZn73ajD6Gd/5vy2RW27JcRthkV2xkZfLVbH/GSUAzCd/GL4YycQlgL9w
+X-ME-Proxy: <xmx:13YYa6R0qY__YXM2uRwRtk2J2nZpYzX6X3BDpRwNpv9BcLdgCuzgaQ>
+    <xmx:13YYa7MTayjYsLXFpWceeSPnMISpdTV74OYBfXBRdhGPoipUyXTrvQ>
+    <xmx:13YYa2hbPxxgXfYSXddjLsLLc_BsCELXBxvKiebIIXjTT9nHVKaQOQ>
+    <xmx:13YYazKKm783wwmiNF8uMefEPS1-YcmtfEU4QYRBdnayDA_2SPS4ag>
+    <xmx:13YYa54PxT2ccMt1iIFGRiTcaCBF7N5IPJgjizlLhdlP0qCvfJmXzWNx>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 8EC8DF60088; Tue,  8 Dec 2026 16:29:55 -0500 (EST)
+	id CABA0F60088; Tue,  8 Dec 2026 16:29:58 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -78,7 +78,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AQTuYwOhV_MN
-Date: Tue, 08 Dec 2026 16:29:35 -0500
+Date: Tue, 08 Dec 2026 16:29:38 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: rostedt@goodmis.org, mhiramat@kernel.org, petr.pavlu@suse.com,
  linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
@@ -88,101 +88,50 @@ Cc: mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
  memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
  yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
  mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261208005001.15208-3-mason@kernel.org>
+Message-Id: <20261208005001.15208-5-mason@kernel.org>
 In-Reply-To: <20261208005001.15208-1-mason@kernel.org>
 References: <20261208005001.15208-1-mason@kernel.org>
-Subject: [PATCH v3 2/4] module: Move strong_try_module_get() to module.h
+Subject: [PATCH v3 4/4] bpf: Use strong_try_module_get()
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-This is a prep patch that allows us to call strong_try_module_get() from
-tracing code.
+This is a cleanup. Raw tracepoint links and kprobe_multi links open-code
+strong_try_module_get(), so call it instead.
 
-The later commit "tracing: Reject event references on coming modules"
-uses it to refuse references to modules that are still loading.
+Creating a kprobe_multi link on a module that is being unloaded now
+fails with ENOENT instead of EINVAL.
 
+Suggested-by: Petr Pavlu <petr.pavlu@suse.com>
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- include/linux/module.h | 31 +++++++++++++++++++++++++++++++
- kernel/module/main.c   | 18 ------------------
- 2 files changed, 31 insertions(+), 18 deletions(-)
+ kernel/trace/bpf_trace.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/module.h b/include/linux/module.h
-index 76f4f35964773..aa5d6b697633a 100644
---- a/include/linux/module.h
-+++ b/include/linux/module.h
-@@ -734,6 +734,32 @@ static inline void __module_get(struct module *module)
- 
- #endif /* CONFIG_MODULE_UNLOAD */
- 
-+/**
-+ * strong_try_module_get() - take a reference to a module that has loaded
-+ * @mod: the module, or NULL for built-in code
-+ *
-+ * Unlike try_module_get(), this fails while @mod is still loading, because a
-+ * failed load frees the module despite references.
-+ *
-+ * The caller must keep @mod from being freed during the call.
-+ *
-+ * Return: 0 on success, -EBUSY if @mod is in MODULE_STATE_COMING, -ENOENT
-+ *         otherwise.
-+ */
-+static __always_inline int strong_try_module_get(struct module *mod)
-+{
-+	if (mod && mod->state == MODULE_STATE_COMING)
-+		return -EBUSY;
-+	/* try_module_get() accepts MODULE_STATE_UNFORMED */
-+	if (mod && mod->state != MODULE_STATE_LIVE)
-+		return -ENOENT;
-+	/* With __always_inline, the module_get trace event shows our caller */
-+	if (try_module_get(mod))
-+		return 0;
-+	else
-+		return -ENOENT;
-+}
-+
- /* This is a #define so the string doesn't get put in every .o file */
- #define module_name(mod)			\
- ({						\
-@@ -840,6 +866,11 @@ static inline bool try_module_get(struct module *module)
- 	return true;
- }
- 
-+static inline int strong_try_module_get(struct module *mod)
-+{
-+	return 0;
-+}
-+
- static inline void module_put(struct module *module)
- {
- }
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 56eb3683349e2..93125ce5d20e4 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -176,24 +176,6 @@ int unregister_module_notifier(struct notifier_block *nb)
- }
- EXPORT_SYMBOL(unregister_module_notifier);
- 
--/*
-- * We require a truly strong try_module_get(): 0 means success.
-- * Otherwise an error is returned due to ongoing or failed
-- * initialization etc.
-- */
--static inline int strong_try_module_get(struct module *mod)
--{
--	if (mod && mod->state == MODULE_STATE_COMING)
--		return -EBUSY;
--	/* try_module_get() accepts MODULE_STATE_UNFORMED */
--	if (mod && mod->state != MODULE_STATE_LIVE)
--		return -ENOENT;
--	if (try_module_get(mod))
--		return 0;
--	else
--		return -ENOENT;
--}
--
- /**
-  * add_taint_module: add a taint flag if not already set for a specific module
-  * @mod: pointer to the module that caused the problem
-
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index dbe68a0805db9..edf4006b55e86 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -65,9 +65,7 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
+ 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
+ 			btp = &btm->module->bpf_raw_events[i];
+ 			if (!strcmp(btp->tp->name, name)) {
+-				/* A failed load frees the module despite references */
+-				if (btm->module->state == MODULE_STATE_LIVE &&
+-				    try_module_get(btm->module))
++				if (!strong_try_module_get(btm->module))
+ 					ret = btp;
+ 				goto out;
+ 			}
+@@ -2780,11 +2778,7 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+ 				skip_add = true;
+ 				break; /* scoped_guard */
+ 			}
+-			/* A failed load frees the module despite references */
+-			if (module_is_coming(mod))
+-				err = -EBUSY;
+-			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+-				err = -EINVAL;
++			err = strong_try_module_get(mod);
+ 		}
+ 		if (skip_add)
+ 			continue;
