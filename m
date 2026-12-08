@@ -1,70 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736076;
-	b=FdnZRm9oyV20kVE2+ZFr9QakI7y/Fh7T1ztVqfIIsMSv9jkcR+DVocjpzdPmOLkKYU5w
-	 SwWHKp6CI8agCxBr96UbnDxESrYtc80Lq++RZUQltmFt8RhrxVXuR/ZVQOUJ61iWyzbtM
-	 OuxFOAGq+IBYAXMst5q+xe5oDKq/bgyzDintr88erUmEph78mKtiIu8gDJshqDktEKEXu
-	 nJHtsaLZZ0+eFfPP+6mw51arJlEM6ieIszgdg3cvqyvz7C82kAs2kZT8fLsaTyheXH5mP
-	 eo8hEg3dfo4P3/JN91lc+PzmNK3U5t9f7jKTGc/PuWtsPvLFe+ABLzFmV9DTgPO4pqw==
+	t=1796736352;
+	b=O3nkjxFHyxlu/ZfXS/N2fP++ZoV4TLsLhJAmwmWwuec068k/l9HSPb9CRPTTTVHUzFPf
+	 ziotyY2IBLqsixhJkAdwYIxn9rJUhZN1t91aOIm1kpcBP6unNQLbfhnYM0tX3JqyRcL1o
+	 Dsabp3fOcEVgE1fjRrS70aNaFGHAeXTHpClUZW0xY6u8g3JfETR0zPucg8/XFn8aqMekc
+	 RzKtOAezq/eKSWquxEVp8uNGVbj4yBzT/XQY9vlJ0ZkWQeyXLece5V0sr/ecc/w1uP1lh
+	 hJ2VAHR1V90WDc5SuYx6fh9x7JREcKQgAjTS78YA34Ewv7Dsjx7C5sfr0LvBhJ2wExw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736076;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=IvJ8irSEy9H6JN0FHm9tpOnAijqhSdRMDWROEDEIUOk=;
-	b=Sq3Hr70cyVkruLXBBwoe5WRAkMrvlszwaLKcBvaPpYGIO6jVVe1kx6wUXziPCw6/wEvI
-	 O0EXK+zKzNndfLPORpfWQ6GkdhG/0LhoW6n6tB/V4EPzQE5p0dwJ0MBUVsfbRY2DzAIcU
-	 ebrdme2w+GHotp0j5VMWantkhRJ4PUefD5OitiAYa9R9bxsWDhCVodU8MzOHI0j0b9hjd
-	 xS4oFsi3JOJd1V/vNrSCnBYdvdfVINjfG/zRVITdJX3P+eAHyRMKcay5OA0lC/2SCmygn
-	 szDRb/4PiPPUPbcWXLIs2vCtJHypjaNQm4PAfdR7c+OAyvXheBS/D8lLCGjx/gh+X+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736352;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition;
+	bh=JqzOsZ2lXR79uayOq/9pCuDsfCnH05DwUJ6IH8tEook=;
+	b=VYCMsKlRRuNQL402Mfpii2dYfCJqoWFkfII1bDA9sZTL77Deqy5ffJMdf3CSFDsb7A44
+	 lUKfcFWwGOIzGLQPmqGwlzEjNiqIjdMqBYgYhNgKkHl2lvOtiqsWmme88w1Ej+q87hHc+
+	 m7LtG2lNo9A2v4hFAWychZZwB8qZ0SGamS2ArgL/iORPFgSNa49DyOamxS4YAsdhoIGhq
+	 eTYsqEtWipzpdKQV0t32WzVEBUNLqZAYUmgldOsjoy1MVGsAAkSjd7bqrrhZf63Mo+vW5
+	 xuqAudpnCtgkIon2Nc5m6bClbm3XSni00j2EgWF/gvhbW2vfjR7F0tAWs1PNFKWZVcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=At0pwiIb;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GM1mu3HA;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F81D606A32F;
-	Tue,  8 Dec 2026 13:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F81D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4813A606A682
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 13:25:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4813A606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=At0pwiIb
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jkKMd4L2pz95mj;
-	Tue,  8 Dec 2026 14:20:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796736013;
-	bh=U9Wra+WMLtqTDfAETMlHcAG9wnwmqitiIJjqJ0K4K3Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=At0pwiIbxp/YgzQKYmIEvnRjTqyC3EjYwpHMorsmA+c6xAzpkKwRVf/uGe1goSYCX
-	 pXCRg3LkBw4SipgLXGPUhQbuHT+QCuCaHHIEwdl64aUmGXtZpBEfJmWZHHaOnGP/xT
-	 s3vk+vZNc6YE//5lhKunwvNJkEJ+aLCrEatRwCqDWp94MUV2YGPHZrkz8yavmmfxJi
-	 7YQP3iozMjkaYbJ/pqyVOOFFPmji4j0XWNPqEZhXqBh9zfrqA3EtWfR65wlf1XsDpj
-	 9qk90CwkpEVDu2y62i1jnBCAkQ1w2QDFTl4JKgefywGm6kxuGICWw0I5Yi4jjHusCA
-	 dGUCegd6PLx6w==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jkKMd3WHmz7x7y;
-	Tue,  8 Dec 2026 14:20:13 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GM1mu3HA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796736351;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JqzOsZ2lXR79uayOq/9pCuDsfCnH05DwUJ6IH8tEook=;
+	b=GM1mu3HAFGC+/k4A/+C1IBuukGlVyCopODiaqJkH6vom17Fq4D7sOuQ5+WkakgXtTxUM8I
+	yLGULUb+1l0mF4k56vJJngdk32jacOfWlOFW2eVUrorlOywNszGh0dQ1+eLhjV1XUhcBt5
+	qSDsrIezxgsnR9kvf6q8jJmt96kZJW4=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-558-_808b5XrN7moLhMHHyxJ2g-1; Tue,
+ 8 Dec 2026 13:25:45 +0000
+X-MC-Unique: _808b5XrN7moLhMHHyxJ2g-1
+X-Mimecast-MFC-AGG-ID: _808b5XrN7moLhMHHyxJ2g_1796736344
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkKMc49wCz8svH;
-	Tue,  8 Dec 2026 14:20:12 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 99A905F9F4;
-	Tue,  8 Dec 2026 14:20:07 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <684bd175-9a20-4f7e-bc28-dacdc902978d@leemhuis.info>
-Date: Tue, 8 Dec 2026 14:20:06 +0100
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C9B601877EEA;
+	Tue,  8 Dec 2026 13:25:43 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 28A7318088BF;
+	Tue,  8 Dec 2026 13:25:27 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Tue,  8 Dec 2026 14:25:43 +0100 (CET)
+Date: Tue, 8 Dec 2026 14:25:26 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 1/4] uprobes/x86: Leave sealed trampolines in place on
+ optimisation failure
+Message-ID: <axgFRnzdMGVST4G4@redhat.com>
+References: <cover.1796692823.git.chris@chrisdown.name>
+ <8b06a1f7db311994acb1e3836b5bee066bfa8db0.1796692823.git.chris@chrisdown.name>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -74,135 +119,35 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
- only run on CPUs with a perf event
-To: Matthias Bertschy <matthias.bertschy@gmail.com>, stable@vger.kernel.org
-Cc: Steven Rostedt <rostedt@goodmis.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Mykyta Yatsenko <yatsenko@meta.com>, linux-trace-kernel@vger.kernel.org,
- bpf@vger.kernel.org, regressions@lists.linux.dev
-References: 
- <CAJr6hDSfRsU7vT3qyO-EzWLQAiFTet6VTrAJDY8F2E8Ur4dkww@mail.gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <CAJr6hDSfRsU7vT3qyO-EzWLQAiFTet6VTrAJDY8F2E8Ur4dkww@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179673600798.2485745.11957585336496969721@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 99A905F9F4
-X-NC-CID: ZCajYs9yp5Xs/Z2o3WMxrFHLaOYpGXOnZf10GM6ve/mgHGN9SKE=
+In-Reply-To: <8b06a1f7db311994acb1e3836b5bee066bfa8db0.1796692823.git.chris@chrisdown.name>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-MFC-PROC-ID: NSH88cifF36NqJxb1VtklW1AtAlyCqdjPlmIne6nh_s_1796736344
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On 12/8/26 13:58, Matthias Bertschy wrote:
-> 
-> Since v7.1.6, a BPF program attached to a syscall enter tracepoint
-> (PERF_TYPE_TRACEPOINT + PERF_EVENT_IOC_SET_BPF) no longer runs for
-> syscalls on CPUs where that tracepoint has no perf event, when the
-> syscall's enter event reads user memory (execve, openat, ...).
-> 
-> Tools that attach through perf_event_open(pid=-1, cpu=0), as
-> cilium/ebpf does for every tracepoint, now see these syscalls only on
-> CPU 0. The exit tracepoints are not affected.
-> 
-> #regzbot introduced: be94a3a77e7e
-> 
-> Cause
-> -----
-> 
-> The 7.1.y backport of 2c2b322acdcc ("tracing: perf: Fix stale head for
-> perf syscall tracing"), be94a3a77e7e, added this to perf_syscall_enter(),
-> inside the "if (mayfault)" block:
+On 12/07, Chris Down wrote:
+>
+> If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> trampoline it has just created. The next patch seals all special
+> mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> and warn a second time.
 
-Help me out here please, as I seem to miss something: why do you care
-about 7.1.y? It's EOL upstream for months now. If you are using a
-downstream vendor kernel based on it, you have to report the problem to
-the vendor.
+Well, lets remove the 2nd WARN_ON() then? Rather than add a
+not-immediately-clear VMA_SEALED_BIT check.
 
-Ciao, Thorsten
+Oleg.
 
-> /* The above may have caused a migration */
-> head = this_cpu_ptr(sys_data->enter_event->perf_events);
-> if (hlist_empty(head))
-> return;
-> 
-> In mainline the same check comes after the BPF program has run:
-> 57918341dd19 ("bpf: Add sleepable support for classic tracepoint
-> programs") had already moved perf_call_bpf_enter() in front of every
-> hlist_empty() check. linux-7.1.y does not have 57918341dd19, so the
-> new early return skips perf_call_bpf_enter() whenever the current CPU
-> has no perf event for the tracepoint, even though a BPF program is
-> attached (valid_prog_array is true).
-> 
-> perf_syscall_exit() has no such block, so exit programs still run on
-> every CPU.
-> 
-> I checked perf_syscall_enter() in the published trees:
-> 
->   mainline, v6.19, v7.0, v7.1               OK
->   linux-7.1.y v7.1.1 .. v7.1.5              OK
->   linux-7.1.y v7.1.6 .. head (v7.1.13)      broken
->   linux-7.0.y, 6.19.y, 6.18.y, 6.12.y, 6.6.y   OK (no backport there)
-> 
-> Reproducer
-> ----------
-> 
-> The attached tp_cpu_repro.c (no libbpf, no clang) loads two tracepoint
-> programs that each increment a per-CPU counter. It attaches them to
-> syscalls/sys_enter_execve and syscalls/sys_exit_execve with
-> perf_event_open(pid=-1, cpu=<C>), runs 50 execve() of /bin/true pinned
-> to each CPU and prints both counters per CPU.
-> 
->   $ cc -O2 -Wall -o tp_cpu_repro tp_cpu_repro.c
->   $ sudo ./tp_cpu_repro 0 50
->   kernel 7.1.13+parrot7-amd64, 24 CPUs, perf event opened on cpu 0, 50
-> execve per CPU
->   cpu      enter     exit
->   0           50       50
->   1            0       50   <-- enter missed
->   2            0       50   <-- enter missed
->   [... same for CPUs 3-22 ...]
->   23           0       50   <-- enter missed
->   BUG: enter program missed execs on 23 of 24 CPUs
-> 
-> With the perf event on CPU 7 instead, the enter program runs on CPU 7
-> only. CPU 0 also counts in my run, because another tool on that host
-> holds a perf event on the same tracepoint on CPU 0.
-> 
-> Opening one more perf event on sys_enter_execve, with no BPF program,
-> on CPU 5 (EXTRA_CPU=5) makes the enter program run on CPU 5 as well:
-> 
->   $ sudo EXTRA_CPU=5 ./tp_cpu_repro 7 50
->   cpu      enter     exit
->   0           50       50
->   5           50       50
->   7           50       50
->   (0 on every other CPU)
-> 
-> The expected result, and what I would expect from v7.1.5, is
-> enter == exit == 50 on every CPU. Note: I have not booted v7.1.5
-> myself. That comes from reading the source of each tag.
-> 
-> Impact
-> ------
-> 
-> Inspektor Gadget records exec arguments at sys_enter_execve to detect
-> new containers through its fanotify container hook. On affected kernels
-> that only works when the runtime's "runc create" happens to run on
-> CPU 0, so most new containers go undetected, and nothing reports the
-> loss. Every tool that keeps state from a syscall enter tracepoint (exec
-> and open tracers, for example) loses events from the other CPUs the
-> same way.
-> 
-> Possible fixes
-> --------------
-> 
-> Either drop the early return from the mayfault block in 7.1.y, keeping
-> the existing "if (!valid_prog_array && hlist_empty(head))" check after
-> it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
-> 
-> Thanks,
-> Matthias Bertschy
+--- x/arch/x86/kernel/uprobes.c
++++ x/arch/x86/kernel/uprobes.c
+@@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct
+		return PTR_ERR(tramp);
+	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+	if (WARN_ON_ONCE(ret) && new_mapping)
+-		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
++		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+	return ret;
+ }
+
 
