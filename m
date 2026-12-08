@@ -1,106 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796704207;
-	b=2M5PEWs0LsB1s0xDDD2EEnGm5edaEqu0MN8OnAL/x2n0AJY14MVFRwVtB/nkfW0Y4xBI
-	 o/KNYHRoTYGK3JKVxaPaprcuQ/M3jOXveCCfo0K8tz++Iwoa3L0eYsGZQjL7YjfLhydyu
-	 i+3XWranaZZKv0l9lWf4bBSL3v9n0BYDdelL/qJz5+SgMoNPLwzfR+NIDUZUxXSO8FAeO
-	 XqU+SV8RJXaJA49jPUa2XQEVDXdhgyUPsbUw6wl0+BvKHtCZm5lRBIUy1IuKqyEpo6LZs
-	 eeMG95Zso54TXwTgPdbJzSkPSYOB58TW6nOwdxl1EpmZzTfhOggl5u6h69cxh//SgzA==
+	t=1796708028;
+	b=xsD99wvIaaI77vLvmX/m14DL3bak/aYQW4i3jr+8as55F4eeuD0CgnyCrSTaf4PXUkLa
+	 o9maLvGJ/kYhDq3xWDlRHMKJ/X0iuzPYBiJOHnnS084SEMHnaPl1DFlY1GhGDxZRnLmjF
+	 /GDe4mxz8oA7zGzzBqsJY42HCvnni0c37jjpLpCbKj7AOQ+oLUUwEoXt5z+T04f9m+qbc
+	 r1Sf7ESyohkHNbZWCl120N/MlNQeS9X4ZLKPCTF1yCA9izo6mTWV2UHTnVFzlyyiFjvPc
+	 tT60pJk5A4RnazizYuMf/ZCGp9u4QfnLNB4anZsRHcLU50Jc+FvuaF4B0seBoP5IsFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796704207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=w1B2adrUzYuu8v16hzID7w65a8y+qrSIXy4fIL7DN8I=;
-	b=X48eJrGbaXidzj9Dtuniz4Gi8/DzodLbZvgTDkbHQotUqSjgvbskDWT3z8+ojmFhiKA4
-	 sWhM0sMi/K+0FaatJiP+HG9ppPePio4z2rvOpBElWX8VCfwWOm/6sqDw5U0x0aZQJx4jK
-	 +eJ/DEte31yNtlfBcekqPI7AZytbQIfhCZ4P3JXGDuPxN9IYRnncwVkNbSxB1UPjcYi1e
-	 /twQX5jrx6OcdT5o167o5Lr2mg5lUB5wUBCGc7QgivtIK2jmOWLuaSF+1D8LxDwr88XqN
-	 +njc8J3ROpjVI45UG1RLtJ70PBYQH2g0Jh9CAgf/CmISq8dcTT6C+0xFhD86HGsYHmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708028;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CIhtKKQa9Kwbnd/iRw5bCHoM4q0Zo+cJ5CbwvhHWbXU=;
+	b=OXz37ExVog+ptcwQPrptYf4dGF02G/4izIzIbAvBvicyAkrNvlHDP8k+dSDLbFmpNWqo
+	 W3jM4/udFxLLX5oLrGH1rRU95HUHGx8Q3gvx3iY/NevN4UIosrRg9/GKwTEmICrcTRBRd
+	 i77PcFrLWFWZu7s09jYCiFdQZ7/GwAb0SWgLj5EoyDHcTM4O8onOYvpGx3LEaZ+SJnXTk
+	 /PYUYeI58M2G+W8jKnwgnWUsPIL+3H8hYhGZcDvrXJiTg9ffmd/1yhqfGXQIcvutJ1K4c
+	 1fPLxXLsLMW2kqqTF/VOHuwm8F7VAP6+TuGSWvA5X6GRuZ0ONIeKXdq+8ePVDUB43gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHDEfsSS;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BkpChjgj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04F2606A335
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 04:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E04F2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADDA606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:33:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHDEfsSS
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3230136b3a.2
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 20:30:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796704206; x=1797309006; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w1B2adrUzYuu8v16hzID7w65a8y+qrSIXy4fIL7DN8I=;
-        b=zHDEfsSSV99W4CYpjCe9mR9CglzPMSo9UbwbuMXvB4xqN1jqekL3rKKK5u4zOfPOkE
-         mgwg90rLs+7IOpeqKUa27ACyWFY4aMCRx/xfI+wUb4hU8scCFsaUEzlU6Q9p2ooja/q+
-         lRtCjnNqtdW7j0NtOZy5V2biByjlcCnaaoAfbLB9Wvr36/nnzsF6ln9hVpfouLyCRf+n
-         AIQRnPCp+weEPSTTQ5p5VEfpF+f0yPmotDEwiSDIPvrPYH3n/mIJ3sfuTyWGD9INna4e
-         lJrPmAv3QTu8RMxLvJykyXaqD/DwgXweb9TMK7aZLLW8QD/xTfJ4th++9+Ol2VmQkP66
-         UZpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796704206; x=1797309006;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w1B2adrUzYuu8v16hzID7w65a8y+qrSIXy4fIL7DN8I=;
-        b=aXyoVlSGnqWKZe37nIuIYamzxLrlBMgk6QWJ+d8ttOYAYPsmt7mNI0a6rs5V1tRc7F
-         vdU030gRvpe9IMQoSp7zKogzgIE4hY7NPeQK5PK0LJJc6krER95t3ADF5o3yUxUTSAbc
-         zyisRLltZBBhl1CzolD1O9qHsczPqCrWkUCGA02u6Jty+JUtaIn0jSGO8xG+n7r2sUaZ
-         rsYSxm1qS1ibACbaLQg26cgtQfyqusClQFfjb0irzo3yh5NZuCiusCyJRA0oQURh3qHk
-         qFjTQAXBVZZQZizS7WIObHTPjHdG5+iBoHwWnTyFaBIciMcYokco7dD/YCh/PE62sg5Z
-         OdzA==
-X-Forwarded-Encrypted: i=1; AL+hErHreSCyZ5nvtTj7iECGFjasSu9GODsSnAxBKAMjCTlam17wO4qF7q0lankfkAHaNKmMTfKsScbCODSszotafEOnHV4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8nHJjb3xn+5YiEHUJ5NW58R8M6Qd8WfB5bMDTI9TuzwciTtQlV
-	0gwOSrSKDkfVyFkvVC3ZZKEJO5YtSnbZvDwNYLEm3vYDtkEN1/6Aa/g8RcxvNw==
-X-Gm-Gg: AZFdTZfh6ptx7V4OtpJ0uJbZBCO4zVDiEVNojENsL+IzJS/Sk1QB8kV/LnWhdjVyMT0
-	FkWu9Dx9C6ycLI9T8m8f4JSDSFoG3PzSR2QfUjwF72tcSxNjvzGegePzJ/zzoqqqBmGfS0o+G07
-	HY96qLgjoJjQXyqtJXgImlq0wSGL/riTUVAzjfWf48wsTZIs07aP6c0JOej2ivkjund8Zdy99rL
-	vIIO8P0WBeyMR/e0UwYbsyBpKaFgEgedMgV8Sygc2rNW6VhErBKMPixXK6paKvYfzVaUTg0ZDU5
-	+VrUf9xKwzEhMzCMMTdq7jg8aRshvNbbuasgYt0H20ttcznWHToGX/oqwgD5ZnqehCnY3jW5yff
-	q3O64Q235GevSvvrVJQxTadBwSJBrRLWG2a1XPUUra1InMIgOYBAvfLE0L+3ICOAaY+7J7xW0Wo
-	c9MwOIILO7UlTHkrUw+oyqv2NkAih1TH+iQDTgL/V3YVjpJwcT9lysgr8nEtSRIXqlDwQdr9ovv
-	/3GhJXzGfF61ScOTvpwxNB6V4tCrOkikJBK5TY39CFrY8s93zGgQifip6fCoIt2pfoJrFx40O3T
-	4n/ul6t3TXDhyue1zVUC01L6hLbbgIU8GN9tMXUrMeksfO9RwIXBCYFihsB98QMCV1aiMe7fXY/
-	PeIw3xw/wT3gZOl3RNjRl9FQoAbP3OyzYeLY=
-X-Received: by 2002:a05:6a00:929f:b0:8b6:33a:a4ed with SMTP id d2e1a72fcca58-8de2e8bb411mr11881511b3a.55.1796704206036;
-        Mon, 07 Dec 2026 20:30:06 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13397305sm7126512b3a.44.2026.12.07.20.30.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 20:30:05 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 04:30:04 +0000
-Message-Id: <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
-Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
- is busy
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "JP Kobryn" <jp.kobryn@linux.dev>, <bpf@vger.kernel.org>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <oleg@redhat.com>, <peterz@infradead.org>,
- <mhiramat@kernel.org>, <jolsa@kernel.org>, <akpm@linux-foundation.org>,
- <liam@infradead.org>, <ljs@kernel.org>, <surenb@google.com>,
- <david@kernel.org>, <vbabka@kernel.org>, <jannh@google.com>,
- <hughd@google.com>, <kees@kernel.org>, <mingo@redhat.com>,
- <tglx@kernel.org>, <x86@kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-mm@kvack.org>, <linux-perf-users@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Martin Kelly"
- <martin.kelly@crowdstrike.com>, "Andrey Grodzovsky"
- <andrey.grodzovsky@crowdstrike.com>
-In-Reply-To: <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
-References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com> <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BkpChjgj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617AF1F0092B;
+	Tue,  8 Dec 2026 05:33:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796708028;
+	bh=CIhtKKQa9Kwbnd/iRw5bCHoM4q0Zo+cJ5CbwvhHWbXU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BkpChjgj5pATONFgHNfPi0o/RYHAKNHcpzLmr2ch1PDA1ZUCPaPcx9K5mGmBz8+qn
+	 R3ew0FpiAt4D3c1+6PMOZdIFnd782K1ZEgxZgcnKVrA+ojUIIq6xLaGIJ7NvnIEuvU
+	 srFKOqg8rPBAZLMfdo9VfbsWM6j9q1QUg6BiYFXSsbP1M5K1Qu0G98soaoRDgwsRTJ
+	 M9RbYsUymuy1xHd6+nEQm9O0vWRdagBFNeo8orkAQuMxb6pODmrA8Q6A3tfQK9myIg
+	 pyVbZAjQFCdNwrA5oMxQoOFoWMYeyzJ6rC+vKXogBhUvd3eC3/WqseB5LHBE0ys7Td
+	 Jzi1mNCP09ACQ==
+Message-ID: <sashiko-outbox-255806@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 5/5] selftests/ftrace: Add a stackmap basic
+ functionality test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Li Pengfei" <ljdlns1987@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261208035113.853398-6-lipengfei28@xiaomi.com>
+References: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+ <20261208035113.853398-6-lipengfei28@xiaomi.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -110,14 +61,201 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 05:33:48 +0000
 
-On Mon, Dec 07, 2026 at 10:30 AM JP Kobryn <jp.kobryn@linux.dev> wrote:
-> Are there any plans or would any help be needed to move this series along?
-> I wanted to share that I tested this series as of e34ea5098071 on
-> bpf-next/for-next.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] selftests/ftrace: State D poll races synchronize_rcu() in
+  stackmap-basic.tc
+- [Low] selftests/ftrace: missing CONFIG_FTRACE_STACKMAP=3Dy in ftrace
+  config fragment
+- [Low] selftests/ftrace: bare fractional sleep fails on minimal BusyBox
+- [Low] selftests/ftrace: bare exec in cleanup() redirects stderr to
+  /dev/null
+- [Low] selftests/ftrace: stackmap-basic.tc races stats check with
+  in-flight writers
+- [Low] selftests/ftrace: unguarded awk on /proc/$free_pid/status under
+  set -e
+--
 
-Thanks for testing.
-I didn't get to v2 yet, and you have the rebase already,
-so pls take it over.
-Don't care about authorship. Feel free to tweak patches the way you like.
+commit bac4127f0af0f6fa87e6b1c087f90a22787ca384
+Author: Pengfei Li <lipengfei28@xiaomi.com>
 
+selftests/ftrace: Add a stackmap basic functionality test
+
+This commit adds a new ftrace selftest checking stackmap deduplication,
+resets while tracing is active, statistics accounting, and the reader-wait
+and generation rules on free.
+
+> diff --git a/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.=
+tc b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
+> new file mode 100644
+> index 0000000000000..6ec7824e5022e
+> --- /dev/null
+> +++ b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
+> @@ -0,0 +1,221 @@
+> +#!/bin/sh
+> +# SPDX-License-Identifier: GPL-2.0
+> +# description: ftrace - stackmap basic functionality
+> +# requires: stack_map stack_map_stat options/stackmap options/stacktrace=
+ events/sched/sched_switch/enable
+
+[Severity: Low]
+Should this commit also add CONFIG_FTRACE_STACKMAP=3Dy to
+tools/testing/selftests/ftrace/config?
+
+CONFIG_FTRACE_STACKMAP defaults to n in kernel/trace/Kconfig, so kernels
+built with kselftest-merge leave it disabled and this test always skips as
+unsupported (or fails when ftracetest runs with --fail-unsupported).
+
+[ ... ]
+
+> +cleanup() {
+> +    exec 3<&- 2>/dev/null || :
+
+[Severity: Low]
+Does this command-less exec permanently redirect stderr to /dev/null for
+the rest of cleanup()?
+
+In POSIX sh, exec without a command applies its redirections to the shell
+process itself.  Because ftracetest runs testcases under set -x, all
+remaining command traces and error messages in cleanup() are silently
+discarded if teardown fails or hangs.  Closing fd 3 with bare exec 3<&-
+(or tracking whether fd 3 was opened) avoids clobbering stderr.
+
+[ ... ]
+
+> +# A sleeping loop: a busy loop on an idle CPU is rarely switched out.
+> +(while :; do sleep 0.01; done) &
+
+[Severity: Low]
+Can the bare fractional sleep calls here and in the polling loops abort
+the test on minimal BusyBox environments?
+
+tools/testing/selftests/ftrace/README notes that testcases should run on
+dash/busybox under set -e.  On a sleep implementation without floating
+point support, sleep 0.01 and sleep 0.1 fail immediately and terminate the
+worker subshell or the test itself.  Using a fallback chain like yield()
+in tools/testing/selftests/ftrace/test.d/functions (sleep .001 || usleep 1
+|| sleep 1) avoids this.
+
+[ ... ]
+
+> +kill -STOP "$worker" || fail "could not stop final reset workload"
+> +wait_for_worker_stopped ||
+> +    fail "final reset workload did not enter the stopped state"
+> +disable_tracing
+> +
+> +entries=3D$(records)
+> +[ "$entries" -gt 0 ] || fail "stackmap did not refill after active-write=
+r reset"
+> +ref=3D$(max_ref)
+> +[ "$ref" -ge 2 ] || fail "no record reused after reset ($entries records=
+, max ref $ref)"
+> +
+> +# Nothing records now, so every stored stack and every hit is counted.
+> +n=3D$(stat_val entries)
+> +[ "$n" -eq "$entries" ] || fail "stat entries $n, stack_map has $entries=
+ records"
+> +n=3D$(stat_val successes)
+> +[ "$n" -eq "$(hits)" ] || fail "stat successes $n, stack_map has $(hits)=
+ hits"
+
+[Severity: Low]
+Can these equality checks race with an in-flight stackmap writer from the
+stopping worker?
+
+do_signal_stop() sets TASK_STOPPED before calling schedule(), so
+wait_for_worker_stopped() can observe state T before trace_sched_switch()
+finishes.  disable_tracing only sets RB_BUFFER_OFF in
+ring_buffer_record_off() without synchronize_rcu(), so a writer already
+inside ftrace_stackmap_get_cookie() can still run concurrently:
+
+CPU0 (test)                       CPU1 (worker)
+                                  do_signal_stop()
+                                    set_special_state(TASK_STOPPED)
+wait_for_worker_stopped() -> T
+                                    schedule() -> trace_sched_switch()
+                                      ftrace_stackmap_get_cookie()
+disable_tracing
+                                        stackmap_get_elt() // next_elt++
+entries=3D$(records)
+stat_val entries                  <-- sees next_elt before entry->val
+                                        smp_store_release(&entry->val, val)
+
+Because stackmap_seq_start() and stackmap_stat_show() do not serialize
+against lock-free writers, entries or successes can disagree with the
+separate stack_map reads and cause spurious failures.  Resuming, killing,
+and reaping worker right after disable_tracing drains the prior
+trace_sched_switch() while RB_BUFFER_OFF blocks new reservations.
+
+[ ... ]
+
+> +# free waits for a reader that opened the map, which still reads it.
+> +exec 3< stack_map
+> +(exec 3<&-; echo free > stack_map) &
+> +free_pid=3D$!
+> +# The waiting writer sleeps killable (D); an exited one is a zombie (Z).
+> +i=3D0
+> +st=3D
+> +while [ "$i" -lt 100 ]; do
+> +    st=3D$(awk '/^State:/ { print $2 }' "/proc/$free_pid/status" 2>/dev/=
+null)
+
+[Severity: Low]
+Will this unguarded awk abort the script under set -e if free_pid exits
+early?
+
+POSIX shells (bash, dash, busybox ash) reap exited background children
+before wait is called, so /proc/$free_pid/status disappears with ENOENT
+rather than staying a zombie.  When awk fails to open it, set -e exits
+immediately without printing the fail diagnostic below; guarding awk in an
+if like wait_for_worker_stopped() avoids that.
+
+> +    [ "$st" =3D D ] && break
+> +    sleep 0.1
+> +    i=3D$((i + 1))
+> +done
+> +[ "$st" =3D D ] || fail "free is not blocked on the open reader (state '=
+$st')"
+> +[ "$(records)" -eq 0 ] || fail "a new reader still sees the map during f=
+ree"
+> +grep -q '^stack_id ' <&3 || fail "the open reader lost the map"
+> +exec 3<&-
+> +wait "$free_pid" || fail "free failed after the reader closed"
+
+[Severity: Medium]
+Can the state D poll catch free_pid inside synchronize_rcu() rather than
+wait_event_killable(), allowing a silent false pass?
+
+stackmap_free() clears tr->stackmap and calls synchronize_rcu() under
+trace_types_lock before releasing the lock and calling
+wait_event_killable().  Both synchronize_rcu() and wait_event_killable()
+report state D in /proc/$free_pid/status:
+
+CPU0 (test)                       CPU1 (free_pid)
+                                  stackmap_free()
+                                    lock(&trace_types_lock)
+                                    tr->stackmap =3D NULL
+                                    synchronize_rcu()   // State: D
+awk /proc/$free_pid/status -> D
+records() // blocks on lock
+                                    unlock(&trace_types_lock)
+                                    wait_event_killable() // fails to block
+                                    stackmap_put(smap)
+                                    exit(0)
+records() -> 0
+grep <&3  -> ok (fd 3 pins smap)
+exec 3<&-
+wait "$free_pid" -> 0             <-- silent false pass
+
+State D is never re-checked after records() returns 0, so a broken
+wait_event_killable() still passes the test.  Conversely, if free_pid
+sleeps in state D before clearing tr->stackmap (such as on
+trace_types_lock contention), records() can run first and fail spuriously.
+Waiting for records() to return 0 before checking state D right before
+closing fd 3 closes both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208035113.8533=
+98-1-lipengfei28@xiaomi.com?part=3D5
