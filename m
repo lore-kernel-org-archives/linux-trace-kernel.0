@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731760;
-	b=k4sFKa/beQvVDsdPZ8lildTLWGcfut6idYG+FHZWpz6lZ9fqBKbpCgI8yw86kxdUxHtR
-	 hMt7v0r3+/JpHNBeYAIfid+uOTHpd0zfr/LBK8XKd4iA+jkxsESS5vfRnCm94II7nszMH
-	 9WuAlvY1GckBodAHAqtNx4sx8vGcQD6QAj2sxK5zBMgBvHF84XEkCHHhnju/bQhct4cbl
-	 O/kxmVtV+gjayCVf2OOOvot/Eac2srarcXl4TEdJ/y4GFz+/H/F1ANXa8LcsZozMivCgk
-	 rx5Sl5zSQlrQ930rlHfBDiOUWwhUh3JNFWfDAP0/kQVtkr4xoYGGh4cu6SAHOB86nXQ==
+	t=1796733549;
+	b=LNQaLyPsweJ47qG9m4Gg7Hs5q8Pr3sSzJJ5G9Rc8sRnEB0lN6dZXgUC5KLSxNt+QWIef
+	 UJ+rNYKPrKoQ+IFV8q4LXbomvmAAzZJFx+u0sphj01YRNrzkb8KUv+e0s3i1mFFe2YjGr
+	 p02acuinteHQslMC0LFveAHaceNW+JAbliZcgTB9Tgfgns/4hVYHr4jk5YQInpmvS5Ghl
+	 icQFRpBBQJ4fSPxdWpqJSc0wyr23Rp3Ka8ZLyxntVTPsGM402tDockn/32d60xBMc9jiS
+	 oYK9wq8AoAn+HTFwdtgZozZji9UnaqeMzAoTviyKAtdeJydO8y9eCNgQFNdywVJ6uxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=x6uJUS+NE68KVlvdSWY5NgqtuoBQisGAnEr/ETYRISs=;
-	b=OZXTyLNPGo6fIMSCzapSnVLCUt7LreD7wHBNsp/0f/+deoHmmrPeuCXzsUv6c3hmEC0q
-	 20NVBhXB3fJo6riu82H2rI58299vIo/IEXuDZPySotTztG8VBa8xRyr+CxW7secPsGoVH
-	 ntSVCcwF3kaiANfpwFwUUrqPI/2bgOwL3dKRw56Oqbe54dXhs9PZOsFtlRO6c05iZ/VhQ
-	 sZPcCB7RZxOGysJYf6unfPJdNVusM5ClC1hrB2xKrCTYZWCgZes6anfRK8urlF8KMWzKc
-	 Cznn6YSKZr55QfxWtebrI1WKk6Y/JilWO0hwNKLeAaZSoauwJi8DuRWhrFpYi50GRzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733549;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=0TNqxkpfJopedQ3qm6ScmjdHLH+RpC0KFVRHcbyH3UQ=;
+	b=vq7+IWB/fGsgKJKHHew1qDKKmoY7ywXxsHo3pSk6Y/BDdYYe3nBCda4zPFG5fxd1ZeJE
+	 Jh7jDCIfMnWVTqYJc5MJ/2LAS0pcSlHvn6xlSj0ztoUVGwukE1sHnHPMKea4KIOPe6mAB
+	 aVZCY3IaSo2Ql09kml2kK5ByRiSXxv/yPAXVJzKPmGNFOWBiE3AwfMUYB+f/sP/+BmDW/
+	 siwnl9dOpkKdau+nR5A1GP2GizSSW6NAwKInxhQUUB0Q6BIzq71LCL8aHkGwf2Zc4E9xj
+	 JLEl8D5+HKt1KIWEX0FWZ/YxR2It4W0ah9+/Vtx9R84v/fo0uGRu8LpyGPDTrkGsvMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=un9hFmLx;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=jUYXvgqs;
+	arc=none smtp.remote-ip=212.77.101.12
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49877606A69A
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49877606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6151606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 12:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6151606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=un9hFmLx
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492690dd5daso3223062f8f.1
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 08 Dec 2026 04:09:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796731759; x=1797336559; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x6uJUS+NE68KVlvdSWY5NgqtuoBQisGAnEr/ETYRISs=;
-        b=un9hFmLxkHdWmRLqhRo624FYxpSvUMQ6kUN5zHs9GaRZJXal2XKp7K6pOZPu8iLRBg
-         wLz8yH2BT5qlnWMv/3ZVl/X+JJ+QfrsxfEKvrUARYPo1xO/8HcIFr9kJFdyR0yJdxJJk
-         R0KHeb+JqMjWWkMd+KvbtDM37QPgkiuEfWHvlihPyX0m++xb+bMGbzBP1Ap+JyVPoaGl
-         njwQUDU6rX0eYAjzXseDVJyGWrUWiPJRUW6Ui0U7oSrfiWooPwVGyXubB0n+sp41kQ1b
-         J+0aHNNfcEKokqg4pDYcpxUsCu+ULhuUOyYqf5Qz1XyjhFbvVjp1MK+bu3Q/MABpiCyj
-         AhIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796731759; x=1797336559;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x6uJUS+NE68KVlvdSWY5NgqtuoBQisGAnEr/ETYRISs=;
-        b=bh95IfwZgMgFGmDQyUgzeNXRLA0/TF+b4NS2wmLhKDLYpQgeL9nkbEj5EUks+KoTAS
-         JRT4ujsolB48SL+o0YTA87aptOp+P7+aPtacBH/Sgmjw/EMzE3CCnsh3KsWUeD8l2TEf
-         HFy7x97yXjvPvkQoVn71yAspx42tvBF69w09ISFwice3uYr1PP9usj6O8CdQRKSfmGgY
-         qkZy0O/1ewm+Ff9ulITWCcje+qOhX318kkgoqoTxcoGVn5nB+ek4OWXa5MkM5aqzm13G
-         Y5mKfgJINsXDjUlxonqXqC+Af2NL5naECZZexJIfaJ99x8idHJ10wZs3ia2G6rIb2fAE
-         NAJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcF5j7nGQxBfcnFe+6hdP1BWOB2dsVw/tTeCzAKAzPS/B+dzjf199Tdq3WEgE6q7A1nxnu/Q902HgrcxU5ZynlTDc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGDHtox6ogE1wPu6UmgZk/K1w/NdzhjT/8L7TMg4a6IBCcfHLk
-	219/f255WJu+dz6AG4BeevgFNvttgzgFkD1sAO6glJHQravoQZodsmJw
-X-Gm-Gg: AZFdTZdEtAfdRecme4L1jSWo0NT17KbYv7BsJD0LL2ml69+pVsdYSYlwFkLOtiSr1VH
-	FqFWmhljP8MIbbMvXIN/AdwRUuWBL3JkXphdUF5dv2k9CeDVmzoCmgaeZNvpbXrW3EJWMNNB1jB
-	7jdnPqJSqCffH1amKYcer3cwHqA28/YerdpF2QGEeq9lcuN/67rDcXsE+HuiZgtNqzonE3LScQA
-	6OttQVp6YnMCBXbJ/V0QAEbeujiknUP+3lk9nZe23AujWRkE03fiydbR6xVE6XZb6jTxCZpBK6G
-	fi9f7qF5kmq5Cx88Z1CYEmFChDRJEiAibIZbbKI6IX2HlDzLdzmmySJBLUI4VOD6n3QWymgrrjt
-	177mv1XJBAr0G9KbLLAA7THVZP0tFgIL8/n3gCV4G5eM5ln8sxHYFoeojEAKYNRVbh7mQjyUaJ3
-	lP1PGRyQn7n8mUcUuxxqDaLhmDeZ/GBo4KoxUc7dC+cTbHdQNfmYH84R4MTYua2JtVDoZR4t6Kh
-	hsESYBSsYzNKXnGKX6LK3mB1cmXQrHspQWQOWZgJ7/w0JiRjd6NDrxtUDzWhD3zYYRUZ3eEG6co
-	YG3F9MlOpe6lxyg0ry8e2TPUUEDwpxPvtreiCi8q6jLHNURrrBAUG+hnRWZMtgAATM949EjcSck
-	4bHLbmA==
-X-Received: by 2002:adf:e183:0:b0:4a7:9630:7b5a with SMTP id ffacd0b85a97d-4d1ec6343admr26390242f8f.47.1796731758475;
-        Tue, 08 Dec 2026 04:09:18 -0800 (PST)
-Received: from andreayoga.localdomain ([195.96.200.116])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm28325402f8f.14.2026.12.08.04.09.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:09:18 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Subject: [PATCH v2] tracing: Fix simple_ring_buffer writer moving onto the reader page
-Date: Tue,  8 Dec 2026 13:09:14 +0100
-Message-ID: <20261208120915.178328-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=jUYXvgqs
+Received: (wp-smtpd smtp.wp.pl 29230 invoked from network); 8 Dec 2026 13:39:04 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796733544; bh=0TNqxkpfJopedQ3qm6ScmjdHLH+RpC0KFVRHcbyH3UQ=;
+          h=From:To:Cc:Subject;
+          b=jUYXvgqsqz5mVEY4Wn8ajP+7Oj/xpxEXOEVg2Q/i/Nf03mSAWcNMEczMbjecUoPIo
+           BV2Rg6ljLU/f9oiUjw8DRQpfL6Mgcp9KQn7870TTM6jSRybl/NQtqUoY/xdOqj/Wis
+           oAFny4++UaJqM5HoGIUbbgj9/dzobNM+0ZUcyVe/Nh88sUQjo97TKk+/Ov7bTxFXMm
+           DcB6jZmPFM2ZlZ/4flJgfwWFrWmfcEr+CGlryvRI6Hox4h4x8nHUQZ+fgc7c4qmWHn
+           BhTmcp9k0WGazG2TJBeh8HqoT1EQj0GAne9JbKqdZgr4MrW3AWwY1u1MA1T2JQ2dXU
+           p+kZS+Ns/eNww==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <david.laight.linux@gmail.com>; 8 Dec 2026 13:39:04 +0100
+Date: Tue, 8 Dec 2026 13:39:04 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axf6aCvtRMOljYGi@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+ <axbZLf14HnDcko0K@wp.pl>
+ <20261207181941.3384cac2@pumpkin>
+ <20261207133246.566a3ae9@gandalf.local.home>
+ <axcMzCDtSkvU_6Oo@wp.pl>
+ <20261207151259.6856a23e@gandalf.local.home>
+ <axcevklltJ7smt4e@wp.pl>
+ <20261207233121.3be2a7f0@pumpkin>
+ <axfbqM9a1IV-qRjg@wp.pl>
+ <20261208112914.689f047c@pumpkin>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -99,61 +86,108 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208112914.689f047c@pumpkin>
+X-WP-MailID: 834dbeb510aa51d5bdd4fa02df5c3b40
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [8fNE]                               
 
-When the page after the tail is the head, simple_rb_move_tail() moves
-the HEAD flag past it with a cmpxchg() on tail->link.next.  If
-simple_ring_buffer_swap_reader_page() swaps that page out first, the
-cmpxchg() fails and the writer moves onto the page anyway, although it
-is now the reader page:
+On Tue, Dec 08, 2026 at 11:29:14AM +0000, David Laight wrote:
+> On Tue, 8 Dec 2026 11:27:52 +0100
+> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> 
+> > On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
+> > > On Mon, 7 Dec 2026 22:01:50 +0100
+> > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > >   
+> > > > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:  
+> > > > > On Mon, 7 Dec 2026 20:45:16 +0100
+> > > > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > > > >     
+> > > > > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > > > > functions to module code at build time. That would remove the need for this
+> > > > > > > patch set.      
+> > > > > > 
+> > > > > > One possible reason is the build-time overhead. It has to be done for
+> > > > > > any build module (or some program has to be run to filter modules
+> > > > > > without weak symbols).    
+> > > > > 
+> > > > > That wasn't the reason I had. It needs to do the work at runtime too
+> > > > > (sorting the tables). The overhead of this is really small for build time.
+> > > > >     
+> > > > > > 
+> > > > > > What I'm proposing is essentially like:
+> > > > > > 
+> > > > > > #define __weak		__attribute__((__weak__)) notrace    
+> > > > > 
+> > > > > Yeah, but this then does make it impossible to not trace weak functions
+> > > > > that are not overridden. It may not be a big deal for you, but it removes
+> > > > > the tracing scope.    
+> > > > 
+> > > > Yes, that would make them impossible to trace. But we are talking about
+> > > > only ~30 functions. All but four of them either return a default value
+> > > > or have an empty body. It might also be possible to make those four
+> > > > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> > > > that.  
+> > > 
+> > > Aren't those the functions that are overridden my a real function (with the
+> > > same name).
+> > > The ones that aren't overridden still get called and you might want to
+> > > trace them..  
+> > 
+> > Well, yes, my concern is the cost of keeping those few functions
+> > traceable.
+> > 
+> > > I'm not sure whether you can use a weak symbol inside a loadable module
+> > > as a stub for one that may be in the kernel.
+> > > I'm pretty sure that works for userspace shared libraries.  
+> > 
+> > FWICT a weak function defined in a module can only be overridden
+> > by a strong definition at module build time. So from the .ko file
+> > we already know whether the weak or strong definition is used.
+> > 
+> > What is causing the problem, and being root issue here, is that
+> > the linker leaves the weak function's code and its corresponding
+> > entry in symtab.
+> 
+> But doesn't the tracing code have to look up the names in the symbol
+> table in order to return the names to the user?
 
-  CPU 1 (writer)                    CPU 0 (reader)
-  simple_rb_move_tail()             simple_ring_buffer_swap_reader_page()
-    new_tail = B  (A->next == B|HEAD)
-                                      cmpxchg(A->next, B|HEAD, R)
-                                      reader_page = B
-    cmpxchg(A->next) fails
-    simple_bpage_reset(B)
-    tail_page = B
+Yes, and for an overridden weak function, the kallsym lookup returns
+a different symbol name. More details about the issue can be found
+in this thread:
+https://lore.kernel.org/all/20250102190105.506164167@goodmis.org/
 
-The writer then overwrites the page being read and, after it, unread
-pages without counting them in overrun.  These events are lost without
-a "[LOST n EVENTS]" notice, and once the buffer is drained a trace_pipe
-reader spins in trace_pipe_read() and cannot be killed.
+> That is a slow(ish) path and the symbol table has the weak symbol flag.
+> What you need is a marker in the symbol table that the function is
+> traceable - then you can scan the symbol table and return the function
+> names that have the marker set.
+> 
+> It wouldn't even matter if the 'call mcount' weren't patched out of the
+> weak functions - they shouldn't be called anyway.
+> 
+> The combination of the 8 byte mcount entry plus the 16 byte per-tracepoint
+> data is about 1MB on my system.
+> Pretty much never used.
+> Yes, if I trace all kernel functions I need all the per-tracepount data.
+> But that is a very slow path and slows the kernel down significantly.
+> (I've only ever done that to find a call graph.)
+> Even if traces are added, they will usually be to a small number of
+> functions (to my mind anyway).
+> 
+> That is really true for both kernel symbols and modules.
+> 
+> Big modules probably ought to have the compression (etc) done by
+> scripts/kallsyms.c done on them.
+> Ideally at build time, but I suspect it is doable at load time.
+> The patches I posted (did you look at them?) speed up 'lookup by name'
+> by a factor of 18 for kernel symbols as well as improving the compression.
 
-When the cmpxchg() fails, read tail->link.next again: after the swap it
-points to the previous reader page, which the reader is done with.
+I haven't looked at the patches yet. The idea of storing traceability
+information in kallsyms sounds reasonable to me, but it would also
+require quite amout of rework. I think Steven should comment on that.
 
-Reproduced and tested with remote_test.  The bug was found with the help
-of an LLM, which was also used to write the fix, the changelog and the
-tests.
-
-Fixes: 34e5b958bdad ("tracing: Introduce simple_ring_buffer")
-Cc: stable@vger.kernel.org # 7.1.x: 2a6d7231c79e: ring-buffer: Skip remote reader page swap when on tail
-Cc: stable@vger.kernel.org # 7.1.x
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
----
-v2: Shorten the changelog; drop the herd7 test and the reproducer from
-    the notes (Vincent).
-v1: https://lore.kernel.org/r/20261204164610.37936-1-parri.andrea@gmail.com
-
- kernel/trace/simple_ring_buffer.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/kernel/trace/simple_ring_buffer.c b/kernel/trace/simple_ring_buffer.c
-index 2dddaef638dc6..f7ec0b9a2df92 100644
---- a/kernel/trace/simple_ring_buffer.c
-+++ b/kernel/trace/simple_ring_buffer.c
-@@ -200,6 +200,9 @@ static struct simple_buffer_page *simple_rb_move_tail(struct simple_rb_per_cpu *
- 
- 		simple_bpage_set_head_link(new_tail);
- 		simple_bpage_set_normal_link(tail);
-+	} else {
-+		/* new_tail may have been swapped out by the reader */
-+		new_tail = simple_bpage_from_link(READ_ONCE(tail->link.next));
- 	}
- 
- 	simple_bpage_reset(new_tail);
--- 
-2.53.0
+Regards
+Stanislaw
 
