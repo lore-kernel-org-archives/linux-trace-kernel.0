@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745465;
-	b=hFyn94YIsJ66MoYep4FiWo1o5mSOkLCEw5JRtf1AgmVrduzBqaQdo/sohrnVh7Z8UhJB
-	 FuXMqGcTq4cbdnFVBP7OpU1QtQmXDX7gb+OXWmVityde6PWGTr42lOFmUqljKVwzWDG6Z
-	 0q8ll0A+bLCnruVBY/keTXm4SRIFN/gaQm1tyKaLYZEZz7iexEg/e17D58DXXkAH27UPN
-	 xctCzhnWtP4Zg9KxnDbU/oMmreqNO2QYSF3tJwE0KGtuMHJiyK0asoiI8iEXMYrIdl6gc
-	 ea7xl9Og8qNZlsfG68dyb4HWUL2t+UZ+SHuXDPL8ysy8Vsx2glRd1XCAiM8qD2BX4rw==
+	t=1796745596;
+	b=M+YLHAimXNoOefVplyu99yZH50gu7R019xeyDzQouZZw/C086lDchfkFufRuqqmydhOp
+	 07of7Ws84jUOLhzxomH47OVTJgDjFmVKEMKpjDQsM0Rv6CljcS8Kzzlp+NPKbS1XdqBQD
+	 TXTH1nhVEtcEdH2w1VuWrvSptX/abmNKX4MAUCBjI2zdG+WSooUloUnz7yZqNlCPylmwH
+	 WHqTwDLOdsB8QHUpfTBDMZ1uhM917va7UvaPrAh/QIk59f8wdBICckE04701UnAlUrXH5
+	 V8Lf/wPhlhvv6XJcbyQXQtldvFa2t9WHT+tZRZr09FgSor1moW321vCfngKuadZM84w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745465;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fYvbomiGtIUGcL+zkW3pKu6eLf5x2ccUx8dIWs6XIvo=;
-	b=IT939/T3Q+fEibyVX+B3ipBPNQllngXmmEmZtvETk27s+2wnGh3peEbYnXoqhkm/X1fY
-	 SNgx2TpsOiJwQo/rwJTzgFfsqSwuendWQ3YQ/a757YnllA1V27K8ZSpH78CKt5h6CKJ36
-	 jdVaZ3IXyvN1NmSW8rPVPHyAWgsGrzu02QNNZZLDwux4kzQHcN+tJJt6veJqNAlem6iMO
-	 Y+tAdvNDxE2gYcFEAj/Cp4JEuT9A6SjQpovT1ENuDmwC3genXNrcTm5RoW/4z9sgsxUC3
-	 HQDSmFSKo0Ik2XrMaLTPI+ezEE2YbNHOZ2S+zE+zQ77opxIoVjWchvRMc71rnKAvbMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745596;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=R+ZpNmJxTvJU2lFc0BWfb6OkN6UQ6Zr24RprSPUUpSo=;
+	b=qlLuNb0/XnvQkLqsuB9MwBTLliz2WzWy1BNMs+7JsjCELO7FZ/8c9nJawkQkKCsc3GYR
+	 L0zeNPWK9fgkGt7MzcCcULqASMfrX2Pio2+TaH0Ox0Te1T1sdj+1yk/KlRm6bryCFp4CP
+	 /0pXLS0cxUcLJljgWvXslLmbfjNcn0kf7LSNWEC16iiBUDYmUuAOhL2rIMdBsjd3EU1RZ
+	 YSyl8Z9hgwpk5Pu+HEdSHt6AvVna41vpxH/YPtdJICuDEt96JiQf89Y9U6/S6Oe+yXSnQ
+	 UDyymaGDu6AHOp3IRc3UjXmeudrVjOU45GNoql7y0jexJ9WtjfnKFMRlr/FREjLR8dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGSlsBkB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dq7tyY2x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD0A606A31D;
-	Tue,  8 Dec 2026 15:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33520606A31D;
+	Tue,  8 Dec 2026 15:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGSlsBkB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5D191F00936;
-	Tue,  8 Dec 2026 15:57:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dq7tyY2x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7031F00A04;
+	Tue,  8 Dec 2026 15:59:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745464;
-	bh=fYvbomiGtIUGcL+zkW3pKu6eLf5x2ccUx8dIWs6XIvo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LGSlsBkBQ1+HPCkTCff0DSQRz5nMtX0+6mSLJxeiwFCslZGgu4tNtoJJWeXQVjAHD
-	 GDPFOumtHS1lq+8kt7LvtwxD91RrwBAfqBoYSddeeUZEicaAYNuGg2uypaDD489RhB
-	 6tDTW9UkBioijRGz81+7oLFTeEOQNuZ+17qjfrpHFlhSdLo4PVQvm3vTbc7Nb+pNiw
-	 TwHRiglKbfLhtwwisSMv4L0YNbOJTIKBRtDuGU+82PpBpG0Qu0GwGnCGkB2DGP5qGJ
-	 H9vvY3FMZQGU++O1QxAo9z5bcu5yMWB8TX4xMcWWwsi5v1Pr3vSjWkZrKcbvePK1J2
-	 UEGsi25IWRAjA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Eduardo Mucelli <edumucelli@gmail.com>
-Cc: rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] tools/bootconfig: Return success for -h
-Date: Wed, 09 Dec 2026 00:57:42 +0900
-Message-ID: <undine-1796745462459730769-c5e130d0e830b25b@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <CAK0NWSOnw-gtp4+YtWpfbokzdqpx+1em4cjBJ2ceEf643gX4ug@mail.gmail.com>
-References: <cover.1796599025.git.edumucelli@gmail.com> <cover.1796639569.git.edumucelli@gmail.com> <075c4754f9116b96487b72f48d7df3929151550f.1796639569.git.edumucelli@gmail.com> <undine-1796741964365578949-89ac709a399787cc@undined.local> <CAK0NWSOnw-gtp4+YtWpfbokzdqpx+1em4cjBJ2ceEf643gX4ug@mail.gmail.com>
+	s=k20260515; t=1796745595;
+	bh=R+ZpNmJxTvJU2lFc0BWfb6OkN6UQ6Zr24RprSPUUpSo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dq7tyY2xwg3yN3VMcqFgNRpjQTa7Aacrwe6C24xRwvykHeRPUe/k7oFrPD/URi2hF
+	 1k9svvnM2AMTERQW6oUIv7o1C1AhManbWlo64RlEaiTYCcoY9gbn1CbcsPBxCmWxC0
+	 82Iz3Xr1gRDRiE/Yhp83h6+VUjJvAV0qxb8vJvklIZOvjWfws4F+muXgyp9fP7gtvw
+	 WEOT7jAn8oP7qOU6seicWRd/Nx2TcYLIF/dqGDzY8JskMO/Jfruj8CCxv/pvOEGLs+
+	 1asoO2jfzFts4Sm2kKvYVUkIDona9zk6VgRgdpv9TAark7ehW4bPLa01W+lHu92M/k
+	 rvxh+WQwmdZhw==
+Message-ID: <sashiko-outbox-256969@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] ext4: reject fast commits for non-extent inodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lingxing Guo" <lingxing.guo@linux.dev>
+Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261208153129.2989381-1-lingxing.guo@linux.dev>
+References: <20261208031501.1917290-1-lingxing.guo@linux.dev>
+ <20261208153129.2989381-1-lingxing.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,134 +60,206 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 15:59:55 +0000
 
-On Tue, 8 Dec 2026 16:07:36 +0100, Eduardo Mucelli <edumucelli@gmail.com> wrote:
-> Hi Masami,
-> 
-> No problems, appreciate your review.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ext4: __ext4_fc_track_create() lacks non-extent check for
+  RENAME_WHITEOUT
+- [Medium] ext4: unconditional s_fc_lock contention on non-extent
+  tracking paths
+- [Low] ext4: unlocked inline/extent check race in
+  ext4_fc_is_non_extent_inode()
+--
 
-Note that other your patches looks good to me, and are picked.
+commit cde37f4df06bd52bb520c59795c6f8f4b536cf0a
+Author: Lingxing Guo <lingxing.guo@linux.dev>
 
-Thank you!
+ext4: reject fast commits for non-extent inodes
 
-> 
-> Thanks,
-> 
-> On Tue, Dec 8, 2026 at 3:59 PM Masami Hiramatsu (Google)
-> <mhiramat@kernel.org> wrote:
-> >
-> > On Mon,  7 Dec 2026 11:32:49 +0100, Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com> wrote:
-> > > An explicit request for help prints the usage text and exits with the
-> > > same failure status as an invalid command. Shell scripts that check
-> > > whether bootconfig supports -h therefore report a failure after it
-> > > prints help successfully.
-> > >
-> > > Advertise -h in the usage text and return success when the output is
-> > > written. Share the stdout check with the display modes so -h also
-> > > returns failure if stdout rejects the help text. Keep the existing
-> > > failure status for invocation errors.
-> > >
-> > > Test a successful help request, a missing operand and a help request
-> > > redirected to /dev/full.
-> > >
-> >
-> > Also, NAK. I think this is over-engineering.
-> >
-> > Thanks,
-> >
-> > > Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-> > > Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-> > > ---
-> > >  tools/bootconfig/main.c             | 21 ++++++++++++++++-----
-> > >  tools/bootconfig/test-bootconfig.sh |  5 +++++
-> > >  2 files changed, 21 insertions(+), 5 deletions(-)
-> > >
-> > > diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-> > > index 1a0ac55ba3eaca..4f736934805ce3 100644
-> > > --- a/tools/bootconfig/main.c
-> > > +++ b/tools/bootconfig/main.c
-> > > @@ -538,12 +538,23 @@ out_rollback:
-> > >       goto out;
-> > >  }
-> > >
-> > > +static int flush_stdout(void)
-> > > +{
-> > > +     if (fflush(stdout) == EOF || ferror(stdout)) {
-> > > +             pr_err("Failed to write bootconfig output.\n");
-> > > +             return -EIO;
-> > > +     }
-> > > +
-> > > +     return 0;
-> > > +}
-> > > +
-> > >  static int usage(void)
-> > >  {
-> > >       printf("Usage: bootconfig [OPTIONS] <INITRD>\n"
-> > >               "Or     bootconfig <CONFIG>\n"
-> > >               " Apply, delete or show boot config to initrd.\n"
-> > >               " Options:\n"
-> > > +             "\t\t-h : Show this help\n"
-> > >               "               -a <config>: Apply boot config to initrd\n"
-> > >               "               -d : Delete boot config file from initrd\n"
-> > >               "               -l : list boot config in initrd or file\n"
-> > > @@ -577,6 +588,8 @@ int main(int argc, char **argv)
-> > >                       render_cmdline = true;
-> > >                       break;
-> > >               case 'h':
-> > > +                     usage();
-> > > +                     return flush_stdout();
-> > >               default:
-> > >                       return usage();
-> > >               }
-> > > @@ -600,10 +613,8 @@ int main(int argc, char **argv)
-> > >               return delete_xbc(path);
-> > >
-> > >       ret = show_xbc(path, list, render_cmdline);
-> > > -     if (!ret && (fflush(stdout) == EOF || ferror(stdout))) {
-> > > -             pr_err("Failed to write bootconfig output.\n");
-> > > -             return -EIO;
-> > > -     }
-> > > +     if (ret)
-> > > +             return ret;
-> > >
-> > > -     return ret;
-> > > +     return flush_stdout();
-> > >  }
-> > > diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-> > > index 05d88b20a251fc..262a379742219d 100755
-> > > --- a/tools/bootconfig/test-bootconfig.sh
-> > > +++ b/tools/bootconfig/test-bootconfig.sh
-> > > @@ -41,6 +41,10 @@ xfail() { # fail test command
-> > >    NO=$((NO + 1))
-> > >  }
-> > >
-> > > +echo "Help command test"
-> > > +xpass $BOOTCONF -h
-> > > +xfail $BOOTCONF
-> > > +
-> > >  echo "Basic command test"
-> > >  xpass $BOOTCONF $INITRD
-> > >
-> > > @@ -290,6 +294,7 @@ if [ -c /dev/full ]; then
-> > >    xfail bootconfig_to_full "$TEMPCONF"
-> > >    xfail bootconfig_to_full -l "$TEMPCONF"
-> > >    xfail bootconfig_to_full -C "$TEMPCONF"
-> > > +  xfail bootconfig_to_full -h
-> > >  fi
-> > >
-> > >
-> > >
-> >
-> > --
-> > Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> 
-> 
-> 
-> -- 
-> Eduardo Mucelli R. Oliveira -- http://eduar.do
->
+This commit marks non-extent inodes without inline data as fast commit
+ineligible in the inode, range, and create tracking paths, adds the
+NON_EXTENT ineligibility reason, and extends the fast commit stats
+tracepoint and KUnit tests.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 9beb423b208f8..c8f67e522e096 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+> @@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
+>  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+>  }
+> =20
+> +/*
+> + * Fast commit replay requires extent-based block mappings, except for
+> + * inline-data inodes, which have dedicated replay handling.
+> + */
+> +static bool ext4_fc_is_non_extent_inode(struct inode *inode)
+> +{
+> +	return !ext4_has_inline_data(inode) &&
+> +		!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
+> +}
+> +
+
+[Severity: Low]
+Can ext4_fc_is_non_extent_inode() race with ext4_create_inline_data() and
+falsely classify an inline-data inode as non-extent?
+
+ext4_fc_track_inode() is reachable from ext4_dirty_inode() without holding
+i_rwsem or xattr_sem (for example via filemap_read() -> file_accessed() ->
+touch_atime()).  Meanwhile, ext4_create_inline_data() writes i_inline_off
+with a plain store and clears EXT4_INODE_EXTENTS before setting
+EXT4_INODE_INLINE_DATA:
+
+CPU0                                   CPU1
+ext4_create_inline_data()              filemap_read()
+  ei->i_inline_off =3D ...                 ...
+  ext4_clear_inode_flag(EXTENTS)         ext4_dirty_inode()
+                                           ext4_fc_track_inode()
+                                             ext4_fc_is_non_extent_inode()
+                                               <-- both flags clear
+  ext4_set_inode_flag(INLINE_DATA)
+
+When CPU1 hits that window (or sees EXT4_INODE_INLINE_DATA before
+i_inline_off on weakly ordered architectures), it spuriously marks the
+transaction ineligible with EXT4_FC_REASON_NON_EXTENT and forces a full
+commit.  The unlocked plain read of ei->i_inline_off in
+ext4_has_inline_data() also races with plain stores in inline.c under
+KCSAN.
+
+[ ... ]
+
+> @@ -556,6 +566,12 @@ void ext4_fc_track_create(handle_t *handle, struct d=
+entry *dentry)
+>  {
+>  	struct inode *inode =3D d_inode(dentry);
+> =20
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+> +		return;
+> +	}
+> +
+>  	if (ext4_fc_eligible(inode->i_sb))
+>  		__ext4_fc_track_create(handle, inode, dentry);
+>  }
+
+[Severity: High]
+Can RENAME_WHITEOUT bypass this check by calling __ext4_fc_track_create()
+directly?
+
+ext4_rename() allocates the whiteout as S_IFCHR in
+ext4_whiteout_for_rename(), so __ext4_new_inode() never sets
+EXT4_INODE_EXTENTS on it even on extents-enabled filesystems.  Although
+ext4_mark_inode_dirty() marks the running transaction T ineligible, a
+concurrent fsync() falling back to a full commit calls
+jbd2_fc_end_commit_fallback() -> ext4_fc_cleanup(journal, 0, T), which
+clears EXT4_MF_FC_INELIGIBLE before T commits because ext4_fc_cleanup()
+does not check full:
+
+CPU0                                   CPU1
+ext4_rename(RENAME_WHITEOUT)
+  ext4_whiteout_for_rename()
+  ext4_mark_inode_dirty(whiteout)
+    ext4_fc_mark_ineligible(T)
+                                       ext4_fc_commit(T)
+                                         jbd2_fc_end_commit_fallback()
+                                           ext4_fc_cleanup(..., 0, T)
+                                             clear EXT4_MF_FC_INELIGIBLE
+  __ext4_fc_track_create(whiteout)
+    <-- enqueues non-extent whiteout
+
+The whiteout is queued on FC_Q_STAGING, spliced to FC_Q_MAIN when T
+commits, and written into the next fast commit log.  After a crash,
+ext4_fc_set_bitmaps_and_counters() scans the non-extent whiteout up to
+EXT_MAX_BLOCKS via ext4_ind_map_blocks(), which fails journal recovery
+with -EIO on filesystems with block size <=3D 4 KiB.
+
+Moving the ext4_fc_is_non_extent_inode() guard into
+__ext4_fc_track_create() (and only clearing EXT4_MF_FC_INELIGIBLE in
+ext4_fc_cleanup() when full is true) closes this gap.
+
+> @@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct i=
+node *inode)
+>  {
+>  	int ret;
+> =20
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (S_ISDIR(inode->i_mode)) {
+> +		if (ext4_fc_is_non_extent_inode(inode))
+> +			ext4_fc_mark_ineligible(inode->i_sb,
+> +						EXT4_FC_REASON_NON_EXTENT,
+> +						handle);
+>  		return;
+> +	}
+> =20
+>  	if (ext4_should_journal_data(inode)) {
+>  		ext4_fc_mark_ineligible(inode->i_sb,
+> -					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
+> +					EXT4_FC_REASON_INODE_JOURNAL_DATA,
+> +					handle);
+> +		return;
+> +	}
+> +
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+>  	}
+> =20
+> @@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct i=
+node *inode, ext4_lblk_t star
+>  	struct __track_range_args args;
+>  	int ret;
+> =20
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+> +	}
+> =20
+> -	if (!ext4_fc_eligible(inode->i_sb))
+> +	if (S_ISDIR(inode->i_mode))
+>  		return;
+> =20
+>  	if (ext4_has_inline_data(inode)) {
+> @@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct ino=
+de *inode, ext4_lblk_t star
+>  		return;
+>  	}
+> =20
+> +	if (!ext4_fc_eligible(inode->i_sb))
+> +		return;
+> +
+
+[Severity: Medium]
+Does calling ext4_fc_mark_ineligible() unconditionally before
+ext4_fc_eligible() introduce global sbi->s_fc_lock contention on
+fast_commit mounts?
+
+On filesystems mounted with fast_commit that touch non-extent inodes (such
+as -O ^extent,fast_commit mounts or special inodes like FIFOs, sockets,
+and device nodes) or inline-data regular files in ext4_fc_track_range(),
+every call to ext4_fc_track_create(), ext4_fc_track_inode(), and
+ext4_fc_track_range() now enters ext4_fc_mark_ineligible().  For example,
+__ext4_mark_inode_dirty() calls ext4_fc_track_inode() twice per dirty
+inode via ext4_reserve_inode_write() and ext4_mark_iloc_dirty(), and
+ext4_map_blocks() calls both ext4_fc_track_inode() and
+ext4_fc_track_range().
+
+Inside ext4_fc_mark_ineligible(), every invocation acquires the
+per-superblock sleeping mutex sbi->s_fc_lock and executes an atomic
+set_bit() on sbi->s_mount_flags even when EXT4_MF_FC_INELIGIBLE is already
+set for the active transaction's t_tid.  This serializes concurrent
+metadata and allocation updates across CPUs on s_fc_lock and bounces the
+cacheline that s_mount_flags shares with read-mostly fields in struct
+ext4_sb_info.
+
+Skipping the lock in ext4_fc_mark_ineligible() when EXT4_MF_FC_INELIGIBLE
+is already set and sbi->s_fc_ineligible_tid already covers tid would avoid
+repeated contention within the same transaction.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208153129.2989=
+381-1-lingxing.guo@linux.dev?part=3D1
