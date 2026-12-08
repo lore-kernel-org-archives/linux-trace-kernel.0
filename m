@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764154;
-	b=gZhUAvqk+TBVStHpiIDS76aTQ1KNNKPZY6ndTU1rLNdsux49sRUTmwPFsBUCfxIJ2dxz
-	 KAOUQmGuzNynTNGJqvs5hIz/ZKRsC0D5Os0INzlbKSvSiiC8zy/oTJSZftIrJ95gDv7J4
-	 r9qnrDKDuqOQfL8NxzZmGsASQCSqDsoE4RvmdHLKZ9PVrv7TN0tOmFD/wOfpO7iIGknd8
-	 IMjJfI4MaR1TFEvsBm2Ab4/fl5gS70Au4jaWQ9Spxbk+DeoisHbTs60o8yEVfwgXzVN8T
-	 aHm2vbqtqiHzSHuf68TUvsh1g4Mp5bATDPcX4EghBnCiyHnwgSHdqH4l/nmn0SOEo3g==
+	t=1796764608;
+	b=ZsRjirGbvC79yNCfoA6UY1+qPskxDzc87bamcxVWXgfixjjPVs9WHZByFFUrKPHMYhZA
+	 HldFCcOCF9IqTEjjahBYpH5+Ak68S3zfQGbY1+DJZIB/hB+NAgzyzMBa7+J/qhfOOLxuq
+	 WeAjQfaJY/lVl6wxmQgUueqrCGIS/BW/lYxDjOiObwZUhCB5POeSAXO8aHTw1EFHGPABu
+	 nF/iDJQCNX04K0juEhxK+GS2pns+sVzQ1XYCSUKASf1Im+xp5PP+E9zFpbRTyB5gkS6YH
+	 OGly8QTr8rUc4T04W1r6D0hxO+KFDmr1//ubUuAEUQvv22blZhIvmiTF5elxLR+NsWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764154;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=E/oBR5Uvk25l9Ufag6ROx72TrYczD8VJ449nG0AJA6Q=;
-	b=Eg4hXWfgrFlSC26C1LHV+EZvi0ifgEH37eC8eBRmzR5grKpUsXD+TmVl9teSHStzTFvx
-	 SbDho7on3T8zHwxG4ktc8v7X+G+cvNMJWPsjdBFmNQEa2sL+YlR+wSTJFSwTQDjVJZqDX
-	 SqAAmqoOnff1iF/Fe5ZFKC4CuMzZGJcUS4sAdYOndTj1KS6iqX42X1VXPfDuAm9Z7bJgj
-	 Q1O/P41C+U1WeMuIvffHbTQfzifv2Eead10/aWRF5aqg1LfhYpQ1vaTqF6O04MZSCDe16
-	 DtV2H1B8MB8NCdlYMgNmPV540LDW1w3f9eoOsvwHPm8oeb7BMXArJM+LnI1exWJY+mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764608;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YYvE2PBjhvrwzzoIZG5Ms71kDAfS+hSUXT15AhddwZM=;
+	b=0+JSscDlDg8Q93gNwLZLZIdJtzapyi0+/Nho/MqSASidmiRYMtGUZsqn5TCfT4qrEFTF
+	 n/IdAh1zPLZZR7aGJJw7gKrXuuYt4zMsdNl6MbsiD2IMLmDlzATEa+JjWMRLPdqCYP3/A
+	 Lwts45Xl5aeRiektxqDOTzaUGq/gPi+mxedAie5IGgLJa6Iz07qNdKvxbbtggx3zvX8cZ
+	 4swYvAV2cCY1Y8XMEJ3NhQhJeDk5O1m5lyEexLkYmNBRwKqSIwDrX5qGvQDOBjnCvh3vy
+	 gYIbIlMZvfunBa7klNPyRdUsSbWbxfQLY9FaK0/ZM9hqNv+736hnV7Kl9LsbodH6THw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kUg9nW7V;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAnYTZpU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AA3606A330;
-	Tue,  8 Dec 2026 21:09:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3AA3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B84CB606A330
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kUg9nW7V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796764152;
-	bh=m0aP+KRLsXuf5dYih2toIbj0ZwS5OO5pKHT9/u4q1BY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=kUg9nW7VHmqPfY5byaZI/tKucwoZ6zuKbRaZdR+BGZnx0QcyUxE0sgXnHignFxQ0O
-	 Dngr3MmfO/+UcNzWPHw8q8O9W6YTHSZLkvZPkrm9lgMdww7KMVlgSPaRLEQOVXTrMQ
-	 f2hgDzHSTevMnbD6keommzJSEvQCCTkwjTzyUkD1YRsf1aQmxmtPIf5pSxRRTLBYz9
-	 JBKNYm1BIOKuVhnKYZAtTD/0PvnbEBFmaKrZs8JfXXejvMy6gj7srQKBQOjkZiuPHN
-	 7S4CeBqS7vsXkUaoRFdh9vwMnS7qLl3AimHgsn0c1NoIfZ1uUfghw1NR9jTiyujvQf
-	 G4G432Qw+kNpQ==
-Received: from [192.168.0.15] (unknown [100.64.0.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4E00A17E03C7;
-	Tue, 08 Dec 2026 22:09:10 +0100 (CET)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Tue, 08 Dec 2026 16:08:40 -0500
-Subject: [PATCH v5 8/8] media: hantro: Add v4l2_hw run/done traces
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAnYTZpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77C371F0092B;
+	Tue,  8 Dec 2026 21:16:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764608;
+	bh=YYvE2PBjhvrwzzoIZG5Ms71kDAfS+hSUXT15AhddwZM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NAnYTZpUa3g1Sj8oLklg+zL11Ou7AmUCH7RZ6iwMgtNT/y45jBFAhljPE0jmGgdaT
+	 iYZERfAaz2vZS2tcC7rt1B8NO+YG/PC0/ypaPGYSFbj1TW4b/7DuZlPQQ/hV+RY8O5
+	 CYcTS3cOW1CqZBtdpeo9W2dy0WVs57khz+WCwgxfx/xphDi10MRv71EwcliuJrT+WS
+	 4LQZoYyvjAxPvCTSeYL7MTePw+AoAqLo8893uubqYfMQXcxBeaFxoYTeuIp7uCxs20
+	 pk7m8ai6QNZdcVNDZEw/ScVGA/CYhTWaAdFxAvqy7kovPtMdcovEybOelzRLKFS4fE
+	 azaVsB5/m4/lw==
+Message-ID: <sashiko-outbox-257491@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 4/8] media: Add missing types to v4l2_ctrl_ptr
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Detlev Casanova" <detlev.casanova@collabora.com>
+Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208-v4l2-add-ftrace-v5-4-4ae586a6635a@collabora.com>
+References: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
+ <20261208-v4l2-add-ftrace-v5-4-4ae586a6635a@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,102 +60,52 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-v4l2-add-ftrace-v5-8-4ae586a6635a@collabora.com>
-References: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
-In-Reply-To: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
-Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.15.2
+Date: Tue, 08 Dec 2026 21:16:48 +0000
 
-Add the trace calls using the retrieved cycle count in the IRQ.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] media: v4l2_ctrl_ptr still omits HEVC ext SPS ST/LT RPS control
+  types
+--
 
-In case of watchdog timeout, skip the cycle count.
+commit 89f1046eb31e18ea58aeb34c4dd03c32c6e92659
+Author: Detlev Casanova <detlev.casanova@collabora.com>
 
-If the VP9 decoder fails to prepare a run, hw_run has already been
-traced by hantro_end_prepare_run(), so also trace hw_done, without a
-cycle count, to keep the events paired.
+media: Add missing types to v4l2_ctrl_ptr
 
-Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
----
- drivers/media/platform/verisilicon/hantro_drv.c        | 8 ++++++++
- drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c | 4 ++++
- 2 files changed, 12 insertions(+)
+This commit adds p_hevc_decode_params and p_hevc_scaling_matrix pointers
+to union v4l2_ctrl_ptr along with their kernel-doc comments.
 
-diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-index 03b3e41add5d..392b946d1f74 100644
---- a/drivers/media/platform/verisilicon/hantro_drv.c
-+++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@ -26,6 +26,8 @@
- #include <media/videobuf2-core.h>
- #include <media/videobuf2-vmalloc.h>
- 
-+#include <trace/events/v4l2.h>
-+
- #include "hantro_v4l2.h"
- #include "hantro.h"
- #include "hantro_hw.h"
-@@ -118,6 +120,7 @@ void hantro_irq_done_cycles(struct hantro_dev *vpu,
- 		if (cycles)
- 			v4l2_metrics_update_hw_cycles(&ctx->fh.metrics,
- 						      cycles, 0);
-+		trace_v4l2_hw_done(ctx->fh.client_id, cycles);
- 		if (result == VB2_BUF_STATE_DONE && ctx->codec_ops->done)
- 			ctx->codec_ops->done(ctx);
- 		hantro_job_finish(ctx, result);
-@@ -141,6 +144,9 @@ void hantro_watchdog(struct work_struct *work)
- 	if (ctx) {
- 		hantro_update_hw_time(ctx);
- 		vpu_err("frame processing timed out!\n");
-+
-+		trace_v4l2_hw_done(ctx->fh.client_id, 0);
-+
- 		if (ctx->codec_ops->reset)
- 			ctx->codec_ops->reset(ctx);
- 		hantro_job_finish(ctx, VB2_BUF_STATE_ERROR);
-@@ -178,6 +184,8 @@ void hantro_end_prepare_run(struct hantro_ctx *ctx)
- 	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req,
- 				   &ctx->ctrl_handler);
- 
-+	trace_v4l2_hw_run(ctx->fh.client_id);
-+
- 	/* Kick the watchdog. */
- 	schedule_delayed_work(&ctx->dev->watchdog_work,
- 			      msecs_to_jiffies(2000));
-diff --git a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-index 56c79e339030..c2cf7670f506 100644
---- a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-+++ b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-@@ -12,6 +12,8 @@
- #include <media/v4l2-mem2mem.h>
- #include <media/v4l2-vp9.h>
- 
-+#include <trace/events/v4l2.h>
-+
- #include "hantro.h"
- #include "hantro_vp9.h"
- #include "hantro_g2_regs.h"
-@@ -896,6 +898,8 @@ int hantro_g2_vp9_dec_run(struct hantro_ctx *ctx)
- 	ret = start_prepare_run(ctx, &decode_params);
- 	if (ret) {
- 		hantro_end_prepare_run(ctx);
-+		/* Nothing was run, but keep the hw_run/hw_done events paired. */
-+		trace_v4l2_hw_done(ctx->fh.client_id, 0);
- 		return ret;
- 	}
- 
+> diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
+> index cec9217d97ac6..6e363262c8686 100644
+> --- a/include/media/v4l2-ctrls.h
+> +++ b/include/media/v4l2-ctrls.h
 
--- 
-2.56.1
+[ ... ]
 
+> @@ -81,6 +83,8 @@ union v4l2_ctrl_ptr {
+>  	struct v4l2_ctrl_hevc_sps *p_hevc_sps;
+>  	struct v4l2_ctrl_hevc_pps *p_hevc_pps;
+>  	struct v4l2_ctrl_hevc_slice_params *p_hevc_slice_params;
+> +	struct v4l2_ctrl_hevc_decode_params *p_hevc_decode_params;
+> +	struct v4l2_ctrl_hevc_scaling_matrix *p_hevc_scaling_matrix;
+>  	struct v4l2_ctrl_vp9_compressed_hdr *p_vp9_compressed_hdr_probs;
+>  	struct v4l2_ctrl_vp9_frame *p_vp9_frame;
+>  	struct v4l2_ctrl_hdr10_cll_info *p_hdr10_cll;
+
+[Severity: Low]
+Should union v4l2_ctrl_ptr also include struct v4l2_ctrl_hevc_ext_sps_st_rps
+and struct v4l2_ctrl_hevc_ext_sps_lt_rps (and their kernel-doc entries)?
+
+The commit message says union v4l2_ctrl_ptr covers all control types once
+these two are added, but V4L2_CTRL_TYPE_HEVC_EXT_SPS_ST_RPS and
+V4L2_CTRL_TYPE_HEVC_EXT_SPS_LT_RPS are still missing, even though other
+dynamic-array controls like p_hevc_slice_params have typed union members.
+
+Without them, commit "media: v4l2-ctrls: Trace stateless controls when they
+are set" has to fall back to ptr.p_const in v4l2_ctrl_type_op_trace() for
+these two controls while using typed pointers for the rest.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v4l2-add-f=
+trace-v5-0-4ae586a6635a@collabora.com?part=3D4
