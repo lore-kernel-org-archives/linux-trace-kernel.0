@@ -1,57 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796764918;
-	b=0qGI3gktAPb31fFuQV299xigrWne+yy2s4HZiTk+4f+0k53BNUc+1kMdBWkFyfJyn0kJ
-	 GH8ovHYY/97nQhFNP4nokgiiU4sAVAlcXY0qq4DkeFrfRnOvVYJb2JptnM/9frAzYSZFj
-	 j93nT6vL7Qkn2OmZoLxYfBKRyTTn3GA1CpdxOkEdlSUmHwTzivIa23ithj2ZmrtjE6JYo
-	 QYZZgwiLLXjRrAce5ODyTA7EdweP4AVBjVaNv5VkJ8MzjYx7ci8axr4c7tGz6TVFLQhQ/
-	 EHFeArqZ8YMZPHvgtlFPV4i9AU43cUj3EnYdKEJVIjub2dojLAHX2T9zEj5Z3Td1fHA==
+	b=E3Dwv1jc/JNsT8aYefk7S9hp/ZETTIJyb3O2+sKnjuo2UbI+FLYI4jwDVE0Z22HyVchj
+	 WXtV7MqdYRoBV65qIE1B7H0NuUQQixo1sYF2oTO6BteBPiGt9057lLV+7XT5OKvLxuvPg
+	 ZAouhUUlB3nFPvMD3vMcyV+j/Y/Vpv9t8hMfD0lLPCGhwoTmkzb2mju8laPILJnBRPW3G
+	 CsS4WZertS9j56vwYZFjW+JT9EIXxzSiMsf+7+MX7LcYm74Gw3+SjxVSet/XCNnPR5MxK
+	 RWXQQttYU4ZPizfa6Fghogq3PUVJkNLjIO3zP3FP4eKY9+chmscc1WosEkLFV0NQGNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796764918;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MFBWL9JH0SSdzHC2bVUs81tj/r1in1ep/A4oJmvU34I=;
-	b=Wy1ivbd+nUUC+zvxs/EbHgcZIm2Bg7K2g6/Cfydg9WBufxVjJ0FgW8X768m4kaKt4O/i
-	 3DsoKJCUB662LrEjrp/l9I1Dlt+4tydceTADDuSE6cZqMdI2Hl7HfNoaQ84z38YxuUB3x
-	 MqNALKYEzG8S0CeP47FjWTr8nrli+74fVJ6aDEr3PSHNdwCGCckeHvsiB/vI0B0A+2ow1
-	 BPvgf2Mqbi8np0VZjiOlzBCTfGujekGprZFvKGr+Kjkxjta+5XUcgjLnaKkcWRhEokcI1
-	 rsOafG5OiIeaYSWasAuUo3rMLYvqng5Bz4jmdL/Xmve7X1+4CCxWLlsgmkw+Xd4uHQg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
+	b=2JznGS4jRtryz/UXaqKhbWuz+vcW3HaUnKrMI2eSuGdAa3es5pT3IztttD7hUl980V2+
+	 3os7EZDVf3Xi9UZYGMSL+YSc6i7XrYiA//bLaC9cXp252Sp9j8HbPmBznF25wjEsPFx+m
+	 HUL9jj7EuS1xTc/t08jT1qVI4sLVyD7hRGzz5P5X3yYKn5VzFiPn1GKgU49uTIMXTX6It
+	 DZBg+dLbcbpChw6p4pD7+MSyJ2NSednF90hdAHQ+RdkcONraX6qon3MVLZHv+ha13JLk2
+	 wm5xXKyyR3ZfVrJxpqbybzz7TphBdslMMRKBBZu/pvRkhXx8SLhfNNjuncFC3FjXPWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWZQ0xGQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517B8606A336
-	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517DE606A339;
+	Tue,  8 Dec 2026 21:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWZQ0xGQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF90A1F00A10;
-	Tue,  8 Dec 2026 21:21:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29731F0092B;
+	Tue,  8 Dec 2026 21:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796764918;
-	bh=MFBWL9JH0SSdzHC2bVUs81tj/r1in1ep/A4oJmvU34I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KWZQ0xGQeVF7Z9JhyMd5+NeUGL4Qf+T92zfGtMDhbAw6klJNBGg4GJuI2TtqcdwnP
-	 kHk/okuRdV6gvu6zlSaxpu7w7S4s2aMyhdNAGkglJxXFCaKo9FBXOx6vuPL5U2q9bJ
-	 CVEqZ1Zs69+xcf4Od14kvQQs4JiDIYNPEv7KOeMxA86Vs8m6rQPpdXyY4FLZdrJaf+
-	 ZeCCoEImyCbELjBXc8luhFrRCSD6VF8D9WwXL6J1eF8MNz5C9XgsghxUacbsy6qpGF
-	 7n0ouAOO+YdFMP3tjd8+L3GBxK+cx6phigky64/knQn+JbV/cds/1Dpjl1XxxOoKZb
-	 X/SmeFkOjeb6Q==
-Message-ID: <sashiko-outbox-257496@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 5/8] media: v4l2-ctrls: Trace stateless controls when
- they are set
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Detlev Casanova" <detlev.casanova@collabora.com>
-Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208-v4l2-add-ftrace-v5-5-4ae586a6635a@collabora.com>
-References: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
- <20261208-v4l2-add-ftrace-v5-5-4ae586a6635a@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TFdElwZ8vgJ0kbHrECcdrQZ+WBt40JxA1R49+LNi4sCiq0U1bHlrEWi1D3fsgbRaP
+	 KuQouPOH9tQVJN0EuB9GUe8ChF9uO7ysLKSaaPfiJr2M6vfcwHBO4CBBBtmK/IU6B2
+	 3/RMIJSDy52P6u4BgWElxfoEcMiLal2NLMFlicTJVi0Fdf9QPCF/6mjwkN/lhKoWJv
+	 EfWrq5ZQLp5Rv5i22/gQVDlrW15bh1CUxVjgBDvP4Dw8GoRaFWREm9XFMrU4qsjVo/
+	 muJp409vrbp3hSGacgI+JofdUjPNCE+H0KTgxyszhJnkftciRLrFbEsArcdN8R4EPy
+	 IJPEb1kVxht0w==
+From: Song Liu <song@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	peterz@infradead.org,
+	ojeda@kernel.org,
+	david.laight.linux@gmail.com,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	Guo Ren <guoren@kernel.org>,
+	linux-csky@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org,
+	Yoshinori Sato <ysato@users.sourceforge.jp>,
+	Rich Felker <dalias@libc.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	linux-sh@vger.kernel.org
+Subject: [PATCH v4 14/31] powerpc, csky, mips, sh: Make the current accessors __always_inline
+Date: Tue,  8 Dec 2026 13:20:06 -0800
+Message-ID: <20261208212023.2149318-15-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
+References: <20261208212023.2149318-1-song@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,133 +80,95 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:21:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] media: v4l2-ctrls: v4l2_ctrl_type_op_trace() omits dynamic
-  array elements
-- [Low] media: visl: dead control lookups and visl_run fields in
-  visl_device_run()
-- [Low] media: v4l2-ctrls: trace_ext_ctrl() skipped on new_to_user()
-  failure
---
+ftrace_test_recursion_trylock() reads current->trace_recursion before
+it knows whether it is safe to trace, so reading current must never be
+a traced call. On powerpc, get_current() is a plain inline function. On
+csky, mips and sh, current comes from the generic get_current(), which
+calls current_thread_info(), and current_thread_info() is a plain inline
+function. An out-of-line copy of any of these is untraced only because
+inline implies notrace.
 
-commit 0b03d079f4ec87c22ab50867b073620c2c11f6f6
-Author: Detlev Casanova <detlev.casanova@collabora.com>
+Make them __always_inline, which implies notrace. On the other
+architectures that support the function tracer, current is a register
+variable or get_current() is already __always_inline. No functional
+change.
 
-media: v4l2-ctrls: Trace stateless controls when they are set
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Guo Ren <guoren@kernel.org>
+Cc: linux-csky@vger.kernel.org
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org
+Cc: Yoshinori Sato <ysato@users.sourceforge.jp>
+Cc: Rich Felker <dalias@libc.org>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: linux-sh@vger.kernel.org
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Song Liu <song@kernel.org>
+---
+ arch/csky/include/asm/thread_info.h | 2 +-
+ arch/mips/include/asm/thread_info.h | 2 +-
+ arch/powerpc/include/asm/current.h  | 2 +-
+ arch/sh/include/asm/thread_info.h   | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-This commit adds a trace callback to struct v4l2_ctrl_type_ops with a
-default implementation for stateless codec controls, calls it from
-try_set_ext_ctrls_common() when controls are set, and removes the
-driver-specific control tracing from visl.
+diff --git a/arch/csky/include/asm/thread_info.h b/arch/csky/include/asm/thread_info.h
+index fdd4f8ad45ac..a253a1e7d14d 100644
+--- a/arch/csky/include/asm/thread_info.h
++++ b/arch/csky/include/asm/thread_info.h
+@@ -42,7 +42,7 @@ struct thread_info {
+ #define thread_saved_lr(tsk) \
+ 	((unsigned long)(((struct switch_stack *)(tsk->thread.sp))->r15))
+ 
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
+ {
+ 	unsigned long sp;
+ 
+diff --git a/arch/mips/include/asm/thread_info.h b/arch/mips/include/asm/thread_info.h
+index 2707dad260dd..9c7ad32177f6 100644
+--- a/arch/mips/include/asm/thread_info.h
++++ b/arch/mips/include/asm/thread_info.h
+@@ -64,7 +64,7 @@ extern struct thread_info *__current_thread_info;
+ register struct thread_info *__current_thread_info __asm__("$28");
+ #endif
+ 
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
+ {
+ 	return __current_thread_info;
+ }
+diff --git a/arch/powerpc/include/asm/current.h b/arch/powerpc/include/asm/current.h
+index bbfb94800415..035cb715b75a 100644
+--- a/arch/powerpc/include/asm/current.h
++++ b/arch/powerpc/include/asm/current.h
+@@ -12,7 +12,7 @@ struct task_struct;
+ #include <linux/stddef.h>
+ #include <asm/paca.h>
+ 
+-static inline struct task_struct *get_current(void)
++static __always_inline struct task_struct *get_current(void)
+ {
+ 	struct task_struct *task;
+ 
+diff --git a/arch/sh/include/asm/thread_info.h b/arch/sh/include/asm/thread_info.h
+index 471db5173036..55b2b12c321e 100644
+--- a/arch/sh/include/asm/thread_info.h
++++ b/arch/sh/include/asm/thread_info.h
+@@ -63,7 +63,7 @@ struct thread_info {
+ register unsigned long current_stack_pointer asm("r15") __used;
+ 
+ /* how to get the thread information struct from C */
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
+ {
+ 	struct thread_info *ti;
+ #if defined(CONFIG_CPU_HAS_SR_RB)
+-- 
+2.53.1-Meta
 
-> diff --git a/drivers/media/test-drivers/visl/visl-dec.c b/drivers/media/t=
-est-drivers/visl/visl-dec.c
-> index 8c3fb397fef63..9517830fb3e8e 100644
-> --- a/drivers/media/test-drivers/visl/visl-dec.c
-> +++ b/drivers/media/test-drivers/visl/visl-dec.c
-
-[ ... ]
-
-> @@ -633,7 +561,6 @@ void visl_device_run(void *priv)
->  		      run.dst->sequence, run.dst->vb2_buf.timestamp);
-> =20
->  	visl_tpg_fill(ctx, &run);
-> -	visl_trace_ctrls(ctx, &run);
-> =20
->  	if (bitstream_trace_frame_start > -1 &&
->  	    run.dst->sequence >=3D bitstream_trace_frame_start &&
-
-[Severity: Low]
-Now that visl_trace_ctrls() is gone, can the unused visl_find_control_data()
-lookups in visl_device_run() and their fields in struct visl_run (in
-visl-dec.h) be removed as well?
-
-Only 7 of the 24 control pointers populated in visl_device_run() are still
-read (fwht.params, mpeg2.pic, vp8.frame, vp9.frame, h264.dpram, hevc.dpram,
-and av1.frame).  The remaining 17 lookups still acquire ctx->hdl.lock via
-v4l2_ctrl_find() on every frame only to fill write-only fields.
-
-> diff --git a/drivers/media/v4l2-core/v4l2-ctrls-api.c b/drivers/media/v4l=
-2-core/v4l2-ctrls-api.c
-> index 93d8d4012d0f4..cdb6f87e129e8 100644
-> --- a/drivers/media/v4l2-core/v4l2-ctrls-api.c
-> +++ b/drivers/media/v4l2-core/v4l2-ctrls-api.c
-
-[ ... ]
-
-> @@ -711,6 +717,15 @@ int try_set_ext_ctrls_common(struct v4l2_fh *fh,
->  				idx =3D helpers[idx].next;
->  			} while (!ret && idx);
->  		}
-> +
-> +		if (!ret && set) {
-> +			idx =3D i;
-> +			do {
-> +				trace_ext_ctrl(fh, helpers[idx].ref->ctrl);
-> +				idx =3D helpers[idx].next;
-> +			} while (idx);
-> +		}
-> +
->  		v4l2_ctrl_unlock(master);
->  	}
-
-[Severity: Low]
-Should this tracing loop run before new_to_user() rather than after it?
-
-If userspace passes a read-only buffer in cs->controls[idx].ptr,
-copy_from_user() succeeds and try_or_set_cluster() or new_to_req() commits
-the new control values, but new_to_user() then fails with -EFAULT and causes
-trace_ext_ctrl() to be skipped for the cluster.  Moving the loop right after
-new_to_req() ensures every committed update is traced.
-
-> diff --git a/drivers/media/v4l2-core/v4l2-ctrls-core.c b/drivers/media/v4=
-l2-core/v4l2-ctrls-core.c
-> index 6e751a043a210..2b5d4e19220b7 100644
-> --- a/drivers/media/v4l2-core/v4l2-ctrls-core.c
-> +++ b/drivers/media/v4l2-core/v4l2-ctrls-core.c
-
-[ ... ]
-
-> @@ -1546,12 +1549,152 @@ int v4l2_ctrl_type_op_validate(const struct v4l2=
-_ctrl *ctrl,
->  }
->  EXPORT_SYMBOL(v4l2_ctrl_type_op_validate);
-> =20
-> +void v4l2_ctrl_type_op_trace(const struct v4l2_fh *fh,
-> +			     const struct v4l2_ctrl *ctrl, union v4l2_ctrl_ptr ptr)
-> +{
-> +	int i;
-> +
-> +	switch ((u32)ctrl->type) {
-
-[ ... ]
-
-> +	case V4L2_CTRL_TYPE_HEVC_SLICE_PARAMS:
-> +		trace_v4l2_ctrl_hevc_slice_params(fh->client_id, ptr.p_hevc_slice_para=
-ms);
-> +		trace_v4l2_hevc_pred_weight_table(fh->client_id,
-> +						  &ptr.p_hevc_slice_params->pred_weight_table);
-> +		break;
-
-[ ... ]
-
-> +	case V4L2_CTRL_TYPE_AV1_TILE_GROUP_ENTRY:
-> +		trace_v4l2_ctrl_av1_tile_group_entry(fh->client_id, ptr.p_av1_tile_gro=
-up_entry);
-> +		break;
-
-[Severity: Medium]
-Do V4L2_CTRL_TYPE_HEVC_SLICE_PARAMS and V4L2_CTRL_TYPE_AV1_TILE_GROUP_ENTRY
-need to iterate over ctrl->new_elems, like the HEVC RPS cases do?
-
-Both controls are flagged with V4L2_CTRL_FLAG_DYNAMIC_ARRAY in
-v4l2_ctrl_fill().  When userspace submits a multi-slice HEVC frame or a
-multi-tile AV1 frame, only element 0 (and its pred_weight_table for HEVC) is
-traced and the remaining entries are silently omitted.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v4l2-add-f=
-trace-v5-0-4ae586a6635a@collabora.com?part=3D5
