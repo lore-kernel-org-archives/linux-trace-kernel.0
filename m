@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751653;
-	b=Yg8FR7p9L03WjdRt0JEVX8bGucpOH184TlNjQQP7f7eRiZ08jvRbG2coaGhwtMS2DRwo
-	 3cCXjPMlWlr5CvT4aPX0Kg2zKRYhIylsDOuggs+7YEEQXmKjyldTPbLs24d1bXWvjHnXv
-	 sg3TWhx09nMYZxvl5gi56IXCnuVFOBmD/b/DRHAC8pGHn87cqo+iKH9+c9UgCnCotKspz
-	 qBeGiiqot6v+7so6mJ2NvlMhGcATT3VReqd1HCZ+H1kMj/4SV0m25cU4AQBNMz3UkiMJz
-	 ugymb3yuNQ76fBv6beqr2hqKFeJaIWzZoRuj+sMHcXRh38gKlc4/gAWg1D9GzlFSbOg==
+	t=1796751667;
+	b=3P+XPzxChkNa1UiM4jsi9UUEFTrU0gLkmC4vn8nQowh8Fwfv3TofUb7NFkY2VRb6IeCK
+	 calk8XMIKXVUN9zVzOF2Rc9l1El/XFUtjsFIjl9qHeZugppr9TRVb19RK5LweyE6qS324
+	 xIr3B9VA8Fxt/kAxxwhv5c0fHw9RWZEdATpoYGngljkW2c7eKsi/o9Dtz8gR08xAsb9L/
+	 mJuwaEWE9EOEHrPiwppoUELZrMADN4i/5N1rCOj2SkL2uHnpoXVvumI0CGmyuofCQyLF7
+	 aJ4NNqepSFc9UzEnbShYy0SrMSu/kc93k4FSgbZi81aFq9ccAaJi9W7H8I6opVIe+EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751653;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=;
-	b=mFVkCnPqcppWnEBd+t1sFn77wXnDZKbtY4fez7Tsnalwdft+FQmLwsk1EwfV/569D3af
-	 1UWuF7N0fULkRLjzY+wgZvBJLlBKuZf8dh0MS8KyeDQ7OWPqWlGbhlhh9+K2qUi3ApKTv
-	 KvjsxCVW2rHTVDx1a2Vr20vAjTWBsrHIlDWuIb6l5DX8lmgJUiGwinxVMVGOY2t9TPFiF
-	 VghM0k8TQjMIxKE+e5D0/Ai3f1dtApyvFxdaciLJdfi65cYlPf0j91TVbp2+Vh9I272RB
-	 Dh3j0jQtsuDLuwSvM1KhPdc/1nlVvsXpH5KIA6xNnNLDwKeRq7vFhM5FB2rKTR5BdDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Zs2Vn4/zccc4xHFY+kvuwTuabh0g9keWd9hF1JoGHp8=;
+	b=xxVhrfl9gzAkFWSdpIhvUPXcuCnK69LVInf9flJVT90vPb9J3iVGDorb3/FkwdE2GrEE
+	 zlYH3x2FmOIP2xw9NSBK7K1bMw+Em8mugiqeo1oorNvNt/WV9gdt4+9/cr2yhoy0ipgDh
+	 MTbuwNh5itiQQBxRucGCDkZ4efE2gepwvgGOPCkQ9357bzWcJrCUviyJy/Z2BwPGM1irL
+	 TkwphdK/0KXtan7HbXmEz7h6Tl1K8isTyx/KVSlRZNIXM7VxvP4JzX3wX+/KDdtTpXmRr
+	 s5fHH4sYAdmpk6WQggNGqhmPnFN16zmaEcIQhescQBqfkHdwKrJeyugE7Ot7wqdgTiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X5zVDQg7;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E421B606A68C;
-	Tue,  8 Dec 2026 17:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E421B606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2652B606A33E
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2652B606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi
-Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5876BC018D;
-	Tue,  8 Dec 2026 17:40:51 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 9598517;
-	Tue,  8 Dec 2026 17:40:49 +0000 (UTC)
-Date: Tue, 8 Dec 2026 12:40:48 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Matthias Bertschy <matthias.bertschy@gmail.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Mykyta Yatsenko <yatsenko@meta.com>, linux-trace-kernel@vger.kernel.org,
- bpf@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
- only run on CPUs with a perf event
-Message-ID: <20261208124048.0fa604d1@gandalf.local.home>
-In-Reply-To: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
-References: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X5zVDQg7
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57eec0f63e8so4469973b6e.2
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:41:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796751666; x=1797356466; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zs2Vn4/zccc4xHFY+kvuwTuabh0g9keWd9hF1JoGHp8=;
+        b=X5zVDQg7t/q5MO2T5VVx1DxMbjPvs4mXtb1KyGWG5SvlnI/ih4ZdbpzDpK+7hlCH+T
+         Rpzpidvl0J5WnfftLTBdI/CHqr+PRxCUclWsQnHBaL2Y2HACwJmO7vmVznS5XA4LjoFn
+         vpB2ITi7FQaUkYT4I0FzKd7Z4k81YyR1pgjy/pFf8RMicXA9ZhdV7jjdla/7OGp0fqqQ
+         zm5CF0H9P9z0kA9OhTM6UWyl6+OrHsHNFFS/0AegIIXQRxiqbulr8f9aRHwcMtJ/CltH
+         W5i4EMJNC0ugOJ5vmn/TMqUmZ/vtBU8gS2PDZUzVZxkMISfvpw53YlwbxKeNroswNOuz
+         bi1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751666; x=1797356466;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Zs2Vn4/zccc4xHFY+kvuwTuabh0g9keWd9hF1JoGHp8=;
+        b=oOVZnsGbBVSAA5OrYvuQJf/53Cr5NIUnfd+RozrsQXjcfocj3zAkp6MbUIHVQ2O0GH
+         u5xAkZ46ycm0DXSC6jgV1vz2vM4O/UzSBTsvd18b3CpW3FaR1pKyFEr7oQIH5jyzXVzB
+         uNobu3hw3Mwc/hA6o4NQfhQNtFFTPJt1iWouQPTOLKhqbiZ6NF6SZesb+h3iY/vzCtlh
+         1vqAJipzNmtPsDOQ2mjMzhHjjoqyFqHgvzp1wXLyyxWKSghDUfFZe2DdQ+SFzM8rfZ7e
+         6TlI9kmaHogW01Q87++BN4RRKPoeatwxees1/Nh+OToCiRDyLN87yfv77wDQmVp1a1eD
+         3wrw==
+X-Forwarded-Encrypted: i=1; AL+hErHYRu6MhCSsk6muiWHYin0e2tNUEeQnJs231wlLU265LFEMDe04aTTSrZaIDFYx3ENpoHXN7gA6MFLUkoTq+pKrkwI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NP7pKnYYnG7LunTDB4porNM04eXfnToNrunzlUVhL5Y/1pGNP
+	UU5yxyXD6YJkndukkibP+Uy8TFGo7DP06qUMidAE82M83ndumje81x7y7YaXy8NOd/kCmmIEWLA
+	8f//HitY1PdCNCefGwN3WWQE8OJl+oA==
+X-Received: from ilbek26-n1.prod.google.com ([2002:a05:6e02:4f1a:10b0:54e:9371:e0d7])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:c168:b0:564:5fe0:dd80 with SMTP id 5614622812f47-57f93e66d78mr77720b6e.49.1796751665836;
+ Tue, 08 Dec 2026 09:41:05 -0800 (PST)
+Date: Tue,  8 Dec 2026 17:41:04 +0000
+In-Reply-To: <20261205132441.3471472-1-zhenwenliang@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,37 +78,21 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: qfd1rpr84593sumgzogfm7n77o33c4s3
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 9598517
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18e3PPYaHqwFtNObv9Pm27hu7OyFGz0mRk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=; b=RHtUfbTiiKraL4fR0j4L0p0EOVuWpjog4iX4b6yGFBwL6PYSlezuu4DJNtFC9Wu/dBUBNQbzMZVrGo8J7edm3kVrgA9b2CXzTeePq8o4OBPQQVLjd1xcembp67hp+J3dtVF7vzevn5s1QNBqxx5fQfQP+fcw2juaLH6QOkud1TY=
-X-HE-Tag: 1796751649-669404
-X-HE-Meta: U2FsdGVkX180ufyb7iRqf+UwiwTlA3+sfuDERz7d9Peah52BvJt8chqaPq9bEh6O2n8eTwvA7DI2dsVFIQ3KWe3hPXxVyITIN8tPBMCOgu/7IM75mQKxvlDNJnJlNhcYRvcVo4zQhpQUWG/8cdlyPK0D2gKlyQrhorMymkJxRiOILvoOmm7YRQvpa+5sW/MRpV5TXKxVC7hDMv7raJmBa3YlX1VjjMtWraiHwADOW089cL6DwbacJG29XbQqEDJNNVA7RQU7z0mt/Nih0E4T/lXtQIGPIpUxCfaTa6svbptY5iMh2k6KQPQ6uwgSgj2Dnk2v6/YF0hPBsHF/CDL5gPkQEOBAcFvk
+Mime-Version: 1.0
+References: <20261205132441.3471472-1-zhenwenliang@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208174104.1625329-1-zhenwenliang@google.com>
+Subject: Re: [PATCH] tracing: Order var_set against the variable value in tracing_map
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 8 Dec 2026 13:51:33 +0100
-Matthias Bertschy <matthias.bertschy@gmail.com> wrote:
-
-> Possible fixes
-> --------------
-> 
-> Either drop the early return from the mayfault block in 7.1.y, keeping
-> the existing "if (!valid_prog_array && hlist_empty(head))" check after
-> it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
-
-The only fix is simply to revert be94a3a77e7e ("tracing: perf: Fix stale
-head for perf syscall tracing").
-
-It had the wrong fixes, and was incorrectly backported to 7.1. It doesn't
-fix anything in that release. It just creates this bug. That commit's fixes
-should have been:
-
- Fixes: 57918341dd19e ("bpf: Add sleepable support for classic tracepoint programs")
-
-Which was introduced in 7.2.
-
--- Steve
+This reproduces on real hardware. On Linux 7.0.0-1018-gcp (Google Axion,
+Neoverse-V2, 4 CPUs), a userspace test using histogram triggers saw a
+reader find var_set true but read the old variable value 38,870 times in
+1,920,000 races. A second mode with a single hot key showed 0 in
+1,000,000. Not tested with the fix applied (the test machine cannot boot
+a patched kernel).
