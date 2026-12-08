@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739119;
-	b=1pvB3PA4fDGF3vDRSZMOp6HDIRx5wMWSdJkZacievHobqj0BFzi4k6V60ZI6zwNnHgD9
-	 ZJgbmoKpnt3Y6Xq0lbGe9gTtak+io8zYE1H+d6huKjXM+9q8LfToVghz+thln5n/i8p6o
-	 0f48sSpIULFd4gBsGpgZj0NHBRpB6faS0e1x1B3d84vxEct8SU/ye+apJVi7++Q7oObSl
-	 rp4gvWTdRJarg3ZagP0a7ZjlxCJkNJiHzDS98vl2FhW2kvWuydqjh/S1gy1epwZ8wglPS
-	 E/Kuo8EM8XFoZ544vRNorY43VLahTmfoNVCyEScuhyOfxvWCianwtQg5mhqDEfRcmAA==
+	t=1796740352;
+	b=xMeDjgOEM/h/kHtqIyaewrWHDU3jtMh+eGDxlcNvlepAyCfylcM9PoMBQo9EU9/n9Llk
+	 oM5az/nw0MciBcNAA87OWC48LLjfX3tJfkbIT20t4u5Jog75g4hqj5TxzAmTHiBhYJRZO
+	 vch7CEbMYzPgEX58otCWMk7Rnmvs6gSofy48EO1P6UmVOaRSDRR/4C6IK07FbqMD1Gfdq
+	 wvhv5QR2s/ox+/smxRWEnZ1j9Ia5/PsiqnnxkCjSFykRrSnA6Nu/8Ww714dV3Z2ZV1PY4
+	 d+tx/ugoLYJ9SpmRFFDjdX/I/J6fMY7MtPsOvBnY/wmk24HhlHiaGs+Q02zOzlwcBJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739119;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ShSkNZwzm+j6W/XUcvC05/S856JiBELhEAJOgoBtqkc=;
-	b=tFOS4FCpype5dQl1KssIr+NhWleD7CIuoO+eA5BZD+vCKimjID5p2ShwKkrchnNplD6H
-	 xQkeVyTMPKWR7NaE4muMV0kWAZ1Ged1784rSJ1POTrOAliMDkzufcsj7ZPM2r58Ktycbg
-	 EX6141ppalswr2M9215uABZo+nbZE8Ldk9RjzD3izGZ9WjueUwH3c6kRU8dunTZ+KY5ku
-	 ciPt+MMaykUK+oMbEGWHAQhxHSkTh6l73ePYgkVLO4iHcgT+kq+E3JrNcfGF1IIiFFhQf
-	 8t/v0owuoldJ/yb9JiPPIUH8SZakEkaeSF5F4pB6om+z4kG5aqggkaYxdrkOOj3hZQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740352;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=KtJwhyYIDD2cypQh4pYvRsC2Ayh8JAORPxwpFOFzykM=;
+	b=qb3X48vbioSZvnsw85xtKv1tk4seuVoJ8ZXL3dmi1D+gNHhCCVXJK95Q2jkWMIXEC1Oo
+	 fcJac5WnSTrvJfWiWN338YwtyDjVN2O6lW1PinqYVlVS8suCf3YlliBT3XKmzMC9cbN9A
+	 fC2+cyjuyC/mLKoGpicHtW++SZf1jts0KEwQYFpC8U2l9p02J41Q/E44Vqf7upyLMVN9A
+	 XV3x6VFAlSI1k/HiDEWBgpC0XiOPi6CJnTas47vcXh/oLyeed4iBEBCaj9+PFmOFbJ4wV
+	 teQJib4T8Ys31P2vCh6+Xp1pNYplhlYITnDaRkyJw9C5M2sthCTovWJ8fTxpsaSeSsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/XPAWCb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=cMog0Z8g;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EE2606A33F;
-	Tue,  8 Dec 2026 14:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C16606A31D;
+	Tue,  8 Dec 2026 14:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C16606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/XPAWCb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41D01F0092B;
-	Tue,  8 Dec 2026 14:11:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739118;
-	bh=ShSkNZwzm+j6W/XUcvC05/S856JiBELhEAJOgoBtqkc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N/XPAWCbpxHc2lyqL+Mt47lOlU5uzkELyFd6epnI7nbNx+83c6VVw46dIpKCtD/m0
-	 oyB2jtL+LdBp8nAsbeprhX4m/HhRGURSNdTK/yDKeRdne1CDXicV3xaGnc6SmsxGl7
-	 R8Qt4dtqJBtYLkNLxmVFicJWqbh9Wpc5Y+5VAW2B27Oc3G50Pa1CNYpSVW7mmVEZua
-	 7uVZXc3YEqHq7E2geGQTkHTuGp7hde2MDHEXgTIkX9yUY1o5XyF+2pF4bHKLjENYhC
-	 Eoo3Y9Xs15/hWsKG33Jjndg+3DAX2qcX0ZqvdAm/IbRWnDdQjsRLavtjQnjnZBoeAc
-	 iw+Pb8e3n5D0g==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and breakpoint removal
-Date: Tue, 08 Dec 2026 23:11:54 +0900
-Message-ID: <undine-1796739114040293775-c43b1a8fe156f7f5@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261207095620.GI2668564@noisy.programming.kicks-ass.net>
-References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com> <20261205000123.GQ2883950@noisy.programming.kicks-ass.net> <undine-1796463508258332281-3fedcc702673a312@undined.local> <20261207095620.GI2668564@noisy.programming.kicks-ass.net>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=cMog0Z8g
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id DF8FDC0C78;
+	Tue,  8 Dec 2026 14:32:22 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 343BA20015;
+	Tue,  8 Dec 2026 14:32:19 +0000 (UTC)
+Date: Tue, 8 Dec 2026 09:32:17 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com, Masami
+ Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261208093217.78d9ac07@gandalf.local.home>
+In-Reply-To: <axf6aCvtRMOljYGi@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<axcMzCDtSkvU_6Oo@wp.pl>
+	<20261207151259.6856a23e@gandalf.local.home>
+	<axcevklltJ7smt4e@wp.pl>
+	<20261207233121.3be2a7f0@pumpkin>
+	<axfbqM9a1IV-qRjg@wp.pl>
+	<20261208112914.689f047c@pumpkin>
+	<axf6aCvtRMOljYGi@wp.pl>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,69 +78,31 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: 343BA20015
+X-Stat-Signature: nsh8ordhhdsish4cgx64pwhuhdcjw116
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19MpUTsLAbCyGPGuUkw3hkFw2KtCILt+0Q=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=KtJwhyYIDD2cypQh4pYvRsC2Ayh8JAORPxwpFOFzykM=; b=cMog0Z8gz7pRlyWiP4wttKDvSWT66bAevXfFgqH4aEuJzZn7Y5emOdqXmfTa1K7YzKX5oY/3dJs1hqZ201AcRaextvhAGcP2Cj81ZaeGwZZWuK59N29AO2lN7rg8043nz2YHswdOP4/p15eUTjxfNEXa+hx/gM2RiAR0J5SvA+g=
+X-HE-Tag: 1796740339-431474
+X-HE-Meta: U2FsdGVkX18K4E2ma7d/yiDmBhOxi2HpbmS2TeoBTossNNMwuh3Ve0cKOv/S3TW3hsmQxIhTEmtzLEXmJxBuFsWs2S0OetAbSYbq4BLYAprLwTSuDYMH9Z72MF8vD8uxWPKtS0DrFNtteikE2HTO5VavvRaLgZZ/7qltyUAvBswAhkuDfOdRL1ZAoc84wsz8BmhAN42tppRacU+2g+wO4DLwhyrrPpdYQUYz/yp+Yja9tUbOcIaFbqnKqG0lZ1ub/YRbvyJU1o42Y7V0OOILfz6V1Uj+dXvAW60MpoQGvwdfGjANErMRI2q/XbsyqqXC
 
-On Mon, 7 Dec 2026 10:56:20 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
-> On Sat, Dec 05, 2026 at 06:38:28PM +0900, Masami Hiramatsu (Google) wrote:
-> > On Sat, 5 Dec 2026 01:01:23 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
-> > > On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
-> > > > Hi,
-> > > > 
-> > > > This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
-> > > > in kernel/events/uprobes.c (both reported by Sashiko).
-> > > > 
-> > > > The previous version is here:
-> > > >  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
-> > > > 
-> > > > Changes in v2:
-> > > >  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
-> > > >    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
-> > > >    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
-> > > >  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
-> > > >    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
-> > > >    stuck on mm (reported by Sashiko AI review), and use
-> > > >    test_bit_acquire() as suggested by Oleg.
-> > > > 
-> > > > 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
-> > > >    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
-> > > >    but the lockless fast path returns 0 without a paired acquire barrier.
-> > > >    On weakly-ordered architectures, a concurrent caller can observe
-> > > >    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
-> > > >    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
-> > > >    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
-> > > >    and converts handle_swbp() for consistency.
-> > > > 
-> > > > 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
-> > > >    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
-> > > >    failed or never ran, uprobe->arch.insn remains zero-initialized or
-> > > >    unvalidated, and error cleanup, unregistration, or
-> > > >    uprobe_apply(..., false) can overwrite an existing third-party
-> > > >    software breakpoint (such as GDB) with zeroes. Patch 2 sets
-> > > >    MMF_RECALC_UPROBES first and then returns early if
-> > > >    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
-> > > > 
-> > > > Both patches are based on v7.4-rc5.
-> > > > 
-> > > > Thank you,
-> > > > 
-> > > > Masami Hiramatsu (Google) (2):
-> > > >   uprobes: Add missing read memory barrier in prepare_uprobe()
-> > > >   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
-> > > > 
-> > > >  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
-> > > >  1 file changed, 24 insertions(+), 10 deletions(-)
-> > > 
-> > > Thanks!
-> > 
-> > Peter, can you give me your Ack, or will you pick these in -tip tree?
-> 
-> I had queued them for tip and just pushed them out. Hope that works for
-> you.
+On Tue, 8 Dec 2026 13:39:04 +0100
+Stanislaw Gruszka <stf_xl@wp.pl> wrote:
 
-Thank you very much!
+> I haven't looked at the patches yet. The idea of storing traceability
+> information in kallsyms sounds reasonable to me, but it would also
+> require quite amout of rework. I think Steven should comment on that.
 
->
+The thing is, the tables have to be ordered by address not name. The
+setting of the events are done by name but that's the slow path as it's
+human controlled. Finding ftrace locations is done at run time by kprobes
+and other functions at execution time (hot path) based on the address of
+the function so the way the data is stored is optimized for that.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+I really do not see the advantage of storing tracing data with kallsyms
+especially as a lot of symbols are not traced.
+
+-- Steve
