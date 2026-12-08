@@ -1,55 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701348;
-	b=0NpP5myE4BCZq/0tsYfojRF4zNU3pqh3eMlnf6xQmqD2gnIupSm+q2ZYeQM6zg8qyKqe
-	 tGTBvq8CElnm3A08GONgV6VOoA5gD7x9HtRXSCj/JxKwG/K4P9jXqFolfHyVsWIhd+iME
-	 f+k/s5z7AbMhTDZ/hdGhhG2NGmQpyosrsR0GA0T6YnIvqexbFk5/KLsTf7KyomLIC/WOt
-	 glj8nXPAf9XtrAjPCo5hhUsEWC2vO8WgAvE+MvQnQ8FsaTcCX8jTT2pDYnNb+Px96pbwD
-	 ptV0+iKtLRSB4ZWYd7v3vEv538jLuPmB3+8/1aXPh6BClH7GgFZYK4tGsbPFDo2cybQ==
+	t=1796701534;
+	b=eNXZFmcCxdUzADe5RJuRKq/Dvo1nWuxKcSIVRxKoN8DsSQQCSjmMO18Zkos1BhDokGEs
+	 6iumLJ5Bxy7eyA2y7AerjNKtFdedf+7rf9rQFmuDmgHvF34LO6xzNHwlpWhKJkxfmTv9L
+	 oOZ7LxfFz05JFGbjm0DPQGE9FrXIRQF/uOge4jLc2a9/1cFvvZJGkzBU0x+DUdvAUu2WP
+	 W9kNSmblcf/vgyMrPa7i9+G1NYySFGltq8zLcZZgJPUDasr8kvHgufVRiKNpz3aJyDJwV
+	 tSfau/I8UTfIXzkf+73rYkpo5KJ818bQJfM5jPqBKkfoM8PJhYPIV9p+bWRWPEdcGGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701348;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uhKvfPFLW/Hj65fTU2LD41cN620ltkUasxzoZ2mwlnQ=;
-	b=wulMO2pQdsH3uo+SWutEB8TtnrGDpbgn/zGZ5y5wDVteNm++C2m/wd+53u0PIEcCywfb
-	 041pO3wldgmw/e+mUJSs+tNKWRfLTLAr1RdZARAiy8eZa3IG4p3e/ufHK5k/jW8aAeEBy
-	 Q9C0YJyxlqtQ/ri3j74rcSOP0YNb9zVtUE0DTwnPpKxMsVojVa22xld2CeWy4na1+t8G+
-	 swovGhbzpIfpKKFykE2RLYNnE1VRONG5ax2MZl7N8yBoQ8V5XyN8/9ugtyqeSqJTRaWjU
-	 ml1eZ9l/9eQIY3VSYjLWb/GVFKR1MFSIf9nU/DQZ4LG/MJy5rh4O6s40mJxM5qiJv9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=LuOa0kdDrHIZ+fL6vHdnXY1XazCAXlfai9ysbQhrU7Y=;
+	b=AngjS5YhtMjyDJxKcZFl1DCHoVuVUwDniWmNuCZAxHw8D+a7VQqtlrRiqBldx384ziMp
+	 iPGeLrT0Jod3lI/kxnSnOGhhVwHZQLA0o4GP1IhtOpvr+cg9oogE+BRGqgHdqkpc+0QMf
+	 nhJWfJVJcPsCGCHOvLXie301SSfvvdDBm77X6EKkHWK39HYVwF7pVr3psB64hSrxdT8l3
+	 1tGf4xm/1ehLiT6ebyqx6pIRdv/jvAv5gy1lA+lpt8k9Q+QHxX4FlVtNclswBNVFrzKLK
+	 b5Q9IRFYHScTSZkTV2Fw2lqOmGDO8i9kBeLmUwy54FPq8+PlQZLGm2BxG9MIhEw1i0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJg3biyp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UBRc9ZyG;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0478D606A31D;
-	Tue,  8 Dec 2026 03:42:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C222606A335
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:45:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C222606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJg3biyp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80F751F0092B;
-	Tue,  8 Dec 2026 03:42:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796701347;
-	bh=uhKvfPFLW/Hj65fTU2LD41cN620ltkUasxzoZ2mwlnQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eJg3biypq6igb/BxpUVUNGKAkLzN0MbTh2ZIJHmQmxJ3jHQc4se+PTakvINfVmRJQ
-	 Ma7qRW57R91Dweri+O5YTMLbEXurTr/MJ9bdIWez4uP7gF6CfOm1DsJp+G7PmGVSJ8
-	 XqK85yVWoyDdnKkxkGL/Etd1Y+3NBL7I3xGoDnjQOrhmM4Lq47KPy9zP+Rjxs3Aub3
-	 YXWvIK61GJGdbW53jelyF7hB1HyncMW77UuYh8AxgRqNCde6lAnm0sV4WQUGV0Bw9r
-	 sqxqijdCqj2R+x22ukNKyFZbM7jmL+2emkqKaNdUXMUzk0louhQx3zlsL2Cqc+OXMx
-	 M9W2BSxK3ycOw==
-Message-ID: <sashiko-outbox-255700@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: reject fast commits for non-extent inodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingxing Guo" <lingxing.guo@linux.dev>, linux-ext4@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261208031501.1917290-1-lingxing.guo@linux.dev>
-References: <20261208031501.1917290-1-lingxing.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UBRc9ZyG
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so26365865e9.3
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:45:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796701532; x=1797306332; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LuOa0kdDrHIZ+fL6vHdnXY1XazCAXlfai9ysbQhrU7Y=;
+        b=UBRc9ZyGVM2pa3zJS6OJfw3nK6BQjhJ65yAsn+UYhLh0kUxYB7b64bPnhs3Wm/Ju8U
+         pRCdee16NxA47HMNCZWvIdNsWsWETIYl9EsgZ3VaGkJ6LvOEddb9BomsRLKLvQ0jKODz
+         f8Ii5YzzYmbJVS/eXCVkBcHPHQutR//8dHKF4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701532; x=1797306332;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LuOa0kdDrHIZ+fL6vHdnXY1XazCAXlfai9ysbQhrU7Y=;
+        b=Yy+13J4/ankN37p/HIkEleF/qn8GyMDkpODnu8GfpXEIHp8Cw0SFeUktWt6RBosSz7
+         47pNp/uk5Sz+D6SeQae83afpVUrBElMxjDmC+7vMqkbS49yiAuJhziD4ZASRZ7BHEW/D
+         sSb+uOALqgM8Ci4T2BOj6X0+CFqvcrA0D4MfWMt6aGi6xCLXmUNuMF8l68qGcMN50JZJ
+         W1EJpMH1gWWITzwUc5b8xyOWwy3Imr5Rqf1ADKyHfCK9msKz2XFdF0m0zvhY13FBzWIy
+         JFWFYgBIYr513JU193gjPyZiYAKdiygYSw8ITp4EkOanVx4Y2feM6GuFUkiFM8cO0dyq
+         5QAg==
+X-Forwarded-Encrypted: i=1; AL+hErFBXlLS9K8y/PDapL1BJYiEf8bUGnqIfjj+VThJltWMwdpWYzn1hEs1heQqPVZC0Fr3HwMDH6hl1a1Qbk/S3k9gQac=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sypzbKjEM8eX8dK6YUlnCFrJIH0P7Ke1u7/mxNkNeYmYVVfYy
+	mTKGSiOfZdw9xqoKn3ERKDtdrK3f0mEHg8xOVTX06AmwBhFBjnCS9oBlbYdFpx/ThJI=
+X-Gm-Gg: AZFdTZc6uYRKF3k1StAcuopHe1pmxCe7N4yRCz5NbpNY+1QtIpw9deEp3Go8gJOCR1C
+	1VlOGA8bZs4lSsUhFsLXxD9hq1M2QrPbyM2SVM4RrTlV8e67bDIMPx0uajfkwbQ2B+CpCBw1oeB
+	3745B47HeHA6sfgAjUxNN+HJPcJNZOxoWF424Go3boaQKbCzewNc37YMO9suvcQ93EhjNKIWq8N
+	cg5yesgt0xtIO+O1D+2qSW2T1SCONWSN/EkSOPD9GfI+yVK1rkYZKqWDfzjo+rfLKCgMR20CsRt
+	ztSteU08srQ2hhDejiS2H0UeThP+BoYlsutbtYWPfnbgN/0cq6t5Q9Gizq4nn+GY78OWfgrjuuH
+	tXmKX40nFUccQGY1IZ867ZD7IwY2Hzo0P7sUQ++F9MO0HDONfk1O8LELo0qS8cV/2R88U0C/nQD
+	F/Str1fo/Or21hrMYGUZh/8HcA7uY0QFt/YdKZGKrlXl8goxFu49/Yw/P6CVk4YcXg0wt/9VaQF
+	tfCRcatxl4AHt/TxPzTALc56utVcC8xfLfcBAAohv9zBtceHuTOb3xp70nHXNgJIogQs7850nGm
+	Te9NWVb7Fn4EHJDKRfFdYRNbKhvY3ICDt0EmtoFWvB9aVG5rDhOlGJYGikA9KpantWMcy/Gzt31
+	SwfXkvU2tzwmeTudk2lecc++bxCTj5NG9cMIfsL5W5Pcbwsa7PsTkHZwNPqR+kOpoR0UUv2YGFC
+	i3GMqjQh9eok9D0LI5X/DyNOgB3KuuQoFkfqkbxnKzXDTlidGwdY4lrEj8mggo
+X-Received: by 2002:a05:600c:a318:b0:4bc:696:ee68 with SMTP id 5b1f17b1804b1-4bc0696ef22mr24338425e9.7.1796701531662;
+        Mon, 07 Dec 2026 19:45:31 -0800 (PST)
+Received: from [172.18.0.2] ([37.120.207.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07e58439sm21140115e9.3.2026.12.07.19.45.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:45:31 -0800 (PST)
+Date: Mon, 07 Dec 2026 19:45:19 -0800
+Message-ID: <cover.1796692823.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v3 0/4] mseal sysmap: Choose system mapping sealing at boot
+To: Andrew Morton <akpm@linux-foundation.org>,
+    "Liam R. Howlett" <liam@infradead.org>,
+    Lorenzo Stoakes <ljs@kernel.org>
+Cc: Jeff Xu <jeffxu@google.com>,
+    David Hildenbrand <david@kernel.org>,
+    Vlastimil Babka <vbabka@kernel.org>,
+    Jann Horn <jannh@google.com>,
+    Pedro Falcato <pfalcato@suse.de>,
+    Mike Rapoport <rppt@kernel.org>,
+    Suren Baghdasaryan <surenb@google.com>,
+    Michal Hocko <mhocko@suse.com>,
+    Kees Cook <kees@kernel.org>,
+    Andrey Vagin <avagin@gmail.com>,
+    Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+    Shuah Khan <shuah@kernel.org>,
+    Oleg Nesterov <oleg@redhat.com>,
+    Masami Hiramatsu <mhiramat@kernel.org>,
+    Peter Zijlstra <peterz@infradead.org>,
+    Jiri Olsa <jolsa@kernel.org>,
+    Thomas Gleixner <tglx@kernel.org>,
+    Ingo Molnar <mingo@redhat.com>,
+    Borislav Petkov <bp@alien8.de>,
+    Dave Hansen <dave.hansen@linux.intel.com>,
+    "H. Peter Anvin" <hpa@zytor.com>,
+    Andy Lutomirski <luto@kernel.org>,
+    Catalin Marinas <catalin.marinas@arm.com>,
+    Will Deacon <will@kernel.org>,
+    Mark Rutland <mark.rutland@arm.com>,
+    Huacai Chen <chenhuacai@kernel.org>,
+    WANG Xuerui <kernel@xen0n.name>,
+    Paul Walmsley <pjw@kernel.org>,
+    Palmer Dabbelt <palmer@dabbelt.com>,
+    Albert Ou <aou@eecs.berkeley.edu>,
+    Alexandre Ghiti <alex@ghiti.fr>,
+    Heiko Carstens <hca@linux.ibm.com>,
+    Vasily Gorbik <gor@linux.ibm.com>,
+    Alexander Gordeev <agordeev@linux.ibm.com>,
+    Christian Borntraeger <borntraeger@linux.ibm.com>,
+    Sven Schnelle <svens@linux.ibm.com>,
+    Vincenzo Frascino <vincenzo.frascino@arm.com>,
+    Paul Moore <paul@paul-moore.com>,
+    James Morris <jmorris@namei.org>,
+    "Serge E. Hallyn" <serge@hallyn.com>,
+    Jonathan Corbet <corbet@lwn.net>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-mm@kvack.org,
+    linux-hardening@vger.kernel.org,
+    linux-kselftest@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    linux-security-module@vger.kernel.org,
+    linux-trace-kernel@vger.kernel.org,
+    x86@kernel.org,
+    linux-arm-kernel@lists.infradead.org,
+    loongarch@lists.linux.dev,
+    linux-riscv@lists.infradead.org,
+    linux-s390@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,188 +148,79 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 03:42:27 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] ext4: ext4_fc_eligible() before non-extent check skips
-  s_fc_ineligible_tid
-- [High] ext4: non-extent directories from ext4_mkdir() bypass fast
-  commit checks
-- [Medium] ext4: non-extent check breaks inline-data tracking and
-  shadows check
-- [Medium] ext4: ext4_fc_track_inode() disables fast commit on
-  special/symlink inodes
-- [Low] ext4: ext4_fc_stats tracepoint omits EXT4_FC_REASON_NON_EXTENT
---
+System mapping sealing is currently a build time choice. Hosts which
+want it and hosts which need to move or unmap these mappings therefore
+need separate kernels, which is not ideal. Let's allow the administrator
+to choose at boot time.
 
-commit 19d9b75fc8b758e8be4af4aae870b6492e38c3c4
-Author: Lingxing Guo <lingxing.guo@linux.dev>
+v3:
 
-ext4: reject fast commits for non-extent inodes
+- Trim the series to the boot parameter (and mandatory infrastructure for
+  that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
+  selftest changes to follow separately in order to make it easier to
+  review (Andrew)
+- Split the removal of VM_SEALED_SYSMAP into its own patch
 
-This commit adds a new EXT4_FC_REASON_NON_EXTENT ineligibility reason and
-marks transactions fast-commit ineligible in ext4_fc_track_inode() and
-ext4_fc_track_range() when an inode lacks EXT4_INODE_EXTENTS.
+v2:
 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index 9beb423b208f8..eaddb59b3e195 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -588,6 +588,12 @@ void ext4_fc_track_inode(handle_t *handle, struct in=
-ode *inode)
->  	if (!ext4_fc_eligible(inode->i_sb))
->  		return;
-> =20
-> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
-> +		return;
-> +	}
-> +
->  	/*
->  	 * Fast commit snapshots inode state at commit time, so there's no need
->  	 * to wait for EXT4_STATE_FC_COMMITTING here. If the inode is already
+- Skip destructive vDSO tests on unsealed 32-bit x86 mappings
+- Move the sysmap tests into selftests/mm (Lorenzo)
+- Use shared vm_util helpers in the sysmap tests (Lorenzo)
+- Use PROCMAP_QUERY for the vDSO lookup (Lorenzo)
+- Keep test changes in separate patches (Lorenzo)
+- Put the enforcement tests before the kernel changes (Lorenzo)
+- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig (Lorenzo)
+- Remove VM_SEALED_SYSMAP (Lorenzo)
+- Seal mappings in __install_special_mapping() (Lorenzo)
+- Leave a sealed uprobe trampoline mapped if optimisation fails
+- Replace the boolean parameter with no_mseal_sys_mappings (Lorenzo)
+- Drop MSEAL_SYSTEM_MAPPINGS_DEFAULT_ON (Lorenzo)
+- Drop the CHECKPOINT_RESTORE dependency (Lorenzo)
+- Document the software which sealing breaks (Lorenzo)
+- Keep Kconfig default-n regardless of CHECKPOINT_RESTORE (Andrei)
+- Retain sealing by default when built in, with no_mseal_sys_mappings as
+  the boot-time opt-out (Lorenzo)
+- Explain the security rationale (Lorenzo)
+- Describe the Meta/Reverie use case (Lorenzo)
+- Skip general checks on unsealed kernels (Lorenzo)
+- Add expect_sealed for strict CI checks (Jeff)
+- Use the existing -T filter to exclude strict checks when needed (Jeff)
+- Test that no_mseal_sys_mappings leaves mappings unsealed (Jeff)
+- Add the vDSO mprotect() enforcement test (Jeff)
 
-[Severity: High]
-Can returning early on !ext4_fc_eligible() here (and in
-ext4_fc_track_range() below) skip advancing sbi->s_fc_ineligible_tid and
-silently drop non-extent inode updates on fsync()?
+v2: https://lore.kernel.org/r/cover.1793718940.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1793094611.git.chris@chrisdown.name
 
-When an earlier ineligible transaction T1 is committing,
-EXT4_MF_FC_INELIGIBLE stays set until jbd2_journal_commit_transaction()
-invokes ext4_fc_cleanup() for T1.  Meanwhile, handles in running
-transaction T2 return early on !ext4_fc_eligible() without calling
-ext4_fc_mark_ineligible(), leaving s_fc_ineligible_tid at T1:
+Chris Down (4):
+  uprobes/x86: Leave sealed trampolines in place on optimisation failure
+  mm/mseal: seal system mappings in __install_special_mapping()
+  mm/mseal: remove VM_SEALED_SYSMAP
+  mm/mseal: add no_mseal_sys_mappings boot parameter
 
-CPU0 (committing T1)              CPU1 (running T2)
-jbd2_journal_commit_transaction()
-  (EXT4_MF_FC_INELIGIBLE set,
-   s_fc_ineligible_tid =3D T1)
-                                  ext4_fc_track_inode(T2, inode)
-                                    !ext4_fc_eligible() -> return
-                                    (s_fc_ineligible_tid stays T1)
-  ext4_fc_cleanup(journal, 1, T1)
-    tid_geq(T1, T1) -> clear
-      EXT4_MF_FC_INELIGIBLE
-                                  fsync(inode)
-                                    ext4_fc_commit(journal, T2)
-                                      <-- fast commit omits inode
+ Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
+ Documentation/userspace-api/mseal.rst           | 12 +++++++-----
+ arch/arm64/kernel/vdso.c                        |  9 +++------
+ arch/loongarch/kernel/vdso.c                    |  3 +--
+ arch/riscv/kernel/vdso.c                        |  2 +-
+ arch/s390/kernel/vdso.c                         |  2 +-
+ arch/x86/entry/vdso/vma.c                       |  5 ++---
+ arch/x86/kernel/uprobes.c                       |  2 +-
+ include/linux/mm.h                              |  6 ------
+ init/Kconfig                                    |  5 ++---
+ kernel/events/uprobes.c                         |  2 +-
+ lib/vdso/datastore.c                            |  2 +-
+ mm/mseal.c                                      | 12 ++++++++++++
+ mm/vma.c                                        |  2 ++
+ mm/vma.h                                        |  8 ++++++++
+ security/Kconfig                                | 15 ++++++++++-----
+ 16 files changed, 59 insertions(+), 35 deletions(-)
 
-Because EXT4_MF_FC_INELIGIBLE was cleared when T1 finished,
-ext4_fc_commit() executes a fast commit without the untracked non-extent
-inode instead of falling back to a full commit, losing committed data on a
-crash.  The same window also allows ext4_fc_track_create() to queue a newly
-created non-extent inode for fast commit if T1 completes right after
-ext4_fc_track_inode() returns early.
 
-Moving the !EXT4_INODE_EXTENTS check ahead of ext4_fc_eligible() in both
-functions matches ext4_should_journal_data() right above, which runs before
-ext4_fc_eligible() for this reason as noted in commit 0f5f14f334c8 ("ext4:
-add ext4_fc_eligible()").
+base-commit: c3d678a97d8033920cf1ce048dc5aea22c9c81ea
+-- 
+2.56.1
 
-[Severity: High]
-Can newly created non-extent directories from ext4_mkdir() still bypass
-these checks and corrupt fast commit replay?
-
-Both ext4_fc_track_inode() and ext4_fc_track_range() return early on
-S_ISDIR(inode->i_mode) before reaching the new check, and
-ext4_fc_track_create() does not check EXT4_INODE_EXTENTS.  On a filesystem
-without extents, ext4_mkdir() still queues EXT4_FC_TAG_CREAT for the
-non-extent directory, so a subsequent fast commit writes EXT4_FC_TAG_INODE
-and EXT4_FC_TAG_CREAT for it.
-
-During crash recovery, ext4_fc_replay_create() calls ext4_init_new_dir(),
-storing a raw physical block number in i_data[0], and
-ext4_fc_set_bitmaps_and_counters() then unconditionally calls
-ext4_find_extent().  Because ext4_find_extent() does not verify
-EXT4_INODE_EXTENTS or eh_magic, ext4_cache_extents() reads i_data[0..1] as
-an extent header, causing out-of-bounds slab reads past i_data or
--EFSCORRUPTED mount failure.
-
-Checking EXT4_INODE_EXTENTS in ext4_fc_track_create() (or before the
-S_ISDIR early returns) would cover non-extent directories as well.
-
-[Severity: Medium]
-Does marking every inode without EXT4_INODE_EXTENTS ineligible in
-ext4_fc_track_inode() disable fast commits for unrelated files on standard
-extent-enabled filesystems?
-
-__ext4_new_inode() never sets EXT4_INODE_EXTENTS on FIFOs, Unix sockets, or
-device nodes, and ext4_symlink() clears it for fast symlinks (<=3D 60 bytes=
-).
-Routine operations such as writing to a named pipe (fifo_pipe_write() ->
-file_update_time() -> ext4_dirty_inode() -> ext4_fc_track_inode()) now set
-the superblock-wide EXT4_MF_FC_INELIGIBLE flag, forcing concurrent fsync()
-calls on unrelated extent-based regular files in that transaction to fall
-back to full JBD2 commits.
-
-Note that simply restricting the check to S_ISREG is not safe on its own:
-replay currently drops i_block for device nodes and fast symlinks in
-ext4_fc_replay_inode() and fails with -EIO on FIFOs and sockets in
-ext4_fc_set_bitmaps_and_counters().  Preserving fast_commit performance on
-extent-enabled filesystems would require teaching replay to handle
-blockless special and fast-symlink inodes, as it already does for
-EXT4_INODE_INLINE_DATA.
-
-> @@ -648,6 +654,12 @@ void ext4_fc_track_range(handle_t *handle, struct in=
-ode *inode, ext4_lblk_t star
->  	if (!ext4_fc_eligible(inode->i_sb))
->  		return;
-> =20
-> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
-> +		return;
-> +	}
-> +
->  	if (ext4_has_inline_data(inode)) {
->  		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR,
->  					handle);
-
-[Severity: Medium]
-Doesn't checking !EXT4_INODE_EXTENTS before ext4_has_inline_data(inode)
-make the inline-data branch dead code and regress inline-data fast commits?
-
-EXT4_INODE_INLINE_DATA and EXT4_INODE_EXTENTS are mutually exclusive
-(ext4_create_inline_data() clears EXT4_INODE_EXTENTS, and __ext4_iget()
-rejects inodes with both flags).  Every valid inline-data inode now returns
-early here with EXT4_FC_REASON_NON_EXTENT instead of reaching the
-EXT4_FC_REASON_XATTR branch.
-
-In ext4_fc_track_inode() above, rejecting all inodes lacking
-EXT4_INODE_EXTENTS also disables existing fast commit support for
-inline-data regular files, even though fast commit snapshot and replay
-already handle EXT4_INODE_INLINE_DATA.  Exempting EXT4_INODE_INLINE_DATA
-(and checking ext4_has_inline_data() before !EXT4_INODE_EXTENTS here)
-avoids both regressions.
-
-[ ... ]
-
-> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-> index 92048da9dae43..3f52f73b60bf5 100644
-> --- a/include/trace/events/ext4.h
-> +++ b/include/trace/events/ext4.h
-
-[ ... ]
-
-> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
->  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
->  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
->  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
-> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
-> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
-> +		{ EXT4_FC_REASON_NON_EXTENT,	"NON_EXTENT"})
-
-[Severity: Low]
-Should TRACE_EVENT(ext4_fc_stats) also be updated to print
-EXT4_FC_REASON_NON_EXTENT?
-
-show_fc_reason() is only consumed via FC_REASON_NAME_STAT() in
-ext4_fc_stats, whose TP_printk still hardcodes only the first ten reasons
-through EXT4_FC_REASON_ENCRYPTED_FILENAME.  As a result, the new counter is
-copied into the trace buffer but never printed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208031501.1917=
-290-1-lingxing.guo@linux.dev?part=3D1
