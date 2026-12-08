@@ -1,68 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765009;
-	b=mcvzB+SCXKMA8TmBuHiZ7sNgOhCEdURvaoxRRIG3QOkD5iNN2LeXZIlFPydpsynKNu0V
-	 DsRSrXymHfPEkx6A0CKJyaKvk8xt5wKgR1X84s9k+SKEaCRtqICuzmjj5BvEDOFLI230T
-	 6u/hgAZQaIc3PM1IIisQ5S7PnlISDpdP4AH1i3QqQ5Yu8vKsdu2cnzOGFaDNBxjK5/h3D
-	 dLEacl4iNEDsvIXiapy2kjfyHYueknUUtCUXxLsWQjFKEHI9CtbUIr11F0vIjoUOKXn1T
-	 k0LeM5ObRG9pFgZ6i0+d3TZlhBIUFp/eS423KEa5jldosZ0RKilongCAYiYMM6WYH2A==
+	t=1796765181;
+	b=209UjTZf9MKiIWRsyOHFVCP1w94rItwzPZNUh+Mj8hJA9LmRdCaxfamPrlLSrZFxgoot
+	 QTd7JAe+BNI/JH7uE6m8iVFruezuwNVjprXXBf1y1lb+IHZJbsvf7li+ZwJif8f4Zufa/
+	 CL0l1gnwOdjl7+GpfKtdNMU+372kInG2VDUI2uCVusFmN7zfum0KXtuLnIsHVxOAdwOWK
+	 0ujoH+yuIAzk8VYIrOCoAfSmfvRq0CtnJTgDUC1lH0XdRaqKmwJagRdOOUo8D1fix+wsO
+	 8GkA9Pnda7s9T2lFWBr1NKmfG2LQIERPCp68q3fJzYvlvU6amXSjzbp2X3mrRUoQcnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765009;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ogA/LUO7wiFCpLgkuOjYRx8uGD3DpjsMd5AMd4b7wk0=;
-	b=0XeGUY8yAfCtOS444enHm7G5IKRdyhOdugXVyJQsA818A3gxQCK9gyT6mJhE/P2h2owq
-	 avN93NfPYVwtvftqJhWztzz6QvatLmb3uZuXpJM31DhmabDbk2NoHwl2MT34j4FCG+3sn
-	 hS5LnWKA5vGsPDzcE6Ufgzh25lMWvIHIt7O1prGaboP0EF7CyhTKFiw7i8sWB3Rtwquwz
-	 sy0gst/XOEFRIQWd6khhMvfcHcUBZpMY/3ldOuGqhaxBc4qKrFvev3iQhAv75Wa1HLk9X
-	 BgTtaZJGyn9JjpVMqHAxAHp6N6H8J6+3EQ9vvHQj+0iy6DyzSDHeZiG9qpkdh16cGYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765181;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=m15cszUJWZtt9+kUugDHz/ea42JVP+yCvf4FavxP1fA=;
+	b=I0pskdOnyzK6427pTZTUMSodr+Ochs3qkg5vO0d3+Z5+PZTMVubo0CJS+O1Irub0YWe7
+	 fZRX+HtAinwHsncvYrOwjmSx58EuXfrtDEpt02l7hhVd9BKE1PEQpjX5RfVy9ewoutcoW
+	 9L4WVu1IhEMiMnKRSYGytpDVUazb6bsGzNXkZT6zcq+svZx2ogcRAn9Hg9vKHAKb7VYkE
+	 7Ftt/e5yxG4d8fxd6dFeNDJeNG+Vo4tXFRG5YqnoR0nD7jnAxJ4+c8cFBYTxNtJqpjVma
+	 CAhsNGyUmB0RiJXmROTYFV5YYXWiYbCk412aTJfBboQJmZE5gj+2rIY/zITxa/DFY2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7MCf6Np;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NMneic/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68100606A33B;
-	Tue,  8 Dec 2026 21:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794AF606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7MCf6Np
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69B41F00A12;
-	Tue,  8 Dec 2026 21:23:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMneic/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895DE1F0092B;
+	Tue,  8 Dec 2026 21:26:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765009;
-	bh=ogA/LUO7wiFCpLgkuOjYRx8uGD3DpjsMd5AMd4b7wk0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k7MCf6Np6LNzI1pRSlb8uen1f5sNzFdpMu07bSZl9Zfz3irlgeVaQlNx3K/OoW+NG
-	 7qhcjr3uLqeSC4iK8kjgsq7tFgQn3YcYbwCkJ4hDK9UCck38S/QSr//5z+gHaXJK5g
-	 EylwhXF24lVX7dNcL/9/ryLxbFEH05WvAuM0DmAh2u3QzNFWuuuJb4BRI8oEFvBPzP
-	 JcNx7aV8hrfokJqzkSRmpcxh89DXRw2xB/Q87mmDNRwC05rIILHFPXcipkULeR0rWX
-	 Q3AfJT9ew4q1Q0SYPujuwbjDHm6sQnJZF0FfwpXxPeoEbDP5qosQ9p1MwsQSVJIJc9
-	 i3NP7YfmGI1Pw==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	ojeda@kernel.org,
-	david.laight.linux@gmail.com,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v4 31/31] compiler_types: Move notrace from inline to __always_inline
-Date: Tue,  8 Dec 2026 13:20:23 -0800
-Message-ID: <20261208212023.2149318-32-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
-References: <20261208212023.2149318-1-song@kernel.org>
+	s=k20260515; t=1796765180;
+	bh=m15cszUJWZtt9+kUugDHz/ea42JVP+yCvf4FavxP1fA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NMneic/rd9Z0m+5f0zpzzuKCuisxKaws/youSopWCuBIiCNgxqkmLFG+FQvIwBGcf
+	 ksaNUA9zul1o2Y+Ek9LscHjxwDuCaHUUJ0oBq4dvBTAnRiCIE3w95JVW5zXrCpLJNc
+	 p0mcmxXvfsY+Nz5Sae1sPf4zujvULefecuOgcS4YnpAppC6GFzTHcvdbD0DQgIncp2
+	 4270MWuhsU7dX1W2TqLOG0JaE6kSn3r+o3JkfJsQGvdLtxcF4+WCxIA33VoEBVeTO+
+	 fM01GncuSA3535ALq1rnRV0fPFoH+yVT5bMvXJrPjfIolZAUNLzEfMsi9ZfZ5rPFzw
+	 jRznrc/WEzavQ==
+Message-ID: <sashiko-outbox-257507@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 6/8] media: Add stream on/off traces and run them in
+ the ioctl
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Detlev Casanova" <detlev.casanova@collabora.com>
+Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208-v4l2-add-ftrace-v5-6-4ae586a6635a@collabora.com>
+References: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
+ <20261208-v4l2-add-ftrace-v5-6-4ae586a6635a@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -72,165 +61,82 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 21:26:20 +0000
 
-Commit 45959ee7aa64 ("ftrace: Do not function trace inlined functions")
-added notrace to the inline macro. At the time, inline was only a hint
-with CONFIG_OPTIMIZE_INLINING, and whether a given inline function got
-an mcount call depended on the gcc version. Some functions that must
-not be traced, such as the paravirt native_*() helpers, were marked
-inline and relied on being inlined, so a different gcc could silently
-break the function tracer. Making all inline functions notrace removed
-that dependency on the compiler.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] media: ioctl-only stream tracing misses close() stop and logs
+  no-op ioctls
+--
 
-That trade-off no longer makes sense. CONFIG_OPTIMIZE_INLINING was made
-always on by commit ac7c3e4ff401 ("compiler: enable
-CONFIG_OPTIMIZE_INLINING forcibly") and removed by commit 889b3c1245de
-("compiler: remove CONFIG_OPTIMIZE_INLINING entirely"). The compiler
-also inlines static functions that are not marked inline, and creates
-.constprop, .isra and .part clones, so the set of traceable functions
-already depends on the compiler. notrace on inline does not make it
-consistent. It only hides the inline functions that the compiler chose
-not to inline. Hidden functions cannot be traced with ftrace or used
-as BPF fentry/fexit targets. They also cannot be livepatched, because
-livepatch redirects functions through ftrace, so a fix to one of them
-has to be shipped by livepatching its callers instead.
+commit 305304ec7e87e4f4217a28f5e92659a59c827620
+Author: Detlev Casanova <detlev.casanova@collabora.com>
 
-A function that must not be traced should say so. The previous patches
-make the inline helpers that relied on inline implying notrace
-__always_inline, which implies notrace: the x86 paravirt native helpers
-and the helpers used by resume and kexec, the helpers used by
-bpf_spin_lock, the BPF trampoline and bpf_mem_alloc, including the
-per-CPU, atomic and local_t helpers they use, and the helpers used by
-ftrace recursion protection, the function graph entry code, the powerpc
-NMI entry code, livepatch, fast SRCU, the trace clocks, the irqflags
-helpers, core_kernel_text() and the nofault accessors, and the helpers
-that noinstr code calls on arm64, powerpc and riscv, including the
-generic exception_enter(), exception_exit() and thread flag helpers and
-the arm64 stack unwinder helpers. Only __do_trace_##name(), the slow
-path of a tracepoint, is marked notrace instead, because always
-inlining it would copy the SRCU read-side section and the probe call
-into every tracepoint call site.
+media: Add stream on/off traces and run them in the ioctl
 
-Keep notrace on __always_inline. Such functions are meant to be inlined
-into their callers. An out-of-line copy exists only when the address of
-the function is taken or when it has external linkage, and those copies
-are mostly low-level helpers used by entry, context switch and tracing
-code. For example, pv_ops points to the x86 native helpers. The previous
-patches rely on this.
+This commit adds the v4l2_streamon and v4l2_streamoff tracepoints and
+invokes them from v4l_streamon() and v4l_streamoff() when the underlying
+ioctl succeeds.
 
-notrace depends on the configuration, and <linux/compiler_attributes.h>
-must not depend on it, so move the __always_inline definition to
-<linux/compiler_types.h>, after notrace. The powerpc boot wrapper
-includes only <linux/compiler_attributes.h>, so define __always_inline
-for the decompressor there again, as it did before commit 77433830ed16
-("powerpc: boot: include compiler_attributes.h").
+> diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-co=
+re/v4l2-ioctl.c
+> index 17ba1ae707355..371f252ee9eae 100644
+> --- a/drivers/media/v4l2-core/v4l2-ioctl.c
+> +++ b/drivers/media/v4l2-core/v4l2-ioctl.c
+> @@ -1964,13 +1964,31 @@ static int v4l_try_fmt(const struct v4l2_ioctl_op=
+s *ops, struct file *file,
+>  static int v4l_streamon(const struct v4l2_ioctl_ops *ops, struct file *f=
+ile,
+>  			void *arg)
+>  {
+> -	return ops->vidioc_streamon(file, NULL, *(unsigned int *)arg);
+> +	struct v4l2_fh *fh =3D file_to_v4l2_fh(file);
+> +	unsigned int type =3D *(unsigned int *)arg;
+> +	int err;
+> +
+> +	err =3D ops->vidioc_streamon(file, NULL, type);
+> +
+> +	if (!err)
+> +		trace_v4l2_streamon(fh->client_id, type);
+> +
+> +	return err;
+>  }
+> =20
+>  static int v4l_streamoff(const struct v4l2_ioctl_ops *ops, struct file *=
+file,
+>  			 void *arg)
+>  {
+> -	return ops->vidioc_streamoff(file, NULL, *(unsigned int *)arg);
+> +	struct v4l2_fh *fh =3D file_to_v4l2_fh(file);
+> +	unsigned int type =3D *(unsigned int *)arg;
+> +	int err;
+> +
+> +	err =3D ops->vidioc_streamoff(file, NULL, type);
+> +
+> +	if (!err)
+> +		trace_v4l2_streamoff(fh->client_id, type);
+> +
+> +	return err;
+>  }
 
-Update Documentation/trace/ftrace.rst, which says that inline functions
-are not traced.
+[Severity: Medium]
+Does tracing only in v4l_streamon() and v4l_streamoff() miss streams stopped
+on file close?
 
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Christophe Leroy <chleroy@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- Documentation/trace/ftrace.rst      |  6 +++---
- arch/powerpc/boot/decompress.c      |  1 +
- include/linux/compiler_attributes.h | 11 -----------
- include/linux/compiler_types.h      | 18 ++++++++++++++++--
- 4 files changed, 20 insertions(+), 16 deletions(-)
+When userspace closes the fd or exits without calling streamoff,
+v4l2_release() stops active queues via vb2_core_queue_release() ->
+__vb2_queue_cancel() without calling v4l_streamoff().  No v4l2_streamoff
+event is emitted, leaving tracers tracking active streams out of sync.
 
-diff --git a/Documentation/trace/ftrace.rst b/Documentation/trace/ftrace.rst
-index 9423722848c6..ac5aa69f28b5 100644
---- a/Documentation/trace/ftrace.rst
-+++ b/Documentation/trace/ftrace.rst
-@@ -2998,9 +2998,9 @@ calls "__fentry__" instead of "mcount". Which is called before
- the creation of the stack frame.
- 
- Note, not all sections are traced. They may be prevented by either
--a notrace, or blocked another way and all inline functions are not
--traced. Check the "available_filter_functions" file to see what functions
--can be traced.
-+a notrace, or blocked another way, and functions that are inlined into
-+their callers or marked __always_inline are not traced. Check the
-+"available_filter_functions" file to see what functions can be traced.
- 
- A section called "__mcount_loc" is created that holds
- references to all the mcount/fentry call sites in the .text section.
-diff --git a/arch/powerpc/boot/decompress.c b/arch/powerpc/boot/decompress.c
-index 6835cb53f034..c59b97694804 100644
---- a/arch/powerpc/boot/decompress.c
-+++ b/arch/powerpc/boot/decompress.c
-@@ -21,6 +21,7 @@
- 
- #define STATIC static
- #define INIT
-+#define __always_inline inline __attribute__((__always_inline__))
- 
- /*
-  * The build process will copy the required zlib source files and headers
-diff --git a/include/linux/compiler_attributes.h b/include/linux/compiler_attributes.h
-index 476c4c560d17..369e0d830c53 100644
---- a/include/linux/compiler_attributes.h
-+++ b/include/linux/compiler_attributes.h
-@@ -43,17 +43,6 @@
-  */
- #define __alloc_size__(x, ...)		__attribute__((__alloc_size__(x, ## __VA_ARGS__)))
- 
--/*
-- * Note: users of __always_inline currently do not write "inline" themselves,
-- * which seems to be required by gcc to apply the attribute according
-- * to its docs (and also "warning: always_inline function might not be
-- * inlinable [-Wattributes]" is emitted).
-- *
-- *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
-- * clang: mentioned
-- */
--#define __always_inline                 inline __attribute__((__always_inline__))
--
- /*
-  * The second argument is optional (default 0), so we use a variadic macro
-  * to make the shorthand.
-diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-index c5921f139007..2566f8f9a168 100644
---- a/include/linux/compiler_types.h
-+++ b/include/linux/compiler_types.h
-@@ -217,6 +217,21 @@ struct ftrace_likely_data {
- #define notrace			__attribute__((__no_instrument_function__))
- #endif
- 
-+/*
-+ * Note: users of __always_inline currently do not write "inline" themselves,
-+ * which seems to be required by gcc to apply the attribute according
-+ * to its docs (and also "warning: always_inline function might not be
-+ * inlinable [-Wattributes]" is emitted).
-+ *
-+ * The compiler still emits an out-of-line copy of an __always_inline function
-+ * when its address is taken or when it has external linkage. These functions
-+ * are often used by code that must not be traced, so mark them notrace.
-+ *
-+ *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
-+ * clang: mentioned
-+ */
-+#define __always_inline		inline __attribute__((__always_inline__)) notrace
-+
- /*
-  * it doesn't make sense on ARM (currently the only user of __naked)
-  * to trace naked functions because then mcount is called without
-@@ -230,9 +245,8 @@ struct ftrace_likely_data {
-  * externally visible function. This makes extern inline behave as per gnu89
-  * semantics rather than c99. This prevents multiple symbol definition errors
-  * of extern inline functions at link time.
-- * A lot of inline functions can cause havoc with function tracing.
-  */
--#define inline inline __gnu_inline __inline_maybe_unused notrace
-+#define inline inline __gnu_inline __inline_maybe_unused
- 
- /*
-  * gcc provides both __inline__ and __inline as alternate spellings of
--- 
-2.53.1-Meta
+Repeated or idle ioctls also emit duplicate v4l2_streamon or unpaired
+v4l2_streamoff events because vb2_core_streamon() and vb2_core_streamoff()
+return 0 when the queue is already in that state.  In addition,
+read()/write() streaming calls them directly via __vb2_init_fileio() and
+__vb2_cleanup_fileio(), bypassing these ioctl wrappers.
 
+Emitting the events on actual streaming state transitions would keep tracers
+in sync.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v4l2-add-f=
+trace-v5-0-4ae586a6635a@collabora.com?part=3D6
