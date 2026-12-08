@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744936;
-	b=Uu4AyNKD3J1mpP1QoC7dMBa3ittDQuIzlQOPjdIQ3bWIaMcrWCZJOFZ+oPyemqONwtZs
-	 JvjpMkcgtm8Yt4HcRHT+occPH7wPlTGfu1s6y/KUVODs2SMYsyhcfDjTEcsUqMnZ6QZGz
-	 N6Z9nvBKTJzhMKhrlMHMs+vXBG2fXxhVnOoMV3MPCEMdN1aR3/f/5R/2RS2mwepkob4vh
-	 t1qiovJi08Coqy652h9YM6j9WaxThYu9Efuekm4w0Og6cqnX2WjfKlkpNvTbQPjX1dEwp
-	 cwiQ+whAkwTh6bk00WMu3ZcFqDAhYhuHlRj91bv5w7ztgEYh6cnkmR+maGh4qCCXSZQ==
+	t=1796745348;
+	b=v1tXV3Dbh5UpB5XAqlKILChe5FU8/h7tEuiJljxdu8sv8yy/fiVmQCu4weOlkXpWVY8E
+	 mDAjpMBQ6HVeqM0RhAIpnNpf9sec9cbr5pNryvQPP33XEj9WiAM/2x6isv9vYbIYLlQ3a
+	 IcCI3Pt8uWr2LroMh3jsJJdk/6TJ50k6TX6NVOQu2B0XCzOHrtPMkiDU1AZOlhmfg3Wcj
+	 zBYkkCDHA1n5nrOEhvrQauRrLwmqLUffyX4tIIItY7XdQu1KTv4K/N5IOw+2FB7nxeSyN
+	 Ut1Rm2Tu/k7sTJRYNf9p6vnZnrxsQj5MugxBsTygSnsDl4Eu6+LqG0hKeRqWhYHm1iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744936;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+sqhGmj5MNN9Tcjz84QIE6whQSuZzlC5aLdRVDI+g7Q=;
-	b=haREs6dXoHSAjnWaUNFAC8BquHOAl53GmvmBwYoNau4CbBjlFi3rlKC6+JJKhC5PdM4L
-	 IkuFCKeXjoVsF9utVKoTvke82Cde1pnlTogGLS9P3yfYEs/9DQ08ymM23flVg6jY6VyOB
-	 crjycIvtrPldE6Bj8eyu1UliAYJZ4em9Mx/rMYINnyP9ziUGgduTl6S4bxBg++J0bH7nu
-	 i9EkmkN7Lx8dz2q6BAKBXpgJjQytAW1XHbqSmF3ffTOkSTSsKNxc2UAOmucNGJogNXYqO
-	 ThDnQUpwBgbucoCMVZayb91+PAHLg0wu8CYQ37KKxiOSNH0DO4ePGtxKcmGjEUFa3xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745348;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
+	bh=d01U1hx5JGaQfREQKAUu0tIVOdqVD4FXXwIEg7KpPEY=;
+	b=ddgUu72gbygp2pqJXzjLlcrWfDtIa6/HiAHUnWREr7a03b5pKxbreRC21RSEZiZKNVB9
+	 9sXFdDUp0efmDe9v/lKjDOqDuGNvUhs+QwrlULECdhttOf6XAI0NlWwVeamKj0iJO0kgo
+	 DPRKWBpUujrMUvnPedkCIhx7xBmji8XpBx5B92oT/d8WMmMJq9bEEuBRLOwFRcdMRohYW
+	 AsF6eh37+11AF2DFuD7gmBeeUCJkXaY9kcqUFYKxrg/0Hf1nRNjR8sWNczbjLTD/sWuE1
+	 PDVQZs25V4WoPJ0nPVDKHO/wR+94ZXWs+T+0gHT+tv1Sw/4sWOR9Tri3eGl3QJ2qObw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lswAbPHD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QKiOp5iW;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE01A606A31D;
-	Tue,  8 Dec 2026 15:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAD5606A685
+	for <linux-trace-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:55:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CAD5606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lswAbPHD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB8D71F0092B;
-	Tue,  8 Dec 2026 15:48:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744936;
-	bh=+sqhGmj5MNN9Tcjz84QIE6whQSuZzlC5aLdRVDI+g7Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lswAbPHDv7oI16ukw2oivnQwx+p9Kz+I4+AlnhH1g7/OjqIVkKqTZk8ZiVj64dHcV
-	 yp4SBgE5WsCiYXk+Gspxu/cdB5aKjvAqCJuDHJkd4F6CPaJLczsOEc/tPz33u0jjfB
-	 0rzsG87PY2NLyn9KlGTiJatdF4srx7X/ZLvPmq8pSpaxjzPnsUDiro2rFcn0x3lqV7
-	 y/Yu1CLNItFv08h5tf350bqPNWx6nEnGTpsuYzr56/EFK258TWq2ZNwb6jf+lFxbtT
-	 qmAc4odK67mixHkfLslJsxPSabGoQTTp04ra6oc3bjkCLdGJzj8JOGVx0bJSsm3ZIf
-	 LScLe1JQTpmdA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Jiri Olsa <jolsa@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, x86@kernel.org, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
-Subject: Re: [PATCH RFC bpf-next 02/31] kprobes: Make the kprobe hash table size configurable
-Date: Wed, 09 Dec 2026 00:48:52 +0900
-Message-ID: <undine-1796744932297589968-5d6707a40a1e2405@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261202123035.10335-3-jolsa@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org> <20261202123035.10335-3-jolsa@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QKiOp5iW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796745348;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=d01U1hx5JGaQfREQKAUu0tIVOdqVD4FXXwIEg7KpPEY=;
+	b=QKiOp5iWWZ9ExweQ/1nIXFdV6K7RPOGkogXCK+DTaJeJsXvsitd/wn2Z+Un1DWyRHjSJFT
+	GTY/rLSgxtOKwQDHjny0c/ux+hOehUmItDz2yqEZHcNIk6z42I8aWmvrOnLqr/w/ZwqxN2
+	9J3MWJZ69DbEsbKgipDA+S1ElqGdMpI=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-248-56YM6GApMp6hTeSPY59uDQ-1; Tue,
+ 8 Dec 2026 15:55:40 +0000
+X-MC-Unique: 56YM6GApMp6hTeSPY59uDQ-1
+X-Mimecast-MFC-AGG-ID: 56YM6GApMp6hTeSPY59uDQ_1796745338
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5D5E1192FDD0;
+	Tue,  8 Dec 2026 15:55:38 +0000 (UTC)
+Received: from gmonaco-thinkpadt14gen3.local (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E0EEB195608B;
+	Tue,  8 Dec 2026 15:55:35 +0000 (UTC)
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-trace-kernel@vger.kernel.org
+Cc: Gabriele Monaco <gmonaco@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Nam Cao <namcao@linutronix.de>
+Subject: [PATCH v2 0/2] rv: Adapt handle racing preemptions in nrp
+Date: Tue,  8 Dec 2026 16:55:05 +0100
+Message-ID: <20261208155507.242272-1-gmonaco@redhat.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,98 +80,54 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: cVpDdE93EUGrHsCy_rErniGI9e0flQQXgxf9t0XAgjo_1796745338
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-On Wed,  2 Dec 2026 13:30:06 +0100, Jiri Olsa <jolsa@kernel.org> wrote:
-> The kprobe hash table has 64 buckets, so with 20000 probes registered
-> each get_kprobe() call walks a chain of more than 300 entries on
-> average.
->
-> On x86 the registration path calls get_kprobe() for each byte or
-> decoded instruction it has to check around the new probe, and most of
-> these lookups miss and walk the whole chain. It is also called on
-> every probe hit.
->
-> This matters for attaching to inlined functions, where a few functions
-> specified by name can end up with thousands of kprobes.
->
-> Add CONFIG_KPROBE_HASH_BITS with range 6-16. The default stays at 6
-> and is raised to 10 (1024 buckets, 8KB on 64-bit) with
-> CONFIG_DEBUG_INFO_BTF_INLINE.
->
-> Time to register the probes with the kprobe_many_example sample
-> module [1] in a KVM guest, mean of 5 runs:
->
->   bits   buckets   table memory   20000 probes   50000 probes
->      6        64          512 B         4.71 s        29.99 s
->      8       256           2 KB         2.05 s         9.90 s
->     10      1024           8 KB         1.39 s         4.63 s
->     12      4096          32 KB         1.30 s         3.64 s
->     14     16384         128 KB         1.28 s         3.41 s
->     16     65536         512 KB         1.28 s         3.38 s
->
-> With 10 bits the registration is 3.4 times faster for 20000 probes
-> and 6.5 times faster for 50000 probes. Bigger tables help only
-> with very high numbers of probes.
->
-> [1] https://lore.kernel.org/bpf/20261109195827.1091410-1-jolsa@kernel.org/
-> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+As Prateek pointed out and Andrea validated, the schedule_entry event
+may be seen before the set_need_resched event that caused the
+preemption. This rare race can occur because the schedule_entry is
+emitted before taking the rq lock and is now emitted after the flag is
+visible. [1]
+The nrp model expects a strict order and catches this as a violation.
 
-This patch looks good to me from kprobes viewpoint.
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Add a branch to handle this inverted order. Essentially allowing a
+preemption provided the set_need_resched is visible before being done
+scheduling (switch out or sched_exit if there was no switch).
 
-Thanks,
+The nrp model is now transformed to a HA to validate the TIF is set
+during preemption. This triggers a useless timer cleanup callback.
 
-> ---
->  arch/Kconfig     | 17 +++++++++++++++++
->  kernel/kprobes.c |  2 +-
->  2 files changed, 18 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/Kconfig b/arch/Kconfig
-> index 1163736de1f9..350144df6863 100644
-> --- a/arch/Kconfig
-> +++ b/arch/Kconfig
-> @@ -141,6 +141,23 @@ config KPROBES
->  	  for kernel debugging, non-intrusive instrumentation and testing.
->  	  If in doubt, say "N".
->  
-> +config KPROBE_HASH_BITS
-> +	int "Kprobe hash table size in bits" if EXPERT
-> +	depends on KPROBES
-> +	range 6 16
-> +	default 10 if DEBUG_INFO_BTF_INLINE
-> +	default 6
-> +	help
-> +	  Size of the kprobe hash table as a power of two. The default
-> +	  of 6 (64 buckets) is enough for a small number of probes.
-> +
-> +	  Attaching to inlined functions can register thousands of
-> +	  kprobes at once, so the default is raised to 10 (1024 buckets,
-> +	  8KB on 64-bit) when the inline site information is available
-> +	  (DEBUG_INFO_BTF_INLINE).
-> +
-> +	  If in doubt, keep the default.
-> +
->  config JUMP_LABEL
->  	bool "Optimize very unlikely/likely branches"
->  	depends on HAVE_ARCH_JUMP_LABEL
-> diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-> index f14f7ff45961..eba446e8ae37 100644
-> --- a/kernel/kprobes.c
-> +++ b/kernel/kprobes.c
-> @@ -50,7 +50,7 @@
->  #include <asm/errno.h>
->  #include <linux/uaccess.h>
->  
-> -#define KPROBE_HASH_BITS 6
-> +#define KPROBE_HASH_BITS CONFIG_KPROBE_HASH_BITS
->  #define KPROBE_TABLE_SIZE (1 << KPROBE_HASH_BITS)
->  
->  #if !defined(CONFIG_OPTPROBES) || !defined(CONFIG_SYSCTL)
->
+The first patch in this series skips the cleanup callback when not
+necessary.
+The second patch is the main change described above.
 
+[1] - https://lore.kernel.org/lkml/arqhnt6lW8qiCo19@gpd4
+
+To: Steven Rostedt <rostedt@goodmis.org>
+To: linux-trace-kernel@vger.kernel.org
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Andrea Righi <arighi@nvidia.com>
+Cc: Nam Cao <namcao@linutronix.de>
+
+Gabriele Monaco (2):
+  rv: Skip HA auto cleanup for monitors without a timer
+  rv: Adapt handle racing preemptions in nrp
+
+ Documentation/trace/rv/monitor_sched.rst | 49 ++++++++++++++++++---
+ include/rv/ha_monitor.h                  |  5 +++
+ kernel/trace/rv/monitors/nrp/Kconfig     |  6 +--
+ kernel/trace/rv/monitors/nrp/nrp.c       | 55 ++++++++++++++++++++++--
+ kernel/trace/rv/monitors/nrp/nrp.h       | 48 ++++++++++++++++++++-
+ kernel/trace/rv/monitors/nrp/nrp_trace.h |  4 ++
+ kernel/trace/rv/rv_trace.h               |  2 +-
+ tools/verification/models/sched/nrp.dot  | 20 ++++++---
+ 8 files changed, 168 insertions(+), 21 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.56.1
 
