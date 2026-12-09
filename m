@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794540;
-	b=bCRARJD8g8+7DK15L6MPnkq6QXf8VUQACFDH6mHWXiZwN1AYpEbmSJGZ6mZbOgG31sBZ
-	 7RIwW4GuAz3sm13Tq6htFROqKIqXGB3CDSOdXQ8f84CUoPF5Fpp01ttwpLFmsP8D0xkCQ
-	 RLVhFE76FBuVFWGZVk2P40hWz82zZj2hyModkdR3vcXnYALouLe+zvdvEp6EU5hSYRBh6
-	 yU5jj8Dcns/zIWItgNRlRWkNmUuDZK3c3Yupuym8scuvjdZ8X5g8xdJGXPmupE8V/X5eF
-	 qEZTPS1qhLrlJxxZHTUUGAvefx1yi7Y5ieTHhVQL9LB1Vzjaj5jBQPpB7NHeoLSWLMA==
+	t=1796795864;
+	b=pmzFhf+8H49cS9GdzSzh2QfgjwQnWIPIy1LQS6g2NEKnXgp0dG3Fhpm78evY8u99HLCi
+	 HFHZjfUoqSlQWPr8/xqP02t2190jmsJOAffIKE/LiCYzrlVFs1P4shwOP50T0dU9auYgp
+	 gXa4Tyfxha16kFK5lSWZd+VE3biZsK6RUAUG3Ra2CczYhNRpBBK2AXe4OxrdOMUjMR8Hh
+	 pcbDAnupq0HP5yMa5JBMPU44gtKLbRiUbjclSwDLIhGOpXyd1da1eAhrmbQN3bDc1kQDo
+	 DGrQWHLz6aGAMZN0ieGWvN4uO9Mb3uxAMoyL+0+1Paq+nPfca8COSLS3ThV22B09EqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794540;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795864;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
+	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6dqjjX49FIUi1GHVmsUsEzp01O1KXrDuttcfNDioUFs=;
-	b=S/PMpyS3OyM5fY63Lg3KMVoBs/x6m7nFNC+4bdysYYcqJvWW8S61ZjXrILmvv80zllTn
-	 Es2ItQw1Z35XT6dKyiu/RW/faZceBpjyCX7sxWxeHCmOP8/Um6R4ODtJD6uJLOLTmUhGo
-	 0ggDGUQ+Nt39KBMU36xZiQtM9yamuNNgqeJwSTZGrmVskTA8MlJvtm+ioiG+ta1Voye4T
-	 EpddfMEjbcHL2jMWvkhGwq3GAXzJBf7ZZkglbVRnfsSiTSRj5alx7YfdOAzlqhXHXqIj4
-	 nbAqAM3f6iSGK4cFgCn4LR8cf3b3h5LgkfjfD0IiPt49fMUm9lxtXGhoCSOBAAsWPAA==
+	bh=Mw829ranpnbIgnfpz03/LtUcPqoZa2HsMvgmAYXnJkI=;
+	b=YwnT6EFyJOFk6u1reFY7IUlsfnNZ0h4p0HPVGGXjCWPH7wZB3f1cu5hBrzm98+/esg3I
+	 XzMv0x2woR32S2Mfpguv9JYdaD3UuDTxHNMY5KHMIr5gtFjA2CiE87cph/Zg3RuyPshRv
+	 uxQNGZFXzLJO5aEP10oTw65bpWgASlHErIduBUORL6XsbHwVRsgh1VHqPb/TiCfHaOuvR
+	 W7d5enOVSL0FXE2JeAitYI8GFFhTQHHTFohfTKHqmmimY4N+w3FP46BEfv2o3uUR04E7z
+	 ttTvlmKX43cDm9NTMllf4mhmO+9MtFDoqA3ESN1xKULUIQAv8zCyfU80d8HxoB/IQmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bEY9ehyu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2840606A31D;
-	Wed,  9 Dec 2026 05:35:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bEY9ehyu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B021F0092B;
-	Wed,  9 Dec 2026 05:35:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794539;
-	bh=6dqjjX49FIUi1GHVmsUsEzp01O1KXrDuttcfNDioUFs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bEY9ehyuTsQkUmpB/eeo+VrhHwJ1GnaPOSqinwh37OntpB5RIO9J64TUuksqavpRN
-	 Jfw0AhVkTJiFNr8MuvVnK27GrRhV1Ml/RBAXdUWpiiPoCo28IuAH7dcovc3tocnEKI
-	 /IDTF8arS+DJAP1s1LXSDygiwXnYsgCUdqHCBYSM=
-Date: Tue, 8 Dec 2026 21:35:38 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org, linux-trace-kernel@vger.kernel.org, Masami
- Hiramatsu <mhiramat@kernel.org>, Matt Wu <wuqiang.matt@bytedance.com>,
- Shashank Mohan Jain <jain.sm@gmail.com>
-Subject: Re: [PATCH 2/2] lib/tests: add KUnit test for nested objpool pushes
-Message-Id: <20261208213538.4b14f8c011bf3043564a810f@linux-foundation.org>
-In-Reply-To: <sashiko-outbox-258055@kernel.org>
-References: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
-	<11c3ffcb95c54bd7a67b19d3f0ae678e.2@linux-foundation.org>
-	<sashiko-outbox-258055@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77F6606A320;
+	Wed,  9 Dec 2026 05:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77F6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.259298-0.0259674-0.714735;FP=12426293407859246267|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kJoq4kH_1796795855;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJoq4kH_1796795855 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 13:57:37 +0800
+Subject: Re: [PATCH v4 06/31] u64_stats: Make the update helpers used by BPF
+ __always_inline
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+ peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
+ kernel-team@meta.com, Ingo Molnar <mingo@redhat.com>,
+ Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ bpf@vger.kernel.org
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-7-song@kernel.org>
+From: Li kunyu <likunyu@open-hieco.net>
+Message-ID: <3cb39f2b-ee52-01a4-5b1d-ec9b6806f662@open-hieco.net>
+Date: Wed, 9 Dec 2026 13:57:43 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.14.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,194 +59,224 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+In-Reply-To: <20261208212023.2149318-7-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 7bit
 
-On Wed, 09 Dec 2026 04:54:47 +0000 sashiko-bot@kernel.org wrote:
-
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] lib/tests: missing CPU hotplug lock and pcpu check in
->   op_run()
-> - [Medium] lib/tests: op_fini() defeats teardown guard and risks lockup
->   or underflow
-> - [Low] lib/tests: OBJPOOL_KUNIT_TEST lacks HIGH_RES_TIMERS dependency
->   or check
-> - [Low] lib/tests: op_run() CPU ordering forces full-mask scan in
->   objpool_pop()
-> --
-> 
-> commit 123b740545f7f5b5aa51b30b58d11e71cd473d8e
-> Author: Shashank Mohan Jain <jain.sm@gmail.com>
-> 
-> lib/tests: add KUnit test for nested objpool pushes
-> 
-> This commit adds a KUnit test suite for objpool pushes that nest on the
-> same per-CPU slot, using a pinned hard hrtimer to interrupt task-context
-> pushes.
-> 
-> Link: https://patch.msgid.link/20260928084125.67104-3-jain.sm@gmail.com
-> 
-> > diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-> > index 5db38ce48e83f..3382166ad6395 100644
-> > --- a/lib/Kconfig.debug
-> > +++ b/lib/Kconfig.debug
-> > @@ -3504,6 +3504,19 @@ config TEST_OBJPOOL
-> >  
-> >  	  If unsure, say N.
-> >  
-> > +config OBJPOOL_KUNIT_TEST
-> > +	tristate "KUnit test for nested objpool pushes" if !KUNIT_ALL_TESTS
-> > +	depends on KUNIT
-> > +	default KUNIT_ALL_TESTS
-> 
-> [Severity: Low]
-> Should OBJPOOL_KUNIT_TEST depend on HIGH_RES_TIMERS, or skip at runtime
-> when hrtimer_resolution > OP_TIMER_NS?
-> 
-> Default kunit.py runs enable KUNIT_ALL_TESTS without HIGH_RES_TIMERS.
-> Without high-resolution timers (or with highres=off), hrtimer_forward()
-> clamps OP_TIMER_NS (10 us) to one jiffy, cutting timer firings by 400x to
-> 1000x and risking spurious KUNIT_EXPECT_GT(test, ctx->nested, 0UL) failures.
-
-Without CONFIG_HIGH_RES_TIMERS the test'ss timer fires once per tick
-instead of every 10 microseconds, so each case gets a few hundred timer
-pushes instead of hundreds of thousands.  The test still passes if any
-one of them nests inside objpool_push().  Sashiko's cures would stop
-the test running in the default kunit.py build, so no change.
-
-> > diff --git a/lib/tests/objpool_kunit.c b/lib/tests/objpool_kunit.c
-> > new file mode 100644
-> > index 0000000000000..257d3e012c3cb
-> > --- /dev/null
-> > +++ b/lib/tests/objpool_kunit.c
-> 
-> [ ... ]
-> 
-> > +/* Runs when the case ends, also when an assertion aborted it. */
-> > +static void op_fini(void *data)
-> > +{
-> > +	struct op_ctx *ctx = data;
-> > +	int i;
-> > +
-> > +	for (i = 0; i < OP_NR_OBJS; i++)
-> > +		objpool_drop(ctx->objs[i], &ctx->pool);
-> > +	objpool_fini(&ctx->pool);
-> > +}
-> 
-> [Severity: Medium]
-> Does objpool_fini() here defeat op_run()'s teardown guard and risk a hard
-> lockup or refcount underflow?
-> 
-> op_run() guards its drain loop with (int)(slot->last - slot->head) >= 0
-> because __objpool_try_get_slot() spins forever with local IRQs disabled
-> when slot->last falls behind slot->head.  objpool_fini() unconditionally
-> runs while (objpool_pop(pool)), hitting that spin on a regressed objpool.
-> 
-> If any poppable objects remain in the pool (for example, after a NULL
-> entry stopped op_run()'s drain loop early), dropping all OP_NR_OBJS
-> references leaves pool->ref at 1, so objpool_fini() underflows pool->ref
-> and skips objpool_free(), leaking the pool.
-> 
-> Calling objpool_free(&ctx->pool) directly once the workers and timer have
-> stopped avoids both problems.
-
-An objpool which left 'last' behind 'head' for good would already spin
-in the pops which the test does during the run.
-
-> [ ... ]
-> 
-> > +	cpu = cpumask_first(cpu_online_mask);
-> > +	pcpu = cpumask_next(cpu, cpu_online_mask);
-> > +	ctx->cpu = cpu;
-> > +	slot = ctx->pool.cpu_slots[cpu];
-> 
-> [Severity: Low]
-> Does placing the remote popper after the pusher in CPU order make
-> objpool_pop() scan the rest of cpu_possible_mask on every pop?
-> 
-> objpool_pop() scans forward with for_each_possible_cpu_wrap() from pcpu,
-> so with cpu < pcpu it checks every remaining empty possible CPU slot
-> before wrapping to ctx->cpu.  With many possible CPUs or slow
-> instrumentation, pushing pop latency past 10 us starves OP_IRQ stock
-> during OP_TASK pushes and can fail KUNIT_EXPECT_GT(test, ctx->nested, 0UL).
-> 
-> Swapping cpu and pcpu when remote_pop is true avoids the full-mask scan.
-
-Correct.  A pop reads two words per empty slot, so that needs thousands
-of possible CPUs.
-
-> [ ... ]
-> 
-> > +	if (remote_pop) {
-> > +		popper = kthread_create(op_popper_fn, ctx, "objpool_kunit_pop");
-> > +		if (IS_ERR(popper))
-> > +			kthread_stop(task);
-> > +		KUNIT_ASSERT_FALSE(test, IS_ERR(popper));
-> > +		kthread_bind(popper, pcpu);
-> > +		wake_up_process(popper);
-> > +	}
-> 
-> [Severity: Medium]
-> Can concurrent CPU hot-unplug pass nr_cpu_ids to kthread_bind() or
-> migrate the timer away from ctx->cpu?
-> 
-
-A failed KUNIT_ASSERT() kills the task, which cannot happen with the
-hotplug lock held.
 
 
+On 2026/12/9 5:19, Song Liu wrote:
+> bpf_prog_inc_misses_counter() is notrace because it runs when a BPF
+> program was not run due to recursion. If it could call traced code, an
+> fentry program attached to that code would recurse forever. It calls
+> u64_stats_update_begin_irqsave(), u64_stats_inc() and
+> u64_stats_update_end_irqrestore(). The BPF trampoline calls
+> u64_stats_add() and u64_stats_inc() from __update_prog_stats() in the
+> same way. These are plain inline helpers, so an out-of-line copy is
+> untraced only because inline implies notrace.
+> 
+> Make these helpers, and the __u64_stats_*() helpers they call,
+> __always_inline, which implies notrace. On 32-bit, the update helpers
+> take a seqcount, so do the same for the seqcount write helpers and the
+> seqcount_t property helpers they use. On 64-bit, they use local64_t;
+> the local_t helpers that this ends up in are handled in separate
+> patches. No functional change.
 
-incremental fix:
+Reviewed-by: Li kunyu <likunyu@open-hieco.net>
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-Date: Tue, 08 Dec 2026 21:19:19 -0800
+> 
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Boqun Feng <boqun@kernel.org>
+> Cc: bpf@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
+> ---
+>  include/linux/seqlock.h        | 16 ++++++++--------
+>  include/linux/u64_stats_sync.h | 30 +++++++++++++++---------------
+>  2 files changed, 23 insertions(+), 23 deletions(-)
+> 
+> diff --git a/include/linux/seqlock.h b/include/linux/seqlock.h
+> index f865491c4f2c..b220a3002ea6 100644
+> --- a/include/linux/seqlock.h
+> +++ b/include/linux/seqlock.h
+> @@ -197,7 +197,7 @@ __seqprop_##lockname##_assert(const seqcount_##lockname##_t *s)		\
+>   * __seqprop() for seqcount_t
+>   */
+>  
+> -static inline seqcount_t *__seqprop_ptr(seqcount_t *s)
+> +static __always_inline seqcount_t *__seqprop_ptr(seqcount_t *s)
+>  {
+>  	return s;
+>  }
+> @@ -212,12 +212,12 @@ static inline unsigned __seqprop_sequence(const seqcount_t *s)
+>  	return smp_load_acquire(&s->sequence);
+>  }
+>  
+> -static inline bool __seqprop_preemptible(const seqcount_t *s)
+> +static __always_inline bool __seqprop_preemptible(const seqcount_t *s)
+>  {
+>  	return false;
+>  }
+>  
+> -static inline void __seqprop_assert(const seqcount_t *s)
+> +static __always_inline void __seqprop_assert(const seqcount_t *s)
+>  {
+>  	lockdep_assert_preemption_disabled();
+>  }
+> @@ -426,7 +426,7 @@ do {									\
+>  	do_raw_write_seqcount_begin(seqprop_ptr(s));			\
+>  } while (0)
+>  
+> -static inline void do_raw_write_seqcount_begin(seqcount_t *s)
+> +static __always_inline void do_raw_write_seqcount_begin(seqcount_t *s)
+>  {
+>  	kcsan_nestable_atomic_begin();
+>  	s->sequence++;
+> @@ -447,7 +447,7 @@ do {									\
+>  		preempt_enable();					\
+>  } while (0)
+>  
+> -static inline void do_raw_write_seqcount_end(seqcount_t *s)
+> +static __always_inline void do_raw_write_seqcount_end(seqcount_t *s)
+>  {
+>  	smp_wmb();
+>  	s->sequence++;
+> @@ -473,7 +473,7 @@ do {									\
+>  	do_write_seqcount_begin_nested(seqprop_ptr(s), subclass);	\
+>  } while (0)
+>  
+> -static inline void do_write_seqcount_begin_nested(seqcount_t *s, int subclass)
+> +static __always_inline void do_write_seqcount_begin_nested(seqcount_t *s, int subclass)
+>  {
+>  	seqcount_acquire(&s->dep_map, subclass, 0, _RET_IP_);
+>  	do_raw_write_seqcount_begin(s);
+> @@ -499,7 +499,7 @@ do {									\
+>  	do_write_seqcount_begin(seqprop_ptr(s));			\
+>  } while (0)
+>  
+> -static inline void do_write_seqcount_begin(seqcount_t *s)
+> +static __always_inline void do_write_seqcount_begin(seqcount_t *s)
+>  {
+>  	do_write_seqcount_begin_nested(s, 0);
+>  }
+> @@ -519,7 +519,7 @@ do {									\
+>  		preempt_enable();					\
+>  } while (0)
+>  
+> -static inline void do_write_seqcount_end(seqcount_t *s)
+> +static __always_inline void do_write_seqcount_end(seqcount_t *s)
+>  {
+>  	seqcount_release(&s->dep_map, _RET_IP_);
+>  	do_raw_write_seqcount_end(s);
+> diff --git a/include/linux/u64_stats_sync.h b/include/linux/u64_stats_sync.h
+> index f47cf4d78ad7..61d39dc0efc0 100644
+> --- a/include/linux/u64_stats_sync.h
+> +++ b/include/linux/u64_stats_sync.h
+> @@ -92,7 +92,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
+>  	local64_set(&p->v, val);
+>  }
+>  
+> -static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+> +static __always_inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+>  {
+>  	local64_add(val, &p->v);
+>  }
+> @@ -102,16 +102,16 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
+>  	local64_sub(val, &p->v);
+>  }
+>  
+> -static inline void u64_stats_inc(u64_stats_t *p)
+> +static __always_inline void u64_stats_inc(u64_stats_t *p)
+>  {
+>  	local64_inc(&p->v);
+>  }
+>  
+>  static inline void u64_stats_init(struct u64_stats_sync *syncp) { }
+> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
+> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp) { }
+> -static inline unsigned long __u64_stats_irqsave(void) { return 0; }
+> -static inline void __u64_stats_irqrestore(unsigned long flags) { }
+> +static __always_inline void __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
+> +static __always_inline void __u64_stats_update_end(struct u64_stats_sync *syncp) { }
+> +static __always_inline unsigned long __u64_stats_irqsave(void) { return 0; }
+> +static __always_inline void __u64_stats_irqrestore(unsigned long flags) { }
+>  static inline unsigned int __u64_stats_fetch_begin(const struct u64_stats_sync *syncp)
+>  {
+>  	return 0;
+> @@ -145,7 +145,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
+>  	p->v = val;
+>  }
+>  
+> -static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+> +static __always_inline void u64_stats_add(u64_stats_t *p, unsigned long val)
+>  {
+>  	p->v += val;
+>  }
+> @@ -155,7 +155,7 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
+>  	p->v -= val;
+>  }
+>  
+> -static inline void u64_stats_inc(u64_stats_t *p)
+> +static __always_inline void u64_stats_inc(u64_stats_t *p)
+>  {
+>  	p->v++;
+>  }
+> @@ -166,19 +166,19 @@ static inline void u64_stats_inc(u64_stats_t *p)
+>  		seqcount_init(&__s->seq);		\
+>  	} while (0)
+>  
+> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
+> +static __always_inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
+>  {
+>  	preempt_disable_nested();
+>  	write_seqcount_begin(&syncp->seq);
+>  }
+>  
+> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
+> +static __always_inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
+>  {
+>  	write_seqcount_end(&syncp->seq);
+>  	preempt_enable_nested();
+>  }
+>  
+> -static inline unsigned long __u64_stats_irqsave(void)
+> +static __always_inline unsigned long __u64_stats_irqsave(void)
+>  {
+>  	unsigned long flags;
+>  
+> @@ -186,7 +186,7 @@ static inline unsigned long __u64_stats_irqsave(void)
+>  	return flags;
+>  }
+>  
+> -static inline void __u64_stats_irqrestore(unsigned long flags)
+> +static __always_inline void __u64_stats_irqrestore(unsigned long flags)
+>  {
+>  	local_irq_restore(flags);
+>  }
+> @@ -213,7 +213,7 @@ static inline void u64_stats_update_end(struct u64_stats_sync *syncp)
+>  	__u64_stats_update_end(syncp);
+>  }
+>  
+> -static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
+> +static __always_inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
+>  {
+>  	unsigned long flags = __u64_stats_irqsave();
+>  
+> @@ -221,8 +221,8 @@ static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync
+>  	return flags;
+>  }
+>  
+> -static inline void u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
+> -						   unsigned long flags)
+> +static __always_inline void u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
+> +							    unsigned long flags)
+>  {
+>  	__u64_stats_update_end(syncp);
+>  	__u64_stats_irqrestore(flags);
+> 
 
-pick the CPUs before checking that there are two of them
-
-If a CPU goes offline while objpool_test_nested_push_remote_pop starts,
-the popper thread can be bound to CPU number nr_cpu_ids, which is not a
-CPU.
-
-op_run() checks num_online_cpus() first and picks the two CPUs later,
-after it has allocated the pool.  With one CPU left by then,
-cpumask_next() returns nr_cpu_ids and op_run() passes that to
-kthread_bind().  Sashiko pointed this out [1].
-
-Pick the CPUs first, and skip the case when there is no second one.
-
-Link: https://lore.kernel.org/sashiko-outbox-258055@kernel.org [1]
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shashank Mohan Jain <jain.sm@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Matt Wu <wuqiang.matt@bytedance.com>
-
- lib/tests/objpool_kunit.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
---- a/lib/tests/objpool_kunit.c~lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-+++ a/lib/tests/objpool_kunit.c
-@@ -223,7 +223,9 @@ static void op_run(struct kunit *test, b
- 	int i, n = 0, cpu, pcpu, in_pool = 0, lost;
- 	struct op_obj *obj;
- 
--	if (remote_pop && num_online_cpus() < 2)
-+	cpu = cpumask_first(cpu_online_mask);
-+	pcpu = cpumask_next(cpu, cpu_online_mask);
-+	if (remote_pop && pcpu >= nr_cpu_ids)
- 		kunit_skip(test, "needs at least 2 CPUs");
- 
- 	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-@@ -256,8 +258,6 @@ static void op_run(struct kunit *test, b
- 		ctx->stock[obj->owner][ctx->nstock[obj->owner]++] = obj;
- 	}
- 
--	cpu = cpumask_first(cpu_online_mask);
--	pcpu = cpumask_next(cpu, cpu_online_mask);
- 	ctx->cpu = cpu;
- 	slot = ctx->pool.cpu_slots[cpu];
- 
-_
-
+-- 
+thanks,
+kunyu
