@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791009;
-	b=T66985MCl2Es46ywMP9aoV7FAUd4Z+wFkZagPTGgf6sbxwCdd3fDv4Rtr4Z8z1/wcS9D
-	 4KFwEsoFkljtxf1FaXR+gN7Vc89dQ7IYCkf0O5fCfLdNOPzdHKnJBOgsK5/pxRfdUJ/a7
-	 7UjYJprh+gn1TUCSnTSGUrnZXCTJVsAatSfkQJce5GbW2RJkrZLzArp+Wber3I75Aqsu7
-	 J/DByhKSrKknF8cc3NqLRBgf62zbNvvpHi90V4KFPOYSlZ4E8kaH5WsBsW//InJ3/bGFk
-	 r5nQJTM2UXsfn/LjNNMpdaHF3SDvFpYLCBjRK6HI03CkMvyXgg/BbSxOowyhionTM7w==
+	t=1796791012;
+	b=ZE7gBvGDJhmkQ2Zx7oSpdZ+RHT+8dY1My6Xbm0NWekR/0Onq8VIQb/vvIdFaGSuHr3by
+	 8pi/JwN51Enn7Sg/ceVlz+en/2xhnA5xgK0IsMuCnBPnu0W8mJ58GGwrTbDuR32YgcxS2
+	 2zyzfwxcei4xlFXU1zHXe+BGVDRJ7u4CdWtAeTkQHruy1z2gjAmGIx5ssY+F2Bfko3nUG
+	 KhS748SAoBjggItfzL2j9dqL7Ifp4uBUNZtj1HbSWAwcCpke/FdGKYuO83UrpuQYCmlAf
+	 HoH4hMC3KnizeRyaHPiTzSyHyUn/MO1nB/9UmjtV/EWMaZtAnG9XDnCmSyh9hJHrF4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791012;
 	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:In-Reply-To:
 	 References:Subject;
-	bh=910T9ONEwhtuxj9ldeqkOVuBkOdScEaw+o9Q8SC+bGQ=;
-	b=VuWT9OoKFIYVB904ISUb57UKJuwZfDHkL4qQqxa3io1Yr9gzn+GqTW5bJFuJmyUa5SUl
-	 ZGmrOWI4VTUqX3ibjdoNVnwiD/AQa6yacAosGjY7SyJAOrqjikn1LyNuW0d2ml/f3AjX7
-	 sQyPQCcQZi/gLNxyM1uw0RN3TIjKDyX+9F0Az7uXsV7Z+DkQvhzw4cS9KF8OW9N1xUYDo
-	 Dq1wa969ORUIlpyvH+aeaSQI9aD0NfqZu2pI4DJZdQ/gDsaeif0eji/aKvYx4M0IuZE2v
-	 FFrqz/Y8MOEjhU/YLdqmntaFhaao1DHeaQ6HRSRbAOcgY1G2ZIbwtnyvPVfa7ejJ3bw==
+	bh=pafosnUZk7D++s0fvbxLnszhnTRx+RkfZ7RVU1MAHOc=;
+	b=aZGoNvE9yvjCkaM6LxSH2brD0RK7Dqs+RzN9/b950q0L+/h9EhbiI8cdBzxBNlgHINYy
+	 rqxqP76YudPtuAN3XCaV2Couhue7E6b+Iey4n8LN05M2ZGDma7UAC+EagBf6YEuqi1bVC
+	 a/m3FhoWSL/0ADbUzfoxv8g1ZrxGWI3MXyyCOWrMHsBRsALArS4wmbau57u+Z9xRic7X6
+	 kLdRluN/eLxwd6X81SGgz+iVg5pXpnvLlUrYrAGWNXkqSFAEmXBW7IsN4wrIZ9tHY823R
+	 33AZeUZdPq/ie7K6Cy3m+TcG9v4RQtjmAk6qF7lfuig2odSHx/aqK0cQDj6oYci7s6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="0/Wm0Cnb";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UZm87955;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A01606A333;
-	Wed,  9 Dec 2026 04:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0660606A336;
+	Wed,  9 Dec 2026 04:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0/Wm0Cnb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8AE61F00A04;
-	Wed,  9 Dec 2026 04:36:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UZm87955
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93C541F00A15;
+	Wed,  9 Dec 2026 04:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796791009;
-	bh=910T9ONEwhtuxj9ldeqkOVuBkOdScEaw+o9Q8SC+bGQ=;
+	d=linux-foundation.org; s=korg; t=1796791011;
+	bh=pafosnUZk7D++s0fvbxLnszhnTRx+RkfZ7RVU1MAHOc=;
 	h=Date:To:Cc:From:In-Reply-To:References:Subject;
-	b=0/Wm0CnbsaOEZ4AhRqNjZleRPxzuyxUTqZYOnE2icPeJKC2tGZigXUpsbYlk0G2d6
-	 Gb4Gg/vZq6FNcxx0QIyqFp4Z0F/reXOmkIaPbfOOE675lYFZDa8wPMTUJ2QQdWbcSB
-	 wRokVsS6VhOSc5J5XkUOKfAty3+/jEekiR2t5lZc=
-Date: Tue, 08 Dec 2026 20:36:48 -0800
+	b=UZm87955kCZjVJyLQgZgZ3ph+crnvFw2cx6En0ovpwknVXEdOPBZlHt5BfjsDuOBy
+	 QA8daZNhRIGOgVyNomcX+mACFk4+4ZP82rOJo/x6ECE/OsjbvIMx69+NOcLlW3K6hV
+	 NVBplSfyncoGQAZpLkMeACbkn6BJVBKYOYzr+cZE=
+Date: Tue, 08 Dec 2026 20:36:51 -0800
 To:
  Masami Hiramatsu <mhiramat@kernel.org>, Matt Wu <wuqiang.matt@bytedance.com>
 Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
  Andrew Morton <akpm@linux-foundation.org>,
- Shashank Mohan Jain <jain.sm@gmail.com>, stable@vger.kernel.org
+ Shashank Mohan Jain <jain.sm@gmail.com>
 From: Andrew Morton <akpm@linux-foundation.org>
-Message-Id: <11c3ffcb95c54bd7a67b19d3f0ae678e.1@linux-foundation.org>
+Message-Id: <11c3ffcb95c54bd7a67b19d3f0ae678e.2@linux-foundation.org>
 In-Reply-To: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
 References: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
-Subject: [PATCH 1/2] objpool: keep objpool_push() correct when a push from NMI nests in it
+Subject: [PATCH 2/2] lib/tests: add KUnit test for nested objpool pushes
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,168 +58,425 @@ Precedence: list
 
 From: Shashank Mohan Jain <jain.sm@gmail.com>
 
-objpool_push() adds an object to the slot of the local CPU with
-interrupts disabled. It reserves an entry with a cmpxchg() on
-slot->tail, writes the entry, and publishes it with
-smp_store_release(&slot->last, tail + 1).
+objpool_push() only pushes to the slot of the local CPU, but a push from
+NMI context (a kretprobe'd function returning in NMI) can interrupt it
+and push to the same slot.
 
-A push from NMI context can still interrupt it and push to the same
-slot. kretprobes may run in NMI context since commit e03b4a084ea6
-("kprobes: Remove NMI context check"). At the time, kretprobe instances
-came from a CAS-based lockless freelist, which tolerates that. Commit
-4bbd93455659 ("kprobes: kretprobe scalability improvement") moved
-kretprobes and rethook to objpool.
+UML has no NMIs. So the test pushes from task context with interrupts
+enabled, through __objpool_try_add_slot(). A pinned hard hrtimer on the
+same CPU pushes with objpool_push() every 10 us. That nests the same way
+an NMI would. HRTIMER_MODE_REL_PINNED_HARD keeps the timer in hardirq
+context on PREEMPT_RT as well.
 
-With rethook, rethook_trampoline_handler() recycles instances with
-objpool_push() after the user handler has run, when no kprobe is marked
-running anymore; rethook_flush_task() does the same. An NMI that arrives
-during such a push and runs a function probed by the same kretprobe takes
-an instance in pre_handler_kretprobe(), and when the function returns
-inside the NMI, pushes it back to the same slot. This needs a kretprobe
-on a function that runs both in NMI context and outside it, for instance
-one that perf calls from the PMU NMI handler on x86. Before v6.14, fprobe
-also used rethook and could push from NMI the same way, with one pool
-shared by all functions of an fprobe.
+- objpool_test_nested_push checks that no entry is left unpublished
+  once the task push returns (slot->last == slot->tail).
+- objpool_test_nested_push_remote_pop pops from another CPU with
+  objpool_pop(). It checks that every popped object was in the pool,
+  and that no object is lost from the pool. It is skipped when only one
+  CPU is online.
 
-kretprobes without rethook are not affected: kretprobe_trampoline_handler()
-and kprobe_flush_task() run under kprobe_busy_begin(), so a kprobe hit in
-NMI context is counted as missed.
+Only a few timer pushes land inside a task push. The test counts those
+and fails if there were none, as it would then have tested nothing.
 
-If the NMI lands between the reservation and the publication of the
-interrupted push, it reserves the next entry, writes it and moves
-slot->last past the entry of the interrupted push, which is not written
-yet:
+Each case runs for 5 seconds.
 
-  CPU0 (irqs off)          CPU0 NMI              CPU1
-  ---------------          --------              ----
-  reserve entry t
-                           reserve entry t+1
-                           write entry t+1
-                           last = t+2
-                                                 pop: t < last,
-                                                 returns entries[t]
-  write entry t
-  last = t+1
-
-This has three effects:
-
-- A pop on another CPU can take entry t before it is written. It gets
-  whatever the ring held at that position: NULL, or a stale pointer to
-  an object that was popped earlier and may still be in use, so the same
-  object is handed out twice. The object pushed at t can never be popped
-  again, so it is lost to the pool.
-- The interrupted push moves slot->last backwards. If both entries were
-  popped in between, head is now ahead of last, and
-  __objpool_try_get_slot() spins with interrupts disabled until the next
-  push to that slot. Only the owning CPU pushes there, so a pop on that
-  CPU never comes back.
-- Even without a concurrent pop, the entry of the NMI stays invisible
-  until the next push. The WARN_ON_ONCE() sanity check can also fire
-  spuriously, because it compares a snapshot of tail taken before the
-  NMI with head read after it.
-
-During the review of objpool, nested pushes were assumed not to happen
-because the push runs with interrupts disabled. kretprobes push from NMI
-context, though.
-
-Publish the entries in order instead:
-
-- A push advances slot->last only while last points at its own entry,
-  meaning all earlier entries are written. It then also publishes the
-  entries of pushes that interrupted it, which have completed by the
-  time it resumes.
-- A push that interrupted another one leaves slot->last alone. The
-  interrupted push publishes both entries when it resumes.
-- This needs a cmpxchg(). Masami sketched a plain-store version of
-  this catch-up loop during the objpool review [1]. With a plain store,
-  a nested push can take over as soon as last reaches its entry and
-  publish it, and the store of an older tail by the interrupted push
-  then moves last backwards, below head if a remote pop took the
-  entries meanwhile. A pop from NMI on this CPU would then spin
-  forever, as the interrupted push cannot resume to repair last.
-- Read head for the sanity check only once the entry is reserved.
-
-Without nesting, the push now costs one cmpxchg() and one extra read of
-tail instead of one store.
-
-Found with a TLA+ model of the push and pop paths (sequentially
-consistent memory, one level of nesting), with a task push that an NMI
-push can interrupt at every step and pops on another CPU. TLC finds pops
-of unwritten entries, objects handed out twice and last moving backwards
-with the current code. With this change it finds no violation for up to
-five objects, four task pushes, three nested pushes and five remote
-pops. In the same model, the plain-store variant hands out no bad
-objects but lets last fall behind head.
-
-On 4-CPU UML, the KUnit test added in the next patch lets an hrtimer
-push while a task push is in progress. Before this change, it leaves
-6960 to 7053 entries unpublished in 5 seconds. With a popper on another
-CPU, it hands out objects twice and loses them until all 30 objects of
-the task are gone. After this change, none of these happen (3 runs
-each).
-
-Link: https://lore.kernel.org/20260928084125.67104-1-jain.sm@gmail.com
-Link: https://patch.msgid.link/20260928084125.67104-2-jain.sm@gmail.com
-Link: https://lore.kernel.org/all/20231012230237.45726dfad125cf0e8d00ba53@kernel.org/ [1]
-Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
+[akpm@linux-foundation.org: use kthread_complete_and_exit(), free the pool in a cleanup action]
+  Link: https://lore.kernel.org/20260928085435.6D9E61F00893@smtp.kernel.org [1]
+Link: https://patch.msgid.link/20260928084125.67104-3-jain.sm@gmail.com
 Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>
 Cc: Matt Wu <wuqiang.matt@bytedance.com>
-Cc: <stable@vger.kernel.org>
 
- include/linux/objpool.h |   37 +++++++++++++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 8 deletions(-)
+ MAINTAINERS               |    1 
+ lib/Kconfig.debug         |   13 +
+ lib/tests/Makefile        |    1 
+ lib/tests/objpool_kunit.c |  338 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 353 insertions(+)
 
---- a/include/linux/objpool.h~objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it
-+++ a/include/linux/objpool.h
-@@ -194,19 +194,40 @@ __objpool_try_add_slot(void *obj, struct
- 	struct objpool_slot *slot = pool->cpu_slots[cpu];
- 	uint32_t head, tail;
+--- a/lib/Kconfig.debug~lib-tests-add-kunit-test-for-nested-objpool-pushes
++++ a/lib/Kconfig.debug
+@@ -3474,6 +3474,19 @@ config TEST_OBJPOOL
  
--	/* loading tail and head as a local snapshot, tail first */
-+	/*
-+	 * Only the local CPU pushes to its slot, with irqs disabled, but a
-+	 * push from NMI context (a kretprobe'd function returning in NMI)
-+	 * can interrupt this one at any point.
-+	 */
- 	tail = READ_ONCE(slot->tail);
-+	while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1))
-+		;
+ 	  If unsure, say N.
  
--	do {
--		head = READ_ONCE(slot->head);
--		/* fault caught: something must be wrong */
--		WARN_ON_ONCE(tail - head > pool->nr_objs);
--	} while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
-+	/*
-+	 * fault caught: something must be wrong.  Read head only after the
-+	 * reservation: a nested push and a pop on another CPU could have
-+	 * moved head past an older snapshot of tail.
-+	 */
-+	head = READ_ONCE(slot->head);
-+	WARN_ON_ONCE(tail - head > pool->nr_objs);
- 
- 	/* now the tail position is reserved for the given obj */
- 	WRITE_ONCE(slot->entries[tail & slot->mask], obj);
--	/* update sequence to make this obj available for pop() */
--	smp_store_release(&slot->last, tail + 1);
++config OBJPOOL_KUNIT_TEST
++	tristate "KUnit test for nested objpool pushes" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	default KUNIT_ALL_TESTS
++	help
++	  Stress test for an objpool push that is interrupted by another
++	  push to the same per-CPU slot, as happens when a kretprobe'd
++	  function returns in NMI context.  An hrtimer stands in for the
++	  NMI.  The test runs for about ten seconds.  The case that pops
++	  from another CPU is skipped when only one CPU is online.
++
++	  If unsure, say N.
++
+ config TEST_KEXEC_HANDOVER
+ 	bool "Test for Kexec HandOver"
+ 	default n
+--- a/lib/tests/Makefile~lib-tests-add-kunit-test-for-nested-objpool-pushes
++++ a/lib/tests/Makefile
+@@ -33,6 +33,7 @@ obj-$(CONFIG_IS_SIGNED_TYPE_KUNIT_TEST)
+ obj-$(CONFIG_KPROBES_SANITY_TEST) += test_kprobes.o
+ obj-$(CONFIG_LIST_KUNIT_TEST) += list-test.o
+ obj-$(CONFIG_LIST_PRIVATE_KUNIT_TEST) += list-private-test.o
++obj-$(CONFIG_OBJPOOL_KUNIT_TEST) += objpool_kunit.o
+ obj-$(CONFIG_KFIFO_KUNIT_TEST) += kfifo_kunit.o
+ obj-$(CONFIG_TEST_LIST_SORT) += test_list_sort.o
+ obj-$(CONFIG_LINEAR_RANGES_TEST) += test_linear_ranges.o
+diff --git a/lib/tests/objpool_kunit.c a/lib/tests/objpool_kunit.c
+new file mode 100644
+--- /dev/null
++++ a/lib/tests/objpool_kunit.c
+@@ -0,0 +1,338 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for objpool pushes that nest on the same per-CPU slot.
++ *
++ * objpool_push() only pushes to the slot of the local CPU and runs with
++ * interrupts disabled, but it can still be interrupted by an NMI that
++ * pushes to the same slot: kretprobes are allowed in NMI context, and a
++ * probed function that returns in NMI context recycles its instance with
++ * objpool_push().  UML has no NMIs, so these tests push from task context
++ * with interrupts enabled, and a pinned hrtimer pushes to the same slot
++ * from hardirq context in between.  Nesting is the same as with an NMI.
++ */
++
++#include <kunit/test.h>
++#include <linux/atomic.h>
++#include <linux/completion.h>
++#include <linux/cpumask.h>
++#include <linux/hrtimer.h>
++#include <linux/jiffies.h>
++#include <linux/kthread.h>
++#include <linux/objpool.h>
++#include <linux/sched.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++
++#define OP_NR_OBJS	64
++#define OP_RESERVE	4
++#define OP_TIMER_NS	(10 * NSEC_PER_USEC)
++#define OP_RUN_MS	5000
++
++enum { OP_TASK, OP_IRQ, OP_NR_STOCKS };
++
++struct op_obj {
++	atomic_t held;		/* 0 while the object is in the pool */
++	int owner;		/* stock the object goes back to */
++};
++
++struct op_ctx {
++	struct objpool_head pool;
++	struct op_obj *objs[OP_NR_OBJS];
++	struct op_obj *reserve[OP_RESERVE];
++	int nreserve;
++
++	raw_spinlock_t lock;	/* protects the stocks */
++	struct op_obj *stock[OP_NR_STOCKS][OP_NR_OBJS];
++	int nstock[OP_NR_STOCKS];
++
++	struct hrtimer timer;
++	int cpu;
++	bool remote_pop;
++	bool stop;
++
++	bool in_push;		/* the task is inside __objpool_try_add_slot() */
++
++	unsigned long pushes, irq_pushes, pops;
++	unsigned long nested;	/* timer pushes that interrupted a task push */
++	unsigned long hidden;	/* last != tail after the task's push returned */
++	unsigned long doubles;	/* pop returned an object that is not in the pool */
++	struct completion done, popper_done;
++};
++
++static struct op_obj *op_take(struct op_ctx *ctx, int stock)
++{
++	struct op_obj *obj = NULL;
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&ctx->lock, flags);
++	if (ctx->nstock[stock])
++		obj = ctx->stock[stock][--ctx->nstock[stock]];
++	raw_spin_unlock_irqrestore(&ctx->lock, flags);
++	return obj;
++}
++
++static void op_give(struct op_ctx *ctx, struct op_obj *obj)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&ctx->lock, flags);
++	ctx->stock[obj->owner][ctx->nstock[obj->owner]++] = obj;
++	raw_spin_unlock_irqrestore(&ctx->lock, flags);
++}
++
++/* an object popped from the pool: it must have been in the pool */
++static void op_popped(struct op_ctx *ctx, struct op_obj *obj)
++{
++	ctx->pops++;
++	if (atomic_xchg(&obj->held, 1)) {
++		/* someone else holds it: don't put it in a stock twice */
++		ctx->doubles++;
++		return;
++	}
++	op_give(ctx, obj);
++}
++
++static enum hrtimer_restart op_timer_fn(struct hrtimer *timer)
++{
++	struct op_ctx *ctx = container_of(timer, struct op_ctx, timer);
++	struct op_obj *obj;
++
++	if (READ_ONCE(ctx->stop))
++		return HRTIMER_NORESTART;
++
++	/* the "NMI": push to the slot of the CPU it interrupted */
++	obj = op_take(ctx, OP_IRQ);
++	if (obj) {
++		if (READ_ONCE(ctx->in_push))
++			ctx->nested++;
++		atomic_set(&obj->held, 0);
++		objpool_push(obj, &ctx->pool);
++		ctx->irq_pushes++;
++	}
++
++	hrtimer_forward_now(timer, ns_to_ktime(OP_TIMER_NS));
++	return HRTIMER_RESTART;
++}
++
++/* push from task context, with interrupts enabled so that the timer can nest */
++static void op_task_push(struct op_ctx *ctx, struct op_obj *obj)
++{
++	struct objpool_slot *slot = ctx->pool.cpu_slots[ctx->cpu];
++	unsigned long flags;
++
++	atomic_set(&obj->held, 0);
++	WRITE_ONCE(ctx->in_push, true);
++	__objpool_try_add_slot(obj, &ctx->pool, ctx->cpu);
++	WRITE_ONCE(ctx->in_push, false);
++	ctx->pushes++;
 +
 +	/*
-+	 * Update 'last' to make this obj available for pop(), in order:
-+	 * 'last' must never move past an entry that is not written yet.
-+	 * If this push interrupted another push to this slot, the entry of
-+	 * the interrupted push comes first and is not written yet: leave
-+	 * 'last' alone, the interrupted push publishes both when it resumes.
-+	 * Pushes that interrupted this one have completed by now, so publish
-+	 * their entries too.  A plain store is not enough: another nested
-+	 * push can take over publishing as soon as 'last' reaches its entry.
++	 * No push to this slot is in flight now: the timer only interrupts
++	 * us, and other CPUs never push to it.  Every entry must be visible.
 +	 */
-+	while (try_cmpxchg_release(&slot->last, &tail, tail + 1)) {
-+		if (++tail == READ_ONCE(slot->tail))
-+			break;
++	local_irq_save(flags);
++	if (READ_ONCE(slot->last) != READ_ONCE(slot->tail))
++		ctx->hidden++;
++	local_irq_restore(flags);
++}
++
++static int op_task_fn(void *data)
++{
++	struct op_ctx *ctx = data;
++	unsigned long end = jiffies + msecs_to_jiffies(OP_RUN_MS);
++	struct op_obj *obj;
++	unsigned long flags;
++
++	hrtimer_start(&ctx->timer, ns_to_ktime(OP_TIMER_NS),
++		      HRTIMER_MODE_REL_PINNED_HARD);
++
++	while (time_before(jiffies, end)) {
++		obj = op_take(ctx, OP_TASK);
++		if (obj)
++			op_task_push(ctx, obj);
++
++		if (!ctx->remote_pop) {
++			/* consume what is visible, like kretprobe entries would */
++			local_irq_save(flags);
++			while ((obj = __objpool_try_get_slot(&ctx->pool, ctx->cpu)))
++				op_popped(ctx, obj);
++			local_irq_restore(flags);
++		}
++		cond_resched();
 +	}
++
++	WRITE_ONCE(ctx->stop, true);
++	hrtimer_cancel(&ctx->timer);
++
++	/*
++	 * A remote pop may be spinning because 'last' went backwards; any
++	 * later push to the slot releases it.  Use the reserve for that.
++	 */
++	while (ctx->remote_pop && !completion_done(&ctx->popper_done)) {
++		/* keep one reserve object for the teardown */
++		if (ctx->nreserve > 1) {
++			obj = ctx->reserve[--ctx->nreserve];
++			atomic_set(&obj->held, 0);
++			local_irq_save(flags);
++			__objpool_try_add_slot(obj, &ctx->pool, ctx->cpu);
++			local_irq_restore(flags);
++		}
++		schedule_timeout_uninterruptible(1);
++	}
++
++	kthread_complete_and_exit(&ctx->done, 0);
++}
++
++static int op_popper_fn(void *data)
++{
++	struct op_ctx *ctx = data;
++	struct op_obj *obj;
++
++	while (!READ_ONCE(ctx->stop)) {
++		obj = objpool_pop(&ctx->pool);
++		if (obj)
++			op_popped(ctx, obj);
++		cond_resched();
++	}
++	kthread_complete_and_exit(&ctx->popper_done, 0);
++}
++
++static int op_objinit(void *obj, void *context)
++{
++	atomic_set(&((struct op_obj *)obj)->held, 0);
++	return 0;
++}
++
++/* Runs when the case ends, also when an assertion aborted it. */
++static void op_fini(void *data)
++{
++	struct op_ctx *ctx = data;
++	int i;
++
++	for (i = 0; i < OP_NR_OBJS; i++)
++		objpool_drop(ctx->objs[i], &ctx->pool);
++	objpool_fini(&ctx->pool);
++}
++
++static void op_run(struct kunit *test, bool remote_pop)
++{
++	struct task_struct *task, *popper = NULL;
++	struct objpool_slot *slot;
++	struct op_ctx *ctx;
++	unsigned long flags;
++	int i, n = 0, cpu, pcpu, in_pool = 0, lost;
++	struct op_obj *obj;
++
++	if (remote_pop && num_online_cpus() < 2)
++		kunit_skip(test, "needs at least 2 CPUs");
++
++	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctx);
++	ctx->remote_pop = remote_pop;
++	raw_spin_lock_init(&ctx->lock);
++	init_completion(&ctx->done);
++	init_completion(&ctx->popper_done);
++	hrtimer_setup(&ctx->timer, op_timer_fn, CLOCK_MONOTONIC,
++		      HRTIMER_MODE_REL_PINNED_HARD);
++
++	KUNIT_ASSERT_EQ(test, 0, objpool_init(&ctx->pool, OP_NR_OBJS,
++					      sizeof(struct op_obj), GFP_KERNEL,
++					      NULL, op_objinit, NULL));
++	KUNIT_ASSERT_EQ(test, 0, kunit_add_action_or_reset(test, op_fini, ctx));
++
++	/* take every object out of the pool; hand them to the stocks */
++	while (n < OP_NR_OBJS && (obj = objpool_pop(&ctx->pool)))
++		ctx->objs[n++] = obj;
++	KUNIT_ASSERT_EQ(test, n, OP_NR_OBJS);
++	for (i = 0; i < OP_NR_OBJS; i++) {
++		obj = ctx->objs[i];
++		atomic_set(&obj->held, 1);
++		if (i < OP_RESERVE) {
++			ctx->reserve[ctx->nreserve++] = obj;
++			obj->owner = OP_TASK;
++			continue;
++		}
++		obj->owner = i & 1 ? OP_IRQ : OP_TASK;
++		ctx->stock[obj->owner][ctx->nstock[obj->owner]++] = obj;
++	}
++
++	cpu = cpumask_first(cpu_online_mask);
++	pcpu = cpumask_next(cpu, cpu_online_mask);
++	ctx->cpu = cpu;
++	slot = ctx->pool.cpu_slots[cpu];
++
++	task = kthread_create(op_task_fn, ctx, "objpool_kunit_push");
++	KUNIT_ASSERT_FALSE(test, IS_ERR(task));
++	kthread_bind(task, cpu);
++	if (remote_pop) {
++		popper = kthread_create(op_popper_fn, ctx, "objpool_kunit_pop");
++		if (IS_ERR(popper))
++			kthread_stop(task);
++		KUNIT_ASSERT_FALSE(test, IS_ERR(popper));
++		kthread_bind(popper, pcpu);
++		wake_up_process(popper);
++	}
++	wake_up_process(task);
++	wait_for_completion(&ctx->done);
++
++	/*
++	 * Quiescent now.  Objects that are in the pool but outside
++	 * [head, tail) can never be popped again: they are lost.
++	 */
++	for (i = 0; i < OP_NR_OBJS; i++)
++		if (!atomic_read(&ctx->objs[i]->held))
++			in_pool++;
++	lost = in_pool - (int)(READ_ONCE(slot->tail) - READ_ONCE(slot->head));
++
++	kunit_info(test, "%lu task pushes, %lu timer pushes (%lu nested), %lu pops: %lu hidden, %lu double handouts, %d lost\n",
++		   ctx->pushes, ctx->irq_pushes, ctx->nested, ctx->pops,
++		   ctx->hidden, ctx->doubles, lost);
++
++	/* no nesting means the test proved nothing */
++	KUNIT_EXPECT_GT(test, ctx->nested, 0UL);
++	KUNIT_EXPECT_EQ(test, ctx->hidden, 0UL);
++	KUNIT_EXPECT_EQ(test, ctx->doubles, 0UL);
++	KUNIT_EXPECT_EQ(test, lost, 0);
++
++	/*
++	 * Tear down: republish the slot (a push sets 'last' past 'head'),
++	 * and drain it.  op_fini() then drops every object and the pool.
++	 */
++	if (ctx->nreserve) {
++		obj = ctx->reserve[--ctx->nreserve];
++		atomic_set(&obj->held, 0);
++		local_irq_save(flags);
++		__objpool_try_add_slot(obj, &ctx->pool, cpu);
++		local_irq_restore(flags);
++	}
++	if ((int)(READ_ONCE(slot->last) - READ_ONCE(slot->head)) >= 0) {
++		while (objpool_pop(&ctx->pool))
++			;
++	}
++}
++
++static void objpool_test_nested_push(struct kunit *test)
++{
++	op_run(test, false);
++}
++
++static void objpool_test_nested_push_remote_pop(struct kunit *test)
++{
++	op_run(test, true);
++}
++
++static struct kunit_case objpool_test_cases[] = {
++	KUNIT_CASE_SLOW(objpool_test_nested_push),
++	KUNIT_CASE_SLOW(objpool_test_nested_push_remote_pop),
++	{}
++};
++
++static struct kunit_suite objpool_test_suite = {
++	.name = "objpool",
++	.test_cases = objpool_test_cases,
++};
++
++kunit_test_suite(objpool_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for objpool");
++MODULE_LICENSE("GPL");
+--- a/MAINTAINERS~lib-tests-add-kunit-test-for-nested-objpool-pushes
++++ a/MAINTAINERS
+@@ -20446,6 +20446,7 @@ S:	Supported
+ F:	include/linux/objpool.h
+ F:	lib/objpool.c
+ F:	lib/test_objpool.c
++F:	lib/tests/objpool_kunit.c
  
- 	return 0;
- }
+ OBJTOOL
+ M:	Josh Poimboeuf <jpoimboe@kernel.org>
 _
