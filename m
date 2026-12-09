@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802668;
-	b=RaPNwmy8JnUS4DPDXJFbR/02xwiepoiUNlGJT1gJLlmiD+sgIXGkA4aVNuH8NCJFQv0W
-	 d3CNrqi+ggdWqtiWGhh39BbuZrofYxtB6WQzFZOn97kIm/Y/iqJ61nLe11+JpnzLdguKI
-	 znjY63NblTOtBdhc0WqoliSOIqHQOxAZY4ff1+0R3PigT+KP/Y4a9kh6LDzkzNXNmllEG
-	 4xFDx0C9RN8fqWx6l8fKvFrznPLJrs5xxfOaEiQnMxTH1A/sp0TO3j0voVGtNAabfWxDy
-	 uokrJ85BQumH9uAy1hQy2dUtk5CB4/C5U/PY6kX9eEmVhGjbbUhaHwnTUS/e0oJgOAA==
+	t=1796803175;
+	b=DpzM6Me3wi2E+7RucG7RK+lKl1MHAJStjR3Mn3P5SdvIePghFMSHUW9cNdxVzsD4TJE6
+	 dxB9R/8Q1gbsqLIdHa7UAMkw8ibVtu0PesmfzdBKYor9pTj2SmPU9xm+L1ah0ajVujMnn
+	 goJllH6xApilueqHcy1rj9B0mDmOiyBJJvaQ/0qSzu79zNYwC1tilawdlhc4PpFAcMwxA
+	 DnzZOxwGZsADOq+cPNlY1FZpxgMnHWRGqOjDjqr4fHslWrA9UwS7SbEfAPbebXVTBcHBZ
+	 c0LFe/GG29qSYl0v5+FsDcVyfByCC6DDcTPL8R6qStEt3LJVQcJ8eCGC1LxVM5Pd8Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802668;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:CC:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=0MF/fAaQJpHVUd2On3FrIygvK8bYfDOo4AbYFiBZAyE=;
-	b=jI1l08/pPaj9/YttsN1Ltq8NCR0H2uJv3D+RMWrPQZ0muda35CyZHZ/ntFEgrJDkl3Fl
-	 iV/r98QYGp4ZOxMz9RuG8Ka4FmDY43bHfHce61Dy8AN12YhmUJQokdatDrI9wCAMp/XW7
-	 O4IcYLCSqY9I1bppMlOhexV3+Uul+UImlU2rxv+ApA4MmBYNkoLI9oHByItTqQMZKGCyE
-	 EQOJncF9tik/jF+OSxbdaY1qY/8z+ciqNNiEhN36LASlJtpJVbCygkIRLc7P9r20NBKtR
-	 Ymy2c+pbQsy0Gj9pt9ft/lGA38laDky3f+sbNgNs3UUh8f36rNrmEVf0YZ2cJx2bU0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803175;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hWSW7vyYItWPTv+VkDYS6N/gz1/0692Zas+npZYbF1E=;
+	b=ekJqsq/HsZO7vPDJQ4+Y0DLYGkJKYzTlCTv2pu7pHyHIbuWqtMDcyojGGA3E8FcoqrDw
+	 ArZqcpBVL6galzTI8CNLHsiUzMTivwZDiZJi5namAw6TfdkXt0d/EAsnQoNNPrvjVNj6o
+	 FvgXu5/7joiNA7/c/6gjwCUmg+ZJJ/T8uN8KEnDcomUNz2qZr2ORYGn/xnca21JnO87uS
+	 7WDs38SiCOnEtuckqxA4tM5KcDBEoXV7rkVKQraD6nlu/gSgAeX6Rn9EKmEFua9nOAbyz
+	 pGXewQy314QLpJLc95Yy4MVKiWONOK9UNQ6hi6oB6fSn4geB9AH7AgQYRFaBIsOQLlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fEJJRCcp;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=midu2HDT;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6147606A31D;
-	Wed,  9 Dec 2026 07:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6147606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF68606A31D;
+	Wed,  9 Dec 2026 07:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF68606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fEJJRCcp
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=0MF/fAaQJpHVUd2On3FrIygvK8bYfDOo4AbYFiBZAyE=;
-	b=fEJJRCcpbLTUCT4887TSfDq9aub1tgpRo7y6bGkNqlFz4p0lIYcJ4XyhdFSF2E1hPmp+Bz1Li
-	kChCtF+47DCXKujdBBkph+vk00CBWaSQGbjvh2Jd85LcCkiVlG1rK8cOZfpEMM0hRgjF325km5f
-	s6QnTrIbkbN4bH2WZGz8Gkk=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jknzf1Jd4zcb2j;
-	Wed,  9 Dec 2026 15:49:34 +0800 (CST)
-Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
-	by mail.maildlp.com (Postfix) with ESMTPS id 57B6140579;
-	Wed,  9 Dec 2026 15:51:05 +0800 (CST)
-Received: from [10.174.176.104] (10.174.176.104) by
- whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 15:51:03 +0800
-Message-ID: <a8414668-7c70-4bf0-b4c4-aac80735612f@huawei.com>
-Date: Wed, 9 Dec 2026 15:51:02 +0800
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=midu2HDT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=hWSW7vyYItWPTv+VkDYS6N/gz1/0692Zas+npZYbF1E=; b=midu2HDT2L5+d1iFAt/4go/RKx
+	oT3v9RgHJYLJ3LdMtKNtGc8z34si1OuNSm4ANFttdCEk3LJe3umU5sOMlH1m8QLnB/IJd8X5MfgF4
+	4cHhhT9U7agdpCfqNbBgsfA79EfwSnpRss1/HiT/G3/GSvq9Sem3m4dpT6+Wg+VAT43mKtuUR15pM
+	qvu73zYovHKdEtzBAr3/NQGkffkC5sypxYV1ZdXu5HviLuVCK+ZAx9WjZMhfjklImrKsJY22RQtD+
+	CkjSRITAML4z5kOrLZfKIDDaXYgoRhDW9x+lf9YJx8Rj4GZlhRGHOcUZusvokMr9cANJDKhHYHhKX
+	9tHMe7SQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbCaB-00000000UWY-3D1b;
+	Wed, 09 Dec 2026 07:59:25 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id D2C5D30033D; Wed, 09 Dec 2026 08:59:21 +0100 (CET)
+Date: Wed, 9 Dec 2026 08:59:21 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Derek Parker <deparker@redhat.com>, bpf@vger.kernel.org, ast@kernel.org,
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+	memxor@gmail.com, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+	dave.hansen@linux.intel.com, x86@kernel.org, mhiramat@kernel.org,
+	oleg@redhat.com, rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
+ access
+Message-ID: <20261209075921.GZ2668564@noisy.programming.kicks-ass.net>
+References: <20261208213000.2441599-1-deparker@redhat.com>
+ <20261208213000.2441599-3-deparker@redhat.com>
+ <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,112 +74,15 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: "liwei (GF)" <liwei391@huawei.com>
-Subject: Re: [PATCH 5/6] tools/rv: Parse the mixed enable state of containers
-To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
-CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-References: <CY8PR19MB70098BF493A3B67418C7B9ABB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <CY8PR19MB700974075298C61A1DB70C3EB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <7b5bbd08396e7478b68c941f1f20e111a1623869.camel@redhat.com>
-Content-Language: en-US
-In-Reply-To: <7b5bbd08396e7478b68c941f1f20e111a1623869.camel@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemk100006.china.huawei.com (7.152.185.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
 
+On Tue, Dec 08, 2026 at 03:24:56PM -0800, Dave Hansen wrote:
 
+> Could you talk a little bit about the decisions you made to implement
+> this with so many low-level pieces of the FPU infrastructure? Are there
+> no other similar users? Was there no code to refactor that can has a
+> similar role but can be reused for this task?
 
-在 2026/11/23 16:24, Gabriele Monaco 写道:
-> On Wed, 2026-11-04 at 17:21 +0800, Wei Li wrote:
->> From: Wei Li <liwei391@huawei.com>
-> ...
-> 
->> --- a/tools/verification/rv/src/in_kernel.c
->> +++ b/tools/verification/rv/src/in_kernel.c
->> @@ -29,21 +29,38 @@ static char *config_reactor;
->>   *
->>   * __does not log errors.
->>   *
->> - * Returns the current status, or -1 if the monitor does not exist,
->> - * __hence not logging errors.
->> + * Returns 0 if disabled, 1 if enabled, 2 if a container with children
->> + * in mixed states, or -1 if the monitor does not exist, __hence not
->> + * logging errors.
-> 
-> Instead of documenting the meaning of integers, why don't you copy the
-> enum here too?
-> It doesn't necessarily need to match (that is, obviously use the same,
-> but if it ever diverges, nothing is going to happen). I think it gets
-> more readable.
-
-Hi Gabriele,
-
-OK, I will use the enum directly.
-
-> 
->>   */
->>  static int __ikm_read_enable(char *monitor_name)
->>  {
->>  	char path[MAX_PATH];
->> -	long long enabled;
->> -	int retval;
->> +	char *buffer;
->> +	int enabled;
->>  
->>  	snprintf(path, MAX_PATH, "rv/monitors/%s/enable", monitor_name);
->>  
->> -	retval = tracefs_instance_file_read_number(NULL, path, &enabled);
->> -	if (retval < 0)
->> +	buffer = tracefs_instance_file_read(NULL, path, NULL);
->> +	if (!buffer)
->>  		return -1;
->>  
->> +	switch (buffer[0]) {
->> +	case '0':
->> +		enabled = 0;
->> +		break;
->> +	case '1':
->> +		enabled = 1;
->> +		break;
->> +	case 'X':
->> +		enabled = 2;
->> +		break;
->> +	default:
->> +		enabled = -1;
->> +	}
->> +
->> +	free(buffer);
->> +
->>  	return enabled;
->>  }
->>  
->> @@ -370,7 +387,8 @@ int ikm_list_monitors(char *container)
->>  			list_monitor = 1;
->>  			printf("%s%-*s %s %s\n", indent ? " - " : "",
->>  			       indent ? MAX_DA_NAME_LEN - 3 :
->> MAX_DA_NAME_LEN,
->> -			       ikm.name, ikm.desc, ikm.enabled ? "[ON]" :
->> "[OFF]");
->> +			       ikm.name, ikm.desc,
->> +			       ikm.enabled == 2 ? "[MIX]" : ikm.enabled ?
->> "[ON]" : "[OFF]");
-> 
-> This double ternary operator needs parentheses, otherwise we are relying
-> on some non-trivial operator precedence rules.
-
-Will fix in v2.
-
-
-Thanks,
-Wei
-
-> 
-> Thanks,
-> Gabriele
-
+Perf has something like this.
