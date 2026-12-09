@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802318;
-	b=BEJLe0s5+xyfalssmntxIFWog17HMw8TPj+Qcq+WQIvOpxeTxUktXt1DhWFoXakowWGP
-	 JMeiagIvNBTBr/d1SU3uuwRbyedkeQxR6uEMVyy0lLeg0O9yDCBbgksLIUptZcxd5Uc3w
-	 ufk7yZ67CpjYiQSsBCXd4v6K34DUtKp5j9XK/5Skh9bjPiCkYRAEsfEYHTClbpC1GBH2B
-	 8NJb17itbZwcYiQx8EUV4IYJHTXoZhmNT+BSdgOkuaq9NgFaueY0TnN2oDvVP6tf2eCDt
-	 pKvpa7R95HVKTezWLTSYk7vBulSanA+mubGMKLAeOTZbv6t34N9xy04eclD9K4c+7UA==
+	t=1796802622;
+	b=dhAotFGXy5IJk1Z4N4Dxvrn5udJtTKjrslX+ItBSYK1oGoakt73fD/IZh8IPJ9EwPxR+
+	 14QGhIIj6Av3i7KYMLLoKmXOUV+0YhjPXmLogBC+M384dyXqU6hDVtP/+lwGyEym/hAff
+	 sVm7xqt8LtedpId7u+zsbRuJcfg2y/bh95tKeMkQva4BTtAhCknLRtd5Dd/bXZ7fTVGe1
+	 hXbMe2tSsvwsRytGlerAijEpQYqd6INA0aqkuTG4Ch77YVjWTMu8Wlj5I8SriODHuW6ck
+	 dgBe6infBzCIudXgSrAKw823N0y31WU8uESaVAHj2tHYIDPdFqQkBQO9DHRErUe8oNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802622;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:From:Subject:To:CC:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-Originating-IP:X-ClientProxiedBy;
-	bh=MlE4388vofqhtRTlKZmACUqx3A2hCBKUFfV08WQTcdk=;
-	b=Ls57UOhakDOw9AoFAHpWyhL6E7W1VD2NdCjAr0P87PI6e9mF+U1UNmVxENuR3dt1I1kQ
-	 b3GrOKs6RFyFEIkmmuEFbERqJhNBWxTEC0kS+Kud1qQu4s+WOw0LHoXmPYeW+bykpZhCK
-	 6LlVF5zLlBmraV4zw9tC0+7VMU70t0qdOG5GIru/J1nfFmxSQ4pItgfCSSzIKQ0Ivhtct
-	 UxE/BahKWcfHa1c2ZPGdMndlVwxhG9le0wG0b0CgDQit5HZOnkc5TVd15RBBoaHTrlO9q
-	 9J5+JeJqAI+xHnz7j5rEwNtqS9yjaFPRZjT+pZa2brG/Cdgl/muCv9Dq9yi94BJgJHA==
+	bh=niAjZsOtCFwX/txpKTxq6n4F+he0TZMmOZvfUJAbm34=;
+	b=ywudBRa3wyM0Zek3hDCwy0eHqXxO6kNe8xZvwcvG0/jUpOtjpQzSy5YD+HOby1iTDkux
+	 nDIqWH0PJeoJTKgJ1jIVE1BglptyR4iZXfvR/US5lFQvZZxbLPFafgkiYT0SrkVjKbAEh
+	 XW3B3Tjoj8mwrzcAcGY5DSgzF2PcLBxeru7txqQtgo61Idp8RAoZFykObtnMb7ajImJY/
+	 gjNvaNp2dn2ILns4NEiZoqVtYe4oHTXmNq0/OAHvRrG3PlnQwCn1kxJg4t9L1lTwzT+1i
+	 5E9vSTyt6mIjKXq6YeH5eTPVVdyghO6g/SCyjU9674Ac31vWGy9uP32G6Si2Gt+6z8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SQwBF6PX;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4YY653nb;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C2A606A336;
-	Wed,  9 Dec 2026 07:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C2A606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BFA606A32D;
+	Wed,  9 Dec 2026 07:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67BFA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SQwBF6PX
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4YY653nb
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=MlE4388vofqhtRTlKZmACUqx3A2hCBKUFfV08WQTcdk=;
-	b=SQwBF6PXYkPIDA1AFVz6dUC49M5a+7frXspV338HhjaSuv+vqRHxBPYaKWMN4obH1BCNoJS4w
-	HaG//Ihiw4Z0VTo2AOJvoaGJVX43oey8Cgy0iKMgTPvp90l2SS3HE85/2dvCpo1+VJIBlHQu/tq
-	kTmMVEl5DwtqNkxB4MOYdoE=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jknrv17FyzRhQX;
-	Wed,  9 Dec 2026 15:43:43 +0800 (CST)
+	bh=niAjZsOtCFwX/txpKTxq6n4F+he0TZMmOZvfUJAbm34=;
+	b=4YY653nbSncG166v0iiSPrrfMlzsg+6MKvRHTDmvFzW1roWf2CY4wrohQd4ENuuVRlJVmu2kg
+	g39aWLKWVA1LnPuD43l+BtIMamE+MRoeZ8s+YQDNupQ8ieaNjGwnCQs9bBNvGI65GiIvBEpAcYI
+	AxzaAo4s62GxvdnX3B768cY=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jknym5LKyzKm6b;
+	Wed,  9 Dec 2026 15:48:48 +0800 (CST)
 Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0D7274056E;
-	Wed,  9 Dec 2026 15:45:12 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 1954740572;
+	Wed,  9 Dec 2026 15:50:18 +0800 (CST)
 Received: from [10.174.176.104] (10.174.176.104) by
  whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 15:45:10 +0800
-Message-ID: <a61d06d7-7493-43a6-95d5-29af5cfbcedb@huawei.com>
-Date: Wed, 9 Dec 2026 15:45:09 +0800
+ 15.2.2562.56; Wed, 9 Dec 2026 15:50:16 +0800
+Message-ID: <9d766e1a-7800-47a9-ba6d-254d6edfb243@huawei.com>
+Date: Wed, 9 Dec 2026 15:50:15 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -64,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: "liwei (GF)" <liwei391@huawei.com>
-Subject: Re: [PATCH 1/6] rv: Mark diverged child reactors with a star
+Subject: Re: [PATCH 2/6] rv: Update monitors through a quiesce helper
 To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
  Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
@@ -72,100 +72,212 @@ To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
 	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
 CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
 References: <CY8PR19MB70098BF493A3B67418C7B9ABB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <CY8PR19MB700998CE5DB06F45985926E8B7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <7715326a01e3cd906829bde394663d449241f17e.camel@redhat.com>
+ <CY8PR19MB7009AD3DA7BC39C8D5419B1EB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <adf958e52bab320a5568ae5786435979d9a904a1.camel@redhat.com>
 Content-Language: en-US
-In-Reply-To: <7715326a01e3cd906829bde394663d449241f17e.camel@redhat.com>
+In-Reply-To: <adf958e52bab320a5568ae5786435979d9a904a1.camel@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  whupemk100006.china.huawei.com (7.152.185.214)
 
-Hi Gabriele,
 
-Thanks for the review and sorry for the long delay, I just got back from vacation.
 
-在 2026/11/23 16:03, Gabriele Monaco 写道:
+在 2026/11/23 16:19, Gabriele Monaco 写道:
 > On Wed, 2026-11-04 at 17:21 +0800, Wei Li wrote:
 >> From: Wei Li <liwei391@huawei.com>
 >>
->> Each nested monitor carries its own reactor pointer. Writing a reactor
->> to a single nested monitor leaves the container view unchanged. The user
->> cannot see the divergence.
+>> The reactor swap inlines the disable-update-re-enable pattern in
+>> monitor_swap_reactors_single(). The nested flag splits one helper into
+>> two behaviors. The container path re-enables every nested monitor,
+>> including the ones the user left off. This abnormal logic seems to be a
+>> temporary strategy from the comments.
 >>
->> Print a "*" after the selected reactor of a container when a nested
->> monitor uses a different one.
+>> Add rv_update_monitor() helper with callback for generic update
+>> processing. A monitor is updated with it quiesced and keeps its enabled
+>> state, including the children of a container.
 >>
 >> Signed-off-by: Wei Li <liwei391@huawei.com>
 >> ---
+>>  kernel/trace/rv/rv.c          | 49 +++++++++++++++++++++++++++++++++++
+>>  kernel/trace/rv/rv.h          |  2 ++
+>>  kernel/trace/rv/rv_reactors.c | 34 +++++-------------------
+>>  3 files changed, 58 insertions(+), 27 deletions(-)
+>>
+>> diff --git a/kernel/trace/rv/rv.c b/kernel/trace/rv/rv.c
+>> index 29f155c6968b..4e689d4590ae 100644
+>> --- a/kernel/trace/rv/rv.c
+>> +++ b/kernel/trace/rv/rv.c
+>> @@ -289,6 +289,19 @@ static int rv_enable_single(struct rv_monitor *mon)
+>>  	return retval;
+>>  }
+>>  
+>> +static int rv_update_single(struct rv_monitor *mon, rvmon_update_fn_t update,
+>> void *data)
 > 
-> This type of notation is new right?
-> It's a fine addition, but I wonder if the reactor in a container monitor when
-> "dirty" means anything: for all we know, all nested monitors could have a
-> different reactor.
->
-> Wouldn't it be clearer to use something like a new line with [mixed] (or any
-> other notation already used elsewhere)?
+> So are you passing a function and a void* only not to export enable/disable
+> functions?
+> It's probably simpler if you handle this directly in rv_reactors.c
+> Kinda like it is right now but with your new logic.
+> 
 
-It is indeed somewhat confusing here — the "*" annotation simply indicates that
-the nest monitor's reactor has been changed. However, changing it to [mixed] doesn't
-seem to convey much additional information; rather, it may raise the question of
-whether "mixed" itself is also a kind of reactor.
+Hi Gabriele,
 
-If appropriate, perhaps we could consider marking all enabled reactors with "[]"?
-which might make things clearer and more intuitive.
+It's not so much about avoiding exporting the enable/disable functions. The idea was
+to abstract this as a monitor update method, which in principle isn't limited to the
+reactor updating — I think that's a more generic and elegant design in the kernel. I'd
+greatly appreciate hearing your thoughts on this approach.
 
 
-Thanks，
+Thanks,
 Wei
 
-> 
 > Thanks,
 > Gabriele
 > 
->>  kernel/trace/rv/rv_reactors.c | 20 +++++++++++++++++++-
->>  1 file changed, 19 insertions(+), 1 deletion(-)
->>
->> diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
->> index 8e57a95d446b..ea52f50e6453 100644
->> --- a/kernel/trace/rv/rv_reactors.c
->> +++ b/kernel/trace/rv/rv_reactors.c
->> @@ -134,6 +134,21 @@ static const struct file_operations
->> available_reactors_ops = {
->>  	.release = seq_release
->>  };
+>> +{
+>> +	int retval = 0;
+>> +	int enabled;
+>> +
+>> +	enabled = __rv_disable_monitor(mon, true);
+>> +	update(mon, data);
+>> +	if (enabled)
+>> +		retval = rv_enable_single(mon);
+>> +
+>> +	return retval;
+>> +}
+>> +
+>>  static void rv_disable_container(struct rv_monitor *mon)
+>>  {
+>>  	struct rv_monitor *p = mon;
+>> @@ -321,6 +334,22 @@ static int rv_enable_container(struct rv_monitor *mon)
+>>  	return retval;
+>>  }
 >>  
->> +static bool monitor_reactor_is_dirty(struct rv_monitor *mon)
+>> +static int rv_update_container(struct rv_monitor *mon, rvmon_update_fn_t
+>> update, void *data)
 >> +{
 >> +	struct rv_monitor *p = mon;
+>> +	int retval = 0;
+>> +
+>> +	list_for_each_entry_continue(p, &rv_monitors_list, list) {
+>> +		if (retval || p->parent != mon)
+>> +			break;
+>> +		retval = rv_update_single(p, update, data);
+>> +	}
+>> +	if (retval)
+>> +		rv_disable_container(mon);
+>> +	update(mon, data);
+>> +	return retval;
+>> +}
+>> +
+>>  /**
+>>   * rv_disable_monitor - disable a given runtime monitor
+>>   * @mon: Pointer to the monitor definition structure.
+>> @@ -355,6 +384,26 @@ int rv_enable_monitor(struct rv_monitor *mon)
+>>  	return retval;
+>>  }
+>>  
+>> +/**
+>> + * rv_update_monitor - update and reenable a given runtime monitor
+>> + * @mon: Pointer to the monitor definition structure.
+>> + * @update: Pointer to the monitor update callback.
+>> + * @data: Context data passed to the update().
+>> + *
+>> + * Returns 0 on success, error otherwise.
+>> + */
+>> +int rv_update_monitor(struct rv_monitor *mon, rvmon_update_fn_t update, void
+>> *data)
+>> +{
+>> +	int retval;
 >> +
 >> +	if (rv_is_container_monitor(mon))
->> +		list_for_each_entry_continue(p, &rv_monitors_list, list) {
->> +			if (p->parent != mon)
->> +				break;
->> +			if (p->reactor != mon->reactor)
->> +				return true;
->> +		}
+>> +		retval = rv_update_container(mon, update, data);
+>> +	else
+>> +		retval = rv_update_single(mon, update, data);
 >> +
->> +	return false;
+>> +	return retval;
 >> +}
 >> +
 >>  /*
->>   * Monitor's reactor file.
+>>   * interface for enabling/disabling a monitor.
 >>   */
->> @@ -143,7 +158,10 @@ static int monitor_reactor_show(struct seq_file *m, void
->> *p)
->>  	struct rv_reactor *reactor = container_of(p, struct rv_reactor,
->> list);
+>> diff --git a/kernel/trace/rv/rv.h b/kernel/trace/rv/rv.h
+>> index 2c0f51ff9d5c..d0e89b8a66ac 100644
+>> --- a/kernel/trace/rv/rv.h
+>> +++ b/kernel/trace/rv/rv.h
+>> @@ -26,8 +26,10 @@ extern struct mutex rv_interface_lock;
+>>  extern struct list_head rv_monitors_list;
 >>  
->>  	if (mon->reactor == reactor)
->> -		seq_printf(m, "[%s]\n", reactor->name);
->> +		if (monitor_reactor_is_dirty(mon))
->> +			seq_printf(m, "[%s]*\n", reactor->name);
->> +		else
->> +			seq_printf(m, "[%s]\n", reactor->name);
->>  	else
->>  		seq_printf(m, "%s\n", reactor->name);
->>  	return 0;
+>>  struct dentry *get_monitors_root(void);
+>> +typedef void (rvmon_update_fn_t)(struct rv_monitor *mon, void *data);
+>>  int rv_disable_monitor(struct rv_monitor *mon);
+>>  int rv_enable_monitor(struct rv_monitor *mon);
+>> +int rv_update_monitor(struct rv_monitor *mon, rvmon_update_fn_t update, void
+>> *data);
+>>  bool rv_is_container_monitor(struct rv_monitor *mon);
+>>  bool rv_is_nested_monitor(struct rv_monitor *mon);
+>>  
+>> diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
+>> index ea52f50e6453..06f21bcdd6cf 100644
+>> --- a/kernel/trace/rv/rv_reactors.c
+>> +++ b/kernel/trace/rv/rv_reactors.c
+>> @@ -177,45 +177,25 @@ static const struct seq_operations
+>> monitor_reactors_seq_ops = {
+>>  	.show	= monitor_reactor_show
+>>  };
+>>  
+>> -static void monitor_swap_reactors_single(struct rv_monitor *mon,
+>> -					 struct rv_reactor *reactor,
+>> -					 bool nested)
+>> +static void monitor_update_reactor(struct rv_monitor *mon, void *data)
+>>  {
+>> -	bool monitor_enabled;
+>> +	struct rv_reactor *reactor = data;
+>>  
+>> -	/* nothing to do */
+>> -	if (mon->reactor == reactor)
+>> +	if (mon->reactor == data)
+>>  		return;
+>>  
+>> -	monitor_enabled = mon->enabled;
+>> -	if (monitor_enabled)
+>> -		rv_disable_monitor(mon);
+>> -
+>>  	mon->reactor = reactor;
+>>  	mon->react = reactor->react;
+>> -
+>> -	/* enable only once if iterating through a container */
+>> -	if (monitor_enabled && !nested)
+>> -		rv_enable_monitor(mon);
+>>  }
+>>  
+>>  static void monitor_swap_reactors(struct rv_monitor *mon, struct rv_reactor
+>> *reactor)
+>>  {
+>> -	struct rv_monitor *p = mon;
+>> -
+>> -	if (rv_is_container_monitor(mon))
+>> -		list_for_each_entry_continue(p, &rv_monitors_list, list) {
+>> -			if (p->parent != mon)
+>> -				break;
+>> -			monitor_swap_reactors_single(p, reactor, true);
+>> -		}
+>>  	/*
+>> -	 * This call enables and disables the monitor if they were active.
+>> -	 * In case of a container, we already disabled all and will enable
+>> all.
+>> -	 * All nested monitors are enabled also if they were off, we may
+>> refine
+>> -	 * this logic in the future.
+>> +	 * Update the reactor with the monitor quiesced: enabled monitors are
+>> +	 * disabled, updated and re-enabled, disabled ones are only updated.
+>> +	 * Children of a container keep their enabled state.
+>>  	 */
+>> -	monitor_swap_reactors_single(mon, reactor, false);
+>> +	rv_update_monitor(mon, monitor_update_reactor, reactor);
+>>  }
+>>  
+>>  static ssize_t
 > 
-> 
+
