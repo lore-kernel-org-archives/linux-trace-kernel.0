@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779318;
-	b=3h9V1Odp0fogCSQtESk7HnxoBx/q+m//IfUOMz7shPoM3Ud2Gv/W95ETP3hLr59zK30g
-	 bQyiLnDixU4BPIViPcf/FtO3PU93rROVQ9+bRvvCUY31q8SJG8BZHqEcXIGVkLjYLSIM/
-	 iRQVJoAFMiuRdoJA0IkfLuHIpEx+swaYtdb46ni2hkjV4k7LUPBSB0y3nKcemQFYphP8T
-	 +tsPzVGvZtzImDciNWBwqwX6p7KaiYpAJSZai6hjtrvyfUsLfgagSixPXVGp0kbHybTvc
-	 x8SP1KoX0hAQLBUaV/tasZJLrA4C7tQHJWRDBE+Bz1E/RDjYTIY4d8bJo9gwKeaMkeA==
+	t=1796781251;
+	b=qdtHuN8uEzuXLdsDMK1EUouMNqOB1WfaoMNnqLQ5Orc/CHLBz+pRGesR16OCiPPwPVVH
+	 Xkop1ALY263S/kiL/slD+NoFDsDjgxmflp656LpbJjnQsW6DSdTaiREnk/CS+4HlJE3Uu
+	 Sow/Z9mQRLMTOOEhH1eBDUyVRayqKoUMMNwf2ysuujx4eL31K05tT+3GYtUtVzu73V4yF
+	 MNrWZH/FFGl0O9a4SPC2bitvx22Qs1gbxsvUtDbYDDUXR0taOWmxRFpPy/6WedgFOHB4n
+	 rxRVI8euWxAanCl1Bo9PX1jotuqyqtNKt9soyHvHGnq1mijIxwwOadLT5zSVkvQ4xGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779318;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=j7eP/rmc5x+fb0z+YImUzKIibcc/QwXeh/bLWgTvR3A=;
-	b=y3+vmsiHeAodbCpPz1hzvZtBmWIlgJuifDiYfS7Zal3eAyMkhKjHQsqInRW5GSsVijZL
-	 aeWYHa6K8+6du46uSssjrbx2JgdT2/hVtQ/a2vhhHlWn79oVJ9aE4DUxHF6FKZm1PI4fY
-	 SqIEL91MCfljubdAb7M9FNxgVq3PxVjkgXG0eCHMNpceBdbJHdXnQNDVaC0yluqpACA8X
-	 s+aNWp1cGVO1vpJGfMQc0tMLn6v2Km8oj1V3ddcMkjs++L005sTuhD77VNj6g1yRzk6Z9
-	 xuieJdlywlvtSAC2frvmcnexIqvX0y8RpjIUPTp54v7PJq8SxPY4AhFQGtX0sfF4/Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781251;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Sd6EfWqjQf1KaqQ17Yi0vwAEJRAsMgjq8Isjo1y9WZI=;
+	b=xYKLQCCCjD+lVgJ40AP0i4pWWU2Fmcxt0coXvy+Wee/i3oXVSxpaoek1OqjNc3wucpKb
+	 y93YZInGP1v2TeCeRfCEDek11I9ouw0C9IMkIP1SliTSwvk8AjHp3cldAfM9AFDHBRba5
+	 bLXOi+gWRa5IbwDw3788g51hai02ykgbRfLgnJP8EcNSfSj4DLN7JXGTpzkJZKDaRf3y1
+	 RuixmL58QoUEkMiATegTMMZGavz4UViexxVbjMTIeSYCQCko0D0eYkwcXE1fGA1lkaFQs
+	 rg0p1bJYHbwlrbfux+9NwjSVycXQU78FT67if9XA2fTySDLpdVFl+2U0nIwxBSmlwww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hdt/IuSI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=carYqPKF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC13E606A31D;
-	Wed,  9 Dec 2026 01:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB3B606A31D;
+	Wed,  9 Dec 2026 01:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdt/IuSI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2AC1F00936;
-	Wed,  9 Dec 2026 01:21:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=carYqPKF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE1A91F00A06;
+	Wed,  9 Dec 2026 01:54:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796779317;
-	bh=j7eP/rmc5x+fb0z+YImUzKIibcc/QwXeh/bLWgTvR3A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hdt/IuSIQZWDC/6w5twJOH6EWU1v6r+W1kb59pF/qwzFygW2g8zIOAmXRRco7OAux
-	 pwICAGyikHo/RHf9Y6ifcGNjWUWU61cn9YfVemzUO4itAFNXGGxVv8UaGtn5qcGb8x
-	 vwTPsKGwEJ1RhSAj8ZfZ9rRBrI2YIi3pSGhgnLsaInid3e6wu+PhwqvcfXbNaN0Bnv
-	 aNLvnoOgHnNeSmWzkelfQKPZh04UcFkzpwAzDINuJqnsN+1FZkCN+xENIugDIJZ34d
-	 QBS9enreoqzvUHTOb7ujcG0agkOlsJfoLgQK5K9JW0uyl82QGGn2oKQe9FTlYnuRg8
-	 tGC+omxOuqnpA==
-Message-ID: <sashiko-outbox-257792@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Randy Dunlap" <rdunlap@infradead.org>
-Cc: linux-scsi@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261209011104.2861034-5-rdunlap@infradead.org>
-References: <20261209011104.2861034-1-rdunlap@infradead.org>
- <20261209011104.2861034-5-rdunlap@infradead.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796781251;
+	bh=Sd6EfWqjQf1KaqQ17Yi0vwAEJRAsMgjq8Isjo1y9WZI=;
+	h=From:To:Cc:Subject:Date;
+	b=carYqPKFs31xMog5bA/EdPduOFIvxexcP442F0emB3CcVTM5ME43+yic7dVPQCMgR
+	 ay+uxIL1S0fwnADN2u1TERQg5epNGu4AkBYHsqs6p4gJQoGVilP9e/J/Mj5KAS9Epc
+	 qICOdzR9fZuZ1l1wfrreakwUe5bxhD2N/440Oq99OwE0Y42YgFG6ujpdtEdC4wudu+
+	 9uIKHM+fkBFkt4UMzoS8s1M9ljy6fQD2QESAsmG6tcgCtfiD+5kedrDULsODaOyWYz
+	 4f6s+HBS46OLVr72qxuqBusGflzKTPzprjeAxNRg8HG5/uWPDrG0M+vOIJyHP/JC8w
+	 9+jOG9zpEvtAg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, "Masami Hiramatsu" <mhiramat@kernel.org>
+Subject: [PATCH 0/3] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Wed, 09 Dec 2026 10:54:08 +0900
+Message-ID: <20261209014332.61784-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,92 +55,57 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:21:57 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] block: removing BLK* ioctls from uapi/linux/fs.h breaks
-  UAPI compatibility
-- [Medium] block: include/uapi/linux/blkpg.h uses __u64 without
-  including linux/types.h
---
+Hi,
 
-commit dc5ca666d3129556954c195082c131c175cc28c0
-Author: Randy Dunlap <rdunlap@infradead.org>
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (`kernel/kprobes.c`). These issues were found while formally
+modeling and verifying the kprobes/optprobe state machine in Lean 4.
 
-block: move block IO controls from fs.h to blkpg.h
+Summary of changes:
 
-This commit moves the BLK* ioctl macro definitions from
-include/uapi/linux/fs.h to include/uapi/linux/blkpg.h and updates
-Documentation/userspace-api/ioctl/ioctl-number.rst accordingly.
+1. Cool optprobes when dequeuing from `optimizing_list` in
+   `unoptimize_kprobe()`. Because `optimize_kprobe()` sets
+   `KPROBE_FLAG_OPTIMIZED` before waiting for a Tasks RCU grace period,
+   x86 `setup_detour_execution()` can already redirect INT3 hits into
+   `op->optinsn.insn`. Moving the optprobe to `cur->cooling_list` and
+   kicking the optimizer prevents `unregister_kprobe()` from freeing
+   `op->optinsn.insn` before in-flight tasks drain.
 
-> diff --git a/include/uapi/linux/blkpg.h b/include/uapi/linux/blkpg.h
-> index d0a64ee97c6df..ef43d56a9eed3 100644
-> --- a/include/uapi/linux/blkpg.h
-> +++ b/include/uapi/linux/blkpg.h
-> @@ -5,8 +5,50 @@
->  #include <linux/compiler.h>
->  #include <linux/ioctl.h>
-> =20
-> +#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 =3D read-writ=
-e) */
+2. Fix `reuse_unused_kprobe()`, `do_unoptimize_kprobes()`, and
+   `unoptimize_kprobe()` when kprobes are globally disarmed or when the
+   reused probe cannot stay optimized. Check
+   `kprobe_disabled(&op->kp) || kprobes_all_disarmed` when disarming
+   unoptimized probes so no dangling INT3 is left in kernel text while
+   `kprobes_all_disarmed` is true. Pass the newly registered probe `p`
+   to `reuse_unused_kprobe(ap, p)` so it forcibly unoptimizes and
+   disarms onto `cooling_list` when `kprobe_disabled(p) ||
+   kprobes_all_disarmed`, checks `kprobe_optready(ap)` before clearing
+   `KPROBE_FLAG_DISABLED`, and falls back to an armed normal breakpoint
+   on `cooling_list` if `p->post_handler` is set or `optimize_kprobe()`
+   cannot resume optimization.
 
-[ ... ]
+3. Clear `KPROBE_FLAG_DISABLED` on the target probe (or aggregator) in
+   `enable_kprobe()` even when `kprobes_all_disarmed` is true, gating
+   only `arm_kprobe(p)` on `!kprobes_all_disarmed`. Previously,
+   `enable_kprobe()` returned 0 while leaving `p` marked disabled,
+   causing a subsequent `arm_all_kprobes()` to skip it and leave the
+   enabled kprobe permanently unarmed.
 
-> +#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
+Thank you,
 
-[Severity: Medium]
-Does include/uapi/linux/blkpg.h need #include <linux/types.h> for
-BLKGETDISKSEQ?
+Masami Hiramatsu (3):
+  kprobes: Cool optprobe when dequeuing from optimizing_list
+  kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+  kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
 
-scripts/headers_install.sh strips #include <linux/compiler.h>, leaving
-only <linux/ioctl.h>, which does not define __u64.  Userspace code
-including <linux/blkpg.h> without <linux/types.h> will fail to compile
-when expanding BLKGETDISKSEQ, which previously relied on <linux/fs.h>.
+ kernel/kprobes.c | 89 ++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 67 insertions(+), 22 deletions(-)
 
-[ ... ]
 
-> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-> index 4f5a3a31a93f2..825f780a50b0a 100644
-> --- a/include/uapi/linux/fs.h
-> +++ b/include/uapi/linux/fs.h
-> @@ -272,54 +272,6 @@ struct file_attr {
->  #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
->  #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
-> =20
-> -/* the read-only stuff doesn't really belong here, but any other place is
-> -   probably as bad and I don't want to create yet another include file. =
-*/
-> -
-> -#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 =3D read-writ=
-e) */
-> -#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 =3D read_writ=
-e) */
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ ... ]
-
-> -#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in byte=
-s (u64 *arg) */
-
-[ ... ]
-
-> -#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
-
-[Severity: Critical]
-Does removing the BLK* ioctl definitions from include/uapi/linux/fs.h
-without an #ifndef __KERNEL__ include of <linux/blkpg.h> break userspace
-UAPI source compatibility?
-
-Userspace programs relying on <linux/fs.h> for these ioctls will fail to
-build against updated kernel headers.  In-tree, backing_file_tgt_init()
-in tools/testing/selftests/ublk/common.c gets BLKGETSIZE64 via kublk.h
--> linux/io_uring.h -> linux/fs.h and fails to compile.
-
-Adding an #ifndef __KERNEL__ include of <linux/blkpg.h> in
-include/uapi/linux/fs.h, matching the existing includes of
-<linux/fscrypt.h> and <linux/mount.h>, would decouple kernel builds
-while preserving userspace compatibility.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209011104.2861=
-034-1-rdunlap@infradead.org?part=3D4
