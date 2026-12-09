@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845501;
-	b=EeoURYCcSGpepe0HA5ZJBEXAEuEmjTpYVtpLO2rt9PYG81Sh06ldTGqn0gGXS85rU5j6
-	 CMnjBtN80NKC8LMaQbhntl9fYAuNqXRczijta1Qh27VqHFSQWVKKFL/64WQaJxeI34AmT
-	 C9dBsoyaDrLT+gG0INaa+4oSmQyoafkUt7UB0B44eNV1jMXJ6blR2ZLUzaiapGl1WHl1A
-	 plyMS/fhwYSFtq3SBjzlyZKo32pvfQGBlJG5VfNR1j1gTn3NLXJiuBsbEzpKBhMUpul93
-	 WiiVoEv0CbLusgVuWUHt2IgJWlttUNcQ6r4TDcJV/iJYxjNsq4KseaNYNNmMHkkb+4g==
+	t=1796845503;
+	b=hs3LGei6n44cDiBDjcvfAymMjM9gS2wzFpLv9osWdwk7JGpL5aISveBD8G7vWP3aYlNd
+	 wS/sJbEPZl/B87SPvtlFVUUunObqGnt5zbEEe8eViitrz8If/TffvoAl+9p5bWJVK7IWt
+	 jds5LotFfNZiYUY/JxKyWYo8WApXOfKvRWfBc7liP9WVVAAnUZgdhJNnWg5mzMwcvRlVr
+	 WIilF0V4EUfQ68pGEtn3qz8wQqN2y7zjrWX3RaVHn4jIT22UyqfeftR+U4KUZTG80hIJR
+	 akNr10qQRlyrc2V0hmYHsEjEa8ahH3lNibcWI2n9Xh1DMop/SmAx7d0YqOX6P7ozitw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845503;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
-	b=M5xtxIqeM08b9K5wUZZ3x62r+Jo0wV4kxB5BRVgIzVCJzjzWeuLig7Pf2fuMUi4tk7DZ
-	 YwIWjn5UKtuMMGmTeNLRObGNNG8Ap2Rw1Ur4/SVk9mcrUektS3kOg0kfFYvUGLg9zFXpF
-	 kcGM8Dr0ASbLRZLlaLDCZyWi2i5DbrspF8M++RFm1FCrVOoMEGXbIMfiwTaoJpnuHR3cx
-	 jGd8q0VigTmlIeBRF1F4qO0GnyWqkupTibZ3eHM2KuTMu/d69ZRGfEAzmAEOlOTeOQytA
-	 k5whAZ/YLg0IwNYl2q3wq9I7KYx0t95wdNP8PRv8r4YDHaH8Lpoijd/iVGMpl43xBIg==
+	bh=SWQHgmtZg6MEF8fKyRXhuIYyTq6vii+mfz7UfV0OxOc=;
+	b=VCS2+gYGVWdj7+7mryunJdYIREBzajq8KetDhjf0W7+zwtaD9ZnEJ5AUHTdPwWjCz094
+	 9wODExOCBveUW+7qWyaJCnpbEpmYS/HT0c3ihpbJkkLBAoY071SW5sCcFR3smz8Fricyg
+	 BHWBSaIqYJ0STGQiLU9J5tIVBQoZourON55cRp/VfJQQEsvezW/QsTG+gwfAOr4GtkjqB
+	 iiwr4UHluPuw17NHn3QuVKDOBiBkpdjzdj/ZbvSetqnLld7bXq04YGsETQDNH2NtSt4OA
+	 85V4lsbek22C1R4KagfQQS4iZ13vO4nQl6cLqohMcBfek+xXdGyJdj4bzpmZQkS2p6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y6/CLgGS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI2yMfz8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD4D606A325
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FCD606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:45:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6/CLgGS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026A51F0092B;
-	Wed,  9 Dec 2026 19:44:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI2yMfz8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0747D1F00A07;
+	Wed,  9 Dec 2026 19:45:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845501;
-	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
+	s=k20260515; t=1796845503;
+	bh=SWQHgmtZg6MEF8fKyRXhuIYyTq6vii+mfz7UfV0OxOc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y6/CLgGScFXPIEcPbiOCxddp66UoBPOcOSKu7QOv3Lo81iRORVOVBlMBa1JE3MGFv
-	 lTlqabE7Wf0pjRaCwL7a1THUNmY/0bEwtMsf8iVBzPRsehHZFDc+U/rHanS7ZO+2bG
-	 ekU0lygvnFZ6Qrjp2kn1kgkLIOrL7utUSoHZ8YXQc+HgH7hHdQ4/hNXSzy5sZTOOti
-	 QH6BOiYmJdLRUodl852hnkDn5/Mh4WrhK9nz/ZRYjJgUA5l1YyRrPMnNVBNMrM/mOj
-	 /ncZrBgJXUq4alrAdO1MyBBFguon2m7jSGrSDbBbefiV7BnfP3TQVMoUS5M5iEIOd8
-	 2rBE52dfcrQiQ==
-Message-ID: <sashiko-outbox-259534@kernel.org>
+	b=HI2yMfz8S6go8Vr3WvoDOLQZ9b+qIy9Vo0p5q+eOFoi1i88x9oi1TEUaSu4Ly20I3
+	 aF+jLBx2Yc4mCmlUjhZYllUQndrN9gKg8qdQ8aWuJ/fXLjfVNoiW5Ohwi82lkfSqWI
+	 RMk7PyD4X6ASRaYCkpbUt8qKYgAi8q6zXW9y6qr6wwCvgHcs3cwZ1vNviz1TXA+zov
+	 WUCXjXwzrSw3WWvrTsb6oGtoLGXBC1a6DH8ebMarZzMIeQdDr3JSWxd8zi5UrDoQbH
+	 8E5qzXngc71bCtJD3CMZwq056dGhfho38EGN+7+gh0HwIzPrjOtNn9sLXd5VmzLo5R
+	 MPPRBnFeftOOg==
+Message-ID: <sashiko-outbox-259535@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is
- left after MADV_FREE
+Subject: Re: [RFC PATCH 2/5] selftests/mm: add a test for MADV_UNFREE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Hirotaka
  Yamagata" <hiro@pisnp.net>
 Cc: ljs@kernel.org, david@kernel.org, akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
+In-Reply-To: <20261209183228.1312235-3-liam@infradead.org>
 References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
  <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
+ <20261209183228.1312235-3-liam@infradead.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -63,211 +62,176 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:44:59 +0000
+Date: Wed, 09 Dec 2026 19:45:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] mm: madvise_unfree_pmd_entry() skips migration and
-  device-private entries
-- [High] mm: missing cond_resched() on huge-PMD paths in
-  madvise_unfree_pmd_entry()
-- [Medium] mm: khugepaged lazyfree checks miss folio_test_dirty() for
-  MADV_UNFREE
-- [Medium] mm: MADV_UNFREE dirty file-LRU folios skipped by AutoNUMA
-  balancing
-- [Medium] mm: file reclaim splits PMD THPs and flushes TLBs for
-  MADV_UNFREE folios
-- [Medium] mm: missing flush_tlb_batched_pending() in
-  madvise_unfree_pmd_entry()
-- [Medium] mm: madvise_unfree_pmd_entry() omits folio_pte_batch() for
-  large folios
+- [Medium] selftests/mm: TEST_F(unfree, half) never runs MADV_PAGEOUT on
+  the unfreed half
+- [Low] selftests/mm: huge_pmd fails instead of skipping when
+  pmd_psize() returns 0
+- [Low] selftests/mm: FIXTURE_SETUP(unfree) fixed cpu_set_t breaks
+  >1024-CPU pinning
+- [Low] selftests/mm: TEST(refused) silently skips MAP_DROPPABLE on any
+  mmap() error
+- [Low] selftests/mm: small_pages fixture allocates PMD-sized region on
+  large-PMD archs
 --
 
-commit cf602c168aed5c186cba29223526cf5b502036a0
+commit abe94e323e2b7e7c4daabe9329f62d5fc2335140
 Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
+selftests/mm: add a test for MADV_UNFREE
 
-This commit adds the MADV_UNFREE madvise() behavior, which marks mapped
-anonymous folios in the given range dirty so that reclaim keeps them
-instead of discarding them as lazyfree.
+This commit adds the madv_unfree selftest to verify that MADV_UNFREE
+preserves pages across MADV_PAGEOUT for small and PMD-mapped huge pages,
+leaves already freed pages freed, and rejects shmem and droppable VMAs.
 
-Link: https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.=
-net/
-
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 66600e82605c2..35f2c7f2693c6 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_be=
-havior *madv_behavior)
+> diff --git a/tools/testing/selftests/mm/madv_unfree.c b/tools/testing/sel=
+ftests/mm/madv_unfree.c
+> new file mode 100644
+> index 0000000000000..a9aa2cbd0235e
+> --- /dev/null
+> +++ b/tools/testing/selftests/mm/madv_unfree.c
+> @@ -0,0 +1,303 @@
 
 [ ... ]
 
-> +static void madvise_unfree_folio(struct folio *folio)
+> +FIXTURE_SETUP(unfree)
 > +{
-> +	if (!folio_test_anon(folio))
-> +		return;
+> +	cpu_set_t one;
+> +	int cpu;
 > +
-> +	if (!folio_test_dirty(folio))
-> +		folio_mark_dirty(folio);
+> +	page_size =3D getpagesize();
+> +
+> +	/*
+> +	 * MADV_FREE moves pages to the lazyfree state through a per-CPU batch
+> +	 * that later calls drain on the CPU they run on. Stay on one CPU so
+> +	 * that the tests know which state they are looking at.
+> +	 */
+> +	cpu =3D sched_getcpu();
+> +	if (cpu >=3D 0) {
+> +		CPU_ZERO(&one);
+> +		CPU_SET(cpu, &one);
+> +		sched_setaffinity(0, sizeof(one), &one);
+> +	}
+
+[Severity: Low]
+Can this silently leave the test unpinned on systems with more than 1024
+CPUs?
+
+When sched_getcpu() returns a CPU at or above CPU_SETSIZE, CPU_SET() leaves
+an empty mask and sched_setaffinity() fails with EINVAL, which is ignored.
+If the task migrates, folios stay queued on another CPU's lazyfree batch,
+causing spurious skips or pageout_until_zero() timeouts.
+
+Allocating the mask dynamically with CPU_ALLOC(cpu + 1) and checking the
+return value of sched_setaffinity(), as pin_to_current_cpu() in
+madv_cold_pageout.c does, would avoid this.
+
+> +
+> +	self->len =3D read_pmd_pagesize();
+> +	if (!self->len)
+> +		self->len =3D 2UL << 20;
+> +	self->area_len =3D 2 * self->len;
+> +	self->area =3D mmap(NULL, self->area_len, PROT_READ | PROT_WRITE,
+> +			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+[Severity: Low]
+Does the small_pages variant need a PMD-sized region here?
+
+On architectures with 64 KiB base pages such as arm64, PMD size is 512 MiB,
+so each small_pages test maps 1 GiB and faults 512 MiB multiple times even
+though it disables THP with MADV_NOHUGEPAGE.  That risks OOM in small test
+VMs or hitting the 30-second harness timeout when swap is enabled.
+
+Using a modest multiple of page_size when !variant->thp would avoid tying
+small-page tests to the architecture's PMD size.
+
+[ ... ]
+
+> +	if (variant->thp) {
+> +		if (madvise(self->p, self->len, MADV_HUGEPAGE))
+> +			SKIP(return, "MADV_HUGEPAGE is not supported");
+> +		fill(self->p, self->len);
+> +		if (!check_huge_anon(self->p, self->len, 1, self->len))
+> +			SKIP(return, "no huge page was given");
+
+[Severity: Low]
+Will the huge_pmd variant fail instead of skipping when sysfs does not expo=
+se
+hpage_pmd_size?
+
+When THP is enabled in the kernel but hpage_pmd_size cannot be read,
+read_pmd_pagesize() returns 0, self->len falls back to 2 MiB, and
+madvise(MADV_HUGEPAGE) still succeeds.  check_huge_anon() then calls
+__check_huge(), which exits with KSFT_FAIL instead of returning false:
+
+tools/testing/selftests/mm/vm_util.c:__check_huge() {
+    ...
+	pmd_pagesize =3D pmd_psize();
+	if (!pmd_pagesize)
+		ksft_exit_fail_msg("reading PMD pagesize failed\n");
+    ...
+}
+
+The 2 MiB fallback also does not match the real PMD size on architectures
+with non-4 KiB base pages, and read_pmd_pagesize() is only a temporary
+compatibility alias for pmd_psize().  Calling pmd_psize() directly and
+skipping when variant->thp is set and it returns 0 would avoid the failure.
+
+[ ... ]
+
+> +/* Only the half that was taken back is kept. */
+> +TEST_F(unfree, half)
+> +{
+> +	size_t half =3D self->len / 2;
+> +
+> +	if (variant->thp)
+> +		SKIP(return, "one huge page is kept or freed as a whole");
+> +
+> +	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
+> +	ASSERT_EQ(madvise(self->p, half, MADV_UNFREE), 0);
+> +
+> +	ASSERT_TRUE(pageout_until_zero(self->p + half, half));
+> +	ASSERT_EQ(count_intact(self->p, half), half / page_size);
 > +}
 
 [Severity: Medium]
-Will khugepaged still skip these ranges as lazyfree?
+Does this test ever subject the unfreed first half to MADV_PAGEOUT?
 
-Marking only the folio dirty leaves PG_swapbacked and pte_dirty clear, so
-folio_test_lazyfree(folio) remains true.  Both __collapse_huge_page_isolate=
-()
-and collapse_scan_anon() in mm/khugepaged.c check
-folio_test_lazyfree(folio) && !pte_dirty(pteval) without testing
-!folio_test_dirty(folio), so khugepaged will abort with SCAN_PAGE_LAZYFREE
-and fail to collapse read-mostly MADV_UNFREE ranges into THPs or mTHPs.
+pageout_until_zero() only passes self->p + half for length half, so
+MADV_PAGEOUT never runs on [self->p, self->p + half).  Even if MADV_UNFREE
+were a no-op or broken on partial ranges, count_intact(self->p, half) would
+still pass.
 
-[Severity: Medium]
-Can setting PG_dirty without restoring PG_swapbacked disable AutoNUMA
-balancing and trap MADV_UNFREE folios on slow memory tiers?
-
-Because folio_is_file_lru() tests !folio_test_swapbacked(), MADV_UNFREE
-leaves anonymous folios with both folio_is_file_lru() and folio_test_dirty()
-set; lru_lazyfree() in mm/folio.c also does not check folio_test_dirty(), so
-an undrained MADV_FREE batch still clears PG_swapbacked on them.
-
-Both folio_can_map_prot_numa() in mm/mempolicy.c and
-migrate_misplaced_folio_prepare() in mm/migrate.c reject folios with
-folio_is_file_lru() && folio_test_dirty().  On tiered-memory systems,
-shrink_folio_list() demotes these folios in do_demote_pass before
-try_to_unmap() can restore PG_swapbacked, leaving them trapped on slow memo=
-ry
-unable to be promoted.
-
-[Severity: Medium]
-Does leaving MADV_UNFREE folios on LRU_INACTIVE_FILE cause file reclaim to
-split PMD THPs and trigger TLB shootdowns before rescuing them?
-
-When shrink_folio_list() scans an unaccessed MADV_UNFREE folio, it enters
-try_to_unmap() with TTU_SPLIT_HUGE_PMD.  In try_to_unmap_one(),
-split_huge_pmd_locked() splits the PMD into 512 4KB PTEs, clears the PTEs,
-and queues or issues TLB flushes before ttu_anon_lazyfree_folio() checks
-folio_test_dirty(), restores PG_swapbacked, and reinstalls the 512 PTEs.
+Running MADV_PAGEOUT on the first half as well (or across the full self->len
+range) before checking count_intact() would actually exercise preservation.
 
 [ ... ]
 
-> +static int madvise_unfree_pmd_entry(pmd_t *pmd, unsigned long addr,
-> +		unsigned long end, struct mm_walk *walk)
-> +{
-> +	struct vm_area_struct *vma =3D walk->vma;
-> +	pte_t *start_pte, *pte;
-> +	struct folio *folio;
-> +	spinlock_t *ptl;
-> +
-> +	ptl =3D pmd_trans_huge_lock(pmd, vma);
-> +	if (ptl) {
-> +		pmd_t pmdval =3D pmdp_get(pmd);
-> +
-> +		/* A huge page is kept or freed as a whole */
-> +		if (pmd_present(pmdval)) {
-> +			folio =3D vm_normal_folio_pmd(vma, addr, pmdval);
-> +			if (folio)
-> +				madvise_unfree_folio(folio);
-> +		}
-> +		spin_unlock(ptl);
-> +		return 0;
-> +	}
-> +
-> +	start_pte =3D pte =3D pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
-> +	if (!start_pte) {
-> +		/* Raced with a collapse or zap, retry */
-> +		walk->action =3D ACTION_AGAIN;
-> +		return 0;
+> +	/* Droppable memory is freed whatever was written to it. */
+> +	p =3D mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_DROPP=
+ABLE,
+> +		 -1, 0);
+> +	if (p !=3D MAP_FAILED) {
+> +		ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
+> +		ASSERT_EQ(errno, EINVAL);
+> +		ASSERT_EQ(munmap(p, len), 0);
 > +	}
 
-[Severity: High]
-Should the huge-PMD return path and the ACTION_AGAIN retry path also call
-cond_resched()?
+[Severity: Low]
+Should this report a skip reason when MAP_DROPPABLE is unsupported, and fail
+on unexpected mmap() errors?
 
-walk_pmd_range() does not reschedule between PMDs or retries, and
-cond_resched() is currently only reached at the end of the regular PTE loop.
-On non-preemptible kernels, walking a large VMA populated with huge zero PM=
-Ds
-(or repeatedly retrying ACTION_AGAIN) can cause soft lockups or RCU stalls.
+Checking only p !=3D MAP_FAILED silently bypasses the check when do_mmap()
+returns -EOPNOTSUPP on kernels without VMA_DROPPABLE, and masks unrelated
+failures such as ENOMEM as a pass.
 
-[Severity: Medium]
-Is a flush_tlb_batched_pending(walk->mm) call needed after acquiring ptl?
-
-When reclaim unmaps a clean lazyfree folio with TTU_BATCH_FLUSH, it clears
-the PTE and defers the TLB flush:
-
-CPU0 (reclaim)                    CPU1
-shrink_folio_list()
-  try_to_unmap_one()
-    lock(ptl)
-    get_and_clear_ptes()
-    set_tlb_ubc_flush_pending()
-    unlock(ptl)
-                                  madvise(MADV_UNFREE)
-                                    madvise_unfree_pmd_entry()
-                                      lock(ptl)
-                                      !pte_present(ptent) -> skip
-                                      unlock(ptl)
-                                    returns 0  <-- stale TLB still live
-  try_to_unmap_flush()
-
-Without flush_tlb_batched_pending(walk->mm) under ptl (as in
-madvise_free_pte_range()), CPU1 can read the unmapped page through the stale
-TLB entry without faulting after MADV_UNFREE returns, and then suddenly
-observe zeros or a userfaultfd missing fault once CPU0 flushes the TLB.
-
-> +
-> +	for (; addr !=3D end; pte++, addr +=3D PAGE_SIZE) {
-> +		pte_t ptent =3D ptep_get(pte);
-> +
-> +		/* Nothing to keep */
-> +		if (!pte_present(ptent))
-> +			continue;
-> +
-> +		folio =3D vm_normal_folio(vma, addr, ptent);
-> +		if (folio)
-> +			madvise_unfree_folio(folio);
-> +	}
-
-[Severity: High]
-Can skipping non-present PMD and PTE entries silently lose live data when a
-clean lazyfree folio is undergoing migration or is device-private?
-
-Compaction, NUMA balancing, or demotion replaces a clean lazyfree PTE or PMD
-with a non-present migration entry while keeping PG_dirty and PG_swapbacked
-clear:
-
-CPU0 (migration)                  CPU1
-try_to_migrate_one()
-  installs migration entry
-                                  madvise(MADV_UNFREE)
-                                    madvise_unfree_pmd_entry()
-                                      !pte_present(ptent) -> skip
-                                    returns 0
-__folio_migrate_mapping()
-folio_migrate_flags()             <-- copies clean, !swapbacked to newfolio
-remove_migration_pte()            <-- restores clean present PTE
-
-Because MADV_UNFREE returns 0 without waiting via migration_entry_wait() /
-pmd_migration_entry_wait() and retrying, the page stays mapped and produces
-no userfaultfd missing fault, yet later reclaim sees !PG_swapbacked and
-!PG_dirty and silently zeroes it.  Non-present device-private and
-device-exclusive entries have the same problem because their backing folios
-also stay clean and lazyfree unless explicitly marked dirty.
-
-[Severity: Medium]
-Could this loop use folio_pte_batch() for PTE-mapped large folios, as
-madvise_free_pte_range() does?
-
-On arm64 with CONFIG_ARM64_CONTPTE, MADV_FREE leaves PTE_CONT folded with
-young and dirty cleared, so each per-PTE ptep_get() calls contpte_ptep_get()
-and scans all CONT_PTES entries, causing O(CONT_PTES^2) PTE reads under ptl.
-On all architectures, stepping one PTE at a time also repeats
-vm_normal_folio() and tail-page lookups for every subpage of a large folio
-while holding ptl.
+Splitting the droppable check into its own TEST() that skips on EOPNOTSUPP =
+or
+EINVAL and asserts otherwise, as droppable.c does, would make both visible.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183228.1312=
-235-1-liam@infradead.org?part=3D1
+235-1-liam@infradead.org?part=3D2
