@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815853;
-	b=a+TeYrzgKMzeReq7cBzzxBgaNgbjjPEXvg4cdEnXp0BerSxL2mBY54nyp55qE8tiPwK2
-	 L9VKfYYUoiF8JwOgNU3Id2nLMl4stzS80mjefzgXgcd8jMfUhVbTaEYmht1PPG8xY2bpA
-	 Qg5ar+nMzAxPqeS3AbL2YOanQJ3rfsqMbZOWdA550Z3e0De+70Pr9lCGiqNMmwhtcYBoh
-	 Y/6FyT+FnD7sx0ky5mQE4hv+FnvY0K8DGVWLimk7XyxYqgnffVaET+Gapl9PqdllAzfJ2
-	 H+xvgt5HdqZV0l743HgwFzKgA3bSAdNVt/d57InRGCiebaoxNygPJXtS/mOOsN5nJPA==
+	t=1796815927;
+	b=yEx/U7SJQLW3Y2gCoFoL2zrQy0s9+dIxVYcuPxB3PEB2K26rpmiUK5zbvVrmjfv/aXjr
+	 Xx5YKlWtHYpFbpcefarKh77O989rcnNxAnCuRY6LSFr1S5C5eu3svFutD7o7zCtS407xR
+	 3eRDIyTboMdb+pw3j3EGsdvTZVtptnhs3u+a6MAV3CfxXbcU2Pe0BaVSm0MWD/sMtzQ0Y
+	 54HsaARSRXwU29PHtnBH7P1iahL02kASTMyeUS2AWUNCZlJwGpoWPW46BK41I/qKRSw6A
+	 phJJvs1NPMKIwpeM1Gz+3LMDxBGN4pczFpU3u94oYcjL3kzeizSXeC4oQ3lVbs6SUrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815853;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QaU7zHy9yCQuyXCxR6y13gX8rSemF3lerO07yUSeVrE=;
-	b=kmk/wzev9IEv56fRBoRXobpy4Rx1uU074RvOIHK6dwsD5xI5BPA+pR9JOAUDwDtdiFM+
-	 HtfCmQqOF0kbLJPARLVJgmUQH1GemdkvNsJpbpS8omJudeXdYMoDZUjPx1Yqo2rO2gsT3
-	 3wlRCRNFHMr2T0KcyndNtkJfiH7Ojze8RXYlNTEBH9jxWgi5Kr3tMU0MNaI8TcGbCme9+
-	 aR9DWZ5IONwPvQXF2PZR7o69ZIJlUI9Pie5R1IzMO9zbIoThLoplDgnjWxsOAmqJUOLa/
-	 sox/g7qdkkD65PIw3F16RGIIysOkFJyqa1tFV8hwhGb2ClF4Sav8RfgBFZcbPjB0P8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815927;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YaJHyXFuqWVsUtFVKXTUSTpEEokNcx3b7ZX+vODtqu8=;
+	b=qOMnAsUUHn3CNsonrwoy6v1msk0r+ID2dsNBImtHWKeHAQTvQuzRvnhqp1NUAd5+qGNt
+	 +HzJWgGXQy/5QxYpIwfafaEFLWCiz1FrSsJrT4rymkBKiSQ0fUguvMlHW/RBzK1sqc1xS
+	 8rqhv23HQZVHFg45FbUtSyBoCB//RXr5HMLnM3f4Hhh5bSOltP1lusk8vizxBVaHdXkm4
+	 vdcZclY6vZP8KAWedcmNUSdKMhvu5l+H3lMNDqyQFcXVKOZnk5y4DCq3DizQETtVhskDu
+	 PNU2BgmRorkeKK0lGG7vydg9Eyk8h5PkXGyg9Z49BVL3JjYrjbBGSyMJPrfv3RZfdkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMaECUQA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHsBSrgD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9F4606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:30:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520AD606A31D;
+	Wed,  9 Dec 2026 11:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMaECUQA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849651F0092B;
-	Wed,  9 Dec 2026 11:30:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHsBSrgD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE681F00A06;
+	Wed,  9 Dec 2026 11:32:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796815853;
-	bh=QaU7zHy9yCQuyXCxR6y13gX8rSemF3lerO07yUSeVrE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VMaECUQAkaPkL/5w2X8TCqc6g8nDfv7mdUrh1CzC/KB8iGkHbSiYJsfvm4cpqu0gy
-	 oZWGQ/cB1/dnJ1be5Yh4L1z5SgAh6WS8MWDfJo0fhgXPJR2zXdxQ5GG3RcLeqOfDMn
-	 phfHReXpnldmHgq0DxPmdvC3ehdXAvuzWkKjgAdwXj2zeJVxmEdviHq1ETWRYvyhR5
-	 DVIEqS3E536FuC3PBTG8hTUyivonPz52Du5MbVBf4LSbLM2Y15o5uLRj+tUVBelUxV
-	 wWKDEWCLSP1bvhEYWCXu8ow9uI5XrxBuCW6jv4sp1da3fk8YMWaoQP1l7S7q34DXI2
-	 gh2yruOsb/VRQ==
-Message-ID: <sashiko-outbox-258588@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v8] riscv: mm: Trace TLB flush requests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?Um9tYW4gJ0hlZGluJyBTdG9yb3poZW5rbw==?= <romeusmeister@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261209-tlb_tracepoint-v8-1-c724fb68536a@gmail.com>
-References: <20261209-tlb_tracepoint-v8-1-c724fb68536a@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796815926;
+	bh=YaJHyXFuqWVsUtFVKXTUSTpEEokNcx3b7ZX+vODtqu8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oHsBSrgD4xxNNd1SFZIRlSseCbjOR1bKl6ayQQM095QSXmQY/vRJ5fTzDWJamERCl
+	 rU7bFK/J77m5ih/Np+eUoAh8h9dFkRar0Ox6txjKY5QXi/T4TlCqM69GjzZz67whjj
+	 K6P18U5KFE66iRH++b0IAWOW1T2OVkRoJtdyNUljqcW1oCQ515MSEY0/Mv9I2iULrO
+	 +YTY/Itk3Nozrh2T1yf87R3l7bLj4E/qFhXUr4z5iy/4KwKZ6PDwb6IpWGm2FalCXH
+	 CZXINc61Ca6ZYb9OTiZOqBVdJCfW0qz+mXFkdlE5sCpEZsdJR5MZnch8uBRD/cizZL
+	 6L4hyHgB/sPXQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, Steven Rostedt <rostedt@goodmis.org>, "x86@kernel.org" <x86@kernel.org>, "H . Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on panic
+Date: Wed, 09 Dec 2026 20:32:02 +0900
+Message-ID: <undine-1796815922042592171-9557d4a3b32d7df3@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261209035445.GFaxjRBWDwYsGojzTo@fat_crate.local>
+References: <20261202053440.2609843-1-mhiramat@kernel.org> <20261202085057.5a08a448@gandalf.local.home> <undine-1796263658300348744-a6c3a632da02b14f@undined.local> <20261202211047.6c222287@robin> <undine-1796781421606786540-f1c561f2690c9853@undined.local> <ceb2a93e-6c75-47a1-bc6c-84abd744185f@efficios.com> <20261209035445.GFaxjRBWDwYsGojzTo@fat_crate.local>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,102 +58,34 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 11:30:53 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] riscv: mm: unconditional perf_allow_tracepoint() breaks fork()
-  on profiled tasks
-- [Low] docs: riscv: tlb-trace.rst omits arch_tlbbatch_flush() in
-  target_cpus field
---
+On Tue, 8 Dec 2026 19:54:45 -0800, Borislav Petkov <bp@alien8.de> wrote:
+> On Tue, Dec 08, 2026 at 10:27:06PM -0500, Mathieu Desnoyers wrote:
+> > On 2026-12-08 20:57, Masami Hiramatsu (Google) wrote:
+> > > Hi x87 maintainers,
+> > 
+> > Are we so specialized that we have maintainers for the
+> > math co-processor now ?
+> 
+> That's the wrong job title - it is XSTATE maintainers now.
 
-commit 7adc8e33065af27c0ed01222063a398a06fbc816
-Author: Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
+Oops, sorry, it was my typo. Of course "x86" maintainers...
 
-riscv: mm: Trace TLB flush requests
+Thanks,
 
-This commit adds the riscv_tlb:riscv_tlb_flush_request trace event in
-flush_tlb_all() and __flush_tlb_range(), along with documentation in
-Documentation/arch/riscv/tlb-trace.rst.
+> 
+> FPU got fat and bloated.
+> 
+> :-P
+> 
+> -- 
+> Regards/Gruss,
+>     Boris.
+> 
+> https://people.kernel.org/tglx/notes-about-netiquette
+>
 
-> diff --git a/Documentation/arch/riscv/tlb-trace.rst b/Documentation/arch/=
-riscv/tlb-trace.rst
-> new file mode 100644
-> index 0000000000000..c664df20d7ef0
-> --- /dev/null
-> +++ b/Documentation/arch/riscv/tlb-trace.rst
-
-[ ... ]
-
-> +``target_cpus``
-> +    CPU mask associated with the request. For an mm-associated
-> +    request, it reflects the relevant address-space CPU mask;
-> +    for a global request, it reflects the online CPU mask supplied
-> +    at the tracepoint. It does not prove which CPUs or harts
-> +    actually performed an invalidation.
-
-[Severity: Low]
-Is this description accurate for batched flushes from
-arch_tlbbatch_flush()?
-
-arch_tlbbatch_flush() calls __flush_tlb_range(NULL, &batch->cpumask, 0,
-FLUSH_TLB_MAX_SIZE, PAGE_SIZE), which emits has_mm=3D0 and scope=3Dall with
-batch->cpumask (potentially a subset of online CPUs) and stride=3DPAGE_SIZE
-rather than cpu_online_mask.
-
-The third example output line below (stride=3D0x1000, has_mm=3D0, scope=3Da=
-ll,
-target_cpus=3D0-2) also reflects this path rather than flush_tlb_all().
-
-[ ... ]
-
-> diff --git a/arch/riscv/include/asm/tlb_trace.h b/arch/riscv/include/asm/=
-tlb_trace.h
-> new file mode 100644
-> index 0000000000000..60b48eb0d3557
-> --- /dev/null
-> +++ b/arch/riscv/include/asm/tlb_trace.h
-
-[ ... ]
-
-> +#ifdef CONFIG_PERF_EVENTS
-> +TRACE_EVENT_PERF_PERM(riscv_tlb_flush_request,
-> +		      perf_allow_tracepoint());
-> +#endif
-
-[Severity: High]
-Can calling perf_allow_tracepoint() unconditionally here break fork() and
-clone() in unprivileged tasks being profiled?
-
-perf_trace_event_perm() runs tp_event->perf_perm() before skipping checks
-for inherited child events:
-
-kernel/trace/trace_event_perf.c:perf_trace_event_perm() {
-    ...
-	if (tp_event->perf_perm) {
-		ret =3D tp_event->perf_perm(tp_event, p_event);
-		if (ret)
-			return ret;
-	}
-    ...
-	if (p_event->parent)
-		return 0;
-    ...
-}
-
-When a privileged user attaches an inheritable perf event (the default in
-perf stat and perf record) to an unprivileged process and it forks,
-copy_process() -> perf_event_init_task() -> ... -> inherit_event() ->
-perf_trace_event_perm() checks perf_allow_tracepoint() against current.
-
-Because current is the unprivileged forking task, perf_allow_tracepoint()
-returns -EPERM under the default perf_event_paranoid > -1 and fails the
-fork() syscall.
-
-Guarding the callback with p_event->parent ? 0 : perf_allow_tracepoint()
-avoids re-checking credentials on inherited child events.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-tlb_tracep=
-oint-v8-1-c724fb68536a@gmail.com?part=3D1
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
