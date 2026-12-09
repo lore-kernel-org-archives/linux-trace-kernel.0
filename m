@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803978;
-	b=ZvoiI6NIzg6SvS402mBkmqs/u2l82U+GjYjq4yD/K1FtVL5TRRnEwYOaKg913YXNtkS/
-	 NFU7ygu88mUu1jKeZYjHwayx1Bl7x8gnK1yKQQBIonyg26wdRshlBntE4cHLIGk9nt40b
-	 1pibPtok1PaTrsgH/HgQ7OpopNhgmTZc8R14ywWHuNqPiIjr99fvMf/fWxc0VM5g5CrZQ
-	 RP14wUoonDAjHyNW5Fh+PXKW7bgNG1R3pWwd37izDSMRaqVOZnfS3T5keUJ6ZvBLb88KQ
-	 HVT3JFYIbsOl/WpU51/kFsSRCAyzJNqMQRa2LK94Fb+CyptTnNnsMpJxtYlBAgKnl3w==
+	t=1796804208;
+	b=ZuuEbQifCGdWw6XpbW9wo9jUyqtZ4hfH456kIIEVOkO/HhMM5WHPnwzkD72JfgMcXkub
+	 nWH82P1wGS2uPDETJxDzL4wOGP18hW8LqiomMAJHmDETgn2hqJeDS16K9eeY6xFpOKbae
+	 tbcmlHGiEzuuNuRlXUsLrSHH9vhq41HtbVdX3GRa3khaPELCxV+LJmQmQ6phHz6p/J6Za
+	 xjWhKfw4QnHyfpCCGBeYJ3B3kdvVrvPpr93upQGzK4nX4B8GnN0WTsIZpj5BXHLiblZd7
+	 G9dOuBorsx2lFVWgsGl6AebX57S5HR6RunBP7I2VBxTcpoWkqDkt5KZCWnCotpTdfkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803978;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wezGbT7ZcbLY2STkg61Ll6O0HG0NSfkGVMxAsDTKxpE=;
-	b=fIsDfLGdhZGdmZsAi+zMsJzRFNAZfYx6/rVEGDuquhy0c89lpTfWl1okv3ysoaEq0hUr
-	 ekITiMYvto/bICLDOhvUXoz974z5pORiqi5QMJrxArbW4U4/8M9UB+LtUPgBiIvVzMTQ8
-	 ISoxwHKxZPiPYaCiGgI/QhiKWKosYAtYPBtPcQsDX3NGzDl7WNQttSWXTiz1fP+JQff6B
-	 Yxc1LtLIPBqrXPT8Xoy49G0HHsMv8/3SELPQzSreVsJcw/Z1O1tsirpHmxUHvZDDaLCou
-	 lRJrG3evXmDgSsbtKXKVqBtBs1uF0nWRxxRnlZjlFWuCuG6nvsOqOn1BCD/vGyxXHBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804208;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=EYR3vSUKkxps9MbQqXnaxlRUnFDN/+uO33EREsTP85o=;
+	b=Dgcic7ZadEwLeJCKrWxvCb/XEuwi8b0DEK19C/HQYENj9hubsBAUuPHqlsVQprhXbpgG
+	 59+YOpPZrb99f1Pq5zLpLGyc3wJ1tTrlYp3MOaxHD1dsq18mYTgYjwzrs94zDoafcvrZX
+	 15HkF2XQKHOrhFTSktL5oyKG4AEKlYje4UQaL8q0flAFQrpCXEhxQjbQ/pEHom9jOyvxP
+	 pzHaYTYoN8mU9R3WwfjWD9aTQ6h5+1zhBk2UN45BvtJ3Sftbi/q4PDWvYusX0PpZmNfJG
+	 FdC9Z5QkxyyTZOsOX82bU5ZPEtWdjazgVOFH8Zi5/2H/utvhfYsCFy1DcOxMy8/xMJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgJ4xTq4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oJAhdayp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=r5cwgs8W;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BDB606A31D;
-	Wed,  9 Dec 2026 08:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA42606A32D;
+	Wed,  9 Dec 2026 08:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA42606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgJ4xTq4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FCBC1F0092B;
-	Wed,  9 Dec 2026 08:12:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803977;
-	bh=wezGbT7ZcbLY2STkg61Ll6O0HG0NSfkGVMxAsDTKxpE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cgJ4xTq4Twn0LigEUC4grmsBJ/3/LL06leqas+xjZF5ku8Mk/bM8LOf5PMmWyDkxc
-	 eHEAslbtMtmeWlAnqJTHIGTFWcz/afkS60sLbbCHrCjFNJypCwkbmk10iz3cp9Yr2P
-	 gfS/G5v3MeKxQqbqiTLSZdhGD5RAps6cQPDwYFMiXF7AMIC2pZGfyNDUzezD6zYEfI
-	 R6eKjrYOm5ENfmwLyMijGFYG2anDc6ZU/DAOqiFtwgwdANXxbTS73HdyOOUPQe0WNz
-	 8d+/x17u8keLi0E8tLUiDUP6RrMbSZlhMekP9OWpPeWrw2bNN2bGlFHN1MWpusMgpy
-	 fHUPU3N0dowug==
-Message-ID: <4e129edb-089f-45d9-8108-27ce52313b83@kernel.org>
-Date: Wed, 9 Dec 2026 08:12:53 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oJAhdayp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=r5cwgs8W
+Date: Wed, 9 Dec 2026 09:16:44 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796804205;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EYR3vSUKkxps9MbQqXnaxlRUnFDN/+uO33EREsTP85o=;
+	b=oJAhdaypP+7rUMdU6X6InGi2bRwEFqEeT/0HGd90ekqcmZ3CccVFopg2+zBquwW0Nr2uO7
+	OKurC+aFM11fHOXCyT7NdaBnC1pUsUClTvoDg7pLS0xWdZAFCJSId93f+vwBRitNZ4RLKO
+	yP+Dx2Ua2eWrU4+tKM+VbCyjANazOVQ6RzevXMx3AesLnxwdE9O8TJjkBg3OGhL8AtU490
+	z0PvFOZ5I1TbuC1OZV80q84OQWmBkI/F457V104kjITk+iMIXgkHoP8BvwIrnHTfR7hpaZ
+	nSvNw1YUScIi6q0OhVEuaBf0t7lKrAFXZcNHbs9ge55FrxXo8veYwjmRD0fhBQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796804205;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EYR3vSUKkxps9MbQqXnaxlRUnFDN/+uO33EREsTP85o=;
+	b=r5cwgs8WvEAeWQKCnY2UlF1mcdflYe4g5rSg+oIN4y5jgaBq+rUW5AaM1OorrwW0LcJf4C
+	XMkze2vVhnXfUgBw==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	Anna-Maria Behnsen <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>, 
+	Ingo Molnar <mingo@kernel.org>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
+	Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 00/40] hrtimer, timekeeping: clock_nanosleep() and
+ hrtimer support for auxiliary clocks
+Message-ID: <20261209091135-15e2ec03-c766-45a8-ac47-ecb31917d5eb@linutronix.de>
+References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -51,38 +79,20 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC bpf-next 05/31] bpf: Add bpf_get_btf_vmlinux_inline
- function
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Jiri Olsa <jolsa@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org, x86@kernel.org, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org>
- <20261202123035.10335-6-jolsa@kernel.org>
- <DNAPYFJQ1J08.3UN9PFKUN2OBX@gmail.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <DNAPYFJQ1J08.3UN9PFKUN2OBX@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 
-On 12/3/26 1:50 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
->> +	env->log.level = BPF_LOG_KERNEL;
->> +	btf = btf_parse_split(env, "vmlinux.inline", data,
->> +			      data_size, vmlinux_btf);
-> 
-> btf_parse_split() does kvmemdup().
-> That's a 2nd copy of vmlinux.inline and it's never freed.
-> It was 9.2 Mbytes in Alan's numbers.
-> The original stays in memory for both =y and =m.
-> can we parse it in place like btf_parse_base() does ?
+On Mon, Dec 07, 2026 at 05:10:01PM +0100, Thomas Weißschuh (Schneider Electric) wrote:
+> To use auxiliary clocks in application control loops they need to be
+> supported by clock_nanosleep(). clock_nanosleep() in turn is backed by
+> hrtimers.  Implement CLOCK_AUX support in the hrtimers subsystem and use
+> it to implement clock_nanosleep().
 
-I think we could in the case that CONFIG_BTF_VMLINUX_INLINE=y,
-but since the .BTF.inline section is not SHF_ALLOC we need
-the copy for vmlinux.inline delivered as a module. Similar
-to module inline info, where we also need to make a copy
-due to relocation of BTF ids.
+FYI: Sashiko found various issues. I am working through those.
+
+https://sashiko.dev/#/patchset/20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de
+
+
+Thomas
