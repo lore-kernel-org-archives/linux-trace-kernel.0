@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815573;
-	b=kIQ+VfxWhPjyq53+9WU/hwuhkE/by/iSWsftL/GnMIxDq6zaPRiX4nOKPP9w4lnzghFL
-	 jIO9MpidBuhXRJzJIqPm4QMkFzLF6K0lU8FnVNwVWOpzgY9cI95zpBj8Sw6StaRFY4f2B
-	 SEsJfOJmxBcOf907azZ46I1umv1tYCRRGo0ck5+IHrBso5Hqv4pD8XvPbBoPDj4gahuTv
-	 if9k/52pd8qAHBaiu9NPSNNLlvGl3CvZiKUHMXDR4Ux8ghwnSUGukHhRtKqfnvcyf8fKU
-	 8UvVRA14M3EQ+svqFX++0F5VoByoVpQ5IxY8B2LXA+zaz2OBpiNqNyT61jd2N3OwCqw==
+	t=1796815853;
+	b=a+TeYrzgKMzeReq7cBzzxBgaNgbjjPEXvg4cdEnXp0BerSxL2mBY54nyp55qE8tiPwK2
+	 L9VKfYYUoiF8JwOgNU3Id2nLMl4stzS80mjefzgXgcd8jMfUhVbTaEYmht1PPG8xY2bpA
+	 Qg5ar+nMzAxPqeS3AbL2YOanQJ3rfsqMbZOWdA550Z3e0De+70Pr9lCGiqNMmwhtcYBoh
+	 Y/6FyT+FnD7sx0ky5mQE4hv+FnvY0K8DGVWLimk7XyxYqgnffVaET+Gapl9PqdllAzfJ2
+	 H+xvgt5HdqZV0l743HgwFzKgA3bSAdNVt/d57InRGCiebaoxNygPJXtS/mOOsN5nJPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815573;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=N204IPOab7a6S3g3R/I/ymW5Nd6yY0oH4uMDB8mzcV0=;
-	b=YJVkhNnedpiZ8Ry+YT8oJ598SQ0N+w2VcHC20/3sSecQGmyhQnzQ8E4TkaJsnCp4PyXH
-	 8k8R5i6eprVgjIo0mf5/QD7yBOmwfBQdRfKKysCdDfwMMdRMqI/pAmNFvzrXxgKrIBOBc
-	 my3jM9wazB+sstDj2bN3QW+MWlyWvvRnglu1NmcjkhXJ1X8TLcAOpLgKH7yp9Z4d+iRvR
-	 EpUws7sxblZWIXyX+5P4czeubMC0no2/F3Dc4VylVRUvnQMiuKDvFgt80RdGXW6hbvLb4
-	 5jiy2AqvdPmXE/zMRxSiJVI7PU+6e+twPE+OWvvHuz/YBGxkmwE9ljYao3+IvHgrfeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815853;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QaU7zHy9yCQuyXCxR6y13gX8rSemF3lerO07yUSeVrE=;
+	b=kmk/wzev9IEv56fRBoRXobpy4Rx1uU074RvOIHK6dwsD5xI5BPA+pR9JOAUDwDtdiFM+
+	 HtfCmQqOF0kbLJPARLVJgmUQH1GemdkvNsJpbpS8omJudeXdYMoDZUjPx1Yqo2rO2gsT3
+	 3wlRCRNFHMr2T0KcyndNtkJfiH7Ojze8RXYlNTEBH9jxWgi5Kr3tMU0MNaI8TcGbCme9+
+	 aR9DWZ5IONwPvQXF2PZR7o69ZIJlUI9Pie5R1IzMO9zbIoThLoplDgnjWxsOAmqJUOLa/
+	 sox/g7qdkkD65PIw3F16RGIIysOkFJyqa1tFV8hwhGb2ClF4Sav8RfgBFZcbPjB0P8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Q6QFXzeD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tYEmiP0m;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMaECUQA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8F1606A68F;
-	Wed,  9 Dec 2026 11:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D8F1606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9F4606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Q6QFXzeD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tYEmiP0m
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796815563;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=N204IPOab7a6S3g3R/I/ymW5Nd6yY0oH4uMDB8mzcV0=;
-	b=Q6QFXzeDvoEQsQc+9uy4OHpTdiyc9362BBd2eL2Yla10WIN94lWytoizva9T2SDzxKN7Oi
-	ZNXuNb1IKdTKUoh12UjFsDFaS5sd/ZjNM/su2o1tH27W4ET4dLocl5dLWmVy2vzoBh8VA2
-	Sg40NoDS9TG3G/ldBraB58SBVLocWwM7kgbckzSaSPeSdCCjmRW9lxfttdsFNoSujD/YhI
-	zcR14Iyb6JzFwTzYMg5WLwreD4FBBkltb/2kQ8sE+g/P9w2rjQkw9fDkNQoOdztP64pi5y
-	FU27L3Q/+N+iTbjZgAkT/hqiiI+YCZVwdD+/v8hpbBgHdc7nFP8HI0500vi7wg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796815563;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=N204IPOab7a6S3g3R/I/ymW5Nd6yY0oH4uMDB8mzcV0=;
-	b=tYEmiP0mQuaV0kkaFqQVWuA0sskYOgeRiaa0vgMKw31EUiHzAZeJj1uhNad/zXW4Fr9Rzx
-	jcC6OIqkIBboaLDw==
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, Ingo
- Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
- linux-perf-users@vger.kernel.org, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>, Justinien Bouron
- <jbouron@amazon.com>
-Subject: Re: [PATCH 0/2] Clean up pagefault perf sw event & tracepoints
-In-Reply-To: <647e2aab-92c9-434b-88b1-715e9a624d69@kernel.org>
-References: <cover.1796634200.git.namcao@linutronix.de>
- <20261207103735.GL2668564@noisy.programming.kicks-ass.net>
- <647e2aab-92c9-434b-88b1-715e9a624d69@kernel.org>
-Date: Wed, 09 Dec 2026 12:26:00 +0100
-Message-ID: <87y09yzodz.fsf@yellow.woof>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMaECUQA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849651F0092B;
+	Wed,  9 Dec 2026 11:30:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796815853;
+	bh=QaU7zHy9yCQuyXCxR6y13gX8rSemF3lerO07yUSeVrE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VMaECUQAkaPkL/5w2X8TCqc6g8nDfv7mdUrh1CzC/KB8iGkHbSiYJsfvm4cpqu0gy
+	 oZWGQ/cB1/dnJ1be5Yh4L1z5SgAh6WS8MWDfJo0fhgXPJR2zXdxQ5GG3RcLeqOfDMn
+	 phfHReXpnldmHgq0DxPmdvC3ehdXAvuzWkKjgAdwXj2zeJVxmEdviHq1ETWRYvyhR5
+	 DVIEqS3E536FuC3PBTG8hTUyivonPz52Du5MbVBf4LSbLM2Y15o5uLRj+tUVBelUxV
+	 wWKDEWCLSP1bvhEYWCXu8ow9uI5XrxBuCW6jv4sp1da3fk8YMWaoQP1l7S7q34DXI2
+	 gh2yruOsb/VRQ==
+Message-ID: <sashiko-outbox-258588@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND v8] riscv: mm: Trace TLB flush requests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Um9tYW4gJ0hlZGluJyBTdG9yb3poZW5rbw==?= <romeusmeister@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261209-tlb_tracepoint-v8-1-c724fb68536a@gmail.com>
+References: <20261209-tlb_tracepoint-v8-1-c724fb68536a@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -86,13 +59,102 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Wed, 09 Dec 2026 11:30:53 +0000
 
-"David Hildenbrand (Arm)" <david@kernel.org> writes:
-> I can pick this, but the build error and Sashiko reports give me a pause.
->
-> Anything we should act on?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] riscv: mm: unconditional perf_allow_tracepoint() breaks fork()
+  on profiled tasks
+- [Low] docs: riscv: tlb-trace.rst omits arch_tlbbatch_flush() in
+  target_cpus field
+--
 
-I will send v2 resolving those issues.
+commit 7adc8e33065af27c0ed01222063a398a06fbc816
+Author: Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
 
-Nam
+riscv: mm: Trace TLB flush requests
+
+This commit adds the riscv_tlb:riscv_tlb_flush_request trace event in
+flush_tlb_all() and __flush_tlb_range(), along with documentation in
+Documentation/arch/riscv/tlb-trace.rst.
+
+> diff --git a/Documentation/arch/riscv/tlb-trace.rst b/Documentation/arch/=
+riscv/tlb-trace.rst
+> new file mode 100644
+> index 0000000000000..c664df20d7ef0
+> --- /dev/null
+> +++ b/Documentation/arch/riscv/tlb-trace.rst
+
+[ ... ]
+
+> +``target_cpus``
+> +    CPU mask associated with the request. For an mm-associated
+> +    request, it reflects the relevant address-space CPU mask;
+> +    for a global request, it reflects the online CPU mask supplied
+> +    at the tracepoint. It does not prove which CPUs or harts
+> +    actually performed an invalidation.
+
+[Severity: Low]
+Is this description accurate for batched flushes from
+arch_tlbbatch_flush()?
+
+arch_tlbbatch_flush() calls __flush_tlb_range(NULL, &batch->cpumask, 0,
+FLUSH_TLB_MAX_SIZE, PAGE_SIZE), which emits has_mm=3D0 and scope=3Dall with
+batch->cpumask (potentially a subset of online CPUs) and stride=3DPAGE_SIZE
+rather than cpu_online_mask.
+
+The third example output line below (stride=3D0x1000, has_mm=3D0, scope=3Da=
+ll,
+target_cpus=3D0-2) also reflects this path rather than flush_tlb_all().
+
+[ ... ]
+
+> diff --git a/arch/riscv/include/asm/tlb_trace.h b/arch/riscv/include/asm/=
+tlb_trace.h
+> new file mode 100644
+> index 0000000000000..60b48eb0d3557
+> --- /dev/null
+> +++ b/arch/riscv/include/asm/tlb_trace.h
+
+[ ... ]
+
+> +#ifdef CONFIG_PERF_EVENTS
+> +TRACE_EVENT_PERF_PERM(riscv_tlb_flush_request,
+> +		      perf_allow_tracepoint());
+> +#endif
+
+[Severity: High]
+Can calling perf_allow_tracepoint() unconditionally here break fork() and
+clone() in unprivileged tasks being profiled?
+
+perf_trace_event_perm() runs tp_event->perf_perm() before skipping checks
+for inherited child events:
+
+kernel/trace/trace_event_perf.c:perf_trace_event_perm() {
+    ...
+	if (tp_event->perf_perm) {
+		ret =3D tp_event->perf_perm(tp_event, p_event);
+		if (ret)
+			return ret;
+	}
+    ...
+	if (p_event->parent)
+		return 0;
+    ...
+}
+
+When a privileged user attaches an inheritable perf event (the default in
+perf stat and perf record) to an unprivileged process and it forks,
+copy_process() -> perf_event_init_task() -> ... -> inherit_event() ->
+perf_trace_event_perm() checks perf_allow_tracepoint() against current.
+
+Because current is the unprivileged forking task, perf_allow_tracepoint()
+returns -EPERM under the default perf_event_paranoid > -1 and fails the
+fork() syscall.
+
+Guarding the callback with p_event->parent ? 0 : perf_allow_tracepoint()
+avoids re-checking credentials on inherited child events.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-tlb_tracep=
+oint-v8-1-c724fb68536a@gmail.com?part=3D1
