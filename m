@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801334;
-	b=23bUzPkZI0CoIeOeJgxGeNkt+CgYs3xf1DhTY/IF/kKd04yXrCaBcsgAuajmaofS+hk5
-	 0UIR3V5bUkSwN0kyThG0me0LENVDO2jd8K2X+m2seYziy97ks+blDsBGvfOjllrKWbmYq
-	 AHF82MbqMBya4YRR6WRqJD3PmKTJeec43crT169J4Vlz6Yz12Vl6qrvXKslCYsOqt2rdx
-	 MAo6L/kXq2LW5zuvYmnesmtqNmSblIN5dCKTMI1MV4LQMIU6vgh0EUTjj0zS/yj9hmuSs
-	 U3+33lP/7SYdeeOtLrP/wXzW8JVl520yh2G1fUwAdIxOJkicj3bgEnmwJFr0Gviydqg==
+	t=1796802318;
+	b=BEJLe0s5+xyfalssmntxIFWog17HMw8TPj+Qcq+WQIvOpxeTxUktXt1DhWFoXakowWGP
+	 JMeiagIvNBTBr/d1SU3uuwRbyedkeQxR6uEMVyy0lLeg0O9yDCBbgksLIUptZcxd5Uc3w
+	 ufk7yZ67CpjYiQSsBCXd4v6K34DUtKp5j9XK/5Skh9bjPiCkYRAEsfEYHTClbpC1GBH2B
+	 8NJb17itbZwcYiQx8EUV4IYJHTXoZhmNT+BSdgOkuaq9NgFaueY0TnN2oDvVP6tf2eCDt
+	 pKvpa7R95HVKTezWLTSYk7vBulSanA+mubGMKLAeOTZbv6t34N9xy04eclD9K4c+7UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801334;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UpmNF4HpVQt1rkM4TGwZGVUD23hxn4TkvtnUgDmbejU=;
-	b=EDOyKEYJR9tBMBfAyv6fI7TG3/J68aydN5B0RE1CYgA1emsfKX5HxKqvmx7jU/k1gH3P
-	 qnZAyNrc9XeOtmQwtiYL+rrIMATEg234bryxjrJk73eaM1/6cCxLsGMYj2eGDeMtINwjt
-	 IgLue5II2tYKVfsR2pBem7wt0Z6g8lyDs2BbK9nnBGwSeQaR8x35/z0KpeJ8KwupUvZd4
-	 LqZzv743fUvgzZZ39NxeZyPH6XPQ4+KHf9O0EOlHZwHwrLYO2YhxylHdL8GsMSUwn+JZu
-	 +des9QW5q1gsOxsAluDRiedsNXv59gjNUXAAdRf+PkGbCfuG8c1jJ1wUNCd5D7U2CrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802318;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:CC:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=MlE4388vofqhtRTlKZmACUqx3A2hCBKUFfV08WQTcdk=;
+	b=Ls57UOhakDOw9AoFAHpWyhL6E7W1VD2NdCjAr0P87PI6e9mF+U1UNmVxENuR3dt1I1kQ
+	 b3GrOKs6RFyFEIkmmuEFbERqJhNBWxTEC0kS+Kud1qQu4s+WOw0LHoXmPYeW+bykpZhCK
+	 6LlVF5zLlBmraV4zw9tC0+7VMU70t0qdOG5GIru/J1nfFmxSQ4pItgfCSSzIKQ0Ivhtct
+	 UxE/BahKWcfHa1c2ZPGdMndlVwxhG9le0wG0b0CgDQit5HZOnkc5TVd15RBBoaHTrlO9q
+	 9J5+JeJqAI+xHnz7j5rEwNtqS9yjaFPRZjT+pZa2brG/Cdgl/muCv9Dq9yi94BJgJHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEHOiJ4u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SQwBF6PX;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32ED606A680;
-	Wed,  9 Dec 2026 07:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C2A606A336;
+	Wed,  9 Dec 2026 07:45:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C2A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEHOiJ4u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D3B71F00A04;
-	Wed,  9 Dec 2026 07:28:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801334;
-	bh=UpmNF4HpVQt1rkM4TGwZGVUD23hxn4TkvtnUgDmbejU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QEHOiJ4uySA67zG3MwiEYLmzke+LsNcplxmimLG7QwGQwySdyR/EHEnviYTYZAH7X
-	 5usyldjgTq6KnWPAsrfAH43f6Pg8gqayYprUTkrLHyNs3WRxCm6phXfnXTCsgtQC8/
-	 wm7Cjr+UzBfHB68zmMkpO7S1e+bf4NrbRmqZuzn88JUTSx5SUAdCW9h47OrTabSo9E
-	 KjIFotrhCXHJJb740If9X8dwnhfuU2A83lK4Je0OEdVWqYQEnm9aotSNG+mi51l10T
-	 M5fpTuxHsF0HjtKB57EN7pnQD/1Z4/VijO7zpnT1qSTwXpO1pVrJawot9BTsLkeZcf
-	 tVieJaXXWxHlg==
-Message-ID: <sashiko-outbox-258248@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] ext4: reject fast commits for non-extent inodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingxing Guo" <lingxing.guo@linux.dev>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261209070814.4177524-1-lingxing.guo@linux.dev>
-References: <20261208153129.2989381-1-lingxing.guo@linux.dev>
- <20261209070814.4177524-1-lingxing.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SQwBF6PX
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=MlE4388vofqhtRTlKZmACUqx3A2hCBKUFfV08WQTcdk=;
+	b=SQwBF6PXYkPIDA1AFVz6dUC49M5a+7frXspV338HhjaSuv+vqRHxBPYaKWMN4obH1BCNoJS4w
+	HaG//Ihiw4Z0VTo2AOJvoaGJVX43oey8Cgy0iKMgTPvp90l2SS3HE85/2dvCpo1+VJIBlHQu/tq
+	kTmMVEl5DwtqNkxB4MOYdoE=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jknrv17FyzRhQX;
+	Wed,  9 Dec 2026 15:43:43 +0800 (CST)
+Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0D7274056E;
+	Wed,  9 Dec 2026 15:45:12 +0800 (CST)
+Received: from [10.174.176.104] (10.174.176.104) by
+ whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 15:45:10 +0800
+Message-ID: <a61d06d7-7493-43a6-95d5-29af5cfbcedb@huawei.com>
+Date: Wed, 9 Dec 2026 15:45:09 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,174 +62,110 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:28:54 +0000
+User-Agent: Mozilla Thunderbird
+From: "liwei (GF)" <liwei391@huawei.com>
+Subject: Re: [PATCH 1/6] rv: Mark diverged child reactors with a star
+To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
+CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+References: <CY8PR19MB70098BF493A3B67418C7B9ABB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <CY8PR19MB700998CE5DB06F45985926E8B7682@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <7715326a01e3cd906829bde394663d449241f17e.camel@redhat.com>
+Content-Language: en-US
+In-Reply-To: <7715326a01e3cd906829bde394663d449241f17e.camel@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ whupemk100006.china.huawei.com (7.152.185.214)
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ext4: skipping i_fc_list breaks O_DIRECT O_DSYNC for non-extent
-  files
-- [Medium] ext4: unconditional s_fc_lock contention on non-extent
-  tracking paths
-- [Low] ext4: unlocked inline/extent flag race in
-  ext4_fc_is_non_extent_inode()
---
+Hi Gabriele,
 
-commit 06c39036dc7d94d35b791df18c399d2abf2e2d7e
-Author: Lingxing Guo <lingxing.guo@linux.dev>
+Thanks for the review and sorry for the long delay, I just got back from vacation.
 
-ext4: reject fast commits for non-extent inodes
+在 2026/11/23 16:03, Gabriele Monaco 写道:
+> On Wed, 2026-11-04 at 17:21 +0800, Wei Li wrote:
+>> From: Wei Li <liwei391@huawei.com>
+>>
+>> Each nested monitor carries its own reactor pointer. Writing a reactor
+>> to a single nested monitor leaves the container view unchanged. The user
+>> cannot see the divergence.
+>>
+>> Print a "*" after the selected reactor of a container when a nested
+>> monitor uses a different one.
+>>
+>> Signed-off-by: Wei Li <liwei391@huawei.com>
+>> ---
+> 
+> This type of notation is new right?
+> It's a fine addition, but I wonder if the reactor in a container monitor when
+> "dirty" means anything: for all we know, all nested monitors could have a
+> different reactor.
+>
+> Wouldn't it be clearer to use something like a new line with [mixed] (or any
+> other notation already used elsewhere)?
 
-This commit rejects fast commits for non-extent inodes in the create, inode,
-and range tracking paths, adds the EXT4_FC_REASON_NON_EXTENT ineligibility
-reason and tracepoint counters, and extends the fast commit KUnit tests.
+It is indeed somewhat confusing here — the "*" annotation simply indicates that
+the nest monitor's reactor has been changed. However, changing it to [mixed] doesn't
+seem to convey much additional information; rather, it may raise the question of
+whether "mixed" itself is also a kind of reactor.
 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index 9beb423b208f8..1f1a2f0a365f1 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
->  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->  }
-> =20
-> +/*
-> + * Fast commit replay requires extent-based block mappings, except for
-> + * inline-data inodes, which have dedicated replay handling.
-> + */
-> +static bool ext4_fc_is_non_extent_inode(struct inode *inode)
-> +{
-> +	return !ext4_has_inline_data(inode) &&
-> +		!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
-> +}
-> +
->  /*
->   * Wait for an inode fast-commit state bit to clear while dropping the
->   * fast-commit lock around schedule().
+If appropriate, perhaps we could consider marking all enabled reactors with "[]"?
+which might make things clearer and more intuitive.
 
-[Severity: Low]
-Can ext4_fc_is_non_extent_inode() race with ext4_create_inline_data() and
-spuriously mark an eligible inline-data transaction ineligible?
 
-On a filesystem with inline_data and fast_commit enabled, the first small
-buffered write to a new file clears EXT4_INODE_EXTENTS before setting
-EXT4_INODE_INLINE_DATA under xattr_sem and i_rwsem.  A concurrent read()
-updating atime reaches ext4_fc_track_inode() without either lock:
+Thanks，
+Wei
 
-CPU0 (write)                        CPU1 (read)
-ext4_create_inline_data()           filemap_read()
-  i_inline_off =3D ...                  ... -> ext4_dirty_inode()
-  clear EXT4_INODE_EXTENTS              ... -> ext4_fc_track_inode()
-                                          ext4_fc_is_non_extent_inode()
-                                            <-- both flags clear
-  set EXT4_INODE_INLINE_DATA
-
-In that window (or on weakly ordered CPUs if i_inline_off is not yet
-visible), ext4_fc_is_non_extent_inode() returns true, forcing an unnecessary
-full JBD2 commit and inflating the NON_EXTENT counter.  The unlocked plain
-read of ei->i_inline_off in ext4_has_inline_data() also introduces a KCSAN
-data race against the plain stores in ext4_create_inline_data() and
-ext4_destroy_inline_data_nolock().
-
-[ ... ]
-
-> @@ -544,6 +554,15 @@ void __ext4_fc_track_create(handle_t *handle, struct=
- inode *inode,
->  	struct __track_dentry_update_args args;
->  	int ret;
-> =20
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
-> +		return;
-> +	}
-> +
-> +	if (!ext4_fc_eligible(inode->i_sb))
-> +		return;
-> +
->  	args.dentry =3D dentry;
->  	args.op =3D EXT4_FC_TAG_CREAT;
-
-[Severity: Medium]
-Does calling ext4_fc_mark_ineligible() before ext4_fc_eligible() here (and
-in ext4_fc_track_inode() and ext4_fc_track_range()) introduce global lock
-contention on sbi->s_fc_lock?
-
-ext4_fc_mark_ineligible() has no lockless fast path when the transaction is
-already ineligible: every call takes the global mutex sbi->s_fc_lock, runs
-set_bit() on sbi->s_mount_flags, and updates s_fc_stats.  On hot paths such
-as __ext4_mark_inode_dirty() (which calls ext4_fc_track_inode() twice, via
-ext4_reserve_inode_write() and ext4_mark_iloc_dirty()) and
-ext4_map_blocks(), this serializes unrelated non-extent inode updates on
-s_fc_lock and bounces the cacheline containing s_mount_flags (shared with
-read-mostly fields like s_inode_size and s_desc_per_block_bits) across CPUs
-for the entire transaction.
-
-Adding a lockless fast path in ext4_fc_mark_ineligible() when
-EXT4_MF_FC_INELIGIBLE is already set for a TID >=3D tid, and only calling
-ext4_set_mount_flag() when not already set, would avoid this contention
-while still advancing s_fc_ineligible_tid across transactions.
-
-[ ... ]
-
-> @@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct i=
-node *inode)
->  {
->  	int ret;
-> =20
-> -	if (S_ISDIR(inode->i_mode))
-> +	if (S_ISDIR(inode->i_mode)) {
-> +		if (ext4_fc_is_non_extent_inode(inode))
-> +			ext4_fc_mark_ineligible(inode->i_sb,
-> +						EXT4_FC_REASON_NON_EXTENT,
-> +						handle);
->  		return;
-> +	}
-> =20
->  	if (ext4_should_journal_data(inode)) {
->  		ext4_fc_mark_ineligible(inode->i_sb,
-> -					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
-> +					EXT4_FC_REASON_INODE_JOURNAL_DATA,
-> +					handle);
-> +		return;
-> +	}
-> +
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
->  		return;
->  	}
-
-[Severity: High]
-Does returning early here (and in ext4_fc_track_range()) break O_DIRECT |
-O_DSYNC durability for non-extent regular files?
-
-Because non-extent regular files now skip ext4_fc_track_template(),
-EXT4_I(inode)->i_fc_list remains permanently empty.  However,
-JOURNAL_FAST_COMMIT stays set even when EXT4_MF_FC_INELIGIBLE is set, so
-ext4_inode_datasync_dirty() only checks i_fc_list and ignores
-i_datasync_tid:
-
-fs/ext4/inode.c:ext4_inode_datasync_dirty() {
-    ...
-	if (test_opt2(inode->i_sb, JOURNAL_FAST_COMMIT))
-		return !list_empty(&EXT4_I(inode)->i_fc_list);
-    ...
-}
-
-After an extending write allocates indirect blocks and updates i_size in an
-uncommitted JBD2 transaction, a subsequent aligned O_DIRECT | O_DSYNC
-overwrite within i_size calls ext4_set_iomap() ->
-ext4_inode_datasync_dirty(), gets false, and omits IOMAP_F_DIRTY.  On a
-FUA-capable or non-volatile-cache block device, iomap_dio_bio_iter() then
-keeps IOMAP_DIO_WRITE_THROUGH with REQ_FUA, which clears
-IOMAP_DIO_NEED_SYNC and skips generic_write_sync() / ext4_sync_file().  The
-O_DSYNC write returns success without committing the transaction holding
-the block allocations and i_size update, causing silent data and metadata
-loss on a crash.
-
-Checking !ext4_fc_eligible(inode->i_sb) in ext4_inode_datasync_dirty() and
-falling back to the JBD2 transaction check (or returning true) would close
-this gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209070814.4177=
-524-1-lingxing.guo@linux.dev?part=3D1
+> 
+> Thanks,
+> Gabriele
+> 
+>>  kernel/trace/rv/rv_reactors.c | 20 +++++++++++++++++++-
+>>  1 file changed, 19 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
+>> index 8e57a95d446b..ea52f50e6453 100644
+>> --- a/kernel/trace/rv/rv_reactors.c
+>> +++ b/kernel/trace/rv/rv_reactors.c
+>> @@ -134,6 +134,21 @@ static const struct file_operations
+>> available_reactors_ops = {
+>>  	.release = seq_release
+>>  };
+>>  
+>> +static bool monitor_reactor_is_dirty(struct rv_monitor *mon)
+>> +{
+>> +	struct rv_monitor *p = mon;
+>> +
+>> +	if (rv_is_container_monitor(mon))
+>> +		list_for_each_entry_continue(p, &rv_monitors_list, list) {
+>> +			if (p->parent != mon)
+>> +				break;
+>> +			if (p->reactor != mon->reactor)
+>> +				return true;
+>> +		}
+>> +
+>> +	return false;
+>> +}
+>> +
+>>  /*
+>>   * Monitor's reactor file.
+>>   */
+>> @@ -143,7 +158,10 @@ static int monitor_reactor_show(struct seq_file *m, void
+>> *p)
+>>  	struct rv_reactor *reactor = container_of(p, struct rv_reactor,
+>> list);
+>>  
+>>  	if (mon->reactor == reactor)
+>> -		seq_printf(m, "[%s]\n", reactor->name);
+>> +		if (monitor_reactor_is_dirty(mon))
+>> +			seq_printf(m, "[%s]*\n", reactor->name);
+>> +		else
+>> +			seq_printf(m, "[%s]\n", reactor->name);
+>>  	else
+>>  		seq_printf(m, "%s\n", reactor->name);
+>>  	return 0;
+> 
+> 
