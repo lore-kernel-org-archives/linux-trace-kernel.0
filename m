@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781675;
-	b=tt8JN2Rv4ZRZrwgS1zoW/eZqwgk6/QYtBlPprcLGGA3JOS0AX7JrY0FWGMlYr2g+4bNR
-	 TkofIVJf3vlNK5AMcRU/xW+sZ62fWTqwZ0QKME5WC8wisuHRLrC0HP6uTnR2XEnBfHWnq
-	 UQRUJ4xJOp2KT5aNRWJvgTBUx6R6yJaeWG95rUyyz6aWePPb3b0Y1KWp3LEmU4fpKNy6q
-	 0sEKJlf7CoplZLwZbiENn5oXmS9+5ioGiScicYfk5y0JIjHuRiNPNPobwIzJXttAXIcUr
-	 5wyv6hlClswrQnBfT9ebQXT7J/gWQ0DW5d078uRfEG5DHjITmmwK6uR+m2nJ81TR9zg==
+	t=1796782030;
+	b=cTGPPv0HZxo8xdJpja0aCRrqUR40QIWZrzEZzBvCvKUpOvOe8yZ/a+oTu1kxOrAJIPnD
+	 PlY4TcA60VtODbLK4VNkRmvepLn1evWZmCBwuV6oSZVV71ZLRsZsOyTIDRyDZusu53yrv
+	 S2wgAODiMsqEqv/tuNJaxuGrZI3p/5wmU5xIdj6tKMAjrkoLo7kgYaW452G+F49sws7xJ
+	 W6csCF4ehsxV310FDkDKPdwWLd9lh/2wFCy2kcKAosa79ioUDePBKlwyZuICpQT3TcpHw
+	 6aQckcDJQtzg8vHqXtCKW3KbnbgLEVFPi37A8iKaN1B96iu97FB7QGj/9UhUtNFyDvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781675;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qPLvvZ9XZVrXDXYsh5YlmR3SyawcoYpc8VIDAo/085A=;
-	b=j9TeqGp4z9IBCUpkGtb7jXjaNqqeraA/XEXGD1SP1DmwCQhVaYMbmqz5xUMeHhHTGH9r
-	 7Xnm+DCCk+VzfqZ1y61DVMZLHZFrwSwrnJq7UTI5ZLQ0syk9nf+1wXhlGFXSIdpTJgqAm
-	 4zGbxkkl/T5OIz/DDDSNLk81CrVUihcJHQ2X5Qgff+xAYlAfEH6iwTiXuM644PUfF505U
-	 AX8xSpje/NuAcoPFAFbMQ4KKpvwf+DyGCpN6ppJ8J55n6yK2trXGwlWWfK8dQ18o3O8zH
-	 DbxY+zSQYCV4RPTLv4w4K75TdLmppSm8TtwliduVH8TBiX+um7BwCQhkGXFDJqBylMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782030;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gKiyEe6qSZ5PBdA17jn/5OsCsA+Db+HBEv66ziOHow8=;
+	b=e0pPwF9hemZi7L+cLvT+a9bw8Skoxu0eUJBBdY1t0HHRnYwMW21LrL1PdeiQI9RITlz1
+	 glPZyo28PJm9tTdxtXSPOMANnPm95kUwCnmpZMA7whKLvCwZuP7l2sdY//WznXRRRPvD2
+	 NcFFylZowlZNvoEWIyNiDrp3vP1wwQhGY2XogqTNXGvcMFW72c7aWqOAbQGPGNOHQK9VZ
+	 iLzdQJYGn9BlBuD0A3TF9xIwrqhf4zvj0AZ4bfiTvfCHi3aCg1I6TaXmjpE2ZcITNGl+N
+	 OucJMqw8dLUDbFnf3ONcTDLH5GEoPNI6Y6YnAQr6bBfvwTTyjxvFpkHZMpoUTEc39iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDScSAqk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kklcIUNp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2772606A31D;
-	Wed,  9 Dec 2026 02:01:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1404606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDScSAqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341DB1F0092B;
-	Wed,  9 Dec 2026 02:01:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kklcIUNp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846431F0092B;
+	Wed,  9 Dec 2026 02:07:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796781674;
-	bh=qPLvvZ9XZVrXDXYsh5YlmR3SyawcoYpc8VIDAo/085A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EDScSAqkzbCXQJ48otfxIO4T8Dx3Hnl3cGLI8Whzzi1fp6oKeXQt8N3IiR01ElGEu
-	 5JDJHkp+tUKVVgGQgpBqJ4TEjarneq5fqhWMjllt9pckDLvo2YyM2QDCTGEh5nJ7Vw
-	 FNZg91j8tphdJs6TaXJogGzIqszhIB5bJNIiLHErl2n4U9WAfyk5+O/W/DQvGCRiUm
-	 EDrK45fUg4oJTvhRv1Yz37/zjFqwbGPuXSCKzqd5u8PPJbB/O8myNofLmVewbbPIPN
-	 4InDu3Bcd3BxIba7PMabkR982gtWKbvYblcvaCuRCWZ1BuPCcCxuTplSwinopHmf7f
-	 fX4Y4BQPg0qIw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Oleg Nesterov" <oleg@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, Oleg Nesterov <oleg@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Lukas Zobernig <lukas.zobernig@gmail.com>, "H . Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, Pablo Fraile Alonso <pablo@pablofraile.net>, Edgecombe Rick P <rick.p.edgecombe@intel.com>
-Subject: Re: [RESEND PATCH 0/5] x86/insn, uprobes: Fix opcode map handling for multi-byte, REX2, and VEX/EVEX/XOP instructions
-Date: Wed, 09 Dec 2026 11:01:09 +0900
-Message-ID: <undine-1796781669385439731-deb129c27ef4e2f2@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <179547260053.326766.11540305553612301074.stgit@devnote2>
-References: <179547260053.326766.11540305553612301074.stgit@devnote2>
+	s=k20260515; t=1796782029;
+	bh=gKiyEe6qSZ5PBdA17jn/5OsCsA+Db+HBEv66ziOHow8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=kklcIUNpl/m/PtBy4WDT3j//RTeb2PPB7+pP9pfPQ3R7gNxVWKH5M1BGqO7Da/sPq
+	 R7q5AZcJownud2ocp019XHbnW8pcDIlWpeKma6O+7TZ309+VN4+miN0J/0RziBeB/4
+	 G7s+QNlg+AyscAis27s+Q8Krv6qqVaf/m3YfrgYBznqdSu+bmM0iuNDSwjqoaxsBUn
+	 eDQa9p2L3qzXByNYu8OUB43uc6PbL0MUCQKDWNNP7tRESy+uQcwr11og9mxABN0k1s
+	 XZvaxWQ5LK/G1ST4JxR3ZsRGkNjJrowIUO5pOo5TMTG7pyD42LXPLkIxAqZs8uICxw
+	 z/CJbTSBcI7ng==
+Message-ID: <sashiko-outbox-257834@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] kprobes: Clear KPROBE_FLAG_DISABLED in
+ enable_kprobe() when disarmed
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261209014332.61784-4-mhiramat@kernel.org>
+References: <20261209014332.61784-1-mhiramat@kernel.org>
+ <20261209014332.61784-4-mhiramat@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,109 +60,83 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 02:07:09 +0000
 
-Hi Peter, Oleg,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] kprobes: enable_kprobe() can fire unoptimizing optprobe while
+  disarmed
+--
 
-Can you review this series? I think this should go via tip tree.
+commit 819ab650471313d93395fa33fce4548569b72bf5
+Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Thank you,
+kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
 
-On Tue, 24 Nov 2026 07:23:20 +0900, Masami Hiramatsu (Google) <mhiramat@kernel.org> wrote:
-> [Resend with correct From tag.]
-> 
-> Hi,
-> 
-> Following up on Pablo Fraile Alonso's report and patch [1], as well as the
-> additional review points from Sashiko and Rick Edgecombe, this series fixes
-> the underlying x86 instruction decoder issues and the related opcode-map
-> assumptions in x86 uprobes.
-> 
-> Originally, the x86 instruction decoder was designed primarily for
-> instructions typically emitted in the kernel. Since uprobes uses it on
-> arbitrary user-space instruction encodings, several issues around multi-byte,
-> REX2, and VEX/EVEX/XOP encodings have surfaced:
-> 
-> 1. insn_is_nop() in arch/x86/lib/insn-eval.c mutates insn->opcode.value
->    in-place for REX2 M0=1 instructions without updating insn->opcode.nbytes,
->    corrupting struct insn for subsequent callers (e.g. uprobe_init_insn()
->    and branch_setup_xol_ops()).
-> 2. gen-insn-attr-x86.awk skips emitting INAT_REX2_VARIANT for 0xa1 (JMPABS)
->    because the check is placed after 'if (length(flags) == 0) continue'.
-> 3. insn_get_opcode() never checks INAT_NO_REX2 / INAT_REX2_VARIANT or
->    invalid REX2 encodings such as REX2 M0=0 + 0x0f or REX2 M0=1 + 0x38/0x3a.
-> 4. insn->opcode.nbytes represents the physical opcode byte count (needed for
->    field offset calculations such as insn_offset_modrm()), so REX2 M0=1 and
->    VEX/EVEX/XOP instructions all have insn->opcode.nbytes == 1. Callers
->    need a helper to determine the logical opcode map; insn_masking_exception()
->    also lacked this check and could misidentify non-map-0 0x1f/0x8e opcodes.
-> 5. In arch/x86/kernel/uprobes.c, bit 0x0f in good_insns_{32,64} bypassed
->    good_2byte_insns, and uprobe_init_insn(), branch_setup_xol_ops(),
->    arch_uprobe_analyze_insn(), and riprel_analyze() assumed map-0 or 1-byte
->    REX encodings, causing misidentification of AVX/VEX instructions such as
->    VZEROUPPER (c5 f8 77), VPSHUFD (c5 f9 70), VPOR (c5 f9 eb), and VCMPPS
->    (c5 f8 c2), as well as REX2 prefix corruption in riprel_analyze().
-> 
-> Patch overview:
-> - Patch 1: Fix insn_is_nop() not to mutate struct insn.
-> - Patch 2: Fix gen-insn-attr-x86.awk to emit INAT_REX2_VARIANT.
-> - Patch 3: Reject invalid REX2 encodings in insn_get_opcode().
-> - Patch 4: Add insn_opcode_map() / insn_last_opcode() helpers and fix
->            insn_masking_exception().
-> - Patch 5: Fix opcode validation, branch/fixup analysis, and REX2 RIP-rel
->            handling in arch/x86/kernel/uprobes.c.
-> 
-> Notes:
-> - checkpatch.pl reports warnings on patch 5 for using -ENOTSUPP and -ENOSYS
->   in arch/x86/kernel/uprobes.c. Those match the existing error code
->   conventions of uprobe_init_insn() and branch_setup_xol_ops() across
->   uprobes; cleaning up error codes across uprobes should be done separately
->   and is intentionally left out of scope for this fix series.
-> - Auditing whether Group 15 (0f ae: lfence/mfence/sfence, fxsave/fxrstor,
->   CET instructions, etc.) should be enabled in good_2byte_insns (as raised
->   by Rick Edgecombe) is also left for a separate follow-up discussion/patch.
-> - Uprobes should audit the three-byte opcodes and provide good_3bytes1_insns
->   and good_3byte2_insns bit table if needed.
-> 
-> Testing:
-> - insn_decoder_test on vmlinux .text (7,926,007 instructions): 0 errors
-> - insn_sanity (64-bit and 32-bit, 1,000,000 random insns each): 0 errors
-> - Host unit tests covering REX2 (valid/invalid), JMPABS, VEX2, POP/MOV SS
-> - QEMU (KVM, -cpu host) uprobe runtime test verifying rejection of 8
->   disallowed/invalid encodings (0f 05, 0f 0b, REX2 M0=0+0f/e8/a1,
->   REX2 M0=1+05, 10-byte REX2 M0=1, EVEX map 4) and clean XOL/emulation
->   execution + trace hits for 7 allowed instructions (bswap, nop10,
->   vzeroupper, vcmpps, vpshufd, vpor, crc32).
-> 
-> [1] https://lore.kernel.org/r/20261116-x86-uprobes-two-byte-opcode-v1-1-2b6dbabead52@pablofraile.net
-> 
-> Thank you,
-> 
-> ---
-> Masami Hiramatsu (5):
->   x86/insn-eval: Do not mutate struct insn in insn_is_nop()
->   x86/insn: Fix gen-insn-attr-x86.awk to emit INAT_REX2_VARIANT
->   x86/insn: Reject invalid REX2 encodings in insn_get_opcode()
->   x86/insn: Add insn_opcode_map() helper and fix insn_masking_exception()
->   uprobes/x86: Fix opcode validation and analysis for multi-byte, REX2, and VEX/EVEX/XOP instructions
-> 
->  arch/x86/include/asm/inat.h                | 10 +++
->  arch/x86/include/asm/insn.h                | 43 +++++++++++++
->  arch/x86/kernel/uprobes.c                  | 97 +++++++++++++++++++++---------
->  arch/x86/lib/insn-eval.c                   | 17 ++++--
->  arch/x86/lib/insn.c                        | 16 +++++
->  arch/x86/tools/gen-insn-attr-x86.awk       |  6 +-
->  tools/arch/x86/include/asm/inat.h          | 10 +++
->  tools/arch/x86/include/asm/insn.h          | 43 +++++++++++++
->  tools/arch/x86/lib/insn.c                  | 16 +++++
->  tools/arch/x86/tools/gen-insn-attr-x86.awk |  6 +-
->  10 files changed, 225 insertions(+), 39 deletions(-)
-> 
-> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-> -- 
-> Masami Hiramatsu (Google) <mhiramat@kernel.org>
->
+This commit clears KPROBE_FLAG_DISABLED on the target kprobe or its
+aggregator in enable_kprobe() even when kprobes_all_disarmed is set,
+gating only arm_kprobe() on !kprobes_all_disarmed.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+> index 53bc009cd00af..01a71d5d5f031 100644
+> --- a/kernel/kprobes.c
+> +++ b/kernel/kprobes.c
+> @@ -2835,13 +2835,15 @@ int enable_kprobe(struct kprobe *kp)
+>  	if (p !=3D kp)
+>  		kp->flags &=3D ~KPROBE_FLAG_DISABLED;
+> =20
+> -	if (!kprobes_all_disarmed && kprobe_disabled(p)) {
+> +	if (kprobe_disabled(p)) {
+>  		p->flags &=3D ~KPROBE_FLAG_DISABLED;
+> -		ret =3D arm_kprobe(p);
+> -		if (ret) {
+> -			p->flags |=3D KPROBE_FLAG_DISABLED;
+> -			if (p !=3D kp)
+> -				kp->flags |=3D KPROBE_FLAG_DISABLED;
+> +		if (!kprobes_all_disarmed) {
+> +			ret =3D arm_kprobe(p);
+> +			if (ret) {
+> +				p->flags |=3D KPROBE_FLAG_DISABLED;
+> +				if (p !=3D kp)
+> +					kp->flags |=3D KPROBE_FLAG_DISABLED;
+> +			}
+>  		}
+>  	}
+>  	return ret;
+
+[Severity: Low]
+Can clearing KPROBE_FLAG_DISABLED here allow a disabled optprobe on
+unoptimizing_list to fire while kprobes_all_disarmed is true?
+
+When disable_kprobe() disables an optimized kprobe, unoptimize_kprobe()
+queues it on unoptimizing_list and leaves the jump live in kernel text,
+relying on kprobe_disabled(&op->kp) in optimized_callback() to suppress
+opt_pre_handler().
+
+CPU0                                CPU1
+disarm_all_kprobes()
+  lock(&kprobe_mutex)
+  kprobes_all_disarmed =3D true
+  /* skips p: kprobe_disabled(p) */
+  wait_for_kprobe_optimizer_locked()
+    unlock(&kprobe_mutex)
+                                    enable_kprobe(kp)
+                                      lock(&kprobe_mutex)
+                                      p->flags &=3D ~KPROBE_FLAG_DISABLED
+                                      unlock(&kprobe_mutex)
+                                    <executes p->addr>
+                                      optimized_callback()
+                                        opt_pre_handler()
+                                          <-- fires while disarmed
+
+Until kprobe_optimizer() finishes do_unoptimize_kprobes() and disarms p,
+any CPU executing p->addr can run kp->pre_handler() even though
+kprobes_all_disarmed is true and enable_kprobe() did not arm it.
+
+Forcibly unoptimizing and disarming p when kprobes_all_disarmed and
+kprobe_queued_unopt(p) are both true in enable_kprobe() (or in
+disarm_all_kprobes()) would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209014332.6178=
+4-1-mhiramat@kernel.org?part=3D3
