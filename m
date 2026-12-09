@@ -1,104 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.119
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796786831;
-	b=zK0+vBYvtDvWRFJ4fMSlfphaRjVuej1E3k4vVzRAXkphyjJ3UbZpDoD3oam7XX5LLygJ
-	 +cpASnR2uB9ASpl1FOUuj4FlH41vOYJKn4pLanLkg3IeoUBVC+PFf1RYfQG9La21W8upb
-	 unlI70Q9JnnoVYTp5qq2Xd9tENGHSQzq+h1uAohdqq22pO+v+G6E4gw8H5bXOKc2Had7i
-	 ns7iFDxkintnCMlUHZ9GOfSFZmphLBm89B28LroD/T0BXr/2q0h5rOjbmCWVst3Gnd/3z
-	 ses/uHq501gfjKyY1dnRbWHLCuKHIWUwgTpKjwxic0ru165ffk1+r8fQpw8SnJTAhoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786831;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pVMp92FozdL6X+rDt9f5sNohNhnNAqPXINZ8SpybhX0=;
-	b=BaJ4AtnOm4PdonKFwH86ray+Uy75GaluuI4K/byTTYH34RcqbGu9HQByxHU/WZamHjxn
-	 1WuKPvEfyRVYliyOXDt/W4xmZJHNvTwmkqgge5M/guagC+oyAoF6XMfJxxiIlvsj6x4zY
-	 6DoIHOITGuFgPn0t/PC6+OCjJB5t/7QYr04zGS35y6VTcdzxcmTHLCVXNxkMsimZyHsMJ
-	 oO1/xX+dUbjqzYkgRfrYgh0ao3W17WN9+vVAv5IfsudlWrztl39jw7B9fGtvkbbOPeRID
-	 9LK56seWibmPWRcBxRIcewqzYhA1QX2yya6WgIC7QhCJtAA4R+/gNsQihntQDXRFaxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=I4bQREef;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.119
-Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020119.outbound.protection.outlook.com [52.101.191.119])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796787349;
+	b=WOlgAflUmyIFZK9mTSvTJA50s3S0/UiZTGT/jOVUEsySXuC4PiaUcrIOoN8jfHe5XNu5
+	 CUcrgKTJBRAcWpA2TVkId/d89PQL83wKp9fWK7JI1jVX0GA2TyhNvDG2Zk4+7TiHd1ABt
+	 UF4aMPqR48nFXUdvCN2y+mKKTWLL10rjdRDKApa2FyTyQXGW4RbqJ1EAZlDqYnK+d1x6g
+	 imWGyKT+PitoS8Huja5yRvRpMedSBdv4THWuokpFDYIrJ+qiwmKj7MLwoMbzQZIr4Xkm3
+	 QiOdrVZxfRjQ5n11Rm+dkUpA39X7QQyk6+XnijXvxwIEyzyNlt1Hcf2upb2HTGQ11Fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787349;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
+	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4iN7PJ1SG/lpFr0jIyYDxWP6ZoVuMmheCicB0Pi29uE=;
+	b=XApz8XwJorrroaO0QRC40yQi3ec9f3ziY53iECoHSxiRQsR9r831bSNtSSyjjIfetPV5
+	 g6bBF/P4/uY1GWcRrAjgpR4tKFFmpmHzDWVVKtHM4mqeWvh6dxwWGwDuQfWbtqGTFF0jP
+	 gjkJiLYsS17QZsPIItALyPFwCCCaEQZok+TgA8pOavVnLMaVGdOedbGaaqGQLgUmrg/Gk
+	 Tga9UazgoBnUs17DlVM2BthFX6ipQRqjZtsxiYXgjcQzteIytOy/tuXJD8mGLi5FZhdCE
+	 nmpF+Dsu1O9loLS7fg5UR/NE/YsfNNPpsjD6KVkcz5or1jLnxLTTUJ5oTF81IIo3I3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A942606A31D;
-	Wed,  9 Dec 2026 03:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A942606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=I4bQREef
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=muil+bbyRTHO2i9igF7i/y1YBeYgulR7OqohtZtLCKJpE4AZ2f3SsOpQk9Se3Kk7Uuvqck5m0200JavxriDSdLw4mL8eAziVtNbIk/HcnSiz58LZPgMmNFdfy/vGWJo0CVMjQAiOiJW0tOqlXp/Uv7RfPDzy5PiPUcm4R2jL8Im7/shIzteX6CpkMAlDVF8L+D/FPP0Xoh0gey96oLBPnz2w9IgSgqo8IKUmGUjDoT/KsAF+PongNc9ryny2oE+DilM4j2umCV4ghLEBJdljvk2FrFhsce1bUBH/srgasq/8CO1Jo5Jul23zu4SHkNlB8T63wLjfHl8OYBb+DH0tQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pVMp92FozdL6X+rDt9f5sNohNhnNAqPXINZ8SpybhX0=;
- b=vwyN+DcYX5ILLvdZ9Spmiq3buygLsXLS8l6D9r74g6uKY923VlB5PeRr9tESqIVxzrc2Jqz66jM5THvB+8n83n1/7JzR2nPnTNPhW36vKaTYbvNTEM8tExP6i1qJ/NN3+gBve1go9fFuNJFNJjUte4r3g1OWBvQ9UmihilFLMASYpNPZhIbDVzsSMrvTssJ0x9hComcahxQKHrYKLfc5tdi1sUEUgjmV/zF/n+SEQ5y/DnP8M7DhGB93dnuM/JZ2oYFmejmUztD+5i7UEW3ZtZkjs3W2L9g9X3xv4OvpbWFy6cYFhQ+67OLDvL28VzDfIOhLQe/TYBlr1AcgPb9HLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pVMp92FozdL6X+rDt9f5sNohNhnNAqPXINZ8SpybhX0=;
- b=I4bQREefYdiOmo2RB3nwjM2zT/2Hf6seSi/7KthFDBY1v651e+R2VXnbsyVWmWNhszx1LjU0ZSMjaKZZ0eExKL7UueYl09OQ5BV6FRIh7LiiZ57f84c/BigaqhtBF/VU0xuYa/XZ1yjdSYGKcKqSsB4dPoI8iMWZd4RePgR4X4igvsUkZqc+UbV8ADPyTRW4bTc98UrxbbPkI97wp4gOuy2UL9b/ffDijVb2QsW3fxOvuhOq0JY8u/q5jSg89XzPGji5lr4wW0EaE3mSzbblqv6UNz+mbWXVsh82k49IhSjBT0J/Qs0aRZ4zn/qklaLy/jZLhRiMI5tdREJ566nOoA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YQ1PR01MB626177.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:cc::21) by YT2PR01MB6332.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:4d::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 03:27:07 +0000
-Received: from YQ1PR01MB626177.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::8668:66a:37dd:4b17]) by YQ1PR01MB626177.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::8668:66a:37dd:4b17%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 03:27:07 +0000
-Message-ID: <ceb2a93e-6c75-47a1-bc6c-84abd744185f@efficios.com>
-Date: Tue, 8 Dec 2026 22:27:06 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on panic
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- Steven Rostedt <rostedt@goodmis.org>
-Cc: "x86@kernel.org" <x86@kernel.org>, "H . Peter Anvin" <hpa@zytor.com>,
- Vincent Donnefort <vdonnefort@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202053440.2609843-1-mhiramat@kernel.org>
- <20261202085057.5a08a448@gandalf.local.home>
- <undine-1796263658300348744-a6c3a632da02b14f@undined.local>
- <20261202211047.6c222287@robin>
- <undine-1796781421606786540-f1c561f2690c9853@undined.local>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <undine-1796781421606786540-f1c561f2690c9853@undined.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0249.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:66::7) To YQ1PR01MB626177.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:cc::21)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D15606A31D;
+	Wed,  9 Dec 2026 03:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52D15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.259181-0.080406-0.660413;FP=17487862288559461619|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=27;RT=27;SR=0;TI=SMTPD_---.kJZjp-W_1796787333;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJZjp-W_1796787333 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 11:35:35 +0800
+Subject: Re: [PATCH v4 04/31] bpf: Make the BPF trampoline helpers
+ __always_inline
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+ peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
+ kernel-team@meta.com, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ bpf@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ x86@kernel.org, "Paul E. McKenney" <paulmck@kernel.org>,
+ Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org,
+ Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-5-song@kernel.org>
+From: Li kunyu <likunyu@open-hieco.net>
+Message-ID: <bc006471-f330-509c-2c4f-a2904d8465d3@open-hieco.net>
+Date: Wed, 9 Dec 2026 11:35:40 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.14.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -108,85 +65,321 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YQ1PR01MB626177:EE_|YT2PR01MB6332:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3dd87517-37a0-44df-1947-08df55a44d8b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|10070799003|1800799024|366016|23010399003|4143699003|18002099003|22082099003|261022105027099003|10067099003|56012099006|261028144727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	vEFhDxhYG/lcD9pfooBadZkoo8UGGYAM0mYT3MapP6XXA5bs856bDJ/52+wYEQHdHURoQmJcH/qmsut0EdWfmzBpB/AeqiGVe6GinZ5LLqwUUVJOequzn3bAvb+YJ+VuxPN7Nw0pGTNxC/w/zIxxjgFpRZtbEGsNo5wgAw1cW73ES5XKsX6fVRG7R8MLQ7RhVXzanj9vGhb4PnpBv5vJRuJBn0esW4wiSXIttA7DVqE3C5Jj4k4HLX0/rd/r6WT/wPa4465PDOzWO+IhvEKW6VO2rL5MJgfDNtDWMg96AdP8emWBmoqFwbUSgZhH6jRh5oUtw3M+PhEn27BNkgXnlVztxB4fUOGQ+kqnzm4qTqI30eGPPthCq2j4YZcICcBkPa4EOCXP6LYs26s0lHQpUyaAtBMSfYPAlS4uJpqKrw9jORuKbJpDIpEd96zndhSlFkJyJ/1OV7FywU2bRjuLeGzfS7sJmyLThs2Ha1GROvVP0e88Z/8Y748QvADDfVH8ttzJGQHdz+swVPuxplLWmZ6reEvdXxL2Ye5hc2/ygkFx61kDc1TDxOkHp4i3RVOFSlzjWwwFl7pSwngN2YURP8RFipemK5jCc2srNWiRQRg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YQ1PR01MB626177.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(10070799003)(1800799024)(366016)(23010399003)(4143699003)(18002099003)(22082099003)(261022105027099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NzdnVVQrSkR3elA2NW1DOE50Tm9lY2xXWFNQSDVjQTJDOGM0eklJdnB0UjlR?=
- =?utf-8?B?Z0pwTnJBTitiTkNseDhVeEhjSDVCRFExSGpzRmh4alZLTXJDbWtWOVhxcHF4?=
- =?utf-8?B?MDZpeE5vbWZpcnJ1KzA5S3lNUld0YUNGY3R6ZUN6VEhzYjRUVllqUGlVR3RO?=
- =?utf-8?B?ZWFrSjVXUFNyemE3Y1NITlhQTmwxaEkwOFFTa1lvTnI1bWxaRkp4eUJyQ3lD?=
- =?utf-8?B?SjVKdEo0dG1uWXA1Mm10cE9UY3FQTXN1a2pDQ0tKd2pTTUw1MWJreVZEQXhr?=
- =?utf-8?B?MDNjSzYwWUwwRDNwMmtIdjB3cWlHNkdWaEQwd01QWUdkeEN3dDg3c3hjWkdX?=
- =?utf-8?B?QVJ0dXRaNi81OGdCdnNsbjl0dDJSRTFWNWhxN0I0WUU2RHVOZmlVSnFkbHRn?=
- =?utf-8?B?cWRHQ0xKWTgyUi93LzFnNVQ0WStHVlE3N1hOVXMra3JRdzRWM3pXYmxQNlBU?=
- =?utf-8?B?OEdqU1owbnJpZmEvL1BUZjZWTWlualFxZUVhTXNzODd3ZURBZTRtdUczOGY5?=
- =?utf-8?B?OFZLN2ZnemdjUGZ0YmxQZ3ZtRDgrNWVBMUp4eVk3UEJERG5VVDJmVUllN3Zk?=
- =?utf-8?B?dVpkWkM4V3ZlaDVvdjN2NWViN0gxemM0L1pPVlR6bCtHYVF1SjZnVXVESnBK?=
- =?utf-8?B?QUx3S0VkVWRFamZwYXBBbzRQQXYxSndjeHpTSlVZVUNLYUhxaGp5T2lpRmsr?=
- =?utf-8?B?c2VyK3gxYi9sV3ZnU0RuSEI4UG9DS3h3N29OaFpmSDZibDZSaVI3RENrcFdN?=
- =?utf-8?B?Zjl5NDEzWFRvUzlBa1lBTHhhUGtlUHlLWGRLRDZoSTMvU3E4WjIrckJiVmFn?=
- =?utf-8?B?SHNySnk2Uk5JbWdxblhsNUpwZTZLVktNWmtjQkFRSDZSbk9MTnc4S01rVDFU?=
- =?utf-8?B?OEJSNmFSaVpwcGZWbnlHZ0NGektKZmZZcUJSc2czYVYzM2NrTUZGZGJ0dXNq?=
- =?utf-8?B?SHZycjIwOGp3a0NkQ1Q4dGFkUmlaYnVXWmtvR0hsOFlkOGx0ZHNEWlN6U2ti?=
- =?utf-8?B?Tk5mVlQ2R21OZHVRRHVMY2RvQng1eHZldFY2dHE3M0s3UTVLU3JWdjY1VGI2?=
- =?utf-8?B?Yld2dG5IczNBQ3B3Qm5yMzJmd2swaUlQWEEwZ1lRTERFb1hMYmFmNEhEVTQr?=
- =?utf-8?B?aXRndkpuYjlMYkJtTEptb1F2SnY1Ulo1VXcwMkNoa1J4ZHFjUFgxZC9lMGdW?=
- =?utf-8?B?N29QT1lnVVFDcERROVdnaytwV0gvbjNWYWp5UzhzdW9nazh5Rlpva201VFM5?=
- =?utf-8?B?UGxzOTZYelpwbEhhZFpoaHdKK1p3Mm5OWW9uZ2JmazdQaUYrTElIb0pxMzk3?=
- =?utf-8?B?bTRFQklKZkpjdnIycUg5UzJRMDloam5CVU1KYTZyckJxNUVJNVV6bVdvVE03?=
- =?utf-8?B?c3ZRV01XRVZlUzhLYklXcVI5RmlvcFNUc2xEQWtWRW9ZVk01Y3MxV2FLVlJH?=
- =?utf-8?B?Q1JMRHJVdFdpYndvVER4R2FsMWtBV2J3Zko0aTVuZm5reG5WQ1p1d2ZOYUM3?=
- =?utf-8?B?WjZaZDFuRnYwN2R0Q0tsaDVXVXplcUM0RURFN0Jua0xNMVc5YkpWMjFmWlh3?=
- =?utf-8?B?THpNK0lOc2pZeGZXRDNmdDcvQWdMRGdBUnkrcW11QVlKb1NRNHdESUNVUnBV?=
- =?utf-8?B?c2hoYUtUUFo1aGdQSnpQWlREQ2FKY013SzlZVEtoVGNHWXRPUmdpSzBnbWpx?=
- =?utf-8?B?U01RVWxBdkI1WHk5WVB0aWxMZklLa1IrOXFLM1I0TGhqbFgyRzllZ0JsNm9o?=
- =?utf-8?B?aDM3UmlOeSsvNlgweWtNTTR4SXlNc2hLalU4NmRsMzNndlV2QVZSOGxwQkRO?=
- =?utf-8?B?bTFxSE5vWXdjOXZENXlORXRORTR3c1d0NUUyeXlpdGRrY1FoeUplNEZNZWpJ?=
- =?utf-8?B?UzYyWVdNUU1MR1p0SDgzdXVSQ0RhSllMWURKSGxpTkRTRmlWVWFSQzRzTWh2?=
- =?utf-8?B?MHJXZjN5eVhja3FkN3RJYitONmJZeUlxeml0K3A3eWNtbHJReU1DN2NqUmN1?=
- =?utf-8?B?ZWptUC9YbWpRcFlzdzJVNFB4REpLQU1peGtyNHV1U1RXR3VUVWw5UEFjbWRy?=
- =?utf-8?B?YUZ6YnU2Q2ZVUjkyNEdtTVd6VzVCbUhDeW1VZExtdkd3bzRJZVNOLzMzOFB0?=
- =?utf-8?B?WFJ6RjVlZm55a1l2T2xPZU4wcDRtUzFoTTdEMXlLQ0xDcmkrZGZLUDRCMDIw?=
- =?utf-8?B?VzFiVHMycFJVOFZnYUlzT0xBSnEzTEtIdTRJdjNKUzNWQzZ5Sm55MmJSWHpk?=
- =?utf-8?B?akJCaDFwdGxSZ0M3M28vQVdHc1UwWm42MHpiMk5zQnNYOEkvRWNaRGcwZTlG?=
- =?utf-8?B?TW1MZ3VrMmFwMnNOMExzcThKaE5JL1E0NWVHWFZra3ZaZXlQSCtiTGN5Sk5W?=
- =?utf-8?Q?G7XXC5jMarWjJBuLwVJHdWxZ8C7Ij+ChDcaJx+GWmkajW?=
-X-MS-Exchange-AntiSpam-MessageData-1: aQt0LejkRLH0TPEZ8Z2AnqLGFc1neeyvxaI=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3dd87517-37a0-44df-1947-08df55a44d8b
-X-MS-Exchange-CrossTenant-AuthSource: YQ1PR01MB626177.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 03:27:07.4753
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: glr/tusuv60K8060BxhvtJcFpZmAz1WQl0J5YoLb22Kyz2VWhjUxMOaQfyyhvOohKT8bK8YdHtrLMaw9i389g31gOaS1xtevkOTMueZsPTo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PR01MB6332
+In-Reply-To: <20261208212023.2149318-5-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-08 20:57, Masami Hiramatsu (Google) wrote:
-> Hi x87 maintainers,
 
-Are we so specialized that we have maintainers for the
-math co-processor now ?
 
-Sorry, I couldn't resist. :-)
+On 2026/12/9 5:19, Song Liu wrote:
+> The BPF trampoline calls __bpf_prog_enter*() before each program and
+> __bpf_prog_exit*() after it, and calls __bpf_tramp_enter() and
+> __bpf_tramp_exit() around the traced function. These functions are
+> notrace: if anything they call could run a BPF program, attaching a
+> program there would recurse without bound. The recursion check in
+> __bpf_prog_enter_recur() does not prevent this, because the trampoline
+> calls the enter and exit functions even for a program it then skips.
+> For the same reason, btf_id_deny already rejects attaching to the
+> out-of-line migrate_disable() and migrate_enable(), and, with
+> CONFIG_PREEMPT_RCU, to __rcu_read_lock() and __rcu_read_unlock().
 
-Thanks,
+I analyzed functions such as migrate_disable() and migrate_enable(), and found
+that their internal helpers, such as __migrate_disable(), cannot be marked
+__always_inline. It is therefore indeed necessary to use btf_id_deny to reject
+attaching to these additional functions.
 
-Mathieu
+Reviewed-by: Li kunyu <likunyu@open-hieco.net>
+
+> Many of the helpers they call are plain inline functions:
+> 
+>  - bpf_set_run_ctx(), bpf_reset_run_ctx(),
+>    bpf_prog_get_recursion_context() and
+>    bpf_prog_put_recursion_context();
+>  - __migrate_disable() and __migrate_enable();
+>  - the !CONFIG_PREEMPT_RCU __rcu_read_lock() and __rcu_read_unlock(),
+>    rcu_read_unlock() and rcu_read_unlock_migrate(), and the lockdep
+>    annotations rcu_lock_acquire(), rcu_try_lock_acquire() and
+>    rcu_lock_release();
+>  - rcu_read_lock_trace(), rcu_read_unlock_trace() and
+>    srcu_lock_release();
+>  - percpu_ref_get(), percpu_ref_put(), percpu_ref_get_many(),
+>    percpu_ref_put_many() and __ref_is_percpu();
+>  - local_inc() and local_add() on x86, called through u64_stats_inc()
+>    and u64_stats_add() from bpf_prog_inc_misses_counter() and
+>    __update_prog_stats().
+> 
+> An out-of-line copy of any of them is untraced only because inline
+> implies notrace. Make them __always_inline, which implies notrace. No
+> functional change.
+> 
+> Cc: Alexei Starovoitov <ast@kernel.org>
+> Cc: Daniel Borkmann <daniel@iogearbox.net>
+> Cc: Andrii Nakryiko <andrii@kernel.org>
+> Cc: bpf@vger.kernel.org
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Borislav Petkov <bp@alien8.de>
+> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+> Cc: "H. Peter Anvin" <hpa@zytor.com>
+> Cc: x86@kernel.org
+> Cc: "Paul E. McKenney" <paulmck@kernel.org>
+> Cc: Frederic Weisbecker <frederic@kernel.org>
+> Cc: rcu@vger.kernel.org
+> Cc: Tejun Heo <tj@kernel.org>
+> Cc: Dennis Zhou <dennis@kernel.org>
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
+> ---
+>  arch/x86/include/asm/local.h    |  4 ++--
+>  include/linux/bpf.h             |  8 ++++----
+>  include/linux/percpu-refcount.h | 12 ++++++------
+>  include/linux/rcupdate.h        | 14 +++++++-------
+>  include/linux/rcupdate_trace.h  |  4 ++--
+>  include/linux/sched.h           |  8 ++++----
+>  include/linux/srcu.h            |  2 +-
+>  7 files changed, 26 insertions(+), 26 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
+> index 68af7b74450a..9aa06aa2644d 100644
+> --- a/arch/x86/include/asm/local.h
+> +++ b/arch/x86/include/asm/local.h
+> @@ -16,7 +16,7 @@ typedef struct {
+>  #define local_read(l)	atomic_long_read(&(l)->a)
+>  #define local_set(l, i)	atomic_long_set(&(l)->a, (i))
+>  
+> -static inline void local_inc(local_t *l)
+> +static __always_inline void local_inc(local_t *l)
+>  {
+>  	asm volatile(_ASM_INC "%0"
+>  		     : "+m" (l->a.counter));
+> @@ -28,7 +28,7 @@ static inline void local_dec(local_t *l)
+>  		     : "+m" (l->a.counter));
+>  }
+>  
+> -static inline void local_add(long i, local_t *l)
+> +static __always_inline void local_add(long i, local_t *l)
+>  {
+>  	asm volatile(_ASM_ADD "%1,%0"
+>  		     : "+m" (l->a.counter)
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> index a6976776e90b..801a8102ab73 100644
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
+> @@ -2330,7 +2330,7 @@ struct bpf_struct_ops_common_value {
+>  	enum bpf_struct_ops_state state;
+>  };
+>  
+> -static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+> +static __always_inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+>  {
+>  #ifdef CONFIG_ARM64
+>  	u8 rctx = interrupt_context_level();
+> @@ -2350,7 +2350,7 @@ static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+>  #endif
+>  }
+>  
+> -static inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
+> +static __always_inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
+>  {
+>  #ifdef CONFIG_ARM64
+>  	u8 rctx = interrupt_context_level();
+> @@ -2769,7 +2769,7 @@ struct bpf_tramp_run_ctx {
+>  	struct bpf_run_ctx *saved_run_ctx;
+>  };
+>  
+> -static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+> +static __always_inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+>  {
+>  	struct bpf_run_ctx *old_ctx = NULL;
+>  
+> @@ -2780,7 +2780,7 @@ static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+>  	return old_ctx;
+>  }
+>  
+> -static inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
+> +static __always_inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
+>  {
+>  #ifdef CONFIG_BPF_SYSCALL
+>  	current->bpf_ctx = old_ctx;
+> diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
+> index 1e3212e2c827..4e981986e4a2 100644
+> --- a/include/linux/percpu-refcount.h
+> +++ b/include/linux/percpu-refcount.h
+> @@ -155,8 +155,8 @@ static inline void percpu_ref_kill(struct percpu_ref *ref)
+>   * because doing so forces the compiler to generate two conditional
+>   * branches as it can't assume that @ref->percpu_count is not NULL.
+>   */
+> -static inline bool __ref_is_percpu(struct percpu_ref *ref,
+> -					  unsigned long __percpu **percpu_countp)
+> +static __always_inline bool __ref_is_percpu(struct percpu_ref *ref,
+> +					    unsigned long __percpu **percpu_countp)
+>  {
+>  	unsigned long percpu_ptr;
+>  
+> @@ -195,7 +195,7 @@ static inline bool __ref_is_percpu(struct percpu_ref *ref,
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
+> +static __always_inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
+>  {
+>  	unsigned long __percpu *percpu_count;
+>  
+> @@ -217,7 +217,7 @@ static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_get(struct percpu_ref *ref)
+> +static __always_inline void percpu_ref_get(struct percpu_ref *ref)
+>  {
+>  	percpu_ref_get_many(ref, 1);
+>  }
+> @@ -324,7 +324,7 @@ static inline bool percpu_ref_tryget_live(struct percpu_ref *ref)
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+> +static __always_inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+>  {
+>  	unsigned long __percpu *percpu_count;
+>  
+> @@ -347,7 +347,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_put(struct percpu_ref *ref)
+> +static __always_inline void percpu_ref_put(struct percpu_ref *ref)
+>  {
+>  	percpu_ref_put_many(ref, 1);
+>  }
+> diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+> index 3f74ae6d6e1f..4174159b93cd 100644
+> --- a/include/linux/rcupdate.h
+> +++ b/include/linux/rcupdate.h
+> @@ -107,12 +107,12 @@ void __rcu_read_unlock(void);
+>  void rcu_read_unlock_strict(void);
+>  #endif
+>  
+> -static inline void __rcu_read_lock(void)
+> +static __always_inline void __rcu_read_lock(void)
+>  {
+>  	preempt_disable();
+>  }
+>  
+> -static inline void __rcu_read_unlock(void)
+> +static __always_inline void __rcu_read_unlock(void)
+>  {
+>  	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD))
+>  		rcu_read_unlock_strict();
+> @@ -304,17 +304,17 @@ extern struct lockdep_map rcu_callback_map;
+>  
+>  #ifdef CONFIG_DEBUG_LOCK_ALLOC
+>  
+> -static inline void rcu_lock_acquire(struct lockdep_map *map)
+> +static __always_inline void rcu_lock_acquire(struct lockdep_map *map)
+>  {
+>  	lock_acquire(map, 0, 0, 2, 0, NULL, _THIS_IP_);
+>  }
+>  
+> -static inline void rcu_try_lock_acquire(struct lockdep_map *map)
+> +static __always_inline void rcu_try_lock_acquire(struct lockdep_map *map)
+>  {
+>  	lock_acquire(map, 0, 1, 2, 0, NULL, _THIS_IP_);
+>  }
+>  
+> -static inline void rcu_lock_release(struct lockdep_map *map)
+> +static __always_inline void rcu_lock_release(struct lockdep_map *map)
+>  {
+>  	lock_release(map, _THIS_IP_);
+>  }
+> @@ -872,7 +872,7 @@ static __always_inline void rcu_read_lock(void)
+>   *
+>   * See rcu_read_lock() for more information.
+>   */
+> -static inline void rcu_read_unlock(void)
+> +static __always_inline void rcu_read_unlock(void)
+>  	__releases_shared(RCU)
+>  {
+>  	RCU_LOCKDEP_WARN(!rcu_is_watching(),
+> @@ -991,7 +991,7 @@ static __always_inline void rcu_read_lock_dont_migrate(void)
+>  	rcu_read_lock();
+>  }
+>  
+> -static inline void rcu_read_unlock_migrate(void)
+> +static __always_inline void rcu_read_unlock_migrate(void)
+>  	__releases_shared(RCU)
+>  {
+>  	rcu_read_unlock();
+> diff --git a/include/linux/rcupdate_trace.h b/include/linux/rcupdate_trace.h
+> index 273c59a03251..8b5d3713804e 100644
+> --- a/include/linux/rcupdate_trace.h
+> +++ b/include/linux/rcupdate_trace.h
+> @@ -93,7 +93,7 @@ static inline void rcu_read_unlock_tasks_trace(struct srcu_ctr __percpu *scp)
+>   *
+>   * For more details, please see the documentation for rcu_read_lock().
+>   */
+> -static inline void rcu_read_lock_trace(void)
+> +static __always_inline void rcu_read_lock_trace(void)
+>  {
+>  	int n;
+>  	struct task_struct *t = current;
+> @@ -120,7 +120,7 @@ static inline void rcu_read_lock_trace(void)
+>   *
+>   * For more details, please see the documentation for rcu_read_unlock().
+>   */
+> -static inline void rcu_read_unlock_trace(void)
+> +static __always_inline void rcu_read_unlock_trace(void)
+>  {
+>  	int n;
+>  	struct srcu_ctr __percpu *scp;
+> diff --git a/include/linux/sched.h b/include/linux/sched.h
+> index adde12445b41..9cadf58259cf 100644
+> --- a/include/linux/sched.h
+> +++ b/include/linux/sched.h
+> @@ -2442,7 +2442,7 @@ DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+>  #endif
+>  #define this_rq_pinned() (*(unsigned int *)((void *)this_rq_raw() + RQ_nr_pinned))
+>  
+> -static inline void __migrate_enable(void)
+> +static __always_inline void __migrate_enable(void)
+>  {
+>  	struct task_struct *p = current;
+>  
+> @@ -2477,7 +2477,7 @@ static inline void __migrate_enable(void)
+>  	this_rq_pinned()--;
+>  }
+>  
+> -static inline void __migrate_disable(void)
+> +static __always_inline void __migrate_disable(void)
+>  {
+>  	struct task_struct *p = current;
+>  
+> @@ -2497,8 +2497,8 @@ static inline void __migrate_disable(void)
+>  	p->migration_disabled = 1;
+>  }
+>  #else /* !COMPILE_OFFSETS */
+> -static inline void __migrate_disable(void) { }
+> -static inline void __migrate_enable(void) { }
+> +static __always_inline void __migrate_disable(void) { }
+> +static __always_inline void __migrate_enable(void) { }
+>  #endif /* !COMPILE_OFFSETS */
+>  
+>  /*
+> diff --git a/include/linux/srcu.h b/include/linux/srcu.h
+> index 380b5964fcb4..a56fbe7bbcaf 100644
+> --- a/include/linux/srcu.h
+> +++ b/include/linux/srcu.h
+> @@ -250,7 +250,7 @@ static inline void srcu_lock_acquire(struct lockdep_map *map)
+>  }
+>  
+>  /* Annotates a srcu_read_lock() */
+> -static inline void srcu_lock_release(struct lockdep_map *map)
+> +static __always_inline void srcu_lock_release(struct lockdep_map *map)
+>  {
+>  	lock_map_release(map);
+>  }
+> 
 
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+thanks,
+kunyu
