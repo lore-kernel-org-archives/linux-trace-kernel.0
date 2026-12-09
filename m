@@ -1,62 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774235;
-	b=Kzojhx2hm3AMTjhH/QxbfKzmERrgL8Qahz6aVrPneQ+BIAXDZGgAdWc0wG7ls+TvGmjB
-	 NE0hxy0kcPGnCOoiWIciDHy2MZaXc3I6meo1Cpks8Nivj3sWg+gG41ByASmQ5aU8Cs50j
-	 yj2S/hLtj2WLDdLqSUHILhAeRjc0d2MIwSbXthvKjSaVMCbGO3VmQa6MSWpu3yukzLYaz
-	 viEk4cNWVbJ6pyhIaMC+dWup0jREQSGvLgG2YLRfmBzncHkwSdv5gKcQTqnUF9lBpHFv4
-	 MyCs3qi6oV9+9Fsfkxq6hxxm5UfcMR98LcpPUJ3HLbbhwVhL+NQObfOMyNqtKkotyhg==
+	t=1796778668;
+	b=HzbuaajzkQcEi+Z5wbOG591ygb2Vzze0CoUpRupKbyb9Aq/o+0uxgZV32Xu39Aq52/eC
+	 j/pARBs2gHVnzUqYXQvafM8j2uNQLVE88eA2ClUpD24y68x5Uj3uNXf4m7+wAYoMkWK6M
+	 yTfxasfL3QIOwX7nQrgPj+U29fNaZxzA48UX9u972Lsr8dawKBPN8WaVkPWEj0gbXMfln
+	 fMJiAHTSRtANuxTo/YpW0NnhAPIEArjUkilHRySvlZz7+nFbiIirQPm/2nunQcNhX7VaQ
+	 +VAy0nD6XRbtaQK/nvCWZ6YJ2wTaR7+XA9O2rkt9ONY525cTrN85zZ6eo7qDwdoJbqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774235;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=I/2d1QbjaHHOhGqiqpDf2UYqBKLm4i+k49JsH2nwzJE=;
-	b=bB4ScEHHJiTOMklh53CgPOoJq32FBoYkVQFWXhn7f+tK/oRw4v3TcW+1eIgfOLaGr+kS
-	 8djkslLJjrqrUQ7ZSAAsmHmAmIoPW0RWdj6Hd8dNaRK/ZmjgReiiJHwWieiE3TwYY547b
-	 p2+VIlP5oZi2tKNnHFq6y25VHWio5AS6Dw7/BAhdxvREGU2UJ4Q1ZjMLBWDVLmGvX5AKf
-	 W+MIfo7uJQU+0g+M/5c8pFYxfpr/VPwTDWh7AIkO+0mGVdhYWsk9rZhuNHezo9tyzqEhQ
-	 JSQkAdTJjAdapUk5FAZ9yjyqm6ww1C1TDVfJgjsACjMDXUXqorjJDzTxC1lpmshBoZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778668;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=;
+	b=Bc0p5pM8sek7j+t+f0WSixbmTGpZy+QJ4cvGVRAZBSX9OELiHgvKvxnb2xQjVVH/CdoM
+	 l6Goxnek4cGSzHzD5RTbCfc0+nuPBKQOa6Ds5tvWMWHhZXaWFkG2DGiRFaIDoglsW+Yo1
+	 g8CRDVah743Hy06Aq2OCKDj9zKAOdGRSBDLxVxI0SmPiNOVOLgY0fK7D9uCqYy19yQy4E
+	 YKlmGm4IRwg4uZjB1M7II29uJOju1cT0MNyReJcnBUcIcTaabS8O4tmi5llPr7OrCIz8M
+	 IR/6uCKCPCSB3gucGBpbfwBFYE4HkIZlSs7u3Ol+UIZpcaBZ2um7ZSaXH0U6UV1HZsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN4wFLS3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lVr/aReo";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F50606A31D;
-	Tue,  8 Dec 2026 23:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CC606A320;
+	Wed,  9 Dec 2026 01:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN4wFLS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E67DF1F0092B;
-	Tue,  8 Dec 2026 23:57:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796774235;
-	bh=I/2d1QbjaHHOhGqiqpDf2UYqBKLm4i+k49JsH2nwzJE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=XN4wFLS3fH2IUGIklkttAG+bcyK9paQ29DHOJxRIlWeN1SbjrxRfe3xNrQk+ZXodp
-	 D2FdadTdLHrdpLzXHwLBxgPlWMg4JxoD90ZlaZelWlns4fLUFbN7Qky6bZjzrAmNAZ
-	 7PKDbxEJu35CkElY2yocxXU0ZhnRw3OF4T854Ei+GbSERzUniQJqVtPliYR9zfQ8f/
-	 Q15uAd9PhZN8ctdGYqZrPtSQ7IPutjEEy8LoXbkcDI6pEohN1evq6ugrGaTE9K/mpv
-	 G8bPk35BpNOM+HG8T7AzitDAs03wM+8uiKEFozk53Gf5PuBAnwZglJG24Kkgx/LMYz
-	 p4ChBSWgo4QPQ==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id B37EECE0503; Tue,  8 Dec 2026 15:57:14 -0800 (PST)
-Date: Tue, 8 Dec 2026 15:57:14 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Song Liu <song@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
-	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
-	peterz@infradead.org, ojeda@kernel.org,
-	david.laight.linux@gmail.com, kernel-team@meta.com,
-	Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
-Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching()
- __always_inline
-Message-ID: <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-17-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVr/aReo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=; b=lVr/aReoiOdAAyteeXlUeqyTNd
+	WxA8Hxfp/pjR72T3evW93PoOipTzVg0CNFooPB9PgshTWON2YOesp/cAT3PeTTf9bLQQ1C8tYxGun
+	n/kPxB5jMUQAZNHhZyozlrSgJNKhIEu2yCR4KgaD3KbPY3dXVY9rk5/3HwzInHsKM0snfQv0emcL0
+	gYvsOk/C93YQ0onKvkCLGKOMgB4xMUVLhHeTYDS9KeVjGNG7hm/lgiFiCcRkhJoc9FnqX4km3Kv93
+	12E+BtH8M7qiPhdkUuxqc4VtZ6O2W7nh2YQAAMM8NYW5/I1w+FrHtanUjnJW2bKrTiG0vVqK6LeXL
+	xm1XX6SQ==;
+Received: from [50.53.43.113] (helo=bombadil.infradead.org)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb6D5-0000000Af0f-1mnD;
+	Wed, 09 Dec 2026 01:11:07 +0000
+From: Randy Dunlap <rdunlap@infradead.org>
+To: linux-kernel@vger.kernel.org
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org,
+	Doug Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>
+Subject: [PATCH 3/4] scsi: sg: add blkpg.h header
+Date: Tue,  8 Dec 2026 17:11:03 -0800
+Message-ID: <20261209011104.2861034-4-rdunlap@infradead.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209011104.2861034-1-rdunlap@infradead.org>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -66,49 +80,30 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208212023.2149318-17-song@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
-> ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
-> taken the recursion lock. The Tree RCU version is a notrace function,
-> but the Tiny RCU version is a plain inline function. An out-of-line copy
-> of it is untraced only because inline implies notrace.
-> 
-> Make it __always_inline, which implies notrace. No functional change.
-> 
-> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-> Cc: Frederic Weisbecker <frederic@kernel.org>
-> Cc: rcu@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5
-> Signed-off-by: Song Liu <song@kernel.org>
+In preparation for moving block IO controls from fs.h to blkpg.h,
+add the blkpg.h header file to prevent build errors.
 
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+---
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org
+Cc: Doug Gilbert <dgilbert@interlog.com>
+Cc: linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: "Martin K. Petersen" <mkp@kernel.org>
 
-For both of these, I am guessing that you want to keep them with the
-other patches in the series.  However, if you would instead prefer that
-they go via RCU, just let us know.
+ drivers/scsi/sg.c |    1 +
+ 1 file changed, 1 insertion(+)
 
-							Thanx, Paul
-
-> ---
->  include/linux/rcutiny.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
-> index e56ded733b1b..3f01ae1cdafd 100644
-> --- a/include/linux/rcutiny.h
-> +++ b/include/linux/rcutiny.h
-> @@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
->  void rcu_scheduler_starting(void);
->  static inline void rcu_end_inkernel_boot(void) { }
->  static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
-> -static inline bool rcu_is_watching(void) { return true; }
-> +static __always_inline bool rcu_is_watching(void) { return true; }
->  static inline void rcu_momentary_eqs(void) { }
->  
->  /* Avoid RCU read-side critical sections leaking across. */
-> -- 
-> 2.53.1-Meta
-> 
+--- linux-next-20261207.orig/drivers/scsi/sg.c
++++ linux-next-20261207/drivers/scsi/sg.c
+@@ -41,6 +41,7 @@ static int sg_version_num = 30536;	/* 2
+ #include <linux/idr.h>
+ #include <linux/seq_file.h>
+ #include <linux/blkdev.h>
++#include <linux/blkpg.h>
+ #include <linux/delay.h>
+ #include <linux/blktrace_api.h>
+ #include <linux/mutex.h>
