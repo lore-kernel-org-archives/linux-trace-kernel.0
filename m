@@ -1,124 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844677;
-	b=Lk9SpmuT7GZuCZ8WHx1iRiSudRbd+LIQcvztLsiqNa0J8F3YmVc8Tk6WPCYUVeS+EyGN
-	 pn6D4+LX4CUacY6SdXXzsQ3SLGhEca9XYr5+S5KG4vUbqay2Q1xd2FzY9MnOtTrqHUcCh
-	 5t5FZCxoxl3ILz1g06FCmmoRaLtR3ojEbhZfvk92lQERGQC2GuS+BUvp4r0bHtzAjRbHa
-	 lqr8HHA47vUfzNh2ezT6r+A3ub6cSFmuuyfHCOOe9j5ojycq2MAewHAf5eN9bWMfFwPOu
-	 DYJD2cjGEWFrIF7lgRdXdUNdI0Qpn2U4d0WfD3uys2OgSiSyet0NfODOzBuYbaDhk4A==
+	t=1796845501;
+	b=EeoURYCcSGpepe0HA5ZJBEXAEuEmjTpYVtpLO2rt9PYG81Sh06ldTGqn0gGXS85rU5j6
+	 CMnjBtN80NKC8LMaQbhntl9fYAuNqXRczijta1Qh27VqHFSQWVKKFL/64WQaJxeI34AmT
+	 C9dBsoyaDrLT+gG0INaa+4oSmQyoafkUt7UB0B44eNV1jMXJ6blR2ZLUzaiapGl1WHl1A
+	 plyMS/fhwYSFtq3SBjzlyZKo32pvfQGBlJG5VfNR1j1gTn3NLXJiuBsbEzpKBhMUpul93
+	 WiiVoEv0CbLusgVuWUHt2IgJWlttUNcQ6r4TDcJV/iJYxjNsq4KseaNYNNmMHkkb+4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844677;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vejoO1Z6JDEAYVgst1LCAniz8ucVnFiQEL7T0zWikEE=;
-	b=jrDXvqPmywRbhrfr+62EdGVuIldBw6mrtrv3U992ryobLlfagfwfhASfaqZW4a8MUaHk
-	 7+9x+SaozeKB4fX6N46CZgFok0+d3qoLtmnX3+x3qHluZ1m/7/LI4Xu2E4B6b1Vz4Gpjg
-	 +lBxUqJm/B4TTvyX52SkxPoRD1JVZoGw0phR505VYW2hzjRvp4icQjLWJVH+KOAEcvduA
-	 XmnuAO6PTq2yS3zv5mmwxA2fJmVIQZ6/p8e9LZiU1SIEQqo0ATGldxj9Sv8YLFaxIMwnM
-	 X+fIiET4utuVa5+bnt6GQAl+fjTWFDq43Xu+ncwl/tTVnUoJOoOWucyLO3zTkWc0Hyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845501;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
+	b=M5xtxIqeM08b9K5wUZZ3x62r+Jo0wV4kxB5BRVgIzVCJzjzWeuLig7Pf2fuMUi4tk7DZ
+	 YwIWjn5UKtuMMGmTeNLRObGNNG8Ap2Rw1Ur4/SVk9mcrUektS3kOg0kfFYvUGLg9zFXpF
+	 kcGM8Dr0ASbLRZLlaLDCZyWi2i5DbrspF8M++RFm1FCrVOoMEGXbIMfiwTaoJpnuHR3cx
+	 jGd8q0VigTmlIeBRF1F4qO0GnyWqkupTibZ3eHM2KuTMu/d69ZRGfEAzmAEOlOTeOQytA
+	 k5whAZ/YLg0IwNYl2q3wq9I7KYx0t95wdNP8PRv8r4YDHaH8Lpoijd/iVGMpl43xBIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rostedt.org;
-	spf=pass smtp.mailfrom=rostedt.org;
-	dkim=temperror header.d=rostedt.org header.i=@rostedt.org header.a=rsa-sha256 header.s=fm2 header.b="RdJ/ukyk";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FqjPgVeO;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y6/CLgGS";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F0E1606A32F
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F0E1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rostedt.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rostedt.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD4D606A325
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:45:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=rostedt.org header.i=@rostedt.org header.a=rsa-sha256 header.s=fm2 header.b=RdJ/ukyk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FqjPgVeO
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id BE046EC0323
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:31:10 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Wed, 09 Dec 2026 14:31:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rostedt.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796844670;
-	 x=1796931070; bh=vejoO1Z6JDEAYVgst1LCAniz8ucVnFiQEL7T0zWikEE=; b=
-	RdJ/ukykZ4qolOOXYbSxv+WaWV+cIe1NYGeCAL0R0sFeGUatm17O7jy2+r7ql2fC
-	IrAhMC3ofMQ8ALSvD0dUDlxXd48oCX0/2HDxl3JvpsMsw9q+qzCEHRGiBmxsCSa3
-	j3IVOaM4YryhPBic0wrr0mSlKZJyTDyxuVs/rn4OcGFbivTp7sF51LKLPNsMrthw
-	mj7td111vNaZaieO2j7+q9o/1eXa2qdtRUYrAqoNZf2OyQ0QWSCl5JUFtAFaCoZx
-	Fpufdsdau0Sqx8h7y3Sx5wlvTxuWugoId9kqxVC7LK1wMGU5bAjWwiuqtaVNQ0Ok
-	yJEPSEPCe78Dq/xoy2EaBA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796844670; x=
-	1796931070; bh=vejoO1Z6JDEAYVgst1LCAniz8ucVnFiQEL7T0zWikEE=; b=F
-	qjPgVeOSSN446RiideQHIh31lyfuH56NQnjyNIdmRwpAHPj1o7y+UHbtn8Q4a3Xj
-	Ia+QI51EFtt9Z8E3y6I9HAjZiaIEO70NvFzkFeQgs8zpbJdqKshMGjTuDwOvaMD9
-	uVZPPDRx3FSHytdqK5qCGIoqiRZ6i4JK1jG4ug6VyscV/IR+Y+kuZP9Qrmp6Asn7
-	ScHYOZgwsIWwZgtXNIfEGU5ga0uo0GRrERzQEUnLk6ltotlo8/Nu/9sWlS/+x79I
-	vCiy33x/lYrMUIiROTjbOdkVyR2JUN5YFm+swWHsNwpKvGmLmB6TL+e8xZ356yrU
-	g/G+YAIgoM7ioteBDO/5w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=rostedt.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796844670; d=rostedt.org;
-	mf=PHN0ZXZlbkByb3N0ZWR0Lm9yZz4=;
-	rt=PGxpbnV4LXRyYWNlLWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:S8URsmmnh1too75zqK92PR2dGGs2mfE54CQQHFzdlgIJGZh
-	nMrQTScpJMW/IDwnm6mw8w5pVCJa8dyUtZTxc1tGZUAwjMXxhkEJgwZYCkWqjdU+
-	pswVuNQl9+MWzZAz8q2tX1Aa6KY3sZoqj6d0ey7D1IZcvmcGXSYrySY9Lk1yHfRv
-	3BlCbSM+MBwjuv0j41Wu6kL5u9DemD1E904NknGlwvMeQVTia+6nO6ZrwVwXJvlX
-	yCYywL9rCACgiQMtDeqwgztA1YmFvkuv+FHR6JCJyg5kRHMc3p2Jn7y1LE7jJmgB
-	IRFevL/aYUmdY4DDkSkx2dYyW1G4Zb+a7AB47BA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:YdKCTrQOfvDU7/39WqguXYMNaBk4LCrmhYoN7MVGbqk=:ZMeozl+UqFgNVP06tBKlrCvRG3XQdzoCh8EOaHFgF18=;
-X-ME-Sender: <xms:fqwZaxtNgi8yOxyOlATMEdrADRvJa0S6HC-nyGSTQlLZ7z6UbHTfKw>
-    <xme:fqwZa79ARlD4tpEUglQX3Xnub7NgeDeXvAq29ajSEgqipjhUKjfEga-pCNT2fSuy7
-    vlpxmB0HWC511WA_B_BbivRx2SxzEaJ5EUf_mAPTDCrEuglyd-_Ucx6>
-X-ME-Received: <xmr:fqwZa03oPtMhf7m9XwG8s65Ye2_ykp-HMMDSrWGq6E0uE67sIsGITBGLUesSbM_dIXXZ_7qr>
-X-ME-Proxy-Cause: dmFkZTGPNsaCA8OKlmvy1xHAOxfLHib+CfUU9Q9TfTcJTLeeLKMgmlfhCGRNHCHE7tIeh4
-    gG/14qLflmPOT8grKEK4p//D3zHN4uIiSPxdWxB+wpsW1E27wwdAjQ736Ef5iQ5NI3VYdx
-    KdSnPcGc8qZYDtoVErD0an58clxe0uEAt0HnZuowHrOxBggdCcohFHir9zNTtdM3TZ8P1v
-    oQRo3jkKDZ812sLFXGVJUe+SUl/CJStIIL3JGLHF9X+QvTMI+Vjs8YhbBPliz9F2sO+pA8
-    ELvyOk4mLBzLzidOnYoTQAb0SKJ/F7TsbYTTOkIJeIEuum5HCLvp9tC8PKgj122vliZLBQ
-    M3//CROPaGo1o5/pmVopSwfTA0YYZnk2l4Zum0z/gOl8UxYflMa2326JwD1rvq0QIvDEP3
-    88SudDJGvo5G+SHBoY2fYguXabwNNbZ2lCQCuWfGO4M4CWu+i5AenaQzJqZgyWzbJ8N60k
-    A30LFKNe+NaFx+xQPnl6A+h5DeXt/o19VEz0ivNmJB6vzKChU0UrK4fHVQnIMOEUBVDOCm
-    vBNzZxR+CumuL+yZi4oHpKtUiN0Q0cnGHuk2b0YMfH80BLUumKhF45iHQM+2/iP/XvGnbw
-    Tdm3AQg7+So+/HyiH88gYxJXy+SpPki9q9JGeGCdlw4NZSWU6yC7IN1EkVUQ
-X-ME-Proxy: <xmx:fqwZa4BwdmdEi-rkmygdernLXIkpazh8tlNR4dRuiOjvBMrXdrmshQ>
-    <xmx:fqwZa4cuuoK6hLIR6_oXZj32VGGj6TbBxymTLxtZV51_SD_JuKgZ5Q>
-    <xmx:fqwZa95a-NxCShj-M_roIZ37t7yaSBTU8p-lRyh_-YJljyKEZipwsQ>
-    <xmx:fqwZazV_zcjZZW0QG1tBqYPS1BTXfzG7mb2V2N_aykiXCyXZwpg75Q>
-    <xmx:fqwZa84hzzssUPVj9KoqApqIwLxV2wr031qapLlHb5v9-5HTc1R7PkMl>
-Feedback-ID: id06e481b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 14:31:09 -0500 (EST)
-Date: Wed, 9 Dec 2026 14:31:08 -0500
-From: Steven Rostedt <steven@rostedt.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart
- <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers
- with tracepoint_srcu
-Message-ID: <20261209143108.6bb9688c@gandalf.local.home>
-In-Reply-To: <undine-1796462574527977604-0da2a90da49a73cd@undined.local>
-References: <20261204161150.21170-1-mhiramat@kernel.org>
- <undine-1796462574527977604-0da2a90da49a73cd@undined.local>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6/CLgGS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026A51F0092B;
+	Wed,  9 Dec 2026 19:44:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796845501;
+	bh=po/WqgmNfIKyclqNy753dXZh2XB7JAklgD/gCPgxs90=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y6/CLgGScFXPIEcPbiOCxddp66UoBPOcOSKu7QOv3Lo81iRORVOVBlMBa1JE3MGFv
+	 lTlqabE7Wf0pjRaCwL7a1THUNmY/0bEwtMsf8iVBzPRsehHZFDc+U/rHanS7ZO+2bG
+	 ekU0lygvnFZ6Qrjp2kn1kgkLIOrL7utUSoHZ8YXQc+HgH7hHdQ4/hNXSzy5sZTOOti
+	 QH6BOiYmJdLRUodl852hnkDn5/Mh4WrhK9nz/ZRYjJgUA5l1YyRrPMnNVBNMrM/mOj
+	 /ncZrBgJXUq4alrAdO1MyBBFguon2m7jSGrSDbBbefiV7BnfP3TQVMoUS5M5iEIOd8
+	 2rBE52dfcrQiQ==
+Message-ID: <sashiko-outbox-259534@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is
+ left after MADV_FREE
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Hirotaka
+ Yamagata" <hiro@pisnp.net>
+Cc: ljs@kernel.org, david@kernel.org, akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -128,22 +63,211 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Wed, 09 Dec 2026 19:44:59 +0000
 
-On Sat, 05 Dec 2026 18:22:54 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] mm: madvise_unfree_pmd_entry() skips migration and
+  device-private entries
+- [High] mm: missing cond_resched() on huge-PMD paths in
+  madvise_unfree_pmd_entry()
+- [Medium] mm: khugepaged lazyfree checks miss folio_test_dirty() for
+  MADV_UNFREE
+- [Medium] mm: MADV_UNFREE dirty file-LRU folios skipped by AutoNUMA
+  balancing
+- [Medium] mm: file reclaim splits PMD THPs and flushes TLBs for
+  MADV_UNFREE folios
+- [Medium] mm: missing flush_tlb_batched_pending() in
+  madvise_unfree_pmd_entry()
+- [Medium] mm: madvise_unfree_pmd_entry() omits folio_pte_batch() for
+  large folios
+--
 
-> Hi Steve,
-> 
-> Since this patch depends on the fixes in tracing/fixes branch: 
-> 
-> >    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
-> >    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
-> 
-> I think this should also be picked with those in the same branch.
+commit cf602c168aed5c186cba29223526cf5b502036a0
+Author: Liam R. Howlett (Google) <liam@infradead.org>
 
-Hmm, this patch doesn't apply cleanly to the fixes branch (which has also
-been pulled into Linus's tree). Can you rebase off of v7.4-rc6?
+mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
 
--- Steve
+This commit adds the MADV_UNFREE madvise() behavior, which marks mapped
+anonymous folios in the given range dirty so that reclaim keeps them
+instead of discarding them as lazyfree.
+
+Link: https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.=
+net/
+
+> diff --git a/mm/madvise.c b/mm/madvise.c
+> index 66600e82605c2..35f2c7f2693c6 100644
+> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_be=
+havior *madv_behavior)
+
+[ ... ]
+
+> +static void madvise_unfree_folio(struct folio *folio)
+> +{
+> +	if (!folio_test_anon(folio))
+> +		return;
+> +
+> +	if (!folio_test_dirty(folio))
+> +		folio_mark_dirty(folio);
+> +}
+
+[Severity: Medium]
+Will khugepaged still skip these ranges as lazyfree?
+
+Marking only the folio dirty leaves PG_swapbacked and pte_dirty clear, so
+folio_test_lazyfree(folio) remains true.  Both __collapse_huge_page_isolate=
+()
+and collapse_scan_anon() in mm/khugepaged.c check
+folio_test_lazyfree(folio) && !pte_dirty(pteval) without testing
+!folio_test_dirty(folio), so khugepaged will abort with SCAN_PAGE_LAZYFREE
+and fail to collapse read-mostly MADV_UNFREE ranges into THPs or mTHPs.
+
+[Severity: Medium]
+Can setting PG_dirty without restoring PG_swapbacked disable AutoNUMA
+balancing and trap MADV_UNFREE folios on slow memory tiers?
+
+Because folio_is_file_lru() tests !folio_test_swapbacked(), MADV_UNFREE
+leaves anonymous folios with both folio_is_file_lru() and folio_test_dirty()
+set; lru_lazyfree() in mm/folio.c also does not check folio_test_dirty(), so
+an undrained MADV_FREE batch still clears PG_swapbacked on them.
+
+Both folio_can_map_prot_numa() in mm/mempolicy.c and
+migrate_misplaced_folio_prepare() in mm/migrate.c reject folios with
+folio_is_file_lru() && folio_test_dirty().  On tiered-memory systems,
+shrink_folio_list() demotes these folios in do_demote_pass before
+try_to_unmap() can restore PG_swapbacked, leaving them trapped on slow memo=
+ry
+unable to be promoted.
+
+[Severity: Medium]
+Does leaving MADV_UNFREE folios on LRU_INACTIVE_FILE cause file reclaim to
+split PMD THPs and trigger TLB shootdowns before rescuing them?
+
+When shrink_folio_list() scans an unaccessed MADV_UNFREE folio, it enters
+try_to_unmap() with TTU_SPLIT_HUGE_PMD.  In try_to_unmap_one(),
+split_huge_pmd_locked() splits the PMD into 512 4KB PTEs, clears the PTEs,
+and queues or issues TLB flushes before ttu_anon_lazyfree_folio() checks
+folio_test_dirty(), restores PG_swapbacked, and reinstalls the 512 PTEs.
+
+[ ... ]
+
+> +static int madvise_unfree_pmd_entry(pmd_t *pmd, unsigned long addr,
+> +		unsigned long end, struct mm_walk *walk)
+> +{
+> +	struct vm_area_struct *vma =3D walk->vma;
+> +	pte_t *start_pte, *pte;
+> +	struct folio *folio;
+> +	spinlock_t *ptl;
+> +
+> +	ptl =3D pmd_trans_huge_lock(pmd, vma);
+> +	if (ptl) {
+> +		pmd_t pmdval =3D pmdp_get(pmd);
+> +
+> +		/* A huge page is kept or freed as a whole */
+> +		if (pmd_present(pmdval)) {
+> +			folio =3D vm_normal_folio_pmd(vma, addr, pmdval);
+> +			if (folio)
+> +				madvise_unfree_folio(folio);
+> +		}
+> +		spin_unlock(ptl);
+> +		return 0;
+> +	}
+> +
+> +	start_pte =3D pte =3D pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
+> +	if (!start_pte) {
+> +		/* Raced with a collapse or zap, retry */
+> +		walk->action =3D ACTION_AGAIN;
+> +		return 0;
+> +	}
+
+[Severity: High]
+Should the huge-PMD return path and the ACTION_AGAIN retry path also call
+cond_resched()?
+
+walk_pmd_range() does not reschedule between PMDs or retries, and
+cond_resched() is currently only reached at the end of the regular PTE loop.
+On non-preemptible kernels, walking a large VMA populated with huge zero PM=
+Ds
+(or repeatedly retrying ACTION_AGAIN) can cause soft lockups or RCU stalls.
+
+[Severity: Medium]
+Is a flush_tlb_batched_pending(walk->mm) call needed after acquiring ptl?
+
+When reclaim unmaps a clean lazyfree folio with TTU_BATCH_FLUSH, it clears
+the PTE and defers the TLB flush:
+
+CPU0 (reclaim)                    CPU1
+shrink_folio_list()
+  try_to_unmap_one()
+    lock(ptl)
+    get_and_clear_ptes()
+    set_tlb_ubc_flush_pending()
+    unlock(ptl)
+                                  madvise(MADV_UNFREE)
+                                    madvise_unfree_pmd_entry()
+                                      lock(ptl)
+                                      !pte_present(ptent) -> skip
+                                      unlock(ptl)
+                                    returns 0  <-- stale TLB still live
+  try_to_unmap_flush()
+
+Without flush_tlb_batched_pending(walk->mm) under ptl (as in
+madvise_free_pte_range()), CPU1 can read the unmapped page through the stale
+TLB entry without faulting after MADV_UNFREE returns, and then suddenly
+observe zeros or a userfaultfd missing fault once CPU0 flushes the TLB.
+
+> +
+> +	for (; addr !=3D end; pte++, addr +=3D PAGE_SIZE) {
+> +		pte_t ptent =3D ptep_get(pte);
+> +
+> +		/* Nothing to keep */
+> +		if (!pte_present(ptent))
+> +			continue;
+> +
+> +		folio =3D vm_normal_folio(vma, addr, ptent);
+> +		if (folio)
+> +			madvise_unfree_folio(folio);
+> +	}
+
+[Severity: High]
+Can skipping non-present PMD and PTE entries silently lose live data when a
+clean lazyfree folio is undergoing migration or is device-private?
+
+Compaction, NUMA balancing, or demotion replaces a clean lazyfree PTE or PMD
+with a non-present migration entry while keeping PG_dirty and PG_swapbacked
+clear:
+
+CPU0 (migration)                  CPU1
+try_to_migrate_one()
+  installs migration entry
+                                  madvise(MADV_UNFREE)
+                                    madvise_unfree_pmd_entry()
+                                      !pte_present(ptent) -> skip
+                                    returns 0
+__folio_migrate_mapping()
+folio_migrate_flags()             <-- copies clean, !swapbacked to newfolio
+remove_migration_pte()            <-- restores clean present PTE
+
+Because MADV_UNFREE returns 0 without waiting via migration_entry_wait() /
+pmd_migration_entry_wait() and retrying, the page stays mapped and produces
+no userfaultfd missing fault, yet later reclaim sees !PG_swapbacked and
+!PG_dirty and silently zeroes it.  Non-present device-private and
+device-exclusive entries have the same problem because their backing folios
+also stay clean and lazyfree unless explicitly marked dirty.
+
+[Severity: Medium]
+Could this loop use folio_pte_batch() for PTE-mapped large folios, as
+madvise_free_pte_range() does?
+
+On arm64 with CONFIG_ARM64_CONTPTE, MADV_FREE leaves PTE_CONT folded with
+young and dirty cleared, so each per-PTE ptep_get() calls contpte_ptep_get()
+and scans all CONT_PTES entries, causing O(CONT_PTES^2) PTE reads under ptl.
+On all architectures, stepping one PTE at a time also repeats
+vm_normal_folio() and tail-page lookups for every subpage of a large folio
+while holding ptl.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183228.1312=
+235-1-liam@infradead.org?part=3D1
