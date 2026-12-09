@@ -1,59 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845506;
-	b=UeDwFcdTkfZPjJqta8zSrc0ebUaHMhXoDwHCv4Tu5+lPfXHmKXtHnL7sl1T4sFPqgipJ
-	 6hqYjYJJcMWg9w9NudyeGynhiBaJjFy+NapmyKEHhxBkePMUEKpzwZWWzIiZQR56Mke0n
-	 sqZlPdGSbukYKKJjmlfI7++MWSoU8JiyOhiKWowypz0BuB5FhmM48BUGRZqmHKPIbdP9S
-	 wN3nj/bhh8I6G1ox12ZKqZfb+uffe4+H3XFSbnY0TSOfJVqI2tde7bQDkCvU/zQP/2vsw
-	 XnWDDwTPwEQ5GGNkYY9rb8pfLae0rEBf/y+of84i85iSjW5Q4g84znNSL8Qw+nrejSw==
+	t=1796845736;
+	b=ALS2E2ziozMUn2PrZ2m6oOyqKo5Ln/UWtWepsRWGrQcLhhkAGSgj0I67FQ9KUcCbiQLU
+	 XGMClQcWcWI8sHMPcTgXaPNEM8BiqRHRPlpPxaGUhCdj+S+LeIWg0bdmmPS8Z3XOTohzL
+	 3lPsgQ7MQU/ChWEKWtH8RgR0jzfCJVlMiSvBbFqEwLBhvFkHMDgiMjSNUC7deL8eDWATb
+	 GvYCeGO1/u/0UT0OcHwGPwiGVRlUqnM3uT+0RJgpAdQTJhLlobjaLWCFVQi86SGli6Q2V
+	 eljW8GcW5YYR5PNOtkTObG+VljVS7KR63ypP0R+RgsnONnOkrNnu9eiwqwxXGxS8sDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845506;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PEk7d3TFbM6oqxYdVV8kpohEEwG6qXZRicPCH3x2b90=;
-	b=0KweYgM+UUOrb+WrMzAHf6Xmx4YK6lTIfMXslWJcf1Zkr5HcCEJtTAoZJnntYFDdnU0A
-	 05eDntW6o/j6e0dNmp6Xg6h+4sTQZymVeMuKqA2Y+v6WBGZGZfc4VJbULDiW5yZgVPdfz
-	 VWzpn2KmBQx6w4bctne4t+myx6d/uoP+fm2wiACIZ/g/ajDtfY5iWDrCRgm6Zqnv7TTfi
-	 Iwguya5BBnFZnElN6w5MJ5tL6pH/JggW+pwzEC3y9AN5zXw0cvS3l/kKOcfu888JIQtPe
-	 TrfTtYmUeELhJHJd+Bvq4hoIPJgUqdRX/ppT0WwtNThacTpnWQsEPQa/lAJFXG+u9ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845736;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kRHBpridDqvsGXAO92xMmDaSkWVNMFdMPmVYpurV0ps=;
+	b=rS6yAw8ld71gOKduyABDQyxNwIgkNAzagfkiJTIX5+Gvo+LkfbOiUZ1V7MvtqD3cjUqv
+	 h5yIm3Q6JDsml1mzKHGGPmhl80PopvZJzS7NbYB2CFJ0ms2OAedsyURnh1itWxdt3MKg0
+	 Gs5y9/+m8qDTjShHbsSCdH04FfgDbTTJixTvaEozNZU78ANdu7maew7/bndyPjy5mjgog
+	 +h3+b4vL0cCpUe+N6Tix0M6qNiiWU/cqBoV6efI4HciWHdubvG4LYWntKIYkVBQs6GIXj
+	 tC/KcfBLkhw0W79BDenXlmko5qtuxS2a87Zag9Gr7GRcFmsa8SWbGLX3BxCJxj/ztQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWs3nRpe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnBIjeBm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318BB606A327
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7663E606A31A;
+	Wed,  9 Dec 2026 19:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWs3nRpe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90201F00A10;
-	Wed,  9 Dec 2026 19:45:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnBIjeBm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3F71F00936;
+	Wed,  9 Dec 2026 19:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845505;
-	bh=PEk7d3TFbM6oqxYdVV8kpohEEwG6qXZRicPCH3x2b90=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kWs3nRpeCbKxH/7Z0DBnP392qnmUtiCU+fOj6++w9pdXTee9rnPrFi2xR2yv7s0Ce
-	 HAAHj6PGSJM3KXrKbyNUTyDnkPo6azyI7y427sPnDo9UoqE6gD2rvAqOxHz31J1EDq
-	 DqckQot85YMuZNd5EdaHryowGCFKeWr2Nq6z3ikHOIvhAkWgqZ8COjloXsMH9+xlPa
-	 1Yz7wp23VqrbzBs1kq9qBzr+vs3Q2qcC45Dj/XwHPcCnEZD7Qr1uA6Gk0kDZtu9b/4
-	 mfMPeckWWDRDAdKAMtw8Jd+t7Zc42+4mDbcWvhwssuIdqi4HJXL3z0RypxX/MlsW0h
-	 kVHdN4rYKYrZw==
-Message-ID: <sashiko-outbox-259538@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 5/5] mm/madvise: skip the folio lock for exclusive
- folios in MADV_FREE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TGlhbSBSLiBIb3dsZXR0IChHb29nbGUp?= <liam@infradead.org>, "Hirotaka
- Yamagata" <hiro@pisnp.net>
-Cc: ljs@kernel.org, david@kernel.org, akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261209183228.1312235-6-liam@infradead.org>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-6-liam@infradead.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796845736;
+	bh=kRHBpridDqvsGXAO92xMmDaSkWVNMFdMPmVYpurV0ps=;
+	h=Date:From:To:Cc:Subject;
+	b=UnBIjeBmrZ2aI1DJ4zySk22dKvDEjd87JG5MQG+6eA0QzC3sckShv+EMK/4nunpBs
+	 KG7wO/8SKZWll7xduwVQouPdxrCa3gm9jZHuK/NcIN2puiAZWsdkO8OnGpB/oloPAy
+	 XCknu5rxorWeQHXEGohRsbDg2DN0LFcb5pnlT0+ZmxwKkgoQgEQpTxkmQUWJycVhA9
+	 PZ4x7fT/8z3vWP+UdmEPuTfETkfES6VRIV0fA/qydzzdpTb2I0baoi6BlpwIrAwQIm
+	 c25hk8Bd1Mrcm1Wzjs9RiSVnykvugfqyz5YZexCmt/jiPClkyKMbeIik0pXRB0uKKI
+	 9Rg5Oslceluvw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id B2434780043;
+	Wed,  9 Dec 2026 14:48:54 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 14:48:54 -0500
+X-ME-Sender: <xms:prAZayVjsQ806KVolyPNE8drZaeRLUCCK2Bm4uch7-kSgEqXanV55g>
+    <xme:prAZa5ZIRWWx5l5_FCy4-IBq4Y1ShLgLTMQECOloJ7_X_TwfetiDhLAxUdO15cb72
+    f76KoDobTlC6Udurvdsn3YewK9F2jA5BI2yba32fU-oNppdYsnCJsg->
+X-ME-Proxy-Cause: dmFkZTGs8avcy8FFjVI0dhehxzqd6u+kQlWXlWJ8NoF+2hvW23fSHgmCF72RWI0ZoJaFkD
+    IK041/5sMNoSidHkaAc8KBuq4nUHmD4SnaCRwsA24UGNALdKtYLTpZOJ7NMf1g4Eqe1W5f
+    xsY9OWGZtFEj+tAo0gNib6FbXvDTbice5SSeBQ+6IvP5iKIvKi3eCo2MlT4d8l5s1RKlWy
+    GW9NsA26Y9l+23Hytuw+dGkGIQ5d2bxCsqqylmkHNCNbp392JoV0S/S5OCYTa1MkuV7Vsb
+    IDue3LQ2zEuIIFuuzQONqIa4Dvi8LkkE3kAg6IWW23QbBAXbusX1CK9kRLGwJ2fdbOP/Wt
+    qNZNaFx8aeVm78ejDWno50EO5fahyHcTVUYNPPc6KeUoeWnmggreoG9G9WOIz/DHM7Ovfc
+    exiGXxkMQQ7nZ7ozuX9SkQXhyknraihSb4L9YGWchUgNB6J5VYQJwsYn/UVhkGKRPbvTvp
+    753F9jmwLMr36EZPsr2SI/v8R/ydxjWQO9KTi27HJp/JdVyhwEqncPO/vmBoPHo33KaSqA
+    dX6EVxH3RaVNwKIiUCJCBHZYZSws6G3+elkmrg/WlVZdrtBg2a9GHvuicFmAu15UPHaKOd
+    P1aHJAeMHlHWFqxyt8n9Gh/5qJDCFrtn6gxHOkHBPp16Mr6KW9tsLQbRUyZg
+X-ME-Proxy: <xmx:prAZax4hEH_48a4PgcrQu4HaZgnFId1YlXm1J36MabvkKo2m3xDH_w>
+    <xmx:prAZa0-dAWjosZjUYTvbUvmkDHv0djDdUin0Mr1VO9fiZGIpaEhEfg>
+    <xmx:prAZa7tVYsO1LYiJsGDiP1Who3KgFSJRHXcDyJp1rAAx-iEYz0YNRg>
+    <xmx:prAZayQa7-tmRPhvvE37XLS0Owh_aC_ZiMzYI7SWYfT9_95zyXC0SA>
+    <xmx:prAZaw2P7Lyc73qpKpNgsyuKW01pPX2mG15twkIemKXX4RAdqn0hphsw>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 69BC9F60088; Wed,  9 Dec 2026 14:48:54 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,61 +77,75 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:45:04 +0000
+X-ThreadId: ARGbHQpDctHN
+Date: Wed, 09 Dec 2026 14:48:34 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: rostedt@goodmis.org, mhiramat@kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, jolsa@kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
+ mark.rutland@arm.com, chenhuacai@kernel.org, kernel@xen0n.name,
+ maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+ chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+ pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+ hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+ borntraeger@linux.ibm.com, svens@linux.ibm.com, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, arnd@arndb.de, linux-arm-kernel@lists.infradead.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-arch@vger.kernel.org
+Message-Id: <20261208213303.15984-1-mason@kernel.org>
+Subject: [PATCH v3 0/2] fprobe: Use unique IDs to tell fprobes apart
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: madvise_free_clear_dirty_nolock() sweeps O(nr_pages) tail
-  struct pages
---
+Hi everyone,
 
-commit 93d106620db1d9848ae455b0d336eee803950069
-Author: Liam R. Howlett (Google) <liam@infradead.org>
+This is v3 of the AI generated fix for fprobe_return(), which can call the wrong
+fprobe's exit_handler, or a NULL pointer.
 
-mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
+- Patch 1: the fix.
+- Patch 2: removes asm/fprobe.h, because nothing uses it now.
 
-This commit adds madvise_free_clear_dirty_nolock() so MADV_FREE can clear
-the dirty flag on exclusive anonymous folios outside the swap cache without
-taking the folio lock.
+AI generated tests reproduce the bug, and it's gone with patch 1.
 
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 0940f28db71e1..b8b90c97434b9 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -661,12 +661,54 @@ static long madvise_pageout(struct madvise_behavior=
- *madv_behavior)
+Changes since v2:
 
-[ ... ]
+- Patch 1: use one 64-bit header on all architectures.  On 32-bit, IDs never
+  repeat any more, and no time that another tracer left looks like a header
+  (Sashiko).
+- Patch 1: leave fprobe_registered() as it is.  In v2, it searched the whole
+  fprobe_table (Sashiko).
+- Patch 2: new (Sashiko).
 
-> +static bool madvise_free_clear_dirty_nolock(struct folio *folio,
-> +		int nr_mappings)
-> +{
-> +	struct page *page =3D folio_page(folio, 0);
-> +	int i;
-> +
-> +	if (!folio_test_anon(folio) || folio_test_swapcache(folio))
-> +		return false;
-> +
-> +	/* KSM and forked folios are never exclusive */
-> +	for (i =3D 0; i < nr_mappings; i++) {
-> +		if (!PageAnonExclusive(page + i))
-> +			return false;
-> +	}
+Changes since v1:
 
-[Severity: Medium]
-Can this loop regress PTE-mapped large folios by scanning every tail struct
-page?
+- Patch 1: give each registration a new ID.
 
-madvise_free_pte_range() batches fully-mapped large folios and passes
-folio_nr_pages(folio) as nr_mappings without touching tail struct pages.
-For a dirty 2 MiB PTE-mapped THP, this loop calls PageAnonExclusive() on
-all 512 subpages, touching 32 KiB of cold memmap cachelines.
+v2: https://lore.kernel.org/all/20261207202447.15984-1-mason@kernel.org/
+v1: https://lore.kernel.org/all/20261207012423.15984-1-mason@kernel.org/
 
-Before this change, madvise_free_try_prepare_folio() ran in O(1) per folio
-with one folio_trylock()/folio_unlock() on the already-hot head folio
-cacheline.  Restricting the lockless path to nr_mappings =3D=3D 1 would keep
-the speedup for 4 KiB pages and PMD-mapped THPs without this regression.
+This is on top of v7.4-rc6.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183228.1312=
-235-1-liam@infradead.org?part=3D5
+Chris Mason (2):
+  fprobe: Use unique IDs to tell fprobes apart
+  fprobe: Remove asm/fprobe.h
+
+ arch/arm64/include/asm/Kbuild       |   1 -
+ arch/loongarch/include/asm/fprobe.h |  12 ---
+ arch/powerpc/include/asm/fprobe.h   |  12 ---
+ arch/riscv/include/asm/Kbuild       |   1 -
+ arch/s390/include/asm/fprobe.h      |  10 ---
+ arch/x86/include/asm/Kbuild         |   1 -
+ include/asm-generic/fprobe.h        |  46 -----------
+ include/linux/fprobe.h              |   4 +
+ kernel/trace/fprobe.c               | 116 +++++++++++-----------------
+ 9 files changed, 51 insertions(+), 152 deletions(-)
+ delete mode 100644 arch/loongarch/include/asm/fprobe.h
+ delete mode 100644 arch/powerpc/include/asm/fprobe.h
+ delete mode 100644 arch/s390/include/asm/fprobe.h
+ delete mode 100644 include/asm-generic/fprobe.h
+
+
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
