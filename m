@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794117;
-	b=gLcTstzqTtXyPX5o+6eTUk5ZJoc/cfRBrG0HoI8NJ7a/XXKVpbuHAyB2Kk1t2ZgTCrKP
-	 TtV2pkn1kTT0otrIKEHvobVKy6e+q3AwOamWPWakdHMkYuzCZ79Db1VHdeBqJdKhruUik
-	 eSvL/hZWw9JpjO/UIQljmiSJ0p0O1UqRJPDcWX3GmMPf3fYI9GSVHA9PHcSTs+rYR6kkT
-	 2B+TNIgLR1RRrP7MGxgm/SawQ/n/OfGV7Th4rP1qZHhT40wbILBw6q54bkc+yMmWXMSWL
-	 mcpwMNxZAGiFfOfIa5UE0sQtnMZQYSjsdQg1S9Yq90g9AQHmCBnLK+wY1yk0H7RLd3w==
+	t=1796794540;
+	b=bCRARJD8g8+7DK15L6MPnkq6QXf8VUQACFDH6mHWXiZwN1AYpEbmSJGZ6mZbOgG31sBZ
+	 7RIwW4GuAz3sm13Tq6htFROqKIqXGB3CDSOdXQ8f84CUoPF5Fpp01ttwpLFmsP8D0xkCQ
+	 RLVhFE76FBuVFWGZVk2P40hWz82zZj2hyModkdR3vcXnYALouLe+zvdvEp6EU5hSYRBh6
+	 yU5jj8Dcns/zIWItgNRlRWkNmUuDZK3c3Yupuym8scuvjdZ8X5g8xdJGXPmupE8V/X5eF
+	 qEZTPS1qhLrlJxxZHTUUGAvefx1yi7Y5ieTHhVQL9LB1Vzjaj5jBQPpB7NHeoLSWLMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794117;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
-	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794540;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=08WIkbfAhIljpWaA6V9tz4beE2otbaYxg3Bm6Bd5zQI=;
-	b=yFRThzPl1rZZ8CBZKXZEiN2Mss3EDxRVgN77CyRco9uybn81BIsMJa4SMW/HUNZ55oOK
-	 bCMJ9pWQWAUdrCA5Lw/SyKRQ5wwDkm18YYXyIFqO5tC6FJ6bXvoAileg0ZQKOrDNrtfE+
-	 W+7qZ5qcXyXEtP/saj58LP5NjzoJAx1L72bXkrC3Vt0Y8EuyK82viwdxAQmHFKNFQbRFu
-	 QYp9SxdW4EcWg+2audDFXzgp0vVhO2+IouFfY8sqm+hNVWDn1eQii7F+RS+AuPeT8RqeN
-	 3Dklyeuhxd4OCjbndgsYP3iXCuUM5nOazmhEC4gB8ywbIjx/EHEo+Hd6hNTyVDBu8xw==
+	bh=6dqjjX49FIUi1GHVmsUsEzp01O1KXrDuttcfNDioUFs=;
+	b=S/PMpyS3OyM5fY63Lg3KMVoBs/x6m7nFNC+4bdysYYcqJvWW8S61ZjXrILmvv80zllTn
+	 Es2ItQw1Z35XT6dKyiu/RW/faZceBpjyCX7sxWxeHCmOP8/Um6R4ODtJD6uJLOLTmUhGo
+	 0ggDGUQ+Nt39KBMU36xZiQtM9yamuNNgqeJwSTZGrmVskTA8MlJvtm+ioiG+ta1Voye4T
+	 EpddfMEjbcHL2jMWvkhGwq3GAXzJBf7ZZkglbVRnfsSiTSRj5alx7YfdOAzlqhXHXqIj4
+	 nbAqAM3f6iSGK4cFgCn4LR8cf3b3h5LgkfjfD0IiPt49fMUm9lxtXGhoCSOBAAsWPAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.97
-Received: from out28-97.mail.aliyun.com (out28-97.mail.aliyun.com [115.124.28.97])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bEY9ehyu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7361606A31D;
-	Wed,  9 Dec 2026 05:28:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7361606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.346403-0.0276134-0.625983;FP=13616664638907748603|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=22;RT=22;SR=0;TI=SMTPD_---.kJmgGEi_1796794101;
-Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJmgGEi_1796794101 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 13:28:22 +0800
-Subject: Re: [PATCH v4 05/31] bpf: Make the bpf_mem_alloc fast path helpers
- __always_inline
-To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
- live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
- peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
- kernel-team@meta.com, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- bpf@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- x86@kernel.org
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-6-song@kernel.org>
-From: Li kunyu <likunyu@open-hieco.net>
-Message-ID: <07951c5c-b617-3d1d-9f6f-136b7b1bb1be@open-hieco.net>
-Date: Wed, 9 Dec 2026 13:28:28 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2840606A31D;
+	Wed,  9 Dec 2026 05:35:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bEY9ehyu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B021F0092B;
+	Wed,  9 Dec 2026 05:35:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796794539;
+	bh=6dqjjX49FIUi1GHVmsUsEzp01O1KXrDuttcfNDioUFs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=bEY9ehyuTsQkUmpB/eeo+VrhHwJ1GnaPOSqinwh37OntpB5RIO9J64TUuksqavpRN
+	 Jfw0AhVkTJiFNr8MuvVnK27GrRhV1Ml/RBAXdUWpiiPoCo28IuAH7dcovc3tocnEKI
+	 /IDTF8arS+DJAP1s1LXSDygiwXnYsgCUdqHCBYSM=
+Date: Tue, 8 Dec 2026 21:35:38 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: sashiko-bot@kernel.org, linux-trace-kernel@vger.kernel.org, Masami
+ Hiramatsu <mhiramat@kernel.org>, Matt Wu <wuqiang.matt@bytedance.com>,
+ Shashank Mohan Jain <jain.sm@gmail.com>
+Subject: Re: [PATCH 2/2] lib/tests: add KUnit test for nested objpool pushes
+Message-Id: <20261208213538.4b14f8c011bf3043564a810f@linux-foundation.org>
+In-Reply-To: <sashiko-outbox-258055@kernel.org>
+References: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
+	<11c3ffcb95c54bd7a67b19d3f0ae678e.2@linux-foundation.org>
+	<sashiko-outbox-258055@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,114 +58,194 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-In-Reply-To: <20261208212023.2149318-6-song@kernel.org>
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
+On Wed, 09 Dec 2026 04:54:47 +0000 sashiko-bot@kernel.org wrote:
 
-
-On 2026/12/9 5:19, Song Liu wrote:
-> unit_alloc(), unit_free() and unit_free_rcu() are notrace so that BPF
-> programs cannot attach to them and corrupt the per-CPU free lists, as
-> the comment above unit_alloc() says. To take and release c->active and
-> to update the free lists, they call local_inc_return()
-> (local_add_return() on x86), local_dec(), __llist_add() and
-> llist_add(). These are plain inline functions, as are
-> __llist_add_batch() and llist_add_batch(), which the llist helpers call.
-> An out-of-line copy of any of them is untraced only because inline
-> implies notrace.
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] lib/tests: missing CPU hotplug lock and pcpu check in
+>   op_run()
+> - [Medium] lib/tests: op_fini() defeats teardown guard and risks lockup
+>   or underflow
+> - [Low] lib/tests: OBJPOOL_KUNIT_TEST lacks HIGH_RES_TIMERS dependency
+>   or check
+> - [Low] lib/tests: op_run() CPU ordering forces full-mask scan in
+>   objpool_pop()
+> --
 > 
-> Make them __always_inline, which implies notrace. No functional change.
-
-Reviewed-by: Li kunyu <likunyu@open-hieco.net>
-
-> Cc: Alexei Starovoitov <ast@kernel.org>
-> Cc: Daniel Borkmann <daniel@iogearbox.net>
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: bpf@vger.kernel.org
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: "H. Peter Anvin" <hpa@zytor.com>
-> Cc: x86@kernel.org
-> Assisted-by: Claude:claude-opus-5
-> Signed-off-by: Song Liu <song@kernel.org>
-> ---
->  arch/x86/include/asm/local.h |  4 ++--
->  include/linux/llist.h        | 16 ++++++++--------
->  2 files changed, 10 insertions(+), 10 deletions(-)
+> commit 123b740545f7f5b5aa51b30b58d11e71cd473d8e
+> Author: Shashank Mohan Jain <jain.sm@gmail.com>
 > 
-> diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
-> index 9aa06aa2644d..3272f2f64771 100644
-> --- a/arch/x86/include/asm/local.h
-> +++ b/arch/x86/include/asm/local.h
-> @@ -22,7 +22,7 @@ static __always_inline void local_inc(local_t *l)
->  		     : "+m" (l->a.counter));
->  }
->  
-> -static inline void local_dec(local_t *l)
-> +static __always_inline void local_dec(local_t *l)
->  {
->  	asm volatile(_ASM_DEC "%0"
->  		     : "+m" (l->a.counter));
-> @@ -103,7 +103,7 @@ static inline bool local_add_negative(long i, local_t *l)
->   *
->   * Atomically adds @i to @l and returns @i + @l
->   */
-> -static inline long local_add_return(long i, local_t *l)
-> +static __always_inline long local_add_return(long i, local_t *l)
->  {
->  	long __i = i;
->  	asm volatile(_ASM_XADD "%0, %1"
-> diff --git a/include/linux/llist.h b/include/linux/llist.h
-> index 413249764f7b..f6f94ddcdcc0 100644
-> --- a/include/linux/llist.h
-> +++ b/include/linux/llist.h
-> @@ -231,9 +231,9 @@ static inline struct llist_node *llist_next(struct llist_node *node)
->   *
->   * Return whether list is empty before adding.
->   */
-> -static inline bool llist_add_batch(struct llist_node *new_first,
-> -				   struct llist_node *new_last,
-> -				   struct llist_head *head)
-> +static __always_inline bool llist_add_batch(struct llist_node *new_first,
-> +					    struct llist_node *new_last,
-> +					    struct llist_head *head)
->  {
->  	struct llist_node *first = READ_ONCE(head->first);
->  
-> @@ -244,9 +244,9 @@ static inline bool llist_add_batch(struct llist_node *new_first,
->  	return !first;
->  }
->  
-> -static inline bool __llist_add_batch(struct llist_node *new_first,
-> -				     struct llist_node *new_last,
-> -				     struct llist_head *head)
-> +static __always_inline bool __llist_add_batch(struct llist_node *new_first,
-> +					      struct llist_node *new_last,
-> +					      struct llist_head *head)
->  {
->  	new_last->next = head->first;
->  	head->first = new_first;
-> @@ -260,12 +260,12 @@ static inline bool __llist_add_batch(struct llist_node *new_first,
->   *
->   * Returns true if the list was empty prior to adding this entry.
->   */
-> -static inline bool llist_add(struct llist_node *new, struct llist_head *head)
-> +static __always_inline bool llist_add(struct llist_node *new, struct llist_head *head)
->  {
->  	return llist_add_batch(new, new, head);
->  }
->  
-> -static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
-> +static __always_inline bool __llist_add(struct llist_node *new, struct llist_head *head)
->  {
->  	return __llist_add_batch(new, new, head);
->  }
+> lib/tests: add KUnit test for nested objpool pushes
+> 
+> This commit adds a KUnit test suite for objpool pushes that nest on the
+> same per-CPU slot, using a pinned hard hrtimer to interrupt task-context
+> pushes.
+> 
+> Link: https://patch.msgid.link/20260928084125.67104-3-jain.sm@gmail.com
+> 
+> > diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+> > index 5db38ce48e83f..3382166ad6395 100644
+> > --- a/lib/Kconfig.debug
+> > +++ b/lib/Kconfig.debug
+> > @@ -3504,6 +3504,19 @@ config TEST_OBJPOOL
+> >  
+> >  	  If unsure, say N.
+> >  
+> > +config OBJPOOL_KUNIT_TEST
+> > +	tristate "KUnit test for nested objpool pushes" if !KUNIT_ALL_TESTS
+> > +	depends on KUNIT
+> > +	default KUNIT_ALL_TESTS
+> 
+> [Severity: Low]
+> Should OBJPOOL_KUNIT_TEST depend on HIGH_RES_TIMERS, or skip at runtime
+> when hrtimer_resolution > OP_TIMER_NS?
+> 
+> Default kunit.py runs enable KUNIT_ALL_TESTS without HIGH_RES_TIMERS.
+> Without high-resolution timers (or with highres=off), hrtimer_forward()
+> clamps OP_TIMER_NS (10 us) to one jiffy, cutting timer firings by 400x to
+> 1000x and risking spurious KUNIT_EXPECT_GT(test, ctx->nested, 0UL) failures.
+
+Without CONFIG_HIGH_RES_TIMERS the test'ss timer fires once per tick
+instead of every 10 microseconds, so each case gets a few hundred timer
+pushes instead of hundreds of thousands.  The test still passes if any
+one of them nests inside objpool_push().  Sashiko's cures would stop
+the test running in the default kunit.py build, so no change.
+
+> > diff --git a/lib/tests/objpool_kunit.c b/lib/tests/objpool_kunit.c
+> > new file mode 100644
+> > index 0000000000000..257d3e012c3cb
+> > --- /dev/null
+> > +++ b/lib/tests/objpool_kunit.c
+> 
+> [ ... ]
+> 
+> > +/* Runs when the case ends, also when an assertion aborted it. */
+> > +static void op_fini(void *data)
+> > +{
+> > +	struct op_ctx *ctx = data;
+> > +	int i;
+> > +
+> > +	for (i = 0; i < OP_NR_OBJS; i++)
+> > +		objpool_drop(ctx->objs[i], &ctx->pool);
+> > +	objpool_fini(&ctx->pool);
+> > +}
+> 
+> [Severity: Medium]
+> Does objpool_fini() here defeat op_run()'s teardown guard and risk a hard
+> lockup or refcount underflow?
+> 
+> op_run() guards its drain loop with (int)(slot->last - slot->head) >= 0
+> because __objpool_try_get_slot() spins forever with local IRQs disabled
+> when slot->last falls behind slot->head.  objpool_fini() unconditionally
+> runs while (objpool_pop(pool)), hitting that spin on a regressed objpool.
+> 
+> If any poppable objects remain in the pool (for example, after a NULL
+> entry stopped op_run()'s drain loop early), dropping all OP_NR_OBJS
+> references leaves pool->ref at 1, so objpool_fini() underflows pool->ref
+> and skips objpool_free(), leaking the pool.
+> 
+> Calling objpool_free(&ctx->pool) directly once the workers and timer have
+> stopped avoids both problems.
+
+An objpool which left 'last' behind 'head' for good would already spin
+in the pops which the test does during the run.
+
+> [ ... ]
+> 
+> > +	cpu = cpumask_first(cpu_online_mask);
+> > +	pcpu = cpumask_next(cpu, cpu_online_mask);
+> > +	ctx->cpu = cpu;
+> > +	slot = ctx->pool.cpu_slots[cpu];
+> 
+> [Severity: Low]
+> Does placing the remote popper after the pusher in CPU order make
+> objpool_pop() scan the rest of cpu_possible_mask on every pop?
+> 
+> objpool_pop() scans forward with for_each_possible_cpu_wrap() from pcpu,
+> so with cpu < pcpu it checks every remaining empty possible CPU slot
+> before wrapping to ctx->cpu.  With many possible CPUs or slow
+> instrumentation, pushing pop latency past 10 us starves OP_IRQ stock
+> during OP_TASK pushes and can fail KUNIT_EXPECT_GT(test, ctx->nested, 0UL).
+> 
+> Swapping cpu and pcpu when remote_pop is true avoids the full-mask scan.
+
+Correct.  A pop reads two words per empty slot, so that needs thousands
+of possible CPUs.
+
+> [ ... ]
+> 
+> > +	if (remote_pop) {
+> > +		popper = kthread_create(op_popper_fn, ctx, "objpool_kunit_pop");
+> > +		if (IS_ERR(popper))
+> > +			kthread_stop(task);
+> > +		KUNIT_ASSERT_FALSE(test, IS_ERR(popper));
+> > +		kthread_bind(popper, pcpu);
+> > +		wake_up_process(popper);
+> > +	}
+> 
+> [Severity: Medium]
+> Can concurrent CPU hot-unplug pass nr_cpu_ids to kthread_bind() or
+> migrate the timer away from ctx->cpu?
 > 
 
--- 
-thanks,
-kunyu
+A failed KUNIT_ASSERT() kills the task, which cannot happen with the
+hotplug lock held.
+
+
+
+incremental fix:
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
+Date: Tue, 08 Dec 2026 21:19:19 -0800
+
+pick the CPUs before checking that there are two of them
+
+If a CPU goes offline while objpool_test_nested_push_remote_pop starts,
+the popper thread can be bound to CPU number nr_cpu_ids, which is not a
+CPU.
+
+op_run() checks num_online_cpus() first and picks the two CPUs later,
+after it has allocated the pool.  With one CPU left by then,
+cpumask_next() returns nr_cpu_ids and op_run() passes that to
+kthread_bind().  Sashiko pointed this out [1].
+
+Pick the CPUs first, and skip the case when there is no second one.
+
+Link: https://lore.kernel.org/sashiko-outbox-258055@kernel.org [1]
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Shashank Mohan Jain <jain.sm@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Matt Wu <wuqiang.matt@bytedance.com>
+
+ lib/tests/objpool_kunit.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+--- a/lib/tests/objpool_kunit.c~lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
++++ a/lib/tests/objpool_kunit.c
+@@ -223,7 +223,9 @@ static void op_run(struct kunit *test, b
+ 	int i, n = 0, cpu, pcpu, in_pool = 0, lost;
+ 	struct op_obj *obj;
+ 
+-	if (remote_pop && num_online_cpus() < 2)
++	cpu = cpumask_first(cpu_online_mask);
++	pcpu = cpumask_next(cpu, cpu_online_mask);
++	if (remote_pop && pcpu >= nr_cpu_ids)
+ 		kunit_skip(test, "needs at least 2 CPUs");
+ 
+ 	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
+@@ -256,8 +258,6 @@ static void op_run(struct kunit *test, b
+ 		ctx->stock[obj->owner][ctx->nstock[obj->owner]++] = obj;
+ 	}
+ 
+-	cpu = cpumask_first(cpu_online_mask);
+-	pcpu = cpumask_next(cpu, cpu_online_mask);
+ 	ctx->cpu = cpu;
+ 	slot = ctx->pool.cpu_slots[cpu];
+ 
+_
+
