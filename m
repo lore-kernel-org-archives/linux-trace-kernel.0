@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802656;
-	b=xHtPyQeWj+d2ABe0lKIQ2ScIml9zXcnzaHLOYSXnEZxkz96OUSLrP9K1BS436Cz97c6z
-	 76K+5j7RqjMEXTi+cs2l+HD5LAAPQ+tmXV83N7tqmr0TDFCw0JhxmR7qrppc0n6AjQNnV
-	 xKw+jtzGy+CZbJQbqrt+fQa5fhDXtw4TqtAZZ1uQFufSag2wf8JvjfLkgWXuwhiWH/Yo7
-	 H9tBAO/wUdbb/zYXAkyb5LCACft55VnOsUAyio7DtkptCzqx9EkjP2n3/ldvXNFS0ijEg
-	 ZAR9Xtf3oVy7ap6WXQ0GAsZs58i6BeuWAdSJAIQfmMB5MnY1hi0CBV5olxwRzacnOEA==
+	t=1796802668;
+	b=RaPNwmy8JnUS4DPDXJFbR/02xwiepoiUNlGJT1gJLlmiD+sgIXGkA4aVNuH8NCJFQv0W
+	 d3CNrqi+ggdWqtiWGhh39BbuZrofYxtB6WQzFZOn97kIm/Y/iqJ61nLe11+JpnzLdguKI
+	 znjY63NblTOtBdhc0WqoliSOIqHQOxAZY4ff1+0R3PigT+KP/Y4a9kh6LDzkzNXNmllEG
+	 4xFDx0C9RN8fqWx6l8fKvFrznPLJrs5xxfOaEiQnMxTH1A/sp0TO3j0voVGtNAabfWxDy
+	 uokrJ85BQumH9uAy1hQy2dUtk5CB4/C5U/PY6kX9eEmVhGjbbUhaHwnTUS/e0oJgOAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802668;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:From:Subject:To:CC:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-Originating-IP:X-ClientProxiedBy;
-	bh=g9Q8wOFT9ZDUbfFQ2xGS/J7BDXLYDdEWTKpQbIn7wh8=;
-	b=C+iWsGF5cj4HveV2hAxrXM9EZbVdr77vGNSVXAIR4erSctoWmekQNqTKft9RFN253UBf
-	 lDbgnQeYkDgP7HGj2tUMr5x0h8+Qq7XskrETxRcWvPkNC9aKlPacsWpS/rHqsoPBgD1tQ
-	 i91nXUw4nE+XnXkwRGPOcYXrWvJvFxBc5iqHSlWtoLonMrfrVQWJc9gqxxlU5RepFRf7V
-	 EcHrxDMJYgDtwhNSWM5cmVOIuSCjWkmoFwF+IH2DJlTkl38r30shENBHJRX5HuY4y7nJH
-	 xXgsC/aDldmQ9LL8Onh56Ce31XcHdFbfMW7GVf8vGKpLsRSpaCpWB8te/B6qxtCG9mA==
+	bh=0MF/fAaQJpHVUd2On3FrIygvK8bYfDOo4AbYFiBZAyE=;
+	b=jI1l08/pPaj9/YttsN1Ltq8NCR0H2uJv3D+RMWrPQZ0muda35CyZHZ/ntFEgrJDkl3Fl
+	 iV/r98QYGp4ZOxMz9RuG8Ka4FmDY43bHfHce61Dy8AN12YhmUJQokdatDrI9wCAMp/XW7
+	 O4IcYLCSqY9I1bppMlOhexV3+Uul+UImlU2rxv+ApA4MmBYNkoLI9oHByItTqQMZKGCyE
+	 EQOJncF9tik/jF+OSxbdaY1qY/8z+ciqNNiEhN36LASlJtpJVbCygkIRLc7P9r20NBKtR
+	 Ymy2c+pbQsy0Gj9pt9ft/lGA38laDky3f+sbNgNs3UUh8f36rNrmEVf0YZ2cJx2bU0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="XmG4lu/W";
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fEJJRCcp;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189A2606A31D;
-	Wed,  9 Dec 2026 07:50:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189A2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6147606A31D;
+	Wed,  9 Dec 2026 07:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6147606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XmG4lu/W
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fEJJRCcp
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=g9Q8wOFT9ZDUbfFQ2xGS/J7BDXLYDdEWTKpQbIn7wh8=;
-	b=XmG4lu/W9S9nS1gp2qQ5oQzvqPWEVWtsMV4ZRoL5mAZIiX8dc3pfxHw0LpEYjVppy5alkEkFQ
-	2vircxrgxZ1EoEs7yOza2lXdaVArJ9vK4ituPExiQfTijOIXWU9gFSI12Db5YJzw3B9laFl6K5g
-	l7iY8WW3duOe/IgwJTbV2Og=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jkp0M6RMsz12LFf;
-	Wed,  9 Dec 2026 15:50:11 +0800 (CST)
+	bh=0MF/fAaQJpHVUd2On3FrIygvK8bYfDOo4AbYFiBZAyE=;
+	b=fEJJRCcpbLTUCT4887TSfDq9aub1tgpRo7y6bGkNqlFz4p0lIYcJ4XyhdFSF2E1hPmp+Bz1Li
+	kChCtF+47DCXKujdBBkph+vk00CBWaSQGbjvh2Jd85LcCkiVlG1rK8cOZfpEMM0hRgjF325km5f
+	s6QnTrIbkbN4bH2WZGz8Gkk=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jknzf1Jd4zcb2j;
+	Wed,  9 Dec 2026 15:49:34 +0800 (CST)
 Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
-	by mail.maildlp.com (Postfix) with ESMTPS id EAB4640561;
-	Wed,  9 Dec 2026 15:50:51 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 57B6140579;
+	Wed,  9 Dec 2026 15:51:05 +0800 (CST)
 Received: from [10.174.176.104] (10.174.176.104) by
  whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 15:50:50 +0800
-Message-ID: <78c4de2e-ed84-4f77-a7cb-550bdf6c5a35@huawei.com>
-Date: Wed, 9 Dec 2026 15:50:49 +0800
+ 15.2.2562.56; Wed, 9 Dec 2026 15:51:03 +0800
+Message-ID: <a8414668-7c70-4bf0-b4c4-aac80735612f@huawei.com>
+Date: Wed, 9 Dec 2026 15:51:02 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -64,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: "liwei (GF)" <liwei391@huawei.com>
-Subject: Re: [PATCH 3/6] rv: Show the mixed enable state of containers
+Subject: Re: [PATCH 5/6] tools/rv: Parse the mixed enable state of containers
 To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
  Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
@@ -72,10 +72,10 @@ To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
 	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
 CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
 References: <CY8PR19MB70098BF493A3B67418C7B9ABB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <CY8PR19MB70099F2263C408361053B295B7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <9d23c0a68ae574f0c124da238d8ebf676d152039.camel@redhat.com>
+ <CY8PR19MB700974075298C61A1DB70C3EB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <7b5bbd08396e7478b68c941f1f20e111a1623869.camel@redhat.com>
 Content-Language: en-US
-In-Reply-To: <9d23c0a68ae574f0c124da238d8ebf676d152039.camel@redhat.com>
+In-Reply-To: <7b5bbd08396e7478b68c941f1f20e111a1623869.camel@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
@@ -83,142 +83,85 @@ X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
 
 
 
-在 2026/11/21 22:43, Gabriele Monaco 写道:
+在 2026/11/23 16:24, Gabriele Monaco 写道:
 > On Wed, 2026-11-04 at 17:21 +0800, Wei Li wrote:
+>> From: Wei Li <liwei391@huawei.com>
 > ...
->> +enum rv_monitor_state {
->> + RV_MON_DISABLED = 0,
->> + RV_MON_ENABLED = 1,
->> + RV_MON_MIXED = 2,
->> +};
->> +
->>  struct rv_monitor {
->>   const char *name;
->>   const char *description;
->> - bool enabled;
->> + enum rv_monitor_state enabled;
->>   int (*enable)(void);
->>   void (*disable)(void);
->>   void (*reset)(void);
->> diff --git a/kernel/trace/rv/rv.c b/kernel/trace/rv/rv.c
->> index 4e689d4590ae..7846e4092b9c 100644
->> --- a/kernel/trace/rv/rv.c
->> +++ b/kernel/trace/rv/rv.c
->> @@ -235,12 +235,15 @@ bool rv_is_container_monitor(struct rv_monitor *mon)
->>  static ssize_t monitor_enable_read_data(struct file *filp, char __user
->> *user_buf, size_t count,
->>   loff_t *ppos)
->>  {
->> + const char set_to_char[3] = { '0', '1', 'X' };
 > 
-> Real nit, but nothing ensures these match the enum fields although they should,
-> you could use a designated initializer:
+>> --- a/tools/verification/rv/src/in_kernel.c
+>> +++ b/tools/verification/rv/src/in_kernel.c
+>> @@ -29,21 +29,38 @@ static char *config_reactor;
+>>   *
+>>   * __does not log errors.
+>>   *
+>> - * Returns the current status, or -1 if the monitor does not exist,
+>> - * __hence not logging errors.
+>> + * Returns 0 if disabled, 1 if enabled, 2 if a container with children
+>> + * in mixed states, or -1 if the monitor does not exist, __hence not
+>> + * logging errors.
 > 
->   { [RV_MON_DISABLED] = '0', .. [RV_MON_MIXED] = 'X' }
+> Instead of documenting the meaning of integers, why don't you copy the
+> enum here too?
+> It doesn't necessarily need to match (that is, obviously use the same,
+> but if it ever diverges, nothing is going to happen). I think it gets
+> more readable.
 
 Hi Gabriele,
 
-Thanks for the detailed review, i will use designated initializers in v2.
+OK, I will use the enum directly.
 
 > 
->>   struct rv_monitor *mon = filp->private_data;
->> - const char *buff;
->> + char buff[2];
->>  
->> - buff = mon->enabled ? "1\n" : "0\n";
->> + guard(mutex)(&rv_interface_lock);
->> + buff[0] = set_to_char[mon->enabled];
->> + buff[1] = '\n';
->>  
->> - return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff)+1);
->> + return simple_read_from_buffer(user_buf, count, ppos, buff, 2);
-> 
-> Why don't you use sizeof(buf) here?
-
-Will change it to sizeof(buff).
-
-> 
->>  }
->>  
->>  /*
->> @@ -269,10 +272,22 @@ static int __rv_disable_monitor(struct rv_monitor *mon,
->> bool sync)
->>  
->>  static void rv_disable_single(struct rv_monitor *mon)
+>>   */
+>>  static int __ikm_read_enable(char *monitor_name)
 >>  {
->> + struct rv_monitor *cntr = mon->parent;
->> + struct rv_monitor *p = cntr;
+>>  	char path[MAX_PATH];
+>> -	long long enabled;
+>> -	int retval;
+>> +	char *buffer;
+>> +	int enabled;
+>>  
+>>  	snprintf(path, MAX_PATH, "rv/monitors/%s/enable", monitor_name);
+>>  
+>> -	retval = tracefs_instance_file_read_number(NULL, path, &enabled);
+>> -	if (retval < 0)
+>> +	buffer = tracefs_instance_file_read(NULL, path, NULL);
+>> +	if (!buffer)
+>>  		return -1;
+>>  
+>> +	switch (buffer[0]) {
+>> +	case '0':
+>> +		enabled = 0;
+>> +		break;
+>> +	case '1':
+>> +		enabled = 1;
+>> +		break;
+>> +	case 'X':
+>> +		enabled = 2;
+>> +		break;
+>> +	default:
+>> +		enabled = -1;
+>> +	}
 >> +
->>   __rv_disable_monitor(mon, true);
->> + if (!cntr)
->> + return;
->> + cntr->enabled = 0;
-> 
-> Do you mean RV_MON_DISABLED?
-> You added the enum which is nice, don't rely on magic numbers.
-
-Will use the enum constants instead of magic numbers.
-
-> 
->> + list_for_each_entry_continue(p, &rv_monitors_list, list) {
->> + if (p->parent != cntr)
->> + break;
->> + if (p->enabled)
->> + cntr->enabled = 2;
-> 
-> Do you mean RV_MON_MIXED?
-
-Will fix.
-
-> 
->> + }
+>> +	free(buffer);
+>> +
+>>  	return enabled;
 >>  }
 >>  
->> -static int rv_enable_single(struct rv_monitor *mon)
->> +static int __rv_enable_monitor(struct rv_monitor *mon)
->>  {
->>   int retval;
->>  
->> @@ -289,6 +304,27 @@ static int rv_enable_single(struct rv_monitor *mon)
->>   return retval;
->>  }
->>  
->> +static int rv_enable_single(struct rv_monitor *mon)
->> +{
->> + struct rv_monitor *cntr = mon->parent;
->> + struct rv_monitor *p = cntr;
->> + int retval;
->> +
->> + retval = __rv_enable_monitor(mon);
->> +
->> + if (!retval && cntr) {
->> + cntr->enabled = 1;
+>> @@ -370,7 +387,8 @@ int ikm_list_monitors(char *container)
+>>  			list_monitor = 1;
+>>  			printf("%s%-*s %s %s\n", indent ? " - " : "",
+>>  			       indent ? MAX_DA_NAME_LEN - 3 :
+>> MAX_DA_NAME_LEN,
+>> -			       ikm.name, ikm.desc, ikm.enabled ? "[ON]" :
+>> "[OFF]");
+>> +			       ikm.name, ikm.desc,
+>> +			       ikm.enabled == 2 ? "[MIX]" : ikm.enabled ?
+>> "[ON]" : "[OFF]");
 > 
-> Do you mean RV_MON_ENABLED?
+> This double ternary operator needs parentheses, otherwise we are relying
+> on some non-trivial operator precedence rules.
 
-Will fix.
-
-> 
->> + list_for_each_entry_continue(p, &rv_monitors_list, list) {
->> + if (p->parent != cntr)
->> + break;
->> + if (!p->enabled)
->> + cntr->enabled = 2;
-> 
-> Do you mean RV_MON_MIXED?
-
-Will fix.
-
-> 
->> + }
->> + }
->> +
->> + return retval;
->> +}
-> 
-> I need to test it, but at first it looks good and sounds like a nice addition.
-
-I will address all the comments and send v2.
+Will fix in v2.
 
 
 Thanks,
