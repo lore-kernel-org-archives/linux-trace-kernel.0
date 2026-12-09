@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834330;
-	b=mXiqwGPQND9b2FQm4FE1qCxQnzbv+iX3BU1OoHVNG5I0Nr7WTEHecHSw3FJTGQ2CBzqn
-	 xOOg60dJpYWC1rFRDSQrFoWIsAUiL4Kqh9xaL2HicJ7Naq95Wuw4DFPFSxWoFAPeARmr5
-	 39qU9hKV2MN15twH5sQHjiE16RL2x50rftTSzcWbwT/zBjJM9Xcg1fcZTcFDzpr/tAnxa
-	 yBmmgTbYII5HSCjWsbtD/P394A55L2N4Uh5bPYzKtQYzetSYhGo45XsUR/dW/wC4k7lYD
-	 xz9LijmscztOh4khOqoqmWZJvlcjrbvU/6QVW5SXCmjBWoV6u1MMklxvFVFhThbTOgQ==
+	t=1796835100;
+	b=dNsjbGDcaaF70fs5gBzHpAXFfFaIJgKiJQLKYxZo9lYLSNHxMoQ2fXTTebKfMHkOfsPN
+	 vkZbcxL9UMUI2eMupPPHsQdnBY4oyBgONA5ZNWlDAT+JRVz8W7Pww79gBZ6fqjManT7yl
+	 VmRYAC0sfbRXOSOuAWS82nuqmvBGwoniObfheYa2CN6jstsicB5iKoc8faQIJ5Qzu0WZq
+	 ne8ssAONoZkav+FPCjaLFJrrFr2BxElajlW7Roo+QUBOr2OuHFPn4JLxjJx18KTJ5UmmT
+	 LW6gFgBiG6xBjgvuWN7Vl3nV1FxGyVBOk65HFJ4/wVc+zs1uO9Yh3zqZHufHLke0ZDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-	b=X4W/szCq+l13TR0sCnlP6MwZn6hCz9tWMJY7s5xVkt42B70Ks703FzqBtwe33oqQdTyD
-	 G+Jj742hN6Ey+vslZ9gpIg4ccvYI7RJqz3qG1oKrUBIluziyvsjBsLiWwDuDTTxhVKTjw
-	 or7KaU3tRhSmC4ud9Mqcklb7GCRMgq6YTgjCgvS5PqD+Dq+N+vxzC2VmoXCvpKs0pIWpa
-	 zfooNfYjJ1CNXNbpad9a0XNSTzQM9Na8orxDENrR+hmuxkzDQbzjGEBCqy+QtqI2QxIh7
-	 jErCtsKcE982SPzAIPWrYnkIaHscw/nD5q/s5Nkamjg0XF3RgEuUiNCXj6qU/SKd9qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835100;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zX1Grpyh4Kz7ZTt0CsMUHNqDNM5rIJLuDqFoQGBPhX8=;
+	b=IgLbI/z1O7aAYvDUhGWAtINdCimvk2WyiLL9cM/GjNZViCI5OJV4AUNOxRE8U1rijyJ3
+	 Y9fBDcTMupnTRJI6QOGwrAcsAbdvNFx7BJRLQsfYaEBG+ja68yN8LVMtrZKNaSbZDqG8I
+	 hzBjP5/8fxxPG6jdvwsLNsriHewdNARMGiCl1+hxKL8Ai5txuwqCRudKie4iecIewBWK4
+	 dB3H2iPZMdgT2VU0mK5D1yipBOes7RIniFZiSyLEVFLAlKNxRjAjiny+FsviHpkNwEceg
+	 AuhxwDGmkxb0Dvz2axOK0mZ9zYy1wA0Jemdlm0I+cscGBeSlBZdpgcTu8TBIJSPlYWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NEIMAqIa;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrQSaJDV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C899260A263B
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C899260A263B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDAB606A31D;
+	Wed,  9 Dec 2026 16:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NEIMAqIa
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so752562a12.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:38:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796834329; x=1797439129; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-        b=NEIMAqIayhicW3YiPVbCXmdKOc0zkAJ+NnDDW1pduD5dR/Ti7p3mkEPDDQ2kjgFkYg
-         2mBtqIA2Clc0w5c1w0W04suqqHs09QAFcUWmcQR+mQeSKWmNy+LH6rUfRBb8rMycpysW
-         MZrvFBdNXApdzaPwnUl+ZzTibEB3OEjT42W4Y7N/Bv+laWWY+s2GT/8qQ/lNm8Zf6Gp4
-         HbESvIkAAogjiwu2D0b9Pk/4VUNABqUJp8dICdojfxs7zxdWG3rouwwR0Q1E2noNXVNs
-         qwUbv7tuGvhnBruR28C+in5P6cTiwIkqdSThhbBuiXDN9LI2cMTtfMRya4DOduMllg0G
-         fQtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834329; x=1797439129;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-        b=sz+RO34zrWEFwprUP1IzJhPyjmoUCEOcj+UsP2Hpg+FjMP+NiGoKjDlV64zjbhe9Mw
-         fXvgaqG1PHOs099ODp2VV3zLbYMvTUe5Km04zhAHqAq60SOXSxhZCJVqO4zrytB2DQHb
-         lqCADdNTL+DWZ4/mKq9TSYLsCZ8iHKVq+hlK81KKhq4jd/IPAfcsugsQu5Y4IG7/7DVI
-         vzb1bfRmhejzTT51LsPN5wsx82FVqu7SFU8RNZIPGaTsL9JtUHHO4DWz+ZaDPdo2DC9c
-         TM/3isx/12VD54LOR/HwcU7p3AN2ZkoUWcXHE8lJbisTMdH6IKSCrLy4E5V5+qAmOhe+
-         qahA==
-X-Forwarded-Encrypted: i=1; AL+hErF20J0YvvhKHLCY1Xw5gwxbw3Wk9EaiP9rNZVz596ZqsuMyACIsvDjiNIRY5YFQtg0UJO77/zVDL0qO935xzFfsZQ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BU6o7OWx7bbYauQFRLIiKjdtYl4gX6/2Yw6GZh7xGqEYtefP6
-	PaQOuRaJ0He1mDH12N2uNhMmx74Bj0+VABx53P2u2iq/nYmPQxv7G2niWkQAvwJWPvE/+C1fZzZ
-	H5d4sPxwYuOWgrmIaer/GKw==
-X-Received: from pgaa15-n1.prod.google.com ([2002:a05:6a02:648f:10b0:cde:7fbd:d614])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:468a:b0:3e2:8f64:e4ff with SMTP id adf61e73a8af0-41c5aff5d82mr3461573637.31.1796834328899;
- Wed, 09 Dec 2026 08:38:48 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:38:29 +0000
-In-Reply-To: <20261209163830.476066-1-jthoughton@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrQSaJDV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2931F00936;
+	Wed,  9 Dec 2026 16:51:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796835100;
+	bh=zX1Grpyh4Kz7ZTt0CsMUHNqDNM5rIJLuDqFoQGBPhX8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UrQSaJDVEcTCnyOw8G7ul7I0oA1vaTOP+mmGBJpceP8upitA/G4bTee+kAdjb7Ayg
+	 bqh7Vpp7gqauv3voYbga5LXHaPXjSVnG5Od4j4ipPgAZn/YwDBk06AatbxUoJ4jH+N
+	 61vx04YtCKmmxhtb78+C5YIL5OfjIG3F0McKho0tNmds2uigddOKbt+Dw3cnkR5EA3
+	 UzCsfpycDdcEBU8gF5+u3+xXVlLDez9UAgVPU4H8pDSbRX8XnpUWxfBc9lZm5tidYi
+	 atPV0OeZH8zDoCup0eLbDm7yCVqA5mbrnj2VoCakYNlK7BaDtp2Cm9LQB6fMAMj/nB
+	 PbfpjfR72RdIg==
+Message-ID: <sashiko-outbox-259194@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/9] uaccess: Fail user nofault helpers quietly when
+ current->mm is NULL
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
+Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
+ Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>,
+ =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>, "David
+ Laight" <david.laight.linux@gmail.com>, "David Hildenbrand" <david@kernel.org>, "Chris
+ Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
+ Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
+ Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+In-Reply-To: <20261209163830.476066-7-jthoughton@google.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-7-jthoughton@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -78,103 +73,73 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209163830.476066-10-jthoughton@google.com>
-Subject: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
-From: James Houghton <jthoughton@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
-	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 16:51:38 +0000
 
-uaccess_without_mm() is inlined into every user copy, including every
-copy_{to,from}_user() call site on architectures that inline user copies
-(such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
-adds either a __bug_table entry or an inline slowpath call.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: missing Fixes trailers for lazy-TLB and RISC-V Supm NULL mm
+  bugs
+--
 
-Keep the NULL current->mm check inline, but move the warning into a
-single out-of-line, __cold function, uaccess_warn_without_mm().
+commit fa7ff4223ca7a6ec1a07e5858dd3a9dcb1700b5a
+Author: James Houghton <jthoughton@google.com>
 
-The trade-off is that only the first offending access in the system
-warns, rather than the first one from each call site. The stack trace
-still identifies the caller, and the access is refused either way.
+> uaccess: Fail user nofault helpers quietly when current->mm is NULL
+>
+> The user nofault helpers (copy_{from,to}_user_nofault(),
+> strncpy_from_user_nofault() and strnlen_user_nofault()) are meant to be
+> callable from any context, e.g. from BPF programs, probes, trace event
+> filters or perf, which may run on behalf of a kernel thread or of a task
+> that has already gone through exit_mm(). In such a context, there is no
+> user memory to access, and the right answer is simply to fail.
+>
+> The next patches make the uaccess helpers they use refuse, and warn
+> about, any user access from a task without an mm. Without this patch,
+> e.g. bpf_probe_read_user_str() from a BPF program attached to a
+> function called by a kernel thread would trip the new warning in
+> strncpy_from_user().
+>
+> Check for a NULL current->mm up front in these helpers, and fail without
+> warning and without attempting the access. Doing it here, rather than in
+> each caller that may run in any context, keeps the rule simple: the
+> nofault helpers are safe to call from any context.
+>
+> On x86, copy_from_user_nofault() was already refusing such accesses, as
+> nmi_uaccess_okay() returns false when current->mm is not the loaded mm.
+>
+> Some callers only use the nofault helpers because they can't take page
+> faults, and always run with an mm, so a NULL mm there would be a bug
+> that this now hides instead of warning about. They still can't access
+> another task's memory, and none of them can see a NULL mm in practice:
+>
+>  - btrfs's tree search ioctl, and vread_iter() through
+>    copy_page_to_iter_nofault(), run in process context.
+>  - KVM's steal time update already returns early when current->mm is
+>    not the VM's mm.
+>  - riscv's and powerpc's dumping of user instructions on faults, and the
+>    Freescale PCI machine check handler, only access user memory when
+>    the faulting context is in user mode.
+>  - The architectures' perf_callchain_user(), e.g. powerpc's, which is
+>    only called by get_perf_callchain(), and only for a user task with
+>    an mm.
+>
+> Signed-off-by: James Houghton <jthoughton@google.com>
 
-Compared to the base of this series (vmlinux total size):
+[Severity: Low]
+Even without the follow-up patches, this fixes pre-existing bugs when
+current->mm is NULL: lazy-TLB accesses to another process's memory, and
+a NULL pointer dereference in __untagged_addr_remote() on RISC-V with
+CONFIG_RISCV_ISA_SUPM via untagged_addr().
 
-                      inline WARN_ON_ONCE()    out-of-line warning
-  x86_64 (def+KVM)       +894 B (+0.002%)         +919 B (+0.002%)
-  arm64  (defconfig)  +40,948 B (+0.095%)      +24,601 B (+0.057%)
-  riscv  (defconfig)     +888 B (+0.004%)         +881 B (+0.004%)
-  ppc64  (defconfig)   +2,836 B (+0.007%)       +2,413 B (+0.006%)
-  arm    (multi_v7)   +62,832 B (+0.195%)      +18,521 B (+0.057%)
-  s390   (defconfig)  +67,899 B (+0.222%)      +48,896 B (+0.160%)
-  loongarch (defcfg)  +58,496 B (+0.122%)      +51,381 B (+0.107%)
+Should this include Fixes tags for the commits that introduced these
+helpers?
 
-This saves 44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on
-loongarch, while costing essentially nothing on x86_64 (+25 B), riscv
-(-7 B) and ppc64 (-423 B).
+  Fixes: 3d7081822f7f ("uaccess: Add non-pagefault user-space read function=
+s")
+  Fixes: 1d1585ca0f48 ("uaccess: Add non-pagefault user-space write functio=
+n")
 
-Signed-off-by: James Houghton <jthoughton@google.com>
----
- include/linux/uaccess.h | 8 +++++++-
- lib/usercopy.c          | 6 ++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 067f919e4732..bb8f5a111b3f 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -25,9 +25,15 @@
-  * that keeps user addresses belonging to a specific mm must check
-  * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
-  */
-+void __cold uaccess_warn_without_mm(void);
-+
- static __always_inline bool uaccess_without_mm(void)
- {
--	return WARN_ON_ONCE(!current->mm);
-+	if (likely(current->mm))
-+		return false;
-+	/* Warn out of line to keep inlined user copies small. */
-+	uaccess_warn_without_mm();
-+	return true;
- }
- 
- /*
-diff --git a/lib/usercopy.c b/lib/usercopy.c
-index 9146c729c47a..3d547ecb74df 100644
---- a/lib/usercopy.c
-+++ b/lib/usercopy.c
-@@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const void *from, unsigned long n)
- EXPORT_SYMBOL(_copy_to_user);
- #endif
- 
-+void __cold uaccess_warn_without_mm(void)
-+{
-+	WARN_ON_ONCE(1);
-+}
-+EXPORT_SYMBOL(uaccess_warn_without_mm);
-+
- /**
-  * check_zeroed_user: check if a userspace buffer only contains zero bytes
-  * @from: Source address, in userspace.
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209163830.4760=
+66-1-jthoughton@google.com?part=3D6
