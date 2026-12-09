@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836015;
-	b=a1T+YjFWQ0tdXC5HrUw8gCWHq6J0s48pTBXDdbxlW+24XcoGa/o332vDOgwcaQ6JtLNE
-	 MfjhusZDqmJxbCxhnMT+lqSk0MtNVMNwyHDYRI3F2RxFSB/wlcOhavTOyrxplE0+ogSP1
-	 kmLtJVkLTHy3IythPWxbk0w0fcN5HytQrucw4he4RdziAQtD4EQnK5RqaR7N9iYN4NpJy
-	 Bnb+R9z9U1igSmSxzwOmN2uPwKbrE2PAwoyPyXW44QQYgK/Le9AKxOYNgHRaHKtRhry04
-	 t7J7nlkylcX9cdeI1UYlM531nMOfWhG+YYgKZbcXZVpk1GcVuehkyln4L1WAkZIwDzg==
+	t=1796836655;
+	b=OJ1aiz0KYrdhSrI6Fvg1HOJFjrs0PHBQcsIvnEZMV15aoxJOutBgUth/9p3zuDgr5i6r
+	 weGrNi4ptd2ddP1sTOotMjCi5rXLoo0Qi/oEdpKqHtDOHT3ztvOD18Yt8ucp4W64vHKNA
+	 8VnBHAimVVEqjjUDuLD16CB05NyGsThFbIeW+tW+pw+2QbLNzpeAuOLCUgs7okzOLmCw4
+	 SJI9W8WivH62dJV7o69riuEnjxstu1aoyVhVBH6QN6YTrdq9E3yQLhOrTv+ZgqUltzuVP
+	 RAhiurOvLzWy3JniTIj58REvRpq2EujHXgnLHVgTCubpTao+s1gK/EPSbxUd7lqvSFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836015;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=shxCa2CPNR//3z/GL2J8nngIyZmYuJPzojOLDBkDnxI=;
-	b=OlpL23q6t0lOv5+bTA08m5/cDKw8Py4c+95qCff8EpPlnUD/gBbZutcajcAS6bfQDRmO
-	 agaDZl3AJ4TF6pURoJv0cpdpEnFJz1oiu0lArvENkvLMZJGOFn+VlOTZy+EZRvAbs31+3
-	 Rq+uQPApr3e1Y8bTk1pahfQeHxEqDMSxnrNxmA1g3Eb/TUAD72FQNn7+xZwm+yz7rO5TX
-	 CmFIoNYi0cGT3j5A/bGOucGMJVcyGUK5NwzOS7qt4GeVgSh6l3DjUgGmN6ikcaSNZw/ua
-	 kH3r2l34LpzDklKRyyl4OQxts83thh0nwnnlUb7b+Wtj5dY1CUVhAUQUFlXX3B5CN4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836655;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	b=d3z9FytpdMeNoHEAZ4FT4T1FIA5h6XBSKz5LIc1+zxMjJXCcuSeXB3ndXFVuJhxBcAHz
+	 YG5EtI2rpAiZ6CvHZV+WQd5tEHQDlPMAxti4ygLKEBz2XDlO3uHooQXuDhQ0fEtpQg6Vs
+	 F3Mxrm9W6kbypnX6mnMOepuKQ3q/xslGJiX9AHaIrPGpJkRyEsCboMcYVB7cM5JbNDd+p
+	 wJ53/BMD6VHX1yCNF1RpKzAcTgZExDSutRKOjifY+JCD6GUwLVrmFfw1jdGXR/ute0Xwx
+	 HaUJaKdVvfToADvhnsf7S0iorXOjoFLHSGQfbvGR0AXmnoU4AvYvGVR4ksVtusSJZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etqh72dr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0039C606A339
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B41606A31D;
+	Wed,  9 Dec 2026 17:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etqh72dr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A53841F00A07
-	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:06:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8423B1F00A04;
+	Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836014;
-	bh=shxCa2CPNR//3z/GL2J8nngIyZmYuJPzojOLDBkDnxI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=etqh72drTLBfEx9LEzXfnJZnjdIUpOhBWydrpj+ck9Gi4hAR6ojO1kNIwoXdBtNxn
-	 axzVrN3Pe888LN55TmuShZD2gX5jUL0fT9Db9LkUhLHnIEgtaVVROoBGQuvQhY2bgb
-	 v/6yNmkJKIKqNe1OUPw/IhLDJdSmfGEtq/5NsG9f5zDFjL485Y9RL0uKi3S8QIj8ep
-	 0Rd8PIYkMyZNAIoGkwXm0kHXxTRuyeNEyViRa3LNG+zuiLOR1E+FDt0tN9Zt7L24dW
-	 gyChAjovOIsmqAC8yD9Gui47QvUFmn2IInez/CVsxkRP5cpVHE1l7u3fpkTH00nmkj
-	 ObpNl1RVhuGlQ==
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-945e6d9ceeaso121021985a.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:06:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFa4m9y8tVVqmaV4GSIHPpQLNffCW/N1lG0BEQnOyI1cGukCowwnGq69sqVDHMDi+nvavrAANFuDFJj7ZnFHI8HBEQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+fRi9AAjjFC9QJFoZIiwbyH0uzlFrjSHJM1qlKwPbnz9+Benxt
-	dylmX46b3a/kXyYN3ACiBmSZJwOf3Kcgp1qq+RGJRZGiRL2tkoVNw0EgpuBXX3fsvBa9RugO9PF
-	EzptPZF0qpc8Earcg5DFEHUQys4cyfAM=
-X-Received: by 2002:a05:620a:284b:b0:944:12d5:fd45 with SMTP id
- af79cd13be357-94ac2f9586amr605144385a.70.1796836013929; Wed, 09 Dec 2026
- 09:06:53 -0800 (PST)
+	s=k20260515; t=1796836655;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=YQMm0KNc+uvH5FvkqCCaE3bJeqznxph5+9PIlrzmWcOYhtKQqVta9XCji3jMi4dFD
+	 YcFgYwvvVg8XTIt5KYXUoH//Eepel2JmTLc5iWpoLmJnFxADX9YtWya7niXXzVap8Q
+	 bNQDGDkL1UX/9LMK85LdstXq1lucw8sedf20DO9LM9rwm0mOvWClBPxqsF7MKFZgny
+	 /D7zKlrHfzp0WAEXkFhPh+OqZWJDY31lv3LQEl2HiyH/kZC7bI5oOR+kzo3mPQJT3g
+	 aSIFjXC/gkWh4R68AxmRbl+Z4+zGtsiJvmhaKZvpZG/kqzZUCzR9JoCZ5VmL2Fp5Mq
+	 N+wZlbuQn9ZNg==
+Content-Type: multipart/mixed; boundary="===============0761648592483735517=="
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,40 +49,94 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <20261208212023.2149318-12-song@kernel.org>
- <20261209112810.023c2c0c@gandalf.local.home>
-In-Reply-To: <20261209112810.023c2c0c@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Wed, 9 Dec 2026 09:06:42 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW6mEv7G6Hwb8iPHT3to9hVmAqgFp_RoGsGDOqk15c4F2Q@mail.gmail.com>
-X-Gm-Features: Aa3M54q4OFxjuNsQ_W1fANhtDq7hLp7xsd2kErPIO4MoGYuoeUNAQRHo_YEXuaU
-Message-ID: <CAPhsuW6mEv7G6Hwb8iPHT3to9hVmAqgFp_RoGsGDOqk15c4F2Q@mail.gmail.com>
-Subject: Re: [PATCH v4 11/31] tracepoint: Mark __do_trace_##name() notrace
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Message-Id: <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
+In-Reply-To: <20261209163830.476066-4-jthoughton@google.com>
+References: <20261209163830.476066-4-jthoughton@google.com>
+Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when current->mm is NULL
+From: bot+bpf-ci@kernel.org
+To: jthoughton@google.com,akpm@linux-foundation.org,viro@zeniv.linux.org.uk,arnd@arndb.de
+Cc: seanjc@google.com,pbonzini@redhat.com,jmattson@google.com,axboe@kernel.dk,chleroy@kernel.org,david.laight.linux@gmail.com,david@kernel.org,chris@zankel.net,jcmvbkbc@gmail.com,dinguyen@kernel.org,schuster.simon@siemens-energy.com,dsterba@suse.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org,rostedt@goodmis.org,mhiramat@kernel.org,linux-mm@kvack.org,linux-fsdevel@vger.kernel.org,linux-block@vger.kernel.org,linux-btrfs@vger.kernel.org,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,kvm@vger.kernel.org,io-uring@vger.kernel.org,jthoughton@google.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
 
-On Wed, Dec 9, 2026 at 8:28=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org>=
- wrote:
-[...]
-> >
-> >  #define __DECLARE_TRACE_SYSCALL(name, proto, args, data_proto)        =
-       \
-> >       __DECLARE_TRACE_COMMON(name, PARAMS(proto), PARAMS(args), PARAMS(=
-data_proto)) \
-> > -     static inline void __do_trace_##name(proto)                     \
-> > +     static inline void notrace __do_trace_##name(proto)             \
->
-> I actually do not think this is needed.
->
-> There's really nothing wrong if this gets function traced. If the user
-> doesn't want it, they can simply add it to the set_ftrace_notrace filter.
+--===============0761648592483735517==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-We can drop this patch in the next revision, or when we apply this version.
+> bpf: Fail sleepable user copy helpers when current->mm is NULL
 
-Thanks,
-Song
+TL;DR: Behaviour question: with current->mm NULL, bpf_copy_from_user() and the
+dynptr variant may now return -EFAULT for zero-length copies instead of 0,
+unlike the _str and task variants. Not memory unsafety, but the patch is Cc:
+stable.
+
+> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+> --- a/kernel/bpf/helpers.c
+> +++ b/kernel/bpf/helpers.c
+
+[ ... ]
+
+> @@ -664,7 +664,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
+>  BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
+>  	   const void __user *, user_ptr)
+>  {
+> -	int ret = copy_from_user(dst, user_ptr, size);
+> +	int ret = -EFAULT;
+> +
+> +	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
+> +	if (likely(current->mm))
+> +		ret = copy_from_user(dst, user_ptr, size);
+>  
+>  	if (unlikely(ret)) {
+>  		memset(dst, 0, size);
+
+Does this change the result of a zero-length copy when current->mm is NULL?
+
+bpf_copy_from_user_proto declares the size argument as ARG_MEM_SIZE_OR_ZERO,
+so the verifier accepts size == 0.  Before this patch, a call such as
+bpf_copy_from_user(dst, 0, ptr) from a bpf_wq callback running in a kworker
+reached copy_from_user(dst, ptr, 0), which returns 0.  Now ret stays
+-EFAULT and the helper returns -EFAULT.
+
+The dynptr path behaves the same way:
+
+kernel/trace/bpf_trace.c:copy_user_data_sleepable() {
+    if (!tsk) { /* Read from the current task */
+        if (unlikely(!current->mm))
+            return -EFAULT;
+    ...
+}
+
+so bpf_copy_from_user_dynptr(dptr, off, 0, ptr) now returns -EFAULT without
+an mm, even though bpf_dynptr_slice_rdwr(dptr, off, NULL, 0) hands back a
+slice and the copy size is 0.
+
+The zero-length result now depends on which variant is called:
+
+- bpf_copy_from_user_str() checks "if (unlikely(!dst__sz)) return 0;"
+  before the new mm check.
+- copy_user_str_sleepable() checks "if (unlikely(size == 0)) return 0;"
+  before its new branch.
+- bpf_copy_from_user_task() returns 0 for !size before it looks at the mm.
+- The tsk branch of copy_user_data_sleepable() returns 0 for size 0
+  without an mm, because access_process_vm() returns 0, which equals
+  size.
+
+This is an edge-case change in the return value, not memory unsafety, but
+the patch is Cc: stable.  Would it make sense to do the size == 0 early
+return before the mm check in these two places?  That would keep the old
+result for them, and it would also avoid the warning that the later uaccess
+patch in this series would trigger if a zero-length copy reached
+copy_from_user() without an mm:
+
+ba06d4e01a1a ("uaccess: Refuse and warn on user copies when current->mm is NULL")
+
+No later commit in the range 322f85d41002..1efb8e5831e0 changes this.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48354561412
+--===============0761648592483735517==--
