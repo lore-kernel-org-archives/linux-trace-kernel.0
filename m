@@ -1,85 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841195;
-	b=tzR6eG005wDddRq0Df8FWEKi1UOOilmdAQ1gXyka5zbPmOOguylA+f5GfEgXeg3SFM0f
-	 80wb+DYTXBEwHNVt9r3yJ0AgYSq8I/9WWKSq10sPay9L/vDMjRp4op7WOTmib7HGRhFwm
-	 SWNjNb1YI7YMWtHNS4vp54xT4t6VR1GO1HS8YD/e8LpkAJksSWgSxs23dPqAW+8y8lwS5
-	 Hhc0RtyQ7qglzbQ4xO0Sc0puTgUGNlDuGKa1QzP258ABWg72mUXwQVQdRaSfiTH4aMFkW
-	 eTzgzu6nPLLX0VfpyZNZBAtPQyCkP2cUFfxlYcm7mCjf8bG64sJBR7IQpfAHOZyZBrQ==
+	t=1796841710;
+	b=SL7fLrX+mPc2PjNxM0DgJV3gJ0Nt1v9pW/tEbzBHg1XkSL96AfMDd/2L1PNvtSBS/W6L
+	 IvS+gt6c7p7dhsQA6VxYoVTpc/DhdXS2gNB5nBQDOIol2x7jLrVeSeVj3ijMHRV8MAdhG
+	 7WwJ7CqScTJ86AWphdqTilIezvanWR4QfkNWz7aAuZFG1xo6NZUJAeY5BL4ES3F5EptCl
+	 hgrDmrnX23pUkQ0JLs4NwNsCbED1Wvib2D6Yw2RCYIodOaWkIATU3fprXBgWoB4cNzkKN
+	 Tm5t7LCtiOjcSmJy9szLbFXZ5lMXsBgrTlvOoZnSB5LcEGE4KkVe3ZOlTbAK1o4n6aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841195;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SAr+5tuJh7U/rn2jFaY8lagHBvGGuaqTWR+DPAAUGUU=;
-	b=Ul9eA9gsusKjGNfx6THLOF1ItAuJhG00VKmuSGbQShgHvAnU4HJ9MOO5yRNkNcBHxlgU
-	 T/scENbF8eIPuFwyhDDwD0LPoimPx0+HLHSLW6xvunrzNfg8VXurtdJwAJtlHmIbvGUev
-	 vEjQJaFEqLyWXSjzfK0k7DJZsHoV9MDkAGHkUgPaTcAnUpbdbN9c8Io+yhv+2qoU9oNbA
-	 IFMNBKRB1Fo8dLpeZZGc4qP3RCMsIPaY2QP4xyDZfKOATxSs8gNxYZA6AE4VC2VFJ/ii2
-	 hTQEY8XSA6dr27ZI9vHoe/aNYV1JH64v0LiC8oMHilLdULJWVst3UGKMBtrIuBCtQUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841710;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type;
+	bh=+j1KI02i4P2LgYahQ0hA9a31LWoXR11idmWz1Te5dlM=;
+	b=5GdfZjjXDi3SuuubtPc98N3kVNs/Abpk7tIjDCVFYggjqEazgXBnY4tDTrHbSS8X+Qii
+	 mVrNAbP4dAeWNL6JstAEaP0aAYsWBMbzmg1LYjqLMDQMacPZmpsFSJWLduz1lDVy3AjNj
+	 +18O0T6Etu+BkRXf4q/iRiq0X93Dxc7V9Py8p7sf6ypOJ/cIiubhwdcXRDzjpRsNCTIb1
+	 a5gu053VJvQmnYU7ymOJaWHOwakVyuvlouYKThL1bm8yanqj4IUx3uHvAwXvqk2tXvFr+
+	 S6fAAQlC5OUu3HJl92YZ6Ts7I2tM2TGD19/F347VHYNEpAKnZP0BDM2kW0YKM5oDnUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2w1YH0fW;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JZS9Q67U;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE29606A6AD;
-	Wed,  9 Dec 2026 18:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE29606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF84606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF84606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2w1YH0fW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=SAr+5tuJh7U/rn2jFaY8lagHBvGGuaqTWR+DPAAUGUU=; b=2w1YH0fWwC770ZSv0R5Kr+o90x
-	lEvuYY2d+FD2n7zTDW1DbMx/GZ0pnkCmmutREunT76kTHqh/px1SmvrkGxHHRvBTn4CZzqZb6UrnL
-	LnlAscl9NxB+XX1sVgYKZ5uPlPsP7NQyI5y/HLhinsYxfz/kYmOGiXYaVCPHGduhWDyCx2RBBXI/t
-	GOrhQTrLF5ze22OHhcMyRQfJtcTGl7qTWvEH+FSZZ9k6ynOhmV3XBcIZ1yUC9kUYubOuUvmqRGXHq
-	NjgyH6fMxicG9yn0H+xyssCGUTbHp8wxai04CpVdLa+suafSddO23E8dTs6026JL2PeVRnmmkQN2T
-	ASWzp5ug==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMTX-0000000CyNo-0cVs;
-	Wed, 09 Dec 2026 18:33:11 +0000
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: Hirotaka Yamagata <hiro@pisnp.net>
-Cc: ljs@kernel.org,
-	david@kernel.org,
-	akpm@linux-foundation.org,
-	linux-api@vger.kernel.org,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	rostedt@goodmis.org,
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JZS9Q67U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796841709;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+j1KI02i4P2LgYahQ0hA9a31LWoXR11idmWz1Te5dlM=;
+	b=JZS9Q67Ub2NpFudbSZvQ8SxrulHKVPaWfpzVp3ppXFXm0ylOE6X22Ag1248rqWj8oHn2QN
+	JaJeDWGgt+DSENlHw8w0sCcQblYjBurG17oGa8KyQxKCaFQ54YIfjD44TKOIFchRGhzRLP
+	EeHbZ6YqWzVr9xEA7an/Ow1TVb7ORrE=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-655-oTmt3kkgOaWTUeAnRbhNaw-1; Wed,
+ 9 Dec 2026 18:41:44 +0000
+X-MC-Unique: oTmt3kkgOaWTUeAnRbhNaw-1
+X-Mimecast-MFC-AGG-ID: oTmt3kkgOaWTUeAnRbhNaw_1796841702
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 43BCE1965632;
+	Wed,  9 Dec 2026 18:41:41 +0000 (UTC)
+Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id CB898BAD;
+	Wed,  9 Dec 2026 18:41:36 +0000 (UTC)
+From: Derek Parker <deparker@redhat.com>
+To: bpf@vger.kernel.org
+Cc: dave.hansen@intel.com,
+	peterz@infradead.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
 	mhiramat@kernel.org,
-	arnd@arndb.de,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
+	oleg@redhat.com,
+	rostedt@goodmis.org,
 	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	jstultz@google.com,
-	minchan@kernel.org,
-	raging@google.com,
-	ishitatsuyuki@google.com,
-	"Liam R. Howlett (Google)" <liam@infradead.org>
-Subject: [RFC PATCH 5/5] mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
-Date: Wed,  9 Dec 2026 13:32:28 -0500
-Message-ID: <20261209183228.1312235-6-liam@infradead.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH bpf-next 0/5] bpf: Read user floating-point registers from uprobes
+Date: Wed,  9 Dec 2026 10:41:35 -0800
+Message-ID: <20261209184135.2495101-1-deparker@redhat.com>
+In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
+References: <20261208213000.2441599-1-deparker@redhat.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -89,80 +96,24 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: Z4ne0DNqUE1u-3uEMFk2BzhB-ICymmaquDbj1bWo62Q_1796841702
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-MADV_FREE takes the folio lock to clear the dirty flag.  Skip the lock
-when the folio is exclusive, not in the swap cache and fully mapped
-under the page table lock that is held.  Check the swap cache again
-after clearing the flag since reclaim may be adding the folio.
+Hey all,
 
-MADV_FREE + MADV_UNFREE on 16M of 4K pages takes 61us instead of 99us.
+Apologies again for sending this patch series through, it was a much
+earlier draft that should not have been sent out and isn't
+representative of what the final series was meant to look like. To
+close out this thread, I have sent the final series I meant to ship:
 
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
----
- mm/madvise.c | 44 +++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 43 insertions(+), 1 deletion(-)
+  https://lore.kernel.org/bpf/20261209182601.2492487-1-deparker@redhat.com/
 
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 0940f28db71e1..b8b90c97434b9 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -661,12 +661,54 @@ static long madvise_pageout(struct madvise_behavior *madv_behavior)
- 	return 0;
- }
- 
-+/*
-+ * madvise_free_clear_dirty_nolock() - Clear the dirty flag of an exclusive
-+ * anonymous folio without the folio lock.
-+ * @folio: The folio
-+ * @nr_mappings: The number of mappings of the folio under the page table lock
-+ *
-+ * The page table lock covering every mapping of the folio must be held.
-+ * Reclaim may add the folio to the swap cache and then mark it dirty, so check
-+ * the swap cache again after clearing the flag.
-+ *
-+ * Return: true if the flag was cleared, false if the folio lock is needed.
-+ */
-+static bool madvise_free_clear_dirty_nolock(struct folio *folio,
-+		int nr_mappings)
-+{
-+	struct page *page = folio_page(folio, 0);
-+	int i;
-+
-+	if (!folio_test_anon(folio) || folio_test_swapcache(folio))
-+		return false;
-+
-+	/* KSM and forked folios are never exclusive */
-+	for (i = 0; i < nr_mappings; i++) {
-+		if (!PageAnonExclusive(page + i))
-+			return false;
-+	}
-+
-+	folio_clear_dirty(folio);
-+	if (unlikely(folio_test_swapcache(folio))) {
-+		folio_set_dirty(folio);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings)
- {
- 	if (!folio_test_swapcache(folio) && !folio_test_dirty(folio))
- 		return true;
- 
--	if (folio_mapcount(folio) != nr_mappings || !folio_trylock(folio))
-+	if (folio_mapcount(folio) != nr_mappings)
-+		return false;
-+
-+	if (madvise_free_clear_dirty_nolock(folio, nr_mappings))
-+		return true;
-+
-+	if (!folio_trylock(folio))
- 		return false;
- 
- 	/*
--- 
-2.47.3
+This series should be considered abandoned and superseded by the
+linked series. Sorry again for the noise here.
+
+Thanks,
+Derek
 
