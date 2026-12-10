@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920569;
-	b=5FHgLWNhlocPomTlD+iSfZNPZaCkKn97VkzXD875rdin+ZzD4GydncEq9mWPgY4aHj3u
-	 lkVCEHIGN4UbVlvqooQYVx1BjM9l2Pmjj9oaX0sGUrOLHlwScqlyPB9vy3sVWGPxeRrVJ
-	 hU3Wg2f2CF7U88YijxodgikKeU0oELvZlPe3gStTbyoR+bzF1FMUhbKk/KXDUm2Af2xNU
-	 l4m+XZf9+EbEAMPJrnT2fWCI3lcFbZNVKT73SxVRHUT9sP45TdMab3HlV77bxgfmKRYDE
-	 b5FoJk9orv4VTfghNx2pbZcYdprpka2G+Hv0fa+1Y38ejYGveK7/fDIRLwTalUMGF/Q==
+	t=1796921687;
+	b=FFJMqHWS/Hd9GMpaQWyjUwaLdYQzdjumCuELa0GPku4he6qdgo/gSAAK8x1P8ETrZ0q9
+	 Pw+UVGjFsCtONWhM+GNbdPvjEHyGxjrUK1S0FO9UpSf54AfXmVo/9aGKe7d+GG07pJNHf
+	 byGhB9j6WVmDtL/WfdaYPxC/0SK013PTyz6ontuhzdAIkEueWa3OWyc0vWsq/X0ONyMBk
+	 BwuzmZOAt72zOO393XqGVDAPf7HJH5zf3Iy6ZzewuEf3G8T0wG/iq7jCgucZan8wvhj/X
+	 nMOCtVnRvvY3kPTQz8BwFMRlpQ+RJ7OLt9dQA8sC4k1BjvFWxLp+frFmRkGQO7THrpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920569;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/t0qciwSngl4QXCrgoXcwxCrWfMTyoBlVwP6YWs83fU=;
-	b=zgGD1XSMdsPtCvWL+1c+a1l3oD3B1WZQ9SOqvhhEVgKjFBqsRVVMjl+n7TvZB8U/ftVw
-	 F0cuDVipJb7WYjPgh7qQw8TEXnvPsFSSjLrT1EjJvHWJ00CeINXB1cLxP3utgDV0ytrqA
-	 JVlL+O8bNNBFZ9vNO3AMnNnNpqACBZmNjXA8u7EOw3gxE1kl5Y+0sPZxHyAH2uqAu9mNo
-	 sBlrw2FT2UO2j2pL2hhw1vLhZMnVDhFXIbIBe6nVnEIg2HpktTBQsMNmj7VAD8t9ndNlf
-	 XDlpEOCPBo502YkIaPmKqqVjwUhT40SKPKfBKQlSwcCwdiMBan6YQeBsEMJb/5eaDxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921687;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=msOmyV8+wnVhMcbrzMShs3zRJSqcO/fcgNm9J2nMsJk=;
+	b=jzOGvPhzix7vWB1YYhNd3QG9Notm3/nYEtq8AIpEd31Knf3Na6GSKmoXq6Yym4mvQb7d
+	 0YvsAF5HKhqA8eJFeh+oAQL1jdlJ+rVLYdR7Ae3tzMPVEJudwqccpinIBZQSvJXoAucnm
+	 l7ADhNlAsT2XlccsGcFIe2V1B9PIJnCPj6vcz9Hddfzbqq9BLL0QSfd4fw1XykvG7wU0M
+	 3zEUGfr2GtALAjRz4CnkCWqW8xQ3nElTvAJhAn96KZn2U4ehr23RzUAI7Dt94iyI8V7wU
+	 htEhg3hsYpXgjsxGqNHXF03Dc+olFums68hJ1Kmkq4+E/G+cPrtBt+KnR/jEK/y5u9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JEIc/oyf";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E735F606A31A;
-	Thu, 10 Dec 2026 16:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E106606A31D;
+	Thu, 10 Dec 2026 16:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E106606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEIc/oyf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD911F00936;
-	Thu, 10 Dec 2026 16:35:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920568;
-	bh=/t0qciwSngl4QXCrgoXcwxCrWfMTyoBlVwP6YWs83fU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JEIc/oyfNjn0/FIglwEYmRY1Ew0d03OlHjVGFg95/zqZk7t+cvYK5NvKXmzxF0T39
-	 WotQg1VPonFvHBBc9wAvW8y9Y+iDJnEFTq4bvtxN55wuUXhgUc15oADGBAqn3M/rKU
-	 gIQMkK6O6LcsBGbc8ZV+mdwUPwGGox/IZM6bI5oKzlwdLVzoBCXI7FQBsmuiJq+PE1
-	 4PoW6UgrsxJYAAu1hLQDqDkwuR8LOC3/cKl5PMRH5BQoZALGZVOl5J4kstapOnJZGc
-	 JL5aqjPgxy9gVyMwx/ah8hH2h6clsPtfkDgUNV244dj4bhTNN7FTCNHMPNHcCeNyWC
-	 +LchsNituGprA==
-Date: Thu, 10 Dec 2026 16:35:46 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axrTVeU4vOf4hM33@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAE309k3495474;
+	Thu, 10 Dec 2026 16:54:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=msOmyV8+wnVhMcbrz
+	MShs3zRJSqcO/fcgNm9J2nMsJk=; b=VHawKHQxMb84s6EgXMdZLMwDbXlYf5iVg
+	o1mn6xIef3UutT2SggByJCu+0nHFLinjElaqaDGxEYhdnk2ph7XJRLS/c2sVxU47
+	84+sTHWBul4ZBJrsmkKY0rhtmeeGX9fQjHm7vJ6BHoMD8PzQWkWD3IG73ekGx2RR
+	bpsg4k9OMcUvir3OJfhrBz0WTf+8udtOJuModBvHY028dQwhlA3PVK8lpJ6JfQvN
+	Hdkz4r9ou8t/LTpJELdBDdpnllUCLxU6FVLUQ2p6MQdSKxGOJ03OF8SBAQhFzhwS
+	xvAk5bbLu6EtYdKJ7qNxsbGRB11ocAhYBwoyFxi2VduNz6tlKarig==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78upbkd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:54:32 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGTT9u1052802;
+	Thu, 10 Dec 2026 16:54:32 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6epfs-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:54:31 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGsTOE47645070
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 16:54:30 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D78F758056;
+	Thu, 10 Dec 2026 16:54:29 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C76B258052;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+From: Jens Remus <jremus@linux.ibm.com>
+To: Ian Rogers <irogers@google.com>, Josh Poimboeuf <jpoimboe@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>
+Cc: Jens Remus <jremus@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-s390@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Dylan Hatch <dylanbhatch@google.com>,
+        Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>, Weinan Liu <wnliu@google.com>,
+        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+        Arnd Bergmann <arnd@arndb.de>, Indu Bhagat <ibhagatgnu@gmail.com>
+Subject: [RFC PATCH v1 01/10] unwind_user: Drop old_sp and rename new_sp to sp
+Date: Thu, 10 Dec 2026 17:54:22 +0100
+Message-ID: <20261210165420.4052566-13-jremus@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210165420.4052566-12-jremus@linux.ibm.com>
+References: <20261210165420.4052566-12-jremus@linux.ibm.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -81,38 +104,138 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX6BVbYiCr6/rx
+ EOWCPsJxCoJr7fRjjumzaogaHKyppvx857Lj88BEKBjwdUUs4fkWyN2wWv0HTv5FS/Wd2KAzNYe
+ 8iKhGLaiAxEFTFsKR8Hw17GorjcRVND6cPjZOVbiwSlsYf0yMF1OchXcy86IafQABSk7YysNS9p
+ gQE/ueEUrO1+KOfrQBhj8pAbG/EIlfsUPOiH2qBJXDWfDrAhr9kHPAzIF1XzFVb5r//m2sWWAjt
+ w8ehCLTCphF1YEycOB7Qo272blC0jZLH+tvUZYTzF6OKsWkn5xlarpvWuyFv5nIG0gyWn3v0dHq
+ 7avs/XCBGQVeJBv1iczRLqhAXT+8JuS9U3MEumFXUt5jzd4r/ueqn1ZdaOYBYF8PsUFjfWakuVN
+ Z3ytoLXiPyq1rEmMWQVM20z0h5j5aO8Y202j4WExvTnKiBDyPR+7PR7IkQPMrzGYq62D39k9Z9L
+ qci9F4Y98ayPPgAZtKg==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1ad948 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=mLNrsNOBbRrHRWsDM90A:9
+X-Proofpoint-GUID: 5rdFRqFZ_uGK6AuWr5DDO9vPzd5RWG21
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX9ORQVVjXm4eN
+ AchFsPZ2YT+BSFYbvGBkqh/qpCJsVSQQVWPnWXHZcukgMDsyji07MRNDvFg3nUv+LYlRUSW7LPJ
+ qgfIfvuI4SuZwfCPOjiK9V/TgBmDf4w=
+X-Proofpoint-ORIG-GUID: zbVhaEt57iasrZLJxVmLCek7ALcIMmfd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-On Wed, Dec 09, 2026 at 07:32:52PM -0500, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
->
-> v4:
->
-> - Drop the warning on unmapping the uprobe trampoline instead of checking
->   whether it's sealed (Oleg, Jiri)
->
-> v3:
->
-> - Trim the series to the boot parameter (and mandatory infrastructure for
->   that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
->   selftest changes to follow separately in order to make it easier to
->   review (Andrew)
+unwind_user_next_common() keeps a copy of the SP of the current frame
+in old_sp, while the CFA computation and the stack direction check
+use state->sp directly.  state->sp is only updated at the end of the
+function, so both always hold the same value.  The recovered SP of the
+caller is named new_sp, whereas the recovered RA and FP are named ra
+and fp.
 
-Andrew? :) I don't see anything on-list about this, so presumably an off-list
-request.
+Use state->sp consistently for the SP of the current frame, drop old_sp,
+and name the recovered SP of the caller sp, like ra and fp.
 
-This to me is a key part of the change. This is an mm feature and belongs
-to mm, I'd not like to see e.g. this made default-enabled or having the
-warning stripped away without mm being aware.
+No functional change.
 
-Can we not just have that change be part of this series?
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
+---
+ kernel/unwind/user.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-Likely we're not looking to take this until next cycle anyway.
+diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
+index fe4c1726e23a..fd45773002df 100644
+--- a/kernel/unwind/user.c
++++ b/kernel/unwind/user.c
+@@ -55,8 +55,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 				   const struct unwind_user_frame *frame,
+ 				   bool signal)
+ {
+-	unsigned long old_sp = state->sp;
+-	unsigned long cfa, new_sp, fp, ra;
++	unsigned long cfa, sp, fp, ra;
+ 
+ 	if (signal && state->nr_signals >= UNWIND_USER_MAX_SIGNALS)
+ 		return -EINVAL;
+@@ -94,22 +93,22 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	/* Get the caller Stack Pointer (SP) */
+ 	switch (frame->sp_rule) {
+ 	case UNWIND_USER_REG_SAME:
+-		new_sp = cfa;
++		sp = cfa;
+ 		break;
+ 	case UNWIND_USER_REG_VAL_OFFSET:
+-		new_sp = cfa + frame->sp_off;
++		sp = cfa + frame->sp_off;
+ 		break;
+ 	case UNWIND_USER_REG_OFFSET:
+-		if (get_user_word(&new_sp, cfa, frame->sp_off, state->ws))
++		if (get_user_word(&sp, cfa, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&new_sp, old_sp, frame->sp_off, state->ws))
++		    get_user_word(&sp, state->sp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+-		if (get_user_word(&new_sp, state->fp, frame->sp_off, state->ws))
++		if (get_user_word(&sp, state->fp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	default:
+@@ -118,13 +117,13 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 
+ 	/* Make sure that stack is not going in wrong direction */
+ 	if (frame->ra_rule == UNWIND_USER_REG_SAME) {
+-		if (!state->ra_valid || (!signal && new_sp < state->sp))
++		if (!state->ra_valid || (!signal && sp < state->sp))
+ 			return -EINVAL;
+-	} else if (!signal && new_sp <= state->sp) {
++	} else if (!signal && sp <= state->sp) {
+ 		return -EINVAL;
+ 	}
+ 
+-	if (!signal && (new_sp & (state->ws - 1)))
++	if (!signal && (sp & (state->ws - 1)))
+ 		return -EINVAL;
+ 
+ 	/* Get the Return Address (RA) */
+@@ -138,7 +137,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&ra, old_sp, frame->ra_off, state->ws))
++		    get_user_word(&ra, state->sp, frame->ra_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+@@ -173,7 +172,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&fp, old_sp, frame->fp_off, state->ws))
++		    get_user_word(&fp, state->sp, frame->fp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_UNDEFINED:
+@@ -184,7 +183,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	}
+ 
+ 	state->ip = ra;
+-	state->sp = new_sp;
++	state->sp = sp;
+ 	state->fp = fp;
+ 	if (signal)
+ 		state->nr_signals++;
+-- 
+2.53.0
 
---
-Cheers, Lorenzo
