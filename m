@@ -1,47 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904138;
-	b=xnTwZLCIXQoy1ziRGLgtpjhIKHJFPd22RkWwXAgHnGPSiJEEiO2cOvQLnKenWnpDVwI+
-	 KkZkHKeJo0jY5BHRm8Iacpm3zps1/ug+gKg8oh4kq+7RQiqHQfyT+JKRtflkOsenCfj40
-	 zYxRmwaqtS/1ldrGeI5f7+kY1Qox1zZTWmLhrS5dE9FmeqVap6EzFklaTorx7hGMDc2ZE
-	 fJiSJfl6qgXLe2bVwhmHC7OTreOy7vKdZsLEoppL7ddD7BwFQE6Q0PeLQTWH3oH5BGyKu
-	 AbschoMv6/59W2qtxmGpOO9LuC/sSExw61LeffSeIyW/p6hdmuoBHGPxYp9+ZvotZlQ==
+	t=1796905994;
+	b=aW/H0FTBjE1UnLEqdHEuxgjz3Q6V0IFoBoPk9bQlc5IJg2jT0uiEhn8fV7BXAGBJpVuy
+	 Sg1nZVh/Py/R982ZNRYvth9uZzJ1Dec8b9cYwV7YnopGi1oa8h0P9nZZjrTJX3GaeyFy3
+	 2mgfiFFE1WHvcAIZpJVkJavtNrgeZGXe4mv8vLWxRUgLCWNRusMBsUuRZBeIlqwio0Mqt
+	 Pmts6+F0w051Amm/FFcU5nUUXbxiucJPbELHW4mlyYkRSxZjxUQ863X0sscfIVxEz8Hgt
+	 UJ2oRUBUZmk5f+Ycl6E53nFzzLQwp8w9lSCF/9BUs+pAg2f+iw/4MV7GBk3pe8aL4iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904138;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
-	b=yVIu4Hyg13ZTmkHKCGjkSsWK/t5mZkm4xcXpy/U0PRxyWfdbkFPI9PgG+3vJ4Nq+wjay
-	 kfaW9/BmgehkKeSY4Jg1/5+w7P08EPqoZ4tTXkeXqzve3Ud3vJ5XcSFYU+HnTVVKAq17y
-	 Y42J9Zp13LALIkL1e6KTiHxdr5+rRfngySRXLQaLGSnlp5rqZ6PBHx2C6ZJzCH4ua4Knx
-	 yrcK1tn0l0hEtB90HwCRM/H8oJMFGeqoD3l9gIRq5a/eeWncgOqARXOgq7SaHj3VyGMu7
-	 6Fqh+u9YTLafrFCsf89iWgxDKTlJbOHn9MA64OhRTtsRfuyk2hmr0g8VyeNbiM7oqmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905994;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uTZXIntl6De3Lp5qVTmxRVw/BTrYemA7B1LjoUdNQrw=;
+	b=zaQbHf8uKAj5Nn5W7dZcviDeI/xqGAanO4vJr6cQe89K9WgKHLMKns5iVqM8bTGl4zK5
+	 39i8NfrHzqIPlcrTHYtJn1mN/BL4X8jtiPpR25cGlbH+kA5+M2Ana4LfNOvBEGnxLLyda
+	 pvx+x7YE3o5+hm7SAIi+/fW45JjsBM0BH11NApCQXSNq+cP2jf7LUk44HQLQI2MxLvzAg
+	 dE4chYFxGHbWfBbzpUlUdgVU9qO5aw6qyNCDJ9TzjMphgcFX0zH9PtPEMcjtqpaeMQTpu
+	 JKmXsFYFu1d3EjmahxTB4iSpeCzOp4pu+CUwUXV8Nc4LuJm6OTZKvPgbepx5apkOVbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=irUJwp2E;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2DC606A325;
-	Thu, 10 Dec 2026 12:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0D0606A327
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A0D0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD451F00A06;
-	Thu, 10 Dec 2026 12:02:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904137;
-	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mhrlc5kpBm90Lq76jl4pcxxhzVCVVzbZzJNwRB8S2ORen/tFNEGzx/s7tHF/Akcni
-	 OTW7Pio923ecLSGzxdM5oAfCSRtuO7MQ/Ym4INKoo0EXuoNoTaA1QCELL9q2BqqmwT
-	 w4KmPuAmXiiQbky9vLn5FL5xaaTRGMzdE/GzJn56xdRhzAOC7jVEyymqn0701zAS6A
-	 +/pG69C+gC2C1OfIPIHPBFHSBmgofYKHVu0yrBlCadH7c3FHYZng7k+F77+7Mfht5C
-	 BFO4FQoEAgGyII4Mwb/APQP/z2oMKtf1emqKtUZu9D8eK4O8OZh5Thh9L/yplsBneR
-	 5CvwElKPq+18w==
-Message-ID: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
-Date: Thu, 10 Dec 2026 13:02:08 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=irUJwp2E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796905992;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=uTZXIntl6De3Lp5qVTmxRVw/BTrYemA7B1LjoUdNQrw=;
+	b=irUJwp2EKemOVxNcmL/q8BMx04SD0vPZbHejI+JXc9aecT6mIFzKBVZYym2sLUqDkvOsiB
+	hDVUpER/NNE0yx4DXWFeADhpn/Dzy2KF0Bzf5kgGjbVXLCm+8hK4KHzVRf+KXdcmWFQVMU
+	8kbHnUaDczGKRl6nttug1S1m+NfPZnA=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-386-dyeWMnlCOti5F0HAaHunJw-1; Thu, 10 Dec 2026 12:33:10 +0000
+X-MC-Unique: dyeWMnlCOti5F0HAaHunJw-1
+X-Mimecast-MFC-AGG-ID: dyeWMnlCOti5F0HAaHunJw_1796905989
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso5922855e9.2
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:33:09 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905989; x=1797510789;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uTZXIntl6De3Lp5qVTmxRVw/BTrYemA7B1LjoUdNQrw=;
+        b=ORQLpM5WZg1HYYsynys4YiwRrwKg4W9NAiNRP3Wpi1QFLO+5BDXHmcnJdfrgknEZlk
+         sVkr5g1PewzrxXsMaHyWmFNDaxAtbOZKnOlP6hUYPjfwZ+XA6jINFYKgNRAqufFjugLA
+         EWw0GPG+DsrI62vVIRYo7adgRv1NODy0Nui4dcrci4w1cntpVYNeHRE3dhVsOcc7EhUZ
+         3+y28HKCVi2dqOAEw/ESWsuSsyMmQM/ku4O1eV5BXkwLftCa5vFH5qARbodFRCZZhgJ3
+         mdvTL1fG+RQjMLaxaWUjE5uRV2AN8v1/+aN2H3mTv4C/3SMQb5WAGFlCc/AVUUs0jCKY
+         ziMQ==
+X-Forwarded-Encrypted: i=1; AL+hErFvLN6TCWdClpC/z2G1uUcnKqLmSsvLwSbcLtbn1cZNcY/tlBd3DzOMt8D5xoFUkSzjhz93z7/6Spg8mlf1r/B/7nA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Al2UvkPxO+l8QboveP6ktE6cjb68FEmI+GckEuj8j5oGmkwbF
+	aAoBwexQIbEBoGdUec/041Scs/wYIfCn7yIcA6ds7dTOJgnzVX5si1z+OEPclPQrDV1QYDKJURr
+	mhKp1vBnuEybngPR4PcU0lElyg5hUnLwtt/3AMqVfkjZhDxrVqs1sd661M7RDI3tz1/gpkIpRsg
+	==
+X-Gm-Gg: AZFdTZcpY7o9U0/xBnduW2SwWVr5NeIu0FVNKbTxdavt71+ecO/bNQ7ph0b6z1U1D9q
+	zrTATzI44Wf5mMZSEIecQMGHUN+QnocKPSOE2JJBRWD92bwKjurQaFrQWJuqxuU5oCbtqh2XTOP
+	WEeKWXPMeUZ/zryoUs/ltInAuFdF+5B4iLNikLkx0gIuoFx8b+zPMteeLqe1+XG7w+/KwLL4jWL
+	K3Vz/h7Z/WPFr5ZCoG3vjFZsJJPjWTXBq/86zqsRD/MvziORar8C32wqIuAODCdQNL8rCnzr+v3
+	Im8QS2wuXC/nNvqgvT/LKZvleM7kpyO3KrwEDEhFWyAjAx0P4CU/eo9fPohZcSNBladkqaQWjSr
+	gcKnizMGcxEfLVE6f7l5p4JrvhylOcgLPnDizPnVXq8KT+I3BFvedILvKdhyhOPdN5KtS6G8NBl
+	FvBzM=
+X-Received: by 2002:a05:600c:e549:20b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bc0ed27e40mr73987645e9.5.1796905988969;
+        Thu, 10 Dec 2026 04:33:08 -0800 (PST)
+X-Received: by 2002:a05:600c:e549:20b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bc0ed27e40mr73987385e9.5.1796905988609;
+        Thu, 10 Dec 2026 04:33:08 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([178.243.218.115])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a00f40bsm49107485e9.5.2026.12.10.04.33.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 04:33:08 -0800 (PST)
+Message-ID: <d07a32d8cb0b90f459ed1364b63837a03519fafe.camel@redhat.com>
+Subject: Re: [PATCH] rv: Normalize opid IRQ state to a boolean
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Nam Cao <namcao@linutronix.de>, Karl Mehltretter
+ <kmehltretter@gmail.com>,  Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+	 <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 13:32:36 +0100
+In-Reply-To: <87y0a1s35m.fsf@yellow.woof>
+References: <20261020035158.90190-1-kmehltretter@gmail.com>
+	 <87zeuixj7t.fsf@yellow.woof>
+	 <2ba80e37f3e5c025e5c0fb61a1a8d59c2859e741.camel@redhat.com>
+	 <87y0a1s35m.fsf@yellow.woof>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -51,96 +122,94 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-To: "Liam R. Howlett (Google)" <liam@infradead.org>,
- Hirotaka Yamagata <hiro@pisnp.net>
-Cc: ljs@kernel.org, akpm@linux-foundation.org, linux-api@vger.kernel.org,
- chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org,
- mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org,
- roman.gushchin@linux.dev, shakeel.butt@linux.dev,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
- minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: fL2pld74fV85R0f9kjaLIgO-aJqNYIHlViJly0p5di0_1796905989
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
->  		return -EINVAL;
->  }
->  
-> +/*
-> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
-> + * @folio: The folio
-> + *
-> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
-> + * marked even if it is not lazyfree yet.
-> + */
-> +static void madvise_unfree_folio(struct folio *folio)
-> +{
-> +	if (!folio_test_anon(folio))
-> +		return;
-> +
-> +	if (!folio_test_dirty(folio))
-> +		folio_mark_dirty(folio);
+On Mon, 2026-12-07 at 13:09 +0100, Nam Cao wrote:
+> Gabriele Monaco <gmonaco@redhat.com> writes:
+> > I think I would still send this patch in the next pull request, probabl=
+y in
+> > the
+> > next couple of days after a few public holidays.
+> >=20
+> > Do you believe this should be dropped for now until there's a clear Ack=
+/Nack
+> > to
+> > your change to bool?
+>=20
+> No, go for this one. Waiting for that will probably take a while.
+>=20
+> Although thinking about this again, I think perhaps we should do the
+> "usual" bool evaluation and not compare to 1, see the diff below. But
+> I'm okay with taking this patch for now, I will think about this later.
+>=20
 
-Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
+Yeah good idea. The grammar in the theory probably doesn't mention this but=
+ it
+isn't a big stretch anyway.
 
--- 
-Cheers,
+We can think about integrating it later.
 
-David
+Thanks,
+Gabriele
+
+> diff --git a/Documentation/trace/rv/monitor_sched.rst
+> b/Documentation/trace/rv/monitor_sched.rst
+> index d3ba7edc202f..27b5784d9613 100644
+> --- a/Documentation/trace/rv/monitor_sched.rst
+> +++ b/Documentation/trace/rv/monitor_sched.rst
+> @@ -355,8 +355,8 @@ constraints when processing the events::
+> =C2=A0=C2=A0=C2=A0 |
+> =C2=A0=C2=A0=C2=A0 |
+> =C2=A0=C2=A0=C2=A0 v
+> - #=3D=3D=3D=3D=3D=3D=3D=3D=3D#=C2=A0=C2=A0 sched_need_resched;irq_off =
+=3D=3D 1
+> - H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H=C2=A0=C2=A0 sched_w=
+aking;irq_off =3D=3D 1 && preempt_off =3D=3D 1
+> + #=3D=3D=3D=3D=3D=3D=3D=3D=3D#=C2=A0=C2=A0 sched_need_resched;irq_off
+> + H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H=C2=A0=C2=A0 sched_w=
+aking;irq_off && preempt_off
+> =C2=A0 H=C2=A0=C2=A0 any=C2=A0=C2=A0 H ----------------------------------=
+--------------+
+> =C2=A0 H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |
+> =C2=A0 H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H <-------------=
+----------------------------------+
+> diff --git a/tools/verification/models/sched/opid.dot
+> b/tools/verification/models/sched/opid.dot
+> index 511051fce430..04192f709403 100644
+> --- a/tools/verification/models/sched/opid.dot
+> +++ b/tools/verification/models/sched/opid.dot
+> @@ -5,7 +5,7 @@ digraph state_automaton {
+> =C2=A0=09{node [shape =3D doublecircle] "any"};
+> =C2=A0=09"__init_any" -> "any";
+> =C2=A0=09"any" [label =3D "any", color =3D green3];
+> -=09"any" -> "any" [ label =3D "sched_need_resched;irq_off =3D=3D
+> 1\nsched_waking;irq_off =3D=3D 1 && preempt_off =3D=3D 1" ];
+> +=09"any" -> "any" [ label =3D
+> "sched_need_resched;irq_off\nsched_waking;irq_off && preempt_off" ];
+> =C2=A0=09{ rank =3D min ;
+> =C2=A0=09=09"__init_any";
+> =C2=A0=09=09"any";
+> diff --git a/tools/verification/rvgen/rvgen/automata.py
+> b/tools/verification/rvgen/rvgen/automata.py
+> index fd37ce304276..7d7a42329ba4 100644
+> --- a/tools/verification/rvgen/rvgen/automata.py
+> +++ b/tools/verification/rvgen/rvgen/automata.py
+> @@ -215,7 +215,7 @@ class ConstraintRule:
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 OP: "&&" | "||"
+> =C2=A0
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 condition: ENV CMP_OP VAL UNI=
+T?
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 condition: ENV (CMP_OP VAL UN=
+IT?)?
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ENV: CNAME
+> =C2=A0
