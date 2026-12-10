@@ -1,118 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925736;
-	b=kBENCxkTT1r5FUxhSzMLYCtE8rNlgyml5LCe7FTU08kYNpZ7iY2hXfH8l9H4PRVAJQVb
-	 vlVD7Jm5lkTQ27fF9VEfM3K3lLGSkG3aKFwVsvJJkyw95z8kUqB79y7nqoLqaiGenIiza
-	 uAJy8ODCybRMhaO0OIbjAscDXTKx13cP12vvf7XG10p19dbxlz9YFG1gwKzLDrDjGpMpm
-	 GY6GgwS/LQ8vWb3jlXbbNz9Q7mSxoP3d+Eu6uoH/S3JIcLHcE2nL/GrKO9hBU7EcNSFa/
-	 tjuNSHHxi0S6Zci7lLRyWmmjMgBvErMcLV7IDnuwq8xAlUuvHRC0mUbLp7/0N7Yhjqw==
+	t=1796925911;
+	b=ZzuWZnXW/1pfj0PLaZL/oXsL2BA/yJ355EDS/Q2idDbsF/TgDhllW9r7xbpeFtELTzPM
+	 2+h6W7k0BS17Y/orErG6cW1m/IsaA0jTaG/R84cbiQAghz+fWVHB/DuYurEFtYPpv94r/
+	 2FXXiZ9EEnAjlBLziN2TF8uKs6xcwpLVJ7Q2K43SPwFlRfUAaXq3WBknGSEY8vb/eVXdz
+	 2m0RPpmBcBMzWpy9TYyY8uguLfbFIsbB42MqUlSDOXLGD+QV7jhsZ0dACnQWhFVR/IqyT
+	 gbjDQkVyDNjXB23LVrJRHdqz4zNDNSVU7jdQMtXzbwKgDerMM5CiPn+qpBk91VZLdOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925736;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=oMbPH+P3VOt7jx9b3bv2Gfy5MgNMbG5zGzTDsQ76I4Y=;
-	b=uPYOIplxZicvj5VADtvJ51OxnToe4ZyZq0ucjTFBNPivLylQ+Lu+Fep27mR9qFTm/+7Y
-	 wewALKfPyBuO2Fn3vcRIDmHaADD4a/sx0CMJTWpJAMc3NGLiQYR7oAnyFZU4/aS4RMupo
-	 lwG4FsVnSX3gAIHzxrtgQIAr4G0zOa9DAE+46bRgm3/ZG4ZsC29huOggVBn3ty3a0pw5J
-	 UL0UMN9bGSuqEqlkad0UP+Sg4Tgs9XRLVjLJwDy0w+QsCzhJzHwefz43Hbhrr53I6YMHO
-	 4BOlfUkgmUbSmutn6pfZ4u1reG/QMOXGpVsQ/i5qhANBYoMza11L9syL/Nr1zuRvYbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925911;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/tqbciSAKHmNpoMNNiQYwDB1q+7P5X6D+36gyibssZM=;
+	b=5dmsh1LiR5dEqHqeDnU2x2rtUz1RqSFlkDrE0I8OhnTShnLHS3tFxHLPXVL8nS1LAKGf
+	 QaR1Ey4IK80ZUIzq8Syvg7t7xRcHCgltFzKEmzzXVmOWh8/jUGiPeUS3U3hpGN8gazXiF
+	 xWTUYwe7eQISkA/V8Jq+cXkZqFDaus7mNa6BbdiYvK3bDy25sH26vCog8PO3MEvhjp5rW
+	 xmsL6zxRc5gkzw5Wecn6FMpXHxvyDeVydWJtXLHBJrJe6pHuKhUEkgDH1qFck/uZUDRS7
+	 F28WkzTQ73evsLx/rw3yluldTZgAS6KAbZP+oMhpt9EgqNal/NuOxUpRFldF44deNnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ZtN2nbX+;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkrpTjP0;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878DB606A31A;
-	Thu, 10 Dec 2026 18:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573B3606A68B;
+	Thu, 10 Dec 2026 18:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 573B3606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ZtN2nbX+
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id DE10D40E0277;
-	Thu, 10 Dec 2026 18:02:12 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id eNwFUhqA_iL7; Thu, 10 Dec 2026 18:02:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796925731; bh=oMbPH+P3VOt7jx9b3bv2Gfy5MgNMbG5zGzTDsQ76I4Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ZtN2nbX+qj6juXMnrKpK6qdVN/IR9AaOXHJHbIoWgUEJazRUIStEqFkle3mCOk5Eh
-	 cM5SSL2D74PcVp8FkmC54wuH4cdfkx789a4GdOkZ0YM3HqJ1B93VBuKJCpd7f6KC5D
-	 eGk8o+Il9t0rk3+z4uZw+YjeSFcVXdsvLmN7STzN83+EXIdn88Dpe4geZYGAGnhkF5
-	 RLtKgLjhx5LcdWromBNCKDWfQY778P0T+E4fH8TOqu+rYLCEsqYpAZncinY2SSeksL
-	 NeDB1NcsczgLDRri5SQqGFpCBaZAhXZQzYeN6jPdF9UfM7cYFJ6zPuEBtQTMKAMvU8
-	 8kA/u76EeqHM42xmbtwVEM03VSYvLcMvQ2HMrnUnzjBqiNrKXjDhTbHErVwUPvZvK0
-	 K/UrxauWKs4x/FMA8extoxrrP1tKZlD6Gn2MzKC7+idMd9FzKQA4v4RJBCC+s7Ihce
-	 97QP5RjgdI6NoVHCgqMO8Rg7nSyIdc+mej63Pln3lR5fiypfYCS5rc+uv/9SOzEp5E
-	 BlL/+vIBihg9plzglUV1aV3uFWtXcxtVw4bUa46FpBfkFO6gy10wGTDqjez1wPbE3H
-	 R1G6GfVkMC+tiHyhH9SrFel+O3IQqzTktr55GieJRUCEX4iNB/OMcI5xtS7AQshRkj
-	 HXrWiF6aC8jpEhrVMh1WKod0=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DC0CD40E01D2;
-	Thu, 10 Dec 2026 18:01:08 +0000 (UTC)
-Date: Thu, 10 Dec 2026 10:01:05 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkrpTjP0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796925911; x=1828461911;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=/tqbciSAKHmNpoMNNiQYwDB1q+7P5X6D+36gyibssZM=;
+  b=JkrpTjP0tjQ/jfTsWRbnDZXFyDnbm/YlcmuhvsQJphzd4rm6RaXRyMC8
+   KHikbwxALgu3nZ99/a/wZdDqAya2v9lsu2m/RXxtFaB4LtkulLiTFfDeH
+   88Jg9Eu0aQdXdMZUec0uJLXNs+hTRdTNqjYQm/Jznb9sx8eBMr7JSoDAn
+   Ag70CQlUekr5GGA0f6Mum3sehc278A2UNYP1VyeTVu/sCA1zuzhDhihPj
+   k0l5Vv7UZtvK4R3fU8PzvP7gTEZ6XgBd5tk1kqIHSFA+8MuDB4aYe+tTa
+   ZMapLB5tyWDlG8NMqkDSuYAcqh6d799GvdiFKx6vtk/ZieZE2NqJfqnXe
+   w==;
+X-CSE-ConnectionGUID: NvalLvwZTPSgV45x37ZllQ==
+X-CSE-MsgGUID: tV+ZZE6CRVqBCvh50pz/Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5835521"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5835521"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:04:39 -0800
+X-CSE-ConnectionGUID: 9yuc4KrZQxmc21dO3lGMRg==
+X-CSE-MsgGUID: SUIDbX1VREKfvjoxaLxc/Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15524272"
+Received: from dwoodwor-mobl2.amr.corp.intel.com (HELO [10.125.109.43]) ([10.125.109.43])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:04:37 -0800
+Message-ID: <3fd65f55-2656-4c9e-83bd-d0036ab57e13@intel.com>
+Date: Thu, 10 Dec 2026 10:04:35 -0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -122,18 +73,77 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axqUSAgGO8BFUKu3@gremlin>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
+ access
+To: Derek Parker <deparker@redhat.com>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ mhiramat@kernel.org, oleg@redhat.com, peterz@infradead.org,
+ rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261208213000.2441599-1-deparker@redhat.com>
+ <20261208213000.2441599-3-deparker@redhat.com>
+ <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
+ <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 12:01:59PM +0000, Lorenzo Stoakes (ARM) wrote:
-> But to be fair, Chris has been doing review :)
+On 12/8/26 17:59, Derek Parker wrote:
+> Sorry for the mistake, and huge thanks for the quick review, which let
+> me catch and correct this.
 
-I don't mean Chris only - I'm hoping others will read it too and realize that
-the current situation is simply impossible to keep long-term.
+I'm curious, though. How did this mistake happen?
 
--- 
-Regards/Gruss,
-    Boris.
+For you, this might have been a one-off. But maintainers right now are
+seeing a collectively large number of these kinds of "mistakes".
 
-https://people.kernel.org/tglx/notes-about-netiquette
+I'm wondering how we might help contributors so fewer of these occur
+since each of them takes valuable maintainer and reviewer time.
