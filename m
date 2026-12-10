@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926278;
-	b=o5RIx8CH69Q5+ID6UNxp8tAs9xc0I7k2/eoVAX4ilHWoQ4zV+XzWBcd8mm+Yi0snaSVL
-	 8SO8ws9AwUGggCHOw2kGEXytg40byZIciuVtIqHH3lGIqBERfzc9WDKEnljQFquaaAaZw
-	 g0x7xKELNTQlVmCrsS1PwVUKQiuldM3hFBiO1iCwswM/7hG7CtdFffFlFy0wItYKuV5WA
-	 97HAWbcN4lA7L3Z5c2IsQYJppVAbCel4/e5uPp5b3qXvQvaQ8+4y+M/DPgQuwyoPaM+xy
-	 AjQoquGzH3LmAxDE9dfP7ggSWOqw42o+5RPW3nSpjdUAkXWTb6o34Jn5WcIfQVMzuMA==
+	t=1796926280;
+	b=zpcXcJvDCVhAYv6OEOD8zreOxziNhFooMzZ9GuwRLr0JUv2pILOfS9qHyCtABP4h7Me2
+	 cel4Rynu4sApZZ+sSGLbvkwEZQN4O56Z8UJz4MSWjn5rthEDcHurYc7+plhzjNLaSVcDb
+	 wgD9gm0csN+6mQBjNhRaYkmxr3bAdxCH5BsiaWxMqFqlTiu+3/w7Kb7NLiJvdOceqd+bH
+	 /O5iaC0XGJRcqbeb314XwSwjK1/YsAyq8K0/sWMQnF92WbbR+eXWagX+GqUDjC+GepJd0
+	 CfhXSQvDy0fuaOA3x/0ywYSnc1oZib/PpRVqvV2aF5o9gcKc0U6BS6xjHTaQP5yeWlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
-	b=OjYA1nIOiYKehKoHOjsEs6HVvr87xJ1lr0K2nfHyJNGSZs8y5vmbMFLaa4uzbYzTuN4r
-	 zRv+hDF1rfBDjfXMqxDEw3m4dd9JgRcL85W9znx5o5GCCZiiFEj7RaEl8UnrcSpCuPw8Y
-	 oe03nLLmQN4+dn2GaoIHGtNofTG9yV61hT/G8Iwd+88p2Qa6mQAzlLwCTNubizkissQIx
-	 nWNpBiPbfCLqvNGYTS6yP9ZHqsgdKhis5cxC4tscsVF+Q1LRTPTOSLznYWeXU42UOsk7P
-	 7VVx6pKtVPc3Fvj5Axb4iQUyOJFGHx7Y2h+wpuvaON8TwRDO7D9BxQ7GDUB8EDM3irQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=go9IGQaVn2iM4xtQhSnkf265RMiB2hV5VeiEiey9pfs=;
+	b=gQbV7bOHraYScx2DcJG6MXDicfKyMOjnEUO1md2Mozomgv5TMLdupZorGPd4YpjXXIqv
+	 Jefjs85MrcMNE8hBPzbcgPUcxM+O6jrAUVtqG6PK/i7uo01nihYJocLtAP6ywQQR80maw
+	 wU6CavA/o94pU6zb+TZqt3GrV88I/OGN3TJUapfVd2N0u0ia8GAuy8c7LmE55/x+jS4HI
+	 Kwktcdts3z8CeKAwwrpE0UrOUITXvW6k0GB1TVQ8TKez012Qr+1RH1SfRQrOpvW22YPh7
+	 shQcaju8DZomu4hv/wl5pARzdXWkOwyWxqQUhbOzsPIwk8kAisKTXJiyNf4ANi7AEVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V4K0PfJI;
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gx83LPuD;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD086606A68E
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD086606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1CD606A6A5
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1CD606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V4K0PfJI
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so40014f8f.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:11:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gx83LPuD
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb818d8dcfso503125e9.3
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:11:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796926276; x=1797531076; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
-        b=V4K0PfJIKi0iCThmTHMQSUQCAu8oXiA3rYPL4lZGX0UVG01JatF8nyXt2BO1DG27mI
-         G3UhCl2PS/d56SC6Ji/PAdtEJMZnLT5Bj+rcbgs1qM/bMWanMDuBpwzs7sooVz4Syc8v
-         K1F062LbhC/UEJGE/Frzl58SVRB5jgMcoPyK6+cVDiaHEFjmYir9xwBFpQqBmCjebDlB
-         KiaHzg+jfu87Kd62xEPcgF+FIOBaF3P8FNpMPrTPuYu+z2UTAUvTL2LUcl0uVkWlZTLr
-         JvydmWj2PacOORXD0ZVnEylOiGZGFlkidvl3WF2IKYy5rVSeyJZISd6Unh/R8XVk7eV4
-         aeew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926276; x=1797531076;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796926278; x=1797531078; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
-        b=jMSVj+Yp+R6XT60E2WLuU2OXqUZ3sZ+ObBurL7i8RkEGsSPCKBmcAPbgwyE/n6jD7c
-         xo4qSDXy5JHmXRED9aVD2Z/voyeoEHoJzjihkYMUfF9rRZSUHe0ZaJu008HnAiDiLT7J
-         mbeFYwT4jiehadRU/rSDJGc7gSi0t1Oy4HdorGfhi1Ndgl1UsKm3i8qw+7trkehWJXsx
-         vccF8xv7CzK1luHHm7Z2DVddRqQhQMX/PYxyEAl686wTN/QAQKBWf2omO71Wnv/zE3Oc
-         Ceu79CwMPEEsyDRA1jknbHedRbkh8bhQ6Qwx3QeeailIEvC/eFua8TLQilMt9VFRkgdh
-         W/bA==
-X-Forwarded-Encrypted: i=1; AL+hErGoPvt5hBT87BJPi/HjjQlt6BKURABr27ThXoKe4d4ZqzwQU+yKDQ9rNab3oF9Gz76rbVyL1mT+JxxyAR97IqxIwRw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFph7gtEIgugi8i35A5GD2sDPih4xQPMP0V5KrTm9RRF4MWiRMT
-	yRBHtIwtkPLJ0VcjdoBvyi/mf/Eb8eLJgxxGp+ga4dVub2Kt9AIxlfGg8Wfl8UDMSPnBIHUB5xE
-	JKKNCVtS1QstGDaG7cmlNAw==
-X-Received: from wror2.prod.google.com ([2002:adf:f102:0:b0:49d:572:f312])
+        bh=go9IGQaVn2iM4xtQhSnkf265RMiB2hV5VeiEiey9pfs=;
+        b=Gx83LPuDuiqhXac2dLM/F+cI3yIBe6MSbJo6lzk0uGBmvTAYFT/xL7wwXn0JFrQwRH
+         wrmojSY1Ryeae8tSukqoR8daPag0dZLo9UfB6Cek0UUoZKSStS6ZmKXpeYvLl6w3n1tr
+         Qn6znNjSnErK58Uljv8cAvdcB+E1y5lZMiTteIeQ2a3fSBFBLDGV97QbmgknTLUs9/sJ
+         xGrRXd23LkjlE3dAvnnoVSOQm4ikJfX9OBjURHM2qJyum/iAHt8VSwk8umhz+bKOHt4b
+         B7L9JhO8GK5Yscom9wU0pKBtNkk7N+K290fiT3YVfPYCH4dlqLK+I17MlLelVq4GC3KO
+         24Tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796926278; x=1797531078;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=go9IGQaVn2iM4xtQhSnkf265RMiB2hV5VeiEiey9pfs=;
+        b=NCC5EF+Dhv5ffXVrYqC43+abBZDoFpPMU53NXTiA4sh7GJELoLRL1ow82LPZMsXIT+
+         9E2oGO0ffdFee7cS8R5feUi/hZQYwMS+erXWoWGq6UxgzvQWFEzTu+h1XyZN+2YZTvoI
+         ikHNOv0j+ieEFOeZbPzXaYRa4KtK2zHUv4cdNJCif1qv87qXk8c44tpUPw+rEG9mC0JX
+         tpLtWFFOjHe4a+Y71Nq2AdJu8L/gtP0ZCxI6E3lXZBc3yYxpzcofwJqGTwqSCpQSir8h
+         hN5qGJbjUxQ8RVNsVT69Nf5kaeqAg7JEvvmKmd1UKOlsWFl2e46CCamT4VH0uBNX+WU1
+         aZCQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDybiw6pZL4KnBSQA7/LIOJa9+BKCGj1R1Sl3U5rhFGuDAa4oE2XkzJSG10UlSb/xJ9TYLaI5XRe1gSZS/wOsei20=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CesNW806JlwQSoifWqCVxtA2vq1RBZ8vY00OQYc89s8LCcJV1
+	IAhCXWVX4ll1tvTOuBbCact1XarAPhR9BsKpZUDX/R/qrFaz60+5xEU66b6b7wJUJa1ppklRR5S
+	2IO7RqwnBk6lajiIVwZ8CUA==
+X-Received: from wmsm10.prod.google.com ([2002:a05:600c:3b0a:b0:4a1:fd11:6e58])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a5d:5885:0:b0:49f:800e:aefc with SMTP id ffacd0b85a97d-4e33cba825dmr85335f8f.14.1796926275950;
- Thu, 10 Dec 2026 10:11:15 -0800 (PST)
-Date: Thu, 10 Dec 2026 18:05:38 +0000
+ 2002:a05:600c:350c:b0:4bc:2534:2e09 with SMTP id 5b1f17b1804b1-4bc27a2e38bmr2359385e9.19.1796926278156;
+ Thu, 10 Dec 2026 10:11:18 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:05:40 +0000
+In-Reply-To: <20261210180542.276431-1-vdonnefort@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -76,140 +79,48 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261210180542.276431-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210180542.276431-1-vdonnefort@google.com>
-Subject: [PATCH v3 0/4] ring-buffer: Fix reader swap race on head page update
+Message-ID: <20261210180542.276431-3-vdonnefort@google.com>
+Subject: [PATCH v3 2/4] tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
 Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
+	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>, 
+	kernel test robot <lkp@intel.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Here's my take on the race reported by Breno [1]. It introduces a new
-HEAD_UPDATE link which will let the reader spin until the outer writer
-switches it back to HEAD.
+TRACE_MAKE_SYSTEM_STR() defines TRACE_SYSTEM_STRING[] whenever
+<trace/define_trace.h> includes <trace/trace_events.h>, but only
+DECLARE_EVENT_CLASS(), TRACE_DEFINE_ENUM(), and TRACE_DEFINE_SIZEOF()
+reference it. Headers with only DECLARE_TRACE() leave it unreferenced
+and trigger "defined but not used". Mark TRACE_SYSTEM_STRING[]
+__maybe_unused.
 
-As suggested by Steven, the third patch adds a runtime verification
-(RV) automaton (tracing:rb_head) to verify the head-page flag
-transitions, link counts, and nesting.
+Fixes: acd388fd3af3 ("tracing: Give system name a pointer")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261209140231.8CZpEHiw-lkp@intel.com/
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+---
+ include/trace/stages/init.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-In this model, each state transition corresponds to modifying a single
-link in the ring buffer. The update_head_update state represents the
-intermediate phase where the ring buffer contains at least one
-RB_PAGE_UPDATE link and at least one RB_PAGE_HEAD_UPDATE link. Only the
-outer writer can reset the state back to "head".
-
-                                            |
-                                            v
-                                 #======================#
- +------------------------------>H         head         H
- |                               #======================#
- |                                          | set_update
- |                                          | (base=c; u=1, h=0)
- |                                          v
- |                               +----------------------+
- |            +----------------->|        update        |
- |            |                  +----------------------+
- |            ^                             | set_head_update
- |            | set_update_nested           | (c >= base; h++)
- |            | (c > base && h >= 1;        v
- |            |  u++, h--)       +----------------------+
- |            +------------------|  update_head_update  |---+
- |            |                  +----------------------+   |
- |            |                             |     ^         | *
- |            |                             |     +---------+
- | set_head   |                             |
- | (c == base,|                             | clear_last_update
- |  u == 0,   |                             | (c >= base, u == 1,
- |  h == 1;   ^                             |  h == 1; u--)
- |  h--)      |                             v
- |            |                  +----------------------+
- |            +------------------|     head_update      |
- |                               +----------------------+
- |                                          |
- +------------------------------------------+
-
-* update_head_update self-loop (all require c >= base):
-  - set_head_update   (h++)
-  - clear_head_update (h > 1; h--)
-  - clear_update      (u > 0; u--)
-
-  c    = current cpu_buffer->committing depth
-  base = outer writer's committing depth (latched on head -> update)
-  u    = live RB_PAGE_UPDATE links (nr_update)
-  h    = live RB_PAGE_HEAD_UPDATE links (nr_head_update)
-
-For testing, I used a small buffer to maximize the number of times the
-head page wraps and traced irq to nest as much as possible.
-
-  $ echo printk > /sys/kernel/tracing/rv/monitors/tracing/rb_head/reactors
-  $ echo tracing:rb_head > /sys/kernel/tracing/rv/enabled_monitors
-  $ trace-cmd record -b 8 -e sched -e irq -e timer -e kmem \
-      -- hackbench -l 2000
-
-[1] https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org
-
-Changelog:
-
-v3:
-  * Guard the head-release loop in rb_handle_head_page() with RB_WARN_ON()
-    checks (Steven).
-  * Mark TRACE_SYSTEM_STRING[] __maybe_unused in <trace/stages/init.h> to
-    fix GCC W=1 builds on DECLARE_TRACE()-only headers (lkp).
-  * Gate rb_head_page_set_tp on CONFIG_RV_MON_RB_HEAD, drop redundant
-    unlikely(), and use trace_call__rb_head_page_set_tp() (Steven).
-  * Use raw_local_irq_save()/raw_local_irq_restore() with
-    lockdep_off()/lockdep_on() in rb_head_page_set() (Sashiko).
-  * Skip tracepoint when !rcu_is_watching() and defer monitor reset
-    (Sashiko).
-  * Strip $(CC_FLAGS_FTRACE) and set KCSAN_SANITIZE := n in
-    kernel/trace/rv/Makefile to avoid recursive tracing and KCSAN NMI
-    deadlocks (Sashiko).
-  * Add comments in handle_rb_head_page_set() for RB_PAGE_NORMAL
-    transitions (Steven).
-  * Add Documentation/trace/rv/monitor_tracing.rst (Steven).
-
-v2 (https://lore.kernel.org/all/20261208154602.828769-1-vdonnefort@google.com/):
-  * Avoid using ->list.prev in rb_handle_head_page() (Sashiko).
-  * Add the tracing:rb_head RV monitor (Steven).
-
-Vincent Donnefort (4):
-  ring-buffer: Let the reader spin on head page update
-  tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
-  rv: Add rb_head tracing monitor
-  Documentation/rv: Add tracing:rb_head monitor documentation
-
- Documentation/trace/rv/index.rst              |   1 +
- Documentation/trace/rv/monitor_tracing.rst    | 108 +++++++++
- include/trace/events/ring_buffer.h            |  21 ++
- include/trace/stages/init.h                   |   4 +-
- kernel/trace/ring_buffer.c                    | 133 +++++++++--
- kernel/trace/rv/Kconfig                       |   4 +
- kernel/trace/rv/Makefile                      |   4 +
- kernel/trace/rv/monitors/rb_head/Kconfig      |  16 ++
- kernel/trace/rv/monitors/rb_head/rb_head.c    | 226 ++++++++++++++++++
- kernel/trace/rv/monitors/rb_head/rb_head.h    | 111 +++++++++
- .../trace/rv/monitors/rb_head/rb_head_trace.h |  19 ++
- kernel/trace/rv/monitors/tracing/Kconfig      |  10 +
- kernel/trace/rv/monitors/tracing/tracing.c    |  34 +++
- kernel/trace/rv/monitors/tracing/tracing.h    |   3 +
- kernel/trace/rv/rv_trace.h                    |   1 +
- tools/verification/models/tracing/rb_head.dot |  15 ++
- 16 files changed, 688 insertions(+), 22 deletions(-)
- create mode 100644 Documentation/trace/rv/monitor_tracing.rst
- create mode 100644 include/trace/events/ring_buffer.h
- create mode 100644 kernel/trace/rv/monitors/rb_head/Kconfig
- create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head.c
- create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head.h
- create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head_trace.h
- create mode 100644 kernel/trace/rv/monitors/tracing/Kconfig
- create mode 100644 kernel/trace/rv/monitors/tracing/tracing.c
- create mode 100644 kernel/trace/rv/monitors/tracing/tracing.h
- create mode 100644 tools/verification/models/tracing/rb_head.dot
-
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/include/trace/stages/init.h b/include/trace/stages/init.h
+index 000bcfc8dd2e..13176d7c1954 100644
+--- a/include/trace/stages/init.h
++++ b/include/trace/stages/init.h
+@@ -4,8 +4,8 @@
+ 
+ #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+ 
+-#define TRACE_MAKE_SYSTEM_STR()				\
+-	static const char TRACE_SYSTEM_STRING[] =	\
++#define TRACE_MAKE_SYSTEM_STR()					\
++	static const char __maybe_unused TRACE_SYSTEM_STRING[] = \
+ 		__stringify(TRACE_SYSTEM)
+ 
+ TRACE_MAKE_SYSTEM_STR();
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
