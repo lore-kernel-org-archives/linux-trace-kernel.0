@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921938;
-	b=bcf/xshfQzZSjL3ffzgf90lLJtrf2D18C6x1SGgcIZ8Y2zNvdyGJMfCO/LDFVLVtOGzi
-	 ixVr5dbdxciJTngtVN4TcJJgtb05ENHe8KySlphL5OFggogMzpf6FoRsk7RYYgjU5Rf1O
-	 8fvj77g3Xfypzx7a/OKqoE9KDAEP8beG0c79bJNmqMGY9v0OQT2sef7bI/9MusmKTlXNH
-	 nRmZ85/NLFAX/Bh+aPwIUB+1EQ3L9D2/iHOHrjUhHFlkAA3xeijPE2D98tfjNeMiYd6kM
-	 o6782Qc5XaY0dLA9BdCN7ZpbBXIXhNUk/1sGAhEGc0yOV7jWJGXmcgfmnyoHX6jbNHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921938;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=w1x2TxT4zrOLvQLYxx/5PPj264fy8JAgKUPnXlfI/lo=;
-	b=jCm2Ki5c/E1On4PRHUC70+LmRQQGgCrj8ZVIVJDt+LVST8wRoAImzg6WwaF8agsJRI4J
-	 IsmOpGZ8iEs4Lw61PwTzwIMZbhtnXaGjpWOsr3WB3bNDP5dV4SWPGo1nDGpAU1ZZrruAl
-	 eW03CA3yiUOmgAR/ciSz7ar1XnhM3ELpZYVLS373Seh2RXqFBijZy+0xlLajbflQ6Ezwr
-	 FSoGLUfnF8Cu31wRlWFzTv7GQbHoKH9rItvA+glM2AatEo1BTts8Kz5Ngb48IQjEQsH03
-	 wEuvs6X3D6+L26hlVQ750KTRTPF3WNFLn2NMN5cyOacOPIygbuhnqeXSyw+l0urkUQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l2dj9Xc5;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796922046;
+	b=mxMcjzvsTtZBeYnMZwYHsnzuhBFlcSJ1lHuUsI8+L7EReQHpEQnjKxP2v1wRSzq7WmrI
+	 BcSQ0+4NUZRf+rX6lSHaSDE5pTvvziikIcjhS4AKkDj5zOdgOxuQ5dwEygM7cXSX/+zSc
+	 UXyJCCxeGz5eG2EgPMoMPRU480GXfl12H99WHbdHW9wNFcXd3HvPxgApyYLFE9mLaGLUD
+	 SqRTgthcyfY2e6gqBHSn02O4G11MluTcKeSyJisoBtwPztHLDdazvwIm6BCjX12cbnh0j
+	 FgzEnjVjZuvWc1B6w1ekrCCdFqfXldQX9lY50Tr2hNepgar3WMEeSRyuFwGmUnH187g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+	b=LuR3fJqJrlo97XwYQKVdkBbbSzZOXvFOGZgIH/IWUJE018CPRwnPoFrryK5QVC/hvun1
+	 aiOkc9MSfqjFwE0MMmAwD7U1oyg6h8HGE2zbaHGoNW10RcjLy7qbNFLb1k4i3WVqMd4X+
+	 qmaHiaLBgzN2FofY+GtdHV06abhby8/rEDx6vYeQNGeUkmlieaIfpyujAmu7oS7uC95Rv
+	 WHZOt4YzuaQsfrwNKpNnlYxCCPWzPZs/1R4Sd2binXg+LT03+d9XFtRcAcVn3d8tj89vK
+	 8bh9p/EV9qOYh1gF+2vlButr4MCxBOR/Nixx3Ddc5oTMH+JXYPQeJ4sdZCdRra4VAgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCADE606A32F;
-	Thu, 10 Dec 2026 16:58:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCADE606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13816606A684
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13816606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l2dj9Xc5
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEBCpO2219609;
-	Thu, 10 Dec 2026 16:57:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=w1x2Tx
-	T4zrOLvQLYxx/5PPj264fy8JAgKUPnXlfI/lo=; b=l2dj9Xc5Ecdv/p3jN56Cfa
-	rCnWaT5b8E7P6vEZOec9T9FTLsJYwDNag/W5bTFFM0l4UbJ+xiTe3JW1NfvcFpsQ
-	fTh7gzhGn6bgJiB1HU3Y/kHKqIwmqT3d9nJqGrYZ1ebuz872TmprJhQb86+MfRd2
-	zOXOMhIzCuyZg3wZoFSWpXpKB7kGW2JI+1Rbok4ulpM36AO391mxXzmtB4akGMyn
-	yujNDSF1QEuflAwLFoMHm8ZePweGNxlwxI3K0Gk1vGSy70amdTTDseWVi66Tkb3U
-	N/6aTjZ4ukoxDeR8vd3zF11TyY5FVCyg65s558AdCsBo4iCZYtN0o/IFI62C/gJQ
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7y7dq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:57:44 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAG496p656065;
-	Thu, 10 Dec 2026 16:57:43 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84r2sq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:57:43 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGvgg431064336
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 16:57:42 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CA5F55805E;
-	Thu, 10 Dec 2026 16:57:42 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1010F58063;
-	Thu, 10 Dec 2026 16:57:38 +0000 (GMT)
-Received: from [9.68.10.25] (unknown [9.68.10.25])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 16:57:37 +0000 (GMT)
-Message-ID: <14d18694-26ff-459b-b30d-e74d9e0de423@linux.ibm.com>
-Date: Thu, 10 Dec 2026 17:57:37 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c526cd606f0so3338366b.3
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:00:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796922044; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RSBBZIEbSDqcR3NsSy4Lq+cnyl4yG8CzWTeGLu/K20gA7q6O3FzriC923XF7koPZFp
+         h5jcskLyCEzaoG5zsxoRnkThOiEg4ngxUUJT9WotaKh8zlXS8msLp/F01yrMg1aws9Wn
+         shqsW+vVpYRAqsC/tU8jUrXpyMgq3VIP76E9k8a1BGUPpI9RcVrMKilN5hG6VMhWjQOd
+         rYtOzj9dQLsj7cXuW3Ky2s49S6ICADWeXSLO9MQlnHwJ6dPwn9MbC4LGMPo7gXy7aObX
+         Al1xwYmztQ0lAxNvnY6TS+UmRZZyHsyjkAhzKWOXYzyoH+mCVUMdAcv07offTu0QXeCm
+         2tGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+        fh=ZvQxRW7SL4QsFVF4foFZURSQZFIsaX6yEtA2NOxHMV8=;
+        b=SfpPjbcj8fK8t448qQfcRYFYZwF7l8VqJokpBa7fzzTuLIxJpY5svSapcbTsRctyWf
+         Y1eHvw4tvZeRCEkV+l09q0jf4oJ3daZIrdp1N9YyrCh78oghA6e05kB8geLpQPTN2CzY
+         oo7I81uJwLSx6P4k6Navg18KaH+LRlACvqlUQHDD1wDM2uqPMFhoSxc7Mqhe85NwyKUA
+         NBsewDikEHO8n278lqa4/bx01kBvlntZPEnCC7NdlyxahupyAC2NFhZT+6RdMo3vsxWz
+         lIHN6DLSCQifqR9JJoWYL0pvgSdMoh3oofi/jHbOsz6MZU+IOrmFAu8j0RK1R28nkZkO
+         jDQg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796922044; x=1797526844; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+        b=mohEFPpa6lTQ+c+IIU+uP3gHkeV4VlmkyLh6SbX8NWvN9IXLxHfxGdDWLxWahzHspQ
+         1O/j4MVPxLd3TK0V+xLTptsB4QlTgP9sUDFkzjkx7EkzGZI4CCR2ENNeUpfH+mQxPjn7
+         kIu/Oi7H68CIE1w6CB6z8ZfBxnxeKYeaKodqBuPcBBiz4wcXA6bugBNPwJZDAuILpNp9
+         fuLhCcxyS/NyK+TwFg0l7IqsRdah+g8b/Nv8ylmxwdXd0/YPFk75O2u/StyyYZDPFezo
+         uvGdDCX5h+OQk6pEUAWvDGQN+9d9z7TCfB8A46AJD00qonTHXqKGWeMBB41nYVm1dxbE
+         VERA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922044; x=1797526844;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+        b=1NC7DSA69ObXZomoMqP5nrJJk9OTiUvNYsHceZhIhnUXwEIuD/ui7MLoK/EtfY2y6K
+         gc/6WihGKKDo7pdIGqlchRYJpb/+c+RPniLbVPAeYV0FU27gFeb6blq0lfmSPhbMvNgH
+         h/zBVEA47vW940IX36lLCsTX0mAeG6XLKao/H07GTZw64doxqjGdpPg6oLmFDMaJ4R+u
+         pcqVwKzPS3CYNEDnClddvtTv0Dpq1Iizo1P5Zxjh8f1Jn2/RdCPQFM99msrVbTaFruZ8
+         XVRSrlKoNnrMi45fLKJ5XDb3fT36kI9OJUcqC7eEebyOUtUGsl6H59VFMsuxHieVMKgz
+         E3SQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQr/a2CZTcdTjnyuOWGJX9cXCijWVCWGy++87Tioa7kV1a0aveR7hT0P/szeFQSroAnCgPiFO8EhfJAf9GWsCXJCQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4D7ZbEI/BXR+Nx7gzxK++9VMOM+Qudyc+u9OkZ5gshsay8PJL
+	Nba5T60RUZkxc4L8WqR6r0TUgh4Cdh0e4IqT97gBhAap4RV1XwAskpKuJyPjRvX4RG2NreY/fnc
+	5mbB6vhIf7NoVA2HHUc9MoPXcMqUjtgXYJy8j9StI
+X-Gm-Gg: AZFdTZffzhrmAdWseP1kkcxRLRdOUCYiqcAsZufQ+aFoEkcm83ni8+Oq6+gOLq4kWrW
+	By4hChgXDM9aPWlrINXBzTmRSD3qhoGmrmzAe/j70p7ShyQKzZQERj7gsw3i6+Xc+4E8IkpVAQA
+	/0IjkYUn21DKzgobcfbEDLowu8VyZAoe1yt4gTI3ZdSE0EbwkHTSx0gU39uILdWvuf2SC+Ea386
+	8k+qHt/d4Y0g/9idYekwZPTMFFtmVEjWYgiOT8iDVf9kESKm2Qz78b/VZSPMBLv0zeiKWstWbvZ
+	l2jtiLEugR92Ae0qCusDw44rcKCs+TiCbPwfIzL8a/oGG5QS46FD12arqOONLXj3wGMPAb7ur5W
+	+H+dKgpQxHWya63j0Ymh4XBboxms4+sKL5ngoNgGk1hxFqU4ciTtbc9xUABMtLnN7URyEF1i4v9
+	s/OBD2pwNMvN4913SsmWlq7Bbab6nbBB5T8F1kyxsSZNCtjrwz9TzvnZE6cKJUex18xLFAswtpA
+	myd5fOrEVrPZ02m99h8XoVEFWYMv0mzGQ==
+X-Received: by 2002:a17:907:8511:b0:c55:71c1:4ce3 with SMTP id
+ a640c23a62f3a-c55960f3f50mr480694666b.3.1796922043580; Thu, 10 Dec 2026
+ 09:00:43 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -86,112 +106,130 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v3 0/8] unwind_user: Minimal DWARF CFI user-space
- unwinding
-From: Jens Remus <jremus@linux.ibm.com>
-To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
-        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
-        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-        linux-riscv@lists.infradead.org, shuah@kernel.org,
-        linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org,
-        linux-perf-users@vger.kernel.org, indu.bhagat@oracle.com,
-        wnliu@google.com, dylanbhatch@google.com, Fangrui Song <i@maskray.me>
-References: <20261207212625.1532012-1-irogers@google.com>
- <35aeb125-3a01-4422-b0e0-52b2d3769a05@linux.ibm.com>
-Content-Language: en-US
-Organization: IBM Deutschland Research & Development GmbH
-In-Reply-To: <35aeb125-3a01-4422-b0e0-52b2d3769a05@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX/gHyIJj/uS7P
- 4JTwwNVio+6uFb4iGyu5sgJf4e1g/0doojRd39J31RIxkGrZkX9oDD68prju6SXJyIG0jwGYBz1
- Ya45S5SEwYkymMWZngbn3wim2GzmyIKEkY+i0bLmg58yb8IprEgYDRP8mtZZQ+E6k5D1QS6sGRM
- vTf9EntiaJWhpacVbXKHW10N9qvEwfRPij4TtIU0rTUAed0VQTom6Kp+5GT+gUc+Mxo+5Sry2wI
- OaMM1nrOGa3xkISu9Acyq1b/R/XMbyjg951/74+2DS7vhUJtm55+wxIVsUJaXK243W5QWY9GlzT
- KJMJt5gVw0OrfPXyd/KgXZ0Ifd91Exwwrs3gLXM+6jINiqjuQY//OIaad7gya2/npzXHUpRw4NL
- 0v2Vk9OPZ/hq6ylE3hlA7BYtccUntlLupsnXWKxniUNqILpFWjtVVc7orf1Zp5thMIciQbZMPzu
- B3POM7dasFF+4xq30jg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX2YYwynM9+nCL
- BrIKrtJ9SysxjrIbBSXFflEFhxihEMmW6nvzqXRBIgEl+ZmiVsgOOUvTYjbjlp71eCrqSvgxtyx
- ntNB8gUljaKC2Jd49vcA9vvCuu/2Rp8=
-X-Proofpoint-GUID: ptrwmbfakX3ZAwxopFbDK4HYRtM8jpi7
-X-Proofpoint-ORIG-GUID: 85SnlqauLGafi7BD3LYo4LvRp9Zub2ks
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1ada08 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=TOY_8snQAAAA:8
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=XdEzxUddt96c9FVtuLEA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=1-V9h6BHp-r8_tbamw7_:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
+In-Reply-To: <20261210100636.08ecfdc4@pumpkin>
+From: James Houghton <jthoughton@google.com>
+Date: Thu, 10 Dec 2026 12:00:06 -0500
+X-Gm-Features: Aa3M54pRkx-UmyKZIT17Za5989crNGevXwPO9_kKesc2zfqOxd69a7ulNPWyiPk
+Message-ID: <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/8/2026 5:22 PM, Jens Remus wrote:
-> On 12/7/2026 10:26 PM, Ian Rogers wrote:
->> Overview
->> ========
->>
->> This RFC v3 series introduces Minimal DWARF Call Frame Information (CFI)
->> user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel
->> for deferred user callchains (unwind_user /
->> PERF_RECORD_CALLCHAIN_DEFERRED) across x86 (64-bit and 32-bit compat),
->> ARM64 (AArch64 and AArch32 compat), and RISC-V (RV64 and RV32 compat).
->>
->> It enables reliable user-space stack unwinding across unmodified
->> binaries and shared libraries compiled with or without frame pointers
->> (-fomit-frame-pointer), using existing PT_GNU_EH_FRAME (.eh_frame_hdr /
->> .eh_frame) tables without introducing duplicate .sframe sections or
->> requiring new compiler, assembler, or dynamic-loader support.
->>
->> Following feedback on RFC v2, this series has been narrowed strictly to
->> the core Minimal DWARF CFI interpreter, KUnit tests, user-space
->> unwind_user support, deferred perf_events kselftest, and MAINTAINERS.
->> All kernel-space unwinders, x86/arch .cfi_* assembly annotations, build
->> system changes, and build-time minification have been deferred from this
->> series. The optional standalone host verifier (renamed to verify_unwind
->> and extended with standalone x86-64 ORC verification) is split into a
->> separate companion RFC series.
->> Motivation
->> ==========
->>
->> 1. Limitations of Frame-Pointer-Only Unwinding
->> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> Many Linux distributions, language toolchains, and prebuilt shared
->> libraries compile with -fomit-frame-pointer by default, and even with
->> -fno-omit-frame-pointer, frame-pointer walks miss callers inside leaf
->> functions, prologues/epilogues, and hand-written assembly routines.
-> 
-> This would be a real benefit for s390, which does not support frame-
-> pointer-based unwinding at all and s390-back-chain-based unwinding
-> is unreliable and not available in most major distributions:
-> 
-> https://conf.gnu-tools-cauldron.org/opo25/talk/Y3CVHY/
-> 
-> I'll send my s390 support on top of your series soon.
+On Thu, Dec 10, 2026 at 5:06=E2=80=AFAM David Laight
+<david.laight.linux@gmail.com> wrote:
+>
+> On Wed,  9 Dec 2026 16:38:27 +0000
+> James Houghton <jthoughton@google.com> wrote:
+>
+> > Accessing user memory from a task that has no mm is always a bug. This
+> > can happen from a kernel thread that is not using kthread_use_mm(), or
+> > from a task that has already gone through exit_mm() (e.g. when the last
+> > reference to a file is dropped from task_work at exit). KVM has had
+> > bugs of exactly this kind, and other drivers may have them too.
+> >
+> > Such an access does not reliably fail. The user portion of the address
+> > space belongs to whatever mm happens to be lazily loaded, if any. If
+> > the access faults, the fault handler refuses to handle it and the copy
+> > fails, but if the page is already mapped, the copy silently reads or
+> > writes another task's memory.
+> >
+> > Add uaccess_without_mm(), which warns and returns true when current->mm
+> > is NULL, and uaccess_should_fail(), which combines it with the existing
+> > should_fail_usercopy() fault injection check. Use uaccess_should_fail()
+> > in place of every should_fail_usercopy() call in the user copy helpers.
+> > The copy is then refused as if it had failed, so no access to user
+> > memory takes place.
+> >
+> > This covers copy_{to,from}_user() on all architectures, including with
+> > masked user access, the user-backed iov_iter copies and
+> > strncpy_from_user(). It also covers the unchecked
+> > __copy_{to,from}_user() and __copy_to_user_inatomic(), which rely on an
+> > access_ok() done beforehand, possibly from a different context: e.g.
+> > KVM checks a guest's memory slots when they are set up, and then
+> > accesses them from whichever task happens to run the vCPU, or to tear
+> > down the VM.
+>
+> These look like hot paths that really don't want all the extra memory
+> accesses and conditionals.
+> Remember should_fail_usercopy() is almost always compiled out so
+> can be ignored.
+>
+> I'm sure you can do static analysis to locate all the places where
+> copies can be done that aren't always in the context of expected
+> user process.
 
-[RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space unwinding
-https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
+Let me respond to the static analysis point first, as that's the crux
+of this series.
 
-Regards,
-Jens
--- 
-Jens Remus
-Linux on Z Development (D3303)
-jremus@de.ibm.com / jremus@linux.ibm.com
+The KVM bug we hit in production (nested_flush_cached_shadow_vmcs12()
+-> kvm_write_guest_cached() -> __copy_to_user()) was not trivial to
+reason about *at all*. Several of us were staring directly at that
+copy knowing it had to be the culprit, yet we still couldn't see how
+it was corrupting another process's memory. It has many direct and
+indirect callers, and tracing which paths can be reached from a file
+->release() / exit_task_work() (or from io_uring cancellation,
+workqueues, BPF callbacks, etc.) is hard for both humans and static
+analyzers[1].
 
-IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
-IBM Data Privacy Statement: https://www.ibm.com/privacy/
+And new bugs can always show up later. The consequences of getting
+this wrong are severe; user memory corruption is never acceptable. So
+leaving it up to static analysis to get it right is insufficient.
 
+If we could make "runnable without an mm" compile-time enforceable,
+then I could get behind the static analysis argument. might_sleep() is
+a useful preexisting analogue. If might_sleep() could be made
+compile-time-enforceable, then we could make the current->mm check
+compile-time-enforceable too.
+
+Now to address the performance concern:
+
+`current` is really hot (and is declared so, e.g.
+DECLARE_PER_CPU_CACHE_HOT() on x86). It's pretty much guaranteed to be
+in the L1 cache (or somewhere really fast to access, like arm64's
+SP_EL0 system register) if it's not in the register file already.
+
+`current->mm` is *usually* hot, but it could be evicted from L1, like
+if we run user code for a long time without taking faults, context
+switching, or calling syscalls that do uaccess. If current->mm has
+been evicted, we're going to be pulling in lots of other cold cache
+lines anyway when running a syscall that does uaccess.
+
+And the `if (current->mm)` conditional will be predicted correctly
+essentially 100% of the time. I'm really not concerned about that
+extra conditional branch.
+
+The microbenchmark results in the cover letter show no meaningful
+performance regression, and that was with v2, where the check was in
+access_ok()! I'm happy to try more microbenchmarks, but the results I
+have in the cover letter give me confidence that this new check,
+especially where it lives now, will not meaningfully regress
+performance.
+
+Thanks for the feedback, David. I'm curious if this argument has made
+you feel more comfortable with the series.
+
+James
+
+[1] I'm not really an expert in what static analyzers can do in 2026,
+but the call graphs can get very deep. KVM is full of indirect calls
+too.
