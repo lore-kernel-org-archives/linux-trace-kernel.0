@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921907;
-	b=tZK0SSYD0sYuk20RNJsnY4vy473qkcC8svRxA27boJa3fuVuw3Nuj7NlK1DRVoneDYz3
-	 vCYIo/lgKdUF5pe8CM/nnwkh7ZYl+r6Of0NuQ4EBFIyUKCC6wLrTcQdK7Kv6ZpkRzOVQC
-	 AJcmGZmsU7clCMqGj/R1cn2bzkq2cv6Dk2eFCeR/jOMgx/L2hhZLRw/VweBnKaF9OaWYE
-	 /Lz29CO2dGSoc5RXfiQ1gsNNI73UwyknYPS3qGZ9wIPVvNSk1qvLy1guG7ami39RJSrJ9
-	 3B8mNbsYOydBm+zT7wKFJGwPlFqHZYd3OJB3d/C8odsRtftBHraPTHz7NkoTOXPL3+A==
+	t=1796921938;
+	b=bcf/xshfQzZSjL3ffzgf90lLJtrf2D18C6x1SGgcIZ8Y2zNvdyGJMfCO/LDFVLVtOGzi
+	 ixVr5dbdxciJTngtVN4TcJJgtb05ENHe8KySlphL5OFggogMzpf6FoRsk7RYYgjU5Rf1O
+	 8fvj77g3Xfypzx7a/OKqoE9KDAEP8beG0c79bJNmqMGY9v0OQT2sef7bI/9MusmKTlXNH
+	 nRmZ85/NLFAX/Bh+aPwIUB+1EQ3L9D2/iHOHrjUhHFlkAA3xeijPE2D98tfjNeMiYd6kM
+	 o6782Qc5XaY0dLA9BdCN7ZpbBXIXhNUk/1sGAhEGc0yOV7jWJGXmcgfmnyoHX6jbNHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921907;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3Yi+c+Brgjh5F0Sos9gN61k0Bh0l11a/iLTnZnr/hFA=;
-	b=t200LBzxnRP+Y/ytNdQ5mKFPkQS63ADv7OI4fI6U4hLcNl0CMKD83kXBs9Eak2PbtFVk
-	 kErw+o5UDLsfJ5bGp8kPqdEWnNJ8Dm063uE1AixtcdZ/eBMckQ7Rzabr2EgKhXHyfIRKg
-	 D3OD2ky/6gO+ff/nS+yCj8KhXWmg4OpuBpKuWLbJ2hyrw/wNseiDXcWkRHNPsT5sijtd/
-	 OD3ZqWfY8GrP9jb1VKDWNe8v/7VtTO7vDSWr2OtPZ07kZ6GwxG1nrPLs8rh761WJcFuFB
-	 YFedy9nyl7xfm0N5dS/mdWbkqLOu1Li9CHhNTIjqby6wc7WrKFPtL8ncYD3JtZt0Bxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921938;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=w1x2TxT4zrOLvQLYxx/5PPj264fy8JAgKUPnXlfI/lo=;
+	b=jCm2Ki5c/E1On4PRHUC70+LmRQQGgCrj8ZVIVJDt+LVST8wRoAImzg6WwaF8agsJRI4J
+	 IsmOpGZ8iEs4Lw61PwTzwIMZbhtnXaGjpWOsr3WB3bNDP5dV4SWPGo1nDGpAU1ZZrruAl
+	 eW03CA3yiUOmgAR/ciSz7ar1XnhM3ELpZYVLS373Seh2RXqFBijZy+0xlLajbflQ6Ezwr
+	 FSoGLUfnF8Cu31wRlWFzTv7GQbHoKH9rItvA+glM2AatEo1BTts8Kz5Ngb48IQjEQsH03
+	 wEuvs6X3D6+L26hlVQ750KTRTPF3WNFLn2NMN5cyOacOPIygbuhnqeXSyw+l0urkUQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3kcnPH2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l2dj9Xc5;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6329D606A31A;
-	Thu, 10 Dec 2026 16:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCADE606A32F;
+	Thu, 10 Dec 2026 16:58:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCADE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3kcnPH2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799501F00936;
-	Thu, 10 Dec 2026 16:58:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921907;
-	bh=3Yi+c+Brgjh5F0Sos9gN61k0Bh0l11a/iLTnZnr/hFA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=I3kcnPH2aH22RzKRrgbiqQDPxAXqXB7pVWnKFceEiktb3AI2QHOxGpmZ0jKwt83Mp
-	 EbLH27bENAWJ0OYoCDRTix6xysCqmvek3XRYZo9IMXqM7TtZl7n43+0tvNAONVEl4T
-	 evJobkcFj4cb+SSG+mUM6BCQkKkvoLB1IKxDMgIH5Df12dQp51MPHnnjlzZcuKEAtd
-	 Dwo2R6VbifUGH/IiNjD9H22/zm7bdrjZvIYUZQBZ3V+fnPLvmZmOpeNgVC4uDvqeVr
-	 9WdRjOlzHhGyqQoy7c884IF1DdBR0gYa4yQFyV9AqthZZWWTj7/5m5OsUn6p9BIHuP
-	 FLh7Q1c+eeTTA==
-Message-ID: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
-Date: Thu, 10 Dec 2026 17:58:18 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l2dj9Xc5
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEBCpO2219609;
+	Thu, 10 Dec 2026 16:57:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=w1x2Tx
+	T4zrOLvQLYxx/5PPj264fy8JAgKUPnXlfI/lo=; b=l2dj9Xc5Ecdv/p3jN56Cfa
+	rCnWaT5b8E7P6vEZOec9T9FTLsJYwDNag/W5bTFFM0l4UbJ+xiTe3JW1NfvcFpsQ
+	fTh7gzhGn6bgJiB1HU3Y/kHKqIwmqT3d9nJqGrYZ1ebuz872TmprJhQb86+MfRd2
+	zOXOMhIzCuyZg3wZoFSWpXpKB7kGW2JI+1Rbok4ulpM36AO391mxXzmtB4akGMyn
+	yujNDSF1QEuflAwLFoMHm8ZePweGNxlwxI3K0Gk1vGSy70amdTTDseWVi66Tkb3U
+	N/6aTjZ4ukoxDeR8vd3zF11TyY5FVCyg65s558AdCsBo4iCZYtN0o/IFI62C/gJQ
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7y7dq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:57:44 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAG496p656065;
+	Thu, 10 Dec 2026 16:57:43 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84r2sq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:57:43 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGvgg431064336
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 16:57:42 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CA5F55805E;
+	Thu, 10 Dec 2026 16:57:42 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1010F58063;
+	Thu, 10 Dec 2026 16:57:38 +0000 (GMT)
+Received: from [9.68.10.25] (unknown [9.68.10.25])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 16:57:37 +0000 (GMT)
+Message-ID: <14d18694-26ff-459b-b30d-e74d9e0de423@linux.ibm.com>
+Date: Thu, 10 Dec 2026 17:57:37 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -52,118 +87,111 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-To: "Liam R. Howlett (Google)" <liam@infradead.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org,
- akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org,
- kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de,
- hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev,
- shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
- minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [RFC PATCH v3 0/8] unwind_user: Minimal DWARF CFI user-space
+ unwinding
+From: Jens Remus <jremus@linux.ibm.com>
+To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
+        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
+        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+        linux-riscv@lists.infradead.org, shuah@kernel.org,
+        linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org,
+        linux-perf-users@vger.kernel.org, indu.bhagat@oracle.com,
+        wnliu@google.com, dylanbhatch@google.com, Fangrui Song <i@maskray.me>
+References: <20261207212625.1532012-1-irogers@google.com>
+ <35aeb125-3a01-4422-b0e0-52b2d3769a05@linux.ibm.com>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+Organization: IBM Deutschland Research & Development GmbH
+In-Reply-To: <35aeb125-3a01-4422-b0e0-52b2d3769a05@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX/gHyIJj/uS7P
+ 4JTwwNVio+6uFb4iGyu5sgJf4e1g/0doojRd39J31RIxkGrZkX9oDD68prju6SXJyIG0jwGYBz1
+ Ya45S5SEwYkymMWZngbn3wim2GzmyIKEkY+i0bLmg58yb8IprEgYDRP8mtZZQ+E6k5D1QS6sGRM
+ vTf9EntiaJWhpacVbXKHW10N9qvEwfRPij4TtIU0rTUAed0VQTom6Kp+5GT+gUc+Mxo+5Sry2wI
+ OaMM1nrOGa3xkISu9Acyq1b/R/XMbyjg951/74+2DS7vhUJtm55+wxIVsUJaXK243W5QWY9GlzT
+ KJMJt5gVw0OrfPXyd/KgXZ0Ifd91Exwwrs3gLXM+6jINiqjuQY//OIaad7gya2/npzXHUpRw4NL
+ 0v2Vk9OPZ/hq6ylE3hlA7BYtccUntlLupsnXWKxniUNqILpFWjtVVc7orf1Zp5thMIciQbZMPzu
+ B3POM7dasFF+4xq30jg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX2YYwynM9+nCL
+ BrIKrtJ9SysxjrIbBSXFflEFhxihEMmW6nvzqXRBIgEl+ZmiVsgOOUvTYjbjlp71eCrqSvgxtyx
+ ntNB8gUljaKC2Jd49vcA9vvCuu/2Rp8=
+X-Proofpoint-GUID: ptrwmbfakX3ZAwxopFbDK4HYRtM8jpi7
+X-Proofpoint-ORIG-GUID: 85SnlqauLGafi7BD3LYo4LvRp9Zub2ks
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1ada08 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=TOY_8snQAAAA:8
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=XdEzxUddt96c9FVtuLEA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=1-V9h6BHp-r8_tbamw7_:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
-> On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
->>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
->>> +++ b/mm/madvise.c
->>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
->>>  		return -EINVAL;
->>>  }
->>>  
->>> +/*
->>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
->>> + * @folio: The folio
->>> + *
->>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
->>> + * marked even if it is not lazyfree yet.
->>> + */
->>> +static void madvise_unfree_folio(struct folio *folio)
->>> +{
->>> +	if (!folio_test_anon(folio))
->>> +		return;
->>> +
->>> +	if (!folio_test_dirty(folio))
->>> +		folio_mark_dirty(folio);
+On 12/8/2026 5:22 PM, Jens Remus wrote:
+> On 12/7/2026 10:26 PM, Ian Rogers wrote:
+>> Overview
+>> ========
 >>
->> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
+>> This RFC v3 series introduces Minimal DWARF Call Frame Information (CFI)
+>> user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel
+>> for deferred user callchains (unwind_user /
+>> PERF_RECORD_CALLCHAIN_DEFERRED) across x86 (64-bit and 32-bit compat),
+>> ARM64 (AArch64 and AArch32 compat), and RISC-V (RV64 and RV32 compat).
 >>
+>> It enables reliable user-space stack unwinding across unmodified
+>> binaries and shared libraries compiled with or without frame pointers
+>> (-fomit-frame-pointer), using existing PT_GNU_EH_FRAME (.eh_frame_hdr /
+>> .eh_frame) tables without introducing duplicate .sframe sections or
+>> requiring new compiler, assembler, or dynamic-loader support.
+>>
+>> Following feedback on RFC v2, this series has been narrowed strictly to
+>> the core Minimal DWARF CFI interpreter, KUnit tests, user-space
+>> unwind_user support, deferred perf_events kselftest, and MAINTAINERS.
+>> All kernel-space unwinders, x86/arch .cfi_* assembly annotations, build
+>> system changes, and build-time minification have been deferred from this
+>> series. The optional standalone host verifier (renamed to verify_unwind
+>> and extended with standalone x86-64 ORC verification) is split into a
+>> separate companion RFC series.
+>> Motivation
+>> ==========
+>>
+>> 1. Limitations of Frame-Pointer-Only Unwinding
+>> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> Many Linux distributions, language toolchains, and prebuilt shared
+>> libraries compile with -fomit-frame-pointer by default, and even with
+>> -fno-omit-frame-pointer, frame-pointer walks miss callers inside leaf
+>> functions, prologues/epilogues, and hand-written assembly routines.
 > 
-> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-> will now use one.
+> This would be a real benefit for s390, which does not support frame-
+> pointer-based unwinding at all and s390-back-chain-based unwinding
+> is unreliable and not available in most major distributions:
 > 
->                                pte dirty   folio dirty   folio dirty
->                                                           + patch 5
->     64K                              922           683           490
->     1M                              2902          6493          4089
->     16M                            38996        102127         62346
->     64K, 3 other threads           10303          1377          1003
->     1M,  3 other threads           12191         11341          7440
->     16M, 3 other threads           65322        139170         87777
+> https://conf.gnu-tools-cauldron.org/opo25/talk/Y3CVHY/
 > 
-> 
-> 
-> The pte is cheaper for a large buffer in a single threaded task, but it
-> costs a TLB flush on the next MADV_FREE. 
+> I'll send my s390 support on top of your series soon.
 
-You'd assume that if you unfree that you actually want to use it and write to it? :)
+[RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space unwinding
+https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
 
+Regards,
+Jens
 -- 
-Cheers,
+Jens Remus
+Linux on Z Development (D3303)
+jremus@de.ibm.com / jremus@linux.ibm.com
 
-David
+IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
+IBM Data Privacy Statement: https://www.ibm.com/privacy/
+
