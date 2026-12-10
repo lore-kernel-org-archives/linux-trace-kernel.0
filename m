@@ -1,55 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896289;
-	b=Jze1e1zlrVgIL7B7blCwUG5B1JGMfX/nHU+nwL43yOEwFyB8b30FdFP+0t9A6KJt6nug
-	 OIF5MMmFTMoaWRHmyWCej3A7EZebKmFNMvhK1zoUAxG+kFUGJwGP1Qz+wnE79DnpS/JWh
-	 MHpk/n97sp9Hyu9zXtK9Mghbe5hAJ3QzT6AVeuzNt5hdJTGiHXcZyarCPnVMredvTymKv
-	 owuXykFbq6LdK7/AmQA1GZytE6uKKNklnJOQSRyNVCW+lBBzL4U1RSKa5z6Vcz5uA8/Ni
-	 Qr5gCPI1Bqac4DrHUN4HnMf1YnZh+M6sLPNpaXFwEDNngXNmFQa6cRnoQ4ArFAduaUA==
+	t=1796897205;
+	b=HspL+rdoNK2hBtpBVlTTah4xg1zw4vxHitPlaL62wfrsvoPpWJXSpCOSHbm4BVQ8hpfX
+	 nXgpNApni1eVS6ar4NYSgRmpfrqWNd1Eh3A1d3VYTxVREN7kvAkV7WYZTyO0t4A+yhI1U
+	 0UdarTY69eBH7pe3nblStHZZ2oPS5fCQPSkjQJVrZHvjqvhoRNy1u+/7NyqyuCt+ajbFA
+	 mjOL+2AaFovACAa9VOV/X8TeyWT7mllk+R5P/a6wli9ABPduDch/wQpvmSCVbcQjNN4Ut
+	 +IBcQGeukpIO7WRUg39onbbYJ+2wQwmw//YmfMLNIxeHSMWE8U+UFKqo2q3FuA4Kq+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896289;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JxYyAyydZUJSC1w01lxsVoH29ukAqTu7VuqGBS8vn+M=;
-	b=IJfpFW6SW3qWlK4Crd/8CIkCz2uOD3AAn57Xdt2ra0PTbzec0Y4hBStzZYMFoJLbOZ0r
-	 OvfQA6o4rk6s3901vu5VrtDARwtjyjL8aawZkHYUuGmmRiIw9AyaSJlf1O1K3fy05U4ba
-	 AkxopPwAB3yDSiXli1cZj8yyYVTulm+dRZgQUqXlY6R6VDKxqVM4A8JzwDIRwpq6hWdbj
-	 IoDsgdvVwywPU1o9mPUNKr2OEhsbXgdMvwc82guuZJcKb54/HMHTEiofqzSmFqmKes6Ud
-	 WveEipntOB2GxKWd4uITdtpQUwy0km9hlKokEmvy4LwBkJ5OZQmwUeyiIscSnlvU62Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hmKEUNDPTdb1EieAkWxGv9jOoTA8mK8sIlOZbtuRmPM=;
+	b=njBEnJqE7efP82iaStVeyPw5lK+lwImGmtOXzDp55eLRSinMGadKqLNhNRTEdVDhjGVZ
+	 kwgNe7B/QGj5FufsUunVJSIlBoDIcIvIm2wDKU3RNbsF+at19P4JUDbwdiTKPHkXrO6jP
+	 C9EmvhE17zt6G31QP+CgdepWgAdXkFdf1SsHjzrz64WZ+DSF2Lfat1qdaPuDph4Ws3POZ
+	 CTrNV55cS+NLoVwiWYfFyd8e7ozvNc994Qp8QVwPYmJ3H+FdRReFzuMJmKVUnMUixKFvB
+	 iafWZyGtLCGo+CXe+R6eEmgZu06AojmrhGDFXYjVRLaKhiEbqs6hxSKF+2+IGg5V7nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKe3ADk1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0G9dX7d1;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE36606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0712C606A6A4
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:06:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0712C606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKe3ADk1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83371F0092B;
-	Thu, 10 Dec 2026 09:51:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896288;
-	bh=JxYyAyydZUJSC1w01lxsVoH29ukAqTu7VuqGBS8vn+M=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=QKe3ADk1N9Wtq5BqBKoglDncDq+WKqWph9/NpAPgzJQjy9Z5uGRXTI97+1IP/90D5
-	 LG+gWPzrpA7QHAQSQZ1eNGmQvBMIWbaybSl+drCWz9sxCM7ztE8U3VXmhncfTJbabc
-	 kB8z+cMwaBYl0QFlx1XDjAb27vCMde1Bo6zi2AVAHdI24kuly6EZLFM0HSJHrWPIom
-	 bABkBbhm4cfAw8HfrOp2GOsKc8DgcRvRa2mKDnjlxwsi3Bo6gF/w8ehOQm2nlBGKle
-	 Sk/pRmBwizhyosZvLl2vsJN7OOJUVynMJapxiDFYk3KGJRa5wQ1db732aKOj/odKf8
-	 Y1A2SndKVLU3g==
-Message-ID: <sashiko-outbox-260726@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] rv: Adapt handle racing preemptions in nrp
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriele Monaco" <gmonaco@redhat.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261210093243.82378-3-gmonaco@redhat.com>
-References: <20261210093243.82378-1-gmonaco@redhat.com>
- <20261210093243.82378-3-gmonaco@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0G9dX7d1
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so4326985e9.3
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:06:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796897198; x=1797501998; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hmKEUNDPTdb1EieAkWxGv9jOoTA8mK8sIlOZbtuRmPM=;
+        b=0G9dX7d1xHJ50xgWYLVfNK7Jb2Eb6LcivkmZGRbpAsMQq6RlzsJP8h8im7fJOPWeVM
+         GVVgUhcZH183r3dbqFWHFYgHBIfywJYxMUUBpTFu+JpNE0yMPjX1nkwueN75oTd7j2Zt
+         SumFEMQsiVDy5vWdkJRHf4To4FLP8EydhAS130+fLzlTV91P0mg/5Y973A2g4lNSSAZk
+         Aju7PfDiGeLGE8K7XhN35K0c8cmX9n/nLbowejizBYAczAfZVscF1jmBYrtCtdDFHH5z
+         jRX7fTSXDrQgQ4Kqb+xi+0E2oxUoKwfoA9DmuvIolFAT0CZ2lDhMB46HjqcY4NVmZdB4
+         23mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897198; x=1797501998;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hmKEUNDPTdb1EieAkWxGv9jOoTA8mK8sIlOZbtuRmPM=;
+        b=EVYcF1An/wojgqaAjDxrNlc/CCHHBJT/rs5yJn0wy1lQ5OrwoMJsS4ralUFPSEhOHN
+         hz//uEZpszB6x5FMKM5QTtwBYkahokdGwN/cPT3OAh3NuX68hYXPoxpvcejzkzg2yM0c
+         omookwSFfi9qgA7ilNd0zuf5M8YA6XavKa+aQcHW3axbmjOhnF5UQlvYPqfQlmZ6pMj/
+         I8wm75bUq5KFtz+UR6tQMpar60H3kgFYrMpfyKfyqd9MgluNLRLpl/Hi6H+rkyvMwC51
+         xIbe7CTtVehM4uFwRMs/ekWiIf28kzRIum3hMECkClB5gGzSGvyTVEQCpmGFUhIapltM
+         kkDQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPHl/yTf9Jv87R1EaUDrh+o5FPHKwZ5IDiPpnRnOzHBIHPFL+DZcVgZaozWSVrwal+MRE6vLUO1uWtA2C8e8J6pCE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Fvh0jDOADTzblS13RWoWg4vOz9UKZG0y77icbTUQQlEC3VTOr
+	KIfDSJ/s7rRWROJMI6mLkpSHrSVNsrJuv34EdTFsYOb9a2GJ1gD9dwua
+X-Gm-Gg: AZFdTZfB/OFDp/ZjXeO4/Ox6vyqdNBuFNPPV71uMFgwMXANOEPp02uouX8WOpRyZzX1
+	WXNwrQj8rfjyToz94rLdsxGWKFwayQ5TLMDVEWSKFNpS1z1HUIyf8XeDnvSvVaM/uHPMRoJiUu6
+	xYEpgw1lj8kisXH4c97Q8atCv/ZMXqO/ohyt01u/sxlXJvxGbY10hOOwm/2fITgbTwVXSRR9P1n
+	VBZiXX37IZBemVTHB2DM70wu7snyatMam0HV4hAPj1f5+8e0CyFEMA7EGGf9HB1I7Ns+lgYj2hL
+	PcuTXbWqijTdYvGuURf9J+KdoFLdJaNuI6xpIJjPqUlGhR6qxSSZBXGJrqWj82WMk3zE7P+5+J3
+	wcCQKJOYEEGAAZQKqawp/LgA8ulqOpZGmfHJ1QJk+MMbJ1wqQIg2erBHYjRDNERaN5BgZ/XpV2P
+	uyzltEfhOjhMcMNCrtuiyB9gnfQvd92cuFl4J0WXyyAXEpWuNMNhvERpUAC+4PKDBtFjnwvR7oW
+	ls4xhx4nn2QjvaaNoA4C0/pUQG5lFwkT9REy5zTbWiCgvVm5Vfr9RV+I40wUnQMg8H8Uc/PkwVK
+	s2DoINmHrPP/UysC13e51s5gCjrjF9ReI1EQLzL7XHFhzdI++BSi7bPisY2WsM0kdJCiUpiQ9/S
+	bIMB+oH0B7Ew=
+X-Received: by 2002:a05:600c:1d28:b0:4bb:e92c:f0ec with SMTP id 5b1f17b1804b1-4bc0ed26b15mr91429975e9.19.1796897198166;
+        Thu, 10 Dec 2026 02:06:38 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4d5569sm40366895e9.13.2026.12.10.02.06.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:06:37 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:06:36 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand
+ <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
+ <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster
+ <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
+ Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+Message-ID: <20261210100636.08ecfdc4@pumpkin>
+In-Reply-To: <20261209163830.476066-8-jthoughton@google.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+	<20261209163830.476066-8-jthoughton@google.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,126 +119,202 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:51:28 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] rv: nrp false-positive guard error when nested_preempt
-  self-loops on irq
-- [Low] rv: nrp ASCII diagram in monitor_sched.rst omits
-  irq_entry_preempt self-loops
---
+On Wed,  9 Dec 2026 16:38:27 +0000
+James Houghton <jthoughton@google.com> wrote:
 
-commit 768cbf2761807c468e11ccd44ee20beb27cd88eb
-Author: Gabriele Monaco <gmonaco@redhat.com>
+> Accessing user memory from a task that has no mm is always a bug. This
+> can happen from a kernel thread that is not using kthread_use_mm(), or
+> from a task that has already gone through exit_mm() (e.g. when the last
+> reference to a file is dropped from task_work at exit). KVM has had
+> bugs of exactly this kind, and other drivers may have them too.
+> 
+> Such an access does not reliably fail. The user portion of the address
+> space belongs to whatever mm happens to be lazily loaded, if any. If
+> the access faults, the fault handler refuses to handle it and the copy
+> fails, but if the page is already mapped, the copy silently reads or
+> writes another task's memory.
+> 
+> Add uaccess_without_mm(), which warns and returns true when current->mm
+> is NULL, and uaccess_should_fail(), which combines it with the existing
+> should_fail_usercopy() fault injection check. Use uaccess_should_fail()
+> in place of every should_fail_usercopy() call in the user copy helpers.
+> The copy is then refused as if it had failed, so no access to user
+> memory takes place.
+> 
+> This covers copy_{to,from}_user() on all architectures, including with
+> masked user access, the user-backed iov_iter copies and
+> strncpy_from_user(). It also covers the unchecked
+> __copy_{to,from}_user() and __copy_to_user_inatomic(), which rely on an
+> access_ok() done beforehand, possibly from a different context: e.g.
+> KVM checks a guest's memory slots when they are set up, and then
+> accesses them from whichever task happens to run the vCPU, or to tear
+> down the VM.
 
-rv: Adapt handle racing preemptions in nrp
+These look like hot paths that really don't want all the extra memory
+accesses and conditionals.
+Remember should_fail_usercopy() is almost always compiled out so
+can be ignored.
 
-This commit converts the nrp runtime verification monitor into a hybrid
-automaton with a need_resched guard and adds racing_preempt and
-racing_resched states to handle schedule_entry events arriving before
-sched_need_resched.  It also replaces irq_entry with irq_entry_preempt
-and enables the monitor by default on arm64.
+I'm sure you can do static analysis to locate all the places where
+copies can be done that aren't always in the context of expected
+user process.
 
-> diff --git a/Documentation/trace/rv/monitor_sched.rst b/Documentation/tra=
-ce/rv/monitor_sched.rst
-> index d3ba7edc202f6..e6f5f478bd9b0 100644
-> --- a/Documentation/trace/rv/monitor_sched.rst
-> +++ b/Documentation/trace/rv/monitor_sched.rst
-> @@ -213,47 +213,66 @@ flag. This condition relaxes the monitor constraint=
-s and may catch false
+David
 
-[ ... ]
+> 
+> __copy_from_user_inatomic() never called should_fail_usercopy(), so only
+> add the NULL mm check there, rather than start injecting failures that
+> some of its callers don't expect, e.g. __wp_page_copy_user() warns if
+> the copy fails twice.
+> 
+> These checks are only added where a whole copy is done anyway, so they
+> don't affect the cost of access_ok(), get_user()/put_user() or masked
+> user accesses.
+> 
+> The user nofault helpers fail quietly without an mm (see the previous
+> patch), before getting to these checks, and the generic user stack
+> unwinding entry points (perf_callchain(), get_perf_callchain() and
+> stack_trace_save_user()) only unwind the user stack of a user task with
+> an mm, so neither is affected. copy_to_user_iter_nofault() keeps calling
+> should_fail_usercopy() for the same reason.
+> 
+> Signed-off-by: James Houghton <jthoughton@google.com>
+> ---
+>  include/linux/uaccess.h | 41 ++++++++++++++++++++++++++++++++++++-----
+>  lib/iov_iter.c          |  4 ++--
+>  lib/strncpy_from_user.c |  2 +-
+>  3 files changed, 39 insertions(+), 8 deletions(-)
+> 
+> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+> index 67cdb0a4f583..067f919e4732 100644
+> --- a/include/linux/uaccess.h
+> +++ b/include/linux/uaccess.h
+> @@ -9,6 +9,35 @@
+>  #include <linux/nospec.h>
+>  #include <linux/sched.h>
+>  #include <linux/ucopysize.h>
+> +/*
+> + * Return true, and warn, if the current task has no mm, in which case user
+> + * memory must not be accessed.
+> + *
+> + * Accessing user memory without an mm (e.g. from a kernel thread that is not
+> + * using kthread_use_mm(), or from a task that has already gone through
+> + * exit_mm()) is always a bug: the user portion of the address space belongs to
+> + * whatever mm happens to be lazily loaded, if any, so the access could
+> + * silently hit another task's memory.
+> + *
+> + * Note that this only catches a missing mm. It cannot catch a valid mm that
+> + * isn't the one the caller expects, e.g. when a file's release or ioctl
+> + * handlers run in a different process than the one that created it. Code
+> + * that keeps user addresses belonging to a specific mm must check
+> + * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
+> + */
+> +static __always_inline bool uaccess_without_mm(void)
+> +{
+> +	return WARN_ON_ONCE(!current->mm);
+> +}
+> +
+> +/*
+> + * Return true if a user copy must not be attempted, either because the
+> + * current task has no mm, or because a failure is being injected.
+> + */
+> +static __always_inline bool uaccess_should_fail(void)
+> +{
+> +	return uaccess_without_mm() || should_fail_usercopy();
+> +}
+>  
+>  #include <asm/uaccess.h>
+>  
+> @@ -100,6 +129,8 @@ __copy_from_user_inatomic(void *to, const void __user *from, unsigned long n)
+>  {
+>  	unsigned long res;
+>  
+> +	if (uaccess_without_mm())
+> +		return n;
+>  	instrument_copy_from_user_before(to, from, n);
+>  	check_object_size(to, n, false);
+>  	res = raw_copy_from_user(to, from, n);
+> @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
+>  
+>  	might_fault();
+>  	instrument_copy_from_user_before(to, from, n);
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		return n;
+>  	check_object_size(to, n, false);
+>  	res = raw_copy_from_user(to, from, n);
+> @@ -138,7 +169,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
+>  static __always_inline __must_check unsigned long
+>  __copy_to_user_inatomic(void __user *to, const void *from, unsigned long n)
+>  {
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		return n;
+>  	instrument_copy_to_user(to, from, n);
+>  	check_object_size(from, n, true);
+> @@ -149,7 +180,7 @@ static __always_inline __must_check unsigned long
+>  __copy_to_user(void __user *to, const void *from, unsigned long n)
+>  {
+>  	might_fault();
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		return n;
+>  	instrument_copy_to_user(to, from, n);
+>  	check_object_size(from, n, true);
+> @@ -167,7 +198,7 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
+>  {
+>  	unsigned long res = n;
+>  	might_fault();
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		goto fail;
+>  	if (can_do_masked_user_access())
+>  		from = mask_user_address(from);
+> @@ -195,7 +226,7 @@ static inline __must_check unsigned long
+>  _inline_copy_to_user(void __user *to, const void *from, unsigned long n)
+>  {
+>  	might_fault();
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		return n;
+>  	if (access_ok(to, n)) {
+>  		instrument_copy_to_user(to, from, n);
+> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> index af005ef5cb82..61055cce3f42 100644
+> --- a/lib/iov_iter.c
+> +++ b/lib/iov_iter.c
+> @@ -17,7 +17,7 @@ static __always_inline
+>  size_t copy_to_user_iter(void __user *iter_to, size_t progress,
+>  			 size_t len, void *from, void *priv2)
+>  {
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		return len;
+>  	if (access_ok(iter_to, len)) {
+>  		from += progress;
+> @@ -47,7 +47,7 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
+>  {
+>  	size_t res = len;
+>  
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		return len;
+>  	if (can_do_masked_user_access()) {
+>  		iter_from = mask_user_address(iter_from);
+> diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
+> index 5bb752ff7c61..565b3125e752 100644
+> --- a/lib/strncpy_from_user.c
+> +++ b/lib/strncpy_from_user.c
+> @@ -115,7 +115,7 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
+>  	unsigned long max_addr, src_addr;
+>  
+>  	might_fault();
+> -	if (should_fail_usercopy())
+> +	if (uaccess_should_fail())
+>  		return -EFAULT;
+>  	if (unlikely(count <= 0))
+>  		return 0;
 
-> + |        +-----------------------+         |            |              =
-  |
-> + |        |     racing_preempt    |         |            |              =
-  |
-> + |        +-----------------------+         |            |              =
-  |
-> + |                |                         |            |              =
-  |
-> + |         sched_need_resched       sched_need_resched   |              =
-  |
-> + |                v                         |            |              =
-  |
-> + |        +-----------------------+         |            |              =
-  |
-> + +------- |     racing_resched    |         |            |              =
-  |
-> +          +-----------------------+         |            |              =
-  |
-
-[Severity: Low]
-Should this diagram include the irq_entry_preempt self-loops on
-racing_preempt and racing_resched?  Both nrp.dot and automaton_nrp in
-kernel/trace/rv/monitors/nrp/nrp.h define irq_entry_preempt self-loops on
-those two states, while the diagram omits them here.
-
-[ ... ]
-
-> diff --git a/tools/verification/models/sched/nrp.dot b/tools/verification=
-/models/sched/nrp.dot
-> index 77bb64669416e..ad6a86b4d7475 100644
-> --- a/tools/verification/models/sched/nrp.dot
-> +++ b/tools/verification/models/sched/nrp.dot
-> @@ -6,22 +6,33 @@ digraph state_automaton {
-
-[ ... ]
-
->  	"nested_preempt" [label =3D "nested_preempt"];
->  	"nested_preempt" -> "any_thread_running" [ label =3D "schedule_entry_pr=
-eempt\nschedule_entry" ];
-> -	"nested_preempt" -> "nested_preempt" [ label =3D "irq_entry" ];
-> +	"nested_preempt" -> "nested_preempt" [ label =3D "irq_entry_preempt\nsc=
-hed_switch_preempt\nschedule_exit_vain" ];
-
-[Severity: Medium]
-Can keeping irq_entry_preempt as a self-loop on nested_preempt cause a
-false-positive guard violation in ha_verify_guards()?
-
-A task can run in nested_preempt with preempt_count() =3D=3D 0 and IRQs
-enabled (for example after a prior IRQ preemption).  If a remote CPU
-sets TIF_NEED_RESCHED and a local IRQ arrives before
-trace_sched_set_need_resched_tp() runs, the self-loop misses the nesting:
-
-CPU0 (task T in nested_preempt)     CPU1
-                                    __resched_curr(T) [holds rq->lock]
-                                      set_nr_and_not_polling()
-preempt_schedule_common()
-  while (need_resched()) -> true
-  <hardirq before preempt_disable>
-    handle_irq_entry()
-      irq_entry_preempt
-      [stays nested_preempt]
-    irqentry_exit_cond_resched()
-      preempt_schedule_irq()
-        __schedule(SM_PREEMPT)
-          schedule_entry_preempt
-          [-> any_thread_running]
-          rq_lock() [waits]
-                                      trace_sched_set_need_resched_tp()
-                                        sched_need_resched
-                                        [-> rescheduling]
-                                      raw_spin_rq_unlock()
-          rq_lock() [acquired]
-          clear_tsk_need_resched()
-          sched_switch_preempt
-          [stays rescheduling]
-  <returns from irq>
-  preempt_disable_notrace()
-  __schedule(SM_PREEMPT)
-    schedule_entry_preempt          <-- guard fails (need_resched =3D=3D 0)
-
-When the outer preempt_schedule_common() resumes, ha_verify_guards() in
-nrp.c requires need_resched =3D=3D 1 for schedule_entry_preempt in
-rescheduling.  This triggers a spurious error_env_nrp violation and
-ha_react(), resetting the monitor or panicking under the panic reactor.
-
-Transitioning nested_preempt to preempt_irq on irq_entry_preempt (and
-updating automaton_nrp in nrp.h to match), as any_thread_running and
-rescheduling already do, avoids this false positive.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210093243.8237=
-8-1-gmonaco@redhat.com?part=3D2
