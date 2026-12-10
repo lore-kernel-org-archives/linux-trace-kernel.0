@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860424;
-	b=YLFQZvUsincaf6jQmlGZBS0GUzX7ZAS5ranuzCNrHBou4/T+oMImnQQbbqXsy9N7Ui3D
-	 EresfTqWLHDLqcqU7oGjs7ZMu4A9CXU9RA2p7pXQ6Hsh5MRTQOHuQ/CFiMaF5ufoOOdsL
-	 MI+1GtsNOOzyu6BzGFP/DqcFfEraw+6SpD2dKwNTCNk3wVVnY4nLOe82PPvglizgVnGxE
-	 rNDsPEUhSzyRkbvSkFJnztOZ05QYgio3xQ+4cCSs3T8UjBl60gNTfxcnqIx7n2JCdLpic
-	 KBJYiyjwHNEenTiYnlauWdmsADdsrxLyuMGdooK+3BuLActg/iZiarlCtDacIApCErQ==
+	t=1796862661;
+	b=yXjut3OZhQl9dP6udbWBPjXzcnfePaYWgimiD7XohrPEk/i7jV5yKNkR4fToXLUJScoQ
+	 XACp4gcvkqpsZpgJ3OtByTm5Iubvlx6YTsTQSK6svK0kiQhux7U70GLjQYX4dASUMxvp+
+	 E1/pFmuDbcr1mkRZ8tWnKifnBNQt9z2+DXKzKAYG0REI2kymryfGpBUvj+4KrYAgkPcLw
+	 21zSC0bpvGeNyO9/uDXcIJOZ+OD8R7HYaZlLCxep0+rBGC3BV4O2ovfg09jIYscEzHXKs
+	 wXpHkFgchpWv9PQqBI+20rDOy2m3fO327KFE8ofzqCQNP16lN21Jx8iBHPcfUQwzQFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860424;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=;
-	b=ufLXkUlaj2uCM7AXtxVqU8o65rJbA7q/14nzVbhzb3N3j5wXEB6qfiVybu0XR5Vy9Fjw
-	 lZtvm0Ijg1GkwwTjG6K49+c0bMqyVwAnnznc5lzpSigwYBfvnzMKIC3uAW75zWrro1Bma
-	 tYIKiG8Co1MVaXDUGDNglaXdouU2DZ4EzGDAKZE1ArkA+N3qC0bP2pSGuSNnpQyjlWAQ6
-	 3PpPffCPGKF7IcLNFXOm5Rv8KUeJm9sWNBf3gI+t7sVraJjM5lX/wxaPA684lDaxv+keO
-	 w2mGNnz0io+yIKJRDlZQEr/cqFT572kh061SZ4zQ+l/PgU1p5ZOLNkuU9X/K71MR27w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862661;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BjgUWAQR9tvsphgjcYDeWR9bQvrBUErKYS0jL+OBbac=;
+	b=yI5apO4GcvtIiHWuA30hWWNRjiTH3N6kYEgpftQATlTM0P0RgPQzaZnz7EkGha1sEOFk
+	 Joy0OwOknCNvIYKNutRDLm9bxsbBhz45u9+JG2WymoYzueRTrw5IdjBG8EfA9TSdpkrFq
+	 Btl3cxvv/spDVvvu29V6NqBu3XGAaaSty17SOxZGzq2eJVnr+V+DKbPpLyKJF0YDJEke7
+	 RxRTbGLkYFwbdL1fL5dhr8emMWYdn8Bhb5S29TnFPepm+h1jIIOPhrw8dkul9czLbyMzM
+	 TZ5eR45VMePwjOEQRkXuIVI7LzhQPubty1iOQHXabu6GYS9mhsgYSj52OtyCjlYmSlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP65mHfB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B153606A31A;
-	Wed,  9 Dec 2026 23:53:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B153606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73CB606A31A;
+	Thu, 10 Dec 2026 00:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=; b=jNFTMwIB6HDg+yburCLcpuf8PR
-	CgYqSdoe0gw4m2psT4T4eEIqfCdMUveO3NgJ7tWaecxOf8HV+Ym/JXCA2OMVcC/zAf68k4e+3RKSI
-	0r1Ghb9m2B5B6At1q7HNk3SJlA2c8giEzma4g/PKiTzKxjaiqd9FQOLi13xgrsv++mvCiagMILpX9
-	6zAN5kmbqD4929B32VJfBUA+/D+E3pilX12e7hH5KVDIgn9Ph1Seu7sp/B9luRF9REw/ggCoPKDiU
-	GqCTqllULVKk5YPf00hvDKF+SrHELXxDQK7k0KqoNneJPD+ONMdiJHGtj56GzqzejMq2Df4I/rTSb
-	tmP8irvg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbRTh-0000000DT0D-1USG;
-	Wed, 09 Dec 2026 23:53:41 +0000
-Message-ID: <ef34e7b7-84a8-42d2-aec4-f83e725bcb0f@infradead.org>
-Date: Wed, 9 Dec 2026 15:53:40 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP65mHfB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819891F0092B;
+	Thu, 10 Dec 2026 00:31:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862661;
+	bh=BjgUWAQR9tvsphgjcYDeWR9bQvrBUErKYS0jL+OBbac=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DP65mHfBzNkm/H04SfjjZIsIPilJmes0heyc+0UnQcLnB0uxhvF8DrBxnIl0EFwbG
+	 HoeR9P1n3sxcoBy3Uz+xD7QTzS6dxsRKdlubMkymobmiwO79LC8zuRILzH1LsnfejA
+	 smBX5yZcpClaP6lffGNfWvMKwvZBIOEdOKPBfbdWqeIO2JJ7WOz2m5jXTofPy3Dvne
+	 NEC10Vy4zmQsWBphBvwfruY5Z/JDtPZAwzw87mwWKg6nwQL2WZodDi+m3EnOw6qpuy
+	 /HKhuAP+hAu8iS4UYk8+aMBUpx24dBlfymKbu7IToopCoqaVUbtvgSVlynockn8UAL
+	 WP76KYCwZ7onA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <steven@rostedt.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers with tracepoint_srcu
+Date: Thu, 10 Dec 2026 09:30:58 +0900
+Message-ID: <undine-1796862658715462113-d5ba0c2ab76b1139@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261209143108.6bb9688c@gandalf.local.home>
+References: <20261204161150.21170-1-mhiramat@kernel.org> <undine-1796462574527977604-0da2a90da49a73cd@undined.local> <20261209143108.6bb9688c@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,52 +58,38 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
-To: Jan Kara <jack@suse.cz>
-Cc: linux-kernel@vger.kernel.org, Jens Axboe <axboe@kernel.dk>,
- linux-block@vger.kernel.org, Doug Gilbert <dgilbert@interlog.com>,
- linux-scsi@vger.kernel.org,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, David Howells <dhowells@redhat.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>
-References: <20261209011104.2861034-1-rdunlap@infradead.org>
- <20261209011104.2861034-5-rdunlap@infradead.org>
- <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-
-
-On 12/9/26 1:33 AM, Jan Kara wrote:
-> On Tue 08-12-26 17:11:04, Randy Dunlap wrote:
->> David wrote in 2012 in fs.h
->> (607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
->>   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
->>
->> Move the block IO controls from fs.h to a more appropriate place
->> in blkpg.h.
->>
->> After this move, I did multiple cross-ARCH builds and found 3 drivers
->> that need to include blkpg.h. They are patched separately (prior to
->> this patch).
->>
->> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+On Wed, 9 Dec 2026 14:31:08 -0500, Steven Rostedt <steven@rostedt.org> wrote:
+> On Sat, 05 Dec 2026 18:22:54 +0900
+> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 > 
-> Makes sense to me although I'm somewhat wondering whether this won't break
-> some userspace compilation (similarly as it broke some in kernel drivers)?
+> > Hi Steve,
+> > 
+> > Since this patch depends on the fixes in tracing/fixes branch: 
+> > 
+> > >    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
+> > >    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
+> > 
+> > I think this should also be picked with those in the same branch.
+> 
+> Hmm, this patch doesn't apply cleanly to the fixes branch (which has also
+> been pulled into Linus's tree). Can you rebase off of v7.4-rc6?
 
-Yes, sashiko mentioned that also, and then provided a fix as well.
-I'll send a v2...
-Thanks.
+Hi Steve,
+
+Let me confirm, did you apply Antoine's patch at first?
+
+https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
+
+This patch depends on it.
+
+Thanks,
+
+> 
+> -- Steve
+>
 
 -- 
-~Randy
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
