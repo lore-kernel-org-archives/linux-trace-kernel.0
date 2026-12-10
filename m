@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899921;
-	b=vfjH//WeWDboXA5M/P6m5tbP3HpoA1Tyq4iVffcM/N1Ix+i/6HxRPzdCa4DMk4u92hce
-	 wLtb0Zar+igRw5UoN/tu4ngx3Vr658emao2e2Qq+LMQjKYhMEVaKetAQJk3pHOEEQD2g+
-	 okoxjE4xdDIcNk5E5BBNugvbyjy6cQBvHtQkvEpq+3YYnBhp7DLMS8x2Jh2jmbc0XkY5z
-	 BWs/5aLN/e3ug85Sd3rYWbFsNfhb8CHb7Nht5ECYsVO/e4CuTIXoQ1Zr01AmIzT+DyEiK
-	 1hQHXXSVTEWRtLqaGYB7jQ/wCyPYVqLYLI9SCBvKeoIkGT9wmPhwe1KSuv3N4waotZw==
+	t=1796903406;
+	b=SJ1VQP0nKZv+u2Oz0CDSTjq5T8gx8qoo0JyQ0eGM7sKF9DIFF8+5jQLB8hWbXvH6yOIB
+	 GFAmqPfoKC7yIjMeIj1NA2mrY8lzvfWUSFc5/Nubqu2IV7Nx5XzEUnn22xmnVo5TPtQax
+	 QETeZYwCxnbicw6ybJlTwkCzXNbhlnPBqi8s1fgSEWe7yjrooN0kAA6Scz/u2ygHbZBRw
+	 a49N12uKCSw+Zc1OyCMv4DtsvJXhqEWOdgMgrvaUA8MV6FSAR8clFHLo7IepQSI5srPoy
+	 VRi81ZVhM+u9vUMA8oggBHuIYXM66AR4ciElKjGq+0mU5vDTRHdLuQFTw9Bf5Xrnnow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pqoz4Z+ABQtNwoboB9i39941c0g54DNEU2yFqdOj74s=;
-	b=3+AcMreqRA2WPVfDAQRWtoXtzoEodHGFPhsHmIXGHtXKlpC9LSh+IJlr/rPQepqlzsFq
-	 JHNLYHbxp4fNoxuxSZ1eiMtma0hHjuJjaplehhWQZzp/8Nx4hVymH6+m0QomT9zEfEwHq
-	 BzUjVWV1x+U1XOWbRl4hh53YtOF0YeUIXbFmhJZ5IjixirZPAbJTTPsRXKKggNVn9ThPv
-	 ZsJStUO+ZdZOvA9tdNmzBS3Gxv/Ct5tWQm3vJDf5fLDDlaA4fDlqMPfANGP4rQ9mzj6PM
-	 sDttlp88pw0KmhKoAqJZ2BoWsZAIHHrVbk8m7ZAUkOUAy/GSbzy31yo9Vnh/Wkr+QzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903406;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u/PsGcH0Cwtkh6H8meWVzV8LNg9gkD/DicRtuG6oLuw=;
+	b=hQoZTR9oN8ShkFrZtFHJ9nwrTYuvqZxwe7GX1nIy0gypfmjGO0OnDHg3TgOVp7flUFsT
+	 bjgRDB7JaM2R72My2tbtECFMloS+S+Zg+p7KhAwNfo5W8HNFyC/EJlHylfmuQjo4XinD4
+	 hwz+aYNdFo+P5/mXNFBlcjJxSlJC1EQnlpGkk7rWDoBB7KxE+e4XG6rgAY33RpqoLc7rl
+	 tYr1f24Zyf8mHEbhc0OLORffUsaFLZnUPzSoE7UC3+1FaS2cbcsTKV1YOuWKmw4a4eulX
+	 u3T03smea8sT31udejEVyQHA0snziswindB3JgRwNp4lDDWDCbQERGm4W1bBRK86p8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O7bRO638;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njC9Dk8k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65107606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65107606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E980606A32E;
+	Thu, 10 Dec 2026 11:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O7bRO638
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1094922f8f.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:52:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796899920; x=1797504720; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pqoz4Z+ABQtNwoboB9i39941c0g54DNEU2yFqdOj74s=;
-        b=O7bRO638GSCwuRKqM7GxKuSa+t9ItmAh8hxqhMswVS96ZLD1Kj8fatmSW9gCfczB2Z
-         GxvpzAJt5+kyPImYglpcpTo6avFY3FD/UhCTT8i+2ZbOMLFNPHt2IyXpVbuIIAdxV2u7
-         EvGQQchsIp6eFdwmU3kdXl48DcU7hut5pTXe6cUbUCLsIATae6i4oC8nlFzQwzwGvT/w
-         9hT0pOetovif/f9CejsUBx13Fqvd/nMZe1J408cx6L/iTrY6TwQcdrCFG9c/Z/HAkKzJ
-         3Wqs1QpMchT5tJW2MnxEl7LRup6OrWnwp3o6K+fqyJebYsj9z2YR9EwPV745L4RpKhbf
-         i3SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899920; x=1797504720;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pqoz4Z+ABQtNwoboB9i39941c0g54DNEU2yFqdOj74s=;
-        b=YoXOdxG1BVJYVEne6zRsgGh1lKkuOxMErpa/DqwvNz4Ex4T83b8F5qSagHezBKwW4p
-         dT1E2sbLR3q9Ikb/hTiq2eLnbBbunnh+hmPthuvVTP6Y/57euXpxOb5IAWDU3ZxHuX9G
-         bwZJaPEzn+OJ1ZiUsRaCR2UWF7stdYmaTkpArdcz6W+h4av0LZhJdgLuNtQbwX6lUsCn
-         1HAOztCflmfj8ry6Ioune4ixnGhrDqU7nSdYE01dnchvaT3vo3+c1QvPcicxmNvVooWA
-         6JJJ7Hsm+xUQNuj7ioZ4gwf3tw7iWcggkJGKgZO1G2ET0Mo2wUKyhQM4HuHPIud5lnoz
-         U31A==
-X-Forwarded-Encrypted: i=1; AL+hErFUlJfHeOtE6fRAnTtFvfXYE/a/rRVarXupOKB4W8HJ5PVWEiJHaHNNWEisgO7FWyqZG8U2nqguIe2QyfsZuTKWYcg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGx9q0E7OYoxW1P7tVkCewUWNcK0JBVPjEqeVWxGfOVmIE33wOF
-	ax7epBaEpjgv/yqUj9cO8p58j1FRyUsYylIDqldwtwZ1smOJmcEzT5WPcejuSO8shA==
-X-Gm-Gg: AZFdTZcnHyoQ9+Nk4dHTKrTWs6bAny95ztLiyHTr5FMvNQT4UvrC55EXyIYTRpLXhhk
-	AZo33C11aS9wMdDmpDn6DaFqB7a3HBP780GzI3fnyw5DCrt9c7CGG+iubWMqeXd+7NXRvRHcyLS
-	LTZSUUg3KDkrXuG8ItGqGSBJOFqbGZ3cVjsgPs6WDSbkNh3ezzsys3n5QDPRGDn+2MvmJmhf9na
-	xw2mXZGE1tAJqf+XaqfBmyHJSF1RNNAdMgoV6ZQTjETS5R29ekPktNp7X/KdNc30lIs2Gf0fi2d
-	VMzKFo/n4I1W0XCgeVpjFoEgU0qEl0u9VSpTpOz9Lp+W+WBYZq6NddpfC1tvGb/pTZa6pCMxnrP
-	bADWvZSNtxSPmt6GnwlDmcJxYARlSXK3mGtL574u03Jp40We0YRHtR5ZRbMwn7PH1uKMI4eUWDY
-	Oklxa6hfN/20WAhMqAWR8EPao4xpCU0L3ag8lOSoQVVzqGcpXiArhF0hMUXjY3sZw9t6O/bn6+U
-	ngcsG/IsbhAUF0dxQFYwQYfKCEPRAfMncRiCLQ+0jD+L9WZna54gyPhPLpVujpnhZBwyrf1p7TO
-	8f4EP8gzggpIa5wS+9BuOhZVqgF4ITTHM2PugZKWQXHQHqWjnLVikKC2dBH4O6ZGpn8aQl90EW5
-	Ou9qIVtDJic60HaUKhfpyBeTZrkGf+KfBl7ixAHGo6/4=
-X-Received: by 2002:a05:6000:4556:b0:4c7:d25a:640f with SMTP id ffacd0b85a97d-4e0453c7222mr6864526f8f.17.1796899919342;
-        Thu, 10 Dec 2026 02:51:59 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e05c5fdeabsm11254087f8f.0.2026.12.10.02.51.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:51:58 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:51:55 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
-	mathieu.desnoyers@efficios.com, kernel-team@android.com,
-	linux-kernel@vger.kernel.org, leitao@debian.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] ring-buffer: Let the reader spin on head page
- update
-Message-ID: <axqES92R6MrB5C3n@google.com>
-References: <20261208154602.828769-1-vdonnefort@google.com>
- <20261208154602.828769-2-vdonnefort@google.com>
- <20261208165141.5016f74d@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njC9Dk8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1A1F0092B;
+	Thu, 10 Dec 2026 11:49:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903405;
+	bh=u/PsGcH0Cwtkh6H8meWVzV8LNg9gkD/DicRtuG6oLuw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=njC9Dk8k8xW7oWMAB7M5yuyFNUJjcpC4cvmCdK3yqpSlVCdDf1CTkJB4WCcj049Fl
+	 mtPcroXgByeae9/5y6DQ04X+ub0c16qYDN7MJvzcr7xHBvmD6Cowpfk9MohEMfwrB4
+	 orRf01gC66h0lOkKvEzbvx8O2kuLVehXs1jUjW3kK7dKLtrpn34Gu0eoVGov2Tf/qA
+	 R9X9zej21gbV9yFRDEhQ0dQGAcIQbxrNS8JB1ddZ9ucArUYZOYG186eY0hL64OAyJN
+	 F+tzGIKy2tsDVBckEDOxhRpaoCtP/qiAbK5msF+5KMi/UZazrCgTiOcA6GVUqsGrRA
+	 4ubGi81VPxukQ==
+Message-ID: <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+Date: Thu, 10 Dec 2026 12:49:45 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -102,57 +51,124 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208165141.5016f74d@gandalf.local.home>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+To: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+ Andrey Vagin <avagin@gmail.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra
+ <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin> <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 04:51:41PM -0500, Steven Rostedt wrote:
-> On Tue,  8 Dec 2026 15:46:01 +0000
-> Vincent Donnefort <vdonnefort@google.com> wrote:
-> >  
-> > +	/*
-> > +	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
-> > +	 * to HEAD, effectively releasing the reader.
-> > +	 */
-> > +	if (type == RB_PAGE_HEAD) {
-> > +		struct buffer_page *prev_page = next_page;
-> > +
-> > +		do {
+On 12/10/26 04:06, Borislav Petkov wrote:
+> On Wed, Dec 09, 2026 at 09:57:10PM -0500, Chris Down wrote:
+>> Anyway I think I've found my first kata, and it mostly involves sitting on
+>> my hands for a week and staying away from the send button :-P
 > 
+> Oh, look, someone is sitting on his hands. How about you do some code review?
 > 
-> I always get nervous with loops that can turn infinite.
+> Just find a patchset on lkml - there's no shortage of them.
 > 
+> Good code review is the rarest thing to get in the community, the most valued
+> one by maintainers who are drowning in patches and the most unthankful and
+> most important work at the same time.
 > 
-> > +			/* Interrupts might have moved the head further  */
-> > +			while (!rb_is_head_page(new_head, &prev_page->list)) {
+> But maintainers appreciate it a lot and reviewers learn a lot while doing so.
 > 
-> There should be no update hit here too. We should probably add something here like:
+> I wonder why no one wants to do it but they all send patches and constantly
+> ping when the handful of drowning maintainers will review theirs.
 > 
-> > +				prev_page = new_head;
-> > +				rb_inc_page(&new_head);
+> Now imagine if all submitters would review too...
 > 
-> 				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
-> 					return;
+> One can dream...
 > 
-> 
-> > +			}
-> > +
-> > +			/* Try to release the reader */
-> > +			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
-> > +						    RB_PAGE_HEAD_UPDATE);
-> 
-> And here:
-> 
-> 			if (RB_WARN_ON(ret != RB_PAGE_NORMAL))
-> 				return;
-> 
-> ?
-> 
-> > +		} while (ret != RB_PAGE_HEAD_UPDATE);
-> > +	}
-> > +
 
-Ack. With the two RB_WARN_ON, we should never loop indefinitely.
+Amen
 
 -- 
-Vincent
+Cheers,
+
+David
