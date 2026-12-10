@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926283;
-	b=ezkA7jTCdkRK/vVLw060/Z452K2+ulccE5Ciupmd0zGxHFX8JobW0YTTUFR2/0GJd0Md
-	 knXN50CHmgxfYDwfYQ/c9eROR2hof4WCzWDvrkUWrqIeKO5ri/KQpCtSz0YR40/V1blsQ
-	 uG7m5CfpIVqsNNi6myOZrG2KSF/rB8x09n7aZVoxsFseBRFy18AoJDbswTXm/ZO0QpJxy
-	 SZJoKD0yWTi4vGmrWuhgbnUTaoeh4jeuN7dEb/4KdyQlVRX0LJgm/S2ol1i1BvahzfeQf
-	 uqF2Bdkmu3+4ZKrzbTjeZpxO3iUM6QmlIXf5Pd6x9+gT8lN2ddcqEv6C6+4h2ach3/A==
+	t=1796926285;
+	b=1OSwW/q1ZApRrvZzmJCNiY2Eh58h8SFujICpqMEl5Eps2Unf14MhA11L1pF4qcko5YWY
+	 0ZEQflcjSuNf71QZPbpJGjpf3UeFQeEVQRfGUsNYDFW4TSwqE7Cj3NGWnmv/fZgGDt1ru
+	 zSXVR2t2nJiHxxu08JcfUteu/YaNuGBjSt7vQbabweDVCvWxQdZrjhxtyNKKAZa8FOK1q
+	 hOcp0t+MgNry/hFY7dme/BCD/A0UQBmqV89SCYVj2JYC2O6xr7WWSWww+eh3sSWZK8T+p
+	 6Qp29Rb1+vk8anW2UZPMe/NVXWxffZSuWF557bNT3ggWdwGvoWbLIDBVExhel1obGtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926285;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=xJKCBGXoX96YiGCBhSonrtYdQxKUfMu52k2KZr6lZ/k=;
-	b=DyHdDPWPnpR+lPacv4AOKLpUSi8S8c47yrStpX2lWbVB33eXg3qmGzptB1uiZoSWi1Xp
-	 VBlEWD2y6WeilDnryP++1dceeAHl2Egh/lD1Uu5nfqn1evhC+FDhVUP1ufXlClfxUb6Zc
-	 lMdoRaRmnaulcJdbVN2szR/8N0MLr+SLwml03fnDdiroRoIvVdFlv6GQhedX0tmRJfFUm
-	 lpdN//VgIrvYianYlHXhyCLb9xg7sPFzmerqzN8AU0mgVtlt1w09AaZHyzcrRDgJnhw0N
-	 KWZL0eoGiOXpnIBNnABfpp2yKMQeeCl1ee9AI/D5mcAKPinWsPBuf6JvBBCI+Ev0TSg==
+	bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
+	b=NmTNms/LC43M2Ee+wyDX8LsoR8pc8s3mJ0ZSjwwRs4XtwtsAnVe7VySaJU344Ip2DI3Z
+	 lXEI5oPDmozrNYuYv5v6kZ27jJ1rCOMoUU+XQD+ZcegLyg5OdRIG6C+DfZER8JyHhWdz1
+	 saQC5IkmghwMNRLnOfsBJKIZ5I4E4G/cBoHL+yb+CPOnvNT3kIh/BmvfjUzVnjeSiW4Sm
+	 DRSM2m4T8cLKwV1kaca69oOePFznT03ngZZTTSA0Ko5xunTXRS/HPQzhEZObcM/peNAJi
+	 Wp0zgwA87R4Mm37U72f+66tKtmgBgfdlW6ITUPk1kakXBouhAjBN+BKppqBGNzCff4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZLbLWc78;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IBiqibmR;
+	arc=none smtp.remote-ip=209.85.221.71
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CE6606A6AE
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3CE6606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBCD606A69E
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBCD606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZLbLWc78
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4ba078abd78so696575e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:11:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IBiqibmR
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e0fc747a7so31715f8f.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:11:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796926280; x=1797531080; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796926277; x=1797531077; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xJKCBGXoX96YiGCBhSonrtYdQxKUfMu52k2KZr6lZ/k=;
-        b=ZLbLWc786RT8PuYHqU7IA0eQd0aK/0bH2L2iT5lm1LCEwMj38TdsxfJBpLxBBVdFL+
-         Kl+Xa0IJkv0KiEM2iJQduWplp9U8y+30tgAeyP6vzHOCpWWaqBRUZg8XzuptQ54PFYic
-         ygIV6T3mnnwATXaG+vQzAcH2cBgohAv/3QMLWITfan0t5KW19yHayA0/CFRwWGFMi/jd
-         K/ZuzBpKt/BKB1NEl6lyGUnXVrH9NFw2omaOLSEJ1b+a0ICd0/+yujLZc0ivYEDHUarj
-         Y8fT1vllBEczB0SBadaUtIdjX10IJXQ5aE6ZfnKtvdEmUUIIb0XCZLwlR6fxhojYcCVE
-         kSAg==
+        bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
+        b=IBiqibmRarO8QV+HGn0pkQiNp+OEcF1zk1OCxVP/83D4GCNcj3LJyj6p47gpkzBSpN
+         m9RWYiCo0pKVhgIjlaQGsuaBWsGmraeIguXSQL91jha2n+AfYE8QtdtxADfOKIMdEmFH
+         B85CahxuXMjgRFk6HqWpn3GZU47vmPNpODV4/LHwfhyAXC9SpwrjdkiboZ6eyQpfD68O
+         RgP/5pCBLNqjIIz2fHEv/lj1YfdWLHUVDpf0GRx/t13RxKjYUtCI4SYuXNiuk5mf+530
+         VGVrtEtdwFqP06xoUjPFccVUFTBRQXa7yZCt2g3Qvzoq05xmOhi9uwEc5P/0mBLuxgoD
+         JZAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926280; x=1797531080;
+        d=1e100.net; s=20260707; t=1796926277; x=1797531077;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xJKCBGXoX96YiGCBhSonrtYdQxKUfMu52k2KZr6lZ/k=;
-        b=q6Q6Ydm3zamBhOlpxzubpP8K9Wqe4afxG0KebyDX+m+odPy/oc29+bO64HQUluXYQ1
-         mwC5MRFGRBzYIkKJz3hRtDHnSKZh+YlgUNWkZojydeAUfh4cJz5UQE047Q+pjo5P7uZs
-         7tXxsSucbdHQ2N06++QOV4IPfpGjS1p/AF/xP50Vk7oaA1G8GVZKIMNzV+CGPQRbyzZ7
-         Iz7NcJlTFqcuRm16cKc5Bln57sNaduH7GruC5xr7NTLnzX9KMkWAyPlCDRgBCRjuSv0m
-         n8kRUEhBXQTVJMxEyGNgp1ekw70YywAqaBolpakTtrxo1mX7ENXJhe1diJ/6GioPo/iu
-         fUgg==
-X-Forwarded-Encrypted: i=1; AL+hErFBx1SoEJyxrtdjE5BnsFq+JIFWxzLTUsGgjhCJjWbf2fjlf43rSbkE3C7bSO8dzEIEIR050yhW4MvWJX7l+gNNyPU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XqQt7GCMlhTxiUeDNiyvgkLpujnG2TYJBDqNd4NtJfQS8z7Qc
-	g6ZcC4qYFaQlGz5UEwHqG6Qtf4uWvyvW7HP97np9VzkRkvIBi9dA6lbf8s9YuFLdKZKaD6XckLf
-	GVOKYEzKWVjJQj/NEG2pgZw==
-X-Received: from wmbil48.prod.google.com ([2002:a05:600c:a5b0:b0:4bc:22d4:4c97])
+        bh=iVbolK3bCJmlT29HVLY22642p2gqaD7+PHXVKOJYObY=;
+        b=MpB8NlL8hlbMyESgZVX99Ty1fdq78y3fryfP6Z66clTzqlkb8B3oIYbEqLEWinClyp
+         VHXWHfta6vdgysCzFQqVKHGz6CUKhmlbG3zpgca0c//8qc30xNfdaVFS/PbEmtHS4NYK
+         eFjQ/DyHktLjG/c8j4cSVv3g4OZwy0giUTax+AMbOrEKUap156qaUZr+CppF0E3/5ePE
+         Snq8rm8hbt7Q7/aA9WVYVXTh/tK2iE7kfHIxybtJUNMh4zvuqe0IdGuUYJjuyJ4RGQeg
+         2E7gdQTrBcL9+WXnwubvpN0K/TSPrRnB/74tkg++rIwUo2r6lUQ9W6IHhosC9MtefBmv
+         ERdg==
+X-Forwarded-Encrypted: i=1; AL+hErGfGE2bLCWeHMZj3khxBI7+EipOhcaT08zfgwEjvgrgUcJeGwM1kvOtajkrdsAn4S6ub2InyuqYNkPrcqvBfyucRK0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfBqOovq81ljm9hVdtpiy5VTJ4UWVv8PII5/wBLE9BAUhVtw2y
+	8J1ZWrU5MNlu+Ymgi6WMuQv2NkJunjebbjNuwaK8RmjjRDMel13Z98TfsaqFN+4XEgvo3JmELWh
+	TVw3HT3efg+rJyvuPwx83cA==
+X-Received: from wrik5.prod.google.com ([2002:a5d:6d45:0:b0:4de:fe2:1cbc])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600d:106:b0:4bb:e1df:7a8c with SMTP id 5b1f17b1804b1-4bc27a0d9e6mr1934075e9.8.1796926280029;
- Thu, 10 Dec 2026 10:11:20 -0800 (PST)
-Date: Thu, 10 Dec 2026 18:05:42 +0000
+ 2002:a05:6000:2c13:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4e33f9d117dmr46290f8f.46.1796926277019;
+ Thu, 10 Dec 2026 10:11:17 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:05:39 +0000
 In-Reply-To: <20261210180542.276431-1-vdonnefort@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,159 +81,186 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261210180542.276431-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210180542.276431-5-vdonnefort@google.com>
-Subject: [PATCH v3 4/4] Documentation/rv: Add tracing:rb_head monitor documentation
+Message-ID: <20261210180542.276431-2-vdonnefort@google.com>
+Subject: [PATCH v3 1/4] ring-buffer: Let the reader spin on head page update
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
 Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
+	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>, 
+	Breno Leitao <leitao@debian.org>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Document the tracing RV monitor container and the rb_head automaton for
-the tracing ring buffer.
+When a writer hits the head page, it needs to move it. The update
+happens in two steps: first it swaps the HEAD link for UPDATE and then
+swaps the following from NORMAL to HEAD. However, if a stale
+cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
+find HEAD directly and allow swapping.
 
+This is where things get hairy. If an outer update is interrupted before
+setting HEAD, a nested writer finishes the update first. Another CPU
+running trace_pipe can swap that newly installed head page with its
+reader page. Now back to the outer writer. It resumes and tries to swap
+the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
+fatal for the ring buffer.
+
+To prevent the race, mark the newly moved head links with HEAD_UPDATE
+(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
+outer writer exits rb_handle_head_page(). This effectively keeps the
+reader spinning.
+
+Fixes: 77ae365eca89 ("ring-buffer: make lockless")
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
+Cc: stable@vger.kernel.org
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- Documentation/trace/rv/index.rst           |   1 +
- Documentation/trace/rv/monitor_tracing.rst | 108 +++++++++++++++++++++
- kernel/trace/rv/monitors/rb_head/Kconfig   |   2 +-
- 3 files changed, 110 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/trace/rv/monitor_tracing.rst
+ kernel/trace/ring_buffer.c | 76 +++++++++++++++++++++++++++++---------
+ 1 file changed, 58 insertions(+), 18 deletions(-)
 
-diff --git a/Documentation/trace/rv/index.rst b/Documentation/trace/rv/index.rst
-index 29769f06bb0f..6b334a06d6cc 100644
---- a/Documentation/trace/rv/index.rst
-+++ b/Documentation/trace/rv/index.rst
-@@ -18,3 +18,4 @@ Runtime Verification
-    monitor_rtapp.rst
-    monitor_stall.rst
-    monitor_deadline.rst
-+   monitor_tracing.rst
-diff --git a/Documentation/trace/rv/monitor_tracing.rst b/Documentation/trace/rv/monitor_tracing.rst
-new file mode 100644
-index 000000000000..88f8bdc49c06
---- /dev/null
-+++ b/Documentation/trace/rv/monitor_tracing.rst
-@@ -0,0 +1,108 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+Tracing monitors
-+================
-+
-+- Name: tracing
-+- Type: container for multiple monitors
-+- Author: Vincent Donnefort <vdonnefort@google.com>
-+
-+Description
-+-----------
-+
-+The tracing monitor is a set of specifications to verify internal invariants
-+of the tracing subsystem.
-+
-+Specifications
-+--------------
-+
-+Monitor rb_head
-+~~~~~~~~~~~~~~~
-+
-+The ``rb_head`` per-CPU hybrid automaton verifies ring-buffer head page flag
-+transitions in ``rb_handle_head_page()``.
-+
-+When a writer moves the head page in overwrite mode, it transitions the head
-+link from ``RB_PAGE_HEAD`` to ``RB_PAGE_UPDATE``, marks the new head link with
-+``RB_PAGE_HEAD_UPDATE`` (keeping concurrent readers spinning), clears the old
-+``RB_PAGE_UPDATE`` link to ``RB_PAGE_NORMAL``, and finally converts the
-+remaining ``RB_PAGE_HEAD_UPDATE`` link back to ``RB_PAGE_HEAD`` once the outer
-+writer exits ``rb_handle_head_page()``.
-+
-+Each state transition corresponds to a single link modification in
-+``rb_head_page_set()``. The ``update_head_update`` state represents the
-+intermediate phase where the ring buffer contains at least one
-+``RB_PAGE_UPDATE`` link and at least one ``RB_PAGE_HEAD_UPDATE`` link. Only
-+the outer writer can transition the monitor back to the stable ``head``
-+state::
-+
-+                                              |
-+                                              v
-+                                   #======================#
-+   +------------------------------>H         head         H
-+   |                               #======================#
-+   |                                          | set_update
-+   |                                          | (base=c; u=1, h=0)
-+   |                                          v
-+   |                               +----------------------+
-+   |            +----------------->|        update        |
-+   |            |                  +----------------------+
-+   |            ^                             | set_head_update
-+   |            | set_update_nested           | (c >= base; h++)
-+   |            | (c > base && h >= 1;        v
-+   |            |  u++, h--)       +----------------------+
-+   |            +------------------|  update_head_update  |---+
-+   |            |                  +----------------------+   |
-+   |            |                             |     ^         | *
-+   |            |                             |     +---------+
-+   | set_head   |                             |
-+   | (c == base,|                             | clear_last_update
-+   |  u == 0,   |                             | (c >= base, u == 1,
-+   |  h == 1;   ^                             |  h == 1; u--)
-+   |  h--)      |                             v
-+   |            |                  +----------------------+
-+   |            +------------------|     head_update      |
-+   |                               +----------------------+
-+   |                                          |
-+   +------------------------------------------+
-+
-+  * update_head_update self-loop (all require c >= base):
-+    - set_head_update   (h++)
-+    - clear_head_update (h > 1; h--)
-+    - clear_update      (u > 0; u--)
-+
-+Environment variables tracked per CPU:
-+
-+- ``committing`` (``c``): current ``cpu_buffer->committing`` nesting depth.
-+- ``base_committing`` (``base``): outer writer's ``committing`` depth, latched
-+  on ``head`` -> ``update``.
-+- ``nr_update`` (``u``): number of live ``RB_PAGE_UPDATE`` links.
-+- ``nr_head_update`` (``h``): number of live ``RB_PAGE_HEAD_UPDATE`` links.
-+
-+Events and corresponding flag transitions:
-+
-+- ``set_update``: ``RB_PAGE_HEAD`` -> ``RB_PAGE_UPDATE`` (outer writer starts
-+  moving the head).
-+- ``set_update_nested``: ``RB_PAGE_HEAD_UPDATE`` -> ``RB_PAGE_UPDATE`` (nested
-+  writer interrupts an in-progress update and moves the head further).
-+- ``set_head_update``: ``RB_PAGE_NORMAL`` -> ``RB_PAGE_HEAD_UPDATE`` (install
-+  a new head link while keeping readers spinning).
-+- ``clear_head_update``: ``RB_PAGE_HEAD_UPDATE`` -> ``RB_PAGE_NORMAL`` (revert
-+  a stale ``RB_PAGE_HEAD_UPDATE`` link after interrupts moved ``tail_page``
-+  past ``next_page``).
-+- ``clear_update``: ``RB_PAGE_UPDATE`` -> ``RB_PAGE_NORMAL`` (clear an
-+  ``RB_PAGE_UPDATE`` link while other ``RB_PAGE_UPDATE`` or extra
-+  ``RB_PAGE_HEAD_UPDATE`` links remain).
-+- ``clear_last_update``: ``RB_PAGE_UPDATE`` -> ``RB_PAGE_NORMAL`` when
-+  ``nr_update == 1`` and ``nr_head_update == 1`` (all ``RB_PAGE_UPDATE`` links
-+  are now cleared, leaving a single ``RB_PAGE_HEAD_UPDATE`` link).
-+- ``set_head``: ``RB_PAGE_HEAD_UPDATE`` -> ``RB_PAGE_HEAD`` (outer writer
-+  releases readers and returns the monitor to ``head``).
-+
-+Because the monitor state is per-CPU, switching between different ring-buffer
-+instances on the same CPU resets the monitor to re-sync at the next
-+``RB_PAGE_HEAD``. Likewise, if a transition cannot be paired with the
-+tracepoint (due to an NMI, recursive tracing, or an RCU extended quiescent
-+state), the reset is deferred to the next observed update.
-+
-+Graphviz Dot file in ``tools/verification/models/tracing/rb_head.dot``.
-diff --git a/kernel/trace/rv/monitors/rb_head/Kconfig b/kernel/trace/rv/monitors/rb_head/Kconfig
-index 0b11dde9df2f..7a8c1b802831 100644
---- a/kernel/trace/rv/monitors/rb_head/Kconfig
-+++ b/kernel/trace/rv/monitors/rb_head/Kconfig
-@@ -13,4 +13,4 @@ config RV_MON_RB_HEAD
- 	  This monitor is part of the tracing monitors collection.
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index a5a0adc934fa..f2048267e2e8 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -1306,6 +1306,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_time_stamp);
+ #define RB_PAGE_NORMAL		0UL
+ #define RB_PAGE_HEAD		1UL
+ #define RB_PAGE_UPDATE		2UL
++#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
  
- 	  For further information, see:
--	    Documentation/trace/rv/runtime-verification.rst
-+	    Documentation/trace/rv/monitor_tracing.rst
+ 
+ #define RB_FLAG_MASK		3UL
+@@ -1455,6 +1456,15 @@ static int rb_head_page_set_head(struct ring_buffer_per_cpu *cpu_buffer,
+ 				old_flag, RB_PAGE_HEAD);
+ }
+ 
++static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
++					struct buffer_page *head,
++					struct buffer_page *prev,
++					int old_flag)
++{
++	return rb_head_page_set(cpu_buffer, head, prev,
++				old_flag, RB_PAGE_HEAD_UPDATE);
++}
++
+ static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
+ 				   struct buffer_page *head,
+ 				   struct buffer_page *prev,
+@@ -3708,18 +3718,23 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
+ 				       RB_PAGE_HEAD);
+ 
++	/* We have interrupted an update */
++	if (type == RB_PAGE_HEAD_UPDATE)
++		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
++					       RB_PAGE_HEAD_UPDATE);
++
+ 	/*
+ 	 * type can be one of four:
+-	 *  NORMAL - an interrupt already moved it for us
+-	 *  HEAD   - we are the first to get here.
+-	 *  UPDATE - we are the interrupt interrupting
+-	 *           a current move.
+-	 *  MOVED  - a reader on another CPU moved the next
+-	 *           pointer to its reader page. Give up
+-	 *           and try again.
++	 *  NORMAL      - an interrupt already moved it for us
++	 *  HEAD	- we are the first to get here.
++	 *  UPDATE |    - we are the interrupt interrupting a current move
++	 *  HEAD_UPDATE
++	 *  MOVED	- a reader on another CPU moved the next pointer to its
++	 *		  reader page. Give up and try again.
+ 	 */
+ 
+ 	switch (type) {
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_HEAD:
+ 		/*
+ 		 * We changed the head to UPDATE, thus
+@@ -3782,8 +3797,8 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	new_head = next_page;
+ 	rb_inc_page(&new_head);
+ 
+-	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
+-				    RB_PAGE_NORMAL);
++	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
++					   RB_PAGE_NORMAL);
+ 
+ 	/*
+ 	 * Valid returns are:
+@@ -3794,7 +3809,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 *               the page forward again.
+ 	 */
+ 	switch (ret) {
+-	case RB_PAGE_HEAD:
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_NORMAL:
+ 		/* OK */
+ 		break;
+@@ -3808,7 +3823,7 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 * set the head up, then more interrupts came in
+ 	 * and moved it again. When we get back here,
+ 	 * the page would have been set to NORMAL but we
+-	 * just set it back to HEAD.
++	 * just set it back to HEAD_UPDATE.
+ 	 *
+ 	 * How do you detect this? Well, if that happened
+ 	 * the tail page would have moved.
+@@ -3825,15 +3840,11 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 		    buffer_tail_page != next_page)
+ 			rb_head_page_set_normal(cpu_buffer, new_head,
+ 						next_page,
+-						RB_PAGE_HEAD);
++						RB_PAGE_HEAD_UPDATE);
+ 	}
+ 
+-	/*
+-	 * If this was the outer most commit (the one that
+-	 * changed the original pointer from HEAD to UPDATE),
+-	 * then it is up to us to reset it to NORMAL.
+-	 */
+-	if (type == RB_PAGE_HEAD) {
++	/* If this commit set the UPDATE link, reset it to NORMAL */
++	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
+ 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
+ 					      tail_page,
+ 					      RB_PAGE_UPDATE);
+@@ -3842,6 +3853,35 @@ rb_handle_head_page(struct ring_buffer_per_cpu *cpu_buffer,
+ 			return -1;
+ 	}
+ 
++	/*
++	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
++	 * to HEAD, effectively releasing the reader.
++	 */
++	if (type == RB_PAGE_HEAD) {
++		struct buffer_page *prev_page = next_page;
++
++		while (1) {
++			/* Interrupts might have moved the head further */
++			while (!rb_is_head_page(new_head, &prev_page->list)) {
++				prev_page = new_head;
++				rb_inc_page(&new_head);
++				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
++					return -1;
++			}
++
++			/* Try to release the reader */
++			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
++						    RB_PAGE_HEAD_UPDATE);
++			if (ret == RB_PAGE_HEAD_UPDATE)
++				break;
++			if (ret == RB_PAGE_NORMAL)
++				continue;
++
++			RB_WARN_ON(cpu_buffer, 1);
++			return -1;
++		}
++	}
++
+ 	return 0;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
