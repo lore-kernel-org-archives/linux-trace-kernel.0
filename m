@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796918150;
-	b=KVXVpszPlOdoJcnBFKoUbSUB8snux39NA+2RYVEUJB6U2y9+LJLYPa5NwHMvsnpRrMg4
-	 NeJYX8kIobXJ/oaakVcxauPmJj3/0FJ0syIztqcAM/NJrzopHz9VflSKa/uff0Id913hm
-	 OHRU6jI0lOO0iYvVmNUQs8GU2tpEiOhLC5dzXvkPpP46Dz7m4gPZ4dwfWY/PIrGs/OUg3
-	 yNL73MCl/+gqE12zaA4J9xXciQJcLC4qZ5cC3AkcbV6/ju2+hasq5L9fu+e9mqYhoq4W8
-	 McEaKqHdG8B26ihYo1cprPUJLdfvD14Uv2Za60qqP73yyM9U1Bdr6ArKSkD/xfFnmUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
-	b=tAOQldEE1Ksj5TVkIQJU3rSy1TPoXUAgSjp/B+7pviyGlwWlEXsq9XF7mutPFIPczXov
-	 NtPC2wo1VTEeZMSnKZOdjx0FMqflacXPJMKA3NZdrk+KmxZGTfgSBiluj3GmJ99Zv/4BE
-	 b3AS5AR051ZrwGJPTJYjbGc3L4DMJ6ap8iEpUNG8Ulkg4rWP3oFzSXqy0EhqFe3UCVQn5
-	 mlbmww48ZwRwnyHwt85fbvit8/ZxDQw/5EaW/eWrmppKgtQxvzdzj1zJrgqukxwtSrEep
-	 oLbzv5DiH8gx8Dux4ml8zpNIQRmxBTJ+HDrd/Su1aCa93DUdnGKnlUz/ARugdXAVkBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ari06EuB;
-	arc=fail smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796918305;
+	b=vdMrlyetNbz6K72ElGcwNtIxLb8uSo+IdOM/jCUptIToiQfwL7DjpinA+PJrr1wHv1OA
+	 I/Yf7y9ezx0t8QqRAqRXcsq88IcCarB9tt6Bt9BsZfXI2KiOaDxIQnTKQloP601RM5Isf
+	 vjEdUcN/s+u6hX63nGLno9z5Rxejag1YDOAScJMNB66KiQAg049Vbn9XPOeert4FqffsQ
+	 3bPk/MQZUcHJrWGAUDm8WL/PA6BqUpZeYwY42wd+uP1qr/jOu1GHvtx4iKdAE5nTF+wIT
+	 plr5DZ19TJKkns6bnBoDyRmDPB9PKsf+dsX1YjhOOLx3mPtYUpzFdgBIeuicRGOinLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918305;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bTIfrMJSTzY68l3PRA+AFKmA6s0vX8V5c4Ci5RWZhng=;
+	b=NHIHG2QMsqEQodIUy6bVXG7v1HN8kmeN4LU7HXN46vhFB63u/ezokfP3wEE3DYQ2XSyL
+	 vnyIyaeCFyf2Wb5xRek1gBZt2898SXWXIWXpxry8s/I/+Jk19rtEAg6juWqH0ZMxoBswX
+	 FuPSGywwvQGyfekLv855EavLRg60L8Rm/huM0w1OpQaQAMyubrdISQjfNyNkEtnF+eAV4
+	 KczyTf33Yyv4zapdg42Aybhijk/XAPNb8tqjHtUtPUqQieyxuNcBHENFIOTpuRSGSuvpD
+	 fyxE844ZNFecIM3I2jsS7RQg6hckqvw0aIS8Yvkr5TXacLugGCUHv17MgLWGS79RyGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ3oiSau;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A72606A33A
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:55:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A72606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCE8606A329
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ari06EuB
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c516a192844so329844466b.1
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:55:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796918149; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J1uKmKcJyZ5e4JXAbTvWv7uMtNUFhnju0tvd6oeEZaNfVMcUNSR7u/AHNBrpSdF42X
-         wuLnK3MnibOknnLggy+VZhW0mAYb7JWM6G6ZWwTt12TBi6wDDRke6AwqvpBBoBW14TtR
-         pa6hiKut8n9iLzPGJGouzYOZ2XEYDNJ9ki6lrRXKt28/9AyFhL69sdlI55Wq2NDvkCzx
-         PfVEETiWDNz4xyjIJX3NjZ1DFVXBU+l+sMV+MKYj7DUUHScQ0DFvZuvWBA3ZhBAEGWh7
-         JmMEC+S/Kzytj6zWAJdYut2q7eiLqm6A25+WBRIVwKxQflUS3XmAuRTQFTEvPhrdWX/W
-         d7qQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
-        fh=Yl9SJvULjQl93eQ+izyMGAI6g8YcJD72jD3Qd6JYXrY=;
-        b=hjNOd7F8lZC2aT9XHOQq2QECTp/fxWmTE9elpQAm8NnSaBuIXfnzvtivzXfRPr8Q8I
-         2/n099dCUWm0f/xZrDNtgUTrlBnbk6DuSnZkkJyxV2qiwGsb2Hg1D8x16YOVIdYyttAy
-         I8tMsbA61s6A90zYdOt7SsbjBFgOahVLFeNIHWOAMobwVZResZBKmYzebyXZp9knveEQ
-         viWwmx1s7C9F30syhlQgbQWyhNl2aw590BX0ZyPBgQdRH7TnyUvo0+5mRYR/UZjHCYAc
-         2hmDz+FyPKOu45mWM65Yt1nusjv5ZtGM5smt5A3gYN/gpBrkg+nXkZ+nRNle34ThD78a
-         SMPw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796918149; x=1797522949; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
-        b=ari06EuBjftn48efT93JjEuTj+0ggs9/G8BTsKevIg8DSLKw6aE8vjD0ZETaxQkU1K
-         0oogiivGXWQ82/g8EsK0t0ZxiIbJBwUUIUzTWjmUGao97viUraFb2VoIa4x+A8WOnyZO
-         BhEnGGgTsHu9JksARYOcFHEcPQJchuxsceWy+gtZNMY9XrslrxwlS5qjxqPZ/PCPzRNl
-         Hj8Ui/HLwlp/1nHQ2gqAFbN5SwCFtn1DqL0+eutUCpcZ5UMC8yXHjQuXZqbY0g+ZsgXH
-         yzszYqqQnK50BoyxE6WaLqFqBJ+mW7JBp6HuO4LanoX8bHXduncf4o6vz4W1W3XKj1GP
-         h/jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918149; x=1797522949;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
-        b=d/AOKgx9TG82ZjPaoqUxAWmg4Z8iOZfWpfEvNnbwDvQeVKs9nJG4azd1zNiUVH673M
-         n4olAPRokKdbDbqI3Um33tOcwzmO5GOHgwLXvlubZt9E5AbOzwjZHoFe1AvnqVzetLN8
-         FJejGXh4pgVZYfK6G0/DcEuX7TmgmckYdXa6bR+/5Gm4c0thM7kzO0tJcUpwQlEEu+/O
-         90ajn4bBp+AJ33Gia20dyrl3O85XD9nmcJjE0/ROEayHQd7/fUravp8SqxOTiVhn/YbY
-         35jk1sD1uenqO8hb/PWR9VyWUYhmFoqitFwK7nbJIcqDaH7r8+HyvCx0/WjNqTwU7cpY
-         vM2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEdKJBJjaEd9hsZTZZM3wIqFMPecYQmv9Mm+mRfZZyL/cy8duJXQ/nMo7bqOmKjVVTSmV5BWRjuRglPqgVwuwbsDYM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJ1EUV5CyFzZV4FfT6ZZ/Nb8/v19PxrInRWtd0fQXP6A1bC0pL
-	4cHHhPYVQ+my81zUaKOkX6W6lO5E3frrsToATGBvATS8+Tfyk8BMt+xzddZOlvK0U5HfpS95iM8
-	zt8mtmh5gPkkKB11AFOXJ8DACvu4VlLoHzKZ1JltT
-X-Gm-Gg: AZFdTZdlm8hx7aMgt50vnfmvl0d3KPr4ltH84cVQdNW7nQNMBGRlhehQWagIpV97+Qt
-	D7pThOK+B8WLchLzyjDP0C/uNoAwmWoemwU02InZwNO8/mK0h2JR4+8dy/Eim3Bn6KQvF7u8vYG
-	lvnC47XnHss9YCuZF0hWui9EWxuQXLFEiTT9vzkBXfWSk4ucSPT207yT3v32xr2SaGTve1E/r80
-	/XuRb6+t8Ed6kZZD0bdIg0a7sNOmo8kkMbKNZBJT9a9mcOquLPWqfuxLnRL8WZqkghq79eYryzT
-	1LdqS9KoTBNZvP9gkfYQNDJZr6QLUo3GoynUDbLDAnH+WRx+sFDUGGPdvuoHEQxzvEJY0/FobaE
-	0Wvdzta4fnQW7j/Yq5isG/J0dEmjoqhcEOQH9QOvIyvxx5S26SN8uFYYXj+mx5QfkXnfpxx6OmG
-	BXrFrCZwhh6loK6k2Qu3ObqmzBNNIMIe81MiS694mZfojIEkLLa3HDG6PQ7ZKV5yOPY0b5JyHEV
-	ndCEUaN4/jnj048SHGt37UPkhxTta0rsNWUIWZ0keNYqsPimHf0kU4=
-X-Received: by 2002:a17:906:3e11:b0:c55:8af2:d1d5 with SMTP id
- a640c23a62f3a-c559647436fmr348550666b.39.1796918147961; Thu, 10 Dec 2026
- 07:55:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ3oiSau
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF2E1F00936;
+	Thu, 10 Dec 2026 15:58:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796918305;
+	bh=bTIfrMJSTzY68l3PRA+AFKmA6s0vX8V5c4Ci5RWZhng=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fQ3oiSauHCgWH/PDHZMMjA82cY0ycYmEw4SvdnGpfPUrQ0+LUbGALlLuTRWdUHL3C
+	 T9Ueh85i1mkOEGuMN+warpao3eI3F7bfGcmTF2h+P05D205ppwUphFDISsjv9McSii
+	 SwXY90ID4MrkcqeggbixEyWqMBbke0aosEVto4ptVB5cqp51Nnx3pL4IQ0ogy1EbGm
+	 mg1NHlhIVdow1uFJJX6v/xHgClIYQEuOHnzd/XIbwt4s0cSa3lJcZ5T795AUDaU51n
+	 +mYIDmYPDbNCSrVoEUns0r29gsOSt6hGv+8OQNpG4J5EXz4HE2CR61seSt0GVaKO1u
+	 UHByyAHLcF3jw==
+Message-ID: <sashiko-outbox-261528@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] tracing: evaluate CALLER_ADDR1 only when an irq
+ toggle consumer is enabled
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yiwei Lin" <s921975628@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261210154505.50598-2-s921975628@gmail.com>
+References: <20261210154505.50598-1-s921975628@gmail.com>
+ <20261210154505.50598-2-s921975628@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,108 +61,181 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-10-jthoughton@google.com> <20261210101100.143fade6@pumpkin>
-In-Reply-To: <20261210101100.143fade6@pumpkin>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 10 Dec 2026 10:55:01 -0500
-X-Gm-Features: Aa3M54q-4iNP2XkXZGRjHg7-dh8gFNsZnWTufnG39vMD4lLJPSxUc1Iz4nKsUCY
-Message-ID: <CADrL8HXiSc-xi1Ni8vE-Ds+=zNtLM0LFy-125qgYW72rT+m_iA@mail.gmail.com>
-Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 15:58:25 +0000
 
-On Thu, Dec 10, 2026 at 5:11=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed,  9 Dec 2026 16:38:29 +0000
-> James Houghton <jthoughton@google.com> wrote:
->
-> > uaccess_without_mm() is inlined into every user copy, including every
-> > copy_{to,from}_user() call site on architectures that inline user copie=
-s
-> > (such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
-> > adds either a __bug_table entry or an inline slowpath call.
-> >
-> > Keep the NULL current->mm check inline, but move the warning into a
-> > single out-of-line, __cold function, uaccess_warn_without_mm().
-> >
-> > The trade-off is that only the first offending access in the system
-> > warns, rather than the first one from each call site. The stack trace
-> > still identifies the caller, and the access is refused either way.
->
-> This also adds a function call to a code which might otherwise not
-> contain one - so reducing the number of registers available.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] tracing: tracer_hardirqs_active() returns true under
+  preemptoff tracer
+- [Medium] tracing: gating tracer_hardirqs_on() leaves tracing_cpu stuck
+  at 1
+- [Low] tracing: plain stores to irqsoff_tracer_enabled race with
+  READ_ONCE()
+- [Low] tracing: irq_toggle_traced() bypasses lockdep rcu_is_watching()
+  check
+--
 
-Yeah good point. I don't think this is an issue. Maybe I spent a
-little too long looking into this, but I wanted to be quite
-comprehensive... :)
+commit d9ec79f2f3ddb779b65aaa0c42c9099352e0289b
+Author: Yiwei Lin <s921975628@gmail.com>
 
-s390 is the only somewhat concerning case, but I think the text size
-measurement I already did shows it isn't important. Let me explain.
+tracing: evaluate CALLER_ADDR1 only when an irq toggle consumer is enabled
 
-For architectures that don't define INLINE_COPY_USER:
- - `copy_{to,from}_user()` already calls the out-of-line
-`_copy_{to,from}_user()`. Perhaps this could be inlined with LTO, but
-my tests with CONFIG_LTO_CLANG_THIN=3Dy revealed no inlining. (Results
-below.)
- - `__copy_{to,from}_user{,_inatomic}()` on powerpc/riscv/alpha calls
-out-of-line assembly (like the non-s390 INLINE_COPY_USER cases below).
- - `__copy_{to,from}_user{,_inatomic}()` on x86_64 is genuinely a leaf
-function right now, so that case regresses, you're right. But there
-aren't many callers, and I'm looking into removing these entirely as
-well. (Perhaps this line of discussion will come up again in that
-series.)
+This commit exposes irqsoff_tracer_enabled and guards the CALLER_ADDR1
+evaluation, irq_enable/irq_disable tracepoints, and
+tracer_hardirqs_on/off() calls behind a check that either the tracepoint
+or the irqsoff tracer is active.
 
-For most architectures that define INLINE_COPY_USER (arm, arm64,
-loongarch, mips, sparc), notably excepting s390:
-raw_copy_{to,from}_user() calls assembly defined in a different .S
-translation unit. AFAIA, the compiler will never inline this, and no
-forms of LTO that exist today will inline this.
+> diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+> index ff08474d6e798..975980e8521cd 100644
+> --- a/kernel/trace/trace.h
+> +++ b/kernel/trace/trace.h
+> @@ -2370,9 +2370,15 @@ static inline void tracer_preempt_on(unsigned long=
+ a0, unsigned long a1) { }
+>  static inline void tracer_preempt_off(unsigned long a0, unsigned long a1=
+) { }
+>  #endif
+>  #ifdef CONFIG_IRQSOFF_TRACER
+> +extern int irqsoff_tracer_enabled;
+> +static inline bool tracer_hardirqs_active(void)
+> +{
+> +	return READ_ONCE(irqsoff_tracer_enabled);
+> +}
 
-For s390, raw_copy_{to,from}_user() is in fact inlined, so we could
-genuinely be losing registers here.
-Some .text size results for s390:
- - Without this series: 21,008,672 B
- - Without this patch: +46,195 B (+0.220%)
- - With this patch: +54,440 B (+0.259%), delta: +8,245 B (+0.039%)
+[Severity: Medium]
+Does tracer_hardirqs_active() still return true when only the preemptoff
+tracer is running?
 
-+0.039% extra text doesn't strike me as concerning.
+preemptoff_tracer_init() sets trace_type =3D TRACER_PREEMPT_OFF without
+TRACER_IRQS_OFF, then calls __irqsoff_tracer_init() ->
+start_irqsoff_tracer(), which sets irqsoff_tracer_enabled =3D 1.  While
+preemptoff is active on a kernel with CONFIG_IRQSOFF_TRACER enabled,
+irq_toggle_traced() evaluates true on every IRQ toggle, running
+CALLER_ADDR1 and calling tracer_hardirqs_on()/tracer_hardirqs_off() even
+though irq_trace() immediately bails out because TRACER_IRQS_OFF is clear.
+That defeats the optimization under preemptoff and inflates measured
+preemptoff latencies whenever IRQs are toggled while preemption is
+disabled.
 
-For completeness, here's the __bug_table size:
- - Without this series: 178,480 B
- - Without this patch: +19,152 B (+10.731%)
- - With this patch: +96 B (+0.054%)
+> diff --git a/kernel/trace/trace_irqsoff.c b/kernel/trace/trace_irqsoff.c
+> index 17673905907c0..04cde1bd186b8 100644
+> --- a/kernel/trace/trace_irqsoff.c
+> +++ b/kernel/trace/trace_irqsoff.c
 
-And the x86_64 defconfig + KVM, CONFIG_LTO_CLANG_THIN results:
+[ ... ]
 
-Non-LTO (LLVM=3D1):
- - call/jmp to _copy_from_user: 808
- - call/jmp to _copy_to_user: 660
- - call/jmp to uaccess_warn_without_mm: 54
+> @@ -558,16 +558,16 @@ static int start_irqsoff_tracer(struct trace_array =
+*tr, int graph)
+>  	ret =3D register_irqsoff_function(tr, graph, 0);
+> =20
+>  	if (!ret && tracing_is_enabled())
+> -		tracer_enabled =3D 1;
+> +		irqsoff_tracer_enabled =3D 1;
+>  	else
+> -		tracer_enabled =3D 0;
+> +		irqsoff_tracer_enabled =3D 0;
+> =20
+>  	return ret;
+>  }
+> =20
+>  static void stop_irqsoff_tracer(struct trace_array *tr, int graph)
+>  {
+> -	tracer_enabled =3D 0;
+> +	irqsoff_tracer_enabled =3D 0;
+> =20
+>  	unregister_irqsoff_function(tr, graph);
+>  }
 
-CONFIG_LTO_CLANG_THIN=3Dy:
- - call/jmp to _copy_from_user: 808 (+0)
- - call/jmp to _copy_to_user: 663 (+3)
- - call/jmp to uaccess_warn_without_mm: 55 (+1)
+[Severity: Low]
+Should these stores to irqsoff_tracer_enabled (and the ones in
+irqsoff_tracer_start() and irqsoff_tracer_stop()) use WRITE_ONCE()?
 
-Thanks for making me look into this!
+tracer_hardirqs_active() now reads irqsoff_tracer_enabled concurrently on
+every IRQ toggle with READ_ONCE(), so leaving these writes unmarked causes
+a KCSAN data race when starting or stopping latency tracing.
 
-James
+> diff --git a/kernel/trace/trace_preemptirq.c b/kernel/trace/trace_preempt=
+irq.c
+> index b63e3558948f7..5d1a09b6d203b 100644
+> --- a/kernel/trace/trace_preemptirq.c
+> +++ b/kernel/trace/trace_preemptirq.c
+> @@ -47,6 +47,9 @@
+>  #endif
+> =20
+>  #ifdef CONFIG_TRACE_IRQFLAGS
+> +#define irq_toggle_traced(point)	\
+> +	(__trace_##point##_enabled() || tracer_hardirqs_active())
+> +
+
+[Severity: Low]
+Does using __trace_##point##_enabled() here bypass the CONFIG_LOCKDEP
+rcu_is_watching() check on CONFIG_ARCH_WANTS_NO_INSTR architectures?
+
+Previously, trace() expanded directly to trace_##point() under
+CONFIG_ARCH_WANTS_NO_INSTR, which unconditionally ran
+WARN_ONCE(!rcu_is_watching(), ...) even when the tracepoint was disabled.
+Because __trace_##point##_enabled() skips that check, neither
+trace_##point() nor trace_##point##_enabled() runs when tracing is
+inactive, hiding calls to trace_hardirqs_on/off() from RCU-not-watching
+contexts during lockdep testing.  Using trace_##point##_enabled() under
+CONFIG_ARCH_WANTS_NO_INSTR would preserve the check.
+
+> @@ -59,8 +62,12 @@ static DEFINE_PER_CPU(int, tracing_irq_cpu);
+>  void trace_hardirqs_on_prepare(void)
+>  {
+>  	if (this_cpu_read(tracing_irq_cpu)) {
+> -		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
+> -		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
+> +		if (irq_toggle_traced(irq_enable)) {
+> +			unsigned long a1 =3D CALLER_ADDR1;
+> +
+> +			trace(irq_enable, TP_ARGS(CALLER_ADDR0, a1));
+> +			tracer_hardirqs_on(CALLER_ADDR0, a1);
+> +		}
+>  		this_cpu_write(tracing_irq_cpu, 0);
+>  	}
+>  }
+> @@ -70,8 +77,12 @@ NOKPROBE_SYMBOL(trace_hardirqs_on_prepare);
+>  void trace_hardirqs_on(void)
+>  {
+>  	if (this_cpu_read(tracing_irq_cpu)) {
+> -		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
+> -		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
+> +		if (irq_toggle_traced(irq_enable)) {
+> +			unsigned long a1 =3D CALLER_ADDR1;
+> +
+> +			trace(irq_enable, TP_ARGS(CALLER_ADDR0, a1));
+> +			tracer_hardirqs_on(CALLER_ADDR0, a1);
+> +		}
+>  		this_cpu_write(tracing_irq_cpu, 0);
+>  	}
+
+[Severity: Medium]
+Can gating tracer_hardirqs_on() leave per_cpu(tracing_cpu, cpu) stuck at 1
+when tracing is paused or switched while another CPU has IRQs disabled?
+
+CPU0                                CPU1
+trace_hardirqs_off()
+  tracer_hardirqs_off()
+    start_critical_timing()
+      per_cpu(tracing_cpu, 0) =3D 1
+                                    irqsoff_tracer_stop()
+                                      irqsoff_tracer_enabled =3D 0
+trace_hardirqs_on()
+  irq_toggle_traced() -> false
+  /* skips tracer_hardirqs_on() */  <-- tracing_cpu stays 1
+
+stop_critical_timing() intentionally clears per_cpu(tracing_cpu, cpu)
+before checking irqsoff_tracer_enabled, because neither
+irqsoff_tracer_stop() nor stop_irqsoff_tracer() clears it across CPUs.
+
+While paused via tracing_on =3D 0, func_prolog_dec() only checks
+per_cpu(tracing_cpu, cpu), so CPU0 continues incurring function/graph
+tracing overhead.  When tracing later resumes, start_critical_timing()
+returns early because tracing_cpu is already 1, leaving stale
+data->preempt_timestamp and data->critical_start; the next
+stop_critical_timing() then reports a bogus max_latency spanning the
+entire stopped interval and overwrites the max trace snapshot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210154505.5059=
+8-1-s921975628@gmail.com?part=3D1
