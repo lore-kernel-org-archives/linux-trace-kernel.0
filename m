@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918305;
-	b=vdMrlyetNbz6K72ElGcwNtIxLb8uSo+IdOM/jCUptIToiQfwL7DjpinA+PJrr1wHv1OA
-	 I/Yf7y9ezx0t8QqRAqRXcsq88IcCarB9tt6Bt9BsZfXI2KiOaDxIQnTKQloP601RM5Isf
-	 vjEdUcN/s+u6hX63nGLno9z5Rxejag1YDOAScJMNB66KiQAg049Vbn9XPOeert4FqffsQ
-	 3bPk/MQZUcHJrWGAUDm8WL/PA6BqUpZeYwY42wd+uP1qr/jOu1GHvtx4iKdAE5nTF+wIT
-	 plr5DZ19TJKkns6bnBoDyRmDPB9PKsf+dsX1YjhOOLx3mPtYUpzFdgBIeuicRGOinLg==
+	t=1796918920;
+	b=j+1relTamvvrNDLAOXoaYSvByi9p7e6/cgDV8z3VNwOYTc4Skym0Uvg1A5rZgv5RAQRD
+	 m2ii93sl1hGhceT1V+Hjphqz6qdZLlsbSPavOSTqrsNXl2hsH3Q5BOcuxDXAJ9AohY9wq
+	 n5m2R8IFuulkhwL1NB3sasB0QTRsmI9Es3MUFEpmdP3XfYskjLLDOhNdj6Sarm+Q6gpnB
+	 uiJ0p/TVIJgnPbZk+R1fY+OAxK3jrZLsNibzyVV9yNi2Yg2sGnw26gcZ0c+41MMfDmxcN
+	 QUfY1XbxKgfZMEI94tAmYpVERU5aQQCbHoEXRyHEb4rgTqo2VDrJ8g7oMA5D2m0Ljjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918920;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bTIfrMJSTzY68l3PRA+AFKmA6s0vX8V5c4Ci5RWZhng=;
-	b=NHIHG2QMsqEQodIUy6bVXG7v1HN8kmeN4LU7HXN46vhFB63u/ezokfP3wEE3DYQ2XSyL
-	 vnyIyaeCFyf2Wb5xRek1gBZt2898SXWXIWXpxry8s/I/+Jk19rtEAg6juWqH0ZMxoBswX
-	 FuPSGywwvQGyfekLv855EavLRg60L8Rm/huM0w1OpQaQAMyubrdISQjfNyNkEtnF+eAV4
-	 KczyTf33Yyv4zapdg42Aybhijk/XAPNb8tqjHtUtPUqQieyxuNcBHENFIOTpuRSGSuvpD
-	 fyxE844ZNFecIM3I2jsS7RQg6hckqvw0aIS8Yvkr5TXacLugGCUHv17MgLWGS79RyGA==
+	bh=x802Gt9XpyFFVdEj3nAEmdO7NEF2O5PCo5S86TNjins=;
+	b=xHhRNLet2HVTxCNI/ZFv5tShv01JpJA49tBAGiqjI7rWALwTNNRRrPxovtfKOu3yWEUL
+	 SeWNzA5LSh8ZJzyPoOzWyOPa+q6o9Os5HeasLIwtNltudz7B68Jw7S/zal8M4pRmnzrxg
+	 4WMU5Sfv/FBPhkPbENqg6MpBvKRqolxXqqrd8Epv317+3jiKa+ewuihR/8w1HH6tIheeI
+	 qga3rTsmZMGun0wj8/G+bFCmKTU2G7saO6QY9Zofk7glV1L0vuI6vCqTlavpzVmAo921e
+	 ByS2ae9XmWCts8hKNNocqVi2VhpW5nVzzaWR3ZgDDEbOc2FbVLwWlrnOuA2DL8bZGHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ3oiSau;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9p0Kz+K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCE8606A329
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF43606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ3oiSau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF2E1F00936;
-	Thu, 10 Dec 2026 15:58:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9p0Kz+K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982261F00936;
+	Thu, 10 Dec 2026 16:08:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918305;
-	bh=bTIfrMJSTzY68l3PRA+AFKmA6s0vX8V5c4Ci5RWZhng=;
+	s=k20260515; t=1796918920;
+	bh=x802Gt9XpyFFVdEj3nAEmdO7NEF2O5PCo5S86TNjins=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fQ3oiSauHCgWH/PDHZMMjA82cY0ycYmEw4SvdnGpfPUrQ0+LUbGALlLuTRWdUHL3C
-	 T9Ueh85i1mkOEGuMN+warpao3eI3F7bfGcmTF2h+P05D205ppwUphFDISsjv9McSii
-	 SwXY90ID4MrkcqeggbixEyWqMBbke0aosEVto4ptVB5cqp51Nnx3pL4IQ0ogy1EbGm
-	 mg1NHlhIVdow1uFJJX6v/xHgClIYQEuOHnzd/XIbwt4s0cSa3lJcZ5T795AUDaU51n
-	 +mYIDmYPDbNCSrVoEUns0r29gsOSt6hGv+8OQNpG4J5EXz4HE2CR61seSt0GVaKO1u
-	 UHByyAHLcF3jw==
-Message-ID: <sashiko-outbox-261528@kernel.org>
+	b=f9p0Kz+Kj/ddkaObsfFC+OhMLEFNO/xy/52ADCyS/3l+6qdCFrAtIBS0aAYbYk0eB
+	 qhQxR9UPTFjmuQQZCwEsZSRtAdyYUUgN9CG4G7DeuJuBP/LrW0x0kK1O+3r5lkDwBI
+	 4jopAcJBvp5tHvfdcA5IfxdMs+hxcxGujtAYDaN/PT1Xro1JO9XSCxOYgO/i2J/ytS
+	 UYFycDQR/hO6jvb/IspFtBpzdNzh04p9nTzj4BAjjhoOFS8PZay+wsj1Nn/xgN4uY6
+	 UimUcg6xIHOW0yGmbmXRQalqVq33u6kBBloceSV5oWCr90ibTO22bLtbMGF/C0X2g4
+	 N6aazahuQ1wYg==
+Message-ID: <sashiko-outbox-261547@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] tracing: evaluate CALLER_ADDR1 only when an irq
- toggle consumer is enabled
+Subject: Re: [PATCH 2/2] tracing: compute get_lock_parent_ip() only when a
+ preempt toggle consumer is enabled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yiwei Lin" <s921975628@gmail.com>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261210154505.50598-2-s921975628@gmail.com>
+In-Reply-To: <20261210154505.50598-3-s921975628@gmail.com>
 References: <20261210154505.50598-1-s921975628@gmail.com>
- <20261210154505.50598-2-s921975628@gmail.com>
+ <20261210154505.50598-3-s921975628@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,181 +61,213 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:58:25 +0000
+Date: Thu, 10 Dec 2026 16:08:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] tracing: tracer_hardirqs_active() returns true under
-  preemptoff tracer
-- [Medium] tracing: gating tracer_hardirqs_on() leaves tracing_cpu stuck
+- [Medium] tracing: stale tracing_cpu when trace_preempt_on() is skipped
+- [Medium] tracing: trace_preempt_active() conflates consumers and adds
+  hot-path call
+- [Medium] tracing: skipping trace_preempt_on() leaves tracing_cpu stuck
   at 1
-- [Low] tracing: plain stores to irqsoff_tracer_enabled race with
-  READ_ONCE()
-- [Low] tracing: irq_toggle_traced() bypasses lockdep rcu_is_watching()
-  check
+- [Low] tracing: tracer_preempt_active() ignores trace_type for irqsoff
+- [Low] tracing: trace_preempt_active() bypasses lockdep
+  rcu_is_watching() check
+- [Low] tracing: skipping trace_preempt_on/off() breaks
+  samples/bpf/lathist
 --
 
-commit d9ec79f2f3ddb779b65aaa0c42c9099352e0289b
+commit ed5182206a851b1b8ccad671ccd03f7281d87ebd
 Author: Yiwei Lin <s921975628@gmail.com>
 
-tracing: evaluate CALLER_ADDR1 only when an irq toggle consumer is enabled
+tracing: compute get_lock_parent_ip() only when a preempt toggle consumer i=
+s enabled
 
-This commit exposes irqsoff_tracer_enabled and guards the CALLER_ADDR1
-evaluation, irq_enable/irq_disable tracepoints, and
-tracer_hardirqs_on/off() calls behind a check that either the tracepoint
-or the irqsoff tracer is active.
-
-> diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-> index ff08474d6e798..975980e8521cd 100644
-> --- a/kernel/trace/trace.h
-> +++ b/kernel/trace/trace.h
-> @@ -2370,9 +2370,15 @@ static inline void tracer_preempt_on(unsigned long=
- a0, unsigned long a1) { }
->  static inline void tracer_preempt_off(unsigned long a0, unsigned long a1=
-) { }
->  #endif
->  #ifdef CONFIG_IRQSOFF_TRACER
-> +extern int irqsoff_tracer_enabled;
-> +static inline bool tracer_hardirqs_active(void)
-> +{
-> +	return READ_ONCE(irqsoff_tracer_enabled);
-> +}
-
-[Severity: Medium]
-Does tracer_hardirqs_active() still return true when only the preemptoff
-tracer is running?
-
-preemptoff_tracer_init() sets trace_type =3D TRACER_PREEMPT_OFF without
-TRACER_IRQS_OFF, then calls __irqsoff_tracer_init() ->
-start_irqsoff_tracer(), which sets irqsoff_tracer_enabled =3D 1.  While
-preemptoff is active on a kernel with CONFIG_IRQSOFF_TRACER enabled,
-irq_toggle_traced() evaluates true on every IRQ toggle, running
-CALLER_ADDR1 and calling tracer_hardirqs_on()/tracer_hardirqs_off() even
-though irq_trace() immediately bails out because TRACER_IRQS_OFF is clear.
-That defeats the optimization under preemptoff and inflates measured
-preemptoff latencies whenever IRQs are toggled while preemption is
-disabled.
-
-> diff --git a/kernel/trace/trace_irqsoff.c b/kernel/trace/trace_irqsoff.c
-> index 17673905907c0..04cde1bd186b8 100644
-> --- a/kernel/trace/trace_irqsoff.c
-> +++ b/kernel/trace/trace_irqsoff.c
+This commit adds trace_preempt_active() and gates the get_lock_parent_ip()
+and trace_preempt_on/off() calls in kernel/sched/core.c and kernel/softirq.c
+on it so the parent IP lookup is skipped when no preempt tracepoint or
+preemptoff tracer is active.
 
 [ ... ]
 
-> @@ -558,16 +558,16 @@ static int start_irqsoff_tracer(struct trace_array =
-*tr, int graph)
->  	ret =3D register_irqsoff_function(tr, graph, 0);
-> =20
->  	if (!ret && tracing_is_enabled())
-> -		tracer_enabled =3D 1;
-> +		irqsoff_tracer_enabled =3D 1;
->  	else
-> -		tracer_enabled =3D 0;
-> +		irqsoff_tracer_enabled =3D 0;
-> =20
->  	return ret;
->  }
-> =20
->  static void stop_irqsoff_tracer(struct trace_array *tr, int graph)
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 515b9d0353ce9..f150640765152 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+
+[ ... ]
+
+> @@ -6073,7 +6077,7 @@ NOKPROBE_SYMBOL(preempt_count_add);
+>   */
+>  static inline void preempt_latency_stop(int val)
 >  {
-> -	tracer_enabled =3D 0;
-> +	irqsoff_tracer_enabled =3D 0;
-> =20
->  	unregister_irqsoff_function(tr, graph);
+> -	if (preempt_count() =3D=3D val)
+> +	if (preempt_count() =3D=3D val && trace_preempt_active())
+>  		trace_preempt_on(CALLER_ADDR0, get_lock_parent_ip());
 >  }
+> =20
+
+[Severity: Medium]
+Can skipping trace_preempt_on() here leave per_cpu(tracing_cpu, cpu) stuck
+at 1 when the preemptoff or preemptirqsoff tracer is stopped?
+
+stop_critical_timing() explicitly clears per_cpu(tracing_cpu, cpu) before
+checking irqsoff_tracer_enabled, because neither irqsoff_tracer_stop() nor
+stop_irqsoff_tracer() resets it across CPUs:
+
+kernel/trace/trace_irqsoff.c:stop_critical_timing() {
+    ...
+	/* Always clear the tracing cpu on stopping the trace */
+	if (unlikely(per_cpu(tracing_cpu, cpu)))
+		per_cpu(tracing_cpu, cpu) =3D 0;
+	else
+		return;
+
+	if (!irqsoff_tracer_enabled || !tracing_is_enabled())
+		return;
+    ...
+}
+
+When tracing is stopped while another CPU has preemption disabled, the exit
+path now skips stop_critical_timing():
+
+CPU0                              CPU1
+                                  preempt_disable()
+                                    start_critical_timing()
+                                      per_cpu(tracing_cpu, 1) =3D 1
+irqsoff_tracer_stop()
+  irqsoff_tracer_enabled =3D 0
+                                  preempt_enable()
+                                    preempt_latency_stop()
+                                      trace_preempt_active() =3D=3D false
+                                      <-- skips stop_critical_timing()
+
+While tracing is paused, func_prolog_dec() still sees tracing_cpu set on
+CPU1.  When tracing is later resumed or switched to irqsoff,
+start_critical_timing() returns early because tracing_cpu is already 1, so
+the next stop_critical_timing() computes a bogus max_latency from the stale
+preempt_timestamp spanning the entire disabled interval.
+
+Note that commit "tracing: evaluate CALLER_ADDR1 only when an irq toggle
+consumer is enabled" has the symmetric issue for tracer_hardirqs_on().
 
 [Severity: Low]
-Should these stores to irqsoff_tracer_enabled (and the ones in
-irqsoff_tracer_start() and irqsoff_tracer_stop()) use WRITE_ONCE()?
+Does gating trace_preempt_on() and trace_preempt_off() on
+trace_preempt_active() break samples/bpf/lathist?
 
-tracer_hardirqs_active() now reads irqsoff_tracer_enabled concurrently on
-every IRQ toggle with READ_ONCE(), so leaving these writes unmarked causes
-a KCSAN data race when starting or stopping latency tracing.
+samples/bpf/lathist_kern.c attaches kprobes to trace_preempt_off and
+trace_preempt_on without enabling the preempt tracepoints or the preemptoff
+tracer.  With trace_preempt_active() returning false, kprobe/trace_preempt_=
+on
+never fires and the sample silently records empty histograms.
+
+> diff --git a/kernel/softirq.c b/kernel/softirq.c
+> index 7fc2200392cdf..946522d8250fd 100644
+> --- a/kernel/softirq.c
+> +++ b/kernel/softirq.c
+
+[ ... ]
+
+> @@ -427,7 +428,7 @@ static void __local_bh_enable(unsigned int cnt)
+>  {
+>  	lockdep_assert_irqs_disabled();
+> =20
+> -	if (preempt_count() =3D=3D cnt)
+> +	if (preempt_count() =3D=3D cnt && trace_preempt_active())
+>  		trace_preempt_on(CALLER_ADDR0, get_lock_parent_ip());
+> =20
+>  	if (softirq_count() =3D=3D (cnt & SOFTIRQ_MASK))
+
+[Severity: Medium]
+Can __local_bh_enable() also leak per_cpu(tracing_cpu, cpu) =3D 1 if
+irqsoff_tracer_enabled is cleared while a CPU is inside a BH-disabled
+section?
+
+If CPU0 disables tracing via tracing_on or switches current_tracer while
+CPU1 is between __local_bh_disable_ip() and __local_bh_enable(),
+trace_preempt_active() becomes false before stop_critical_timing() runs.
+That leaves tracing_cpu stuck at 1 along with stale preempt_timestamp and
+critical_start, causing bogus max_latency and mismatched max-latency
+snapshots once tracing is re-enabled.
+
+> diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+> index 975980e8521cd..2ceab562cc1b5 100644
+> --- a/kernel/trace/trace.h
+> +++ b/kernel/trace/trace.h
+> @@ -2362,15 +2362,22 @@ static inline void do_allocate_snapshot(const cha=
+r *name) { }
+>  static inline int register_snapshot_cmd(void) { return 0; }
+>  #endif /* CONFIG_TRACER_SNAPSHOT */
+> =20
+> +#if defined(CONFIG_IRQSOFF_TRACER) || defined(CONFIG_PREEMPT_TRACER)
+> +extern int irqsoff_tracer_enabled;
+> +#endif
+>  #ifdef CONFIG_PREEMPT_TRACER
+> +static inline bool tracer_preempt_active(void)
+> +{
+> +	return READ_ONCE(irqsoff_tracer_enabled);
+> +}
+>  void tracer_preempt_on(unsigned long a0, unsigned long a1);
+>  void tracer_preempt_off(unsigned long a0, unsigned long a1);
+>  #else
+
+[Severity: Low]
+Should tracer_preempt_active() check that trace_type includes
+TRACER_PREEMPT_OFF rather than only reading irqsoff_tracer_enabled?
+
+irqsoff_tracer_init() sets trace_type =3D TRACER_IRQS_OFF and sets
+irqsoff_tracer_enabled =3D 1.  When only the irqsoff tracer is active,
+tracer_preempt_active() still returns true, so every preempt and BH toggle
+still computes get_lock_parent_ip() and calls trace_preempt_on/off() only
+for tracer_preempt_on/off() to return immediately.
 
 > diff --git a/kernel/trace/trace_preemptirq.c b/kernel/trace/trace_preempt=
 irq.c
-> index b63e3558948f7..5d1a09b6d203b 100644
+> index 5d1a09b6d203b..6aeedf5939b68 100644
 > --- a/kernel/trace/trace_preemptirq.c
 > +++ b/kernel/trace/trace_preemptirq.c
-> @@ -47,6 +47,9 @@
->  #endif
+> @@ -134,6 +134,13 @@ NOKPROBE_SYMBOL(trace_hardirqs_off);
 > =20
->  #ifdef CONFIG_TRACE_IRQFLAGS
-> +#define irq_toggle_traced(point)	\
-> +	(__trace_##point##_enabled() || tracer_hardirqs_active())
+>  #ifdef CONFIG_TRACE_PREEMPT_TOGGLE
+> =20
+> +bool trace_preempt_active(void)
+> +{
+> +	return __trace_preempt_enable_enabled() ||
+> +	       __trace_preempt_disable_enabled() ||
+> +	       tracer_preempt_active();
+> +}
 > +
-
-[Severity: Low]
-Does using __trace_##point##_enabled() here bypass the CONFIG_LOCKDEP
-rcu_is_watching() check on CONFIG_ARCH_WANTS_NO_INSTR architectures?
-
-Previously, trace() expanded directly to trace_##point() under
-CONFIG_ARCH_WANTS_NO_INSTR, which unconditionally ran
-WARN_ONCE(!rcu_is_watching(), ...) even when the tracepoint was disabled.
-Because __trace_##point##_enabled() skips that check, neither
-trace_##point() nor trace_##point##_enabled() runs when tracing is
-inactive, hiding calls to trace_hardirqs_on/off() from RCU-not-watching
-contexts during lockdep testing.  Using trace_##point##_enabled() under
-CONFIG_ARCH_WANTS_NO_INSTR would preserve the check.
-
-> @@ -59,8 +62,12 @@ static DEFINE_PER_CPU(int, tracing_irq_cpu);
->  void trace_hardirqs_on_prepare(void)
+>  void trace_preempt_on(unsigned long a0, unsigned long a1)
 >  {
->  	if (this_cpu_read(tracing_irq_cpu)) {
-> -		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
-> -		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
-> +		if (irq_toggle_traced(irq_enable)) {
-> +			unsigned long a1 =3D CALLER_ADDR1;
-> +
-> +			trace(irq_enable, TP_ARGS(CALLER_ADDR0, a1));
-> +			tracer_hardirqs_on(CALLER_ADDR0, a1);
-> +		}
->  		this_cpu_write(tracing_irq_cpu, 0);
->  	}
->  }
-> @@ -70,8 +77,12 @@ NOKPROBE_SYMBOL(trace_hardirqs_on_prepare);
->  void trace_hardirqs_on(void)
->  {
->  	if (this_cpu_read(tracing_irq_cpu)) {
-> -		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
-> -		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
-> +		if (irq_toggle_traced(irq_enable)) {
-> +			unsigned long a1 =3D CALLER_ADDR1;
-> +
-> +			trace(irq_enable, TP_ARGS(CALLER_ADDR0, a1));
-> +			tracer_hardirqs_on(CALLER_ADDR0, a1);
-> +		}
->  		this_cpu_write(tracing_irq_cpu, 0);
->  	}
+>  	trace(preempt_enable, TP_ARGS(a0, a1));
 
 [Severity: Medium]
-Can gating tracer_hardirqs_on() leave per_cpu(tracing_cpu, cpu) stuck at 1
-when tracing is paused or switched while another CPU has IRQs disabled?
+Why does trace_preempt_active() combine both tracepoint directions in an
+out-of-line helper instead of checking each direction separately?
 
-CPU0                                CPU1
-trace_hardirqs_off()
-  tracer_hardirqs_off()
-    start_critical_timing()
-      per_cpu(tracing_cpu, 0) =3D 1
-                                    irqsoff_tracer_stop()
-                                      irqsoff_tracer_enabled =3D 0
-trace_hardirqs_on()
-  irq_toggle_traced() -> false
-  /* skips tracer_hardirqs_on() */  <-- tracing_cpu stays 1
+Because __trace_preempt_enable_enabled() and
+__trace_preempt_disable_enabled() are ORed together, enabling only
+preempt_disable still runs get_lock_parent_ip() and calls trace_preempt_on()
+as a no-op on every preempt_latency_stop() and __local_bh_enable(), and vice
+versa.  When any preempt consumer is active, every toggle also pays two
+out-of-line calls (trace_preempt_active() and trace_preempt_on/off())
+instead of one, unlike commit "tracing: evaluate CALLER_ADDR1 only when an
+irq toggle consumer is enabled".
 
-stop_critical_timing() intentionally clears per_cpu(tracing_cpu, cpu)
-before checking irqsoff_tracer_enabled, because neither
-irqsoff_tracer_stop() nor stop_irqsoff_tracer() clears it across CPUs.
+[Severity: Low]
+Does calling __trace_preempt_enable_enabled() and
+__trace_preempt_disable_enabled() here bypass the CONFIG_LOCKDEP
+rcu_is_watching() check on CONFIG_ARCH_WANTS_NO_INSTR architectures?
 
-While paused via tracing_on =3D 0, func_prolog_dec() only checks
-per_cpu(tracing_cpu, cpu), so CPU0 continues incurring function/graph
-tracing overhead.  When tracing later resumes, start_critical_timing()
-returns early because tracing_cpu is already 1, leaving stale
-data->preempt_timestamp and data->critical_start; the next
-stop_critical_timing() then reports a bogus max_latency spanning the
-entire stopped interval and overwrites the max trace snapshot.
+On CONFIG_ARCH_WANTS_NO_INSTR, trace(point, args) expands directly to
+trace_##point(args), which runs WARN_ONCE(!rcu_is_watching(), ...) under
+CONFIG_LOCKDEP even when the tracepoint is disabled.  Using the
+no-RCU-check __trace_*_enabled() helpers skips that check whenever preempt
+tracepoints and the preemptoff tracer are off, regressing commit
+9764e731ef6a ("tracepoint: Add lockdep rcu_is_watching() check to
+trace_##name##_enabled()") and commit 1e67bb60bb03 ("tracing: Add a
+no-rcu-check version of trace_##event##_enabled()").
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210154505.5059=
-8-1-s921975628@gmail.com?part=3D1
+8-1-s921975628@gmail.com?part=3D2
