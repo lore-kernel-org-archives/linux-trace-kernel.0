@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941229;
-	b=1DKDZPozMIZimIjPBsL8mScOJWOwjjHqEbqnQf5lXm+Wd5DVg6BjrV430waJuRwjRXP+
-	 0+MHpzqsm1Pr2wDIwTZM7PP6/tAB6WZNeiJfNGHr1s42LzzJIlNMJCRTKpWOd1QmQoF+O
-	 RW2CqspXaRrLNtnc985kuCK0MgxCtTqtJh9zcUaXsmxU2D6HpDN6LvvpByqhah0HFKfjB
-	 R3T3ysOeVu6V+ywCwkGVof4y9L1gvOC7IhoxJrIXj2Z+NKq3UdNp2vKFs9Vnmi7SVTCto
-	 JKkLkBMfQucIWmyqbQMjTOFroCt9D5QcOZzFAazLGe1HpYlp4kASNDnRYUojyRS3tFw==
+	t=1796944288;
+	b=4f1on3EyzfgYeQShxvWVC1q4OHW79ywK++wRSORwCDWrhxFGJ5W+Kzvau3LSpY/FkUW+
+	 pWFMz5L1/7IDO0Y8ZLaqwlOn46ifJKHkPmVfH93UslbjOyGdD+FcX+C9+OUQ+LBcomCfQ
+	 2IO36bxAQlfdsC5v9e5TLobSMqIuHwJA/cfakYpawW0fiuIDfluUdBKv+/KMATVfFCcVL
+	 lKXlYhWydweeTlhs2HvB8usm5sWLnRbrYohYnqaAc/U7xbH2AcuILwvmikalNSKzvt91R
+	 v8DFiVVPkcpA3I82Xs6KBw8qhOptGpXz9PeaHk6ArvaCZXW3jjL8bJZOOlFM7s0nu8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=N3NNrpTYw5J/OuRObYYaWqrzHws2Q+c8InM46o8Qr3Q=;
-	b=rk6VPcUMYsZ2pwY97bTRrXV9pW38zj6nqWWdkPUxo8oEkdV64MvUecBQMY6Lf6zd6T0n
-	 LnMTvLc6ijc4AJ1TELLyuoqNLHU1lZSQ8aidWIPf5fhbWXWsd2nKhT0JVFeqXB1OxsciE
-	 EzMYbC/6d3Qs0npMHO3qa9y3XOr1zaeB4CaWaYIak4X2ASGSlul+Q3XgoAZ+oKEjBt7Ox
-	 4J4zTe2B37Glv43zqYjThqxXipHNco/fmUBlhgpTSpSLpHMYDA3V8Rc8RjFzXrEp6WY4S
-	 SkhbnRATDzvkBFVGmaVzz+GdroHYGWusWa5+SXVmc1ddrxA/nlrQV1FNQZxB2Af0RjQ==
+	bh=8FhLWG37nSvv0VgNPp+Lie9QdCxO5Sbx27jvT4G+VJY=;
+	b=wNm2ElCqodZKRLAZNespEwyIAlKRsdVst4wpkrrNWaFd1wuztqqPxIXjc9lQGGjWJ3Q3
+	 dF/UUiMxKL79OYh5PxXeR5W+p+/FQBS+yV/At3NuahInw30VVK+yDZzbV9/Y1TkGphQo+
+	 W78dLQsJ0kB8gj4BLE9VwR/0/XS4kH/R7SaM0SSCasnAC4RUrbq188LCXURPNVNXgWY3h
+	 Kpg4WoSLZEja051A7YrNBbgjXWYM1PVgHDqI7G5Yuzfe3R14eQYhLomBsLIpiF0D9Qe/4
+	 Dz6ktmnKxBKPnha6MAA+MKB/zP0jYqsHntqLw3mBGnxfdrUneg7IfAtF4ZPwycm6QXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL2FZPgD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCxVuism;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C171F606A31A;
-	Thu, 10 Dec 2026 22:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1AE606A688;
+	Thu, 10 Dec 2026 23:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL2FZPgD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0351F00936;
-	Thu, 10 Dec 2026 22:20:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCxVuism
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD75C1F00A07;
+	Thu, 10 Dec 2026 23:11:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941229;
-	bh=N3NNrpTYw5J/OuRObYYaWqrzHws2Q+c8InM46o8Qr3Q=;
+	s=k20260515; t=1796944287;
+	bh=8FhLWG37nSvv0VgNPp+Lie9QdCxO5Sbx27jvT4G+VJY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QL2FZPgD1klVAR0kgQKrjgQ5MgKdRSHFxrvXBPXcQxxCyVGd/0i1OYZKoVdige9P6
-	 B2kYTXaG7NPIh57R8C5KsLM4PspZrdxiFgIOKA0qR+50slKf/VNaRlaNTOlqg8vJG8
-	 ZctHy7ZR8H5O/339jRYJyZXd7UUbtj9416uIm/TvfBxUJnJqiHDOMT/WzMgKO31+0Z
-	 JrN7BwGvBobT0X++W3CBtlxS3+p8RYwYI6AsIkl7p1ym3F28OaCqOSAG4yPT0pnFtD
-	 Vxkq8+bu9H/PT6Awf7F9h7/rdSZM/oc76dADFJxWyL0A3BsKFGB92zPWuqS0g1ttPY
-	 f55K+SqLABKRg==
+	b=hCxVuismxYnh4r3mck7Vgs2QAeB7xIiuWPPMkiizN2MVd9fH+ZAuNRwuQDSzN2l9j
+	 3I0quPIAZoQdAlzKTrGrtlDw4VypnV9QD2CuKMrT8mJhlda4hDAsCzAQ3lSoCEbCC0
+	 v6BjwF2Uo8nMSJCqig+WPZFji14v+8i6uu+I8wusoEdkJOcZLl90N2gzbMhse4FDA2
+	 TnCqSTrvxdiRVuFOJeyrgh089DYKpJG0ygBysCo+wq293HVbLmja9lRaLPaiJxSFNZ
+	 LhwtT+KKxlPJofFKPOcduTtCulqE7MbXHcRSYtXdYgmbmag6V4q1z7VQBm6BqKXvLU
+	 xeax2aObMO7Gg==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: rostedt@goodmis.org
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, linux-trace-kernel@vger.kernel.org, oliver.sang@intel.com
-Subject: Re: [PATCH] selftests/tracing: Fix flakiness in trigger-hist-poll.tc by waiting for task exit
-Date: Fri, 11 Dec 2026 07:20:26 +0900
-Message-ID: <undine-1796941226164250873-59499160808452f5@undined.local>
+To: david.laight.linux@gmail.com
+Cc: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on panic
+Date: Fri, 11 Dec 2026 08:11:22 +0900
+Message-ID: <undine-1796944282808776589-573b72f82b92329c@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <20261210164553.2eae82dd@gandalf.local.home>
-References: <178459323652.354837.10711230683477156733.stgit@devnote2> <20261029163452.00d0980c@gandalf.local.home> <undine-1793321554749991836-eb67f28b1c374d03@undined.local> <20261210164553.2eae82dd@gandalf.local.home>
+In-Reply-To: <20261210083741.2005add9@pumpkin>
+References: <20261202053440.2609843-1-mhiramat@kernel.org> <20261210083741.2005add9@pumpkin>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,16 +61,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 16:45:53 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+Hi David,
 
-> Hi Masami,
+On Thu, 10 Dec 2026 08:37:41 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
+
+> > +	while (start < end) {
+> > +		unsigned int size = min_t(unsigned long, end - start, SZ_2G);
 >
-> Were you planning on sending a v2?
+> min() not min_t().
+>
+> I'd use 'unsigned long size' as well.
+> Or just change clflush_cache_range() to take an 'unsigned long' size.
 
-Hi Steve,
+Thanks for the review!
 
-Yes, I will drop those two stray trailing newlines and send a v2.
+Since this fix is targeted for stable, I would prefer to keep
+clflush_cache_range()'s signature unchanged here and use min() with
+unsigned long size (clamped to SZ_2G so it safely fits in unsigned int).
+I will update this in v2.
 
 Thank you,
 
