@@ -1,133 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907723;
-	b=B/MxUvVaQwlGBzGMgJ6JBFu0gu/VU44+EiW6gC3DCbm6Z4MFECn5h/bLTDLyrPtjvcW5
-	 3tN5eBm/53HI8ekpTcUyiukUIjarU5FNpbZafPrjrhSxGYWvkhp2ZrpqffQMWG4In2yeM
-	 hsXGOW6hlgbVGjwnV2yEAQDjdGwLTjMNmzpY8f53IDAv3fif7Zw6Ob8c17Z6d8JYhL8FH
-	 yW4p9704v9NEIHJG4ugg94XdkFoHceGEseQxrigwpOi7Hn7mGBS/oCud5w4S0QtJDEpzT
-	 3h08hpyuTTXXE9nZfRFCZjH02LhHZdEylm4rYMkxj0QvXE6d6/bxFLNLLJQUVjqk3wQ==
+	t=1796908427;
+	b=YgUOyXUhQ3bElkRTw8krB91zZSxufLxugIYa5k7IoJiW6S3Ij6/8XOVuCZrZR/hXArra
+	 YR7vxLlf4Njq1LHm5ULqdkkBTCQsEV+WMNXQDOdHlA62T1YumVToqpXUYGsWjpyEdqmGB
+	 n2agSrE1BU/P71FpwVFz7O8xNn+6JYVTYrcRpv2w+go4cD0S7WL4me0Z9kLoq4DOH3PWs
+	 DWgMvMZ/giX8H61eb7Sid/FMMGs1r83WdBHT+OeWjOEYf7rBejZUbvE2Y/C4YiD8f4ho8
+	 DGidCJuZdK47xcol8eZ2A90T+MSG/ezDsWFkXBZQP9c8ExtyeosWlpeZSZkKIeUNJIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6N/EuCmc6slBbeOdCdpkvaBPt3wmFtoFfUUQyxF8ybU=;
-	b=Vkx8lnEm64r1DtgTNrbfhMbjNsvigAXtL0z4MiKI052l6I2jtJyTXi6N/lBr0NpETi6k
-	 mVhyI6kJPNWubIOEGkVbjvsiGGbOk2qcZkBFE1tkjvo7YgAVKJJWXdzeWImoLZmdWNN+r
-	 rWGK48PrRLlFcpDgyPZFBfdfch8FDrJEBdQsjb32jALxWb+RSpcSeSdMRoigKybd/y6/e
-	 3lZhLQwehVz3ttgJvjxEb3iAFumVQ2tWfpzsrKL8WJCLsWOzYleTJCgj5j3tOqe6joKSW
-	 OlQ6OYRezMbnkzj628+Zi53QCfoQXIXgnD9BTzCqb87Bdlem7aqq4FEOVwtP1hwnJIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908427;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
+	bh=Idgm3wgTIhlDP+bwROWHhg7TOydAFNcMIK85QRV28+Q=;
+	b=H+4mkmjwnCoAN71f59QkkWBWFhRWsgh+PZiNyoiWWRT1YO1CeMpTRSID0HN6sVR5jpcR
+	 iG6m9+cRth/LW6842BnhWH9ipjKq3Q1ANfdnmDkdWsERa0DbdgMBgVquoDZT6kwGlIhQ9
+	 2jlDOIcGZQfP/dmD0RBA0r/EnwDbnPhmd2lx21LuNgbMG6Q3wKYjPLr6rT6y50G1+PfPY
+	 9gNpgzpwUjGIBOc4LrWw3R6SqGKIHFb0lq9FNr2sPX6zDCCjbshV2C0zXCReujHhBtsgP
+	 ZiIFXjLuklW2a98mjAxolk5DTQF1JsjPZpk+dz79PzgyK1mAveQAd4dORNarZRXgdyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IaLcR/tR";
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LmKM9sbq;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C67606A331
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C67606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E3D606A330
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E3D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaLcR/tR
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc20334795so5496585e9.3
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:02:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796907722; x=1797512522; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6N/EuCmc6slBbeOdCdpkvaBPt3wmFtoFfUUQyxF8ybU=;
-        b=IaLcR/tR5a4ChiaIZTfT3Gx184w5el8i6mWQWUdFYXhuQqmujmt0NXU4MwyBPvaspK
-         EmFmCHS2rWNK5/SJ81O0c8K1gaaw/lkzz4BbDEyzFb63gvyK8GxB7UveC8Cg9U0pDb0C
-         P5GExSG1yWn7A531EXIAS4Dplc1JWveh/TOSnuOevPo7uUOrgk1gvLLTXipaLVTZk9Xy
-         ksakOLstPDt94gyOKDJeFI8j9owirms3D+GCBJoIkNrq0wif21nCyfpUlwUreNDXT3aC
-         USvZntFYqC1dTHNAZPmiVkDkrC1aW1uBQRbFYh/F1VxdlvNj1rx/xRrluOwDfVEayPzq
-         GIaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796907722; x=1797512522;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6N/EuCmc6slBbeOdCdpkvaBPt3wmFtoFfUUQyxF8ybU=;
-        b=iCAPXs4uW5/p1sHWoRPdiqWO85ZnpYehdw5K3Ol8F5qKg5b7AyanQKtEJFCKqBzvt4
-         X0I8oou8jQa0EbE58M80BH+PJRtT2eEcirgoAPfNQc+B30fLrcBbBMbqyROeNzfki3XM
-         +X6s99jJcaGe5HMXceeZYL5b0C0+dnLyZ6knehwDyekSbLXUQ6eG9TRh6fl1X5lIi8F8
-         bwutuEJN8vWgUuQaGr3jVlI3A6H7MZCicZAGk1eiGIRzgUtGQvUAY5imlEBDZDGpwdhC
-         8yHSLAGifyODI3FPm50l8PtXPvkhOgqGhZ/zcnrZMZ8Mmfud16HXYE2ToBIMfjBATtZD
-         okHQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9JhoBX/ahTP0gUBQZYTiGqUTIJxWi1JSqXV5CYludqkKI3bsNk32b3BfewpGpWSLYOpYpPqH7OmMLkuQJjJCZUHg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ys/JskYFyhkC9zhEW/iuWaQ+L8qVO5cgucW6oUPxFu+6XXk9Z
-	TEYExSJCp/c9yCznIjGzJ3dmeSzOdcfu19KoQTHTDkWAFor7CUxtz4kx
-X-Gm-Gg: AZFdTZdHhTsX3X7BD+Be2mqfQqJ0MCZxGP54rE7gQtqBdygfp8ps1XURadZ9uV7Zzq6
-	McPktGNul79eCg/q9bGMQuH2IXtRRApUHkJtG+si1+iDmRZ6qcauSOjLHfyxMN3T46DLIi2vllq
-	YeXLupzw2HJIoa3KsPK+08vs8oNSh8sExBCKCw81I0KX20n5gPMOcSie3cjV5gi5nJOja97Zx7v
-	yUMKtX7nVm08m25bcbnou/KIa8TOJAZfnLmKJOBaTR9sFlX+c6mQzzUSbbjDDoAJsTw2yH6qEta
-	hAWQcO6gL3ocTn9ETL9HIyxDOkbvHgWwTa+mm8sTzQ0OkQ7BwBSqjTrdoYt5rBiJiVJ2x4yFFTc
-	SP+8hr0DeD6zu86fLyZ3eNv8l3JpZZgkeMnnsjsyf7GralIURmQt8t9P3DGuNMsToJVaIVLkk/v
-	b8r/dvVlyTDlKQWf4JRiq0XMkk4RAP4TMMcJ2Af226NT718sOLu5JSbJ3DtZO2ZJvDY1fGnsDPu
-	66XPCjZpTAowsNQmsWKOfvbtE1SKtF7ncnnpuoPoSTjf4MqQhP8+sWh38cs1IU7AaL5SuImjQL4
-	yIqccD5lqBRTkvkaSdnymUk=
-X-Received: by 2002:a05:600c:4514:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc1d2769a3mr32977505e9.34.1796907721325;
-        Thu, 10 Dec 2026 05:02:01 -0800 (PST)
-Received: from krava ([2a00:102a:506c:e195:4fed:efc3:8a2b:e871])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02567esm58921815e9.9.2026.12.10.05.01.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:02:00 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Thu, 10 Dec 2026 14:01:55 +0100
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
- can't be unmapped
-Message-ID: <axqiwxCKHKxgT8ns@krava>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LmKM9sbq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796908426;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Idgm3wgTIhlDP+bwROWHhg7TOydAFNcMIK85QRV28+Q=;
+	b=LmKM9sbqfELb37uNZZkiNzZPYh1yP4kFDxHpg4GzD2nRwNsJc5w/LJ0GGqiI4LKprsTDVx
+	P6SNgcMuLkBJZ3S7P99cnJ7ayYFaKglqvZaVBxhHGGJ5L/BCfgFg2Q3WH1JlPPtpghzrGc
+	RpSlgQexoIBCIYiXpiZnh8ORe+Rbdm4=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-607-12gF708VNpOpfTg1YwizCA-1; Thu,
+ 10 Dec 2026 13:13:41 +0000
+X-MC-Unique: 12gF708VNpOpfTg1YwizCA-1
+X-Mimecast-MFC-AGG-ID: 12gF708VNpOpfTg1YwizCA_1796908419
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 682601889A6A;
+	Thu, 10 Dec 2026 13:13:39 +0000 (UTC)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B11E13001450;
+	Thu, 10 Dec 2026 13:13:36 +0000 (UTC)
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	linux-kernel@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
+	Gabriele Monaco <gmonaco@redhat.com>,
+	Heath Sanchez <heath@mathgraph.org>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Tobias Schaffner <tobias.schaffner@siemens.com>
+Subject: [GIT PULL] rv changes for v7.5 (for-next)
+Date: Thu, 10 Dec 2026 14:12:20 +0100
+Message-ID: <20261210131219.187752-2-gmonaco@redhat.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -137,48 +82,121 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: AktYW2xVqL3UXJFrAS9d5GDLapFHXw6zDFuc2-jwFvk_1796908419
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
-> If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
-> trampoline it has just created. The next patch seals all special
-> mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
-> uprobe trampolines, and then this do_munmap() would fail with -EPERM
-> and warn a second time.
-> 
-> Nothing is really leaked if the trampoline stays mapped, since
-> get_uprobe_trampoline() reuses any existing trampoline which is in
-> reach of the probe. The failed optimisation has already warned as
-> well, so let's just drop the warning on do_munmap().
-> 
-> Reviewed-by: Jeff Xu <jeffxu@google.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+Steve,
 
-Acked-by: Jiri Olsa <jolsa@kernel.org>
+The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
 
-thanks,
-jirka
+  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
 
+are available in the Git repository at:
 
-> ---
->  arch/x86/kernel/uprobes.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-> index fc07bcd0f462..f3e99ec2c635 100644
-> --- a/arch/x86/kernel/uprobes.c
-> +++ b/arch/x86/kernel/uprobes.c
-> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
->  		return PTR_ERR(tramp);
->  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
->  	if (WARN_ON_ONCE(ret) && new_mapping)
-> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
-> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
->  	return ret;
->  }
->  
-> -- 
-> 2.56.1
-> 
+  git://git.kernel.org/pub/scm/linux/kernel/git/gmonaco/linux.git rv-7.5-next
+
+for you to fetch changes up to 11d406533d439a176c38ac64714b06e3d8c8939f:
+
+  tools/rv: Skip empty pid error in selftest if command failed (2026-12-10 12:07:45 +0100)
+
+----------------------------------------------------------------
+rv changes for v7.5 (for-next)
+
+Summary of changes:
+
+- Add per-edge dwell-time statistics
+
+  Gather per-cpu monitor statistics of how long instances spent in each
+  state and group them by event (i.e. each edge in the state machine).
+  When enabled, this functionality is available in all active per-cpu
+  DA/HA monitors via a special stats file. Since this is cpu-local, it
+  requires no locking or IPIs, it requires however a native 64-bit
+  cmpxchg.
+  Fix some headers inclusion issues to prepare for these changes.
+
+- Various fixes for monitor logic, build and nested monitors
+
+  Treat IRQ state in opid as a boolean to avoid failures where a true
+  value is different from 1.
+  Fix NULL pointer dereference if the kernel is built with an empty
+  container monitor last in the list.
+  Fix build in some configuration (UP with X86_LOCAL_APIC and only
+  wakeup as enabled LTL monitor).
+
+- Improve model and arguments validation in rvgen
+
+  Reject automata that are not deterministic, that is where the same
+  event can lead to different next states from the same current state.
+  Also reject invalid monitor type in the command line. Add selftests
+  for both cases.
+
+- Reporting improvement in rv tool selftests
+
+  The rv tool selftests may require the process pid and emit an error if
+  that cannot be found. In case the process exits prematurely it may
+  finish before saving the pid, so the missing pid is reported instead
+  of the error that terminated the process.
+  Report the appropriate error if the exit code doesn't match.
+
+----------------------------------------------------------------
+Avi Weiss (1):
+      rv: Fix empty tail container detection
+
+Chaosheng Qu (2):
+      verification/rvgen: Validate the monitor type
+      verification/rvgen: Cover an invalid monitor type
+
+Gabriele Monaco (2):
+      rv: Fix BTF confusion in rv.h
+      tools/rv: Skip empty pid error in selftest if command failed
+
+Heath Sanchez (1):
+      verification/rvgen: Reject ambiguous state/event transitions
+
+Karl Mehltretter (3):
+      rv: Normalize opid IRQ state to a boolean
+      rv: Select RV_LTL_MONITOR for all LTL monitors
+      rv: Fix UP build with CONFIG_X86_LOCAL_APIC in sts and nrp
+
+Tobias Schaffner (4):
+      rv: Guard rv.h against double inclusion
+      rv: Add per-edge dwell-time statistics
+      rv: Collect per-edge dwell time for per-cpu DA/HA monitors
+      selftests/verification: Test per-edge dwell-time statistics
+
+ Documentation/trace/rv/runtime-verification.rst    |  30 +++
+ include/linux/rv.h                                 |   9 +-
+ include/rv/da_monitor.h                            |  40 +++-
+ include/rv/edge_stat.h                             | 214 +++++++++++++++++++++
+ include/rv/ha_monitor.h                            |   2 +-
+ kernel/trace/rv/Kconfig                            |  13 ++
+ kernel/trace/rv/monitors/nrp/nrp.c                 |  30 +--
+ kernel/trace/rv/monitors/opid/opid.c               |   2 +-
+ kernel/trace/rv/monitors/opid/opid_kunit.c         |   6 +
+ kernel/trace/rv/monitors/sts/sts.c                 |  30 +--
+ kernel/trace/rv/monitors/sts/sts_kunit.c           |   1 +
+ kernel/trace/rv/rv.c                               |   3 +-
+ kernel/trace/rv/rv.h                               |  11 +-
+ tools/testing/selftests/verification/config        |   3 +
+ .../selftests/verification/test.d/rv_edge_stats.tc |  37 ++++
+ tools/verification/rvgen/__main__.py               |   1 +
+ tools/verification/rvgen/rvgen/automata.py         |   7 +
+ tools/verification/rvgen/tests/rvgen_monitor.t     |   8 +
+ .../rvgen/tests/specs/test_nondeterministic_da.dot |  16 ++
+ tools/verification/tests/engine.sh                 |   5 +-
+ 20 files changed, 424 insertions(+), 44 deletions(-)
+ create mode 100644 include/rv/edge_stat.h
+ create mode 100644 tools/testing/selftests/verification/test.d/rv_edge_stats.tc
+ create mode 100644 tools/verification/rvgen/tests/specs/test_nondeterministic_da.dot
+
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Avi Weiss <thnkslprpt@gmail.com>
+Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Cc: Gabriele Monaco <gmonaco@redhat.com>
+Cc: Heath Sanchez <heath@mathgraph.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Tobias Schaffner <tobias.schaffner@siemens.com>
+
