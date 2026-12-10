@@ -1,78 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908427;
-	b=YgUOyXUhQ3bElkRTw8krB91zZSxufLxugIYa5k7IoJiW6S3Ij6/8XOVuCZrZR/hXArra
-	 YR7vxLlf4Njq1LHm5ULqdkkBTCQsEV+WMNXQDOdHlA62T1YumVToqpXUYGsWjpyEdqmGB
-	 n2agSrE1BU/P71FpwVFz7O8xNn+6JYVTYrcRpv2w+go4cD0S7WL4me0Z9kLoq4DOH3PWs
-	 DWgMvMZ/giX8H61eb7Sid/FMMGs1r83WdBHT+OeWjOEYf7rBejZUbvE2Y/C4YiD8f4ho8
-	 DGidCJuZdK47xcol8eZ2A90T+MSG/ezDsWFkXBZQP9c8ExtyeosWlpeZSZkKIeUNJIQ==
+	t=1796912622;
+	b=Bx/TdvlYCdIYhjr+ksRm4dE+fUtpljSnyeuSy1k4FLoRMpyT96kiyW1/MdPSIij5Mk/2
+	 Xytm421rrtANQwAA67mpwHvbj84v41k0VeDx2Ya8hDg57Tbu30t9EhVCgZIRtkpi0MaaJ
+	 Onut7cMUdxh4D1UPBm16wLfBNVQ6rwhikvpgHkzyuGzwYkaH0C0/aN5g/cikEk+KKmVm9
+	 22MDyopOz45s/+ujqzq5PuQVIYstpOSvgcESuICHHhV6ftRyxWIxCeGkjMmq0ZrvNjQPE
+	 71aCJ+7vf4mpw+Y16VXCNhoRv3yVI1wavVlI7gfztTVfNQbJfSQKK6scIq0JzxkHVlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908427;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
-	bh=Idgm3wgTIhlDP+bwROWHhg7TOydAFNcMIK85QRV28+Q=;
-	b=H+4mkmjwnCoAN71f59QkkWBWFhRWsgh+PZiNyoiWWRT1YO1CeMpTRSID0HN6sVR5jpcR
-	 iG6m9+cRth/LW6842BnhWH9ipjKq3Q1ANfdnmDkdWsERa0DbdgMBgVquoDZT6kwGlIhQ9
-	 2jlDOIcGZQfP/dmD0RBA0r/EnwDbnPhmd2lx21LuNgbMG6Q3wKYjPLr6rT6y50G1+PfPY
-	 9gNpgzpwUjGIBOc4LrWw3R6SqGKIHFb0lq9FNr2sPX6zDCCjbshV2C0zXCReujHhBtsgP
-	 ZiIFXjLuklW2a98mjAxolk5DTQF1JsjPZpk+dz79PzgyK1mAveQAd4dORNarZRXgdyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912622;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=/fj/iu+jELi/xzuJ8E+37o7ArpZCwWGRvm9D0N4Deqk=;
+	b=KRGn824wUTwgYHiEqJ3MsUoC2j9rAPAAf7P5Det1T/hBEebPxq7uiw4i8TNQz1K9nb76
+	 BcsFcG35iep8eYmQ8Fqe5n5wxTAw/wZw0fgIG4OZRhL+M4u1HrtTxQa0pIHYirFBWbbfs
+	 s8q4uFBa0KDhXniU0LRVCqEzGy9HWLl9Nq8SIm3o67S6P3K24SmhnqLJuDIxx2cpegdHf
+	 JiPZLn6pIRrjmNmXRL27xAkpDw2V5Gp4sDkLfcAazm4iUQvOIbZO/XnatRFxIuIV/58s6
+	 Sjh+mWR3Vb3m4sPSnBmhDJ0Ur+0ISndsW1GUVGq8/BgqEarDFNBsKp2fD1St8dxsPSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LmKM9sbq;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fLI0k7RJ;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E3D606A330
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E3D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC0E606A331;
+	Thu, 10 Dec 2026 14:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC0E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LmKM9sbq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796908426;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Idgm3wgTIhlDP+bwROWHhg7TOydAFNcMIK85QRV28+Q=;
-	b=LmKM9sbqfELb37uNZZkiNzZPYh1yP4kFDxHpg4GzD2nRwNsJc5w/LJ0GGqiI4LKprsTDVx
-	P6SNgcMuLkBJZ3S7P99cnJ7ayYFaKglqvZaVBxhHGGJ5L/BCfgFg2Q3WH1JlPPtpghzrGc
-	RpSlgQexoIBCIYiXpiZnh8ORe+Rbdm4=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-607-12gF708VNpOpfTg1YwizCA-1; Thu,
- 10 Dec 2026 13:13:41 +0000
-X-MC-Unique: 12gF708VNpOpfTg1YwizCA-1
-X-Mimecast-MFC-AGG-ID: 12gF708VNpOpfTg1YwizCA_1796908419
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 682601889A6A;
-	Thu, 10 Dec 2026 13:13:39 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B11E13001450;
-	Thu, 10 Dec 2026 13:13:36 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	linux-kernel@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	Heath Sanchez <heath@mathgraph.org>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Tobias Schaffner <tobias.schaffner@siemens.com>
-Subject: [GIT PULL] rv changes for v7.5 (for-next)
-Date: Thu, 10 Dec 2026 14:12:20 +0100
-Message-ID: <20261210131219.187752-2-gmonaco@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fLI0k7RJ
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C9885A06AD;
+	Thu, 10 Dec 2026 14:23:34 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 08F8820026;
+	Thu, 10 Dec 2026 14:23:14 +0000 (UTC)
+Date: Thu, 10 Dec 2026 09:23:13 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Chris Down <chris@chrisdown.name>, Andrew Morton
+ <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>, David
+ Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann
+ Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
+ <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
+ <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
+ Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
+ <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
+ <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
+ <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
+ <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
+ <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
+ Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+ <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
+ Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261210092313.78d1a4a0@gandalf.local.home>
+In-Reply-To: <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+	<20261209203133.6942f991@robin>
+	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -82,121 +92,64 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-MFC-PROC-ID: AktYW2xVqL3UXJFrAS9d5GDLapFHXw6zDFuc2-jwFvk_1796908419
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: 08F8820026
+X-Stat-Signature: y7x3at1few65zwmtr1iq5sngtww7qd7t
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19LjxoRi/kQwDFzjFi3fhR/xd4Anlxik7w=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=/fj/iu+jELi/xzuJ8E+37o7ArpZCwWGRvm9D0N4Deqk=; b=fLI0k7RJAcDueK5/d24Ybf9vp+dZGdyay5zoRa6cs0/bHchWTCXKHQoHdkb8vr2DbulkPkpmVOjUSTPc9Z64oxJ9KFV2T5l8ZRFgu9yK41/fxUP8/I4ifOejLaVGhHuepI9641L+tHSKiUUh0+lPKDmd7Ic2HkZJ1/o4Ax4zDnY=
+X-HE-Tag: 1796912594-31325
+X-HE-Meta: U2FsdGVkX1/kvnAFk0ZbgnaJkZFHDaMQ+ajfMq+1K6joi4ryR28OJk17mlPm7k5PIzssBgDW67wU/V8bPaMnySMdeLJArtHcBqec70oHARggCrwyxVPhS27MM7H0cFxa4nk09ShHQ6yz7HdyX/XhkNa/xPa18bOES5W9S8nrn3SNFu2f7jACBMpvgqdYeODzHBRVwjHgRjRobvPfEXMItkT02bt0Gz33e0GicRFZmoNozhmtA9ck1MPPTGg82uXrZ5MND7z16cJ2xwQsXt1ddE6T4erjqmYgbQSw1MUavWnVgjFVbNMSEsGD5vBBVoBX
 
-Steve,
+On Wed, 9 Dec 2026 17:59:21 -0800
+Borislav Petkov <bp@alien8.de> wrote:
 
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+> People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
+> yeah, it does find a lot of sh*t but sometimes it is just way off.
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+Yep. But it does help in the review workload for me. When I see sashiko
+responses to new patches, I'll read them before reading the patch to make
+sure that sashiko's reviews are not bogus, and let the author know if they
+are. But if sashiko's reviews are fine, I just wait for another version
+before even looking at the patches. I'll read the change log to see if the
+work is useful or not, so the author doesn't do too much work fixing
+sashiko issues when I'll nak it anyway ;-)
 
-are available in the Git repository at:
+> 
+> No matter what, the only thing that holds true is that a human needs to look
+> over. So yeah, it sure does help with review but at the end, one needs to
+> review the review. I am sorry but this is the experience I'm making in recent
+> months.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/gmonaco/linux.git rv-7.5-next
+Agreed, but I've been of the mind set that the human looks at the code
+*after* AI has finished the review. A human should look at the AI comments
+to make sure they are not bogus, but when the AI has comments, that patch
+falls to the bottom of my priority list until those comments are addressed.
 
-for you to fetch changes up to 11d406533d439a176c38ac64714b06e3d8c8939f:
+> 
+> Because even if it says "all good", it still doesn't have the creative
+> thinking to actually even question a patch and say: why are you even doing
+> this?!? This is a totally stupid thing to do, you should do it this way
+> instead, or, no, don't bother doing this at all, this is not going to happen.
 
-  tools/rv: Skip empty pid error in selftest if command failed (2026-12-10 12:07:45 +0100)
+Agreed. But I have stopped having to tell people to fix the stupid things,
+which AI has been good at telling them about. But at the end, it is a human
+that makes the final decision.
 
-----------------------------------------------------------------
-rv changes for v7.5 (for-next)
+> 
+> Unless we decide to relinquish control and we all can go shopping and let AI
+> do everything. I pity the humans who would do that...
 
-Summary of changes:
+One thing I've started noticing is the AI code tends to be harder to
+maintain. One specific thing it loves to do is to duplicate code all over
+the place. I guess it could be taught not to do that, but for AI, duplicate
+code is not an issue. But for us humans, if we make a change, we need to
+know where those duplicates are. Having helper functions is much better.
 
-- Add per-edge dwell-time statistics
+That is just one example. I'm sure there's more where AI's code generation
+is great for the current environment, but it may not be best for adapting
+for later changes (unless a human tells it to).
 
-  Gather per-cpu monitor statistics of how long instances spent in each
-  state and group them by event (i.e. each edge in the state machine).
-  When enabled, this functionality is available in all active per-cpu
-  DA/HA monitors via a special stats file. Since this is cpu-local, it
-  requires no locking or IPIs, it requires however a native 64-bit
-  cmpxchg.
-  Fix some headers inclusion issues to prepare for these changes.
-
-- Various fixes for monitor logic, build and nested monitors
-
-  Treat IRQ state in opid as a boolean to avoid failures where a true
-  value is different from 1.
-  Fix NULL pointer dereference if the kernel is built with an empty
-  container monitor last in the list.
-  Fix build in some configuration (UP with X86_LOCAL_APIC and only
-  wakeup as enabled LTL monitor).
-
-- Improve model and arguments validation in rvgen
-
-  Reject automata that are not deterministic, that is where the same
-  event can lead to different next states from the same current state.
-  Also reject invalid monitor type in the command line. Add selftests
-  for both cases.
-
-- Reporting improvement in rv tool selftests
-
-  The rv tool selftests may require the process pid and emit an error if
-  that cannot be found. In case the process exits prematurely it may
-  finish before saving the pid, so the missing pid is reported instead
-  of the error that terminated the process.
-  Report the appropriate error if the exit code doesn't match.
-
-----------------------------------------------------------------
-Avi Weiss (1):
-      rv: Fix empty tail container detection
-
-Chaosheng Qu (2):
-      verification/rvgen: Validate the monitor type
-      verification/rvgen: Cover an invalid monitor type
-
-Gabriele Monaco (2):
-      rv: Fix BTF confusion in rv.h
-      tools/rv: Skip empty pid error in selftest if command failed
-
-Heath Sanchez (1):
-      verification/rvgen: Reject ambiguous state/event transitions
-
-Karl Mehltretter (3):
-      rv: Normalize opid IRQ state to a boolean
-      rv: Select RV_LTL_MONITOR for all LTL monitors
-      rv: Fix UP build with CONFIG_X86_LOCAL_APIC in sts and nrp
-
-Tobias Schaffner (4):
-      rv: Guard rv.h against double inclusion
-      rv: Add per-edge dwell-time statistics
-      rv: Collect per-edge dwell time for per-cpu DA/HA monitors
-      selftests/verification: Test per-edge dwell-time statistics
-
- Documentation/trace/rv/runtime-verification.rst    |  30 +++
- include/linux/rv.h                                 |   9 +-
- include/rv/da_monitor.h                            |  40 +++-
- include/rv/edge_stat.h                             | 214 +++++++++++++++++++++
- include/rv/ha_monitor.h                            |   2 +-
- kernel/trace/rv/Kconfig                            |  13 ++
- kernel/trace/rv/monitors/nrp/nrp.c                 |  30 +--
- kernel/trace/rv/monitors/opid/opid.c               |   2 +-
- kernel/trace/rv/monitors/opid/opid_kunit.c         |   6 +
- kernel/trace/rv/monitors/sts/sts.c                 |  30 +--
- kernel/trace/rv/monitors/sts/sts_kunit.c           |   1 +
- kernel/trace/rv/rv.c                               |   3 +-
- kernel/trace/rv/rv.h                               |  11 +-
- tools/testing/selftests/verification/config        |   3 +
- .../selftests/verification/test.d/rv_edge_stats.tc |  37 ++++
- tools/verification/rvgen/__main__.py               |   1 +
- tools/verification/rvgen/rvgen/automata.py         |   7 +
- tools/verification/rvgen/tests/rvgen_monitor.t     |   8 +
- .../rvgen/tests/specs/test_nondeterministic_da.dot |  16 ++
- tools/verification/tests/engine.sh                 |   5 +-
- 20 files changed, 424 insertions(+), 44 deletions(-)
- create mode 100644 include/rv/edge_stat.h
- create mode 100644 tools/testing/selftests/verification/test.d/rv_edge_stats.tc
- create mode 100644 tools/verification/rvgen/tests/specs/test_nondeterministic_da.dot
-
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Avi Weiss <thnkslprpt@gmail.com>
-Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-Cc: Gabriele Monaco <gmonaco@redhat.com>
-Cc: Heath Sanchez <heath@mathgraph.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Tobias Schaffner <tobias.schaffner@siemens.com>
-
+-- Steve
