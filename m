@@ -1,77 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914664;
-	b=4hcht598KnBgh+fb9NnCwPAHkp8O2lx2Qgu183b4gNBqJuMoUJbmq4i2iwdo2NvCtxFL
-	 nldnUhmROx6tvOgoEJtv6yh6VPmn2RhDuX40uTZNr0brsiW3wQcWWdl6IXa3HxeRTwMvB
-	 m8snibFkja4ePsr3GOtdd+hUk5NiJnrHvB5zPCAQWJ7YjfmOA1XOIlCRsBITYhnJZCsx1
-	 MRWyGAI+MTPrAPbqdPDjhD6GP0qppNg1Y4rUaxzU3FG7xvMRl4SJQQcyz0QjUnjEYB82y
-	 O13IvJzgvWliXZFNfxwcjzfRTAufkKfSz8tHeR8fxk3WhkMLsDskxP0ESYEGxm1dCOw==
+	t=1796914982;
+	b=ARUQVeHIXU0b1q7OC5yDtIYTJvk3UyEVj3TI5LE/iVSUqJp8uUWgwqTZT3YGqx2/SNet
+	 zcqNnNbDd9eodeC2ICGm/kLan3Ai9jsrpyDR6XjuxuqgEsk2xuuBCXsODwmVm40cx6WSU
+	 5rTUK4WJeP8SQQ4fs1h4NMWuX9x/Pyn4AS13KKNz1QernzR+LgBsmfCeNZbT9tzS4Kx3G
+	 HQNM/0FXVxUxze1xd5ADp/W/zynqorSkgIGB+yzKcK1EivnhMhcCnO0wYXUdZaO21uioD
+	 Y6FjKw0WbmT5D3XhZr8H9v1vE/1X3OeJ8UoEm/lbAzvE7Z63DdtFD8lKiZ0QOtLtFfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
-	b=4Z/lSbSU2TfVv3rfqU8Tgtq9wuQf+hS/NT10FzNRsSxMjQm7uhg7Uqv1+l6U4X0yeY8J
-	 TXzANrU7jWQkmE45syqFbC/JIiw3zWjNMNgZ8Nnv0k661YRrYbLIm5h4x1oEv5udvLldg
-	 FPqL+KVOIq7beiKamIuzKuAjdyhcVOJcKF0VN2nwVgRbuea270nqiRx7IBoI2/KT9pR5v
-	 ySALhAfpCPveeO/3G9d/rbmCfXqBUcqWRYZMFNkwQQg9niUinZwVbxHayZjFF8yhs/72T
-	 TIHbznHsyTtGrQ28QgHi1KHHE8oEplkxeH7tTdkEsutqWhNaTXjAVfsf+mtjCNf8mdw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lIPsNoGBrOavKaGIxrMNUGmbC+xL+3k7nfbRJeMiKzo=;
+	b=Z9a7BXw2j9HGL80XjmacdxEIBhLFMs5pLdal9lkzIbG98zBXxavLjxgQ/np30/VVcBAw
+	 eaBZtwDKsp/n7ZGQ92cxVN+BLpAAf+XpMCpNUOjW9nEL8moKdgfg4IKpegmP3MSZ9ZUCf
+	 DFMfGhau8Y+wojV9UZTWYJuVSkzYTY7MX8SYTkGKmdqbg4E8Bvz8gUN30plz7OqyL/coU
+	 MXo/fepsbsGSH3k6zLRgdkYWMI6ljjabJgIFVAXxX6VrF+h59ZjUxDwS9dOtPk15E1X9H
+	 0tUA1Z69yw5KVx6UKwo7BSXUStgJZP50n4jG7TsVQvwIIyrztMQ1pYVezBENaXHx+vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf5HmSth;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DD2606A31D;
-	Thu, 10 Dec 2026 14:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCCE606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAFD91F00936;
-	Thu, 10 Dec 2026 14:57:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914663;
-	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf5HmSth
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07CE1F00936;
+	Thu, 10 Dec 2026 15:03:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914982;
+	bh=lIPsNoGBrOavKaGIxrMNUGmbC+xL+3k7nfbRJeMiKzo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i6VcsyfygVjO7St1VkmarRM4MkKrU+bR+Y3JNbJrEes1K7/g3ASUm5MX9lIgteI7H
-	 vVK3iYChMdeNN/1qcDSnBFQpyPLnGtzYJzevm3nKY0W2juVfcQ5Z8B4X7Fs9raWv7g
-	 uq2RNVk79YTMrjCKpaVP1laNK+tNID9GkaNxY0rY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Hao Luo <haoluo@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Matt Bobrowski <mattbobrowski@google.com>,
-	Song Liu <song@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 310/592] bpf: Use RCU in all users of __module_text_address().
-Date: Thu, 10 Dec 2026 14:36:21 +0100
-Message-ID: <20261210134040.284346065@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=Bf5HmSthkA+yb4tAPDLEUGkBHA3j4UuLyL+q6/q4reSn/BQvLvCnBY8SNqIx1OukG
+	 6WDauW4wwH4/6GB5hiDTNA/5b3/ACMyek8uJHUX0POX9FUk2F0xoQFUSuDnpJjkLhe
+	 LmapoP1kQRFDtwxD5XfFPKmmcPfhDv72M0bDJS65XOHNfrIVUTlySgoycMD72nftNs
+	 wobkB11aoCMbHL06vcnHDwcaUmLfQtZTkyZWHj3/wa2pjRyR+FNhJ6J/zPdwnUwtUs
+	 icopFGdWS15h6u2+nh5sdE+/1SPZQ4FhzpRMeEFvyc2n5qNa9sIQ0ktGyKewAxf5Dt
+	 PQcvoygmvhhcw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/4] kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+Date: Fri, 11 Dec 2026 00:02:59 +0900
+Message-ID: <undine-1796914979726103813-1e1edf089d345eb7@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-259149@kernel.org>
+References: <20261209133028.65491-1-mhiramat@kernel.org> <20261209133028.65491-3-mhiramat@kernel.org> <sashiko-outbox-259149@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -81,100 +58,38 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+On Wed, 09 Dec 2026 16:11:24 +0000
+sashiko-bot@kernel.org wrote:
 
-------------------
+> [Severity: Medium]
+> Can this disarm a trampoline kprobe when kprobes_all_disarmed is set?
+>
+> Guarding kprobes_all_disarmed with !arch_trampoline_kprobe(&op->kp) in both
+> do_unoptimize_kprobes() and unoptimize_kprobe() should prevent this.
 
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Good catch! On PowerPC, arch_rethook_trampoline is jump-optimized and
+must never be disarmed by kprobes_all_disarmed. I will guard
+kprobes_all_disarmed with !arch_trampoline_kprobe(&op->kp) in both
+do_unoptimize_kprobes() and unoptimize_kprobe() in v3.
 
-[ Upstream commit 8c6eb7ca8600a2704b1fb7f1abe1f7c49a0d970a ]
+> [Severity: Medium]
+> What happens if the disabled probe p also has a post_handler?
+>
+> During that window, CPUs taking the live jump run p->pre_handler() without
+> invoking p->post_handler().  Since a post_handler probe cannot reuse the
+> jump on enable_kprobe(), should this forcibly unoptimize and disarm ap and
+> move it to cooling_list when p->post_handler is set?
 
-__module_address() can be invoked within a RCU section, there is no
-requirement to have preemption disabled.
+Yes, good catch. A probe with post_handler cannot reuse the jump on
+enable_kprobe(), so returning early when kprobe_disabled(p) &&
+p->post_handler leaves a window where pre_handler runs without
+post_handler. I will update reuse_unused_kprobe() to only take the
+early return when !p->post_handler (and forcibly unoptimize/disarm and
+cool ap when p->post_handler is set) in v3.
 
-Replace the preempt_disable() section around __module_address() with
-RCU.
-
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Hao Luo <haoluo@google.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Fastabend <john.fastabend@gmail.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Matt Bobrowski <mattbobrowski@google.com>
-Cc: Song Liu <song@kernel.org>
-Cc: Stanislav Fomichev <sdf@fomichev.me>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Yonghong Song <yonghong.song@linux.dev>
-Cc: bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/r/20250129084751.tH6iidUO@linutronix.de
-Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
-Stable-dep-of: 3d6bc938760f ("bpf: Reject kprobe_multi links on coming modules")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/trace/bpf_trace.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
-
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index ac5799de7fc33..5de91891f8945 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -2338,10 +2338,9 @@ void bpf_put_raw_tracepoint(struct bpf_raw_event_map *btp)
- {
- 	struct module *mod;
- 
--	preempt_disable();
-+	guard(rcu)();
- 	mod = __module_address((unsigned long)btp);
- 	module_put(mod);
--	preempt_enable();
- }
- 
- static __always_inline
-@@ -2926,18 +2925,21 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
- 	u32 i, err = 0;
- 
- 	for (i = 0; i < addrs_cnt; i++) {
-+		bool skip_add = false;
- 		struct module *mod;
- 
--		preempt_disable();
--		mod = __module_address(addrs[i]);
--		/* Either no module or we it's already stored  */
--		if (!mod || has_module(&arr, mod)) {
--			preempt_enable();
--			continue;
-+		scoped_guard(rcu) {
-+			mod = __module_address(addrs[i]);
-+			/* Either no module or it's already stored  */
-+			if (!mod || has_module(&arr, mod)) {
-+				skip_add = true;
-+				break; /* scoped_guard */
-+			}
-+			if (!try_module_get(mod))
-+				err = -EINVAL;
- 		}
--		if (!try_module_get(mod))
--			err = -EINVAL;
--		preempt_enable();
-+		if (skip_add)
-+			continue;
- 		if (err)
- 			break;
- 		err = add_module(&arr, mod);
--- 
-2.53.0
-
+Thanks!
 
 
