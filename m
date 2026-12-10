@@ -1,102 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796922046;
-	b=mxMcjzvsTtZBeYnMZwYHsnzuhBFlcSJ1lHuUsI8+L7EReQHpEQnjKxP2v1wRSzq7WmrI
-	 BcSQ0+4NUZRf+rX6lSHaSDE5pTvvziikIcjhS4AKkDj5zOdgOxuQ5dwEygM7cXSX/+zSc
-	 UXyJCCxeGz5eG2EgPMoMPRU480GXfl12H99WHbdHW9wNFcXd3HvPxgApyYLFE9mLaGLUD
-	 SqRTgthcyfY2e6gqBHSn02O4G11MluTcKeSyJisoBtwPztHLDdazvwIm6BCjX12cbnh0j
-	 FgzEnjVjZuvWc1B6w1ekrCCdFqfXldQX9lY50Tr2hNepgar3WMEeSRyuFwGmUnH187g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922046;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796922598;
+	b=zpOaLVDvvPr3cBUvzktuNUQhGTOZxpf82I/tRm7ponXzXspMeLsrFxFDsvVvGijmGL1E
+	 f/ohJUe2gunHps4mE9JHfMNji4zDkhDfJDgMxDzXCHYR4f8EivFzLHEl2GnuOZnuiVfNe
+	 bEMmwZX8v5hig42sp3RsuTPy6+Y4CsguZyYWNObiUD1EVU/WFfdkNMVqU+9Y6FONViCME
+	 1TXcEYsb9mFKdzID/Ck3yJpXLp+RjKiqJGWByunYUyMtjPNkX24m2DbYHuuTpd9JuQ3SC
+	 vYpIrrUSu8EXH7/BfzQKuwTdEvXLdUdmQP+yQRudwI7Z6N/JajklkPjoKftHl3R+iNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922598;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-	b=LuR3fJqJrlo97XwYQKVdkBbbSzZOXvFOGZgIH/IWUJE018CPRwnPoFrryK5QVC/hvun1
-	 aiOkc9MSfqjFwE0MMmAwD7U1oyg6h8HGE2zbaHGoNW10RcjLy7qbNFLb1k4i3WVqMd4X+
-	 qmaHiaLBgzN2FofY+GtdHV06abhby8/rEDx6vYeQNGeUkmlieaIfpyujAmu7oS7uC95Rv
-	 WHZOt4YzuaQsfrwNKpNnlYxCCPWzPZs/1R4Sd2binXg+LT03+d9XFtRcAcVn3d8tj89vK
-	 8bh9p/EV9qOYh1gF+2vlButr4MCxBOR/Nixx3Ddc5oTMH+JXYPQeJ4sdZCdRra4VAgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4pLKLSO2Mzc2imA8AKUfrRgxdS+TkEcM6CJcQqdG0eM=;
+	b=nl202NZpUl35FbWZfODKputJ98fSxQ0LyzchebIn8QtqtvFnQLaHYeT43Lx/w2WcMEKQ
+	 XSHP7udVwvqEJpqsTuu0wagtfIWNh9H92CBYBp1Nu9ph3Kn/Yk0JY4g74Mdc6TkaSJyA8
+	 wvixAszK/B0dD++nX53Kgon7xwyhE8lheOaJXV6WQ5rkgJVpALb+EQSxAy0bfTQypw0Ul
+	 vmu3dPKUMy069snVgyEVICJhTUMYVYt9OOd5CvuPpe16QrDz4K/+el3UGH/RqTrEO4hVo
+	 3S0bTYPQVYOA6WVe+h7V2VQS8gxAUrhHldHIW9fex46rXc50E8rQTTu8z+4OzAJOF1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUxb269Z;
+	arc=none smtp.remote-ip=209.85.160.43
+Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13816606A684
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:00:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13816606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D753606A325
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D753606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c526cd606f0so3338366b.3
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:00:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796922044; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RSBBZIEbSDqcR3NsSy4Lq+cnyl4yG8CzWTeGLu/K20gA7q6O3FzriC923XF7koPZFp
-         h5jcskLyCEzaoG5zsxoRnkThOiEg4ngxUUJT9WotaKh8zlXS8msLp/F01yrMg1aws9Wn
-         shqsW+vVpYRAqsC/tU8jUrXpyMgq3VIP76E9k8a1BGUPpI9RcVrMKilN5hG6VMhWjQOd
-         rYtOzj9dQLsj7cXuW3Ky2s49S6ICADWeXSLO9MQlnHwJ6dPwn9MbC4LGMPo7gXy7aObX
-         Al1xwYmztQ0lAxNvnY6TS+UmRZZyHsyjkAhzKWOXYzyoH+mCVUMdAcv07offTu0QXeCm
-         2tGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-        fh=ZvQxRW7SL4QsFVF4foFZURSQZFIsaX6yEtA2NOxHMV8=;
-        b=SfpPjbcj8fK8t448qQfcRYFYZwF7l8VqJokpBa7fzzTuLIxJpY5svSapcbTsRctyWf
-         Y1eHvw4tvZeRCEkV+l09q0jf4oJ3daZIrdp1N9YyrCh78oghA6e05kB8geLpQPTN2CzY
-         oo7I81uJwLSx6P4k6Navg18KaH+LRlACvqlUQHDD1wDM2uqPMFhoSxc7Mqhe85NwyKUA
-         NBsewDikEHO8n278lqa4/bx01kBvlntZPEnCC7NdlyxahupyAC2NFhZT+6RdMo3vsxWz
-         lIHN6DLSCQifqR9JJoWYL0pvgSdMoh3oofi/jHbOsz6MZU+IOrmFAu8j0RK1R28nkZkO
-         jDQg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUxb269Z
+Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-48e2d5a69c4so439649fac.3
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:09:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796922044; x=1797526844; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-        b=mohEFPpa6lTQ+c+IIU+uP3gHkeV4VlmkyLh6SbX8NWvN9IXLxHfxGdDWLxWahzHspQ
-         1O/j4MVPxLd3TK0V+xLTptsB4QlTgP9sUDFkzjkx7EkzGZI4CCR2ENNeUpfH+mQxPjn7
-         kIu/Oi7H68CIE1w6CB6z8ZfBxnxeKYeaKodqBuPcBBiz4wcXA6bugBNPwJZDAuILpNp9
-         fuLhCcxyS/NyK+TwFg0l7IqsRdah+g8b/Nv8ylmxwdXd0/YPFk75O2u/StyyYZDPFezo
-         uvGdDCX5h+OQk6pEUAWvDGQN+9d9z7TCfB8A46AJD00qonTHXqKGWeMBB41nYVm1dxbE
-         VERA==
+        d=gmail.com; s=20260707; t=1796922597; x=1797527397; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4pLKLSO2Mzc2imA8AKUfrRgxdS+TkEcM6CJcQqdG0eM=;
+        b=lUxb269ZtKIL65jh8rGtuwvwLzf2ntkWPaO1TXAj4+rNzxbYaWgZYasMMaNQC9kLAf
+         Bn13na6MK48XhQR17iRt52rjjnnPXUrR2vUsxx1afT8Dz0OJtkmmVGgTzjK3PXyQWLhq
+         ArW5deOwfEtlMMHl0jrq//KgREn/7RbW4d0b3nzo0rdXXglfUfcQfjdOZ4l9yDBc6bAI
+         R3OCFXt9CBpJ5txPhQo9Ka8dTtFPm/668/0Od8N3P5BdWfHva2BXIwPXWUePjs8WQ6kT
+         MZTM1VBtHsV14wXL4oPZDrRTe+VTIMWj5SfzTXpRsmNU0JZV6a4hBJ45tn+TB4PDSslR
+         ZZpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922044; x=1797526844;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-        b=1NC7DSA69ObXZomoMqP5nrJJk9OTiUvNYsHceZhIhnUXwEIuD/ui7MLoK/EtfY2y6K
-         gc/6WihGKKDo7pdIGqlchRYJpb/+c+RPniLbVPAeYV0FU27gFeb6blq0lfmSPhbMvNgH
-         h/zBVEA47vW940IX36lLCsTX0mAeG6XLKao/H07GTZw64doxqjGdpPg6oLmFDMaJ4R+u
-         pcqVwKzPS3CYNEDnClddvtTv0Dpq1Iizo1P5Zxjh8f1Jn2/RdCPQFM99msrVbTaFruZ8
-         XVRSrlKoNnrMi45fLKJ5XDb3fT36kI9OJUcqC7eEebyOUtUGsl6H59VFMsuxHieVMKgz
-         E3SQ==
-X-Forwarded-Encrypted: i=1; AL+hErGQr/a2CZTcdTjnyuOWGJX9cXCijWVCWGy++87Tioa7kV1a0aveR7hT0P/szeFQSroAnCgPiFO8EhfJAf9GWsCXJCQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4D7ZbEI/BXR+Nx7gzxK++9VMOM+Qudyc+u9OkZ5gshsay8PJL
-	Nba5T60RUZkxc4L8WqR6r0TUgh4Cdh0e4IqT97gBhAap4RV1XwAskpKuJyPjRvX4RG2NreY/fnc
-	5mbB6vhIf7NoVA2HHUc9MoPXcMqUjtgXYJy8j9StI
-X-Gm-Gg: AZFdTZffzhrmAdWseP1kkcxRLRdOUCYiqcAsZufQ+aFoEkcm83ni8+Oq6+gOLq4kWrW
-	By4hChgXDM9aPWlrINXBzTmRSD3qhoGmrmzAe/j70p7ShyQKzZQERj7gsw3i6+Xc+4E8IkpVAQA
-	/0IjkYUn21DKzgobcfbEDLowu8VyZAoe1yt4gTI3ZdSE0EbwkHTSx0gU39uILdWvuf2SC+Ea386
-	8k+qHt/d4Y0g/9idYekwZPTMFFtmVEjWYgiOT8iDVf9kESKm2Qz78b/VZSPMBLv0zeiKWstWbvZ
-	l2jtiLEugR92Ae0qCusDw44rcKCs+TiCbPwfIzL8a/oGG5QS46FD12arqOONLXj3wGMPAb7ur5W
-	+H+dKgpQxHWya63j0Ymh4XBboxms4+sKL5ngoNgGk1hxFqU4ciTtbc9xUABMtLnN7URyEF1i4v9
-	s/OBD2pwNMvN4913SsmWlq7Bbab6nbBB5T8F1kyxsSZNCtjrwz9TzvnZE6cKJUex18xLFAswtpA
-	myd5fOrEVrPZ02m99h8XoVEFWYMv0mzGQ==
-X-Received: by 2002:a17:907:8511:b0:c55:71c1:4ce3 with SMTP id
- a640c23a62f3a-c55960f3f50mr480694666b.3.1796922043580; Thu, 10 Dec 2026
- 09:00:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796922597; x=1797527397;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4pLKLSO2Mzc2imA8AKUfrRgxdS+TkEcM6CJcQqdG0eM=;
+        b=wiKwWrzLYO/ZY7QhhwTKBtM3LEmsUkzZfdn8tbBk+DxeNb2Mbq3IhLkbeXKn0fe+Bb
+         ulYPax1V0zLHb8tk1YdA1cpVMKngl8hum4o3af+7nVme7g7pTAhpDm9gZSrbvjGcgs89
+         doiunqEY6uYwsxUME9cX/bm4IbGB4/NHI7bBJT7SaesuNfIdPC8yMlbQbFO6ms1HW/aI
+         lQvXj5W+5nS1e/cbueUGsWChGTUTPSBPxRLosYHabNo3XiiZBPKv4RGeW1zAVL3+sEBV
+         VD6jOan0N1C/T7FAUWGyvABKuwkN/aoAheCJg01rFxY8OaAtemYtSmUMX9IzYzohkZvV
+         pQeg==
+X-Forwarded-Encrypted: i=1; AL+hErFWylSHuLsbrTe0b3f+k/OI/72Ks3KTDuvLwl5Zsk3/f61NyDS5mAqPLhiqpv2VB+Sqai2RdWlQpjGvOo0QR/ljBJE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9hOcmmD/uo3wlgIfRg3fDfR5Q2P6Qbim+xAg0Wc8IwFEFXpvrp
+	592nBfUQGTHw2bo0EE2ER7x2/Bs7Bhvaj5Ic/QQ8caLnWozheeERznEh
+X-Gm-Gg: AZFdTZfwk62iwSRHxFl+W0NkwtrL5V1aWPgIkz/cET5SXtVUfjTvzkIJbD6TBnvB2rE
+	KQfPf+dtrS7/yeWNJhu2w4gNfNaIUvF8/3kCiMTJXhX8xq5AhCTt013jhN4w6gdkkwlEeJ32fv9
+	XUBGn3GXB+7Tv4rYPUqhnMGwgupa2AL1r466K96MlPOStLeLU0UsfcU5jQroAZkTTsbvu6W1Cud
+	sQAQ5rU8/3DXugH5CTmP/dfAtJP9erhDXfbCgfTCmCtdyzh3fz89v3GEExswvxZ9Wn1sRULDONQ
+	qyx4kDfp2TEKKNUpmlTgtZgKDmNbr3BiCV3o69ROPh7rOQD/8baOlIU29+vknbiHhfGdTBNGyuC
+	1kPzVZlq1fMMeYVz+lnKp3NxXUG88ATvZ2wDqhAEJ8p7eZbSaoi3Oc7BuTQsT59rTcuraLrvZjp
+	9eOmxv+BC+iNYcuH4xZ+1kvuDmD0Dkl5J8KsOFO0qAfqeaMxhq2T8Bx/Trb+EZL9jw4zGHmPHcW
+	3IDj9umSGDxSZ8cbCFkYhPFuqDm2jnYHd/dCAmASdsPJq1PbFPtTXRdljDg2UK4lI7abc6J6uWc
+	Q0kfu9m1Mz4dNhVQquHwo+khNC+9wIyZUdFO849Rg/Xa7dJaIZw+G1jETstpXzF2WIKvzeNNeYM
+	ZWYyzyZR4pXjf+MGcfmNQ3JO1lkiPMhDPu73CPCn8t/mK4toGVSbpV9CaV5NC2w==
+X-Received: by 2002:a05:6870:511b:b0:475:e2e9:4f4b with SMTP id 586e51a60fabf-4f513cb0ccfmr5113104fac.25.1796922596609;
+        Thu, 10 Dec 2026 09:09:56 -0800 (PST)
+Received: from starship.unifi.local (107-216-42-6.lightspeed.austtx.sbcglobal.net. [107.216.42.6])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c0647f2bsm4621568fac.8.2026.12.10.09.09.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:09:50 -0800 (PST)
+From: Lawrence Lin <deduce@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Lawrence Lin <deduce@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	Stanislaw Gruszka <stf_xl@wp.pl>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules when loading them
+Date: Thu, 10 Dec 2026 11:08:45 -0600
+Message-ID: <20261210170918.983659-1-deduce@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207133246.566a3ae9@gandalf.local.home>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com> <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com> <axbZLf14HnDcko0K@wp.pl> <20261207181941.3384cac2@pumpkin> <20261207133246.566a3ae9@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,130 +114,90 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
-In-Reply-To: <20261210100636.08ecfdc4@pumpkin>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 10 Dec 2026 12:00:06 -0500
-X-Gm-Features: Aa3M54pRkx-UmyKZIT17Za5989crNGevXwPO9_kKesc2zfqOxd69a7ulNPWyiPk
-Message-ID: <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
- current->mm is NULL
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 5:06=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed,  9 Dec 2026 16:38:27 +0000
-> James Houghton <jthoughton@google.com> wrote:
->
-> > Accessing user memory from a task that has no mm is always a bug. This
-> > can happen from a kernel thread that is not using kthread_use_mm(), or
-> > from a task that has already gone through exit_mm() (e.g. when the last
-> > reference to a file is dropped from task_work at exit). KVM has had
-> > bugs of exactly this kind, and other drivers may have them too.
-> >
-> > Such an access does not reliably fail. The user portion of the address
-> > space belongs to whatever mm happens to be lazily loaded, if any. If
-> > the access faults, the fault handler refuses to handle it and the copy
-> > fails, but if the page is already mapped, the copy silently reads or
-> > writes another task's memory.
-> >
-> > Add uaccess_without_mm(), which warns and returns true when current->mm
-> > is NULL, and uaccess_should_fail(), which combines it with the existing
-> > should_fail_usercopy() fault injection check. Use uaccess_should_fail()
-> > in place of every should_fail_usercopy() call in the user copy helpers.
-> > The copy is then refused as if it had failed, so no access to user
-> > memory takes place.
-> >
-> > This covers copy_{to,from}_user() on all architectures, including with
-> > masked user access, the user-backed iov_iter copies and
-> > strncpy_from_user(). It also covers the unchecked
-> > __copy_{to,from}_user() and __copy_to_user_inatomic(), which rely on an
-> > access_ok() done beforehand, possibly from a different context: e.g.
-> > KVM checks a guest's memory slots when they are set up, and then
-> > accesses them from whichever task happens to run the vCPU, or to tear
-> > down the VM.
->
-> These look like hot paths that really don't want all the extra memory
-> accesses and conditionals.
-> Remember should_fail_usercopy() is almost always compiled out so
-> can be ignored.
->
-> I'm sure you can do static analysis to locate all the places where
-> copies can be done that aren't always in the context of expected
-> user process.
+On Mon, 7 Dec 2026 13:32:46 -0500, Steven Rostedt wrote:
+> Now, I forgot what's the issues to doing sorttable and removing weak
+> functions to module code at build time. That would remove the need for this
+> patch set.
 
-Let me respond to the static analysis point first, as that's the crux
-of this series.
+Petr suggested the same on the v2 thread [1], so I prototyped it to have
+numbers next to v3 before sending anything else.
 
-The KVM bug we hit in production (nested_flush_cached_shadow_vmcs12()
--> kvm_write_guest_cached() -> __copy_to_user()) was not trivial to
-reason about *at all*. Several of us were staring directly at that
-copy knowing it had to be the culprit, yet we still couldn't see how
-it was corrupting another process's memory. It has many direct and
-indirect callers, and tracing which paths can be reached from a file
-->release() / exit_task_work() (or from io_uring cancellation,
-workqueues, BPF callbacks, etc.) is hard for both humans and static
-analyzers[1].
+The prototype is a small host tool that Makefile.modfinal runs on each
+.ko right after "ld -r". For every relocation of __mcount_loc it checks
+whether the target lies inside a function symbol of the same section,
+which is the rule sorttable applies to vmlinux, and if not it turns the
+relocation into R_X86_64_NONE, so the entry is still zero after the
+module is loaded and ftrace_process_locs() skips it. On the kernel side
+it only removes the per-record check from ftrace_module_enable(), that
+is, the deletions of patch 2/2 without its additions. It is a separate
+tool rather than a sorttable mode only to keep the experiment small, it
+handles x86_64 only, and it was written with an AI assistant; it is not
+meant for merging as it is.
 
-And new bugs can always show up later. The consequences of getting
-this wrong are severe; user memory corruption is never acceptable. So
-leaving it up to static analysis to get it right is insufficient.
+Three kernels on ftrace/for-next (976c208caaf2) with the same config,
+under virtme-ng on a Ryzen 7 8745HS. Time spent in ftrace_module_init()
+plus ftrace_module_enable(), taken with ktime_get_ns() around the two
+calls in kernel/module/main.c, median of 10 loads of each module:
 
-If we could make "runnable without an mm" compile-time enforceable,
-then I could get behind the static analysis argument. might_sleep() is
-a useful preexisting analogue. If might_sleep() could be made
-compile-time-enforceable, then we could make the current->mm check
-compile-time-enforceable too.
+                 for-next        v3    build time
+  amdgpu          16.3 ms    8.1 ms       5.7 ms
+  xfs              6.1 ms    2.3 ms       1.5 ms
+  i915             5.6 ms    2.9 ms       2.1 ms
+  xe               5.1 ms    2.5 ms       1.7 ms
+  nouveau          3.9 ms    1.9 ms       1.4 ms
+  btrfs            2.1 ms    0.9 ms       0.6 ms
+  radeon           1.8 ms    0.8 ms       0.6 ms
+  kvm              1.8 ms    0.7 ms       0.4 ms
+  mac80211         1.5 ms    0.6 ms       0.4 ms
+  total           44.4 ms   20.8 ms      14.4 ms
 
-Now to address the performance concern:
+For amdgpu that splits into:
 
-`current` is really hot (and is declared so, e.g.
-DECLARE_PER_CPU_CACHE_HOT() on x86). It's pretty much guaranteed to be
-in the L1 cache (or somewhere really fast to access, like arm64's
-SP_EL0 system register) if it's not in the register file already.
+                 for-next        v3    build time
+  module_init      5.7 ms    8.1 ms       5.7 ms
+  module_enable   10.6 ms   0.07 ms      0.05 ms
 
-`current->mm` is *usually* hot, but it could be evicted from L1, like
-if we run user code for a long time without taking faults, context
-switching, or calling syscalls that do uaccess. If current->mm has
-been evicted, we're going to be pulling in lots of other cold cache
-lines anyway when running a syscall that does uaccess.
+So both get rid of what the enable-time check costs, and doing it at
+build time also saves what v3 spends on zeroing at load, 2.4 ms for
+amdgpu. The tool takes 4.4 ms on amdgpu.ko, whose "ld -r" takes 1.3 s,
+and 39 ms for all 52 modules of this config.
 
-And the `if (current->mm)` conditional will be predicted correctly
-essentially 100% of the time. I'm really not concerned about that
-extra conditional branch.
+With the modules as built, available_filter_functions is the same for
+v3 and the build-time kernel, apart from the function v3 itself adds:
+the 18 placeholders of kvm are gone and nothing else changes.
 
-The microbenchmark results in the cover letter show no meaningful
-performance regression, and that was with v2, where the check was in
-access_ok()! I'm happy to try more microbenchmarks, but the results I
-have in the cover letter give me confidence that this new check,
-especially where it lives now, will not meaningfully regress
-performance.
+They differ on a module whose local symbols were stripped. After
+"strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
+ftrace locations:
 
-Thanks for the feedback, David. I'm curious if this argument has made
-you feel more comfortable with the series.
+- for-next disables those 8234 records and lists them as
+  __ftrace_invalid_address___.
+- v3 zeroes them along with the weak ones, leaving 7723 records. This
+  is what the sashiko review of v3 pointed out.
+- The build-time kernel keeps all 15957 records, as the weak ones were
+  decided before the strip (kvm.ko still loses exactly its 18). But
+  with the check gone the 8234 are no longer disabled, and reading
+  available_filter_functions hits the WARN_ON_ONCE() in t_show().
 
-James
+So deciding at build time is the only one of the three that tells a
+weak function from a stripped static one, but ftrace_module_enable()
+then still needs some answer for records without a symbol. If it keeps
+the check for them, it is back to what for-next costs at enable time,
+and the build step only removes the placeholders.
 
-[1] I'm not really an expert in what static analyzers can do in 2026,
-but the call graphs can get very deep. KVM is full of indirect calls
-too.
+Before I write a v4, which would you prefer?
+
+1. Build time: I would redo the prototype as part of sorttable, for
+   the architectures that zero weak functions in vmlinux today. Should
+   ftrace_module_enable() then keep its check for symbol-less records,
+   or is there a cheaper way you would accept to keep them disabled?
+
+2. Load time: v3 with the review comments addressed, including not
+   zeroing locations in modules that were stripped.
+
+[1] https://lore.kernel.org/all/48dcc9e2-74a7-46a8-8701-6233d251c0ea@suse.com/
+
+Thanks,
+Lawrence
