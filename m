@@ -1,69 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925911;
-	b=ZzuWZnXW/1pfj0PLaZL/oXsL2BA/yJ355EDS/Q2idDbsF/TgDhllW9r7xbpeFtELTzPM
-	 2+h6W7k0BS17Y/orErG6cW1m/IsaA0jTaG/R84cbiQAghz+fWVHB/DuYurEFtYPpv94r/
-	 2FXXiZ9EEnAjlBLziN2TF8uKs6xcwpLVJ7Q2K43SPwFlRfUAaXq3WBknGSEY8vb/eVXdz
-	 2m0RPpmBcBMzWpy9TYyY8uguLfbFIsbB42MqUlSDOXLGD+QV7jhsZ0dACnQWhFVR/IqyT
-	 gbjDQkVyDNjXB23LVrJRHdqz4zNDNSVU7jdQMtXzbwKgDerMM5CiPn+qpBk91VZLdOw==
+	t=1796926278;
+	b=o5RIx8CH69Q5+ID6UNxp8tAs9xc0I7k2/eoVAX4ilHWoQ4zV+XzWBcd8mm+Yi0snaSVL
+	 8SO8ws9AwUGggCHOw2kGEXytg40byZIciuVtIqHH3lGIqBERfzc9WDKEnljQFquaaAaZw
+	 g0x7xKELNTQlVmCrsS1PwVUKQiuldM3hFBiO1iCwswM/7hG7CtdFffFlFy0wItYKuV5WA
+	 97HAWbcN4lA7L3Z5c2IsQYJppVAbCel4/e5uPp5b3qXvQvaQ8+4y+M/DPgQuwyoPaM+xy
+	 AjQoquGzH3LmAxDE9dfP7ggSWOqw42o+5RPW3nSpjdUAkXWTb6o34Jn5WcIfQVMzuMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925911;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/tqbciSAKHmNpoMNNiQYwDB1q+7P5X6D+36gyibssZM=;
-	b=5dmsh1LiR5dEqHqeDnU2x2rtUz1RqSFlkDrE0I8OhnTShnLHS3tFxHLPXVL8nS1LAKGf
-	 QaR1Ey4IK80ZUIzq8Syvg7t7xRcHCgltFzKEmzzXVmOWh8/jUGiPeUS3U3hpGN8gazXiF
-	 xWTUYwe7eQISkA/V8Jq+cXkZqFDaus7mNa6BbdiYvK3bDy25sH26vCog8PO3MEvhjp5rW
-	 xmsL6zxRc5gkzw5Wecn6FMpXHxvyDeVydWJtXLHBJrJe6pHuKhUEkgDH1qFck/uZUDRS7
-	 F28WkzTQ73evsLx/rw3yluldTZgAS6KAbZP+oMhpt9EgqNal/NuOxUpRFldF44deNnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
+	b=OjYA1nIOiYKehKoHOjsEs6HVvr87xJ1lr0K2nfHyJNGSZs8y5vmbMFLaa4uzbYzTuN4r
+	 zRv+hDF1rfBDjfXMqxDEw3m4dd9JgRcL85W9znx5o5GCCZiiFEj7RaEl8UnrcSpCuPw8Y
+	 oe03nLLmQN4+dn2GaoIHGtNofTG9yV61hT/G8Iwd+88p2Qa6mQAzlLwCTNubizkissQIx
+	 nWNpBiPbfCLqvNGYTS6yP9ZHqsgdKhis5cxC4tscsVF+Q1LRTPTOSLznYWeXU42UOsk7P
+	 7VVx6pKtVPc3Fvj5Axb4iQUyOJFGHx7Y2h+wpuvaON8TwRDO7D9BxQ7GDUB8EDM3irQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkrpTjP0;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V4K0PfJI;
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573B3606A68B;
-	Thu, 10 Dec 2026 18:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 573B3606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD086606A68E
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD086606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkrpTjP0
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V4K0PfJI
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so40014f8f.0
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:11:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796925911; x=1828461911;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=/tqbciSAKHmNpoMNNiQYwDB1q+7P5X6D+36gyibssZM=;
-  b=JkrpTjP0tjQ/jfTsWRbnDZXFyDnbm/YlcmuhvsQJphzd4rm6RaXRyMC8
-   KHikbwxALgu3nZ99/a/wZdDqAya2v9lsu2m/RXxtFaB4LtkulLiTFfDeH
-   88Jg9Eu0aQdXdMZUec0uJLXNs+hTRdTNqjYQm/Jznb9sx8eBMr7JSoDAn
-   Ag70CQlUekr5GGA0f6Mum3sehc278A2UNYP1VyeTVu/sCA1zuzhDhihPj
-   k0l5Vv7UZtvK4R3fU8PzvP7gTEZ6XgBd5tk1kqIHSFA+8MuDB4aYe+tTa
-   ZMapLB5tyWDlG8NMqkDSuYAcqh6d799GvdiFKx6vtk/ZieZE2NqJfqnXe
-   w==;
-X-CSE-ConnectionGUID: NvalLvwZTPSgV45x37ZllQ==
-X-CSE-MsgGUID: tV+ZZE6CRVqBCvh50pz/Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5835521"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5835521"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:04:39 -0800
-X-CSE-ConnectionGUID: 9yuc4KrZQxmc21dO3lGMRg==
-X-CSE-MsgGUID: SUIDbX1VREKfvjoxaLxc/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15524272"
-Received: from dwoodwor-mobl2.amr.corp.intel.com (HELO [10.125.109.43]) ([10.125.109.43])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:04:37 -0800
-Message-ID: <3fd65f55-2656-4c9e-83bd-d0036ab57e13@intel.com>
-Date: Thu, 10 Dec 2026 10:04:35 -0800
+        d=google.com; s=20260707; t=1796926276; x=1797531076; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
+        b=V4K0PfJIKi0iCThmTHMQSUQCAu8oXiA3rYPL4lZGX0UVG01JatF8nyXt2BO1DG27mI
+         G3UhCl2PS/d56SC6Ji/PAdtEJMZnLT5Bj+rcbgs1qM/bMWanMDuBpwzs7sooVz4Syc8v
+         K1F062LbhC/UEJGE/Frzl58SVRB5jgMcoPyK6+cVDiaHEFjmYir9xwBFpQqBmCjebDlB
+         KiaHzg+jfu87Kd62xEPcgF+FIOBaF3P8FNpMPrTPuYu+z2UTAUvTL2LUcl0uVkWlZTLr
+         JvydmWj2PacOORXD0ZVnEylOiGZGFlkidvl3WF2IKYy5rVSeyJZISd6Unh/R8XVk7eV4
+         aeew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796926276; x=1797531076;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
+        b=jMSVj+Yp+R6XT60E2WLuU2OXqUZ3sZ+ObBurL7i8RkEGsSPCKBmcAPbgwyE/n6jD7c
+         xo4qSDXy5JHmXRED9aVD2Z/voyeoEHoJzjihkYMUfF9rRZSUHe0ZaJu008HnAiDiLT7J
+         mbeFYwT4jiehadRU/rSDJGc7gSi0t1Oy4HdorGfhi1Ndgl1UsKm3i8qw+7trkehWJXsx
+         vccF8xv7CzK1luHHm7Z2DVddRqQhQMX/PYxyEAl686wTN/QAQKBWf2omO71Wnv/zE3Oc
+         Ceu79CwMPEEsyDRA1jknbHedRbkh8bhQ6Qwx3QeeailIEvC/eFua8TLQilMt9VFRkgdh
+         W/bA==
+X-Forwarded-Encrypted: i=1; AL+hErGoPvt5hBT87BJPi/HjjQlt6BKURABr27ThXoKe4d4ZqzwQU+yKDQ9rNab3oF9Gz76rbVyL1mT+JxxyAR97IqxIwRw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFph7gtEIgugi8i35A5GD2sDPih4xQPMP0V5KrTm9RRF4MWiRMT
+	yRBHtIwtkPLJ0VcjdoBvyi/mf/Eb8eLJgxxGp+ga4dVub2Kt9AIxlfGg8Wfl8UDMSPnBIHUB5xE
+	JKKNCVtS1QstGDaG7cmlNAw==
+X-Received: from wror2.prod.google.com ([2002:adf:f102:0:b0:49d:572:f312])
+ (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a5d:5885:0:b0:49f:800e:aefc with SMTP id ffacd0b85a97d-4e33cba825dmr85335f8f.14.1796926275950;
+ Thu, 10 Dec 2026 10:11:15 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:05:38 +0000
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -72,78 +75,141 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
- access
-To: Derek Parker <deparker@redhat.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- mhiramat@kernel.org, oleg@redhat.com, peterz@infradead.org,
- rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261208213000.2441599-1-deparker@redhat.com>
- <20261208213000.2441599-3-deparker@redhat.com>
- <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
- <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210180542.276431-1-vdonnefort@google.com>
+Subject: [PATCH v3 0/4] ring-buffer: Fix reader swap race on head page update
+From: Vincent Donnefort <vdonnefort@google.com>
+To: rostedt@goodmis.org, mhiramat@kernel.org, 
+	linux-trace-kernel@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
+	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/8/26 17:59, Derek Parker wrote:
-> Sorry for the mistake, and huge thanks for the quick review, which let
-> me catch and correct this.
+Here's my take on the race reported by Breno [1]. It introduces a new
+HEAD_UPDATE link which will let the reader spin until the outer writer
+switches it back to HEAD.
 
-I'm curious, though. How did this mistake happen?
+As suggested by Steven, the third patch adds a runtime verification
+(RV) automaton (tracing:rb_head) to verify the head-page flag
+transitions, link counts, and nesting.
 
-For you, this might have been a one-off. But maintainers right now are
-seeing a collectively large number of these kinds of "mistakes".
+In this model, each state transition corresponds to modifying a single
+link in the ring buffer. The update_head_update state represents the
+intermediate phase where the ring buffer contains at least one
+RB_PAGE_UPDATE link and at least one RB_PAGE_HEAD_UPDATE link. Only the
+outer writer can reset the state back to "head".
 
-I'm wondering how we might help contributors so fewer of these occur
-since each of them takes valuable maintainer and reviewer time.
+                                            |
+                                            v
+                                 #======================#
+ +------------------------------>H         head         H
+ |                               #======================#
+ |                                          | set_update
+ |                                          | (base=c; u=1, h=0)
+ |                                          v
+ |                               +----------------------+
+ |            +----------------->|        update        |
+ |            |                  +----------------------+
+ |            ^                             | set_head_update
+ |            | set_update_nested           | (c >= base; h++)
+ |            | (c > base && h >= 1;        v
+ |            |  u++, h--)       +----------------------+
+ |            +------------------|  update_head_update  |---+
+ |            |                  +----------------------+   |
+ |            |                             |     ^         | *
+ |            |                             |     +---------+
+ | set_head   |                             |
+ | (c == base,|                             | clear_last_update
+ |  u == 0,   |                             | (c >= base, u == 1,
+ |  h == 1;   ^                             |  h == 1; u--)
+ |  h--)      |                             v
+ |            |                  +----------------------+
+ |            +------------------|     head_update      |
+ |                               +----------------------+
+ |                                          |
+ +------------------------------------------+
+
+* update_head_update self-loop (all require c >= base):
+  - set_head_update   (h++)
+  - clear_head_update (h > 1; h--)
+  - clear_update      (u > 0; u--)
+
+  c    = current cpu_buffer->committing depth
+  base = outer writer's committing depth (latched on head -> update)
+  u    = live RB_PAGE_UPDATE links (nr_update)
+  h    = live RB_PAGE_HEAD_UPDATE links (nr_head_update)
+
+For testing, I used a small buffer to maximize the number of times the
+head page wraps and traced irq to nest as much as possible.
+
+  $ echo printk > /sys/kernel/tracing/rv/monitors/tracing/rb_head/reactors
+  $ echo tracing:rb_head > /sys/kernel/tracing/rv/enabled_monitors
+  $ trace-cmd record -b 8 -e sched -e irq -e timer -e kmem \
+      -- hackbench -l 2000
+
+[1] https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org
+
+Changelog:
+
+v3:
+  * Guard the head-release loop in rb_handle_head_page() with RB_WARN_ON()
+    checks (Steven).
+  * Mark TRACE_SYSTEM_STRING[] __maybe_unused in <trace/stages/init.h> to
+    fix GCC W=1 builds on DECLARE_TRACE()-only headers (lkp).
+  * Gate rb_head_page_set_tp on CONFIG_RV_MON_RB_HEAD, drop redundant
+    unlikely(), and use trace_call__rb_head_page_set_tp() (Steven).
+  * Use raw_local_irq_save()/raw_local_irq_restore() with
+    lockdep_off()/lockdep_on() in rb_head_page_set() (Sashiko).
+  * Skip tracepoint when !rcu_is_watching() and defer monitor reset
+    (Sashiko).
+  * Strip $(CC_FLAGS_FTRACE) and set KCSAN_SANITIZE := n in
+    kernel/trace/rv/Makefile to avoid recursive tracing and KCSAN NMI
+    deadlocks (Sashiko).
+  * Add comments in handle_rb_head_page_set() for RB_PAGE_NORMAL
+    transitions (Steven).
+  * Add Documentation/trace/rv/monitor_tracing.rst (Steven).
+
+v2 (https://lore.kernel.org/all/20261208154602.828769-1-vdonnefort@google.com/):
+  * Avoid using ->list.prev in rb_handle_head_page() (Sashiko).
+  * Add the tracing:rb_head RV monitor (Steven).
+
+Vincent Donnefort (4):
+  ring-buffer: Let the reader spin on head page update
+  tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
+  rv: Add rb_head tracing monitor
+  Documentation/rv: Add tracing:rb_head monitor documentation
+
+ Documentation/trace/rv/index.rst              |   1 +
+ Documentation/trace/rv/monitor_tracing.rst    | 108 +++++++++
+ include/trace/events/ring_buffer.h            |  21 ++
+ include/trace/stages/init.h                   |   4 +-
+ kernel/trace/ring_buffer.c                    | 133 +++++++++--
+ kernel/trace/rv/Kconfig                       |   4 +
+ kernel/trace/rv/Makefile                      |   4 +
+ kernel/trace/rv/monitors/rb_head/Kconfig      |  16 ++
+ kernel/trace/rv/monitors/rb_head/rb_head.c    | 226 ++++++++++++++++++
+ kernel/trace/rv/monitors/rb_head/rb_head.h    | 111 +++++++++
+ .../trace/rv/monitors/rb_head/rb_head_trace.h |  19 ++
+ kernel/trace/rv/monitors/tracing/Kconfig      |  10 +
+ kernel/trace/rv/monitors/tracing/tracing.c    |  34 +++
+ kernel/trace/rv/monitors/tracing/tracing.h    |   3 +
+ kernel/trace/rv/rv_trace.h                    |   1 +
+ tools/verification/models/tracing/rb_head.dot |  15 ++
+ 16 files changed, 688 insertions(+), 22 deletions(-)
+ create mode 100644 Documentation/trace/rv/monitor_tracing.rst
+ create mode 100644 include/trace/events/ring_buffer.h
+ create mode 100644 kernel/trace/rv/monitors/rb_head/Kconfig
+ create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head.c
+ create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head.h
+ create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head_trace.h
+ create mode 100644 kernel/trace/rv/monitors/tracing/Kconfig
+ create mode 100644 kernel/trace/rv/monitors/tracing/tracing.c
+ create mode 100644 kernel/trace/rv/monitors/tracing/tracing.h
+ create mode 100644 tools/verification/models/tracing/rb_head.dot
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
