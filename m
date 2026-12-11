@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978058;
-	b=fJcKP77PQwrC+y/UIm7AxuwdQqj4GifPoW5KThn4/a7WwpzfBvueSsI1xZHMr2McibXV
-	 5DO5CAIeeTEQm9GQShCD4rXV1e8klPkhapfGBpLFl+lzZOMiD40hh2SP6FOk72Q7y2+Ns
-	 NCqIrMVUKKTfje2uJuBlC3XcGAbYYLLyfboSVCdpgp/64uvghOiuNOye0s2eIzGihDEpx
-	 CvkNgAEWrHEuOitqy9jt6SYuKLRA+gm4+ZrO/BS+8ZtvRDQnd36NnHh/e0XDId8scJHPk
-	 qxhmeScowgV+Edf4DE+dgxmh5z7OygNGi9CBnL+emuBlB8/FyPueKnZ3OrJ9Zelmj/g==
+	t=1796978063;
+	b=eJ1jrSzuCZNMhBCVQpl7F8uyjuoSmxsTSW/qT5KYKnRZmdol/mN7XiGu+1fpCHz/pjdz
+	 Sd61VobHIzt0Wy0WVx37xJ8eEM54KPG0HP8YwwfCgbgHVAjDfxapvNb7gH5j/AUoP+73t
+	 0SE1NJ9C62bMP9KNpMOt+dule5iYgwhfJeyoZk0+KFlKHCy9h2NBC6qS0NGhhLztZrnld
+	 cKnKjKqDuKVfRs7FPOs/JmZRWCyuh40pMZRnBZZCI/hZ56LcR8EvG01MvuICH6OUf4dMt
+	 Ca4AOrWtsPdI0JrSY/q5OY1Qjn0rm4E0rE733ocWlcmJvbcOM5rdP/ZWO3+PbZ3jg+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978063;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mn7tN/HJ0JV0O+IVMxx4vwoD6MrLquDdCgGqQGVMbrM=;
-	b=fzHGD2B2NgdoAffnM/Asxn5/iHBg1LKM+UEixZhkg9MwwwS8BPfPwt7n4nqxf8gvcsbK
-	 GF644vfIoitRZlkkfj7o0TNnZQ1NojP3n6+YV4uVeQ6p+bPjWj0uJS7CmmSfMWLFHB/jC
-	 ItamrZhgpzxmPm+DFE22+uLotD+BjqaFfebz+y0jUWrl09jP8uEMNpagBh7Fbk4XT8Xs+
-	 RwE3NFvTU/Mp0nM9u4trN23XZITvEstsCojNN983E8Shq1TDF0Hgk5ii3VRn5dq0lPraY
-	 99KigUp3wGPvCeD3jEIUe3DRuPDp0BxEaeZ4Bm9PMVIU+njKArV+pgxUkwDf50i5GPg==
+	bh=8gz6zNdLjDbK5oBpHJ9qGdmgEJFOspJ7DuAaL9oGu9A=;
+	b=kN9F3ISyKlIm6C2fcjNjXZdz7wIvGSM7BkuGQqT1vswJpgd7EVVqsX7CTEjVZGxtRp/1
+	 SRTqVoiaIPja/WEbz5DimqEzRc4UMoVEc2yhsB0RRlrrvy9DvmubZvQftDpnL/OnEoLpS
+	 CG3vRmgbrjTzyw7qF4j7ka7cHDRbJ/fCi+P9+/V9/Vk8H5pe7lwpWIf1zA58dfcxD0fgm
+	 qN4QxFBAd1MAXP3WA+gw7In9lDllqaAanCKQu2a7KjSsI5lTDQpc790XbjE4IDuFsAqD5
+	 dZdIFydckekdJzh89cSxqqEyHPTPuJWA8hOSObZm7laRTDpANcUriS56Z9pme+9R5sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVOdVAX0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKETiTZ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20CF6606A68D;
-	Fri, 11 Dec 2026 08:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B0D860A3814;
+	Fri, 11 Dec 2026 08:34:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVOdVAX0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6600A1F0093B;
-	Fri, 11 Dec 2026 08:34:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKETiTZ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E721F00A17;
+	Fri, 11 Dec 2026 08:34:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978057;
-	bh=mn7tN/HJ0JV0O+IVMxx4vwoD6MrLquDdCgGqQGVMbrM=;
+	s=k20260515; t=1796978062;
+	bh=8gz6zNdLjDbK5oBpHJ9qGdmgEJFOspJ7DuAaL9oGu9A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XVOdVAX0i3HAKl/RdwSWlekYnBaPCVZlqmyeiMqD5ehpn+ygGakRZHBAj+SD7XumH
-	 rFzQo/4e0h7iLIgMTZHQ2ZJyfEOLzDl7tDJXi3mX0MeBWjJdOCUUi2eD23x6qv+3rn
-	 g18uvOYg+MvyO5ZujID0xSbiO2vtHIDLdX8vzDWH9DO2bqzrHfAm2K1N8OKrbs7Lnv
-	 bgSEUh+GbHFpiYT+Ep+6jIvF6XukyCYqfSQVVjBn365cwIls6ntOeMGjQvR541cLJn
-	 Zm89GC9+U0bze6MxbtBs9eCyEOqkJHZm9pXxDkxwxFJCWd8PswCPimAfvVMPoVjhko
-	 EpfxTErixSwCg==
+	b=AKETiTZ75vOekLPfOA/FT2nOYyi00vH9qKYeSbo5I+9amL9SiWrLpZHLMNkCdSY1R
+	 tyw6BeqKRkr/TDWcrdXD0aVFgesxkMnV6c3IBx/31UmFBHaLgQnsKdh0GDSSG58Sx3
+	 2h5tnq6hempDMvH8/uTl0NASsf1iCd3q51zMIr6X+KbMOCQF+AlTqhNcDBsAFMD4GB
+	 o2ewLznoWi6DEuN7c8t7l3ZnVK8Ia3ViCQSosL6hRUdyavHri4JEO50NhUmOdkg2SF
+	 aF+RyJcJpQcirs2ad87z/bmn3/1PTsd8x4RwXG2lyeoA1q7KiKA5lQO9hxsAh2VABf
+	 AZHa7MAkcLd+g==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
-Subject: [PATCH v4 1/5] kprobes: Cool optprobe when dequeuing from optimizing_list
-Date: Fri, 11 Dec 2026 17:34:14 +0900
-Message-ID: <20261210225710.74479-2-mhiramat@kernel.org>
+Subject: [PATCH v4 2/5] kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+Date: Fri, 11 Dec 2026 17:34:20 +0900
+Message-ID: <20261210225710.74479-3-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261210225710.74479-1-mhiramat@kernel.org>
 References: <20261210225710.74479-1-mhiramat@kernel.org>
@@ -61,93 +61,273 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-optimize_kprobe() sets KPROBE_FLAG_OPTIMIZED before queuing the optprobe
-on optimizing_list and waiting for a Tasks RCU grace period. On x86,
-setup_detour_execution() checks KPROBE_FLAG_OPTIMIZED on INT3 hits and
-immediately redirects execution to the detour buffer
-(op->optinsn.insn + TMPL_END_IDX) after calling reset_current_kprobe(),
-so a task can be preempted inside op->optinsn.insn even before
-arch_optimize_kprobes() patches the relative jump.
+When an unused optprobe aggregator is queued on unoptimizing_list
+(still having a relative jump in kernel text) and a new kprobe is
+registered at the same address, reuse_unused_kprobe() unconditionally
+clears KPROBE_FLAG_DISABLED on the aggregator and calls
+optimize_kprobe(ap). This causes several corner-case bugs:
 
-However, unoptimize_kprobe() currently dequeues an optprobe from
-optimizing_list with list_del_init(&op->list) and clears
-KPROBE_FLAG_OPTIMIZED without moving it to cooling_list. If the last
-child kprobe is then unregistered, kprobe_disarmed(ap) evaluates to true
-(because KPROBE_FLAG_DISABLED is set and list_empty(&op->list) is true),
-allowing __unregister_kprobe_bottom() to free op and its optinsn slot
-after only synchronize_rcu() rather than a Tasks RCU grace period. A
-task preempted inside op->optinsn.insn can then suffer a use-after-free
-when resumed.
+1. If kprobes_all_disarmed is true (for example, disarm_all_kprobes()
+   skipped the already-disabled unused aggregator and dropped
+   kprobe_mutex inside wait_for_kprobe_optimizer_locked()),
+   optimize_kprobe(ap) returns early while leaving ap on
+   unoptimizing_list with KPROBE_FLAG_DISABLED cleared. When
+   do_unoptimize_kprobes() then runs, it replaces the jump with a
+   breakpoint (INT3) and checks only kprobe_disabled(&op->kp) without
+   checking kprobes_all_disarmed, leaving INT3 armed in kernel text
+   while kprobes_all_disarmed is true. Subsequent unregistration skips
+   disarm_kprobe() because kprobes_all_disarmed is true and frees ap,
+   leaving a dangling INT3 in kernel text with no registered kprobe.
 
-Fix this by moving the optprobe from optimizing_list to cur->cooling_list
-and kicking the optimizer in unoptimize_kprobe(), so kprobe_disarmed()
-remains false until a Tasks RCU grace period completes and drains any
-tasks still executing in the detour buffer. Also promote already-unused
-cooling_list entries to freeing_list in optprobe_dispatch_generation()
-before call_rcu_tasks() so unregistered optprobes are reclaimed in a
-single Tasks RCU grace period rather than two.
+2. If the newly registered probe p has KPROBE_FLAG_DISABLED set,
+   reuse_unused_kprobe() still clears KPROBE_FLAG_DISABLED on ap and
+   leaves the jump armed.
+
+3. If kprobe_optready(ap) is false, KPROBE_FLAG_DISABLED was already
+   cleared before returning -EINVAL.
+
+4. If p has a post_handler, or if optimize_kprobe(ap) returns early
+   (e.g. kprobes_allow_optimization is false or
+   arch_check_optimized_kprobe() rejects it due to an overlapping
+   probe), ap remains on unoptimizing_list (or keeps a live jump
+   because add_new_kprobe() skips unoptimize_kprobe() while
+   kprobe_unused(ap) is still true).
+
+Fix these issues by:
+- Checking (kprobe_disabled(&op->kp) || (kprobes_all_disarmed &&
+  !arch_trampoline_kprobe(&op->kp))) in both do_unoptimize_kprobes()
+  and unoptimize_kprobe() so unoptimized non-trampoline probes are
+  always disarmed when kprobes are globally disarmed, and returning
+  whether unoptimize_kprobe() already disarmed the breakpoint so
+  __disarm_kprobe() does not call arch_disarm_kprobe() a second time.
+- Passing the new probe p to reuse_unused_kprobe(ap, p):
+  * When kprobes_all_disarmed is true, or when kprobe_disabled(p) &&
+    p->post_handler is set, forcibly unoptimize and disarm ap and move
+    it to cooling_list without clearing KPROBE_FLAG_DISABLED.
+  * When only kprobe_disabled(p) is true (with !p->post_handler),
+    return 0 without clearing KPROBE_FLAG_DISABLED so a subsequent
+    enable_kprobe() (such as the perf/tracefs attach path) can still
+    reuse the jump without synchronous IPIs.
+  * Check kprobe_optready(ap) before clearing KPROBE_FLAG_DISABLED.
+  * Skip optimize_kprobe(ap) when p->post_handler is set, and if op is
+    still on unoptimizing_list afterward, forcibly unoptimize it to a
+    normal breakpoint and move it to cooling_list.
 
 Fixes: 6274de4984a6 ("kprobes: Support delayed unoptimizing")
+Fixes: 0490cd1f9d99 ("kprobes: Reuse unused kprobe")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/kprobes.c | 28 +++++++++++++++++++++++++---
- 1 file changed, 25 insertions(+), 3 deletions(-)
+ kernel/kprobes.c | 102 +++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 82 insertions(+), 20 deletions(-)
 
 diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index f14f7ff45961..722ea604165c 100644
+index 722ea604165c..6a413a8a322c 100644
 --- a/kernel/kprobes.c
 +++ b/kernel/kprobes.c
-@@ -750,6 +750,7 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
- static bool optprobe_dispatch_generation(void)
+@@ -633,11 +633,13 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
+ 		/* Switching from detour code to origin */
+ 		op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
+ 		/*
+-		 * Disarm probes if marked disabled and not gone. Unhashed probes
++		 * Disarm probes if marked disabled (or globally disarmed,
++		 * excluding trampoline kprobes) and not gone. Unhashed probes
+ 		 * were disarmed before they were unhashed.
+ 		 */
+-		if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp) &&
+-		    !hlist_unhashed(&op->kp.hlist))
++		if ((kprobe_disabled(&op->kp) ||
++		     (kprobes_all_disarmed && !arch_trampoline_kprobe(&op->kp))) &&
++		    !kprobe_gone(&op->kp) && !hlist_unhashed(&op->kp.hlist))
+ 			arch_disarm_kprobe(&op->kp);
+ 		if (kprobe_unused(&op->kp)) {
+ 			/*
+@@ -1006,14 +1008,18 @@ static void force_unoptimize_kprobe(struct optimized_kprobe *op)
+ 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
+ }
+ 
+-/* Unoptimize a kprobe if p is optimized */
+-static void unoptimize_kprobe(struct kprobe *p, bool force)
++/*
++ * Unoptimize a kprobe if p is optimized.
++ * Returns true if this function already disarmed the breakpoint.
++ */
++static bool unoptimize_kprobe(struct kprobe *p, bool force)
  {
- 	struct optprobe_generation *gen;
-+	struct optimized_kprobe *op, *tmp;
+ 	struct optprobe_generation *cur;
+ 	struct optimized_kprobe *op;
++	bool disarmed = false;
  
- 	lockdep_assert_held(&kprobe_mutex);
+ 	if (!kprobe_aggrprobe(p) || kprobe_disarmed(p))
+-		return; /* This is not an optprobe nor optimized */
++		return false; /* This is not an optprobe nor optimized */
  
-@@ -769,6 +770,19 @@ static bool optprobe_dispatch_generation(void)
- 				      &gen->cooling_list);
- 	}
- 
-+	/*
-+	 * Any probe on cooling_list that is already unused (e.g. unregistered
-+	 * right after moving off optimizing_list) is already disarmed. Unhash
-+	 * and move it to freeing_list now so it is reclaimed in one Tasks RCU
-+	 * grace period instead of two.
-+	 */
-+	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
-+		if (kprobe_unused(&op->kp)) {
-+			hlist_del_init_rcu(&op->kp.hlist);
-+			list_move(&op->list, &gen->freeing_list);
-+		}
-+	}
-+
- 	/* Advance cur_gen to the next generation slot */
- 	optprobe_cur_gen = (optprobe_cur_gen + 1) % OPTPROBE_GEN_MAX;
- 
-@@ -1036,10 +1050,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 	op = container_of(p, struct optimized_kprobe, kp);
+ 	cur = &optprobe_gens[optprobe_cur_gen];
+@@ -1027,9 +1033,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 				 * for cooling down (or freeing if unused).
+ 				 */
+ 				force_unoptimize_kprobe(op);
+-				/* Disarm probes if marked disabled and not gone */
+-				if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp))
++				/*
++				 * Disarm probes if marked disabled (or globally
++				 * disarmed, excluding trampoline kprobes) and
++				 * not gone.
++				 */
++				if ((kprobe_disabled(&op->kp) ||
++				     (kprobes_all_disarmed &&
++				      !arch_trampoline_kprobe(&op->kp))) &&
++				    !kprobe_gone(&op->kp)) {
+ 					arch_disarm_kprobe(&op->kp);
++					disarmed = true;
++				}
+ 				if (kprobe_unused(&op->kp)) {
+ 					hlist_del_init_rcu(&op->kp.hlist);
+ 					list_move(&op->list, &cur->freeing_list);
+@@ -1044,8 +1059,10 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 				 * Already unoptimized, move to freeing list for
+ 				 * release afterwards.
+ 				 */
+-				if (!kprobe_gone(&op->kp))
++				if (!kprobe_gone(&op->kp)) {
+ 					arch_disarm_kprobe(&op->kp);
++					disarmed = true;
++				}
+ 				hlist_del_init_rcu(&op->kp.hlist);
  				list_move(&op->list, &cur->freeing_list);
  				kick_kprobe_optimizer();
- 			}
--		} else {
--			/* Dequeue from the optimizing queue */
--			list_del_init(&op->list);
-+		} else if (!optprobe_queued_freeing(op)) {
-+			/*
-+			 * Dequeue from the optimizing queue. Because
-+			 * KPROBE_FLAG_OPTIMIZED was already set, tasks may
-+			 * have been redirected to the detour buffer via
-+			 * setup_detour_execution(). Move to cooling_list so
-+			 * the detour buffer is not freed before a Tasks RCU
-+			 * grace period completes.
-+			 */
- 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
-+			list_move(&op->list, &cur->cooling_list);
-+			kick_kprobe_optimizer();
+@@ -1063,11 +1080,11 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 			list_move(&op->list, &cur->cooling_list);
+ 			kick_kprobe_optimizer();
  		}
- 		return;
+-		return;
++		return disarmed;
  	}
+ 
+ 	if (!kprobe_optimized(p))
+-		return;
++		return false;
+ 
+ 	/* Optimized kprobe case */
+ 	if (force) {
+@@ -1078,16 +1095,17 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 		list_add(&op->list, &cur->unoptimizing_list);
+ 	}
+ 	kick_kprobe_optimizer();
++	return false;
+ }
+ 
+ /* Cancel unoptimizing for reusing */
+-static int reuse_unused_kprobe(struct kprobe *ap)
++static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
+ {
+ 	struct optimized_kprobe *op;
+ 
+ 	/*
+ 	 * Unused kprobe MUST be on the way of delayed unoptimizing (means
+-	 * there is still a relative jump) and disabled.
++	 * there is still a relative jump) or cooling down, and disabled.
+ 	 */
+ 	op = container_of(ap, struct optimized_kprobe, kp);
+ 	WARN_ON_ONCE(list_empty(&op->list));
+@@ -1095,13 +1113,52 @@ static int reuse_unused_kprobe(struct kprobe *ap)
+ 	if (optprobe_queued_cooling(op))
+ 		return 0;
+ 
+-	/* Enable the probe again */
+-	ap->flags &= ~KPROBE_FLAG_DISABLED;
++	/*
++	 * If all kprobes are disarmed, or the new disabled probe has a
++	 * post_handler (which cannot reuse the jump on enable_kprobe()),
++	 * forcibly unoptimize and disarm it now so it does not stay on
++	 * unoptimizing_list with a live jump or leave a dangling breakpoint.
++	 */
++	if (kprobes_all_disarmed || (kprobe_disabled(p) && p->post_handler)) {
++		force_unoptimize_kprobe(op);
++		if (!kprobe_gone(ap))
++			arch_disarm_kprobe(ap);
++		list_move(&op->list,
++			  &optprobe_gens[optprobe_cur_gen].cooling_list);
++		kick_kprobe_optimizer();
++		return 0;
++	}
++
++	/*
++	 * If only the new probe is disabled (and has no post_handler), leave
++	 * ap disabled on unoptimizing_list so a subsequent enable_kprobe() can
++	 * reuse the jump without synchronous IPIs, while
++	 * do_unoptimize_kprobes() will disarm it if it remains disabled.
++	 */
++	if (kprobe_disabled(p))
++		return 0;
++
+ 	/* Optimize it again. (remove from 'op->list') */
+ 	if (!kprobe_optready(ap))
+ 		return -EINVAL;
+ 
+-	optimize_kprobe(ap);
++	/* Enable the probe again */
++	ap->flags &= ~KPROBE_FLAG_DISABLED;
++	if (!p->post_handler)
++		optimize_kprobe(ap);
++
++	/*
++	 * If optimization could not be resumed (e.g. post_handler is set,
++	 * kprobes_allow_optimization is false, or arch_check_optimized_kprobe()
++	 * rejected it), forcibly fall back to an armed normal breakpoint and
++	 * cool down the detour buffer.
++	 */
++	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
++		force_unoptimize_kprobe(op);
++		list_move(&op->list,
++			  &optprobe_gens[optprobe_cur_gen].cooling_list);
++		kick_kprobe_optimizer();
++	}
+ 	return 0;
+ }
+ 
+@@ -1333,7 +1390,8 @@ static void __disarm_kprobe(struct kprobe *p, bool reopt)
+ 	lockdep_assert_held(&text_mutex);
+ 
+ 	/* Try to unoptimize */
+-	unoptimize_kprobe(p, kprobes_all_disarmed);
++	if (unoptimize_kprobe(p, kprobes_all_disarmed))
++		return;
+ 
+ 	if (!kprobe_queued_unopt(p)) {
+ 		arch_disarm_kprobe(p);
+@@ -1372,7 +1430,6 @@ static void __init init_optprobe(void)
+ 
+ #define init_optprobe()				do {} while (0)
+ #define optimize_kprobe(p)			do {} while (0)
+-#define unoptimize_kprobe(p, f)			do {} while (0)
+ #define kill_optimized_kprobe(p)		do {} while (0)
+ #define prepare_optimized_kprobe(p)		do {} while (0)
+ #define try_to_optimize_kprobe(p)		do {} while (0)
+@@ -1382,7 +1439,12 @@ static void __init init_optprobe(void)
+ #define wait_for_kprobe_optimizer_locked()			\
+ 	lockdep_assert_held(&kprobe_mutex)
+ 
+-static int reuse_unused_kprobe(struct kprobe *ap)
++static inline bool unoptimize_kprobe(struct kprobe *p, bool force)
++{
++	return false;
++}
++
++static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
+ {
+ 	/*
+ 	 * If the optimized kprobe is NOT supported, the aggr kprobe is
+@@ -1668,7 +1730,7 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
+ 			init_aggr_kprobe(ap, orig_p);
+ 		} else if (kprobe_unused(ap)) {
+ 			/* This probe is going to die. Rescue it */
+-			ret = reuse_unused_kprobe(ap);
++			ret = reuse_unused_kprobe(ap, p);
+ 			if (ret)
+ 				return ret;
+ 		}
 -- 
 2.43.0
 
