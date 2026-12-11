@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979190;
-	b=GjO0NWRHYVKOAfU5sJm2bWa5q0mQYOoFetYWYOHdjbTRjKvS6cdODUiCKt2P1AxhnYpJ
-	 oW1N7ROXvrAO93Txv9E4wO324iOk24J0zFNxTxT8dIkxx6Oz/gD13Ca1N6uRDDTN0cuz5
-	 ssl7Ss0Aqv7eus3batNo0Hjq03XMOJE0JtK56GOI+uzJHDqCR+0iuUdApNsWCDKnIW0V7
-	 MKxB+GvNljzyJ+g7xG1xYBhiarvdGhck5t6MGpyP+Iqo5fXwDrsgxtrCOEAorJepQlmnF
-	 iYf8vGxtGfanRmmDU/ZM4jf07jy8bsVq9Gb7jxuoucxe0j36Vq55Np6g2y5ppdtz4Sw==
+	t=1796979199;
+	b=OW08n1FJCmD7UkzJyT9khhfTvrTdSxnQlySzrViGsPIVA0iNppoZSOLXBVa/OO5abKU2
+	 UE0jQuMad0WsrJ6I3CdW3AxhNbFj4d3Qc97pBCmNvdGZWOJV5/dEYoarMJW5F1f0cRl/1
+	 YEnLlxNPayDQPGTk0L+caqw37G5kED3wm601A7ZOXy302/ECwwnrHRskqGHg+MAgXj6iA
+	 scl362rbBQ0qsEbf8XjpWTwX3Qy0IPxuDmtKKr5CcdSx5bOMJonkXW5gGsv6ic1TWCJCx
+	 p5e7xmwNlbOc6KfB2b1I1ni1yamKSsge+KMMkhQuwPqAGsNpmIYnGnL9677sz608/7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979190;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PePyJn5PXPslvThKf4EmPn/maJ4rvnUvvTVrhjKg2Oo=;
-	b=S5FQfDKA67KFPAy7OhMgFbGc/4UVIlVrDhVqfx/RSKObLHzdIw7FQE3/HVnLqLyldbJd
-	 BQzrZdjF2CNUGw2ZFz3f2ajnTdBFySI7ojHV7MocLHzZ9c3ynfcBOpBjFygUzY4YvwwkH
-	 vBuJ9U96QHz5Ti1xVI2B/gVVL5sggsYTRIdUlqwoMa1TEyfqXaXKBjJPXxZ5GusvAhvH/
-	 Bu//Z8A1tcghac0zhXZ+dxBeodOrEuzLy1FhB9oF7/q0c/UxGhJ+19sSt7x68SrRgtNWm
-	 wJOePlbx47zJXMakyrO88jROiauKijbjYEDIfR6CDORPEI6Wnkd4229teOQfsQY0EoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979199;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tmxuSIoxRzpCSoLkrVf9bR8107ddeRs7v+rLznH47ZM=;
+	b=wCjL7g3s7yndvnKVXZFzzjiFY61p75Hm4nrQ06p+3fKMTsNqQammCDbE9LkH5JqTpLGd
+	 bGJ7VTYEUnUMAd9FFy4ID1b76jh/JW+jFrwlUeD2PeueY+SL0TKjfz/IrnOrLJ6EgGdh+
+	 LPe1FrNCKA37sNEhk3as2inBnk/g/rzfZhxAnQlwqfgvMbpbJ40V5D4JZDuf/XZ1479Oo
+	 hdITI3sdaIiNRXrvmZ7CI6lhnToF73xVIjxwzRunYC61/ZErAi/elWU2ul7ccDuDOk3DA
+	 P/P4cnwiIN4WPSLVofnhkV8JpbUBwKNqB8WoUuxAbfgvZUiv0d4rfycctG1aE+Xb+bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEDlqt3K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgfV4I0R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9581C606A680;
-	Fri, 11 Dec 2026 08:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45383606A684
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEDlqt3K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3D51F0093B;
-	Fri, 11 Dec 2026 08:53:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgfV4I0R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91151F0092B;
+	Fri, 11 Dec 2026 08:53:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979190;
-	bh=PePyJn5PXPslvThKf4EmPn/maJ4rvnUvvTVrhjKg2Oo=;
-	h=From:To:Cc:Subject:Date;
-	b=AEDlqt3K4VMcn9k6pPF5etfz+vC5yZqLkdsmYeqA/byH/+GN/81kCM9nTIM9o01OZ
-	 y7BsMyOO9WHOS0VHy+XeiQCAk385zrqzPQMOtj+XFltPa9M+ii6j4+b2x80uFLYy5b
-	 UcHrcyEUWRBKcsjvG3dzfRvNoizi8oRHr0p+lbdwDPC/Caee0Q6vLRmCF90nWLTpsO
-	 dShs3bBul69HvMYOTY6o47XgsG3bUDN++rLxeRN9h6huDttzZ+BQHIvEKxYvGd142H
-	 zC50SoyMaTEAbwATiLQiJOldYUKoSl+CUCnEoVsh22bvlrstTYOuYzpP8P+AkN0IHj
-	 Zc8xH1T9T4ZzQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
-Cc: "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, David Laight <david.laight.linux@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on panic
-Date: Fri, 11 Dec 2026 17:53:05 +0900
-Message-ID: <20261211085052.19721-1-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
+	s=k20260515; t=1796979198;
+	bh=tmxuSIoxRzpCSoLkrVf9bR8107ddeRs7v+rLznH47ZM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=IgfV4I0RoZq2DEt5WrnOSVLf4h5JwUt/dsiKeaL+hqZNL2cSPiPXuY5trOwuqvqUO
+	 gyr26ynxPSVjBVNbjmqIoh8AgRmhMlRKSm8hnxEDBGE+dHD+OOc81Q5RdZxmQ3Sc/R
+	 Yrxh2KSK80baxSzvJHvv/gMR20Tg+eZp9dm22diT0rMbsYdiJQ92atxq1u9jbnbPPj
+	 9ZDK/Aa//PUmJY/9SbMyjVQ1V1CyTIvrVH2D+BDF6WIRqNLbghJTSpIMd5VresSI1F
+	 TuPU4ZVNw1SjENzDVOf5DduFUDI1bVr8c3lklv2k4yrrwEyAXZfIRS8v/AGW6CxJKv
+	 SLVy1Lc7Ql6ew==
+Message-ID: <sashiko-outbox-262927@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/5] kprobes: Clear KPROBE_FLAG_DISABLED in
+ enable_kprobe() when disarmed
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261210225710.74479-4-mhiramat@kernel.org>
+References: <20261210225710.74479-1-mhiramat@kernel.org>
+ <20261210225710.74479-4-mhiramat@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -55,105 +60,80 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 08:53:18 +0000
 
-Persistent ring buffers (configured via reserve_mem= and
-trace_instance=...@...) are mapped as write-back (WB) cached memory.
-While x86-TSO keeps caches coherent across CPUs during normal
-operation, it does not guarantee that dirty cache lines are written back
-to DRAM before a hard reset triggered on panic (for example,
-emergency_restart() via acpi_reboot() writing to port 0xcf9, where
-neither stop_this_cpu() on normal WB memory nor acpi_reboot() flushes
-CPU caches).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kprobes: opt_pre_handler() can still run when disarmed for
+  cooling optprobes
+--
 
-Currently arch/x86/include/asm/Kbuild falls back to
-asm-generic/ring_buffer.h, leaving arch_ring_buffer_flush_range() as a
-no-op on x86. On real x86 hardware, a panic-triggered reboot therefore
-loses dirty cache lines in L1/L2/LLC for the persistent ring buffer: on
-the next boot, rb_validate_buffer() either detects inconsistent pages
-("Ring buffer meta [N] invalid buffer page") and discards the affected
-CPU buffer, or validates up to a stale commit pointer in DRAM and
-silently drops the last several milliseconds of trace events immediately
-preceding the panic.
+commit cd4f8ea82f1b808b5d8d85b301fe07426251cf46
+Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Implement arch_ring_buffer_flush_range() for x86 using
-clflush_cache_range() (chunked by SZ_2G to accommodate unsigned long
-ranges against clflush_cache_range()'s unsigned int size parameter),
-falling back to wbinvd() if X86_FEATURE_CLFLUSH is not available.
-Because CLFLUSH/CLFLUSHOPT broadcast across the cache coherence domain
-and require no IPIs, locks, or sleeping, the panicking CPU can safely
-write back dirty lines from all halted CPUs in panic/NMI context.
+kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
 
-Tested on an x86_64 Intel system with repeated sysrq-c panic reboots:
-without this change, 0/5 runs preserved a trace_marker written
-immediately before panic and 1-4 CPUs per reboot reported invalid buffer
-pages; with this change, 5/5 runs preserved the final pre-panic
-trace_marker with 0 invalid buffer pages across all 8 CPUs.
+This commit clears KPROBE_FLAG_DISABLED on the target probe in
+enable_kprobe() even when kprobes_all_disarmed is set, and synchronously
+flushes cur->unoptimizing_list in disarm_all_kprobes() before waiting for
+the kprobe optimizer.
 
-Fixes: a494d3c8d539 ("ring-buffer: Flush and stop persistent ring buffer on panic")
-Cc: stable@vger.kernel.org
-Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v2:
- - Use min() instead of min_t() and change 'size' to unsigned long.
- - Add Reviewed-by from Steven Rostedt.
+> diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+> index 6a413a8a322c2..e3a92a87a6fc2 100644
+> --- a/kernel/kprobes.c
+> +++ b/kernel/kprobes.c
 
-Link to v1: https://lore.kernel.org/all/20261202053440.2609843-1-mhiramat@kernel.org/
+[ ... ]
 
- arch/x86/include/asm/Kbuild        |  1 -
- arch/x86/include/asm/ring_buffer.h | 31 ++++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+), 1 deletion(-)
- create mode 100644 arch/x86/include/asm/ring_buffer.h
+> @@ -3405,6 +3430,15 @@ static int disarm_all_kprobes(void)
+>  		}
+>  	}
+> =20
+> +	/*
+> +	 * Synchronously unoptimize and disarm any disabled or unused probes
+> +	 * still queued on unoptimizing_list before releasing kprobe_mutex in
+> +	 * wait_for_kprobe_optimizer_locked(), so concurrent enable_kprobe()
+> +	 * or register_kprobe() cannot observe a live jump or transient
+> +	 * breakpoint while kprobes are globally disarmed.
+> +	 */
+> +	flush_unoptimizing_kprobes();
 
-diff --git a/arch/x86/include/asm/Kbuild b/arch/x86/include/asm/Kbuild
-index 47ef8cb482e3..b26bdb0f3699 100644
---- a/arch/x86/include/asm/Kbuild
-+++ b/arch/x86/include/asm/Kbuild
-@@ -14,5 +14,4 @@ generic-y += early_ioremap.h
- generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
--generic-y += ring_buffer.h
- generic-y += kexec_handover.h
-diff --git a/arch/x86/include/asm/ring_buffer.h b/arch/x86/include/asm/ring_buffer.h
-new file mode 100644
-index 000000000000..fbeb00125e49
---- /dev/null
-+++ b/arch/x86/include/asm/ring_buffer.h
-@@ -0,0 +1,31 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef _ASM_X86_RING_BUFFER_H
-+#define _ASM_X86_RING_BUFFER_H
-+
-+#include <linux/cacheflush.h>
-+#include <linux/minmax.h>
-+#include <linux/sizes.h>
-+#include <asm/cpufeature.h>
-+#include <asm/special_insns.h>
-+
-+/* Flush cache on persistent ring buffer */
-+static inline void arch_ring_buffer_flush_range(unsigned long start,
-+						unsigned long end)
-+{
-+	if (start >= end)
-+		return;
-+
-+	if (!cpu_feature_enabled(X86_FEATURE_CLFLUSH)) {
-+		wbinvd();
-+		return;
-+	}
-+
-+	while (start < end) {
-+		unsigned long size = min(end - start, SZ_2G);
-+
-+		clflush_cache_range((void *)start, size);
-+		start += size;
-+	}
-+}
-+
-+#endif /* _ASM_X86_RING_BUFFER_H */
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+[Severity: Medium]
+Can opt_pre_handler() still run while kprobes_all_disarmed is true for
+optprobes draining on cooling_list?
+
+flush_unoptimizing_kprobes() removes the jump and moves in-use probes to
+cur->cooling_list without waiting for Tasks RCU.  On x86 and PowerPC,
+optimized_callback() is preemptible up through the kprobe_disabled()
+check (and ARM does not check kprobe_disabled() at all).
+
+CPU0                    CPU1                    CPU2
+enter op->optinsn.insn
+  optimized_callback()
+  <preempted>
+                        disarm_all_kprobes()
+                          flush_unoptimizing_kprobes()
+                            do_unoptimize_kprobes()
+                            (op -> cooling_list)
+                          wait_for_kprobe_optimizer_locked()
+                            unlock kprobe_mutex
+                                                enable_kprobe(kp)
+                                                  lock kprobe_mutex
+                                                  clear KPROBE_FLAG_DISABLED
+                                                  unlock kprobe_mutex
+  kprobe_disabled()
+    =3D=3D false
+  opt_pre_handler()
+    kp->pre_handler()  <-- runs while globally disarmed
+
+wait_for_kprobe_optimizer_locked() drops kprobe_mutex while Tasks RCU
+drains CPU0 from op->optinsn.insn, so concurrent enable_kprobe() can
+clear KPROBE_FLAG_DISABLED on the aggregator p.  When CPU0 resumes,
+opt_pre_handler() invokes the handler while kprobes_all_disarmed is true.
+
+Checking kprobes_all_disarmed in opt_pre_handler() would close this
+window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210225710.7447=
+9-1-mhiramat@kernel.org?part=3D3
