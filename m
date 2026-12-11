@@ -1,54 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978073;
-	b=LHeSiixPLmn6Z0ahXZzcmyeFI3p5AvsGi1xxzoL6qH0gjP4hHGDG/cly63kK/F0+agdh
-	 SpLweCRVz58qYoFkpaurXaGvFm76SVhePEuaFH6Fe5/easQ21UqEPffdhxTr7X6KK4635
-	 Y9tVUxsWlwGty0YCkvhWkTjlnbf/OAshcLrIkvow4ibIlYo7uHWFxleVcE0+tozq03ED6
-	 oHpfeG5iUIBpW9IPNMHIWtqbz6EPuIyHCI+mI4egN7zp549naYWr/iVLh/dfoVKuYEaPs
-	 YJB8tdM7+qnYvC0lDdQSqdcc9CvxMzocwllOPHpz4kD5z2L6kEgadhYwZumtwaPLtlQ==
+	t=1796978079;
+	b=T6dQNxzXshc50eQogiFrlCmwtYFIAdy+4UzEtq0bNZzX6QmX/RGyGhfXtkFR5a4+Vm6n
+	 629fysc97Y4ZafqwXnr0m6r4nTctvc5GwqXASOll3kDCFSUjKZVkCtlX1k1DoWE2ICE7h
+	 eFVe78Aau/1xMD6iqmUHYNtE/8yuUl9MoOSn8mSFpEBvGel9vTHHFz62rqAnFLjaiWiDS
+	 29TOLtQRi9VdfzoWRdgrCDL38VFCpzEApxxKL/lPIHnrnnWBqDHA376LYFvtb7S2k0+7X
+	 qYzGbsqStP8s5v3z72bW7iv+IVwFElOGk/e+LrdjhQI0fRWTZ9FbHdS7Ebrt+NJeVLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978073;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lFUdg7g1i6cioKdpRl8rOqNreamKpJtVsrBeFsKoFJ8=;
-	b=HFpQA5a1E2E682He6q9kHijqg1oMPrMQYWugPX4vX6J02URwVJ5fyR04a4fUErU1fcrh
-	 O1cVSrxq8GN+SkT8HKS4xB1+HobUdzk/vojV1TBFMykKM5YlpU1iWIGEweinRYdruErEh
-	 uJAUKY+6MlYYdEWhMk9kKntiGX3mF8kcK7wHyg7LFa0/ectvBpQVyVblqEBLuc6lqSoar
-	 OPXh8fgD7zs1ND+A7mlrrcbWGMASmpmfJeojP2hUNgMTTPmL/+XcpguyFL/izkSWUcJxC
-	 MkwMt1FaFhLUK+AC6ysQB0UQvF70qpygFufvwiq7Yh8gHnn8asWnH4n/PIEFOs6JMPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978079;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=BsnR3kfEzRbB3mwx2MySyYP3sWdqdHMR8+bS08Fq2G8=;
+	b=ziPs2h/TtuQH76m9XdWiWfV/QwQVehZ1cQtd9Vd7pdYWWufkYig5/6y1FBpH6AyihuXE
+	 ZaiTdT5IGTj5kBDV4BtYcbiwL6KkH1VOaQbcnl5UOwjIU5KuOVzxnoIfAnINZbVaCMRUV
+	 zkG9k6r343PwDe0xMIKn3XecwQObC9eTWBV7d7JQhqtmQQTiLZqZpuMju6DUzIsEXE04y
+	 J81ofsUUhtZdgb7E9Z5TNiT/01bOGsfWyyVimAi/Soja/Tlkpbo+wtNEA4qsVExDYjSSf
+	 3MoSQIjPBQRElL/1TLWofton++nGwvM8VaESpuwGR5uJO3n4CyNY7q7od426FIEAKyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GahEGAyO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b="py/ZPp+7";
+	arc=none smtp.remote-ip=212.77.101.9
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B978460A3807;
-	Fri, 11 Dec 2026 08:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C77560A2601
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C77560A2601
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GahEGAyO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13D031F00A04;
-	Fri, 11 Dec 2026 08:34:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978073;
-	bh=lFUdg7g1i6cioKdpRl8rOqNreamKpJtVsrBeFsKoFJ8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GahEGAyOepvZ2WngpT0NIIWpizJXKa0kMKpTX01HTtbjf8WwGOjpHc1ckOBUDp72r
-	 rOQMCkd5LjqIctWHc/JJCGQQ5OqAYX5PzAA+TCgExKlGwfKljuzxGjWJuCXT6EZZ4I
-	 hJSOaWGjw7St4+m6ZZPFJkYLyZl4g01niNBNOqbABlo7K0NwUaE/mgJyVMa4FyfjCk
-	 wyODdZz7eW2T69Uwt3le8DoplforNfcPhjImKho2FcFOwV6QWzlips64DlNgN8o3dl
-	 NwYlFTgaXpg0g9xz1egyufMeFj7XQnWK6szIs9G6J+hFHVOjIO/RctYrpGs31K438q
-	 hNF1sfl5mod+Q==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
-Subject: [PATCH v4 4/5] kprobes: Track optprobe queue state in struct optimized_kprobe
-Date: Fri, 11 Dec 2026 17:34:30 +0900
-Message-ID: <20261210225710.74479-5-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261210225710.74479-1-mhiramat@kernel.org>
-References: <20261210225710.74479-1-mhiramat@kernel.org>
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=py/ZPp+7
+Received: (wp-smtpd smtp.wp.pl 22691 invoked from network); 11 Dec 2026 09:34:34 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796978074; bh=BsnR3kfEzRbB3mwx2MySyYP3sWdqdHMR8+bS08Fq2G8=;
+          h=From:To:Cc:Subject;
+          b=py/ZPp+7/uMZHnEKSOJKby+b/wZ+l8upgAZTLHwWaFLvA215+pv8+Ym8HjGzwXFuS
+           KNxp/yHFMwYdLhnK8FU9Aqei+eKmsXvTLTbp48pjQw2eRQTo7IbdLNZOGkyaO5rs0v
+           T+xlDqb8EuL2oeverOw4GSJlAf4Aa/ZA5YbANH8S9XyX5/MvV/vPxfQNuw6zDqsUBC
+           punpCmWTd66MDgXy7UZgudPoD+mZhtpaN7UpUy+xgnBxPTO5qbUHlBIIvGbcxp+dhx
+           4081hlYXDUOFtcvMuiOouEB0pKE+NK3TEsxJ6C5/0bcAqI/lViBvTE/+hTYOsS9mv8
+           D3t1xm11mEixg==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <sashiko-reviews@lists.linux.dev>; 11 Dec 2026 09:34:34 +0100
+Date: Fri, 11 Dec 2026 09:34:33 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-modules@vger.kernel.org, Sami Tolvanen <samitolvanen@google.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Jordan Rome <linux@jordanrome.com>,
+	Viktor Malik <vmalik@redhat.com>, Petr Mladek <pmladek@suse.com>
+Subject: Re: [PATCH v4 1/3] module/kallsyms: include empty names in
+ is_ignored_kernel_symbol()
+Message-ID: <axu1mRJGQ0SiqziZ@wp.pl>
+References: <20261211071623.20407-1-stf_xl@wp.pl>
+ <20261211071623.20407-2-stf_xl@wp.pl>
+ <sashiko-outbox-262774@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,320 +75,55 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-262774@kernel.org>
+X-WP-MailID: 4189f79a30ccd6849811028a7fc4c101
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [EfMU]                               
 
-optprobe_queued_unopt(), optprobe_queued_freeing(), and
-optprobe_queued_cooling() currently perform linear walks across all
-generations' lists. During batch operations such as
-unoptimize_all_kprobes() or batch reuse under kprobe_mutex and
-cpus_read_lock(), repeated membership checks degrade from O(N) to
-O(N^2) as probes accumulate on cooling_list or unoptimizing_list.
+On Fri, Dec 11, 2026 at 07:25:55AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] module/kallsyms: is_ignored_kernel_symbol() mirrors miss
+>   empty-name check
+> --
+> 
+> commit 1c13071e120d48eb5e64f820fbce5eba3c560e72
+> Author: Stanislaw Gruszka <stf_xl@wp.pl>
+> 
+> module/kallsyms: include empty names in is_ignored_kernel_symbol()
+> 
+> This commit moves the empty symbol name check into
+> is_ignored_kernel_symbol() and removes the duplicate checks in
+> find_kallsyms_symbol() and modpost's is_valid_name().
+> 
+> > diff --git a/include/linux/module_symbol.h b/include/linux/module_symbol.h
+> > index 698d3db2b37e1..b93ef616a3f14 100644
+> > --- a/include/linux/module_symbol.h
+> > +++ b/include/linux/module_symbol.h
+> > @@ -8,11 +8,13 @@ enum ksym_flags {
+> >  };
+> >  
+> >  /*
+> > - * Ignore local labels (.L*, L0*) and mapping symbols ($*). These symbols are
+> > - * not useful for the kernel, for example, they should not appear in kallsyms.
+> > + * Ignore empty names, local labels (.L*, L0*) and mapping symbols ($*).
+> > + * These symbols are not useful for the kernel and should not appear in kallsyms.
+> >   */
+> >  static inline bool is_ignored_kernel_symbol(const char *str)
+> >  {
+> > +	if (!str[0])
+> > +		return true;
+> >  	if (str[0] == '.' && str[1] == 'L')
+> >  		return true;
+> >  	if (str[0] == 'L' && str[1] == '0')
+> 
+> [Severity: Low]
+> Should the two in-tree mirrors of is_ignored_kernel_symbol() in
+> scripts/faddr2line and tools/perf/util/symbol.h also be updated to reject
+> empty names?
 
-Add an enum optprobe_queue_state field to struct optimized_kprobe and
-small queue manipulation helpers (optprobe_queue_add(),
-optprobe_queue_move(), optprobe_queue_del()) in kernel/kprobes.c so
-optprobe_queued_*() checks run in O(1) via !list_empty(&op->list) and
-op->queue_state. Checking !list_empty(&op->list) also keeps the helpers
-accurate after arch_optimize_kprobes() dequeues entries via
-list_del_init(&op->list) without touching architecture code.
-
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
- include/linux/kprobes.h |   9 +++
- kernel/kprobes.c        | 122 +++++++++++++++++++++-------------------
- 2 files changed, 74 insertions(+), 57 deletions(-)
-
-diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
-index e6de7ae55bda..dcce04f9e748 100644
---- a/include/linux/kprobes.h
-+++ b/include/linux/kprobes.h
-@@ -333,12 +333,21 @@ static inline bool is_kprobe_##__name##_slot(unsigned long addr)	\
- DEFINE_INSN_CACHE_OPS(insn);
- 
- #ifdef CONFIG_OPTPROBES
-+enum optprobe_queue_state {
-+	OPTPROBE_QUEUE_NONE = 0,
-+	OPTPROBE_QUEUE_OPT,
-+	OPTPROBE_QUEUE_UNOPT,
-+	OPTPROBE_QUEUE_COOLING,
-+	OPTPROBE_QUEUE_FREEING,
-+};
-+
- /*
-  * Internal structure for direct jump optimized probe
-  */
- struct optimized_kprobe {
- 	struct kprobe kp;
- 	struct list_head list;	/* list for optimizing queue */
-+	enum optprobe_queue_state queue_state;
- 	struct arch_optimized_insn optinsn;
- };
- 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index e3a92a87a6fc..c836c51ace7d 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -599,6 +599,28 @@ static bool optprobe_optimizer_busy(void)
- 	return optprobe_has_queued_probes() || (optprobe_active_gens_count() > 0);
- }
- 
-+static inline void optprobe_queue_add(struct optimized_kprobe *op,
-+				      struct list_head *head,
-+				      enum optprobe_queue_state state)
-+{
-+	op->queue_state = state;
-+	list_add(&op->list, head);
-+}
-+
-+static inline void optprobe_queue_move(struct optimized_kprobe *op,
-+				       struct list_head *head,
-+				       enum optprobe_queue_state state)
-+{
-+	op->queue_state = state;
-+	list_move(&op->list, head);
-+}
-+
-+static inline void optprobe_queue_del(struct optimized_kprobe *op)
-+{
-+	op->queue_state = OPTPROBE_QUEUE_NONE;
-+	list_del_init(&op->list);
-+}
-+
- /*
-  * Unoptimize (replace a jump with a breakpoint and remove the breakpoint
-  * if need) kprobes listed on 'unopt_list'.
-@@ -648,14 +670,14 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
- 			 * (reclaiming is done by do_free_cleaned_kprobes().)
- 			 */
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, free_list);
-+			optprobe_queue_move(op, free_list, OPTPROBE_QUEUE_FREEING);
- 		} else {
- 			/*
- 			 * Keep on cooling_list until the quiescence period
- 			 * completes so that kprobe_disarmed() remains false and
- 			 * unregister_kprobes() does not prematurely free it.
- 			 */
--			list_move(&op->list, cooling_list);
-+			optprobe_queue_move(op, cooling_list, OPTPROBE_QUEUE_COOLING);
- 		}
- 	}
- }
-@@ -668,7 +690,7 @@ static void do_free_cleaned_kprobes(struct list_head *free_list)
- 	list_for_each_entry_safe(op, tmp, free_list, list) {
- 		struct kprobe *_p;
- 
--		list_del_init(&op->list);
-+		optprobe_queue_del(op);
- 		if (WARN_ON_ONCE(!kprobe_unused(&op->kp))) {
- 			/*
- 			 * This must not happen, but if there is a kprobe
-@@ -728,13 +750,15 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
- 			 * it will be reclaimed after the next quiescence period.
- 			 */
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, &optprobe_gens[optprobe_cur_gen].freeing_list);
-+			optprobe_queue_move(op,
-+					    &optprobe_gens[optprobe_cur_gen].freeing_list,
-+					    OPTPROBE_QUEUE_FREEING);
- 			kick_kprobe_optimizer();
- 		} else {
- 			struct kprobe *_p;
- 
- 			/* Still in use; now safely disarmed */
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 			if (!kprobe_disabled(&op->kp)) {
- 				optimize_kprobe(&op->kp);
- 			} else {
-@@ -781,7 +805,8 @@ static bool optprobe_dispatch_generation(void)
- 	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
- 		if (kprobe_unused(&op->kp)) {
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, &gen->freeing_list);
-+			optprobe_queue_move(op, &gen->freeing_list,
-+					    OPTPROBE_QUEUE_FREEING);
- 		}
- 	}
- 
-@@ -925,47 +950,20 @@ void wait_for_kprobe_optimizer(void)
- 
- bool optprobe_queued_unopt(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].unoptimizing_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_UNOPT;
- }
- 
- static bool optprobe_queued_freeing(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].freeing_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_FREEING;
- }
- 
- static bool optprobe_queued_cooling(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].cooling_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_COOLING;
- }
- 
- /* Optimize kprobe if p is ready to be optimized */
-@@ -992,7 +990,7 @@ static void optimize_kprobe(struct kprobe *p)
- 	if (op->kp.flags & KPROBE_FLAG_OPTIMIZED) {
- 		if (optprobe_queued_unopt(op)) {
- 			/* This is under unoptimizing. Just dequeue the probe */
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 		}
- 		return;
- 	}
-@@ -1003,7 +1001,7 @@ static void optimize_kprobe(struct kprobe *p)
- 	}
- 
- 	if (optprobe_queued_freeing(op))
--		list_del_init(&op->list);
-+		optprobe_queue_del(op);
- 
- 	op->kp.flags |= KPROBE_FLAG_OPTIMIZED;
- 
-@@ -1014,7 +1012,8 @@ static void optimize_kprobe(struct kprobe *p)
- 	if (WARN_ON_ONCE(!list_empty(&op->list)))
- 		return;
- 
--	list_add(&op->list, &optprobe_gens[optprobe_cur_gen].optimizing_list);
-+	optprobe_queue_add(op, &optprobe_gens[optprobe_cur_gen].optimizing_list,
-+			   OPTPROBE_QUEUE_OPT);
- 	kick_kprobe_optimizer();
- }
- 
-@@ -1065,9 +1064,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 				}
- 				if (kprobe_unused(&op->kp)) {
- 					hlist_del_init_rcu(&op->kp.hlist);
--					list_move(&op->list, &cur->freeing_list);
-+					optprobe_queue_move(op, &cur->freeing_list,
-+							    OPTPROBE_QUEUE_FREEING);
- 				} else {
--					list_move(&op->list, &cur->cooling_list);
-+					optprobe_queue_move(op, &cur->cooling_list,
-+							    OPTPROBE_QUEUE_COOLING);
- 				}
- 				kick_kprobe_optimizer();
- 			}
-@@ -1082,7 +1083,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 					disarmed = true;
- 				}
- 				hlist_del_init_rcu(&op->kp.hlist);
--				list_move(&op->list, &cur->freeing_list);
-+				optprobe_queue_move(op, &cur->freeing_list,
-+						    OPTPROBE_QUEUE_FREEING);
- 				kick_kprobe_optimizer();
- 			}
- 		} else if (!optprobe_queued_freeing(op)) {
-@@ -1095,7 +1097,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 			 * grace period completes.
- 			 */
- 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
--			list_move(&op->list, &cur->cooling_list);
-+			optprobe_queue_move(op, &cur->cooling_list,
-+					    OPTPROBE_QUEUE_COOLING);
- 			kick_kprobe_optimizer();
- 		}
- 		return disarmed;
-@@ -1108,9 +1111,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 	if (force) {
- 		/* Forcibly update the code: this is a special case */
- 		force_unoptimize_kprobe(op);
--		list_add(&op->list, &cur->cooling_list);
-+		optprobe_queue_add(op, &cur->cooling_list,
-+				   OPTPROBE_QUEUE_COOLING);
- 	} else {
--		list_add(&op->list, &cur->unoptimizing_list);
-+		optprobe_queue_add(op, &cur->unoptimizing_list,
-+				   OPTPROBE_QUEUE_UNOPT);
- 	}
- 	kick_kprobe_optimizer();
- 	return false;
-@@ -1141,8 +1146,9 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- 		force_unoptimize_kprobe(op);
- 		if (!kprobe_gone(ap))
- 			arch_disarm_kprobe(ap);
--		list_move(&op->list,
--			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		optprobe_queue_move(op,
-+				    &optprobe_gens[optprobe_cur_gen].cooling_list,
-+				    OPTPROBE_QUEUE_COOLING);
- 		kick_kprobe_optimizer();
- 		return 0;
- 	}
-@@ -1171,10 +1177,11 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- 	 * rejected it), forcibly fall back to an armed normal breakpoint and
- 	 * cool down the detour buffer.
- 	 */
--	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
-+	if (optprobe_queued_unopt(op)) {
- 		force_unoptimize_kprobe(op);
--		list_move(&op->list,
--			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		optprobe_queue_move(op,
-+				    &optprobe_gens[optprobe_cur_gen].cooling_list,
-+				    OPTPROBE_QUEUE_COOLING);
- 		kick_kprobe_optimizer();
- 	}
- 	return 0;
-@@ -1190,14 +1197,15 @@ static void kill_optimized_kprobe(struct kprobe *p)
- 		if (kprobe_unused(p)) {
- 			if (optprobe_queued_unopt(op) || optprobe_queued_cooling(op)) {
- 				hlist_del_init_rcu(&op->kp.hlist);
--				list_move(&op->list,
--					  &optprobe_gens[optprobe_cur_gen].freeing_list);
-+				optprobe_queue_move(op,
-+						    &optprobe_gens[optprobe_cur_gen].freeing_list,
-+						    OPTPROBE_QUEUE_FREEING);
- 				kick_kprobe_optimizer();
- 			} else if (!optprobe_queued_freeing(op)) {
--				list_del_init(&op->list);
-+				optprobe_queue_del(op);
- 			}
- 		} else {
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 		}
- 	}
- 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
--- 
-2.43.0
+It makes sense to me to make them consistent. I'll post separate
+patches for those once this series is merged.
 
