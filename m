@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004003;
-	b=famHRR1Tl4DsOjSfBEj9K15ZkZzZ2txqoI4NBcOJyo874mADN8DeGE46SWnTm/TUMC4E
-	 02JGdNHzeZjI4meG2aNSZgHMrm0VBtzSzh1khxMb4bkRWb883i4ET/UF+QpO2FkmBAxPQ
-	 AvPHZCjksqbYFTCiDjR6LQUygyXADoHZcL+LtV6yjJt+EuZauud60Oji2N7KZfg2IAx8v
-	 HTZaCDR8zr0ABRstj48y8Qon978yNKKErixHRPVitRYOruYJgYeVop7tmcE0Auucg+OYw
-	 VUMcZ2a1M9DcJ4XjKG3XLWhjQmiHWWih9n0SLilY5Z2QIjH+4gzumFSISJ4bmiHbHfg==
+	t=1797004008;
+	b=wJYPEHgBUU3ez2fNc8KYNgzxm92k8yY+5IdQO7IMZHieoMS7TaicyP3Hsd3lZGdP1/NA
+	 wLcQeSom24oKF/A2GxgX0Tg4NtEuchcNlO7EOPRJSSQtB4zGmlM+c47XhGNGW0HKNtZJy
+	 kLMHTAp/GPzOA1L7JdZhZNG8zMryNpAKAdkbi7uRxZiUvKnUpAQZSFEMM+0PYlMk/eWLq
+	 k8VL5C/LqndDKF68yiHIENeeQp4Y8Z/z31vObDFO+aLgtfbZFOBaDCd9NZ2f5pqGwiWB1
+	 CHoEo5iOfXMpmP2pc+iCvuYLG5w8Iq/CAufKtpaoVPulKf9p9rOSxn7i1Mi7plupdUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004008;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wPOTnPM01oY7Bh8tnBNQVfzgP3T8Jtmn0eRcyFWlrJ8=;
-	b=g7ywJscnOJrFMzZEg6w28CW2fpQf6qLbwg0DCa6OagcGSuwYy6q668hmh0UCTSrMeToy
-	 9tJ9TjFkTN0VNUXlGun7m3rbbKO8Bw0K8lIpIAnS+aHTNEpRFB/enzcJTIQxobejVnr4e
-	 hHrYj+Hv9t2s+KB2ijJoxdq7IbKY6nmTmnGs4QnF/r0x/lO+u2LqQDzjkUYd6mSfk+AbL
-	 xvLZazhygP86ujVnMojZaLb62XzZl+tc0VMTgpxklwoBE6M07foS2QnCQ+vVXT/bkGYI1
-	 VFE2kCOAOARPRbEfC1EIiRtFNu6rrXl4tlYTKWG68dINDQwwb2HKUrEDG0ENcNneTOQ==
+	bh=OYmDtxt1Ddk5xeAD6jBGM0tStiy8n611n87P6m/PF9s=;
+	b=v8/nTJvlXHYGJB+QhQrF/lzailx6kYzKOjFwC/fyuRHAHQnOTevSWPnbtJbr/OC58QEB
+	 0x02h4hHa4m4tTtwfNrSqE2Bar4ynGuaJNBWLBTTZ500HG/EVZDRWBg/xFMXscRh6o+9O
+	 y8MzpgHxyWEc04SnUKKAqZOOMmlv/4cbRwqgKM9L9uOA+lQwcOTiDFdi+53HQ8xm6uJXR
+	 wORE9si0adVbjYn+8KbP/cFhPssgYaLjRORTWHsbetkKlT4lef+PxpuwwPX8wWhlk0zeh
+	 9fxdSGsPj0x6NcMzO/vhUsMPISkAJxUqcIE65pFfbFWRMAU8tdONffIePdKAZdD/pww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMFBkLrD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FimRYvo6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A40606A327;
-	Fri, 11 Dec 2026 15:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B0A606A31A;
+	Fri, 11 Dec 2026 15:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMFBkLrD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009D11F01562;
-	Fri, 11 Dec 2026 15:46:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FimRYvo6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502E61F01573;
+	Fri, 11 Dec 2026 15:46:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004003;
-	bh=wPOTnPM01oY7Bh8tnBNQVfzgP3T8Jtmn0eRcyFWlrJ8=;
+	s=k20260515; t=1797004008;
+	bh=OYmDtxt1Ddk5xeAD6jBGM0tStiy8n611n87P6m/PF9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TMFBkLrD2+eCyTQ1u3mownLdwsF3IPG0HWPbzyhXTGd0DmF2mOo2tlBXPxIKIghrw
-	 oeTopYYiYTKjbbqYeEm1SblI3BbpfJeiCIyFlMaaDX8hodmnvuox33dIaXl71RGX51
-	 1N19Gspj5PINzON5UCejNa3TFkmptwLQ+1XqMexPaxk/Exm5pJMUsQwwf8WSro6NXr
-	 /KnuTcTdHXvc23cMnb9EDGXrvZ/NRrMLCMeaRSGfhJvBlZ/UmnnsaGTMHZPL3wMRvF
-	 ez3AKWWhB8VEVJwgHA7DYYA26OqOZ22svgWB/U6qzMygMFsk9wsoqpAddVf2sbODtb
-	 ENVK0/iAvqLgQ==
+	b=FimRYvo6Udoui+1XMItGCwCrDf3vRCTox95b7REol7mFGWSv2K14WVHANLMf5uapj
+	 fMS1o3tYMXlIQo7oGPLsMDsx5AtavRyRWca58S7C5p9qtF9DKZYQsolqI11Ze3ulQ0
+	 HNgVfgcAAc1OWlEJrH/lMQojcslhqCAhzTvLp0plFMtID89dKfN6e24ePOPddsPnHn
+	 MxBWrjkqDj0Jgo2FSgzR2hXKylir+aByJWkUEkhX78pHcUXdY3rGD4H+gePi9VsiLH
+	 vnI4hk883Wu7991R92xlLsQCzVLs6LB68NQfskV35grDwmbFLi2ICdQR1cJ7uh3gVE
+	 YufvVscU5aqPw==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
-Subject: [PATCH v5 3/5] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
-Date: Sat, 12 Dec 2026 00:46:40 +0900
-Message-ID: <20261211154039.55657-4-mhiramat@kernel.org>
+Subject: [PATCH v5 4/5] kprobes: Track optprobe queue state in struct optimized_kprobe
+Date: Sat, 12 Dec 2026 00:46:45 +0900
+Message-ID: <20261211154039.55657-5-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261211154039.55657-1-mhiramat@kernel.org>
 References: <20261211154039.55657-1-mhiramat@kernel.org>
@@ -61,134 +61,317 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-When kprobes_all_disarmed is true, enable_kprobe() skips clearing
-KPROBE_FLAG_DISABLED on the target probe (or its aggregator) while
-returning 0. As a result, arm_all_kprobes() later skips it and leaves
-the enabled kprobe permanently unarmed.
+optprobe_queued_unopt(), optprobe_queued_freeing(), and
+optprobe_queued_cooling() linearly scan all generations' lists, causing
+batch operations under kprobe_mutex to degrade to O(N^2).
 
-Always clear KPROBE_FLAG_DISABLED on the target probe in enable_kprobe()
-and gate only arm_kprobe() on !kprobes_all_disarmed, matching
-register_aggr_kprobe() and __disable_kprobe().
+Track the current queue state in struct optimized_kprobe and update it
+via small queue helpers so optprobe_queued_*() checks run in O(1) using
+!list_empty(&op->list) and op->queue_state.
 
-To ensure no callback can fire after KPROBE_FLAG_DISABLED is cleared
-while kprobes_all_disarmed is true, synchronously flush
-cur->unoptimizing_list and call synchronize_rcu_tasks() in
-disarm_all_kprobes() before wait_for_kprobe_optimizer_locked() releases
-kprobe_mutex. This disarms any pending unoptimizing optprobes and drains
-in-flight handlers and tasks preempted in optprobe detour buffers or
-optimized_callback().
-
-Fixes: afd66255b9a4 ("kprobes: Introduce kprobes jump optimization")
-Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
 Changes in v5:
- - Call synchronize_rcu_tasks() in disarm_all_kprobes() right after
-   flush_unoptimizing_kprobes() while kprobe_mutex is held.
  - Tighten the commit description.
 
-Changes in v4:
- - Flush cur->unoptimizing_list synchronously in disarm_all_kprobes()
-   via flush_unoptimizing_kprobes() before releasing kprobe_mutex in
-   wait_for_kprobe_optimizer_locked().
- - Drop the opt_pre_handler() smp_rmb()/kprobes_all_disarmed check,
-   WRITE_ONCE() wrappers, and x86 NOKPROBE_SYMBOL(arch_trampoline_kprobe).
-
-Changes in v3:
- - Test !kprobe_disabled(kp) first, followed by smp_rmb() and
-   READ_ONCE(kprobes_all_disarmed) && !arch_trampoline_kprobe(p).
- - Mark kprobes_all_disarmed __read_mostly and add
-   NOKPROBE_SYMBOL(arch_trampoline_kprobe) on x86.
-
 Changes in v2:
- - Check unlikely(READ_ONCE(kprobes_all_disarmed)) in opt_pre_handler()
-   and pair with WRITE_ONCE() updates.
+ - New patch in v2 to make optprobe_queued_*() O(1) and avoid O(N^2)
+   scans in batch unoptimization and reuse paths.
 
- kernel/kprobes.c | 49 ++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 43 insertions(+), 6 deletions(-)
+ include/linux/kprobes.h |   9 +++
+ kernel/kprobes.c        | 122 +++++++++++++++++++++-------------------
+ 2 files changed, 74 insertions(+), 57 deletions(-)
 
+diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
+index e6de7ae55bda..dcce04f9e748 100644
+--- a/include/linux/kprobes.h
++++ b/include/linux/kprobes.h
+@@ -333,12 +333,21 @@ static inline bool is_kprobe_##__name##_slot(unsigned long addr)	\
+ DEFINE_INSN_CACHE_OPS(insn);
+ 
+ #ifdef CONFIG_OPTPROBES
++enum optprobe_queue_state {
++	OPTPROBE_QUEUE_NONE = 0,
++	OPTPROBE_QUEUE_OPT,
++	OPTPROBE_QUEUE_UNOPT,
++	OPTPROBE_QUEUE_COOLING,
++	OPTPROBE_QUEUE_FREEING,
++};
++
+ /*
+  * Internal structure for direct jump optimized probe
+  */
+ struct optimized_kprobe {
+ 	struct kprobe kp;
+ 	struct list_head list;	/* list for optimizing queue */
++	enum optprobe_queue_state queue_state;
+ 	struct arch_optimized_insn optinsn;
+ };
+ 
 diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 6a413a8a322c..ec975cdfc2f4 100644
+index ec975cdfc2f4..1da68784f99a 100644
 --- a/kernel/kprobes.c
 +++ b/kernel/kprobes.c
-@@ -873,6 +873,24 @@ static void kick_kprobe_optimizer(void)
- 		wake_up(&kprobe_optimizer_wait);
+@@ -599,6 +599,28 @@ static bool optprobe_optimizer_busy(void)
+ 	return optprobe_has_queued_probes() || (optprobe_active_gens_count() > 0);
  }
  
-+static inline void flush_unoptimizing_kprobes(void)
++static inline void optprobe_queue_add(struct optimized_kprobe *op,
++				      struct list_head *head,
++				      enum optprobe_queue_state state)
 +{
-+	struct optprobe_generation *cur = &optprobe_gens[optprobe_cur_gen];
-+
-+	lockdep_assert_held(&kprobe_mutex);
-+
-+	if (list_empty(&cur->unoptimizing_list))
-+		return;
-+
-+	scoped_guard(cpus_read_lock) {
-+		guard(mutex)(&text_mutex);
-+		do_unoptimize_kprobes(&cur->unoptimizing_list,
-+				      &cur->freeing_list,
-+				      &cur->cooling_list);
-+	}
-+	kick_kprobe_optimizer();
++	op->queue_state = state;
++	list_add(&op->list, head);
 +}
 +
- static void wait_for_kprobe_optimizer_locked(void)
- {
- 	lockdep_assert_held(&kprobe_mutex);
-@@ -1439,6 +1457,11 @@ static void __init init_optprobe(void)
- #define wait_for_kprobe_optimizer_locked()			\
- 	lockdep_assert_held(&kprobe_mutex)
++static inline void optprobe_queue_move(struct optimized_kprobe *op,
++				       struct list_head *head,
++				       enum optprobe_queue_state state)
++{
++	op->queue_state = state;
++	list_move(&op->list, head);
++}
++
++static inline void optprobe_queue_del(struct optimized_kprobe *op)
++{
++	op->queue_state = OPTPROBE_QUEUE_NONE;
++	list_del_init(&op->list);
++}
++
+ /*
+  * Unoptimize (replace a jump with a breakpoint and remove the breakpoint
+  * if need) kprobes listed on 'unopt_list'.
+@@ -648,14 +670,14 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
+ 			 * (reclaiming is done by do_free_cleaned_kprobes().)
+ 			 */
+ 			hlist_del_init_rcu(&op->kp.hlist);
+-			list_move(&op->list, free_list);
++			optprobe_queue_move(op, free_list, OPTPROBE_QUEUE_FREEING);
+ 		} else {
+ 			/*
+ 			 * Keep on cooling_list until the quiescence period
+ 			 * completes so that kprobe_disarmed() remains false and
+ 			 * unregister_kprobes() does not prematurely free it.
+ 			 */
+-			list_move(&op->list, cooling_list);
++			optprobe_queue_move(op, cooling_list, OPTPROBE_QUEUE_COOLING);
+ 		}
+ 	}
+ }
+@@ -668,7 +690,7 @@ static void do_free_cleaned_kprobes(struct list_head *free_list)
+ 	list_for_each_entry_safe(op, tmp, free_list, list) {
+ 		struct kprobe *_p;
  
-+static inline void flush_unoptimizing_kprobes(void)
-+{
-+	lockdep_assert_held(&kprobe_mutex);
-+}
-+
- static inline bool unoptimize_kprobe(struct kprobe *p, bool force)
+-		list_del_init(&op->list);
++		optprobe_queue_del(op);
+ 		if (WARN_ON_ONCE(!kprobe_unused(&op->kp))) {
+ 			/*
+ 			 * This must not happen, but if there is a kprobe
+@@ -728,13 +750,15 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
+ 			 * it will be reclaimed after the next quiescence period.
+ 			 */
+ 			hlist_del_init_rcu(&op->kp.hlist);
+-			list_move(&op->list, &optprobe_gens[optprobe_cur_gen].freeing_list);
++			optprobe_queue_move(op,
++					    &optprobe_gens[optprobe_cur_gen].freeing_list,
++					    OPTPROBE_QUEUE_FREEING);
+ 			kick_kprobe_optimizer();
+ 		} else {
+ 			struct kprobe *_p;
+ 
+ 			/* Still in use; now safely disarmed */
+-			list_del_init(&op->list);
++			optprobe_queue_del(op);
+ 			if (!kprobe_disabled(&op->kp)) {
+ 				optimize_kprobe(&op->kp);
+ 			} else {
+@@ -781,7 +805,8 @@ static bool optprobe_dispatch_generation(void)
+ 	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
+ 		if (kprobe_unused(&op->kp)) {
+ 			hlist_del_init_rcu(&op->kp.hlist);
+-			list_move(&op->list, &gen->freeing_list);
++			optprobe_queue_move(op, &gen->freeing_list,
++					    OPTPROBE_QUEUE_FREEING);
+ 		}
+ 	}
+ 
+@@ -925,47 +950,20 @@ void wait_for_kprobe_optimizer(void)
+ 
+ bool optprobe_queued_unopt(struct optimized_kprobe *op)
  {
+-	struct optimized_kprobe *_op;
+-	int i;
+-
+-	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
+-		list_for_each_entry(_op, &optprobe_gens[i].unoptimizing_list, list) {
+-			if (op == _op)
+-				return true;
+-		}
+-	}
+-
+-	return false;
++	return !list_empty(&op->list) &&
++	       op->queue_state == OPTPROBE_QUEUE_UNOPT;
+ }
+ 
+ static bool optprobe_queued_freeing(struct optimized_kprobe *op)
+ {
+-	struct optimized_kprobe *_op;
+-	int i;
+-
+-	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
+-		list_for_each_entry(_op, &optprobe_gens[i].freeing_list, list) {
+-			if (op == _op)
+-				return true;
+-		}
+-	}
+-
+-	return false;
++	return !list_empty(&op->list) &&
++	       op->queue_state == OPTPROBE_QUEUE_FREEING;
+ }
+ 
+ static bool optprobe_queued_cooling(struct optimized_kprobe *op)
+ {
+-	struct optimized_kprobe *_op;
+-	int i;
+-
+-	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
+-		list_for_each_entry(_op, &optprobe_gens[i].cooling_list, list) {
+-			if (op == _op)
+-				return true;
+-		}
+-	}
+-
+-	return false;
++	return !list_empty(&op->list) &&
++	       op->queue_state == OPTPROBE_QUEUE_COOLING;
+ }
+ 
+ /* Optimize kprobe if p is ready to be optimized */
+@@ -992,7 +990,7 @@ static void optimize_kprobe(struct kprobe *p)
+ 	if (op->kp.flags & KPROBE_FLAG_OPTIMIZED) {
+ 		if (optprobe_queued_unopt(op)) {
+ 			/* This is under unoptimizing. Just dequeue the probe */
+-			list_del_init(&op->list);
++			optprobe_queue_del(op);
+ 		}
+ 		return;
+ 	}
+@@ -1003,7 +1001,7 @@ static void optimize_kprobe(struct kprobe *p)
+ 	}
+ 
+ 	if (optprobe_queued_freeing(op))
+-		list_del_init(&op->list);
++		optprobe_queue_del(op);
+ 
+ 	op->kp.flags |= KPROBE_FLAG_OPTIMIZED;
+ 
+@@ -1014,7 +1012,8 @@ static void optimize_kprobe(struct kprobe *p)
+ 	if (WARN_ON_ONCE(!list_empty(&op->list)))
+ 		return;
+ 
+-	list_add(&op->list, &optprobe_gens[optprobe_cur_gen].optimizing_list);
++	optprobe_queue_add(op, &optprobe_gens[optprobe_cur_gen].optimizing_list,
++			   OPTPROBE_QUEUE_OPT);
+ 	kick_kprobe_optimizer();
+ }
+ 
+@@ -1065,9 +1064,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
+ 				}
+ 				if (kprobe_unused(&op->kp)) {
+ 					hlist_del_init_rcu(&op->kp.hlist);
+-					list_move(&op->list, &cur->freeing_list);
++					optprobe_queue_move(op, &cur->freeing_list,
++							    OPTPROBE_QUEUE_FREEING);
+ 				} else {
+-					list_move(&op->list, &cur->cooling_list);
++					optprobe_queue_move(op, &cur->cooling_list,
++							    OPTPROBE_QUEUE_COOLING);
+ 				}
+ 				kick_kprobe_optimizer();
+ 			}
+@@ -1082,7 +1083,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
+ 					disarmed = true;
+ 				}
+ 				hlist_del_init_rcu(&op->kp.hlist);
+-				list_move(&op->list, &cur->freeing_list);
++				optprobe_queue_move(op, &cur->freeing_list,
++						    OPTPROBE_QUEUE_FREEING);
+ 				kick_kprobe_optimizer();
+ 			}
+ 		} else if (!optprobe_queued_freeing(op)) {
+@@ -1095,7 +1097,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
+ 			 * grace period completes.
+ 			 */
+ 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
+-			list_move(&op->list, &cur->cooling_list);
++			optprobe_queue_move(op, &cur->cooling_list,
++					    OPTPROBE_QUEUE_COOLING);
+ 			kick_kprobe_optimizer();
+ 		}
+ 		return disarmed;
+@@ -1108,9 +1111,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
+ 	if (force) {
+ 		/* Forcibly update the code: this is a special case */
+ 		force_unoptimize_kprobe(op);
+-		list_add(&op->list, &cur->cooling_list);
++		optprobe_queue_add(op, &cur->cooling_list,
++				   OPTPROBE_QUEUE_COOLING);
+ 	} else {
+-		list_add(&op->list, &cur->unoptimizing_list);
++		optprobe_queue_add(op, &cur->unoptimizing_list,
++				   OPTPROBE_QUEUE_UNOPT);
+ 	}
+ 	kick_kprobe_optimizer();
  	return false;
-@@ -2876,13 +2899,15 @@ int enable_kprobe(struct kprobe *kp)
- 	if (p != kp)
- 		kp->flags &= ~KPROBE_FLAG_DISABLED;
- 
--	if (!kprobes_all_disarmed && kprobe_disabled(p)) {
-+	if (kprobe_disabled(p)) {
- 		p->flags &= ~KPROBE_FLAG_DISABLED;
--		ret = arm_kprobe(p);
--		if (ret) {
--			p->flags |= KPROBE_FLAG_DISABLED;
--			if (p != kp)
--				kp->flags |= KPROBE_FLAG_DISABLED;
-+		if (!kprobes_all_disarmed) {
-+			ret = arm_kprobe(p);
-+			if (ret) {
-+				p->flags |= KPROBE_FLAG_DISABLED;
-+				if (p != kp)
-+					kp->flags |= KPROBE_FLAG_DISABLED;
-+			}
+@@ -1141,8 +1146,9 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
+ 		force_unoptimize_kprobe(op);
+ 		if (!kprobe_gone(ap))
+ 			arch_disarm_kprobe(ap);
+-		list_move(&op->list,
+-			  &optprobe_gens[optprobe_cur_gen].cooling_list);
++		optprobe_queue_move(op,
++				    &optprobe_gens[optprobe_cur_gen].cooling_list,
++				    OPTPROBE_QUEUE_COOLING);
+ 		kick_kprobe_optimizer();
+ 		return 0;
+ 	}
+@@ -1171,10 +1177,11 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
+ 	 * rejected it), forcibly fall back to an armed normal breakpoint and
+ 	 * cool down the detour buffer.
+ 	 */
+-	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
++	if (optprobe_queued_unopt(op)) {
+ 		force_unoptimize_kprobe(op);
+-		list_move(&op->list,
+-			  &optprobe_gens[optprobe_cur_gen].cooling_list);
++		optprobe_queue_move(op,
++				    &optprobe_gens[optprobe_cur_gen].cooling_list,
++				    OPTPROBE_QUEUE_COOLING);
+ 		kick_kprobe_optimizer();
+ 	}
+ 	return 0;
+@@ -1190,14 +1197,15 @@ static void kill_optimized_kprobe(struct kprobe *p)
+ 		if (kprobe_unused(p)) {
+ 			if (optprobe_queued_unopt(op) || optprobe_queued_cooling(op)) {
+ 				hlist_del_init_rcu(&op->kp.hlist);
+-				list_move(&op->list,
+-					  &optprobe_gens[optprobe_cur_gen].freeing_list);
++				optprobe_queue_move(op,
++						    &optprobe_gens[optprobe_cur_gen].freeing_list,
++						    OPTPROBE_QUEUE_FREEING);
+ 				kick_kprobe_optimizer();
+ 			} else if (!optprobe_queued_freeing(op)) {
+-				list_del_init(&op->list);
++				optprobe_queue_del(op);
+ 			}
+ 		} else {
+-			list_del_init(&op->list);
++			optprobe_queue_del(op);
  		}
  	}
- 	return ret;
-@@ -3405,6 +3430,18 @@ static int disarm_all_kprobes(void)
- 		}
- 	}
- 
-+	/*
-+	 * Synchronously unoptimize and disarm any disabled or unused probes
-+	 * still queued on unoptimizing_list, then wait for a Tasks RCU grace
-+	 * period before releasing kprobe_mutex in
-+	 * wait_for_kprobe_optimizer_locked(). This drains all in-flight
-+	 * handlers and tasks preempted inside optprobe detour buffers or
-+	 * optimized_callback() before concurrent enable_kprobe() or
-+	 * register_kprobe() can clear KPROBE_FLAG_DISABLED.
-+	 */
-+	flush_unoptimizing_kprobes();
-+	synchronize_rcu_tasks();
-+
- 	if (errors)
- 		pr_warn("Kprobes globally disabled, but failed to disable %d out of %d probes. Please check which kprobes are kept enabled via debugfs.\n",
- 			errors, total);
+ 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
 -- 
 2.43.0
 
