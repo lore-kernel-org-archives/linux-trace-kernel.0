@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008126;
-	b=XihN4iovPH+jnxnVG1qtEzIKO+fhwGYV4P0eyaP3Wolctpp+rL+QUx4anu9lvTVo7Uw+
-	 xxDsMec9rqT/gq4qLGvPr7xDcSqIDwY6g/svLVKu7fU+i6b/QpIL8p5rGRt4dlL3+V6OJ
-	 yR5mZ7O3WNmzIkGI6Of9n+QTPzJ542o32ZA6kQyEBfu2bGgELwkROmIOy81DqfNue3WAO
-	 Ku0wn47ZV4GYmbVZiDpa1QMKjVQGCcTgsvQphK1fklGg1FPKOIPELpJ0tVOCEfNRujXcE
-	 aWU4tcp8DKyDsu75knPPikt//4P8XOh9xtlYZoFybyUGTGSnrqeQtOrDpu3kXd+cjYQ==
+	t=1797009087;
+	b=5nd+E2voTdw0zjvj2QvGG9tW4EC0dIcq5NmQy5Rdy1mUO60IFBhYJmmu1aQIzjPtfdo1
+	 HVfQ4qllnyG6oaXMI++Y6SvfM/z2NT85M62CbWu7ApBxlwfLwwn2xBq6r6Q/9/1YvEzlk
+	 HsqVcQ5+iWPfBk02fNd3XsWThkAPuZWhmDY5b6DNA5vTaK05RH8+hMBAeL0hIOU7d3dNh
+	 mB9cZbdrOIfKY4WhVtxbjMx5U1XKl0zI+MySb9r/BGyR4YqkxmQJPCTVO1ld161L2bGlE
+	 rl2y6ijSKI5z9JUdCGIn0xInKxZip1sYdJp19TsUIP3qBAgd4QfBNGqpeIWcbQ70Wig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008126;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009087;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Bu3ioZPUjdAzqShVQFo9yuSxiqjWx/ky2tZ/InbhcOw=;
-	b=C3M+FvxF+rK2535h0JLPD63aFOu5ewxzkra75U1s1ruhT4c6X5+4QhYQ/ltyEAdcOYss
-	 l1J0BliIAhSvxWacqcaAUJVR5FCIq/ANxdoa+/EOKID674mBrbxaPxPkQyOykdFszI0Fx
-	 jzswZtvCxfn5nWoSISixC/a1KEI03MwKLT0ofR+EasMY7/xQ8zVpftg5pnA8JYg7bDn5B
-	 24l1R/ltH08WtDAAR4awuQ5CdIZ+SK3Wxlk/Tos4JMfrW7IC6RPB65nwCbogyh4lHK3uL
-	 SrgvbeuxrIgt6ZIAATMXKAL4Qn+1KzuI/Hf5/BuSWhqP54TWQkgWseT3YaRZMO48SLw==
+	bh=ycuItANKkflm35eN2/3zAGPIu8WqkOKWQNtPfZMU5U0=;
+	b=ui8UJzutxZe6S7F+3pQAmySklmZ2dTBGxlyI24rCrldGLc94U/3TLksq5GzcB3QpHOz0
+	 PsKC5ZBEd+CNdH+kGruRhhksc/0e53l2TI9JzSvgTxisjXoDM4Eado8zpJuUUQTDKMY6p
+	 kRH6VQIcCLjkwXuBdgrtwlFGIB6qXBBkSss1wipZ5LllNXVGlrvI/aSA45KGK4JIKFwGP
+	 Bqyey5IuVLE24Wz0tc8Je1r2RbLiwbnGclQkilLh/bGtwHCJiiLurWwwS0axpr4dfxJCs
+	 Eun+gEcBl59/xFTFuFLt9WVl18iZMGIfOVS8ReXqH63MEOdKnmqpfzkL3VI0Bk8FTug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHBzLQWx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9gZvL1B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3F1606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7DA606A31A;
+	Fri, 11 Dec 2026 17:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHBzLQWx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE8E1F01563;
-	Fri, 11 Dec 2026 16:55:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9gZvL1B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 196C21F01562;
+	Fri, 11 Dec 2026 17:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008125;
-	bh=Bu3ioZPUjdAzqShVQFo9yuSxiqjWx/ky2tZ/InbhcOw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=PHBzLQWxT+i6fzX/4E/F+WG7mYCkI4KE4wO49yP5awbgQR9cfa19KFanfnHVSt5FI
-	 NyDDfEt7RZGpDn2scLm34drMo8YGZdK6SOZiZkxvji6/Ju+mbPm5/5j29Ew4m6ZLgx
-	 cI8gkAjbYwY4HjVtHerqePhGUzEdOQizwBkDQXXvu+3DxGUK5LZWlx9gNMryU1Y9BA
-	 qdnObxjG7GsPt7lTGX0PGFPj53FXzJMc2/BYBfM0YBlMlNSc8rKWbyVDAU/9lTjgfo
-	 NRWf4MOqcevbtTqIAMhZnyEL1pr7iwT2UwYr6oSwRj2mFZaCsfjK4zgv1WPBgFSU4w
-	 RRqXEUwHOeWAA==
-Message-ID: <sashiko-outbox-264022@kernel.org>
+	s=k20260515; t=1797009087;
+	bh=ycuItANKkflm35eN2/3zAGPIu8WqkOKWQNtPfZMU5U0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n9gZvL1BkbxYTRF7mcfbq5gc6Y+CbzwSzyzdbfwD/V2Q2X5N5daFn+rfH7J6oeale
+	 rvQIz4E+fwWxYl5u8usLnKIZkWTQXqiB6rEqNsR7ZOaHNJbJDDCiVRH3/0eeNFSiDf
+	 J9jmvWOsLjvNTyYMIAS3qs7rM3PP7Pe38DY2o6HYeBi4oDEk5IoA18KuKKhorOdSBM
+	 p/4kWbiHien1Itkzp/e41HqQUBDkSXrnCiB84PbRxfUKLpCj0vRGWtTQgyzR5nU9Kx
+	 csBl5HQRa+vK53ZNQZYYXLx+ZO+mcV+KN7+tO27PsNF7wI4afAHkit0mjXvvJYE0Eu
+	 QJ+hlnmm3d/bw==
+Message-ID: <sashiko-outbox-264080@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/5] kprobes: Track optprobe queue state in struct
- optimized_kprobe
+Subject: Re: [PATCH v5 1/2] dmaengine: qcom: gpi: Add trace event support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261211154039.55657-5-mhiramat@kernel.org>
-References: <20261211154039.55657-1-mhiramat@kernel.org>
- <20261211154039.55657-5-mhiramat@kernel.org>
+To: "Praveen Talari" <praveen.talari@oss.qualcomm.com>
+Cc: linux-trace-kernel@vger.kernel.org, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261211-add-trace-support-gpio-v5-1-31625ab8bd10@oss.qualcomm.com>
+References: <20261211-add-trace-support-gpio-v5-0-31625ab8bd10@oss.qualcomm.com>
+ <20261211-add-trace-support-gpio-v5-1-31625ab8bd10@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -60,63 +60,99 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:55:24 +0000
+Date: Fri, 11 Dec 2026 17:11:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] kprobes: arch_optimize_kprobes() leaves op->queue_state stale on
-  dequeue
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dmaengine: qcom: gpi: trace_gpi_irq_status() outside loop in
+  gpi_handle_irq()
+- [Low] dmaengine: qcom: gpi: tracepoints omit gpii_id across shared
+  controller
 --
 
-commit 0143d0502ecfc3e87712fa1039db5e9a39e028d3
-Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+commit e25428c5d334dc5691a35ecef14cb2e2680dda0d
+Author: Praveen Talari <praveen.talari@oss.qualcomm.com>
 
-kprobes: Track optprobe queue state in struct optimized_kprobe
+dmaengine: qcom: gpi: Add trace event support
 
-This commit adds an optprobe_queue_state field to struct optimized_kprobe a=
-nd
-updates it via queue helpers so optprobe_queued_*() checks run in O(1) inst=
-ead
-of scanning every generation's lists.
+This commit adds tracepoint definitions in gpi_trace.h and wires initial
+trace events into the Qualcomm GPI DMA engine driver for command dispatch,
+IRQ status, channel control IRQs, event processing, and transfer queuing.
 
-> diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-> index ec975cdfc2f49..1da68784f99a1 100644
-> --- a/kernel/kprobes.c
-> +++ b/kernel/kprobes.c
+> diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
+> index f2a2f653cc0b3..3bd1e556a317a 100644
+> --- a/drivers/dma/qcom/gpi.c
+> +++ b/drivers/dma/qcom/gpi.c
+[ ... ]
+> @@ -841,6 +846,7 @@ static irqreturn_t gpi_handle_irq(int irq, void *data)
+> =20
+>  	offset =3D GPII_n_CNTXT_TYPE_IRQ_OFFS(gpii->gpii_id);
+>  	type =3D gpi_read_reg(gpii, gpii->regs + offset);
+> +	trace_gpi_irq_status(gpii->gpi_dev->dev, gpii_id, type);
+> =20
+>  	do {
+>  		/* global gpii error */
+
+[Severity: Low]
+Should trace_gpi_irq_status() be inside the do-while loop?
+
+At the bottom of the loop, gpi_handle_irq() re-reads
+GPII_n_CNTXT_TYPE_IRQ_OFFS() into type and repeats while it is
+non-zero.  Newly asserted IRQ status on later iterations is therefore
+omitted from gpi_irq_status while inner handlers still emit events.
+
+Moving trace_gpi_irq_status() to the top of the do block traces the
+initial read and every subsequent non-zero iteration without tracing
+the trailing zero.
 
 [ ... ]
 
-> @@ -1014,7 +1012,8 @@ static void optimize_kprobe(struct kprobe *p)
->  	if (WARN_ON_ONCE(!list_empty(&op->list)))
->  		return;
-> =20
-> -	list_add(&op->list, &optprobe_gens[optprobe_cur_gen].optimizing_list);
-> +	optprobe_queue_add(op, &optprobe_gens[optprobe_cur_gen].optimizing_list,
-> +			   OPTPROBE_QUEUE_OPT);
->  	kick_kprobe_optimizer();
->  }
+> diff --git a/drivers/dma/qcom/gpi_trace.h b/drivers/dma/qcom/gpi_trace.h
+> new file mode 100644
+> index 0000000000000..e0c45e888ec36
+> --- /dev/null
+> +++ b/drivers/dma/qcom/gpi_trace.h
+> @@ -0,0 +1,320 @@
+[ ... ]
+> +TRACE_EVENT(gpi_send_cmd,
+> +	    TP_PROTO(struct device *dev, u32 chid, u32 cmd, const char *cmd_str=
+),
+> +	    TP_ARGS(dev, chid, cmd, cmd_str),
+> +
+> +	    TP_STRUCT__entry(__string(name, dev_name(dev))
+> +			     __string(cmd_str, cmd_str)
+> +			     __field(u32, chid)
+> +			     __field(u32, cmd)
+> +	    ),
+> +
+> +	    TP_fast_assign(__assign_str(name);
+> +			   __assign_str(cmd_str);
+> +			   __entry->chid =3D chid;
+> +			   __entry->cmd =3D cmd;
+> +	    ),
+> +
+> +	    TP_printk("%s: chid=3D%u cmd=3D%s(%u)",
+> +		      __get_str(name), __entry->chid, __get_str(cmd_str),
+> +		      __entry->cmd)
+> +);
 
 [Severity: Low]
-Does arch_optimize_kprobes() leave op->queue_state stuck at OPTPROBE_QUEUE_=
-OPT
-after draining gen->optimizing_list?
+Should these tracepoints also record gpii_id?
 
-When optprobe_finalize_generation() calls arch_optimize_kprobes(), the x86,
-arm, and powerpc implementations dequeue probes with list_del_init(&op->lis=
-t)
-without resetting op->queue_state to OPTPROBE_QUEUE_NONE.  Every active
-jump-optimized kprobe then stays in OPTPROBE_QUEUE_OPT while off all lists.
+All GPII instances on a GPI DMA controller share the same
+gpi_dev->dev, while each GPII has its own gpii_id and independently
+uses chid 0 and 1 (and MAX_CHANNELS_PER_GPII in gpi_send_cmd() for
+event commands).
 
-This does not break current callers because optprobe_queued_*() checks
-!list_empty(&op->list) and never tests OPTPROBE_QUEUE_OPT, but it violates
-the queue_state invariant and creates a trap for future callers or crash-du=
-mp
-inspection.
+While gpi_irq_status, gpi_gen_err_irq, gpi_ev_ctrl_irq, and
+gpi_already_state include gpii_id, the other 10 events in gpi_trace.h
+omit it.  When multiple peripherals share a controller, their events
+collide on (dev_name, chid) and cannot be filtered by gpii_id.
 
-Exposing optprobe_queue_del() in include/linux/kprobes.h for
-arch_optimize_kprobes() (or resetting op->queue_state in
-optprobe_finalize_generation()) would keep op->queue_state in sync.
+Since tracepoint schemas are exposed to userspace via tracefs, adding
+gpii_id consistently across all qcom_gpi events before merging avoids
+locking in an ambiguous format.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211154039.5565=
-7-1-mhiramat@kernel.org?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-add-trace-=
+support-gpio-v5-0-31625ab8bd10@oss.qualcomm.com?part=3D1
