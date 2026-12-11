@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998479;
-	b=V+h/oVpFhcgXIVsnLqjkJPzFO6i3bUCAG70EfMzByiOTJGiKB2KYsNue9rfG06kOKixh
-	 17XSHuntv+zk0tycJqyzNKv8ZIsQ8bMbgetrN+AJHiZ5JVcoj2MGqfUQL5l/PEHf4M/6W
-	 QimbAYcXG7hQ3095rpi2zhh2wolDuQqFET65JaJ5Kre1nlKQPBbTehcSQtLn0Nn+Wr5+i
-	 X5TTIamIkTPhHMEgAk7yIezwVDxymC44PIrnxReQr5CmqoRpr4EaBhyYzMmdhqHMSyG8e
-	 zoJib+kb9uJqgxzoHXx+ojcJHQ9sO+mQUf6iBi1qGApkhNQKlEkKt/u60W315N1gcVA==
+	t=1796998509;
+	b=ZdCMNewrmzPweqd3oLzugaDNgK43IqEonxF3Vx9UyFbvEzUKumh2gzPkg7T/CVm4bMh+
+	 7Pf2dZINFp0IvrPOcKgVZu5F5/x9niUuaqSJqCTxpdehQOn2dB+zMnUMJKWkobKAa6Y1F
+	 sdGV1ZDxRNmRBb2ejEb5aPevRml14Lr9hlT6YxQLdlQQQeAehXP/zbjtDrt6u5B666tLF
+	 7prbff+lB6Wi7t2IcPOWtHjxJcrFS67QU16fTfnob/Y94TdQgdzqIhBkcpkL5F0tXXheT
+	 BD0SuirzLEZkBO7KLNAYAA8PZaX+N7lwR1V3VpjNABnyjhHRChX4T+b866nTs9GkRwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998479;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dSNZ/9fjWeEzM9uFDUNNQJG7EYdEPf+cDxiv1lJil4I=;
-	b=IxniGIrkNa3zGSiGEY9AbhPRWfpBgRkmQhde0NkFYe3+qW3ZUjpFOwo0gZfZn1VEwLBp
-	 6L8FdshUJ8+MLvzlNrzP29ro3RS/qgou9WvrQlyRb/2PlP8S6f+wrsaxAyOSSQIDkgugl
-	 s4UNcahZVZG37szV/ftKYjaHerPxBEn3agaQ90iJcyWwt6Mb5eOBNxWFNTKX/iGYjBsMS
-	 p9UBdbRsE83TuB0K5UjWkSCrCar/vc/VYwKW2S9JKj9ktZ3tFWtTEoltVkGHZk4fOHiF5
-	 REm4ko1begGNSvB91XFqPUbb78OwHzsrIYWs68+dcOHfSeOIY+PqIYtkIMSidcqSl0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998509;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=259YZwPs43NYro04vEyFYRmP/dyksc0MimXHilCFln0=;
+	b=1UybVQEGAEhkMst2wIv/i5f6XKSayowUmwdJxhGVzZJ8+D//PouUNRYtiqNLcg+6lRBT
+	 H7Wsarz+OaPmyYVhYwzqq+zmv7NKPlsd1T0hX05IQT0aOxLbj1W/UTNUoPUlSypiKmV2B
+	 JUK8+rFG4w9qzET1VJwnHG8cVYu4una3OFB5PDQiEhvgArWxqQbf/BUS4LKL7ZowfBk78
+	 SUI0B3cXy+tzoyIhfMxUCRPAKvmn9DkbdPipZMb+mMcjLB83NH1EqmRFWfBJ2/2sKa4jZ
+	 J/wjOaxKC90MMQK0joLpm6vYbGxGB5qK3iCuacEaaPjgusKITe+0Y4kZ2abBqv4h1sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOb4mbfX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfPyc379;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CE4606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95247606A325
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOb4mbfX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7881F0093B;
-	Fri, 11 Dec 2026 14:14:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfPyc379
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83811F00A06;
+	Fri, 11 Dec 2026 14:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998478;
-	bh=dSNZ/9fjWeEzM9uFDUNNQJG7EYdEPf+cDxiv1lJil4I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZOb4mbfXrL6qqTmkdFEZw2atlkEPG1QHdl0s+KcIm5FXzHzR7gUdiVbAQ5mvO8V4O
-	 K+tRmQ0aSPE30pXm8gKqM58JUCgJ+lausQaDl7Jn65xg+PZaL49UaSC7G+vKXIG4fb
-	 PjYXNWstrWX/bm3XOaLxlldRM7AzTBg7lILgUj4O/MpyI9mBZ4dr5frQRgmDHoqu9E
-	 lKNUjl9sIN4H585+zy0qmY0kepht46MI2ql/2K+iFMQtv/tUGwVJDck4AKXgm3hP5H
-	 ZKkK8ij5qKsQeqDbwTfsEdTwh3buFm8o1QffPAOUkxbYZToOa3nI9IDpS1xEUZPBro
-	 8MQWyqFhlHBYA==
-Message-ID: <sashiko-outbox-263637@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/8] media: Move visl traces to v4l2-core
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Detlev Casanova" <detlev.casanova@collabora.com>
-Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-v4l2-add-ftrace-v6-1-6204ba8e0db8@collabora.com>
-References: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
- <20261211-v4l2-add-ftrace-v6-1-6204ba8e0db8@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796998509;
+	bh=259YZwPs43NYro04vEyFYRmP/dyksc0MimXHilCFln0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TfPyc379jv5QGZfKo8vAdVsgZhndwNLmGF0EcnnOYls4mKva+zGZHABrD8GJZnbXY
+	 gl2DrXTYwPeHByqzIdysyJpmeWVGL1GqynoqBXH4q2YLRo/AsJwhMSecXPQfIO4zWn
+	 gh15Lq9Uo+WZy3SrDCWfj2wR0jZxpZPEKk5SmyQcbM3Zng5RB3zJ+M27K/uZFEo3KL
+	 JMRseLORRkiFT4oeOFbtNtTSqDSItNK9GezrtJRofAlcgCL5bNmlUTmnmbsR3rgruN
+	 yCjovaQwLxPtrXt1jtSWuGuclpgohofGNGjzlB7SZqfBUKDM00tTEtNTUIuofIqhcf
+	 C653apW/w0RwQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 3/5] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+Date: Fri, 11 Dec 2026 23:15:07 +0900
+Message-ID: <undine-1796998507081186679-d9d19218115a9f96@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-262927@kernel.org>
+References: <20261210225710.74479-1-mhiramat@kernel.org> <20261210225710.74479-4-mhiramat@kernel.org> <sashiko-outbox-262927@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,74 +58,28 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:14:38 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] media: commit message contradicts V4L2_FLAG output, typo and
-  format changes
-- [Low] media: v4l2-trace.c exports 32 control tracepoints with no
-  modular callers
---
+On Fri, 11 Dec 2026 08:53:18 +0000
+sashiko-bot@kernel.org wrote:
 
-commit 23cc9acf12b22f66c9ab4e6aa913e0c116d2f412
-Author: Detlev Casanova <detlev.casanova@collabora.com>
+> [Severity: Medium]
+> Can opt_pre_handler() still run while kprobes_all_disarmed is true for
+> optprobes draining on cooling_list?
+>
+> flush_unoptimizing_kprobes() removes the jump and moves in-use probes to
+> cur->cooling_list without waiting for Tasks RCU.  On x86 and PowerPC,
+> optimized_callback() is preemptible up through the kprobe_disabled()
+> check (and ARM does not check kprobe_disabled() at all).
 
-media: Move visl traces to v4l2-core
+Good catch, thanks! I forgot to call synchronize_rcu_tasks() in
+disarm_all_kprobes() to synchronize and drain all in-flight callbacks.
 
-This commit moves the stateless codec control tracepoint definitions
-from the visl test driver into include/trace/events/v4l2_controls.h,
-groups them under the v4l2_controls trace system, and exports them from
-drivers/media/v4l2-core/v4l2-trace.c.
+I will add synchronize_rcu_tasks() in disarm_all_kprobes() and send v5.
 
-> Finally, make sure all flags are printed with their full uAPI name.
+Thank you,
 
-[Severity: Low]
-Does this match what V4L2_FLAG() prints?  V4L2_FLAG(type, name) in
-include/trace/events/v4l2_controls.h expands to
-{ V4L2_##type##_FLAG_##name, #name }, stripping the V4L2_<type>_FLAG_
-prefix (including on V4L2_HEVC_SPS_FLAG_PCM_LOOP_FILTER_DISABLED).
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-In addition, v4l2_ctrl_vp8_frame_tmpl still maps V4L2_VP8_LF_ADJ_ENABLE
-to "LF_ADJ_ENABLED" with an extra trailing D, and
-v4l2_ctrl_fwht_params_tmpl and v4l2_h264_dpb_entry_tmpl switch from
-single-line to multi-line output without noting it in the message.
-
-[ ... ]
-
-> diff --git a/drivers/media/v4l2-core/v4l2-trace.c b/drivers/media/v4l2-co=
-re/v4l2-trace.c
-> index 95f3b02e1f849..af9464403f95c 100644
-> --- a/drivers/media/v4l2-core/v4l2-trace.c
-> +++ b/drivers/media/v4l2-core/v4l2-trace.c
-> @@ -5,8 +5,55 @@
-> =20
->  #define CREATE_TRACE_POINTS
->  #include <trace/events/v4l2.h>
-> +#include <trace/events/v4l2_controls.h>
-> =20
->  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_done);
->  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_queue);
->  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_dqbuf);
->  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_qbuf);
-> +
-> +/* Export AV1 controls */
-> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_sequence);
-> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_frame);
-> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_tile_group_entry);
-> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_film_grain);
-
-[Severity: Low]
-Do these 32 control tracepoints still need to be exported at the end of
-the series?  Commit "media: v4l2-ctrls: Trace stateless controls when
-they are set" moves all callers into v4l2-ctrls-core.c, which is linked
-into the same videodev module as v4l2-trace.o, and drops them from visl.
-
-Each EXPORT_TRACEPOINT_SYMBOL_GPL() exports three symbols, so leaving
-them in place adds up to 96 unused exports to videodev.  They can be
-dropped once visl stops calling them, matching internal tracepoints
-like v4l2_qbuf and v4l2_dqbuf.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-v4l2-add-f=
-trace-v6-0-6204ba8e0db8@collabora.com?part=3D1
