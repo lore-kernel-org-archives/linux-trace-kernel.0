@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003379;
-	b=vvr+rF2h2JLv6Vx2mDzQ0Nqa5ggS/PLUu2ZdkRajbvWlaV9AfaGdtU5kUJOlMbP3lr4e
-	 HlCNI+tO4z3rZfZDA1Amp263USUKwLitilyBLOOm/s5jtvvSTNnpOTCMCJyT8OEHVjLEl
-	 V2uILmjobXGdoLbwiTCwDZWlzTsTebJcfhY29cz0C6yFD1SjUAHg+PHzPfuKtrTnzbRVp
-	 hBob18cAEQ99JD5otT37E3mZxsJFtoV2/PFoKkoCLv9oGPB+FKafoKpXZksyVd2WLHXso
-	 JJqKmzF+HLIa8zGQn1l7fW1I80NZL2RmgH1KDA2By2pAzcWZGFclS99j2yQAEVnTtkA==
+	t=1797003987;
+	b=21k/oa0QZQToBtuT7IMIPLHFOVzQ49cLOzQZI/FphP/3MPB+t9XoiD5dqB6UEQh6vBqO
+	 o1putDIv1DOB3bh92r0lzfz31uAh3QHYtb14ASek2pPugy83IGJlWQn+CsuyvrTz81wpX
+	 ZT0xdklcDS2V3m88xQT+7bHy4wxvZZ52hH0KjqHLBbY5RkL9Vbbk+6a8x+dJ5gpc5VLav
+	 CkYJeK2jxp4hVCN0TCxNgOn2x6gF6786FHuDYQh3mYEsMHsS4JDUxatdgN6IUvdku7uAT
+	 Nj60wItMYfbgrMQzIzSvLbMv4Fwcoy6rCvfRR4adZVrQk8Cobda6RhioFSZMfRshFow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003379;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tRygQV+A1NmKNkajExA+YKDz2UrMYpQAYaadizdsoX0=;
-	b=sDWhmYO3g3El3MEIMqGOCZQMo6/c4VWDAKZ0rgsO94zSaCbQ811S89HuLjnrI4ruxkg+
-	 E1avNYi7GDtBctehkyU6IEWJZ3s6Y30iePC9LJWTsMKyb1oy47J7emxz9F5/RrncjMPfv
-	 qALvt8SExuMWzijjWxgJ7gjlJo/vTmtnNYuxMq3nq363HzzHLsKk7wuLBPEslmtVNjeYr
-	 LnktlE90dLy3L6cVANqcB/ct3MYNshFzXvCo5dBGbrktomVAab7svzmPr+t2pCgB0Kf/x
-	 XblwvazI0x8E1XWCSUtAfwEqJ9FEHc2vE+BxcC0okFK8CP0HawAWYda8KCQe1A08rkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003987;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=re2zDmahqskgdfBKIzWfILP8giAupDxNTW1heGGgKDs=;
+	b=hVk5ya2rybeU2TQMQ1zAx6KhwLf8ujqIDYWuqnjRyYcCm22caUYhtiuSK5BdP5mdmTYB
+	 XrMYRXTL/w8BEaoKpF63X1ELoVDuBBkWt5nBB+8u8i0k97xQbLb8pfNMasxxcljWsNT3M
+	 AuDCPsEwIvCNiPu4JHTSwbsSuL+wbZj8v5UEh/UgMBrgb+IaH3vxYpRhJm+BDnRde7plH
+	 cDSthRVpNiupAM9HZqnDdQN9MJ2hD5H41PhdS3JXjlaBFiPJCBK9fFWqlVTjJV6ACfd0W
+	 TeS18hWvdff7UrOCZB7EWyDZYj9QNQFQpjENy1mIHXK8GhltGPDSn7tduNYahN9px3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9QoUjoR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPeR+1E9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7462D606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB630606A6BD;
+	Fri, 11 Dec 2026 15:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9QoUjoR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA3E71F01563;
-	Fri, 11 Dec 2026 15:36:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPeR+1E9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A6F1F01568;
+	Fri, 11 Dec 2026 15:46:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003379;
-	bh=tRygQV+A1NmKNkajExA+YKDz2UrMYpQAYaadizdsoX0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K9QoUjoR28tbKI2OjbJKJPDgqvOZo9XqQmN56aLUnkRpkhWUtr0p94uu/fzBo/RBB
-	 rdHGYeywqfpWynjeqN9oQgL2H/nZpHmxUXdUJiyp5rtsERr8SGcjB+WWFd7/rkF1vB
-	 ScdQLFVTGEwhqLLu3cPpKLtzPMSOtFE08sZBjhBSCu4IxPL+iur1dB3tkOoi+c5FzZ
-	 Rjo8tZGl7oj6jdch+VAOO7hlM43TAn5+RXNIVW9B1hvkphJHD1slO0BBBhXEImREPH
-	 /7iVKOAlvSNZHTWzVavu9iPWaycR0OCUm4hOWxpDFLcOXVX+2CXwDwXldexSCSce5J
-	 H9lhtXAUgJYUA==
-Message-ID: <sashiko-outbox-263838@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 8/8] media: hantro: Add v4l2_hw run/done traces
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Detlev Casanova" <detlev.casanova@collabora.com>
-Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-v4l2-add-ftrace-v6-8-6204ba8e0db8@collabora.com>
-References: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
- <20261211-v4l2-add-ftrace-v6-8-6204ba8e0db8@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797003987;
+	bh=re2zDmahqskgdfBKIzWfILP8giAupDxNTW1heGGgKDs=;
+	h=From:To:Cc:Subject:Date;
+	b=kPeR+1E9huZHFDz1/X+vmvAB1+sGN7XgAZ7/GEmDiXtYQoGGABIc7WQJL50cChkvF
+	 7+YLVSvTHIeOHo5XD9R2GLzTSC+i1AKW9ZnZj32g+meYP7sfMQ03Gydnuz0oF5cl8R
+	 EHIzoxLGMMlxw1PubnmhRrGhedZ/+Hlb5k4yuFLia1Z8o3PrmjrTK2bzvawc23/2XO
+	 89l6a1J7TV+zXr96q2gQ8bqiXrgOPU5GakmyIWj0rfK6VfdOVjE5VbB/+RIq1G/bFE
+	 rC21DKtSHLSARulHqkfBqfickNUR/4k/sWPHrlbEKSEKpno25zSRBlBbx6PbKy0NIv
+	 kQ0t3KVS5gpbA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v5 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Sat, 12 Dec 2026 00:46:24 +0900
+Message-ID: <20261211154039.55657-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,58 +55,58 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:36:18 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] media: hantro: spurious v4l2_hw_run/done traces on prepare-error
-  paths
---
+Hi,
 
-commit 42a370e6d3c9abcfff301ac6f4c784d76c77306a
-Author: Detlev Casanova <detlev.casanova@collabora.com>
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (kernel/kprobes.c), followed by O(1) optprobe queue-state
+tracking and inlining of dummy arch_trampoline_kprobe() definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
 
-media: hantro: Add v4l2_hw run/done traces
+Here is the previous version:
+ https://lore.kernel.org/all/20261210225710.74479-1-mhiramat@kernel.org/
 
-This commit adds v4l2_hw_run and v4l2_hw_done tracepoints to the hantro
-driver, recording cycle counts in the IRQ completion path and zero on
-watchdog timeout or VP9 prepare failure.
+Changes in v5:
+ - Patch 3/5: call synchronize_rcu_tasks() in disarm_all_kprobes() right
+   after flush_unoptimizing_kprobes() while kprobe_mutex is held.
+ - Tighten commit descriptions across all patches.
 
-> diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/me=
-dia/platform/verisilicon/hantro_drv.c
-> index 03b3e41add5d7..392b946d1f74e 100644
-> --- a/drivers/media/platform/verisilicon/hantro_drv.c
-> +++ b/drivers/media/platform/verisilicon/hantro_drv.c
+Patches 1-3 are bugfixes (tagged for stable), and patches 4-5 are
+follow-up cleanups/optimizations.
 
-[ ... ]
+Thank you,
 
-> @@ -178,6 +184,8 @@ void hantro_end_prepare_run(struct hantro_ctx *ctx)
->  	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req,
->  				   &ctx->ctrl_handler);
-> =20
-> +	trace_v4l2_hw_run(ctx->fh.client_id);
-> +
->  	/* Kick the watchdog. */
->  	schedule_delayed_work(&ctx->dev->watchdog_work,
->  			      msecs_to_jiffies(2000));
+Masami Hiramatsu (Google) (5):
+      kprobes: Cool optprobe when dequeuing from optimizing_list
+      kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+      kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+      kprobes: Track optprobe queue state in struct optimized_kprobe
+      kprobes: Inline dummy arch_trampoline_kprobe() implementations
 
-[Severity: Low]
-Should trace_v4l2_hw_run() be placed in hantro_end_prepare_run() when
-prepare-error paths call it without starting the hardware?
 
-On a failure in rockchip_vpu981_av1_dec_prepare_run(), the prepare_error
-path in rockchip_vpu981_av1_dec_run() calls hantro_end_prepare_run() and
-hantro_irq_done() without writing av1_dec_e.  That emits a phantom
-v4l2_hw_run/v4l2_hw_done pair and distorts utilization accounting.
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 287 +++++++++++++++++++++++++++----------
+ 16 files changed, 238 insertions(+), 121 deletions(-)
 
-Similarly, the manual trace_v4l2_hw_done() in hantro_g2_vp9_dec_run()
-papers over calling hantro_end_prepare_run() on prepare failure, which
-also arms watchdog_work without cancelling it.
 
-Separating V4L2 request completion from starting a hardware run would
-avoid both spurious trace events and arming the watchdog on prepare
-errors.
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-v4l2-add-f=
-trace-v6-0-6204ba8e0db8@collabora.com?part=3D8
