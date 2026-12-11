@@ -1,118 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007102;
-	b=aeO5EJpsyDl798Jpy/XrPIUZiJZYihhNOuYLgMcgFWlhNJNPNgfGqQAM5FrxmIK5oPlX
-	 Sa3rwpWpd8vb475HNkCJI7KGMntoCcQWVXM3L7820gjvSjxKFZmkmqfzc4+XqfE5+6SXB
-	 SoDsGYViUGA1HpA3NPvpejlzExK6e6uy2oDnSQE0lreasxFgeRGSNhLQt9Ft5mVTKpPfp
-	 YYhqj6icacO6eP9pdIGnhDybjAMPNMdIPKJsRLgMn0HKXoGG07FXTh1M0Y+y+FgnLLV3B
-	 Gc0vBV6Dc8mENjt/nuI0uZD/BriGX2Ogaz/7FvyERJGYbC8gLomoiCh8+hu19jTSjnw==
+	t=1797007350;
+	b=s7Ic9mzvd5RE+xXtaHioy/HIHCEKMzg+uTp93z6tP5PH3rDZzkq3Sfpplx56h4exci2x
+	 tiBcDmWz+4vbhMrP65FuOlswnLI36UPOTRzRvkYPfeNK4L255GBV/1ml2X+oTjvGGde4l
+	 4bjbhpx9j8F3M0RmlWE8lYPUvVz/gL27pVZVyHrFKqIR0Nj1RPhg7uGz3DaGvl/VoWVe7
+	 heInMx1M1TbfeL7MTE09KkJ3ejaxuwX/nolzZwUe5UdkhXnkF+ejNRfmehPwr5FavD3Ug
+	 lUIXVepSo6oET3r7vwnQmmDmTHE/XxqMtZmC9hxejxmXOlSAwEByw6mF0RiRxlh1Txw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
-	b=Ijh1hdWAwoQxZof9z1xBMyHeGGfP6OVNiL8guP9Q6OBLgVqEYqJQ526PyINCmZyWiDAc
-	 6q5202EaoYIG51ihiRXblUiHTzoWCxP+hUGF+VzyL7cecKw7FXjVz72KOEJdL00CpQNYa
-	 TQuCRFl+TPIibXZBh9ThkYcoqonXSSprsR3GoqNz36sERcgOSmvp3KNjDz6wi+0Bo/5jn
-	 +TH1qyAwE8Il6BgliZerHlq713d8ScUegHxqpl9sqVxlFD9PoVysErzTBsn2cDGZsfMP6
-	 92o52KF9lUjGlgMHDOBDrkv9s6YgbnqSSTsjzHmqq+Cd0beYH67icbWDM0z7lrvKdqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007350;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=K37VHC4FokZzeSIAimsFxq/Uv2g8WS3JUAb0ezQboSE=;
+	b=GCzkALeuJAs5asGAQEhlNw4iOCJhUYnpQ2ttG3gMrVVQ25ibZ+1IwEaWCbr1i3zhVs2k
+	 UIZRCzzwAN7Fg4eWc2O8Q1CSJbRp0ZEKZxVo4JhTR+72OU8RlKkaT+qPqf3fBfucxeywf
+	 4/V+yHCacmNWphucS88g1SB9h2UjdvQAzDugBdfox97MyGdY3Kju0ux3SXcf3KF1Skc8X
+	 TlcxBW8GP2EQAWp6QNv+ws+oosX0jAGw5vR86yMQjnkFZgpka51TYjts9aTuSgOkMa73D
+	 2aUuFDd9MmsZI/QAhQF3Fnnbi8k3anzILW2V+S7Rtc0M0LDxcnWTCCQtvdfKeiJ+Qog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD86HquE;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiyQSsJ0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100B3606A33C
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 100B3606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09298606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD86HquE
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso11936705e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:38:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797007100; x=1797611900; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
-        b=oD86HquEdjsyvWfR/ZhqfV8Xwv3D/vuZHuLD4aOVkyrvAwI6rU4KQ1hxTGdVNSsbGU
-         pV0QToe6KD2spgNxRvdxwjsvQjS8OciOus2VB9m/wShTTnazhXXyDPvM3Rfi5HGfF56s
-         0ybROR84jZM7F1w+xKf/WTcjWZ9TYll5Nj7Nb52xfPR6H/DY3FcHcequzD7KjFIQFJWm
-         EWXlmUJ/c7kPFCWsbMc13Lj5snrTbuo0eeUD6fg7dXMVHJfDXH3Rz0kd/pH5yI6B7dj3
-         m80RoJugnk9luYhqLDbEx5gOraoAwGBL/qET5q/YPx0udIAADq+9LBINsjEndYG/x8jZ
-         EWfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007100; x=1797611900;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
-        b=hp4AC4zisHJn/414k2Xkr6G9H61q8YUoPZRCVfBUHyKoK+p8R+noxhkuccXuCKtU7p
-         4EOp5ixMcNT0KVhGlOjV2KyTBdwqDtakG8qNaALiYvJiBiHMDNKc+Jw4g4bbS9OkMQwB
-         Fmsp1pyIZeuqgFmaKdBDIgLjuKva1qpRFQBvz1Pc9TrBwqNKHpc9wPZlVeGOHoDsOktv
-         XBtcqEqQ+aAMkBAlfQIpxhm2LrJ4SEwR4j3IaHnWkVOxsN8iELeagXDIYDZhf5vsJwXI
-         pDltoS4RZJfwh32MkcplabZBncQB+OKUblcevxboNRAWLZ0Xf34l8y/AaWSGqpgfOFS+
-         WPdA==
-X-Forwarded-Encrypted: i=1; AL+hErF+dbkLsMgrCfK7Mbh/ZETBKlcu31e/QeIdarzC/EAb1xculYCpyaQ8Cj8dwM1DtoNnoOoPsegtV9aMNWoneX+hPPA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83X4bASOLOs3B2ksIzi3vhkPHH0mPj5chTXM8/VLTnYjZfnUW3
-	bUe9pLAKcYsmcACiI0DWhjZfOth1qFtiiI2pjFftabTgL8GA1nCeaG9T
-X-Gm-Gg: AZFdTZcU81SeW+QN20wmxrxJ55FFVt8mMunycf4VCJAoNORphSVAPri6bFt0U/WS8RM
-	yt8dkcuOTCdksofifRZ6LAYQG9tX++u8LpWJ3PQyUoN/uSOCHcBYFZQujZVm74zH9HCV8Tb6D5W
-	BSVhMOa4R8MuYtfQXZV4515ng6hwj2XjhYOtE9KP6a7xtJWCiTM7xiKgy8dufVOszVDKii6gOXr
-	A/2vS+gFJKI9hcNlUfnBeb4iAUtP2Nba3nmo1ZOXKpmZTdtQ+Pvob5IUWb2i3bJVNNDVDkIc5Lq
-	/9SELF97WvqDYy4XU0zQluSd8Hb1LepdOPlHbGknoSL+IoUX1iC9JbOyza0jbOSk4G5Go8dfu+T
-	cqruGAxeee+p+Ofv0blf9Ekh83RUoz9UX7lxbsMGedNCRqj3npstsqA4m/PazYH6i63F0rvF/Lw
-	0LMg0f0zu7iUwi1kP+aypEXegF711JH6aty8sD0e7dDbuwFMJW9gc7Cj8GmfQuCH/I3ptIHSQDA
-	rZWpe5D1Jv8hNourv6Rw5xe/XZukkiblIFTWVTMk5vjFu63v40/tdDmQoyfy5bTI+1fZ3as/D8w
-	3Z+cs7FRUEDtObR18SokF6qNZrobW6I4YNCpgbopiafVZDwTxk0dlEku8JJch4iVCw==
-X-Received: by 2002:a05:600c:3f18:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bc279a1a21mr56619805e9.1.1797007100279;
-        Fri, 11 Dec 2026 08:38:20 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm49102275e9.11.2026.12.11.08.38.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:38:19 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:38:18 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: James Houghton <jthoughton@google.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Andrew Morton
- <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, Christophe
- Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)"
- <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
- <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
- <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
- <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung
- Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Masami
- Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
- current->mm is NULL
-Message-ID: <20261211163818.108a6263@pumpkin>
-In-Reply-To: <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
-	<20261209163830.476066-8-jthoughton@google.com>
-	<20261210100636.08ecfdc4@pumpkin>
-	<CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
-	<a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
-	<CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiyQSsJ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FB1C1F01562;
+	Fri, 11 Dec 2026 16:42:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797007349;
+	bh=K37VHC4FokZzeSIAimsFxq/Uv2g8WS3JUAb0ezQboSE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=iiyQSsJ0Ds/fFfoYI0xYaCccE2eNpv8dpxQIxixMpx+UN4aq33yBFWkJu9+q1yG3U
+	 m+8XJKv3joj3k2FoxKFQPaHKFbGdeosV6etXEShzWEzWRTA/m+bsVy3rJ0FcYs6XmE
+	 UNCMcK7JPnwAaL7CDbIZk9Yo8366KWNtKzT9o8h7uD6iCXf4Nzaj0EcaysKQQ0XACK
+	 kVmj5AOTdpQ8ArgwGuboiDh4l53mDV8RU8KMAkAEkNryD41etCTEpcLsbs6AGg0XWm
+	 ELIcZV8fD1MUvKpVTmuhh6uN4W1Qx2LVuxSwwyZ1kYuu5QTXRHfLX+BR+FoyTbeeL9
+	 AFeJjjB8TYYUw==
+Message-ID: <sashiko-outbox-263995@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 3/5] kprobes: Clear KPROBE_FLAG_DISABLED in
+ enable_kprobe() when disarmed
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261211154039.55657-4-mhiramat@kernel.org>
+References: <20261211154039.55657-1-mhiramat@kernel.org>
+ <20261211154039.55657-4-mhiramat@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -122,79 +60,62 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 16:42:29 +0000
 
-On Fri, 11 Dec 2026 10:32:26 -0500
-James Houghton <jthoughton@google.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kprobes: disarm_all_kprobes() holds kprobe_mutex across Tasks
+  RCU wait
+--
 
-> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wro=
-te:
-> >
-> > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote: =20
-> > >
-> > > If we could make "runnable without an mm" compile-time enforceable,
-> > > then I could get behind the static analysis argument. might_sleep() is
-> > > a useful preexisting analogue. If might_sleep() could be made
-> > > compile-time-enforceable, then we could make the current->mm check
-> > > compile-time-enforceable too. =20
-> >
-> > I think I'd also prefer a compile time option here, but perhaps
-> > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
-> > turned off in distros and mostly used for debugging, while
-> > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
-> > and by kernel/configs/hardening.config, though the default is off.
-> >
-> > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
-> > itself, as both the current->mm check and the object size check
-> > deal with runtime detection of usercopy bugs that can lead
-> > to data corruption. =20
->=20
-> Putting the new check behind a Kconfig (that generally =3Dy) makes sense.
->=20
-> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
-> on failure (and its checks are more expensive). I think many
-> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
-> want the new check.
->=20
-> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
-> EXPERT, default y, in security/Kconfig.hardening) is probably best.
+commit b952b77a308db32f25c102a36cd00de94cf85749
+Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Hiding it behind EXPERT doesn't seem right.
-Isn't that usually used for options that are likely to break things.
-Can't you just make options like HARDENED_USERCOPY enable it.
+kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
 
-David
+This commit clears KPROBE_FLAG_DISABLED in enable_kprobe() even when
+kprobes_all_disarmed is set, gating only arm_kprobe().  To keep callbacks
+from firing after the flag is cleared, disarm_all_kprobes() synchronously
+flushes unoptimizing_list and calls synchronize_rcu_tasks() before
+releasing kprobe_mutex.
 
->=20
-> (To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
-> which adds the current->mm check to the nofault helpers. The nofault
-> helpers are meant to be callable in any context, including without an
-> mm. So the check must be there.)
->=20
-> > =20
-> > > +static __always_inline bool uaccess_should_fail(void)
-> > > +{
-> > > +     return uaccess_without_mm() || should_fail_usercopy();
-> > > +} =20
-> >
-> > I'm not a huge fan of mixing these two concepts here and think
-> > keeping that in the caller is more readable:
-> >
-> > @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from,=
- unsigned long n)
-> >
-> >         might_fault();
-> >         instrument_copy_from_user_before(to, from, n);
-> > -       if (should_fail_usercopy())
-> > +       if (uaccess_without_mm() || should_fail_usercopy())
-> >                 return n;
-> >         check_object_size(to, n, false);
-> >         res =3D raw_copy_from_user(to, from, n); =20
->=20
-> I agree. I'll fix this.
->=20
-> Thanks, Arnd!
->=20
-> James
+> diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+> index 6a413a8a322c2..ec975cdfc2f49 100644
+> --- a/kernel/kprobes.c
+> +++ b/kernel/kprobes.c
 
+[ ... ]
+
+> @@ -3405,6 +3430,18 @@ static int disarm_all_kprobes(void)
+>  		}
+>  	}
+> =20
+> +	/*
+> +	 * Synchronously unoptimize and disarm any disabled or unused probes
+> +	 * still queued on unoptimizing_list, then wait for a Tasks RCU grace
+> +	 * period before releasing kprobe_mutex in
+> +	 * wait_for_kprobe_optimizer_locked(). This drains all in-flight
+> +	 * handlers and tasks preempted inside optprobe detour buffers or
+> +	 * optimized_callback() before concurrent enable_kprobe() or
+> +	 * register_kprobe() can clear KPROBE_FLAG_DISABLED.
+> +	 */
+> +	flush_unoptimizing_kprobes();
+> +	synchronize_rcu_tasks();
+
+[Severity: Medium]
+Can holding kprobe_mutex across synchronize_rcu_tasks() stall module
+management and trigger hung-task warnings?
+
+Under PREEMPT_LAZY or with long-running CPU-bound kernel tasks,
+synchronize_rcu_tasks() can block for seconds to minutes, which is why
+06e0d3b89da1 ("kprobes: Make optprobe optimizer multi-generational and
+asynchronous") avoided synchronous Tasks RCU waits under locks.
+
+While kprobe_mutex is held here, kprobes_module_callback() blocks in
+TASK_UNINTERRUPTIBLE on every module load or unload, and kprobe_optimizer()
+(woken by kick_kprobe_optimizer() in flush_unoptimizing_kprobes()) also
+blocks on kprobe_mutex after OPTIMIZE_DELAY, risking hung-task timeouts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211154039.5565=
+7-1-mhiramat@kernel.org?part=3D3
