@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007556;
-	b=JuH+LtZhhHtxUm8gLjG75vqak3efcM6XRDOr9uXEKaX6p8OKL6InCQBoUGjwyPEKgOb3
-	 6eF/Q8q8tEhk6YTa6plXhAcvtDCWipLV3IDPw6/W6BdqOAx2YKq0eplcebWd5+xJZrMmQ
-	 VeNOLUyjFICrP+KloEYOx3q8OUvBxXuYUV6rlKsUqx30oJUOds2TB9CSRfEuOii53LCBk
-	 stesLaloeND6SLAKujATCVg/ItwHrVPNJb2leCnWFuU9spPKWhjsSKeVsYbnOlikKHcJX
-	 AN+GXT/3mhY50Yy5hGuv7+GPAinNJ1Xh4yMBz7Oouw9zMAjDrCGgvVA3200n0hrv32w==
+	t=1797007590;
+	b=LD6qi6o4L9eJ3jr2WOfW+JlBehxFUxASoevzV8wrwRQ7s6w7/zre5eoj7Hel4Z7bcJ3/
+	 NXVEutQwWhve8E3HQyJpNxYSCwkmOyEiLOh4ho3gUn6N991IT0quOcti5G+e+ORdplvVH
+	 0fTHhy7m0103QIwlSHRX0eCrgLKp+BDubk19jI7tNdw+BaprMb3L09ViOqOKaU32w72av
+	 1tcQS2Areh//qKeB8i4GWaxFdQA23m6kEu6A7EiQH7PjdmG0BxL+g1q2YbBUplab7c2eZ
+	 /6Ta6ix3FUXAm+wmt8idCTtJn+fPLg7ohlIbzec99QPVSN+pbaw+bpxhl+jij+Dx7Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007556;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Ih/989HXs6y/Q1GU+T4MGfuutmaQRxU2sFFOE4fX8VY=;
-	b=zS4VPaDeSa4rNIijw4s78rJqmbY69yoCJQVhMAXiZF3eREkpU7C92O+gxXlhpyK5/cVP
-	 Mo7SaYRaaiYIxil0E4XQW+Rwk7Zxwxtl6T2yMuZeDxLkXnOymHTc54mO7lwsYJML5a2tK
-	 psddu+qgGvWxoNKrom0FilIQceF2KEOitmMP1LWy81EY9TbdCs6X8EWhf03rdXXdLLmzU
-	 U7J3XUPkVxB3wU0K2s7QN5lx3gWYn581ncR1gHev9Nn6EFTSk0nOz9iUIOhX2B4kMTmXt
-	 1Lpc25K8qREvV+wsK6onYZXn4rI/YSuKHSL4KE0rZlZoH0cS8KMIUy4BLsHXeYz8P7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007590;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kAkI229TGqflW+qD6J9S4oECAQWoLk4V1Mlx+IDk3CU=;
+	b=nMfjfrCEEIwcY6icddeGL1k8fZjy/Pn4lyYByd511HYASSzKRUXg2W2Vf9gmK+UfWqoj
+	 XQ3gyJIyZziwmk6rT/HGjCHeolYMNqLTkw9mHs/xNErHhYuw6CgZcuecMZE5zHjYPSHPF
+	 B/srSLNH8ibYo+a5ZwKZ/+qzoP4RsITgrMj6p9ZHEZrlS2kHtpbNN0nEfRddINMBgfcMu
+	 8YZKcZGYNKUTfF2jnzl9OHt/q0CvOBiSUyE8MB8KgvtrcSisGoNisbhaXzyS3szIGuvT9
+	 LF5vnIl3sM828jYl8vd7Rp68ZwEiuKeY+bAST6PRUO4F1tn7odccspn0KSv0y723tGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="61vs/D+k";
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BV5CrhWr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06280606A330;
-	Fri, 11 Dec 2026 16:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06280606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA22606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=61vs/D+k
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0164EA8892;
-	Fri, 11 Dec 2026 16:45:46 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id CABFE8000F;
-	Fri, 11 Dec 2026 16:45:26 +0000 (UTC)
-Date: Fri, 11 Dec 2026 11:45:24 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett"
- <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand
- <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
- <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
- <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
- Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
- <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
- <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
- <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
- <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
- <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
- Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
- <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211114524.5ce24fe2@gandalf.local.home>
-In-Reply-To: <axq_lF4hftlq50IK@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
-	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-	<20261209203133.6942f991@robin>
-	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
-	<20261210092313.78d1a4a0@gandalf.local.home>
-	<axq_lF4hftlq50IK@gremlin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BV5CrhWr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3831B1F01562;
+	Fri, 11 Dec 2026 16:46:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797007590;
+	bh=kAkI229TGqflW+qD6J9S4oECAQWoLk4V1Mlx+IDk3CU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=BV5CrhWrwjbsEO11lgKolv6sgaUl23+haxMIxeEDm5u8JqJr87fwQU8nqNLvdVQOw
+	 m/xHkmLgXW9XgjyUaZhRsTjWhweeF82cxvW/8TtxpyF2fL9MI42zF37bm+BXqlWMaU
+	 m8493bVDoCnjpX4GBHXdVFAf4lkd9WGGbXO/Kn/aRhUuitJT6q5tNL+EsIBrpTbgrr
+	 NG/si8TyW6+a+VPO2tBCK3Rpt8D//N66WB1oHkk1bbqxCnN0+rvf9iVVEcXTFGpNiT
+	 G6vgK7l6axCQffwahRmjpfxD+wNWce5tUMX2jeZfk8QxXllF+d9yzL2H3/N6S3B24C
+	 N+zTI8OQQ+BmA==
+Message-ID: <sashiko-outbox-264002@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] rv: Adapt handle racing preemptions in nrp
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gabriele Monaco" <gmonaco@redhat.com>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261211162941.288415-3-gmonaco@redhat.com>
+References: <20261211162941.288415-1-gmonaco@redhat.com>
+ <20261211162941.288415-3-gmonaco@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -94,246 +59,148 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: CABFE8000F
-X-Stat-Signature: sn7idtxhcrhqexoi8gfha3ram6ewhp1d
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18BG5ZyKF2EbnCfwtbglRs068RRTx3q1Oo=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Ih/989HXs6y/Q1GU+T4MGfuutmaQRxU2sFFOE4fX8VY=; b=61vs/D+kb3TPJCaHKMGygMWGwPqgo4tMfiIXUtSXJ9oWckkBDbcBgJZWdNlnNeemabWZ4NetII//xV/wpkZc9ci6oViZXgF6f5MwA78+Hknspr3z3gxjV8H34C8Ujtq5h0JIhnDnNI/3dv8lu2ue7zg9ps0i9eGTYKI3X+Gbhyw=
-X-HE-Tag: 1797007526-374734
-X-HE-Meta: U2FsdGVkX1966hcgjh7hudlIhxoXk+Nkn4s+pXn/QbIoqSxFcTG0ZBCGddR8vedyeQyGaV3TjMZdQfwwlNAH8JngLaO19wU1jyI4RjxkjI/a2krPfl4l+jKzZA0wGThssvl4B2ApsUh6tXn1jrF/kssoIaYLzKGYE26tE6Ro2WDoYvh5Dfl2OR+4AuTNjPd5Y29bHD3HhnEfqsqdxPs0B8uKh3ewLKt32u5qLoUmfzOoitnZ3lF8GggabmtEOLEWJ/PbKRSDFN++T8+A1ym+CdeRtb5KMBfCRTvgwSkoZc+YcnhjCZO1rPgvJm3lXAgXsqSCCjq7l0aLAfGob15UdADq/Q5Vd4r3
+Date: Fri, 11 Dec 2026 16:46:29 +0000
 
-On Thu, 10 Dec 2026 15:30:00 +0000
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] rv: stale nested_preempt self-loop for irq_entry_preempt in
+  nrp.h
+- [Medium] rv: false-positive need_resched guard failure on nested IRQ
+  race in nrp
+--
 
-> TL;DR - (IMO...) Boris is right. Steven is confused.
+commit d605c2005d6a1ae78f635156fdf2bd53e6f83c5d
+Author: Gabriele Monaco <gmonaco@redhat.com>
 
-Funny, because I thought Boris and I are in agreement ;-)
+rv: Adapt handle racing preemptions in nrp
 
-> 
-> On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> > On Wed, 9 Dec 2026 17:59:21 -0800
-> > Borislav Petkov <bp@alien8.de> wrote:
-> >  
-> > > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-> > > yeah, it does find a lot of sh*t but sometimes it is just way off.  
-> >
-> > Yep. But it does help in the review workload for me. When I see sashiko
-> > responses to new patches, I'll read them before reading the patch to make
-> > sure that sashiko's reviews are not bogus, and let the author know if they
-> > are. But if sashiko's reviews are fine, I just wait for another version
-> > before even looking at the patches. I'll read the change log to see if the
-> > work is useful or not, so the author doesn't do too much work fixing
-> > sashiko issues when I'll nak it anyway ;-)  
-> 
-> Since we're chatting on a series I'm maintainer for, let me be clear - no
-> to this concept :)
-> 
-> Based on my experience (and I'm getting exasperated trying to talk on AI threads
-> based on actual experience to what feels like a brick wall) this isn't the case.
+This commit converts the nrp RV monitor into a hybrid automaton that allows
+schedule_entry_preempt before sched_need_resched when TIF_NEED_RESCHED is
+set, switches interrupt tracking to irq_entry_preempt, and enables the
+monitor by default on arm64.
 
-I'm sure you and I probably have different experiences here. The above is
-*my* workflow. I wasn't telling others what to do.
+[ ... ]
 
-> 
-> People send total crap we don't want. They get a sashiko report. They respin
-> it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
-> gets stuff right, they respin it using a crap solution.
-> 
-> And that can go on FOREVER by the way. And don't get me started on the 'not this
-> patch but' stuff.
-> 
-> Now you have 10x the amount of mail to get through/mark read/figure out,
-> the code has expanded significantly and the whole thing is total nonsense
-> anyway.
-> 
-> Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
+> diff --git a/kernel/trace/rv/monitors/nrp/nrp.c b/kernel/trace/rv/monitor=
+s/nrp/nrp.c
+> index 4b5646a700946..3f2fbd481d39c 100644
+> --- a/kernel/trace/rv/monitors/nrp/nrp.c
+> +++ b/kernel/trace/rv/monitors/nrp/nrp.c
+> @@ -16,14 +16,45 @@
+> =20
+>  #define RV_MON_TYPE RV_MON_PER_TASK
+>  #include "nrp.h"
+> -#include <rv/da_monitor.h>
+> +#include <rv/ha_monitor.h>
+> +
+> +static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_nrp env, u64 =
+time_ns)
+> +{
+> +	if (env =3D=3D need_resched_nrp)
+> +		return test_tsk_need_resched(ha_get_target(ha_mon));
+> +	return ENV_INVALID_VALUE;
+> +}
+> +
+> +static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
+> +				    enum states curr_state, enum events event,
+> +				    enum states next_state, u64 time_ns)
+> +{
+> +	bool res =3D true;
+> +
+> +	if (curr_state =3D=3D any_thread_running_nrp && event =3D=3D schedule_e=
+ntry_preempt_nrp)
+> +		res =3D ha_get_env(ha_mon, need_resched_nrp, time_ns) =3D=3D 1ull;
+> +	else if (curr_state =3D=3D rescheduling_nrp && event =3D=3D schedule_en=
+try_preempt_nrp)
+> +		res =3D ha_get_env(ha_mon, need_resched_nrp, time_ns) =3D=3D 1ull;
+> +	return res;
+> +}
 
-Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-been a very good reviewer on those. Because what happens is that the bug
-fix being sent to me can cause another bug, and Sashiko usually catches
-that.
+[Severity: Medium]
+Can the need_resched =3D=3D 1 guard on rescheduling_nrp -> any_thread_runni=
+ng_nrp
+trigger a false-positive error_env_nrp violation on a valid nested
+preemption?
 
-I haven't received many (any?) patches for new features. Where I can see
-this being a completely different story. If you are receiving AI patches
-for new features, I'm sure you are getting crap you don't want. It's likely
-a "this feature handles my specific situation" where a real change would be
-something that should be much more broad. But people using AI likely don't
-know to do that.
+If a task is in preempt_schedule_common() before preempt_disable_notrace()
+after an earlier IRQ preemption left it in nested_preempt_nrp with
+TIF_NEED_RESCHED cleared, a second interrupt racing with __resched_curr() on
+another CPU can leave the monitor in rescheduling_nrp with TIF_NEED_RESCHED
+cleared:
 
-Thus, for the onslaught of AI patches I'm getting, I like the full AI
-review as I've had many more real bugs reported than "no that's not really
-a bug".
+CPU0                                  CPU1
+preempt_schedule_common()
+  /* nested_preempt, TIF =3D=3D 0 */
+  <hardirq>
+    handle_irq_entry()
+      /* TIF =3D=3D 0: no event */
+                                      __resched_curr()
+                                        set_nr_and_not_polling() /* TIF=3D1=
+ */
+    irqentry_exit_cond_resched()
+      preempt_schedule_irq()
+        __schedule(SM_PREEMPT)
+          trace_sched_entry_tp(true)
+            /* -> any_thread_running */
+          rq_lock() /* blocks */
+                                        trace_sched_set_need_resched_tp()
+                                          /* -> rescheduling */
+                                        rq_unlock()
+          clear_tsk_need_resched()
+            /* TIF =3D 0 */
+          sched_switch / sched_exit
+            /* stays rescheduling */
+  </hardirq>
+  preempt_disable_notrace()
+  __schedule(SM_PREEMPT)
+    trace_sched_entry_tp(true)        <-- error_env_nrp (TIF =3D=3D 0)
 
-> 
-> >  
-> > >
-> > > No matter what, the only thing that holds true is that a human needs to look
-> > > over. So yeah, it sure does help with review but at the end, one needs to
-> > > review the review. I am sorry but this is the experience I'm making in recent
-> > > months.  
-> >
-> > Agreed, but I've been of the mind set that the human looks at the code
-> > *after* AI has finished the review. A human should look at the AI comments
-> > to make sure they are not bogus, but when the AI has comments, that patch
-> > falls to the bottom of my priority list until those comments are addressed.  
-> 
-> I mean I'm glad that works for you, as above absolutely the complete opposite in
-> my experience.
-> 
-> You end up with MORE to review, MORE volume, and I find the people are more
-> difficult to deal with because they just respan 7 times (or more likely
-> their LLM did) for sashiko.
+Because handle_irq_entry() only emits irq_entry_preempt_nrp when
+TIF_NEED_RESCHED is set at IRQ entry, the second interrupt is not tracked.
+When the outer preempt_schedule_common() resumes and enters
+__schedule(SM_PREEMPT), ha_verify_guards() fails the guard and invokes
+ha_react(), resetting the monitor or panicking if the panic reactor is
+configured.  This is a regression from the previous model, where
+rescheduling -> any_thread_running had no need_resched =3D=3D 1 guard.
 
-I also use patchwork, and only look at patches that are in patchwork. I
-ignore most the stuff in my INBOX. This makes it really nice for those that
-send you 10 different versions in one day, because patchwork only shows you
-the last version. All the other ones are marked "Superseded". You can look
-at them if you want, but by default, they are hidden.
+[ ... ]
 
-> 
-> My inbox is already a disaster and I dropped all my reviewerships over this
-> AI flood (I simply don't have the bandwidth or sanity for that), and yet
-> there is more and more.
+> diff --git a/kernel/trace/rv/monitors/nrp/nrp.h b/kernel/trace/rv/monitor=
+s/nrp/nrp.h
+> index 3270d4c0139fd..f24a54a80af40 100644
+> --- a/kernel/trace/rv/monitors/nrp/nrp.h
+> +++ b/kernel/trace/rv/monitors/nrp/nrp.h
 
-Hence why I use patchwork. I tell people, if they don't Cc'
-linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
-go there, I still have my internal patchwork that reads my INBOX and it too
-only shows me the last version.
+[ ... ]
 
-> 
-> >  
-> > >
-> > > Because even if it says "all good", it still doesn't have the creative
-> > > thinking to actually even question a patch and say: why are you even doing
-> > > this?!? This is a totally stupid thing to do, you should do it this way
-> > > instead, or, no, don't bother doing this at all, this is not going to happen.  
-> >
-> > Agreed. But I have stopped having to tell people to fix the stupid things,
-> > which AI has been good at telling them about. But at the end, it is a human
-> > that makes the final decision.  
-> 
-> Honestly, your recent posts sound like you just woke up yesterday and
-> noticed the AI slop problem.
+> @@ -38,40 +51,71 @@ static const struct automaton_nrp automaton_nrp =3D {
 
-No, I've been talking about this all year too. I'm the one that first
-brought up that we need a tag to notify maintainers that a submission was
-created by AI. My recent post was about me for the first time using AI for
-a patch and realizing that it really did all the work. It had nothing about
-being on the receiving end but everything to do with being on the sending
-end.
+[ ... ]
 
-> 
-> I would suggest listening to those of us who've been dealing with this for
-> months and months and are somewhat at the end of our tether with it.
-> 
-> And again, I'm glad that somehow works for you, but all my experience of
-> this is the complete, diametric opposite.
+>  		{
+>  			nested_preempt_nrp,
+>  			preempt_irq_nrp,
+> +			nested_preempt_nrp,
+> +			any_thread_running_nrp,
+> +			any_thread_running_nrp,
+> +			nested_preempt_nrp,
+> +		},
 
-Perhaps its the tooling you are using. I've given up using my INBOX as a
-patch receiver long ago. I'll still go through it and reply, but I skip a
-lot unless I know the person sending the email. Which is why it hasn't
-bothered me. Yeah, it's annoying going away from your desk and coming back
-with over a 100 email patches. But I use claws-mail which has a quick
-keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
-has similar features.
+[Severity: Medium]
+Should the first entry in the nested_preempt_nrp row (for
+irq_entry_preempt_nrp) be preempt_irq_nrp rather than nested_preempt_nrp?
 
-Masami used AI to create his own custom email client that does all sorts of
-shortcuts. I need to get that from him.
+Both tools/verification/models/sched/nrp.dot and
+Documentation/trace/rv/monitor_sched.rst specify nested_preempt x
+irq_entry_preempt -> preempt_irq, so this table appears stale.  With the
+self-loop in place, an interrupt arriving in nested_preempt_nrp while
+TIF_NEED_RESCHED is set lets the inner preempt_schedule_irq() transition the
+monitor to any_thread_running_nrp (or rescheduling_nrp) and clear
+TIF_NEED_RESCHED, causing the resumed outer preempt_schedule_common() to hit
+a false-positive error_env_nrp violation in ha_verify_guards().  Regenerati=
+ng
+nrp.h from nrp.dot fixes this mismatch.
 
-
-> 
-> Sashiko is good at finding the bugs people don't notice. It serves a
-> purpose. But that comes AFTER we decide whether or not we want the thing.
-> 
-> We explicitly have an embargo in mm because of this.
-
-Probably because mm gets many more patches that add enhancements than just
-bug fixes. The tracing subsystem gets mostly bug fixes. I probably can
-thank eBPF  for that, as when people want custom tracing, they most likely
-just create a eBPF program to do it for them and they don't need to modify
-the tracing subsystem.
-
-> 
-> >  
-> > >
-> > > Unless we decide to relinquish control and we all can go shopping and let AI
-> > > do everything. I pity the humans who would do that...  
-> >
-> > One thing I've started noticing is the AI code tends to be harder to
-> > maintain. One specific thing it loves to do is to duplicate code all over
-> > the place. I guess it could be taught not to do that, but for AI, duplicate
-> > code is not an issue. But for us humans, if we make a change, we need to
-> > know where those duplicates are. Having helper functions is much better.  
-> 
-> It's so much more than it is duplicative, in general it _can't write kernel
-> code to save its life_.
-> 
-> Not unless it's _entirely_ mechanical.
-> 
-> BTW I don't know why you write this in a tone like you're trying to save
-> the LLM's feelings though? 'But for us humans'? What?
-
-Heh, interesting take on my "tone". I have no care for an LLM's "feelings".
-The point of the above is that AI can likely handle crappy design better
-than humans can. But that's not an excuse to allow there to be crappy
-design.
-
-> 
-> Either kernel code is upstreamable or it's not, end of discussion.
-
-My comment above did not in any way, shape, or form, disagree with the above
-statement. So there's no discussion to be had. :-/
-
-My discussion was pointing out what AI can handle and what humans can. It
-was not saying that the Linux kernel should allow this shit because AI can
-handle it. Because what's in the kernel should most definitely be something
-a human can read.
-
-> 
-> >
-> > That is just one example. I'm sure there's more where AI's code generation
-> > is great for the current environment, but it may not be best for adapting
-> > for later changes (unless a human tells it to).  
-> 
-> Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-> it's an algorithm??
-
-It's absolutely ludicrous that you think I'm talking about feelings! The
-above is stating that AI can only learn when a *human* teaches it. I'm
-using "human" to point out where humans are needed. It has nothing to do
-with being *nice* to a bot. :-p
-
-> 
-> 'It may not be best for adapting for later changes' IT ISN'T
-> UPSTREAMABLE. It's crap.
-
-Boy, you really are misreading what I'm talking about.
-
-> 
-> The human pass is critical, a human brain is critical.
-> 
-> 	AI + SKEPTICAL expert = force multiplier.
-> 	AI + anything else = complete f-ing disaster.
-> 
-> I deal day-to-day with this crap, banging my head against the wall
-> wondering why I'm having to put up with it.
-
-Unfortunately because it's here to stay. We need to come up with ways to
-handle it. Banning it will only postpone the inevitable.
-
-> 
-> Then I try to give input to AI threads where I have to SHOUT to even be
-> heard while people pontificate about AI this and AI that.
-> 
-> And then I come to a thread on something I maintain here
-> and... yeah. Really looking forward to some time off quite honestly.
-
-Please take some time off and relax. You deserve it. It really sounds like
-this is taking a toll on you and I do care about how *you* feel.
-
-Cheers!
-
--- Steve
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211162941.2884=
+15-1-gmonaco@redhat.com?part=3D2
