@@ -1,111 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986826;
-	b=gwB7jGevfO7eeCJ1ZgGw0gIsWVqGI2EfkeT246vFP4+3QHbKEM8obnBzf2KBfH8ck7At
-	 eCqQgPO5k0BxmBlN/5ig8gJ3kkms7Kp04oyyMsMFqCYpATVCRipi/1YlbM6knc1Vk2gBU
-	 0/S79OwnhIkFs8jWHI6ZFvKEz0z1gAZN8Tomh4JO73wlmClnpIQiTAdEFUrUVcwRTaNQl
-	 uwmvdAEb5VOsqMDEjZZWY/CRwK53jGIT+ai7dqQ3PqBrsqeYMtgbTCWk0EOm/GykZ/7TN
-	 CaSzRM7VGdRK1qdUKFJkqyrczh4ALDn4YhRfdd/N6HNMuMkrmdQkS9W2bGj5FYw3A5Q==
+	t=1796989904;
+	b=eXhGf2HlxqT14+srK0ebIiauqtFXUBOHzIQw2qtdum/QzmU+IqgI518kIb6F1vL7Z1jG
+	 ZRdDfpDeEgkof0+AxTRpHkhWrVDyIOb/IB3q1c6dDxgyPpsT4L+w1dwrAzVDn5PLTNVXr
+	 wuP2rDPmUvMTm3hqhZqbHFLYJ1O/s/6qu4TsDjO2sM078egS1WG7KDqtunILvn6tSvldK
+	 dNWWpd4tMHq0/7vri4GiML7RqebrtHa5SIbOTEfift9YCS2ht9RtBdEtfEs9k22oVxNLu
+	 L9Z4Nr8X2c63Cl22Yj0lWROfq5qe+D/GI32aFOfUCcD4UMhpZrSEniFote76EJKudGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986826;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=x7kn2VyK6YSJ+BwM4GHFuQKD3iur3TQmnT3wXmXwbKg=;
-	b=ECeBiUSfPxq9EfjEyyTH8IJMH1PDun3BgUJmxh948WE5IvXsSk8Bv640n6pcfCAW+I+v
-	 sS6v3wSK7wNniE67jH/Zw7FEZHGXFAjkT5AnIkR5UlRj78B3opaRrwhVWXIGl6siIzjtd
-	 6DBz/CTSUqWdHWXOyFlb0blgjzUbbfX3bAhP039w7upxZxAWeCCOYkKN8K5kQqnjyyUjX
-	 keOGSjeYChNlYElSgFh6eMsrhdy59xOoAF1YbaIeIZO1IC8QD4RV4WzDoPUJVX4Qb38+f
-	 dNQnYId2JqXVcMqg8o6XPEWRnb4SyiQYZ8xwN9ZALahlL3CAgz/64glIaGJK5chQqDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989904;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=DzljQoM0b5QLt5m4q6Dm1f3YXAZfYACgI2U5dlIF1Yw=;
+	b=T5RHnL+/ToGCOOXOYvmN8eZ7Mvp9nl0x8fVIuryHx+exn9AQhkAnwiLW9Mwl4/ExNLWE
+	 ZGQsWmb2d2Gdr+aptEoRgOt1MH7wxyOu51LYEpCXuWWe9Py9e+LD0GVAKDVdkG8pmgxfu
+	 oCLIb0otQVndJaoWQ9IzjWe/koWjtIu0hIwm3f9dV2qeJFglq9J0J8ye3Hv4IDfCaKTH3
+	 1VZlr5ltwjLLFIj1KiurDYQajnkGNrRkLaLFKqjSoKQufaYpeR+vbA4oKpMmN7CUBlOag
+	 vzV8CUARcz5DujhWD7VzRr8ZTu0jhrqP2/ZGRq/ubMd59BF3g7E3XfbipS8C9tDBTuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q479Wgzw;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nxMUbCGb;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNw8wAlr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C81F606A325
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C81F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3007606A31A;
+	Fri, 11 Dec 2026 11:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q479Wgzw;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nxMUbCGb
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 9F2511400283
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:00:25 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 06:00:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796986806;
-	 x=1797073206; bh=x7kn2VyK6YSJ+BwM4GHFuQKD3iur3TQmnT3wXmXwbKg=; b=
-	q479WgzwdWMxHYT5S3bK5ZB3OLr84XJ57q5iGKRncQwkC7D8j0mBjsdKHEaYL4RD
-	bUKFh/mGaWbL3q+ulh/JB2ZXYukG9INWxd8iwYju9PyFh8c5qcjZHvZ2pfTrz4UH
-	ppUlewFz0GS8iAoWrGZb+EViirlA4ezUlfG+9MMKUODRAx4THmk7oazK3pV1IcKH
-	7219DeP10p05MJjB7H6OaTCN2mMVO9CrrtJOAdf1G+w1dEt5gNYdpTnquqZuQvII
-	GEvdC491wAOHY07qDS6vvNTHE0aNtKZdaP8UmxcY5sIG5LycYR8kF3/iR1GEXcPE
-	m9bBQxo2fyo907+8OfVdTw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796986806; x=
-	1797073206; bh=x7kn2VyK6YSJ+BwM4GHFuQKD3iur3TQmnT3wXmXwbKg=; b=n
-	xMUbCGbgR5Z6coE9+ogXhpbz625LfY2AMbKk18rbz8MOARUrORm1tyRjGVDyNxq/
-	Y6rvOa98uwIinGhFPORLKzn+U37TG++qKxOPGsaG4E94sInP85GIAut1vC5F+ZBP
-	k1vYfnvDelgNCgmqyuTVLc9f0BjqDpKv87r2Gk22QGTaN9/4EL/11faZSHeUcPzV
-	0W+zc0DDJGbn74U7Bsvfr9PWjpX65ccVr2i0HSSFOf6MlWNb+ylgKXcOmz41Q2kO
-	HV7HM70JvpLuVznrhhQme+ASVYR4DK4DFCQYdVKLhwXgO5aoWNuq3zmQp+oXPqz3
-	/tCWF20iopXqs1FDo1rug==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796986806; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXRyYWNlLWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Sa2svgj6znlwcMPJQPxQMjsc///sqPKKyuR8fTW6HJJnCH7
-	amDvqLGngulEaoOKKrWSgMnpafJYUwonZ6Hg91hgsGSIsZm6Z/CsgfF39eeVxoJf
-	/FsrHWrQFO92CUa3jJ/CUU1oY/oR7WUKUK89J+PUG3ZjBH5RawwkTXBfPVudZ9ib
-	Zd9NIvgiptHZ3icuSFOpKAalqDU3ZjTNhhxtN+1XJXxRsv+COWn26LhnT2JT5Pst
-	R6atbkoDYufbG1lo275D1u2uUThSDhiPEilI9H7aZYKl8dlnIcmWpj/erI4LjKJj
-	FOV1Qc87y2ATOcJqfp2TRaeUZVq0A4UhJu+Dqrg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:HgnNjHIgnn7w2hLBjaOzGapP3A3bqcUz3hBFNUviBGQ=:dLqbeHy476D87dRcXUxcY2u87+BGoCto+UGMQgxJ79k=;
-X-ME-Sender: <xms:q9cbaxFOt3MN9QW0ZbPSeo139ZMzeun6gDMWZrCb8HLoAyPED_qkJQ>
-    <xme:q9cbaxJXaobwqvQrrgYjHdKsEHKLxqnG4CHwWc5o4AJSgewOdtrvnb_ngxOykkA5U
-    NrrovAIw5VXTZYVoPd7EArUs_YVJty5cipXh9J4nCEee2Tba7HL07te>
-X-ME-Proxy-Cause: dmFkZTFFBKqqCh46POjBpUBDvAtGAUTokep40M2+knabB68jqFw0Eg2rK/nSlPPzT+Mi7a
-    xul3FfL6OxvTIb2QjclTRLtFo44ftwL5Mdb1Sr4v7uIupyc6/XaUHLsGny/GOV/oX23NkT
-    JRm/Do+YnnqkiwsImY9A2l0tVKSrI+utTflhi73e+FaHNEybKo9zKJqG1NcFsezORS1aHT
-    GHtSWUPpbT1xmzC4+XkuYkCGP8p2QeMQj6UOiPK/iIAnAdQBEkmu20ssOmCES+coWbBBc7
-    R1Uw10DUVrFe8aAIRp7lTcaEEUHRdnvWFhugpfQjmXEcpyDkBkL/agjIL9Z5QSdLkHwBSi
-    5HkwkfV1L36rphbsIfdhOkRMIHkIz0ZhRb3p6zxtoGvM8hGFb71Z0cSdXkBeRvSp64wkXJ
-    WeJC3z9P1DZ/IZrYFkx4XzFw6fuQQyNxlbZdpZMzU7iru2DQjfJQPYR2EGNQUP+8qDJDe7
-    3yAWmOF8MnmvSD1EASSrhsXFZpuo+Oqez0dM7MwwMs+wBeo4Mpgy0EKTZe5EaecNI/lCCQ
-    zrZ0+hWpI4A3K4GLAX2jdvJ93Warwk0daoLZxAEAuiVw5smwishaqBqZzP2hbaiDKMWN4t
-    3objEfdQSWpKEHBScaX9ZbCHkfiyaPohwINCXJPn38vNFQ57kfVYWQ8geTEA
-X-ME-Proxy: <xmx:sNcbaxnD8uXWBOf3GjgHqruT9BqCTwUBdz4nERdRaST67qCt5qPrmA>
-    <xmx:sNcba_-J1V-FVAAlCIwV4Ui58moL7xPiO6LTC0x31MIqN6G8P3W6ow>
-    <xmx:sNcba1FtOyXawVK5NMreOd4Qcf4UDKKRPKdmjLuM3BrWWrrStUHQUg>
-    <xmx:sNcba2LQUlJBp3HQB0m-Opyn5mpR5WoPCvF_JUGk16h9LlLA-IsWcA>
-    <xmx:ttcba8a5vLf6CeueoyTpQFrOIKPjYmrblZZ2UweCfjoyUMlEryopXTB6>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 2481332A00A0; Fri, 11 Dec 2026 05:59:55 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNw8wAlr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 065B81F0092B;
+	Fri, 11 Dec 2026 11:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796989904;
+	bh=DzljQoM0b5QLt5m4q6Dm1f3YXAZfYACgI2U5dlIF1Yw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=hNw8wAlrMhrhpIJyVR8u23nyIwYHe4cby5TDroyv5tK9beOtNolMvCTTMdEILSqxg
+	 5V/cp5eKlT5p8JjGPpPGCJH1KrAf4b3/UoqFdCV3NE+PP2FlcYnJ7EPhrNngvxTFhd
+	 0ZbClxgrQdKcizBKcpoA9HDlvA7VkkYu2flO0Wyn4pXy5vHVZ7rC0CEHynRTh5TBUn
+	 xAyGbNQNAIMlehsTfuWSk/V1KhEqfa7dE73N9nCf6IrRJAKnrYw4cPECjPTu2wEZAB
+	 kscMnQQKzC80t1hNd3RpkAJOW4IkuT7iog5QJPHVjIsvzVg7KjbNThve+2qC00/q+m
+	 iLTNulaOQ9Zjg==
+From: Christian Brauner <brauner@kernel.org>
+To: Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+ Tianyi Chen <hi@tychen.cc>
+Cc: Alexander Aring <alex.aring@gmail.com>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261206065727.16871-1-hi@tychen.cc>
+References: <20261206065727.16871-1-hi@tychen.cc>
+Subject: Re: [PATCH] filelock: trace the conflicting lock when a request is
+ refused or deferred
+Message-Id: <20261211-bebildert-lackmantel-ahnen-a99c0f42e44a@brauner>
+Date: Fri, 11 Dec 2026 12:51:40 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -115,82 +65,40 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3GrfuC-YVK7
-Date: Fri, 11 Dec 2026 11:59:23 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>,
- "David Laight" <david.laight.linux@gmail.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
-In-Reply-To: 
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com>
- <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
- NULL
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
->
-> If we could make "runnable without an mm" compile-time enforceable,
-> then I could get behind the static analysis argument. might_sleep() is
-> a useful preexisting analogue. If might_sleep() could be made
-> compile-time-enforceable, then we could make the current->mm check
-> compile-time-enforceable too.
+On Sun, 06 Dec 2026 15:57:27 +0900, Tianyi Chen wrote:
+> A SQLite writer retrying F_SETLK never joins the kernel wait queue.
+> When a frozen process held the conflicting lock in my test, the writer
+> got EAGAIN but /proc/locks showed no waiter. The new event identified
+> the blocker on byte 120. A later F_GETLK can only describe a conflict
+> at query time, not the one that caused the refusal.
+> 
+> Trace the request and conflicting lock together while fs/locks.c still
+> holds the file-lock context lock. This also records blocking requests
+> that are deferred and POSIX deadlock refusals; it does not change lock
+> or freezer policy. For OFD and flock locks, blocker_pid is the recorded
+> PID, not the identity of every task that can release the lock.
+> 
+> [...]
 
-I think I'd also prefer a compile time option here, but perhaps
-one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
-turned off in distros and mostly used for debugging, while
-CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
-and by kernel/configs/hardening.config, though the default is off.
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
-itself, as both the current->mm check and the object size check
-deal with runtime detection of usercopy bugs that can lead
-to data corruption.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-> +static __always_inline bool uaccess_should_fail(void)
-> +{
-> +	return uaccess_without_mm() || should_fail_usercopy();
-> +}
- 
-I'm not a huge fan of mixing these two concepts here and think
-keeping that in the caller is more readable:
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-@@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
- 
- 	might_fault();
- 	instrument_copy_from_user_before(to, from, n);
--	if (should_fail_usercopy())
-+	if (uaccess_without_mm() || should_fail_usercopy())
- 		return n;
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
 
-     Arnd
+[1/1] filelock: trace the conflicting lock when a request is refused or deferred
+      https://git.kernel.org/vfs/vfs/c/6108c0ef3fe8
+
