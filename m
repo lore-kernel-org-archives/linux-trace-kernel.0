@@ -1,97 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998346;
-	b=U0YW7P4WlxRt/99dPHrm5PKZGXPD9t/NyR2k4hKTfc68bJ0HjFP+Dbzs4kQx0zUpmvB5
-	 LZOi39i+1aQuiOyAVVfE6GqWKjK+n2mnVB8eJsmp6T7fmZDQEiFbBIGw96I86iqVfaTB4
-	 7tub7T+pWFAeuo1+2MkpHJqlAfRPuQ1Ze1w8+NkjcfKI9qYWpdRW45vjL9lcUZwe5SPKD
-	 HvW2pL0DZqN1HJ/LZDXfPibNc+bucWn4ZLLd9Ib8K7zrPG5Q5/P3hXs3oCeEHa/Nn1I3V
-	 uOHwmsC5VYsOI6mgyJSain3nFZQTViTXid1HAuLOL5chRtbt2dpj9Ky9Dr6Gx8edWJQ==
+	t=1796998479;
+	b=V+h/oVpFhcgXIVsnLqjkJPzFO6i3bUCAG70EfMzByiOTJGiKB2KYsNue9rfG06kOKixh
+	 17XSHuntv+zk0tycJqyzNKv8ZIsQ8bMbgetrN+AJHiZ5JVcoj2MGqfUQL5l/PEHf4M/6W
+	 QimbAYcXG7hQ3095rpi2zhh2wolDuQqFET65JaJ5Kre1nlKQPBbTehcSQtLn0Nn+Wr5+i
+	 X5TTIamIkTPhHMEgAk7yIezwVDxymC44PIrnxReQr5CmqoRpr4EaBhyYzMmdhqHMSyG8e
+	 zoJib+kb9uJqgxzoHXx+ojcJHQ9sO+mQUf6iBi1qGApkhNQKlEkKt/u60W315N1gcVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998346;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	b=L09i8l4VGAwvyTxlqx1B701XrBXb82cfAYGLi3G6GmzsZCN1Va7tYWMl/9fjDGO0Y7tn
-	 OykxJECh7NbGAE0e9sSctf1muc+RVK5PpQF9w8B2aur0NLM+3ufi/shO9JixsfdqKnpTa
-	 mTA2uFW4ex5p4jU1nq1riS3M/KQgj0ipefs7rTI+KMjD8ykSpCeLlvjYV9AIYpwqDdby+
-	 Ajj6tqarDKepKNpYpuc26/qL+/yxGlwi7v3iJU9fuCyqA24IbMBDYDcD4d52dn1f5dgL4
-	 EjkbGWHXw66x/8aPEEUbbzDt4qnT+LMt7h6VhTSbTdwW8FLSNyx7dmHsLhdJRQFgGYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998479;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dSNZ/9fjWeEzM9uFDUNNQJG7EYdEPf+cDxiv1lJil4I=;
+	b=IxniGIrkNa3zGSiGEY9AbhPRWfpBgRkmQhde0NkFYe3+qW3ZUjpFOwo0gZfZn1VEwLBp
+	 6L8FdshUJ8+MLvzlNrzP29ro3RS/qgou9WvrQlyRb/2PlP8S6f+wrsaxAyOSSQIDkgugl
+	 s4UNcahZVZG37szV/ftKYjaHerPxBEn3agaQ90iJcyWwt6Mb5eOBNxWFNTKX/iGYjBsMS
+	 p9UBdbRsE83TuB0K5UjWkSCrCar/vc/VYwKW2S9JKj9ktZ3tFWtTEoltVkGHZk4fOHiF5
+	 REm4ko1begGNSvB91XFqPUbb78OwHzsrIYWs68+dcOHfSeOIY+PqIYtkIMSidcqSl0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOb4mbfX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA9606A31A;
-	Fri, 11 Dec 2026 14:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CE4606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711A11F0092B;
-	Fri, 11 Dec 2026 14:12:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOb4mbfX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7881F0093B;
+	Fri, 11 Dec 2026 14:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998346;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oeiclO6QtwZ2SGH1jR0wtrST36RF2iqZ8xBal4y2P7bYD3AzdqHu6O47/umZAFRO/
-	 2T5+xIHpQ0l6GjzpzM/HQuN01LwW2XGaVzoLSimpYp51G76ZDbIX45It7is2hU4vpt
-	 oLGfTG0iwB3aKwzcButflZV+mtAJUq6lLnp9rrE3sobgTURN0luS66KIoWZ6ccHH05
-	 OEjiv5nxgyD2TEAyL0v+Uifd1MSXGvFzJPuLaXY+PKeSxZqSN4wiYUPEzlQO0Bud/F
-	 pAJ4VEyfdR+ankpi8DHBz+OuCyys31VHpukF/7Ce/gHkmEM+vJHQWek60Iz/zYRhB7
-	 LwCtQoc4fDIjQ==
-Date: Fri, 11 Dec 2026 14:12:12 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+	s=k20260515; t=1796998478;
+	bh=dSNZ/9fjWeEzM9uFDUNNQJG7EYdEPf+cDxiv1lJil4I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZOb4mbfXrL6qqTmkdFEZw2atlkEPG1QHdl0s+KcIm5FXzHzR7gUdiVbAQ5mvO8V4O
+	 K+tRmQ0aSPE30pXm8gKqM58JUCgJ+lausQaDl7Jn65xg+PZaL49UaSC7G+vKXIG4fb
+	 PjYXNWstrWX/bm3XOaLxlldRM7AzTBg7lILgUj4O/MpyI9mBZ4dr5frQRgmDHoqu9E
+	 lKNUjl9sIN4H585+zy0qmY0kepht46MI2ql/2K+iFMQtv/tUGwVJDck4AKXgm3hP5H
+	 ZKkK8ij5qKsQeqDbwTfsEdTwh3buFm8o1QffPAOUkxbYZToOa3nI9IDpS1xEUZPBro
+	 8MQWyqFhlHBYA==
+Message-ID: <sashiko-outbox-263637@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/8] media: Move visl traces to v4l2-core
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Detlev Casanova" <detlev.casanova@collabora.com>
+Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261211-v4l2-add-ftrace-v6-1-6204ba8e0db8@collabora.com>
+References: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
+ <20261211-v4l2-add-ftrace-v6-1-6204ba8e0db8@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -101,51 +60,74 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4qABrX7afTOc4xD7"
-Content-Disposition: inline
-In-Reply-To: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-X-Cookie: Never trust an operating system.
+Date: Fri, 11 Dec 2026 14:14:38 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] media: commit message contradicts V4L2_FLAG output, typo and
+  format changes
+- [Low] media: v4l2-trace.c exports 32 control tracepoints with no
+  modular callers
+--
 
---4qABrX7afTOc4xD7
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+commit 23cc9acf12b22f66c9ab4e6aa913e0c116d2f412
+Author: Detlev Casanova <detlev.casanova@collabora.com>
 
-On Thu, Dec 10, 2026 at 08:16:59PM -0800, Borislav Petkov wrote:
+media: Move visl traces to v4l2-core
 
-> We have an internal Sashiko instance which lets people talk to it and do
-> a back'n'forth with it until the patches are ready for human review. I'd =
-like
-> to have that for LKML too so that we don't need to pay attention to early
-> submissions, where the silly stuff still needs cleaning up.
+This commit moves the stateless codec control tracepoint definitions
+from the visl test driver into include/trace/events/v4l2_controls.h,
+groups them under the v4l2_controls trace system, and exports them from
+drivers/media/v4l2-core/v4l2-trace.c.
 
-This probably varies with the typical contributor profile for each
-subsystem but I do find we often need a design gate early on in the
-process.  You see submitters wasting huge amounts of time polishing
-something that's going in completely the wrong direction which is
-frustrating for all concerned once there is actually human review. =20
+> Finally, make sure all flags are printed with their full uAPI name.
 
-I do also see issues with people spending time addressing bogus Sashiko
-stuff, usually understandably so due to lack of familiarity with the
-area in one way or another.  Sometimes it's issues in the "valid but
-nobody cares" bucket (one case was polishing the UI on a debug tool like
-it was and end user tool) and people get reasosnably frustrated.
+[Severity: Low]
+Does this match what V4L2_FLAG() prints?  V4L2_FLAG(type, name) in
+include/trace/events/v4l2_controls.h expands to
+{ V4L2_##type##_FLAG_##name, #name }, stripping the V4L2_<type>_FLAG_
+prefix (including on V4L2_HEVC_SPS_FLAG_PCM_LOOP_FILTER_DISABLED).
 
---4qABrX7afTOc4xD7
-Content-Type: application/pgp-signature; name="signature.asc"
+In addition, v4l2_ctrl_vp8_frame_tmpl still maps V4L2_VP8_LF_ADJ_ENABLE
+to "LF_ADJ_ENABLED" with an extra trailing D, and
+v4l2_ctrl_fwht_params_tmpl and v4l2_h264_dpb_entry_tmpl switch from
+single-line to multi-line output without noting it in the message.
 
------BEGIN PGP SIGNATURE-----
+[ ... ]
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscBLwACgkQJNaLcl1U
-h9Bvmgf/dkfls9tthBHs1br4a6ElRo8mlI3F5X1lmycOgVTm0A+7wnhpLzMhdru3
-c6sl9m+bU6cyRizxQOsExiJhqZun+vQos4vDkz6Orm+inBYJmPOsQt3RnxFV0P3W
-sxLQ9a17NwFkdrQ67E5ZNx0cs91A03mXuRnEgeK5i2FaTt5C1/UhrcIJQr7EPcry
-oUPoHf37H+UMOWCFBg+TLPcqWh+sL2VSwkM1sjfAWzakQl45IBgEUhg8P3nLQITn
-2dFVof5Jss4CrjOVy9NCvn6YGwrtggvbrWN+fYTUJqTSEq9PaZ7S+wdKFPXgwnWG
-1/pDHvR8MtjQLOGsBzEv0QVj4K3p2w==
-=FMFO
------END PGP SIGNATURE-----
+> diff --git a/drivers/media/v4l2-core/v4l2-trace.c b/drivers/media/v4l2-co=
+re/v4l2-trace.c
+> index 95f3b02e1f849..af9464403f95c 100644
+> --- a/drivers/media/v4l2-core/v4l2-trace.c
+> +++ b/drivers/media/v4l2-core/v4l2-trace.c
+> @@ -5,8 +5,55 @@
+> =20
+>  #define CREATE_TRACE_POINTS
+>  #include <trace/events/v4l2.h>
+> +#include <trace/events/v4l2_controls.h>
+> =20
+>  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_done);
+>  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_queue);
+>  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_dqbuf);
+>  EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_qbuf);
+> +
+> +/* Export AV1 controls */
+> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_sequence);
+> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_frame);
+> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_tile_group_entry);
+> +EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_film_grain);
 
---4qABrX7afTOc4xD7--
+[Severity: Low]
+Do these 32 control tracepoints still need to be exported at the end of
+the series?  Commit "media: v4l2-ctrls: Trace stateless controls when
+they are set" moves all callers into v4l2-ctrls-core.c, which is linked
+into the same videodev module as v4l2-trace.o, and drops them from visl.
+
+Each EXPORT_TRACEPOINT_SYMBOL_GPL() exports three symbols, so leaving
+them in place adds up to 96 unused exports to videodev.  They can be
+dropped once visl stops calling them, matching internal tracepoints
+like v4l2_qbuf and v4l2_dqbuf.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-v4l2-add-f=
+trace-v6-0-6204ba8e0db8@collabora.com?part=3D1
