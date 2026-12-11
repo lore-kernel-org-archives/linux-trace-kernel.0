@@ -1,55 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947406;
-	b=gB5LzS7g2jimusMXUHK9nUfuqpSqeS9kDRY0/oxLQMN8QJZTY3UMbbaQQzReBz4PpHcb
-	 oQ0Y3idQdOmRzD3DhB95LyHi+gW6t/52gkbGjXExGYrOZmgqYhfx4F3oErKqeXcltcswb
-	 +stVMl+WyBrxjiKujZsr4Q/mbedjms68Q2yq1MdeVMGo0gb16G5/wP/yFhA/3nigf+LG3
-	 ostf1NuhBvUqfqByMOJXkDXcII0Yxm2koSyVGhX7xmlXxaHjiwwl1zLOhmEFcv6KAFj2P
-	 cvrMCz1U/Hg1taknXtZv7aFh6C6U1fvQ4YOok3I5z7xMpHfDDc5rS2B+nbSSVMoUw0w==
+	t=1796949199;
+	b=G20zRM5tBEKq7PWg71gyP4YPcsipaFdIWPSIQ19ojQxa+1ZQzrMuuE5LRyFnXjD7WOkg
+	 n0D0NVS/qVF5O4MaGuujb4rRklcGDrZNCM8E7ABN2CFApRMKdxeP7s50W4URZBJKySYHk
+	 GXpJ8z58d94z3/Lpgwgltnpuewd+EEeF6j32TUb0sg12hwZCqRYqUZrFwzUZVfVy/nsf0
+	 SnD7ZWB7AO2PVZ8aN+Gz32DqQUp6KdycIc3V2uC5+rInDDFV6H467MQrB4jw1G8BbML+5
+	 84AS/qWgZfdF09B+nc8f4jrRvLWTiPYhW4K6A/l1QWmFdWnpz74wZEEReHTp4tgGkqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949199;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=P45KLZnhEwjAKDOCdcDdwFyr7mJiut2OfKQ9249m/y4=;
-	b=3OYCV0h9C3J1BIgJJxdXBCnK6+WpGP3ZJ86pfekwS8O3MbUCCMVXOQubfRCACeu5rBqx
-	 N5TdRYp+X3ctAXx0he9jK/64331+XZ+umniRbleaUTgobJItBTjk5OFYqb2iBYiPZtWIc
-	 a1hPtijJUxYip3Bbc0ezbEhMT2Oi+svaq8UBeHNSuLJ8Fn4DFkI7zouVFpTr86MQKkxFp
-	 Kd33ICsgGfOoLLLJ5sABXKkjHiQU+/mWsfI5ugPKgm0VuLeFdp9K0+90gFSKWxr9AkEtJ
-	 B1qTCsVVUSClUSs1p6BNZGq2Tc7iCcU0cfDvWlJpYUsiqYcjIfyPUZB5CvyfOEHjhzw==
+	bh=/G1UeAY/l9W6cFVYSRNB1gFzeVr5lN7EbuScXFwdC/A=;
+	b=UfcgARodCSCMUuMZWpGdTEbTGAIW3XLVICdEBBbO2Wk3j6b5O3WQf01V/LFyPtKScEv3
+	 nYzuLHRBRWOEThoibseB1uzfV+Jlfa6o6kwsdEhSk2bufW6LKc+7r5Q+/lZYNoV/yjDq8
+	 gU6FH8Uso2uMbLGEs/MyInVvZEN1dJ1UQIdFwzE28gv0HSTUa5avEZl3z464uTns/tDKZ
+	 agc7cCcKb2ylKnyC0JCQDni66sC7Obqg4nt+4FO09hrbYYbHg7luYeWFtXGG7if+QAgdG
+	 8CoHL05uYc7Rc41xSwxP9m9ZRhUvIeZHmBc/bB5zJd3ZUeVuplh3lp+qQcFtAwiNw9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cO+s5Eap;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef4Nlw1O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C08606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61951606A327;
+	Fri, 11 Dec 2026 00:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cO+s5Eap
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2391F0093B;
-	Fri, 11 Dec 2026 00:03:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef4Nlw1O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359B71F00A13;
+	Fri, 11 Dec 2026 00:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947406;
-	bh=P45KLZnhEwjAKDOCdcDdwFyr7mJiut2OfKQ9249m/y4=;
+	s=k20260515; t=1796949199;
+	bh=/G1UeAY/l9W6cFVYSRNB1gFzeVr5lN7EbuScXFwdC/A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cO+s5EapsnCJEh/BS4xdfGIzFLL2aBoI35P0LYxruEuTM796JRl3ZAPc04lHGWcbU
-	 4cxzpuc9LQjs8+I/OsRWcdtpLe+V55awIhF8xXsw6ab/ZUcv68SSqMPn745dynwlod
-	 GIsrlp3+R7V1Z/eLPb91eqQgUXGpfJPkSe+MM6QESOnRm+bp6UrrImMTVu4gkTLBah
-	 9Rt2b99epHVgYvHLkE0S0XxFa6vLUQZVGQbt2lOUwMhdZiggogNMxpyj6fjujhVVCO
-	 ArPp3RPY0Xv2Av1GLvOgnHcr7EG3yeFh2XTJKIOzAZdk6bBja14UOquSKliLfzX4M5
-	 lGRTyZMxMSsCA==
-Message-ID: <sashiko-outbox-262231@kernel.org>
+	b=ef4Nlw1OFWBHxmUseFDthgl/G9ixLffjCPvwMlS/w2/JuPJ4yuwK7uVCk8ginohR3
+	 PX+k9il56oRzj3j/GtJXDIb+tUV0dNjV/P0P087d+jM6v/Dk12Qc8iCHIkrsJRjwoY
+	 Wzy89V1T3up6BmiAtHcRyQWMjMeumlXj+5njN0fM4+tOlHMpQMbMwiHSrhMtRrmv7q
+	 a31Dxw8LerR0FYbyok1gcavp8+nUG7AuHwMw0VQ14084VcCWSNmUesS/OCP9kmBLdm
+	 WSvg9U9UQhsmuxucQuMgEYV+fEjofpTSwhkEOjra3HHagSV6mHCf5SqWlKBwIPvjn4
+	 rUkFCOqcU3snw==
+Message-ID: <sashiko-outbox-262252@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] filelock: don't hand out a delegation that was
- just recalled
+Subject: Re: [PATCH v4 2/4] mm/mseal: seal system mappings in
+ __install_special_mapping()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hungyu Lin" <dennylin0707@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261210234108.29596-2-dennylin0707@gmail.com>
-References: <20261210234108.29596-1-dennylin0707@gmail.com>
- <20261210234108.29596-2-dennylin0707@gmail.com>
+To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+Cc: "Jeff Xu" <jeffxu@google.com>, "David Hildenbrand" <david@kernel.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Jann Horn" <jannh@google.com>, "Pedro Falcato" <pfalcato@suse.de>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Kees Cook" <kees@kernel.org>, "Andrey Vagin" <avagin@gmail.com>, "Alexander
+ Mikhalitsyn" <alexander@mihalicyn.com>, "Shuah Khan" <shuah@kernel.org>, "Oleg
+ Nesterov" <oleg@redhat.com>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Jiri Olsa" <jolsa@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, "Andy Lutomirski" <luto@kernel.org>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Huacai Chen" <chenhuacai@kernel.org>, "WANG
+ Xuerui" <kernel@xen0n.name>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Vincenzo
+ Frascino" <vincenzo.frascino@arm.com>, "Paul Moore" <paul@paul-moore.com>, "James
+ Morris" <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Randy Dunlap" <rdunlap@infradead.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, linux-s390@vger.kernel.org, kernel-team@meta.com, "Jiri
+ Olsa" <olsajiri@gmail.com>
+In-Reply-To: <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,266 +82,51 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 00:03:25 +0000
+Date: Fri, 11 Dec 2026 00:33:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] filelock: deleg_open_conflict() allows recall bypass during
-  FL_UNLOCK_PENDING
-- [High] filelock: locks_remove_lease() bypasses lm_change() for
-  deleg_block
-- [Medium] filelock: global deleg_block_lock serializes F_SETDELEG calls
-- [Medium] filelock: deleg_manager_ops bloom filter leaves
-  __break_lease() hang open
-- [Low] filelock: data race on deleg_block.entries in deleg_blocked()
-- [Low] filelock: deleg_open_conflict() adds two redundant O(N)
-  ctx->flc_lease scans
-- [Low] filelock: signed int overflow of deleg_block.entries in
-  deleg_block_add()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/mseal: config MSEAL_SYSTEM_MAPPINGS not moved to mm/Kconfig
 --
 
-commit 386391961fce7168542fea0a8bd241f841411c4c
-Author: Hungyu Lin <dennylin0707@gmail.com>
+commit 68114bf85b3b018e1db3d5bfb4a597289b82bd71
+Author: Chris Down <chris@chrisdown.name>
 
-filelock: don't hand out a delegation that was just recalled
+mm/mseal: seal system mappings in __install_special_mapping()
 
-This commit adds a dedicated lease manager for F_SETDELEG that records
-recalled inodes in a pair of aging bloom filters and rejects new
-delegations on those inodes with -EAGAIN for two to four lease break
-times.
-
-> diff --git a/fs/locks.c b/fs/locks.c
-> index 6e4ff7fcec053..c6c5558e7e49f 100644
-> --- a/fs/locks.c
-> +++ b/fs/locks.c
+This commit seals all special mappings directly inside
+__install_special_mapping() when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled,
+so architecture callers no longer need to pass VM_SEALED_SYSMAP.  It also
+updates Kconfig and documentation to reflect that x86 uprobe trampolines
+are now sealed as well.
 
 [ ... ]
 
-> @@ -641,6 +642,139 @@ static const struct lease_manager_operations lease_=
-manager_ops =3D {
->  	.lm_open_conflict =3D lease_open_conflict,
->  };
-> =20
-> +/*
-> + * Like nfsd, don't hand out a delegation that is set with F_SETDELEG
-> + * again straight away after one on the same inode was recalled. The
-> + * recalled inodes are kept in a pair of bloom filters, one for the
-> + * current two lease break times and one for the two before.
-> + */
-> +#define DELEG_BLOCK_BITS	1024
-> +
-> +static DEFINE_SPINLOCK(deleg_block_lock);
-> +static struct deleg_bloom {
-> +	int		entries, old_entries;
-> +	time64_t	swap_time;
-> +	int		new;
-> +	DECLARE_BITMAP(set[2], DELEG_BLOCK_BITS);
-> +} deleg_block;
-
-[ ... ]
-
-> +static void deleg_block_age(int break_time)
-> +{
-> +	time64_t interval =3D 2 * (time64_t)break_time;
-> +	time64_t age =3D ktime_get_seconds() - deleg_block.swap_time;
-> +
-> +	if (age < interval)
-> +		return;
-> +	if (age < 2 * interval) {
-> +		deleg_block.entries -=3D deleg_block.old_entries;
-> +		deleg_block.old_entries =3D deleg_block.entries;
-> +		deleg_block.new =3D !deleg_block.new;
-> +		bitmap_zero(deleg_block.set[deleg_block.new], DELEG_BLOCK_BITS);
-> +		deleg_block.swap_time +=3D interval;
-> +	} else {
-> +		deleg_block.entries =3D 0;
-> +		deleg_block.old_entries =3D 0;
-> +		bitmap_zero(deleg_block.set[0], DELEG_BLOCK_BITS);
-> +		bitmap_zero(deleg_block.set[1], DELEG_BLOCK_BITS);
-> +	}
-> +}
-
-[Severity: Medium]
-Can lowering fs.lease-break-time while a recall is in flight clear
-deleg_block prematurely and leave __break_lease() hanging indefinitely?
-
-deleg_block_age() computes interval from the live lease_break_time sysctl
-against the historical swap_time.  If an administrator lowers
-lease_break_time while a recall is active, age >=3D 2 * interval can
-immediately zero both bloom filters (and setting it to 0 makes
-deleg_blocked() return false at once).  A holder racing F_SETDELEG after
-releasing the recalled delegation can then install an unbroken delegation
-with fl_break_time =3D=3D 0, leaving __break_lease() looping forever at
-1-jiffy intervals without calling lm_break().
-
-Because recall tracking is confined to deleg_manager_ops, recalls of nfsd
-delegations via nfsd_break_deleg_cb() and close-driven removals via
-locks_remove_lease() also fail to update deleg_block, leaving the same
-__break_lease() hang open on those paths.
-
-> +
-> +static void deleg_block_add(struct inode *inode)
-> +{
-> +	int break_time =3D READ_ONCE(lease_break_time);
-> +	u32 hash =3D deleg_block_hash(inode);
-> +	unsigned long *set;
-> +
-> +	if (break_time <=3D 0)
-> +		return;
-> +	spin_lock(&deleg_block_lock);
-> +	deleg_block_age(break_time);
-> +	if (!deleg_block.entries)
-> +		deleg_block.swap_time =3D ktime_get_seconds();
-> +	set =3D deleg_block.set[deleg_block.new];
-> +	__set_bit(hash % DELEG_BLOCK_BITS, set);
-> +	__set_bit((hash >> 10) % DELEG_BLOCK_BITS, set);
-> +	__set_bit((hash >> 20) % DELEG_BLOCK_BITS, set);
-> +	deleg_block.entries++;
-> +	spin_unlock(&deleg_block_lock);
-> +}
+> diff --git a/security/Kconfig b/security/Kconfig
+> index f7bf6cdc6229e..a773985726a39 100644
+> --- a/security/Kconfig
+> +++ b/security/Kconfig
+> @@ -57,7 +57,8 @@ config MSEAL_SYSTEM_MAPPINGS
+>  	help
+>  	  Apply mseal on system mappings.
+>  	  The system mappings includes vdso, vvar, vvar_vclock,
+> -	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
+> +	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
+> +	  uprobe trampolines (x86).
+>
+>  	  A 64-bit kernel is required for the memory sealing feature.
+>  	  No specific hardware features from the CPU are needed.
 
 [Severity: Low]
-Can deleg_block.entries overflow a signed int here?
+As reported by Lorenzo Stoakes (ARM) on v1 [1], should
+config MSEAL_SYSTEM_MAPPINGS be moved from security/Kconfig to mm/Kconfig?
 
-deleg_block.entries is incremented unconditionally on every recall, even
-when the inode's bits are already set.  With a large configured
-fs.lease-break-time, a file owner can loop open(O_RDONLY | O_NONBLOCK) to
-trigger a downgrade recall followed by F_SETDELEG(F_RDLCK) and
-F_SETDELEG(F_WRLCK) on the same fd until entries overflows INT_MAX and
-wraps to 0, causing !READ_ONCE(deleg_block.entries) in deleg_blocked() to
-bypass both populated bloom filters.
+Memory sealing is an mm feature, and leaving this option in security/Kconfig
+keeps it outside the mm/ MAINTAINERS entries so mm maintainers do not get
+notified of changes to its defaults or dependencies.
 
-Since entries and old_entries are only tested against zero, tracking
-per-set non-emptiness with booleans or a saturating flag would avoid the
-overflow.
-
-> +
-> +static bool deleg_blocked(struct inode *inode)
-> +{
-> +	int break_time =3D READ_ONCE(lease_break_time);
-> +	u32 hash;
-> +	bool blocked;
-> +
-> +	if (break_time <=3D 0 || !READ_ONCE(deleg_block.entries))
-> +		return false;
-
-[Severity: Low]
-Is there a data race on deleg_block.entries between this lockless
-READ_ONCE() and the writes in deleg_block_age() and deleg_block_add()?
-
-deleg_blocked() reads deleg_block.entries outside deleg_block_lock, while
-another CPU operating on a different inode updates deleg_block.entries
-with plain unmarked writes under deleg_block_lock.  This will trigger
-KCSAN warnings; pairing the READ_ONCE() with WRITE_ONCE() on the writers
-would fix it.
-
-> +	hash =3D deleg_block_hash(inode);
-> +	spin_lock(&deleg_block_lock);
-> +	deleg_block_age(break_time);
-> +	blocked =3D deleg_block_test(deleg_block.set[0], hash) ||
-> +		  deleg_block_test(deleg_block.set[1], hash);
-> +	spin_unlock(&deleg_block_lock);
-> +	return blocked;
-> +}
-
-[Severity: Medium]
-Will acquiring the global deleg_block_lock here serialize concurrent
-F_SETDELEG calls across unrelated inodes?
-
-After any single delegation recall anywhere on the system,
-deleg_block.entries stays non-zero for 2 to 4 lease_break_time intervals
-(90 to 180 seconds by default).  Throughout that window, every new
-F_SETDELEG on any unrelated inode takes deleg_block_lock while holding
-inode_lock, file_rwsem, and ctx->flc_lock.
-
-deleg_open_conflict() also calls deleg_blocked() before the cheaper
-per-inode lease_open_conflict() check even though both return -EAGAIN, and
-__break_lease() calls deleg_break_callback() -> deleg_block_add() inside
-the loop over ctx->flc_lease, taking deleg_block_lock once per conflicting
-holder.  By contrast, nfsd's delegation_blocked() in fs/nfsd/nfs4state.c
-only takes its global lock once per rotation interval.
-
-[ ... ]
-
-> +static int
-> +deleg_change(struct file_lease *fl, int arg, struct list_head *dispose)
-> +{
-> +	if (arg =3D=3D F_UNLCK && lease_breaking(fl))
-> +		deleg_block_add(file_inode(fl->c.flc_file));
-> +	return lease_modify(fl, arg, dispose);
-> +}
-
-[Severity: High]
-Does bypassing lm_change() on file close allow an unprivileged holder to
-defeat deleg_block and hang __break_lease() indefinitely?
-
-When a file descriptor holding a recalled delegation is closed,
-locks_remove_lease() calls lease_modify(fl, F_UNLCK, &dispose) directly
-instead of fl->fl_lmops->lm_change(), so deleg_change() never runs to
-refresh deleg_block.
-
-A file owner can acquire 4 to 5 shared F_RDLCK delegations on the same
-inode and close them sequentially during the timer-wheel slack window
-after each fl_break_time expires.  Each close wakes __break_lease() with a
-positive return from wait_event_interruptible_timeout(), skipping
-time_out_leases() and extending the next delegation's fl_break_time by
-another lease_break_time until 4 * lease_break_time elapses and
-deleg_block clears; racing F_SETDELEG on the final close then installs an
-unbroken delegation that hangs unlink(), rename(), or chmod() forever.
-
-Calling fl->fl_lmops->lm_change(fl, F_UNLCK, &dispose) in
-locks_remove_lease() would close this bypass, as all four
-lease_manager_operations implementations provide a non-NULL lm_change()
-that handles F_UNLCK.
-
-[ ... ]
-
-> +static int
-> +deleg_open_conflict(struct file *filp, const int arg)
-> +{
-> +	struct inode *inode =3D file_inode(filp);
-> +	struct file_lock_context *ctx =3D locks_inode_context(inode);
-> +	struct file_lease *fl;
-> +
-> +	list_for_each_entry(fl, &ctx->flc_lease, c.flc_list)
-> +		if (fl->c.flc_file =3D=3D filp)
-> +			return lease_open_conflict(filp, arg);
-
-[Severity: High]
-Can an existing holder bypass deleg_block on a single fd when
-FL_UNLOCK_PENDING is set?
-
-This loop exempts in-place F_SETDELEG calls from deleg_blocked() even
-during a forced unlock recall (FL_UNLOCK_PENDING), and deleg_change() only
-refreshes deleg_block when arg =3D=3D F_UNLCK.
-
-Calling F_SETDELEG(F_RDLCK) on the breaking fd as fl_break_time expires
-runs deleg_change() -> lease_modify() -> locks_wake_up_blocks(), waking
-__break_lease() so it skips time_out_leases() and resets fl->fl_break_time
-without refreshing deleg_block.  Repeating this until deleg_block ages out
-after 4 * lease_break_time, then closing the fd and immediately acquiring
-a new F_SETDELEG, hangs the breaker indefinitely on an unbroken
-delegation.
-
-> +	if (deleg_blocked(inode))
-> +		return -EAGAIN;
-> +	return lease_open_conflict(filp, arg);
-> +}
-
-[Severity: Low]
-Does deleg_open_conflict() add two redundant O(N) scans of ctx->flc_lease
-on every F_SETDELEG acquisition?
-
-generic_add_lease() calls lm_open_conflict() both before walking
-ctx->flc_lease and again immediately after locks_insert_lock_ctx() appends
-the new lease to the tail via list_add_tail().  Because
-deleg_open_conflict() scans ctx->flc_lease from head to tail first, it
-traverses all existing leases even when deleg_block.entries is 0, and on
-the second call scans every prior entry just to match the newly appended
-lease at the tail, tripling the linear traversal work under ctx->flc_lock
-for shared F_RDLCK delegations.  Checking whether deleg_block is active
-before scanning would avoid the extra walks in the common case.
+[1] https://lore.kernel.org/r/auCxjbvY3qPv1sV6@gremlin
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210234108.2959=
-6-1-dennylin0707@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796862702.gi=
+t.chris@chrisdown.name?part=3D2
