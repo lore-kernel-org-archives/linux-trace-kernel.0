@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994509;
-	b=YCWOiS2TmCdL2djafjN0ieLDd9J2XBI1WiLMPb9wJdBvla9in88D/P5SJqhlPb5+QHSl
-	 ujE/O3uU3o/zil3MFjRCOSWQnvCUt0ol/2e3mGG8PUwWws26rhy7OgbrGvPdXPlwxmslG
-	 GpxzBUE28J6zZ2lqwWAyrJVe0b1OjUB76ntR8o9ciyyRDMSpakagL5bnHiqFioTFpWqYH
-	 0m6ownuOGRJzORcuk8ySckg5gi5+xZDnW5s/GoXuKHcOnJDYMsLhTS9EZUkSxkwAUWdxu
-	 xJaD2l23t15DDTbQwyxM5V+u/Pc+FGQZDiM9ZlTyiXu575a+fXeU3bU1jNWmy9Xgf5A==
+	t=1796996140;
+	b=ljsgq6+V8Bk2HXLqhckxc9TCXi9PebePWB+wAV9tfMsbsYXYxIcdLauWb71mksikXJYP
+	 SLsonoAnSTABTJMNwvhxYnFN/hYB0rcHN8V3PCBCGTh0YTEnsNs6HlJsEVJMHNxwNS3rR
+	 yrppibX3++Z1ToYKuLGHu+vm1A9hEDq28Tn/WP0MVDwaPYalpGX+q3rdJVjLbmtTId9z8
+	 McUMH9OOdyrPbR54NfcYwMR+ViYutu8TzioP4TXzm4uV1+ZwCpzpZEM2/1qu/K0iYYywv
+	 4jQOcO0NO1Za1lzlffRuoHWVFMen/udNG+uMhGWkR5yeunIr7pqDqM7SSry3nVHIlsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994509;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
-	bh=LcZqF6FxVC4XW/a7LE5o5sT14Q3yDyBh2JjEWKubDPc=;
-	b=KET/BisM/cf4F3uDJI301h8LTZ66hYhKLgDOAsAGrG88aqKRuxScxfK2GVbAi8aHSV3e
-	 6NNeMcz7haojlxDJX52D14ElFwXRp6oTRXwWYCHpTN3WOlCwwtPLnICallfN2CRdYhC/G
-	 BQnmolfjwLKLWZS00Oz+IlxG/GwxXg+SSwjliA1PcrFUML9+tX+goWBEs9eoa5ZgXomHX
-	 ZFmXVcwtlejZAda+Ic5nKNoWHFMNCsy1V/xHaQRohbuFXHGrVmqATtjdiUn4pAM+2Zaxc
-	 20Ylzy7dMwcXBDfRL0qwE/DDzZZAmv1+SngePBmv8ANgIR5unc8dEBdJMsUh+PwBjcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996140;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B/lk3WTmB+zUxhbQIohyeGXusrFXW9Y38RRdBuZZ0Sk=;
+	b=C0wQRh9xWdOvgxb3+X1v+H8dPk4tqb3GCkXiMop8Ym8W6ZT/eyGBYiZbV5xs0H8LWqas
+	 0Bjuih0YWH+0XH6YBk2vLjCSxecAkLi3PvLc46eUziXiU+6mi5pPziq/0CojUlhOzZASF
+	 +kgGUYMYLDYUlWgWKUzlEdKvDtci4j50os+IzuJfztLGkOp6OsNUeCz0NoLtQhJCyvlV/
+	 s1EFl+88rKjbu5AdG5BGEAu8AuUVY9DAHGEGUDODmCRzaHdtbScrF8YdYr5cs9uiE18jR
+	 rdNiKsULu6DP2v2x53vw0XT1Xh/OHRkGJVvK0TOg465OgNC/fwqYJsErt7ekZ0kPHGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=exAqfdnL;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1POnWhb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5576F606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5576F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E066606A325
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=exAqfdnL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796994508;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=LcZqF6FxVC4XW/a7LE5o5sT14Q3yDyBh2JjEWKubDPc=;
-	b=exAqfdnL1CBHw06bSh5HlsYRdF1JlsBK2SH9vDmLLe62g6qIFqOUmmV2//KmxZ6agjnZ8L
-	2YRClZK2NBDOjyXgTy3qqWKpP0MP6GJOKU6uCIuZIlaI7vTcP7zlSc0bobfUIGuhIr1WCa
-	EQS2ZuPNeJdpSOrO2qSNBa8H3hh4lZE=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-88-UXcrZwLrNLWGYQLW_9h7iw-1; Fri,
- 11 Dec 2026 13:08:23 +0000
-X-MC-Unique: UXcrZwLrNLWGYQLW_9h7iw-1
-X-Mimecast-MFC-AGG-ID: UXcrZwLrNLWGYQLW_9h7iw_1796994502
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AEC101800365;
-	Fri, 11 Dec 2026 13:08:21 +0000 (UTC)
-Received: from tglozar-thinkpadt14gen5.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C0CBF30000E7;
-	Fri, 11 Dec 2026 13:08:19 +0000 (UTC)
-From: Tomas Glozar <tglozar@redhat.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
-	Daniel Wagner <wagi@monom.org>,
-	Tomas Glozar <tglozar@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [GIT PULL] RTLA changes for 7.5
-Date: Fri, 11 Dec 2026 13:58:13 +0100
-Message-ID: <20261211125813.1140637-1-tglozar@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1POnWhb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8801F0093B;
+	Fri, 11 Dec 2026 13:35:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996140;
+	bh=B/lk3WTmB+zUxhbQIohyeGXusrFXW9Y38RRdBuZZ0Sk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=H1POnWhbUtTjPj7kMCBxKMIzUTN2SQIWUAiduBnZ+EhWj0EBwJ0Ye9ZV9+N8SfaA2
+	 xu0IlAPoxTh5tICVaB//T+9dYRhJca/PCEyCC+C34CUNQ4zScLXiXlOmEh5mG0uxqE
+	 2L6Pyy7QdcnGSpb6EMnGSneoDO/EDeyVtKoXRWO1VtAgizfgSVqLhGUbpCgLdOlGJK
+	 hxdOG0LIYSJjJhBvsARyph4nF8bfoe8fTsk0dHdnbG8dKaNS3fe2Swj5EYY8AC//Yd
+	 cg3yJWIUxSCOSeOIJW1y6qs/WdIfzzOCDuA/r/xFZ0tWWW6WyaorcTw07r45++tnf2
+	 wKh2zj/oIFZoA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on panic
+Date: Fri, 11 Dec 2026 22:35:37 +0900
+Message-ID: <undine-1796996137261913470-222f9e161b44fd5b@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-262952@kernel.org>
+References: <20261211085052.19721-1-mhiramat@kernel.org> <sashiko-outbox-262952@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -79,101 +58,43 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-MFC-PROC-ID: gqimR9SVfOmA9EoomWMI1oZAek01Yd0_fnXiGk3ixh4_1796994502
-X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
 
-Steven,
+On Fri, 11 Dec 2026 09:06:00 +0000
+sashiko-bot@kernel.org wrote:
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+> [Severity: Medium]
+> Does this wbinvd() fallback flush dirty persistent ring buffer lines held in
+> other CPUs' private caches?
+>
+> vpanic() calls panic_other_cpus_shutdown() before the panic notifier chain
+> invokes rb_flush_buffer_cb().  In stop_this_cpu(), secondary CPUs only run
+> wbinvd() when cache_state_incoherent is set, so they halt with normal
+> write-back ring buffer lines still dirty in their private caches.
+>
+> Because wbinvd() only writes back the executing processor's caches, a
+> multi-CPU system without X86_FEATURE_CLFLUSH (such as an older 32-bit x86
+> system) can lose those dirty lines on hard reset, causing
+> rb_validate_buffer() to discard the affected CPU buffers on the next boot.
+>
+> Since secondary CPUs are already halted with interrupts disabled by the time
+> arch_ring_buffer_flush_range() runs, covering this case would require
+> flushing their caches in stop_this_cpu() before they halt when a persistent
+> ring buffer is active.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+No, this is an intentional best-effort fallback.
 
-are available in the Git repository at:
+X86_FEATURE_CLFLUSH is mandatory on all x86_64 CPUs and present on all
+SSE2-capable 32-bit x86 CPUs, so the clflush_cache_range() path covers
+all modern and x86_64 SMP systems.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/tglozar/linux.git tags/rtla-v7.5
+The wbinvd() fallback only applies to pre-SSE2 32-bit CPUs. Also at panic
+notifier time secondary CPUs are already halted with interrupts and local
+APIC disabled so IPIs cannot be used.
 
-for you to fetch changes up to a3b0ecd75b4be7f21b68b1f87a8a856a361b701c:
+Thank you,
 
-  rtla/tests: Test reset of osnoise stop tracing options (2026-12-10 16:27:43 +0100)
-
-----------------------------------------------------------------
-RTLA patches for 7.5
-
-- Fix tests reading rtla PID incorrectly on some systems
-
-Several rtla runtime tests get the rtla process PID in a way that only
-works if the system shell is bash.
-
-Pass the parent PID of the system shell used for the test script invocation
-explicitly to get rid of false negatives when the former is not bash.
-
-- Lock the memory of rtla timerlat user mode threads
-
-When running rtla timerlat in user mode, the memory of the workload
-thread may get swapped out.
-
-Fault in and lock all memory before the thread switches to a real-time
-priority, so that page faults don't show up as latency.
-
-- Clean up tracer state after SIGTERM
-
-rtla only exits gracefully SIGINT and SIGALRM. When receiving SIGTERM,
-the tracefs instances stay in place and osnoise options are not reset.
-
-Attach the common signal handler to SIGTERM, too. As rtla runtime tests
-use timeout which uses SIGTERM, this also makes sure tracefs is cleaned
-up when the last test times out.
-
-- Run actions for rtla timerlat top --aa-only in BPF mode
-
-When using rtla timerlat top with --aa-only option in BPF mode, actions
-were skipped by mistake.
-
-Restore the expected behavior shared by tracefs mode.
-
-- Always reset stop tracing before starting instances
-
-rtla may stop tracing prematurely because of a pre-set osnoise option.
-
-Reset the option to zero early so that the race does not occur.
-
-Signed-off-by: Tomas Glozar <tglozar@redhat.com>
-
-----------------------------------------------------------------
-Chaosheng Qu (1):
-      rtla: Handle SIGTERM during a run
-
-Daniel Wagner (1):
-      rtla/timerlat: Lock the memory of the user-space threads
-
-Tomas Glozar (6):
-      rtla/tests: Get rtla PID correctly when system shell is not bash
-      rtla/timerlat_top: Trigger actions with --aa-only in BPF mode
-      rtla/tests: Test --aa-only with actions
-      rtla: Always reset stop tracing before starting instances
-      rtla/tests: Pass non-match argument in check_with_osnoise_options()
-      rtla/tests: Test reset of osnoise stop tracing options
-
- tools/tracing/rtla/src/common.c                    | 18 +++++++++++---
- tools/tracing/rtla/src/common.h                    |  2 +-
- tools/tracing/rtla/src/osnoise.c                   |  2 +-
- tools/tracing/rtla/src/timerlat.c                  |  2 +-
- tools/tracing/rtla/src/timerlat_top.c              | 24 ++++++++++---------
- tools/tracing/rtla/src/timerlat_u.c                |  8 +++++++
- tools/tracing/rtla/tests/engine.sh                 |  7 +++---
- tools/tracing/rtla/tests/osnoise.t                 | 22 ++++++++++-------
- .../rtla/tests/scripts/check-cgroup-match.sh       |  6 +++--
- tools/tracing/rtla/tests/scripts/check-cpus.sh     |  4 +++-
- .../rtla/tests/scripts/check-housekeeping-cpus.sh  |  5 ++--
- tools/tracing/rtla/tests/scripts/check-priority.sh | 10 +++++---
- .../tests/scripts/check-user-kernel-threads.sh     |  5 +++-
- .../rtla/tests/scripts/lib/get_workload_pids.sh    | 12 ++++++----
- tools/tracing/rtla/tests/timerlat.t                | 28 +++++++++++++---------
- 15 files changed, 102 insertions(+), 53 deletions(-)
-
-The tag has been merge-tested against next-20261210 and tested with rtla
-unit and runtime tests.
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
