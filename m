@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002029;
-	b=Y/J4Mg2rus2vhN8kAd+ta8DqsJHh3ZVeAbC5HNqRPmXq7i4L0ApSMc/cYOKXEG69F8nj
-	 hJvh7uBpt82EAd5yrwBhrXgL4Aa0jeHtuocDAAVh8XYRVofdQx83vZlc5oQzrJMzBY1JC
-	 Zmqb2mJr3Z/HkJ6j6UUepPESFC4CUv9kkJxFzgHlwYl5gm+vCrgvVNbsKEq0MXiOvHjR2
-	 J9sXMCrXf9+vlLwNFwSDAdEx1vdCUmZhChqk42hCeYcUNPGK5eFzqcztYQqemTA0O2hLJ
-	 W+IRSngNBVQerCjq9+SXeEKsn2SC+Nv+/sDcvTW1pTVxo+7bkT+SyxL9eMnvA+C0Yxw==
+	t=1797002631;
+	b=00iUEqOfjJZ36jREVFkFcwCrEMUpPfTC8WRTHDV/DAtQmQB1UbByVNQzCaTQu+3/OcIe
+	 ZCTATLzXjstneOoT7H9wD8AtMhp56FJg8YCOfNFQeNmiECsLgPo5k3roRbLeMSStgs8Ng
+	 ur2F/90dZpDzPD8E4gHnCOos7DWsZjqLK+eaBsIRd1GtaHnDS+9VtUYNMUyNRJQ38R/zR
+	 9gxG+wOycFVToEq+VICy1PGTsxVK5KAHWqliE9imMNucS0rUxwN5a34Mlm0D1/spUWzvc
+	 ojyMp4Vy8g+VaiQ+sZq4yUVkCBixIobpkdVQi4jpbgtPR8geLJsXo4R0F7E62BK6S+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002029;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CbzMhZySgKQ0uec7X81hHua51jpuADcxbBLfDT35lzU=;
-	b=jZeazPrIoqH4MO7MA6i4KHWc1ug0VKkUTm/XDzwi5xZCYAiTvKDhIlg0SNhSrA8SPxMn
-	 CxHUUIbMBhREBN4j7nKh2txIDCs9vN2dcPPhiuCNgko0IVFZl5yA4i1liIU9xm99nSfq5
-	 T7bCy9aQpADLbup0BvlFfuEIGKQ4IaIsQfugD+IpXHdkFzy2NYGq81UwiDi3mHyBOGnaU
-	 8a796mejsm85JAjNXkZUROBcuO67BwGm3GFD6Wz1Ghv+ecf+fdSL6EW5xzZnqXBEt4IMj
-	 oSOuSODQshqkAEdpjoXfXxybdC6FAItX3AnEOwshkwKX+m4vAgCUCPoaNaMY1a5+X8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002631;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=S3vS2UC1n4Pu3eyDwkJyfnDAyztS4bJzvsIWv9W33q0=;
+	b=l4aRoGqJhDvL/t38aT7cbk/ane/YJ+OIo56M3twvX9vtqFibewndKnIaC1C4cznfAOBj
+	 KagZaBsgZPjqT6ygT+/952CJausTYrqR6XMp9N8G9lYnG0i7rhbzVFSOfBNNrHHpO4jjl
+	 qlOiWtQ9ftk/2RjXtPFTw4ZyXLoGTWRqha7LcRiZa4iQanHHzsp3ESK4RcMpHSsLKRs3M
+	 99XVbrHtvG/Qw4SPApOaguWAElZY4S9YbS8lY2jSulnC7ClW5/ucAwQaxYyGpcCgEvCme
+	 gWDQAN+v0L4KePZTAEFotavjsI4maBZbQzDiwyStqEw94RX3GI0HjPHGWBcRrMUL+IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHEsj30D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5HEFoZRT;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52AA7606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6A2606A31A;
+	Fri, 11 Dec 2026 15:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHEsj30D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9F7D1F01562;
-	Fri, 11 Dec 2026 15:13:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797002028;
-	bh=CbzMhZySgKQ0uec7X81hHua51jpuADcxbBLfDT35lzU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nHEsj30DlavB79IG9j+Wn2Yzi+kaM5ZWZmtHB5CLN76q7YSskCueJbpjVcsRVUskD
-	 DRORqjY6NPkT+CA3pRh00kpUjEbMCp7nWgrEN60cL/Nft3407LjsFnZD6WOMnOXRwW
-	 Ky02gYqSTm7V/R6HbbSr3oi0lEWUV0XNBrkdR9O6LxRCJKf9kTTX8aNPO9FqcR26c7
-	 FyH0pTdZMTD5EknLdqzymPSkFD7YroHbhBVdga5ubxbDX6iJ6qJPpHxSEyg+5/ysYp
-	 Gb4FW+HTqPODcO1rFM/ReguD1e0M3+Tvsrm++ta2g0/Bejedu7S4ymK2gZjcjhoaJB
-	 w6IkyoCH2B9nA==
-Message-ID: <sashiko-outbox-263796@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 6/8] media: Trace stream on/off when vb2 queues start
- and stop streaming
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Detlev Casanova" <detlev.casanova@collabora.com>
-Cc: linux-trace-kernel@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-v4l2-add-ftrace-v6-6-6204ba8e0db8@collabora.com>
-References: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
- <20261211-v4l2-add-ftrace-v6-6-6204ba8e0db8@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5HEFoZRT
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 67FEC120A90;
+	Fri, 11 Dec 2026 15:23:49 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 9F9BD2000E;
+	Fri, 11 Dec 2026 15:23:47 +0000 (UTC)
+Date: Fri, 11 Dec 2026 10:23:46 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Tomas Glozar <tglozar@redhat.com>
+Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>, Daniel Wagner
+ <wagi@monom.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] RTLA changes for 7.5
+Message-ID: <20261211102346.6101d5ae@gandalf.local.home>
+In-Reply-To: <20261211125813.1140637-1-tglozar@redhat.com>
+References: <20261211125813.1140637-1-tglozar@redhat.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,77 +60,62 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:13:48 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 9F9BD2000E
+X-Stat-Signature: dhaig56i8oanaupdwii676wt7mdwwpsx
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/dDJbcHaNpu0XpqMGKMyLK0aDd+LP/+uo=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=S3vS2UC1n4Pu3eyDwkJyfnDAyztS4bJzvsIWv9W33q0=; b=5HEFoZRTOVCpfFLsCxIhPT1l79UEOPbd9zMKpcC8RbN6mhcO1373atmrNihjTjLWthYil4HCoJRn+EYjF+IXtJ77QdmsOaC0BrZ92FXtMWs/fD3YmCBZd3CEDKyOa/JS/ba/fWqV7x6lXF5M5bZFj3xFeICjNY2783HVh25Atxw=
+X-HE-Tag: 1797002627-588096
+X-HE-Meta: U2FsdGVkX1/JZDtufvGC0rjPkFtVEJmXxL/2QxHWOdX60EbiH5A43rEMW/a7mjUxH3+PAz4UFbf7O9oFmLWJ4hwjZB4RyYUh24giReq4I8DsHuWcE+Zc7iwy2QTewKn28EHqKMBnX7RQmn2hfHpKKPrhiTiovj5EgQpOXOXnKv/teWr2Yv5pZ8PcakKoslOAREF6T6u4v6VIcIWXzmCKFGlIEYbJcw0SlzE46XFgF2iiIIlf5uBwJE8Q+HaB917MKtXTXSCtQoKXEtW9epQ7t7I7PshyczyzLPM3U8DQgDnWnppqs4rpyaBYUsxNW3L5yf/0l/zzc+Ev5qqo1jVxNSvfsQK6Oa93K2uPNf20v6xm7aaucmQ8Yw==
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: vb2: missed v4l2_streamon and unpaired streamoff on
-  write() and poll()
---
+On Fri, 11 Dec 2026 13:58:13 +0100
+Tomas Glozar <tglozar@redhat.com> wrote:
 
-commit ddd997bf36fe0aefca2fa351bbde2c3d7c6b54f2
-Author: Detlev Casanova <detlev.casanova@collabora.com>
+> Steven,
+> 
+> The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+> 
+>   Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/tglozar/linux.git tags/rtla-v7.5
+> 
+> for you to fetch changes up to a3b0ecd75b4be7f21b68b1f87a8a856a361b701c:
+> 
+>   rtla/tests: Test reset of osnoise stop tracing options (2026-12-10 16:27:43 +0100)
 
-media: Trace stream on/off when vb2 queues start and stop streaming
+Hi Tomas,
 
-This commit adds trace_streamon and trace_streamoff callbacks to
-struct vb2_buf_ops and implements them in videobuf2-v4l2 to emit
-v4l2_streamon and v4l2_streamoff trace events when a vb2 queue starts or
-stops streaming.
+Slightly off topic from this pull request, but I tried running the tests on
+my debian test machine and got this:
 
-> diff --git a/drivers/media/common/videobuf2/videobuf2-v4l2.c b/drivers/me=
-dia/common/videobuf2/videobuf2-v4l2.c
-> index 5a1ee5eb9c0f9..fd6a0c7c1a711 100644
-> --- a/drivers/media/common/videobuf2/videobuf2-v4l2.c
-> +++ b/drivers/media/common/videobuf2/videobuf2-v4l2.c
+ ~# make test
 
-[ ... ]
+Auto-detecting system features:
+...                           libtraceevent: [ on  ]
+...                              libtracefs: [ on  ]
+...                             libcpupower: [ on  ]
+...                                libcheck: [ OFF ]
+...                                  libbpf: [ on  ]
+...                         clang-bpf-co-re: [ on  ]
+...                       bpftool-skeletons: [ on  ]
 
-> @@ -604,12 +606,34 @@ static int __fill_vb2_buffer(struct vb2_buffer *vb,=
- struct vb2_plane *planes)
->  	return 0;
->  }
-> =20
-> +/*
-> + * q->owner is the struct v4l2_fh that allocated the buffers or started =
-the
-> + * file I/O emulator. Queues without an owner are not traced.
-> + */
-> +static void __trace_streamon(struct vb2_queue *q)
-> +{
-> +	struct v4l2_fh *fh =3D q->owner;
-> +
-> +	if (fh)
-> +		trace_v4l2_streamon(fh->client_id, q->type);
-> +}
+libcheck is missing, building without unit tests support.
+Please install check-devel/check
+make: *** No rule to make target 'test'.  Stop.
 
-[Severity: Medium]
-Can this miss v4l2_streamon and emit an unpaired v4l2_streamoff when file
-I/O emulation starts through write() or poll()?
+ ~# apt-get install check
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+check is already the newest version (0.15.2-3+b1).
+0 upgraded, 0 newly installed, 0 to remove and 1215 not upgraded.
 
-Unlike vb2_fop_read(), vb2_fop_write() sets q->owner only after
-vb2_write() returns:
 
-drivers/media/common/videobuf2/videobuf2-v4l2.c:vb2_fop_write() {
-	...
-	err =3D vb2_write(vdev->queue, buf, count, ppos,
-		       file->f_flags & O_NONBLOCK);
-	if (vdev->queue->fileio)
-		vdev->queue->owner =3D file->private_data;
-	...
-}
+I have check installed but it looks like it's not finding it. Did I do something wrong?
 
-vb2_write() -> __vb2_perform_fileio() -> __vb2_init_fileio() calls
-vb2_core_streamon() while q->owner is still NULL, so __trace_streamon()
-drops the v4l2_streamon event.  vb2_fop_poll() has the same ordering
-when vb2_poll() starts fileio before setting q->owner.
-
-When the file handle is later closed, q->owner is already set, so
-__trace_streamoff() emits an unpaired v4l2_streamoff event.  Setting
-q->owner before vb2_write() and vb2_poll() (and restoring it if fileio
-did not start, without clearing an existing owner) would keep the events
-paired.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-v4l2-add-f=
-trace-v6-0-6204ba8e0db8@collabora.com?part=3D6
+-- Steve
