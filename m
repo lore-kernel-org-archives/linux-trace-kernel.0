@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025905;
-	b=ZitK8JLbx1UUAHzLw9TgxROgnXWAaDEHlBLTmZYwsUtS9kF67+U7i8O9J26ufICQtOZF
-	 GzuvYYxro4A/vZISTqbAlmWPxNmF491LEjTEQpSN/obTxgq7Tz/zXt2/ojInsAAxjgqIR
-	 YxKRoQnhCftk9+gbiN2Pj07dpbP3ZKN3uP9w79ZimXPfVYo3k6w7Pu+k+NInjKto6Z2Hu
-	 E3jOgFxFBJTOXCc0M9n7f45k7LR9iO0cQNHHfFlcW9W8y9WgwFaLPJx6++PR64vpja1ID
-	 hzPmA1tSUmtwdFVoWlNNH9GXPssvVOJC3XUMTH/tiV9mnOV5xhFHuUGVvY5n1HOSzzQ==
+	t=1797026609;
+	b=IhBHsltaDToT9ho5gvRHkj/qMFASKnHdQ99y9akIE2b8zZuNMwqDytoTRAkFrPkrCtGf
+	 6UZSxjTfpuV9UjFlE/QMHmLwAIBGv5GdD/ihoxjfDf4W90rDWySZ8Nm9D5YvhY7TOlGzV
+	 /93VUgI/qIMrcFh5fxtQI4KBvvi+bztHttbfoFaJ9mEqFjxeL+IWYCmmcrGHtduFxJFLx
+	 OGsITdzB3ybCwPEzyK1TanSJyWoh5uobXoeHnGe2lvmI16ZDWNAoLSdllocbB7zswar+/
+	 TMeOyqMNI7kEmTSyRyhUnW5ynTD/FzaBrRy23oUjSFjxKfEiV3Rqu3zWNVLG/FdK7qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026609;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=pJbxwiLIKYBgvxB+xYCZWafxT4J33PH1NeKqqHD7l7M=;
-	b=XrdIUSRAA8Kh6F4D7PhWn91oSbXHw0HXW+yYjNgTQtUMWq0ANo3+c+ARaRWndrysEYj8
-	 2YsJ1to7npD/YK06jykDPGV2ClvDOifME/zG49Xdb1NBErORiD4bJVnQ9Xtk1r9rs9NFN
-	 rmSeIVrV9nOdQYO8ETpRv16dWqttBy6NFVGPTWXYntlj+zgsQ9UtwScosYCxXarpuUpTP
-	 YRNfCJPjVveSQWl/8QjV4OKY5GIByrQk8NmAkf9MJPP2qWENMIYOSAXaZ7PIoFFRp3pNe
-	 7xheqEisMUG5mjI0hKM0S3CymcIq2GqFN+VrOjrA9eHEv+XPSFi7utBY0OX60ArghpQ==
+	bh=nhMG3Zq7b+mBsPCjWUMzvEMvorolrapOYIg75yM0KqQ=;
+	b=gVvCGx0VRNtRwfIbKo20WRs8NWW9rtzfaiyGJpBjHmWgkzmjqHyZK12qaIc4JT0ZAjRN
+	 SJ+0vqNE7Ey8wjqXCgGDg0xXnw/CvW1OZDldeSbEJ7oLOhxqeqc0jBRQJQGSGoRGXbIyv
+	 zj/xRW4th16Je/M7yBLIO1Cb/h0Xz0aghC9Y+syw3fBJbkgvBJczjxW5pcQBBO0C1Tz4X
+	 XPeO2+lbukcPt3WDm0BiY8edIZFMH8qDKdd8rcv4nialrMvk2cRPBnJJiZm+zASMrSjEy
+	 ILRRB3zCUCVIKugQi2CPTxU8k6yZQX9IRLr85vqy1CaXXbU7tDHxlwJ5Qur9Od8lsdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jqX37Zkt;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=FXFxltE5;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A40B606A32D;
-	Fri, 11 Dec 2026 21:51:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A40B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F079D606A329;
+	Fri, 11 Dec 2026 22:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F079D606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jqX37Zkt
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id EB890160B6A;
-	Fri, 11 Dec 2026 21:51:42 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id C1EA36000B;
-	Fri, 11 Dec 2026 21:51:40 +0000 (UTC)
-Date: Fri, 11 Dec 2026 16:51:39 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=FXFxltE5
+Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id F1ABCA0C01;
+	Fri, 11 Dec 2026 22:03:19 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id 4F97920025;
+	Fri, 11 Dec 2026 22:03:16 +0000 (UTC)
+Date: Fri, 11 Dec 2026 17:03:15 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>,
- sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] tracing: unwind trigger state when event enable
- fails
-Message-ID: <20261211165139.5555e6c6@gandalf.local.home>
-In-Reply-To: <179633353385.76038.9601717840954822239@skku.edu>
-References: <179633353385.76038.9601717840954822239@skku.edu>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Lawrence Lin <deduce@gmail.com>, Petr Pavlu <petr.pavlu@suse.com>,
+ Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
+ =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
+ <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
+ Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261211170315.3a0fc351@gandalf.local.home>
+In-Reply-To: <20261211093604.7a207671@pumpkin>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<20261210170918.983659-1-deduce@gmail.com>
+	<20261211093604.7a207671@pumpkin>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -64,243 +76,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: C1EA36000B
-X-Stat-Signature: xa1xtbn586n1sj336f7yx7nxgtiwhgr4
+X-Rspamd-Queue-Id: 4F97920025
+X-Stat-Signature: 15wg3fbd6swxc1cgymkfkexhkkmqbtjd
+X-Rspamd-Server: rspamout03
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18Ld0byVWWsBrK2JK8J+dNtYPRtv5L2apY=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=pJbxwiLIKYBgvxB+xYCZWafxT4J33PH1NeKqqHD7l7M=; b=jqX37ZktGpk6euVP8Yvrxkti2L9V1zqD/LQfU5/VP4pLJmtH5PlyOE0vPhARjROAPe0OJpI+YLOtVrnRlKsIpgOvWerTCOFvjnOD0GlZNVix0uS+4ZqViHpPMISQTLbnvgm83q3Rb/F30skGJw6lT1BpRX0ez6D9cVFep/DKBms=
-X-HE-Tag: 1797025900-307240
-X-HE-Meta: U2FsdGVkX19b+TEVd9Qe5T0OFSHHuojU76pf7oAWks2QRkW6OznYL79weJLFmqB6bA1kH73xMSfcGR57mR3AtWe3dJZhll94v2MBijrH7c/toQ7Us3zdTFj3LBk5tUzq4X4GhCEqMiI4zXZc8xkUXH5N05Ob+1t0ZtogbAm8PJjPsBe1G+86dmDJjm1HxOfpfq4kczaqUu5sQcTWfwwj1z1z0TI/ysQINepmLQMggSZetjTmAObHVxYkHwg9G2w80OeIo/6MowxXUb1SxFbEZ806P80KHkDPaUiKvHRZztYJKtaWExr7Oa93vOsSKXLHUCF5ggn92BlJ1Vymmgd9xQBUXV/MSN34
+X-Session-ID: U2FsdGVkX184tbUFJ+U33JDUNzF4MGOR4qQ9L4kRn38=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=nhMG3Zq7b+mBsPCjWUMzvEMvorolrapOYIg75yM0KqQ=; b=FXFxltE534cJQ7bgcejW9MuV7w5xAUfC8YXBOhFWAD5hY3hwpHpj7JWvWBT1MGnt5obOyZrPdaW3Apfb/xr3gtQ0KdsnjSSJephC5wiTM1YGpELhY3H6VQZ2E419O5lFKADr2KVFdiPAk+mZzWIFM8Lc62gsSzBufRwWl6/j3lM=
+X-HE-Tag: 1797026596-606150
+X-HE-Meta: U2FsdGVkX19lZTHSssuAL4+4XDDUC6+j8c/TAJazVsO094eRPzWCQwVnKHRxatUaFGgPa+5mdQwCq3rfic1h3Z9vMXr7S1XGsz04C4BlVpAlO7i9C6Ndtkr1i7V+cTFKrqVwP4eFcdzCcrnLOvfa6uJh5ChqCyS5zZNmNwxCdR19OIWL5cZrRzgsi97aug0DGPJFnjkcWL7sAKqJK7UWMMzCzjYXYqs+Q/hWAr4PMAX6jMk7GteiqstNKj3jC78MKV/r6tAAp4JtboOb2GeiU/RjDBvyH8pjWdss926gHYc7aeVynoS9PPFBfU32Ct1LCr9twbi26ljYMl4c/9BwVCT05gFebQS/
 
+On Fri, 11 Dec 2026 09:36:04 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-The subject should be:
+> On Thu, 10 Dec 2026 11:08:45 -0600
+> Lawrence Lin <deduce@gmail.com> wrote:
+> 
+> > They differ on a module whose local symbols were stripped. After
+> > "strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
+> > ftrace locations:
+> > 
+> > - for-next disables those 8234 records and lists them as
+> >   __ftrace_invalid_address___.
+> > - v3 zeroes them along with the weak ones, leaving 7723 records. This
+> >   is what the sashiko review of v3 pointed out.
+> > - The build-time kernel keeps all 15957 records, as the weak ones were
+> >   decided before the strip (kvm.ko still loses exactly its 18). But
+> >   with the check gone the 8234 are no longer disabled, and reading
+> >   available_filter_functions hits the WARN_ON_ONCE() in t_show().
+> > 
+> > So deciding at build time is the only one of the three that tells a
+> > weak function from a stripped static one, but ftrace_module_enable()
+> > then still needs some answer for records without a symbol. If it keeps
+> > the check for them, it is back to what for-next costs at enable time,
+> > and the build step only removes the placeholders.  
+> 
+> Just zapping the reloc type a build time doesn't work.
 
-  tracing: Unwind trigger state when event enable fails
+Why? If they are unused weak functions that code will never be executed.
+Why do we care if it's updated or not? We just don't want them in the
+ftrace tables.
 
-On Fri,  4 Dec 2026 14:07:00 +0900
-Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
-
-> trace_event_trigger_enable_disable() increments the trigger and soft-mode
-> references before enabling the event. If event registration fails, it
-> returns the error while leaving those references and the corresponding
-> flags set.
-> 
-> Trigger registration callers remove the failed trigger from their lists,
-> so later cleanup cannot balance the leaked state. A callback can remain
-> registered after its trace instance and event file are freed.
-> 
-> Undo the soft enable, clear the recorded and trigger-mode flags, and drop
-> the trigger reference before returning an enable error. Have histogram
-> and event-probe registration remove failed triggers without disabling the
-> already unwound state.
-> 
-> Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v3:
-> - Move the soft-mode rollback into __ftrace_event_enable_disable(), as
->   identified by the Sashiko review, so direct callers also balance sm_ref,
->   trace_buffered_event_ref, and the recorded flags on registration failure.
-> - Leave trace_event_trigger_enable_disable() to unwind only its trigger-mode
->   bit and tm_ref.
-> - Rebase onto trace/for-next.
-> 
-> v2: https://lore.kernel.org/all/179632407670.3855722.18244996359414774386@skku.edu/
-> v1: https://lore.kernel.org/all/179620737571.2194197.8563884881260690416@skku.edu/
-> 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> A reproducer is available on request.
-> 
->  kernel/trace/trace_eprobe.c         | 36 +++++++++++++++++++----------
->  kernel/trace/trace_events.c         | 16 +++++++++++--
->  kernel/trace/trace_events_hist.c    | 25 ++++++++++----------
->  kernel/trace/trace_events_trigger.c |  4 ++++
-
-Hmm, each of these look like they should be their own patch. That is, none
-of the changes in each of these files are dependent on any of the other
-files. So they are technically separate bugs and therefore should be
-separate patches.
+Or am I misunderstanding something here?
 
 -- Steve
 
 
->  4 files changed, 55 insertions(+), 26 deletions(-)
+> The full list of relocated mcount_loc addresses is needed to patch out
+> the calls to mcount.
+> For x86 the 'call mcount' could be converted to 'cmp $mcount,%eax'
+> (both are 5 bytes) in the .ko file at build time.
+> But that won't work for calls that aren't in .text or for architectures
+> that have absolute addresses in call instructions (nios2 at least).
 > 
-> diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-> index f65393fb1c10..6f1b5bef0427 100644
-> --- a/kernel/trace/trace_eprobe.c
-> +++ b/kernel/trace/trace_eprobe.c
-> @@ -575,12 +575,27 @@ new_eprobe_trigger(struct trace_eprobe *ep, struct trace_event_file *file)
->  	return ERR_PTR(ret);
->  }
->  
-> +static void free_eprobe_trigger(struct event_trigger_data *trigger)
-> +{
-> +	struct event_filter *filter;
-> +
-> +	/* Make sure nothing is using the trigger or its private data. */
-> +	tracepoint_synchronize_unregister();
-> +
-> +	filter = rcu_access_pointer(trigger->filter);
-> +	if (filter)
-> +		free_event_filter(filter);
-> +	kfree(trigger->private_data);
-> +	kfree(trigger);
-> +}
-> +
->  static int enable_eprobe(struct trace_eprobe *ep,
->  			 struct trace_event_file *eprobe_file)
->  {
->  	struct event_trigger_data *trigger;
->  	struct trace_event_file *file;
->  	struct trace_array *tr = eprobe_file->tr;
-> +	int ret;
->  
->  	file = find_event_file(tr, ep->event_system, ep->event_name);
->  	if (!file)
-> @@ -591,9 +606,15 @@ static int enable_eprobe(struct trace_eprobe *ep,
->  
->  	list_add_tail_rcu(&trigger->list, &file->triggers);
->  
-> -	trace_event_trigger_enable_disable(file, 1);
-> -	update_cond_flag(file);
-> +	ret = trace_event_trigger_enable_disable(file, 1);
-> +	if (ret) {
-> +		list_del_rcu(&trigger->list);
-> +		update_cond_flag(file);
-> +		free_eprobe_trigger(trigger);
-> +		return ret;
-> +	}
->  
-> +	update_cond_flag(file);
->  	return 0;
->  }
->  
-> @@ -606,7 +627,6 @@ static int disable_eprobe(struct trace_eprobe *ep,
->  {
->  	struct event_trigger_data *trigger = NULL, *iter;
->  	struct trace_event_file *file;
-> -	struct event_filter *filter;
->  	struct eprobe_data *edata;
->  
->  	file = find_event_file(tr, ep->event_system, ep->event_name);
-> @@ -630,15 +650,7 @@ static int disable_eprobe(struct trace_eprobe *ep,
->  	trace_event_trigger_enable_disable(file, 0);
->  	update_cond_flag(file);
->  
-> -	/* Make sure nothing is using the edata or trigger */
-> -	tracepoint_synchronize_unregister();
-> -
-> -	filter = rcu_access_pointer(trigger->filter);
-> -
-> -	if (filter)
-> -		free_event_filter(filter);
-> -	kfree(edata);
-> -	kfree(trigger);
-> +	free_eprobe_trigger(trigger);
->  
->  	return 0;
->  }
-> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 4722d9a8b222..efa9641dd6cb 100644
-> --- a/kernel/trace/trace_events.c
-> +++ b/kernel/trace/trace_events.c
-> @@ -912,10 +912,22 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
->  
->  			ret = call->class->reg(call, TRACE_REG_REGISTER, file);
->  			if (ret) {
-> -				if (cmd)
-> +				if (cmd) {
->  					tracing_stop_cmdline_record();
-> -				if (tgid)
-> +					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT,
-> +						  &file->flags);
-> +				}
-> +				if (tgid) {
->  					tracing_stop_tgid_record();
-> +					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT,
-> +						  &file->flags);
-> +				}
-> +				if (soft_disable) {
-> +					clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-> +						  &file->flags);
-> +					trace_buffered_event_disable();
-> +					atomic_dec(&file->sm_ref);
-> +				}
->  				pr_info("event trace: Could not enable event "
->  					"%s\n", trace_event_name(call));
->  				break;
-> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-> index d4702ad4e003..0fe78eda3f45 100644
-> --- a/kernel/trace/trace_events_hist.c
-> +++ b/kernel/trace/trace_events_hist.c
-> @@ -6701,18 +6701,23 @@ static int hist_register_trigger(char *glob,
->  static int hist_trigger_enable(struct event_trigger_data *data,
->  			       struct trace_event_file *file)
->  {
-> -	int ret = 0;
-> +	struct hist_trigger_data *hist_data = data->private_data;
-> +	int ret;
->  
->  	list_add_tail_rcu(&data->list, &file->triggers);
->  
->  	update_cond_flag(file);
->  
-> -	/*
-> -	 * On failure the caller undoes the registration, and
-> -	 * hist_unregister_trigger() can only find the trigger here.
-> -	 */
-> -	if (trace_event_trigger_enable_disable(file, 1) < 0)
-> -		ret--;
-> +	ret = trace_event_trigger_enable_disable(file, 1);
-> +	if (ret >= 0)
-> +		return ret;
-> +
-> +	list_del_rcu(&data->list);
-> +	update_cond_flag(file);
-> +	if (hist_data->enable_timestamps)
-> +		tracing_set_filter_buffering(file->tr, false);
-> +	if (data->cmd_ops->free)
-> +		data->cmd_ops->free(data);
->  
->  	return ret;
->  }
-> @@ -6990,7 +6995,7 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
->  
->  	ret = hist_trigger_enable(trigger_data, file);
->  	if (ret)
-> -		goto out_unreg;
-> +		goto out;
->  
->  	se = find_synth_event_call(file->event_call);
->  	if (se)
-> @@ -7000,10 +7005,6 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
->  		hist_err_clear();
->  
->  	return ret;
-> - out_unreg:
-> -	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
-> -	/* The unregister frees trigger_data, skip out_free */
-> -	goto out;
->   out_free:
->  	remove_hist_vars(hist_data);
->  
-> diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-> index a2487ad7fef8..bb917fb0df56 100644
-> --- a/kernel/trace/trace_events_trigger.c
-> +++ b/kernel/trace/trace_events_trigger.c
-> @@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
->  			return ret;
->  		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
->  		ret = trace_event_enable_disable(file, 1, 1);
-> +		if (ret) {
-> +			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
-> +			atomic_dec(&file->tm_ref);
-> +		}
->  	} else {
->  		if (atomic_dec_return(&file->tm_ref) > 0)
->  			return ret;
+> I wonder if some of the work could be done by the module loader?
+> It has access to the entire .ko file.
+> (I've not looked at the module loader code.)
+> 
+> David
 
