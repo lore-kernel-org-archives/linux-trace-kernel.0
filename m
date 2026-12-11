@@ -1,71 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019824;
-	b=07FPPPORzfIt4G7402/nxl5VndelGcZIB0y6E/fapaykZUqy8/SbFXI+my8B9jK87o1T
-	 C3UvtC+cvNG2ZxTeNA7Aseve4P6+2wLk+bm5JoiF/Hwvx+ZIEFhsG2EfyWQgwVWxrCTjl
-	 olGLcYQtiTHF3Ny4Qm6LtcEu6ho8WVgFkWMm8ncAJvvEuZ4oZvcbePZrHeM0Ssu4VgaGv
-	 6sps5GeowMmS4LIDdKxDRI7URIlqBbi+89cEGfOb4RKemp1b/HHZ565BSLGYEMzIyv6Ne
-	 EFbxudJvgfiqLm3IzbtkixLMscMm4+TNKl5ctmKgxnNTYu2V5tEjtusPI1iH/4/x4jg==
+	t=1797024394;
+	b=bV6VisHAuGGjf+HTopse+zx6ERRKlDGdpMoxHk1vzRASAugsuusUgNYXEdtkVVPzKmEX
+	 gUX91S+eLoSIUDIx7wK7kNm85HWvoowfDTQPDO8+1KEcnN97g8hleT/RgBVNO9Dyo9lj2
+	 K75C3fMw6aYqFn+rebap54Ax2tK60ebCesRSVtJee2ttFpIKtAgRWQaxKqcG3woCatXIU
+	 7z8HuTX7p+q9cogi5MZJGbCrbuSz1FVKOSZvSNIgSTj5yFDCfH+kaAFeYY2KKEVWQHW3l
+	 RjgfgealJ5/FrhFEv4kdfbJczOzB5hx9I/cIuzvNPB7NFy7vI4/7DV0rucLQzBUq0Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019824;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=;
-	b=47iotum4QeVUYIeJAtGIx7kYgoDyAB/TpVmJddyInAUkChcsf1CH/h2m70reQBdeVgeF
-	 NlOCetcwOtAKWu/F46DI3QjwfXTa6LIv1ubD+VVZGJul5P3HJLgl5Oq12rMBZCwaxi9sw
-	 qGHSQVnOgedwJ16wmY6kLILc44X/WsaWog70AyzioXxmL/haRVmvcYqu4RrQDcp5++NIs
-	 NijjkNy/uoZoAWumhgove2w//TP7ul1NTkQOnEqVM/s1oej4tLeZsIgHd4/OTpSJYJs2c
-	 dbB7j+vI1fV4PyFwSdcgquO8Ln5rQ53a2IFqjsSIHv+W94D0iiZ6Sif7AXTKwIzrhFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024394;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=;
+	b=pJYfEKOW0RzLrX5pw/0mBgEWvrXMXuFhLZyQiJknflT1D9fzE+kNeOSc9l+sMssI5O7z
+	 l6gY+yfICXRQClvsngYyQQWWRbhCr1906GzCdA2k2CYj3P264Xzz5ypxzcX8y98wmfZ5i
+	 T2laqOeafLxsOwG5+R1ERUqu/zCWOO4CFv5Fm6g9oZzFM9h2oCVcftL2EwwQxmGB+4CN3
+	 A7IHPb6qqNknwDcMx0slH+4ZngyfPCY0lUdN+ow7JBRmDmFoqQuRejZk9Cax1bpVUxShB
+	 E0g5Qq2eaqW0WD53sYKaF1HPA9KYT2Lb7hR/zm/TgqsDAPdeb5KeS9zIsz43y4ucHMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MDKzwnsk;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3TNQ2nPM;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D8B606A31A;
-	Fri, 11 Dec 2026 20:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE986606A327
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:26:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE986606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=; b=uziN462LwJIPTyZuZcnxF2c2+f
-	d8xBpxsTn2Gb4iM4KCsoDYytmZ/aJiOZmSe/enZs/dJmEhm8C4yR4iLddtEDr+87MCKXxejWL0b+B
-	TAmVjbVskpi7CO6AzxVoqXvggSZOPoS44F9lus6pC8g/nURQVMPnVXFwiGSzb2klJM8CW58TdJSrH
-	yKRliD5DGB4IRf7umSZ8AXQTBeWMMZWjXwZjjY7yzuohUlUmceesRIRWibzqC4gc48YZASMbbmaoG
-	k0N2RWOVO0sFjhEZU8up+pcg4fCwquNl/rHrk3YMoxKGf2vSu1M/zqR0C3DQ0PAlyJZaeflZlO7pd
-	5MqEp2Ow==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6wc-00000001syk-2koZ;
-	Fri, 11 Dec 2026 20:10:18 +0000
-Date: Fri, 11 Dec 2026 15:10:14 -0500
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-Message-ID: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
- <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MDKzwnsk;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3TNQ2nPM
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id DD7C2EC01B0
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:26:32 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 16:26:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797024376;
+	 x=1797110776; bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=; b=
+	MDKzwnsk9tUsXPzxYG66MMTn31IdjE0l4AZ6EXXom+bxD5uQTv3wQrbzscSMTbNH
+	M5as+hWSOiRnam7rN3zuTQWqajlFTMtJ9OIV49OGRtNzqiB24DN1WZF0JUUGitBa
+	TzJqFuvTgGTUFg6aAlzQ/ghAdzrXua336hOvqR4b5xifMkrFkn5cHM3iecyQhXKX
+	nyY/Bv0wEMUmwnXmA/sqY6ovpvXatsW2RwI2wbOr3R70Fkcydy29KPuhNjsGxaX0
+	BMrz0Rmw0qpZaVf5Pc/SYHCPR/r7FqO8py+3wfYmNxq3sVbVSnRCDpyl1xzmr3bs
+	KxErZhDflwUmSPCQsCfVGA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797024376; x=
+	1797110776; bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=; b=3
+	TNQ2nPMqFHxLgblPkbW1k/MHOs+SD85II4KQP29ePXWxYKU9UDKdRHw9bj3fyVc4
+	x3YVXrGJE4pPgvWjd4gbQEgY0kBC4Z3rim5LIuUf7wwidd7o41rH9T5hHU/JB6+J
+	aZmqzsHxRCJpdTtfFOhBeiu+OoKWxa5EXNh9IOuXgJF0+2Vn/n7LTa6QSpXmsBwM
+	pP8SCpuMevLrE+11WIcSh9W4ZSPG9uLsKnVp85F1iOm8VoVtrkHOhPLdfa0pCIZK
+	cBYQeyPE4lqXTg0mfadrHThDSGUt5CbgG+eOuypswdqFhfl5r3qQ1X1elIlh1L9I
+	gqpBpkQmmmo/2l0VjNDVg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797024376; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LXRyYWNlLWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:WXrOIIoQyKqIf/juQHSYL6cQbtv21DtRd3GygGh2pHs0hqj
+	RJnzFktUL7LVWq59GTHAqd5SP2bI8fQbWlxjZyZCJx+4WnaxVDZLvzQAhHnbJioL
+	ep3WkwlS2q2mNo4sAq89qmXYZ+puDWtIzdpYEpkj4skMxI+SkHk+k7T3X0gw7zdV
+	rvffVV1BmuP1VslRUoKc+SvSRQEL+LpKIu/aWGzwc9BtX2LRpPPL2e1K9DV9/B0k
+	YZtwqaWSArW59GATbUKjL0l9fPpVzqv8Q4zqoQ4CUnjgT+oqRIuVjYm5yKHAOzBC
+	Nr0sQVg/iM7Y1H+1aWIMh0tgp2jIA5q9wzO+qkA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:geBU2ylk5b8iSatfb0xIoGzRkTh37yt2ypJljcGreSk=:TVmLoRyIP0U0wVPn9uPxpac8U8dvmg/YzRkW9/4oTYk=;
+X-ME-Sender: <xms:bGocawcnMvfMLYERd5oZphw17F2kwq5cZ2tmea1UceoDEs57zLMjvA>
+    <xme:bGoca9C7bTf9qYtwciZES-ZR4FfynnwZ_GdBelGZbDE3TT67Mt1_g-3SNunl_MMJZ
+    AG79K2ky08nGjl-lBXICkPIYu3_MdIoq99ezTj0Ekq7Tjr3YSNLoNL-sw>
+X-ME-Proxy-Cause: dmFkZTEQJ6LxGvFwe1PnDE+g2Q15OghgRprsJWcAvFT6xV8XfoZJnm5FDpiNRDK5Pp3N7M
+    Zfp+dF4Eybd/5EHgvYw49XZyuyU8CblrxmLa51YnQSUa6lY7FEemgAJVNE+gNbO7TQL8zX
+    RW3tMu5aAhrmMz/hao4bQ2dL1Ehh7XD+kKyK4IOHyJiJ8xmI0qgC5fHzmfY9Vbd5KaBwGN
+    mIFxHGBuvIGxVOjNGEZ2G9IoouTh7bSBxlcVddFPzHUKkRdfmUkrZy8uxdZwSD2uGVRsRW
+    AnEXiC4/0za1TcR0egngl8ndyYVviDDDldk5pIRST2asQbtCR9efnVZt5hlqQ1yrWz6KCv
+    1pG1mnN9/NYM9MGqg31RjNfNxUZKeLdJMrewP0PWwDVIyxXuZsKuElQ/b9g5LV3b6mRrb8
+    r/vxoGSex7Wvif5CFJmC3q+FFMC/1gbGZ0RRhbAweMXYrDxEZSurT5xVdBWFBRDlEL2JEH
+    qwxYI32UbkiG1YZit9fIA9oKTO2QHiFTFSAMXrFvxalkSQoMknNeT+mx9Pywby4f0T9aTX
+    dz9HGuGi7kNwtby4jvluIfQKqr7lcLjWwjQBycbikvvT7nRReS7aHHWxnTgRxlCVM5QP0C
+    0btPrEcKwkJsk3FR1tRexYdWUgw6dxKsCcHfqtxi0P6FNNATFk4XPbPrgEcQ
+X-ME-Proxy: <xmx:cWoca6-ws5takan60byUJBTxg0YKr8VHStf5jcXY-b4vJ_BNhmB3gw>
+    <xmx:cWoca912tzIMk-Tfzmsnmm09UjXcIQVmTxHXnjttZFGKKDMtoCbGYg>
+    <xmx:cWoca9e75Mp-Ny1OftHNTxmvUqgmNR4i6NYyMasJJdd662XEPogbwQ>
+    <xmx:cWoca3CjfY-kh1WXcG_2AUEgdB16c2TJzE9XiPhHDdfMspxSzjPAwA>
+    <xmx:eGoca7RnLaKsuHmMxAxQFj1M-DWgQPE4Lwto1DCCv2QBOzkdkG0hj2Ip>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8FFEF32A009C; Fri, 11 Dec 2026 16:26:04 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -75,57 +115,92 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+X-ThreadId: A3GrfuC-YVK7
+Date: Fri, 11 Dec 2026 22:25:44 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "David Laight" <david.laight.linux@gmail.com>,
+ "James Houghton" <jthoughton@google.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <7fbb1a2c-6806-471c-8520-214fe20a1e82@app.fastmail.com>
+In-Reply-To: <20261211163818.108a6263@pumpkin>
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com>
+ <20261210100636.08ecfdc4@pumpkin>
+ <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+ <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+ <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+ <20261211163818.108a6263@pumpkin>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
+ NULL
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
-> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
-> > On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
-> >>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
-> >>> +++ b/mm/madvise.c
-> >>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
-> >>>  		return -EINVAL;
-> >>>  }
-> >>>  
-> >>> +/*
-> >>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
-> >>> + * @folio: The folio
-> >>> + *
-> >>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
-> >>> + * marked even if it is not lazyfree yet.
-> >>> + */
-> >>> +static void madvise_unfree_folio(struct folio *folio)
-> >>> +{
-> >>> +	if (!folio_test_anon(folio))
-> >>> +		return;
-> >>> +
-> >>> +	if (!folio_test_dirty(folio))
-> >>> +		folio_mark_dirty(folio);
-> >>
-> >> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
-> >>
-> > 
-> > It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-> > will now use one.
-> > 
-> >                                pte dirty   folio dirty   folio dirty
-> >                                                           + patch 5
-> >     64K                              922           683           490
-> >     1M                              2902          6493          4089
-> >     16M                            38996        102127         62346
-> >     64K, 3 other threads           10303          1377          1003
-> >     1M,  3 other threads           12191         11341          7440
-> >     16M, 3 other threads           65322        139170         87777
-> > 
-> > 
-> > 
-> > The pte is cheaper for a large buffer in a single threaded task, but it
-> > costs a TLB flush on the next MADV_FREE. 
-> 
-> You'd assume that if you unfree that you actually want to use it and write to it? :)
+On Fri, Dec 11, 2026, at 17:38, David Laight wrote:
+> On Fri, 11 Dec 2026 10:32:26 -0500 James Houghton <jthoughton@google.c=
+om> wrote:
+>> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de>=
+ wrote:
+>> >
+>> > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote: =20
+>> > >
+>> > > If we could make "runnable without an mm" compile-time enforceabl=
+e,
+>> > > then I could get behind the static analysis argument. might_sleep=
+() is
+>> > > a useful preexisting analogue. If might_sleep() could be made
+>> > > compile-time-enforceable, then we could make the current->mm check
+>> > > compile-time-enforceable too. =20
+>> >
+>> > I think I'd also prefer a compile time option here, but perhaps
+>> > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+>> > turned off in distros and mostly used for debugging, while
+>> > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+>> > and by kernel/configs/hardening.config, though the default is off.
+>> >
+>> > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+>> > itself, as both the current->mm check and the object size check
+>> > deal with runtime detection of usercopy bugs that can lead
+>> > to data corruption. =20
+>>=20
+>> Putting the new check behind a Kconfig (that generally =3Dy) makes se=
+nse.
+>>=20
+>> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+>> on failure (and its checks are more expensive). I think many
+>> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+>> want the new check.
+>>=20
+>> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+>> EXPERT, default y, in security/Kconfig.hardening) is probably best.
+>
+> Hiding it behind EXPERT doesn't seem right.
+> Isn't that usually used for options that are likely to break things.
+> Can't you just make options like HARDENED_USERCOPY enable it.
 
-I guess if you want to use it instead of make better numbers for ASCII
-tables.. ;)
+I think hiding it behind EXPERT is fine here, though not absolutely
+necessary. The "config ... if EXPERT" pattern is common when there
+is an option that is dangerous to be turned off for normal users.
 
-Thanks!
+    Arnd
