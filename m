@@ -1,111 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954126;
-	b=rEHtGJ8BkgVCmfzwo9rnArmPYb5UJhRnwxeNoRZVsNrVaH1j3cv+NPkMBcKsv/ACkncD
-	 6oHFM555V7RFOMDjwat1JsEGCuOhEeGcPbRn3gZqgkGSzcMFQ59VKrIhUNyEhzusRG8aQ
-	 ogh5BaKfbzh/3veA8u3lCy/RJJiJAevOG7tHte0Q8G/mmZIff4QurGPjA2lYo0BCcuVae
-	 L7rGWe+lQW29YcUDd4kgC4ZVcCkK28ClQ4/VDV9D39iPpPpuEKCR2TXDoYl1v8qZn72Qy
-	 W1xKjpEjAcqncgtLeDpobuCbuZCRjNv6cG2ou4gGPqtBUzoylPtY4QbMXGXVCAiHYOQ==
+	t=1796962689;
+	b=G3sxwrxFBFK7C61w8DC2VYTPhNKrKfXVp4Y9SzKgFxLFlzE+xb5U/NT6VhUVj+1+YzfC
+	 5mZeHPtXpw/FZZIw9kurMJDi00n9r3eeqt6Nt3uNTvrr6WFWh4beULQ1+BVaFCYCKrxrM
+	 tlyMOx+h87VCkAM6LpBiQBzsoxCS+QHtfAFDAcwf2N8LMI4gkNtA5JDkvPuhLx7RnUY9S
+	 OCBhncYPdk25zFbmBD+htyaRrAfu7w6JPAOTMLSXWcyPF74iZ29+/8/IJxVJBVpeMm383
+	 izVoLqnMuMzAObKvAjS+77SssOwD58Azo6hH0KJJedADx/iyDNAhvKNLgjx3pYIxWWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BcN83Bf3SG8xbEFeIxRT+g5RRLqrw9Um3aKc+Gc0Sas=;
-	b=TLKQ056uGS1x2s2A0y4Vcl/Igm516KfmcHhPU2zljEiNoYQMpLSGOuOlYzq/K6HoB7BI
-	 w1NS7K4+QC+RyrafHMS1wrykR2YrT0lRRj8USrskDW23Icd/N0HEp+a+0A+KOmMhFqdwK
-	 qPKGz/lMq0d9yC0OlDmkzNwFsDZIv3UPShQq4ayuoUnLbDcin3ID4y+n1i+2v2VeDfsv0
-	 J4T4Bach/E6LaR8/15YWP+OWQ1Ykqzh/tXD725/70j6hNosi9wCnUxN6iGKD+b+WYSFCW
-	 7NPNGNm9JERQ2mWb5tfwzky3rkz+MCcHCzD0aAcMFYkvu6WTHJR78gSGGE7S9mn7ITw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962689;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
+	b=XcDLLrjieD5In/X9Th+C6elrrQtacReul31Z6Wfh9P3j804TxzmggwTBROHNUg+2WZn7
+	 wx7YkDUO6HqmJJMo75PcaMiPieYpiphGIycCMf8BpE+6fbpY+SMKTCqBbVJnkfBGSOM6O
+	 Cd1Z8NJ1k0DrASCPMeHkCaR/E4EW5JpL4O4YCuN/MKHSauU/7c8zOIKAFPiGOUwdmKRnQ
+	 vgMXEIxOq6bQQptGZ0XBXShglwxsgPwOtctoex5xQB/C5TmefpMGPshPu2RaFWq5ULmWA
+	 IMSzXaQowvjHA1/04iLl0/hp+aDpMzLL3oL0QS6O7jxZbp29niVThLWTkhwPOQgsluA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfRjh6vy;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B8D606A325
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B8D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F918606A31A;
+	Fri, 11 Dec 2026 04:18:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F918606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfRjh6vy
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-949589c1495so35852285a.3
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:55:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796954124; x=1797558924; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BcN83Bf3SG8xbEFeIxRT+g5RRLqrw9Um3aKc+Gc0Sas=;
-        b=MfRjh6vylbFav3EurwyBscCtEuuLkv20ochf93T8tpsMSm69FFAesYD810Y+Pgs9Kd
-         cAbdTdPaKzTdNJYGsLiyQYL8ga4NE9qVbFQ/mzR+1qNmaRN1eep2HsvwF0GTGXM8TWhM
-         GVmLUT40p+RxKWe6Tk2GETE4VJo0NQ+tpOKZvpAoS6ApyyXRJiTBFSqDI7auSbLGIS6x
-         WZqX9NmtPEZE5DzHJ9zXF8XtIAsnp7ilVWIkboGAeWRFBeMNsbbMHOQi3TOERNcKiax2
-         fFq+bFhgoXCe5aDa3yWr3HF8Hu4wMGyPr+sJHcfQVU+z/jsSuO5gtYuCnC7/GC9C/uKS
-         qDtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796954124; x=1797558924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BcN83Bf3SG8xbEFeIxRT+g5RRLqrw9Um3aKc+Gc0Sas=;
-        b=YgHpxSAq65yIVlnp4a9kYU5S5EOr4qx137lv8uFq6lBNTgLsTE/r5iR2YDRs/GTHO5
-         xuCsdwniZwzcuOX7Aio7Fc3tWH4JUTMCDmCyBwE/LgqzMbVffzR3ko/2ryG0Is6ZSR4N
-         ptiaMg96FRMR+2qB9c3K/i6DITXLh+w90TqyhrJY4Py+XLklv6JtLtEUw/cuLlUjwnKC
-         kH83FlrbT/m1Lf+USpu6AZo7KagZAH69DcO0M6a6EyXNA1v4NcoyIttXRfolw3GmALQP
-         pPNd8bTi0jXiFa++qAMwuqTBHsbkmRxgBxxI7OFsMsSgIOy8pcoUtn7w7wnPHog89FO1
-         NpFg==
-X-Forwarded-Encrypted: i=1; AL+hErF2AmPZuos65JAWGZA5ms6Pv+JJXtsboske2dMnuDGMHDlAmLQYy84XodAhf39ARVhJgR9jbBSpHfIACJIYPX9kZmw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4r9bJ3v27PLXj8HpPINMloZPWpDOfLlgYEl2a7m9qOk8cX/Lw
-	MdVmRmp42dA9E6VMjdibL2X6xb3w5ZToyoS58hcs1wWtvYKSlvatWwzv
-X-Gm-Gg: AZFdTZc5BpqdM9luQ1YyKJiLbFUM7FpAiMhSCgHJlwofBeZdnhKfDgtBZb14oSfUXmG
-	fisDNfaDqF6czVxkx10f1gU4fnmhw7tGbE1CwKI0jbfkYrA/fYaEJU3TEWdYVEx2R1UA4xk+tRt
-	2L6lf+QxRtoCCZJDC74JWphBj5h1ytkqVCUi789XcyP7sowBRirgxfia4xsq0SXQ/dNsIUR5+gJ
-	cGZhKn/p75iI2ehTvuoaDBANYTXRoSqmrPaydBEea86HCCBu5ZZSDUwkGivDTYpHmYnF/YiLVTV
-	DngWuH44/BlhYFQQ+ClzYwq+Uuy0RfItK4G+Q9WnNzPgfdPRH3QO00+XtJ3y8AebYesaw9nNWRi
-	ttwjqn+AoH3GoNNCconbHaUUxpa1Ag5ygouHzH1W0no/dKKdwr3IVNohfAhEaeOjST3ioxfttwR
-	2/rDIqvzGFMTwDwkvciSJ2St6cUDMUovrfdVc8lyJYrQI0HUAolWujvASPzW7FTuq/vSbghHS0m
-	0t8tyyohyIMwRIxe8D8PW8yEtH9j0prxpGKOkf6WCy74EpAQrgiyj1sCgQVnwBOzZoamGqXhOCd
-	5ly+RySh3Gp68BVXBQd4XKryf3amWupO1pVve66vEzlPR4ZLiYEXihcZcT6CC6nmAAZ61xVzZ3Z
-	j6ppfPjmmEddz+7DNfBhKjWpuMGZEkjCdTg==
-X-Received: by 2002:a05:620a:25c6:b0:949:bba7:5708 with SMTP id af79cd13be357-94ae6deed4fmr142698085a.56.1796954124070;
-        Thu, 10 Dec 2026 17:55:24 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm106127685a.24.2026.12.10.17.55.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 17:55:23 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	x86@kernel.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Paul Walmsley <pjw@kernel.org>,
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8620340E00B8;
+	Fri, 11 Dec 2026 04:18:06 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id sRQZXi7qWja9; Fri, 11 Dec 2026 04:18:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796962684; bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=amiNVFrcU4vOHNyuKyHDf7CJ4ZlLNYrhSQ56nVdn1JBdIqqNrkMUe2HqfnAGhPtL8
+	 OGRq0DEOtmpKPnH5MSnwS2jtbkNxNGKwynuqIw/Bi+gQ0H161yZcUeiHKQwzkytKrU
+	 EPS5LAhLglN+2fKhgIu24OdsGE7ezdgLZDYZ02jkXVw0AVCrEHTFN2IbdKjzcAkUga
+	 W8kF2TBAQxo5U4WrnQS3AR42+xJV8dl+q/TTj/RUVGIaBUq7zzm5NOQjamuaJKPgCP
+	 jcgqBdiS8eCxRbjq58uSLVLK16Ckcb40wW/2jUXn/lZFDhiGOYM6jOPyCcYlle+MwX
+	 4hlShW4LTdS9IHWIZpqF7OMzHkE20JFdtZd3A7goI+xiiA20A6Zhdjtrkk4p5ru1gg
+	 1qqmbBdLVbJhh0Xzfyke0PZXk+MgIc+U7hPB4QMwxL1o9sLcKMfrQVIMfw985gUL6l
+	 FKS7h9HJ95g1JIrCTkrlRm+U+vv3qSKpWJUabquVS+09F03G55beR34FIBgZPnQ30b
+	 BOPynvoBcUZVCh0cqnmTTDeo/mOqUaq9qsyt3IJsursbOi/mw50lPkwDYooXrk001v
+	 B3lfyC6upxfeE7Sn125EmAkG7rhhKR2u6+WK8iebbuO9RssDxLk4HnJyUuHTSYJB9D
+	 cisZDjkqn/4y2YRpsyWzWgSA=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5BDF640E0219;
+	Fri, 11 Dec 2026 04:17:02 +0000 (UTC)
+Date: Thu, 10 Dec 2026 20:16:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Heiko Carstens <hca@linux.ibm.com>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v3 2/2] rethook: link the node before replacing the return address
-Date: Thu, 10 Dec 2026 17:55:02 -0800
-Message-Id: <20261211015502.55084-3-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261211015502.55084-1-evanfengff@gmail.com>
-References: <20261211015502.55084-1-evanfengff@gmail.com>
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -115,200 +120,75 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
 
-rethook_hook() replaces the return address of the probed function with
-arch_rethook_trampoline, and only then adds the node to
-current->rethooks.
+On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> Yep. But it does help in the review workload for me. When I see sashiko
+> responses to new patches, I'll read them before reading the patch to make
+> sure that sashiko's reviews are not bogus, and let the author know if they
+> are. But if sashiko's reviews are fine, I just wait for another version
+> before even looking at the patches. I'll read the change log to see if the
+> work is useful or not, so the author doesn't do too much work fixing
+> sashiko issues when I'll nak it anyway ;-)
 
-A stack unwinder that runs in between, from an interrupt or an NMI,
-finds the trampoline address on the stack but no node for it.
-rethook_find_ret_addr() returns 0 and the stack trace ends at the
-probed function.
+Yap, same here. I do like Sashiko's reviews, even if they're wrong. Because
+people need to explain why they're wrong. Either way, it asks good questions
+which hopefully makes the author reflect on their code.
 
-arch_rethook_prepare() does two things: it saves the return address and
-the frame of the probed function in the node, and it replaces the
-return address.  Move the second step into a new function,
-arch_rethook_set_return(), on the five architectures that have rethook,
-and let it store the trampoline address with WRITE_ONCE().
+We have an internal Sashiko instance which lets people talk to it and do
+a back'n'forth with it until the patches are ready for human review. I'd like
+to have that for LKML too so that we don't need to pay attention to early
+submissions, where the silly stuff still needs cleaning up.
 
-rethook_hook() now fills the node in, adds it to the list with
-__llist_add_local(), and only then replaces the return address.  An
-unwinder asks for the node only when it finds the trampoline address,
-and by then the node is on the list.
+> Agreed, but I've been of the mind set that the human looks at the code
+> *after* AI has finished the review. A human should look at the AI comments
+> to make sure they are not bogus, but when the AI has comments, that patch
+> falls to the bottom of my priority list until those comments are addressed.
 
-__rethook_find_ret_addr() walks the list for the unwinders.  Let it
-read the list pointers with READ_ONCE(), which __llist_add_local()
-requires from a reader that interrupts the writer.
+Agreed. That's what I try to do too. I ask people to address the comments by
+either working them in if they agree or saying why they don't agree. And if
+you do that, you've pretty much taken care of review feedback.
 
-Fixes: 54ecbe6f1ed5 ("rethook: Add a generic return hook")
-Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
- arch/loongarch/kernel/rethook.c    |  8 ++++++--
- arch/powerpc/kernel/rethook.c      |  8 ++++++--
- arch/riscv/kernel/probes/rethook.c |  9 +++++++--
- arch/s390/kernel/rethook.c         |  8 ++++++--
- arch/x86/kernel/rethook.c          | 10 ++++++++--
- include/linux/rethook.h            |  1 +
- kernel/trace/rethook.c             |  9 +++++----
- 7 files changed, 39 insertions(+), 14 deletions(-)
+> Agreed. But I have stopped having to tell people to fix the stupid things,
+> which AI has been good at telling them about. But at the end, it is a human
+> that makes the final decision.
 
-diff --git a/arch/loongarch/kernel/rethook.c b/arch/loongarch/kernel/rethook.c
-index db1c5f5024fd..0ae0714d2f46 100644
---- a/arch/loongarch/kernel/rethook.c
-+++ b/arch/loongarch/kernel/rethook.c
-@@ -18,11 +18,15 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
- {
- 	rhn->frame = 0;
- 	rhn->ret_addr = regs->regs[1];
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* replace return addr with trampoline */
--	regs->regs[1] = (unsigned long)arch_rethook_trampoline;
-+	WRITE_ONCE(regs->regs[1], (unsigned long)arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
- 
- /* ASM function that handles the rethook must not be probed itself */
- NOKPROBE_SYMBOL(arch_rethook_trampoline);
-diff --git a/arch/powerpc/kernel/rethook.c b/arch/powerpc/kernel/rethook.c
-index 5f5f47ae82cf..70bbdf055549 100644
---- a/arch/powerpc/kernel/rethook.c
-+++ b/arch/powerpc/kernel/rethook.c
-@@ -32,11 +32,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
- {
- 	rh->ret_addr = regs->link;
- 	rh->frame = regs->gpr[1];
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* Replace the return addr with trampoline addr */
--	regs->link = (unsigned long)arch_rethook_trampoline;
-+	WRITE_ONCE(regs->link, (unsigned long)arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
- 
- /* This is called from rethook_trampoline_handler(). */
- void arch_rethook_fixup_return(struct pt_regs *regs, unsigned long orig_ret_address)
-diff --git a/arch/riscv/kernel/probes/rethook.c b/arch/riscv/kernel/probes/rethook.c
-index 5c27c1f50989..b69c0dbf4242 100644
---- a/arch/riscv/kernel/probes/rethook.c
-+++ b/arch/riscv/kernel/probes/rethook.c
-@@ -19,9 +19,14 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
- {
- 	rhn->ret_addr = regs->ra;
- 	rhn->frame = regs->s0;
-+}
-+
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* replace return addr with trampoline */
--	regs->ra = (unsigned long)arch_rethook_trampoline;
-+	WRITE_ONCE(regs->ra, (unsigned long)arch_rethook_trampoline);
- }
- 
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
-diff --git a/arch/s390/kernel/rethook.c b/arch/s390/kernel/rethook.c
-index af10e6bdd34e..ce651b66eb4a 100644
---- a/arch/s390/kernel/rethook.c
-+++ b/arch/s390/kernel/rethook.c
-@@ -7,11 +7,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
- {
- 	rh->ret_addr = regs->gprs[14];
- 	rh->frame = regs->gprs[15];
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* Replace the return addr with trampoline addr */
--	regs->gprs[14] = (unsigned long)&arch_rethook_trampoline;
-+	WRITE_ONCE(regs->gprs[14], (unsigned long)&arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
- 
- void arch_rethook_fixup_return(struct pt_regs *regs,
- 			       unsigned long correct_ret_addr)
-diff --git a/arch/x86/kernel/rethook.c b/arch/x86/kernel/rethook.c
-index 85e2f2d16a90..15ec718d4bea 100644
---- a/arch/x86/kernel/rethook.c
-+++ b/arch/x86/kernel/rethook.c
-@@ -120,8 +120,14 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
- 
- 	rh->ret_addr = stack[0];
- 	rh->frame = regs->sp;
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
-+
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
-+	unsigned long *stack = (unsigned long *)regs->sp;
- 
- 	/* Replace the return addr with trampoline addr */
--	stack[0] = (unsigned long) arch_rethook_trampoline;
-+	WRITE_ONCE(stack[0], (unsigned long)arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
-diff --git a/include/linux/rethook.h b/include/linux/rethook.h
-index ba60962805f6..bf2f8e38c4ae 100644
---- a/include/linux/rethook.h
-+++ b/include/linux/rethook.h
-@@ -68,6 +68,7 @@ unsigned long rethook_find_ret_addr(struct task_struct *tsk, unsigned long frame
- 
- /* Arch dependent code must implement arch_* and trampoline code */
- void arch_rethook_prepare(struct rethook_node *node, struct pt_regs *regs, bool mcount);
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount);
- void arch_rethook_trampoline(void);
- 
- /**
-diff --git a/kernel/trace/rethook.c b/kernel/trace/rethook.c
-index 87a27f3aa4a6..b1cba17c2b40 100644
---- a/kernel/trace/rethook.c
-+++ b/kernel/trace/rethook.c
-@@ -197,7 +197,8 @@ NOKPROBE_SYMBOL(rethook_try_get);
- void rethook_hook(struct rethook_node *node, struct pt_regs *regs, bool mcount)
- {
- 	arch_rethook_prepare(node, regs, mcount);
--	__llist_add(&node->llist, &current->rethooks);
-+	__llist_add_local(&node->llist, &current->rethooks);
-+	arch_rethook_set_return(regs, mcount);
- }
- NOKPROBE_SYMBOL(rethook_hook);
- 
-@@ -209,9 +210,9 @@ static unsigned long __rethook_find_ret_addr(struct task_struct *tsk,
- 	struct llist_node *node = *cur;
- 
- 	if (!node)
--		node = tsk->rethooks.first;
-+		node = READ_ONCE(tsk->rethooks.first);
- 	else
--		node = node->next;
-+		node = READ_ONCE(node->next);
- 
- 	while (node) {
- 		rh = container_of(node, struct rethook_node, llist);
-@@ -219,7 +220,7 @@ static unsigned long __rethook_find_ret_addr(struct task_struct *tsk,
- 			*cur = node;
- 			return rh->ret_addr;
- 		}
--		node = node->next;
-+		node = READ_ONCE(node->next);
- 	}
- 	return 0;
- }
+Yap.
+
+> One thing I've started noticing is the AI code tends to be harder to
+> maintain. One specific thing it loves to do is to duplicate code all over
+> the place.
+
+Yah, that's the taste aspect lacking, I think.
+
+> I guess it could be taught not to do that, but for AI, duplicate code is not
+> an issue. But for us humans, if we make a change, we need to know where
+> those duplicates are. Having helper functions is much better.
+
+It probably will learn over time. And if you have your own AI session where
+you keep telling it what exactly needs to do, it'll learn some design
+approaches over time when you keep asking it to do it this way or that way.
+
+> That is just one example. I'm sure there's more where AI's code generation
+> is great for the current environment, but it may not be best for adapting
+> for later changes (unless a human tells it to).
+
+Yeah, same experience here.
+
+That's why I always say "pfff" to all those "coding is solved" chest-beaters.
+You do you if you think that, I will check everything AI does.
+
+In any case, AI does help in some cases but in others, it actually adds to the
+workload. And I certainly can't stomach all those submitters sending AI
+patches with a wall of bullsh*t text commit message which, after wading
+through, is fixing some stupid error handling corner case.
+
+Yeah, no.
+
 -- 
-2.39.3 (Apple Git-146)
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
