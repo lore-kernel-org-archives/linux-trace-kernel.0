@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027311;
-	b=nq9cUFYOiQeREWXkyXL8yiMwp/kKuRr+DvamyRRxnOe9RN9fhNTpgigAbDJZQUy+aEPt
-	 VDty5h0GiQMJPGHPVReNiEPnHBCzpDNln7apVkc4WEv47toBLCPKQL9rJX/9oj7RcDpcT
-	 rE5ml0MdgUb8qMFQe8PqETUpD9ErF53MAovJ+Irxd2Qf8gY5pOtocBXoY41rKdlfNd3Xn
-	 FbTtZjoB/DdnYCz8lVgKWpaYcYU5jidr4mmtbREZFPXDm+RqEMaZObFvp7WJdtuslP5b6
-	 ctq83moGPkEru1IxVUE7hGQE+v0Yc0g79ksZ5K8Mqtvnl3VgOz8zqXvhVRA2qQa4MCA==
+	t=1797029383;
+	b=nG66hLY7GGldBxt+PeJwW3RLCydID0pulRS4uQ3leljNdtJ4FyLQSqo5BTZcEIciod63
+	 5OvDKi3LMHQlz519lqeKvTtW7Y+StddxISfzllzMwtey4hmonXEGY6fwFLacV89ZEdqoK
+	 ibQN3PjsQXrR/Qu51SC01z2biAxjDsh+jZxVwtHqzjztHfc1Z5tHsgUMxyXJcWkkSHS5B
+	 g1yDkp4CpO8YNB6faMrxwQ+wvgkj8WxsK7rbCWG29uhyLS0St72Is/v/FjuHYFPqYscz4
+	 qqKO0EWlbf7K1WG9Pe4oNTentjTL4gQd8dxW+bbGbwV3QKw/SXdeNTX7hclXEAMD60Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027311;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=1p/HkQQxKppsug9IU+ctdAGA/bxzdkT/ZkVgUV8yfac=;
-	b=idNXxPdQvJhOt5/FlgmuGZh0WqWjU+txAYs0FLVzkLsR1wq4JtS7StGv2IfLFN8V3n4E
-	 GCZF9c01G8Onb6NDXIVgKvyThWBmaVGQtB2cQDfvB+LjXDm9Xt+N8dd8BQI5JZjGn52+i
-	 8sAqxSJfaaDTJFdznz2UhG7Jtv/BExawcxRECeWf9yqqD9RL6T/PnOrR+FtYzsHQnaQCm
-	 FKSRO6mICYxKDmSPVGbFklp9j9f9JTG/uD2U+uWm3l36d8F6R8LCNLW7K156aBiuFaxts
-	 zSA9SoBWuV/WxRRCbA9NOfQDK7AQpKa4kdtpTHY4p2eu9BM16hl22jCawvWhUoJCyOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	b=c9BTisc51ANDz+MkrzrYLhHfyiK0+3R5HNaXX6sY0a956rSff+Bb3rdW7zwAWRO60V7W
+	 ocuE0E9KEJ1p5p7+XkiHDVQpKNqmeprZO4XOpxGDgm4RFqGZ9m9E7hn+U2e1yOU0C7vx6
+	 F+SyQUEtWob1x2e/P06gIyZ1E4zstFrP/C/BzcgK3X67JRXNpIAY0v1mlZSYmUc9D7JiN
+	 0zQZd7dTlnUvDpKJZrSwJKV1/fFfT5Wvy++553CZ0wugnsonREpZskndjwewhS+5eaaCL
+	 rJZajEhVX2eliT0bY2O1nHZK4LpRNmPYFffJmrcmpsCYZr8qAmdG63TBydWr72JePVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qBl0lRuo;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29DC606A327;
-	Fri, 11 Dec 2026 22:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E29DC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EC5606A31A;
+	Fri, 11 Dec 2026 22:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qBl0lRuo
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4151AC0B8C;
-	Fri, 11 Dec 2026 22:15:08 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id F07442000E;
-	Fri, 11 Dec 2026 22:15:05 +0000 (UTC)
-Date: Fri, 11 Dec 2026 17:15:04 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Fengguang Wu <fengguang.wu@intel.com>,
- Tom Zanussi <tom.zanussi@linux.intel.com>, Tom Zanussi
- <zanussi@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] tracing: compare named histogram expressions
- recursively
-Message-ID: <20261211171504.3b8aa53f@gandalf.local.home>
-In-Reply-To: <179654229702.483753.11725242665592417659@skku.edu>
-References: <179654229702.483753.11725242665592417659@skku.edu>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635791F01562;
+	Fri, 11 Dec 2026 22:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797029383;
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SLlqhto8cbOyJl7GeNbHxVRWwVViqfDbWfMc/GO7+6h5eLOMH/YWnev5KkqfmErsJ
+	 Ys8uEc7aUhOZ3Z5vZZ5H/mmvdaaPseN9jWTscSOUnLg3Pgj3edrs8iGctNZ2AOjGIp
+	 ubt/j7DaZVEziUpnkrVS39c/cMm9T5yeBKomJeROT+oW/jtMsAQVsIEtn3ZstzUiRL
+	 R1GpmGcUSwMoMq84OzxzzdlpNxnBeJ3WTEXqGqBnhWOiYIlx97oncFrDeepmypmSVy
+	 gHHZMuDEviWT4g2/nKfDWLP33wk3h98z+vqAAniBDcElHP4/WXJXh7FrKuJf75hdpP
+	 MZOvYBqe8S/SA==
+Date: Fri, 11 Dec 2026 22:49:28 +0000
+From: Will Deacon <will@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 3/4] mm/mseal: remove VM_SEALED_SYSMAP
+Message-ID: <axx9-G3OGqIwTPWk@willie-the-truck>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -64,137 +95,67 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: F07442000E
-X-Stat-Signature: ora5sbqpuzwgjud6xc9ezgf3yqjm334f
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18iZTVlMCEgIPtzAyxwIkRR5Ol7QLmhDdQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=1p/HkQQxKppsug9IU+ctdAGA/bxzdkT/ZkVgUV8yfac=; b=qBl0lRuoRsQd2fkCLstvDJXtt88fHqAoR9LTkKNXl5zKN8OwFU81VQafrOeaY0dFiGm7m8Z1NBQY6FIhFonXII5V6d4P1GEQKrn06NpPEiAnu9AK6fE0IatvJdUSse1Kpokh8oH1/Xg0hUFaWcT19LZUDm9pS4i8GPr1Hbmo6Ys=
-X-HE-Tag: 1797027305-288222
-X-HE-Meta: U2FsdGVkX19NLi7Lt0E7mntwqy/Pxh8wiDrgfAj1mqiQWd5m+k0FpK/qk3kBb7D4gA6/HfWqCTkoyrNPX3Mxbl8juf+qlmoNMiD6wisIhafcWdxo26eANBjTtCYMGPb89JdcZIx9I3xkcNcTSDH6ts6Uify6sMKfjNRf3Fume3acFSRe528a9a8DIlY0Fxz2fUS3ZFswHB1d4WUgo7c4ebojO0TMrkoD2tSQjzW3Bv52Ym5ACQfR0JEsl5YGsAeZlbr6+ssQKq/MQI+w7fXQoKUhJbYNhCrTUXXiRACVVYo9BSaMPrm7FIqywLPs//Z3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 
-On Sun,  6 Dec 2026 17:07:19 +0900
-Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
-
-
-  tracing: Compare named histogram expressions recursively
-
-> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-> index d4702ad4e003..94928d8f4919 100644
-> --- a/kernel/trace/trace_events_hist.c
-> +++ b/kernel/trace/trace_events_hist.c
-> @@ -92,6 +92,7 @@ typedef u64 (*hist_field_fn_t) (struct hist_field *field,
->  				void *event);
+On Wed, Dec 09, 2026 at 07:32:57PM -0500, Chris Down wrote:
+> __install_special_mapping() now seals system mappings itself, so
+> passing VM_SEALED_SYSMAP to _install_special_mapping() no longer does
+> anything. Let's remove it from the callers, and remove its definition.
+> 
+> No functional change.
+> 
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  arch/arm64/kernel/vdso.c     | 9 +++------
+>  arch/loongarch/kernel/vdso.c | 3 +--
+>  arch/riscv/kernel/vdso.c     | 2 +-
+>  arch/s390/kernel/vdso.c      | 2 +-
+>  arch/x86/entry/vdso/vma.c    | 5 ++---
+>  include/linux/mm.h           | 6 ------
+>  kernel/events/uprobes.c      | 2 +-
+>  lib/vdso/datastore.c         | 2 +-
+>  8 files changed, 10 insertions(+), 21 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+> index 50596dab23f9..542adc47cd02 100644
+> --- a/arch/arm64/kernel/vdso.c
+> +++ b/arch/arm64/kernel/vdso.c
+> @@ -127,8 +127,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
+>  	mm->context.vdso = (void *)vdso_base;
+>  	ret = _install_special_mapping(mm, vdso_base, vdso_text_len,
+>  				       VM_READ|VM_EXEC|gp_flags|
+> -				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC|
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+>  				       vdso_info[abi].cm);
+>  	if (IS_ERR(ret))
+>  		goto up_fail;
+> @@ -254,8 +253,7 @@ static int aarch32_kuser_helpers_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, AARCH32_VECTORS_BASE, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC |
+> -				       VM_MAYREAD | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_VECTORS]);
 >  
->  #define HIST_FIELD_OPERANDS_MAX	2
-> +#define HIST_FIELD_DEPTH_MAX	4
->  #define HIST_FIELDS_MAX		(TRACING_MAP_FIELDS_MAX + TRACING_MAP_VARS_MAX)
->  #define HIST_ACTIONS_MAX	8
->  #define HIST_DIV_SHIFT		20  /* For optimizing division by constants */
-> @@ -6474,6 +6475,57 @@ static bool compatible_field(struct ftrace_event_field *field,
->  	return true;
->  }
->  
-> +static bool compatible_optional_string(const char *str, const char *test_str)
-> +{
-> +	if (!str || !test_str)
-> +		return str == test_str;
-> +
-> +	return strcmp(str, test_str) == 0;
-> +}
-> +
-> +static bool compatible_hist_field(struct hist_field *field,
-> +				  struct hist_field *test_field,
-> +				  unsigned int level)
-> +{
-> +	unsigned int i;
-> +
-> +	/* Three parsed subexpressions plus one modifier or alias wrapper. */
-> +	if (level > HIST_FIELD_DEPTH_MAX)
-> +		return false;
-> +
-> +	if (field->flags != test_field->flags ||
-> +	    field->fn_num != test_field->fn_num ||
-> +	    !compatible_field(field->field, test_field->field) ||
-> +	    field->offset != test_field->offset ||
-> +	    field->size != test_field->size ||
-> +	    field->is_signed != test_field->is_signed ||
-> +	    field->buckets != test_field->buckets ||
-> +	    field->operator != test_field->operator ||
-> +	    field->constant != test_field->constant ||
-> +	    !compatible_optional_string(field->type, test_field->type) ||
-> +	    (!(field->flags & HIST_FIELD_FL_CONST) &&
-> +	     !compatible_optional_string(field->name, test_field->name)) ||
-> +	    !compatible_optional_string(field->var.name,
-> +					test_field->var.name) ||
-> +	    !compatible_optional_string(field->system, test_field->system) ||
-> +	    !compatible_optional_string(field->event_name,
-> +					test_field->event_name))
+>  	return PTR_ERR_OR_ZERO(ret);
+> @@ -278,8 +276,7 @@ static int aarch32_sigreturn_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, addr, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC | VM_MAYREAD |
+> -				       VM_MAYWRITE | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYWRITE | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_SIGPAGE]);
+>  	if (IS_ERR(ret))
+>  		goto out;
 
-There seems to be a lot more conditionals here than what was deleted. Never
-change something in a move. Always make it two patches. If you need to add
-more conditionals here, add that first as a separate patch. Then have the
-second patch do the move. This way humans can know what changed.
+arm64 part is fine, thanks:
 
-In a move, the deleted part should be almost a 1 to 1 comparison with the
-added part (with the exception of changes needed for the move itself).
+Acked-by: Will Deacon <will@kernel.org> # arm64
 
--- Steve
-
-
-> +		return false;
-> +
-> +	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-> +		if (!field->operands[i] || !test_field->operands[i]) {
-> +			if (field->operands[i] != test_field->operands[i])
-> +				return false;
-> +			continue;
-> +		}
-> +		if (!compatible_hist_field(field->operands[i],
-> +					   test_field->operands[i], level + 1))
-> +			return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
->  static bool hist_trigger_match(struct event_trigger_data *data,
->  			       struct event_trigger_data *data_test,
->  			       struct event_trigger_data *named_data,
-> @@ -6481,7 +6533,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
->  {
->  	struct tracing_map_sort_key *sort_key, *sort_key_test;
->  	struct hist_trigger_data *hist_data, *hist_data_test;
-> -	struct hist_field *key_field, *key_field_test;
->  	unsigned int i;
->  
->  	if (named_data && (named_data != data_test) &&
-> @@ -6506,23 +6557,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
->  	}
->  
->  	for_each_hist_field(i, hist_data) {
-> -		key_field = hist_data->fields[i];
-> -		key_field_test = hist_data_test->fields[i];
-> -
-> -		if (key_field->flags != key_field_test->flags)
-> -			return false;
-> -		if (!compatible_field(key_field->field, key_field_test->field))
-> -			return false;
-> -		if (key_field->offset != key_field_test->offset)
-> -			return false;
-> -		if (key_field->size != key_field_test->size)
-> -			return false;
-> -		if (key_field->is_signed != key_field_test->is_signed)
-> -			return false;
-> -		if (!!key_field->var.name != !!key_field_test->var.name)
-> -			return false;
-> -		if (key_field->var.name &&
-> -		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-> +		if (!compatible_hist_field(hist_data->fields[i],
-> +					   hist_data_test->fields[i], 0))
->  			return false;
->  	}
->  
-
+Will
