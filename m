@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979324;
-	b=b77MVNxQFvMJNMDUldMkjyYvsIk0wDcM9jGQbwrtM56HGgzICUsMHhWG7A5Vw2xYmwke
-	 yBeVD/irHM3tpygWr83bVoH+cMdSchXGOUXSTyw9A8eVDqgmBcN8kmMBvdkjLxmGRxF/1
-	 pbZSY5RVi+8tYt+G1I4gdJodW+UD9e6lUJBkkDFi4kJO9VLV1lD6DCI5Gr2AoeK+RaN4V
-	 nrkJ9/Cx34jF6/ZG+HV0zs/C2g9YE9JPWjSAP+xhbrtQbadKfXW5x6JScaoTUw9RhNrk+
-	 jz1ROytgE5DRde3OTH50iEw6IwagmUS2jWbtSm8+/gMAVzWwlupuazdJF5aZJnUCMGA==
+	t=1796979961;
+	b=LBgTGnnI2CsyqEEsjvh/A0kXKsbhyPFSKA4/+PmUB+iz18uBhNFpdtfPg8gZp//XcTGl
+	 AtVZ46c2SJkXcdJvnZlWuhRPnENplB3CTILRq091I4WrlmHfAoezKIDoMJaFrnnb9nXdE
+	 H7dJ6IwcaZvUV7w8L2bYOqoX/rO/CLKGIHuQX1FSSPDcEoruli6rsoeaYQqeH2BlrGTqY
+	 rZPljUnZmdIIRjPDdjyKAg/zP6k4V016umzKgAgx6Yf1MJLxDWNZtC6cB0kaamdYRvOHz
+	 1pTksAqen5pr9OP0A/olWXpBQ2exVK0xTx0B6EnjpId2U+GkmHtARYq5+RM7a+hMvRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979324;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=lYcGBTnvF8PLGwXqaTaS036Gug+kRR7cnnTk7n270A0=;
-	b=j1osw9njI2UaAVmSK6D8dPWH6QsI22VztQ68CW01U1hX7w36ogaSkjbwDNbq2O9yL8UF
-	 HYctQRWi8oaBKUhfj79GSKFT6wr0sSVc0IzfxcA11rWcwMd53hIfPZ4XMDk2UugNnEjYz
-	 A0avtN3Jhp3HjXhKfa+uyA9oRZXI4IYJH4LIXtRy2UsSTtXcHeSqNKjwNbR5hNz5G5+TG
-	 NwDHbok1xCo2Yddk+sZbf/OE/7hsYduUIYAcpt2HenkLeWFUT7WlsFXCX9bIvrqREWwjp
-	 xzDA+MJOivxS/M5OILBGGsBj30Tpu/pqC1swI+bb1mzgN8Y8UX5a5vM8WUEbaPCCt7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979961;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=T3dBMv5ZmnQx1JG0dLyVbyS9ZPRA9EJ0JHnRIE/U/VE=;
+	b=UVO+Aeev4Z/c1YwZe1zXUPww9xjcySwm7Z5aanBeL9XesChR6rHNRNJ/f4c+0X8ydbX/
+	 LPBF0E/A+8JkQvqH+mQPTBK06pXGU6ZLVimHqn0kWDETrVYUsp7NqPoknyueRpgYbsF0F
+	 KIyO6Q21U3waxCFqpj4fjcfOYLq6udPsB58pPnzNPww2asvO1MEkuIxatLUEoPaRT71Io
+	 yY6/u/TVGhxa4b+SLycGlEbNLpKOzhYglq46s/pRN054dO8UjPtoNTyWi9ucEBaCMVRxs
+	 XzZI17u9P/HEnIjXeFmZPHWOIMPUkrNF8Ifmb+hrHgWMdEI+detVtv+54ICMUykEAJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=K1UVVaR+;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=R04C46u+;
-	arc=none smtp.remote-ip=23.251.234.3
-Received: from e234-3.smtp-out.ap-northeast-1.amazonses.com (e234-3.smtp-out.ap-northeast-1.amazonses.com [23.251.234.3])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl+5hUQr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EF0606A698
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59EF0606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208DB606A684
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=K1UVVaR+;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=R04C46u+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796979323;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=lYcGBTnvF8PLGwXqaTaS036Gug+kRR7cnnTk7n270A0=;
-	b=K1UVVaR+xaQb5Y7XRmllycsOXXL9Fhw0gOF2zrwbhRHgYNbtjibk+Q7TQtId1xW2
-	kdmjS94a/ps+u9bTHYqwZzCTL/z7UcQEViJ7NWObDZg7+0YQU8cDzEBW1iZuRNCVa6k
-	vfyfd/LYupb69pKzFJYMWFlAcGeNR6Cm+/b2KtruH3T28TrGQdyhP0BTgKtP84t8SN8
-	1/PwwPPJ88eF9X5zcBiR8C0AcsAS8lXb5N/9Sh5YphkA8p+xmv03hOiai5B3WH1+gMF
-	ZsUkwiksSraHQyFk0eBSXyIph3ewlivCn7/vlQ2tE8bXBz3LG28xW3NFluK4wZCaf+q
-	NEllhaF4ow==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796979323;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=lYcGBTnvF8PLGwXqaTaS036Gug+kRR7cnnTk7n270A0=;
-	b=R04C46u+XnsrIVetSdxzq7qP66e/kqyazsgjzpL+U3XQS3BupyJc70IvSJBbUc7U
-	0uiyjRXBRlwv+aKbxpYau9q2QPNgUi6UmvNOw+5MSV1AczAtEtAMu+HpHxXewAePRxf
-	HhfrReo+QvHH2nQnjzfAvpm2H97oAtf+63PN9T9A=
-From: Customer Care <care@chinamailservice.com>
-To: linux-trace-kernel@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8C?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl+5hUQr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937011F0093B;
+	Fri, 11 Dec 2026 09:06:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979960;
+	bh=T3dBMv5ZmnQx1JG0dLyVbyS9ZPRA9EJ0JHnRIE/U/VE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Fl+5hUQrqTS6ch3SZTh4htJx8k0JLDNcMWg3VMNtqhTT1Ga0pJQadDI/2QQdX+PwR
+	 PTD2ppeV5vcpDn8V3cYZdwmZQ2dWWut+gBvTGEVFq0YGdy4GteekQ9wNwG1JGt+Myd
+	 wBPJGx1fPFS2cHcgk0L7zNzYSVk0K2gCpLqq3G4Sxv1tShVikVFEQu80/8Vi/RNviD
+	 apGZB2qz0fQhJjV+gP4VZZRI9GNi5Fc+cf8WzK6X1+1JFUGmwLsDj1EIRbrf6eXrxL
+	 WQ3m7lMQeKEO2yhTk2UVZzkEfyN8k67UQPyUDVekWXUpMCO7RdTXd/VuepdTUswkYY
+	 XvWRdyFkS3N7w==
+Message-ID: <sashiko-outbox-262952@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on
+ panic
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261211085052.19721-1-mhiramat@kernel.org>
+References: <20261211085052.19721-1-mhiramat@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -65,24 +60,64 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a264507079-83565ce0-0876-4871-a08d-c62358d88ff8-000000@ap-northeast-1.amazonses.com>
-Date: Fri, 11 Dec 2026 08:55:23 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.11-23.251.234.3
+Date: Fri, 11 Dec 2026 09:06:00 +0000
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] x86/tracing: arch_ring_buffer_flush_range() wbinvd() misses
+  other SMP CPUs
+--
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+commit 2be37be8175bfecc9f7df10738cd19f13db9f9c5
+Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+x86/tracing: Flush persistent ring buffer cache on panic
 
-Kind regards,
-Customer Care
+This commit implements arch_ring_buffer_flush_range() for x86 using
+clflush_cache_range(), with a fallback to wbinvd() when
+X86_FEATURE_CLFLUSH is not available.
 
-https://us-east-2-account-notice-4daf.s3.us-east-2.amazonaws.com/account/su=
-spension.html
-=E2=80=8C=E2=80=8B
+> diff --git a/arch/x86/include/asm/ring_buffer.h b/arch/x86/include/asm/ri=
+ng_buffer.h
+> new file mode 100644
+> index 0000000000000..fbeb00125e490
+> --- /dev/null
+> +++ b/arch/x86/include/asm/ring_buffer.h
+> @@ -0,0 +1,31 @@
+
+[ ... ]
+
+> +/* Flush cache on persistent ring buffer */
+> +static inline void arch_ring_buffer_flush_range(unsigned long start,
+> +						unsigned long end)
+> +{
+> +	if (start >=3D end)
+> +		return;
+> +
+> +	if (!cpu_feature_enabled(X86_FEATURE_CLFLUSH)) {
+> +		wbinvd();
+> +		return;
+> +	}
+
+[Severity: Medium]
+Does this wbinvd() fallback flush dirty persistent ring buffer lines held in
+other CPUs' private caches?
+
+vpanic() calls panic_other_cpus_shutdown() before the panic notifier chain
+invokes rb_flush_buffer_cb().  In stop_this_cpu(), secondary CPUs only run
+wbinvd() when cache_state_incoherent is set, so they halt with normal
+write-back ring buffer lines still dirty in their private caches.
+
+Because wbinvd() only writes back the executing processor's caches, a
+multi-CPU system without X86_FEATURE_CLFLUSH (such as an older 32-bit x86
+system) can lose those dirty lines on hard reset, causing
+rb_validate_buffer() to discard the affected CPU buffers on the next boot.
+
+Since secondary CPUs are already halted with interrupts disabled by the time
+arch_ring_buffer_flush_range() runs, covering this case would require
+flushing their caches in stop_this_cpu() before they halt when a persistent
+ring buffer is active.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211085052.1972=
+1-1-mhiramat@kernel.org?part=3D1
