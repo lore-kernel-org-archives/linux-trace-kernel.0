@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978052;
-	b=qV34siOD+6G04wBrVIhBiJMseuDd0bGk35+/o9Q9XIC3S604qFwP9SK5bZEgFnJ+8+Lf
-	 99xU4mB4nLIIICl0SEI3Wxi4G/4UNvo3eEhh7rmq6wnEHhGuAJQGO2Vb+84ziDTFHG+oD
-	 q0lRgXl+EoGYD+BV6qDzWLg0yRocs4YKJuwJ54kp8p/ajdrbxEX0BKI2xeBZr57wYFIGp
-	 eXqteCYgd77B6wEDHEaWbuigCQGzyevca9jl9nJEFZN5H9QRYtuybQvLl6nimRMAr8jxC
-	 kz+CqNQ/lOOKVd8bTjKjidGIvyHWpVrRkF7pbkI9vuVw1ozL/jQ0tnzQqi+qgB6Up7g==
+	t=1796978058;
+	b=fJcKP77PQwrC+y/UIm7AxuwdQqj4GifPoW5KThn4/a7WwpzfBvueSsI1xZHMr2McibXV
+	 5DO5CAIeeTEQm9GQShCD4rXV1e8klPkhapfGBpLFl+lzZOMiD40hh2SP6FOk72Q7y2+Ns
+	 NCqIrMVUKKTfje2uJuBlC3XcGAbYYLLyfboSVCdpgp/64uvghOiuNOye0s2eIzGihDEpx
+	 CvkNgAEWrHEuOitqy9jt6SYuKLRA+gm4+ZrO/BS+8ZtvRDQnd36NnHh/e0XDId8scJHPk
+	 qxhmeScowgV+Edf4DE+dgxmh5z7OygNGi9CBnL+emuBlB8/FyPueKnZ3OrJ9Zelmj/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dnspEFAKeAY2Cjls9chL0k1OPbqlNEZDvtdbMMzf1Vk=;
-	b=bFYfzlxxKG9Fylv8ve52Pmip7hUsZI9nReUbJVhhQsL3BDir7TxGNuMrk7hWLkcehBiN
-	 fvJvlhROTGp+oI9Thdw6aprZK9D6lUfGNpb4oCiq9w6AfeTuJ8D7gcRpNNxBM1iBAwXk4
-	 Wgv9oWqRtM2SvHyuFdKJmWtrqaIYGOnHmukkFp2RFCFpmPpJp7bbqItCtmwDS8Hd8nKw+
-	 iHfR/P4OOjPPFSvqcIJPhXkBdPqZHOgrs51qGjde/QlfEx+CxAHgPaTCCkr1Njy3fqVcw
-	 inDrUwMa2H8hYgefcN/2l+AVa8E7lQsliZGwad7+UNDwf5bF8z7g+kxhmeu44Y+H4nA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mn7tN/HJ0JV0O+IVMxx4vwoD6MrLquDdCgGqQGVMbrM=;
+	b=fzHGD2B2NgdoAffnM/Asxn5/iHBg1LKM+UEixZhkg9MwwwS8BPfPwt7n4nqxf8gvcsbK
+	 GF644vfIoitRZlkkfj7o0TNnZQ1NojP3n6+YV4uVeQ6p+bPjWj0uJS7CmmSfMWLFHB/jC
+	 ItamrZhgpzxmPm+DFE22+uLotD+BjqaFfebz+y0jUWrl09jP8uEMNpagBh7Fbk4XT8Xs+
+	 RwE3NFvTU/Mp0nM9u4trN23XZITvEstsCojNN983E8Shq1TDF0Hgk5ii3VRn5dq0lPraY
+	 99KigUp3wGPvCeD3jEIUe3DRuPDp0BxEaeZ4Bm9PMVIU+njKArV+pgxUkwDf50i5GPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elNd849b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVOdVAX0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CCB60A2610;
-	Fri, 11 Dec 2026 08:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20CF6606A68D;
+	Fri, 11 Dec 2026 08:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elNd849b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6F21F00A07;
-	Fri, 11 Dec 2026 08:34:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVOdVAX0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6600A1F0093B;
+	Fri, 11 Dec 2026 08:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978052;
-	bh=dnspEFAKeAY2Cjls9chL0k1OPbqlNEZDvtdbMMzf1Vk=;
-	h=From:To:Cc:Subject:Date;
-	b=elNd849bWOGyD6oYcNOej9xIx3HJubYQYZL09ORr2IbgjnqV7oIxikEbxONi/Mx+G
-	 E8vrMEJ/z6x1MY1+cnxSVv5ypBytDQOmduTSp8ty0CGtapEIrn0KBy5D5jAWehgvBi
-	 fl3+K47GsOEwC1sBGrRl4RHlOJIxrTAwUr/IualGFQld25s8vusK4fFxDQZPXyMcpV
-	 VQAw6l/c2CcexuSA7PuFA6lRmrEfDA5jDgv1qwmq6SGkwE6nvxzAL8UEZVgWpTPA8r
-	 dL5p13G9XrjB4AQjQ5i2JiTrlbUJ8JEVSCY6XI7Pt3nTrcm9z7Yummh/kYgTUez4Xb
-	 gxf43xP55apzg==
+	s=k20260515; t=1796978057;
+	bh=mn7tN/HJ0JV0O+IVMxx4vwoD6MrLquDdCgGqQGVMbrM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XVOdVAX0i3HAKl/RdwSWlekYnBaPCVZlqmyeiMqD5ehpn+ygGakRZHBAj+SD7XumH
+	 rFzQo/4e0h7iLIgMTZHQ2ZJyfEOLzDl7tDJXi3mX0MeBWjJdOCUUi2eD23x6qv+3rn
+	 g18uvOYg+MvyO5ZujID0xSbiO2vtHIDLdX8vzDWH9DO2bqzrHfAm2K1N8OKrbs7Lnv
+	 bgSEUh+GbHFpiYT+Ep+6jIvF6XukyCYqfSQVVjBn365cwIls6ntOeMGjQvR541cLJn
+	 Zm89GC9+U0bze6MxbtBs9eCyEOqkJHZm9pXxDkxwxFJCWd8PswCPimAfvVMPoVjhko
+	 EpfxTErixSwCg==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v4 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
-Date: Fri, 11 Dec 2026 17:34:08 +0900
-Message-ID: <20261210225710.74479-1-mhiramat@kernel.org>
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
+Subject: [PATCH v4 1/5] kprobes: Cool optprobe when dequeuing from optimizing_list
+Date: Fri, 11 Dec 2026 17:34:14 +0900
+Message-ID: <20261210225710.74479-2-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
+In-Reply-To: <20261210225710.74479-1-mhiramat@kernel.org>
+References: <20261210225710.74479-1-mhiramat@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,84 +61,93 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+optimize_kprobe() sets KPROBE_FLAG_OPTIMIZED before queuing the optprobe
+on optimizing_list and waiting for a Tasks RCU grace period. On x86,
+setup_detour_execution() checks KPROBE_FLAG_OPTIMIZED on INT3 hits and
+immediately redirects execution to the detour buffer
+(op->optinsn.insn + TMPL_END_IDX) after calling reset_current_kprobe(),
+so a task can be preempted inside op->optinsn.insn even before
+arch_optimize_kprobes() patches the relative jump.
 
-This series fixes three corner-case state-transition bugs in kprobes and
-optprobe (`kernel/kprobes.c`), followed by O(1) optprobe queue-state
-tracking and inlining of dummy `arch_trampoline_kprobe()` definitions.
-These issues were found while formally modeling and verifying the
-kprobes/optprobe state machine in Lean 4.
+However, unoptimize_kprobe() currently dequeues an optprobe from
+optimizing_list with list_del_init(&op->list) and clears
+KPROBE_FLAG_OPTIMIZED without moving it to cooling_list. If the last
+child kprobe is then unregistered, kprobe_disarmed(ap) evaluates to true
+(because KPROBE_FLAG_DISABLED is set and list_empty(&op->list) is true),
+allowing __unregister_kprobe_bottom() to free op and its optinsn slot
+after only synchronize_rcu() rather than a Tasks RCU grace period. A
+task preempted inside op->optinsn.insn can then suffer a use-after-free
+when resumed.
 
-Here is the previous version:
- https://lore.kernel.org/all/20261210152924.65352-1-mhiramat@kernel.org/
+Fix this by moving the optprobe from optimizing_list to cur->cooling_list
+and kicking the optimizer in unoptimize_kprobe(), so kprobe_disarmed()
+remains false until a Tasks RCU grace period completes and drains any
+tasks still executing in the detour buffer. Also promote already-unused
+cooling_list entries to freeing_list in optprobe_dispatch_generation()
+before call_rcu_tasks() so unregistered optprobes are reclaimed in a
+single Tasks RCU grace period rather than two.
 
-Changes in v4:
- - Patch 3/5: flush cur->unoptimizing_list synchronously in
-   disarm_all_kprobes() via flush_unoptimizing_kprobes() before
-   releasing kprobe_mutex in wait_for_kprobe_optimizer_locked(),
-   closing both the enable_kprobe() and register_aggr_kprobe() races
-   without modifying opt_pre_handler() or arch/x86/kernel/kprobes/core.c.
- - Patch 5/5: update commit message to drop the reference to
-   opt_pre_handler().
+Fixes: 6274de4984a6 ("kprobes: Support delayed unoptimizing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+ kernel/kprobes.c | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
-Summary of changes:
-
-1. Cool optprobes when dequeuing from `optimizing_list` in
-   `unoptimize_kprobe()`, and promote already-unused `cooling_list`
-   entries to `freeing_list` on dispatch for single-grace-period
-   reclamation.
-
-2. Fix `reuse_unused_kprobe()`, `do_unoptimize_kprobes()`, and
-   `unoptimize_kprobe()` when kprobes are globally disarmed or when the
-   reused probe cannot stay optimized, preserving PowerPC's trampoline
-   kprobe and disabled-first perf/tracefs reuse without calling
-   `arch_disarm_kprobe()` twice.
-
-3. Clear `KPROBE_FLAG_DISABLED` on the target probe (or aggregator) in
-   `enable_kprobe()` even when `kprobes_all_disarmed` is true, and
-   synchronously flush `cur->unoptimizing_list` in `disarm_all_kprobes()`
-   before releasing `kprobe_mutex` in `wait_for_kprobe_optimizer_locked()`.
-
-4. Track optprobe queue membership in `struct optimized_kprobe` so
-   `optprobe_queued_*()` checks are O(1) instead of scanning all
-   generation lists.
-
-5. Introduce `CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE` so architectures
-   without a kprobe-based trampoline inline `arch_trampoline_kprobe()`
-   as `return 0`.
-
-The patch 1-3 are actual bugfixes, and patch 4 and 5 are follow-up
-patches for performance. So the last 2 will not go to fixes branch.
-
-Thank you,
-
-Masami Hiramatsu (Google) (5):
-  kprobes: Cool optprobe when dequeuing from optimizing_list
-  kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
-  kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
-  kprobes: Track optprobe queue state in struct optimized_kprobe
-  kprobes: Inline dummy arch_trampoline_kprobe() implementations
-
- arch/Kconfig                       |   6 +
- arch/arc/Kconfig                   |   1 +
- arch/arm/probes/kprobes/core.c     |   5 -
- arch/arm64/kernel/probes/kprobes.c |   5 -
- arch/csky/kernel/probes/kprobes.c  |   5 -
- arch/loongarch/kernel/kprobes.c    |   6 -
- arch/mips/Kconfig                  |   1 +
- arch/parisc/Kconfig                |   1 +
- arch/powerpc/Kconfig               |   1 +
- arch/riscv/kernel/probes/kprobes.c |   5 -
- arch/s390/kernel/kprobes.c         |   6 -
- arch/sh/Kconfig                    |   1 +
- arch/sparc/Kconfig                 |   1 +
- arch/x86/kernel/kprobes/core.c     |   5 -
- include/linux/kprobes.h            |  23 ++-
- kernel/kprobes.c                   | 284 +++++++++++++++++++++--------
- 16 files changed, 235 insertions(+), 121 deletions(-)
-
-
-base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index f14f7ff45961..722ea604165c 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -750,6 +750,7 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
+ static bool optprobe_dispatch_generation(void)
+ {
+ 	struct optprobe_generation *gen;
++	struct optimized_kprobe *op, *tmp;
+ 
+ 	lockdep_assert_held(&kprobe_mutex);
+ 
+@@ -769,6 +770,19 @@ static bool optprobe_dispatch_generation(void)
+ 				      &gen->cooling_list);
+ 	}
+ 
++	/*
++	 * Any probe on cooling_list that is already unused (e.g. unregistered
++	 * right after moving off optimizing_list) is already disarmed. Unhash
++	 * and move it to freeing_list now so it is reclaimed in one Tasks RCU
++	 * grace period instead of two.
++	 */
++	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
++		if (kprobe_unused(&op->kp)) {
++			hlist_del_init_rcu(&op->kp.hlist);
++			list_move(&op->list, &gen->freeing_list);
++		}
++	}
++
+ 	/* Advance cur_gen to the next generation slot */
+ 	optprobe_cur_gen = (optprobe_cur_gen + 1) % OPTPROBE_GEN_MAX;
+ 
+@@ -1036,10 +1050,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 				list_move(&op->list, &cur->freeing_list);
+ 				kick_kprobe_optimizer();
+ 			}
+-		} else {
+-			/* Dequeue from the optimizing queue */
+-			list_del_init(&op->list);
++		} else if (!optprobe_queued_freeing(op)) {
++			/*
++			 * Dequeue from the optimizing queue. Because
++			 * KPROBE_FLAG_OPTIMIZED was already set, tasks may
++			 * have been redirected to the detour buffer via
++			 * setup_detour_execution(). Move to cooling_list so
++			 * the detour buffer is not freed before a Tasks RCU
++			 * grace period completes.
++			 */
+ 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
++			list_move(&op->list, &cur->cooling_list);
++			kick_kprobe_optimizer();
+ 		}
+ 		return;
+ 	}
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.43.0
 
