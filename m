@@ -1,63 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796966797;
-	b=kC8Vw12AHQXdQHQ4eznu7fYIVjiG8DaBe7aeTJOjd+b2tYr8bGjThz7WfhFIdOC8MROj
-	 738UfRUF6ffP2LF+ebue930mOY3/dDJ7BKkLv+K7AUGe3gnrI9eLQaC7g2yLDK6AYHsGj
-	 bAzwlsqjezYQBDPHQzfweYhsuX0e60CwACA6k+OM3XygU+bHYmIRKHVjPFLridkpur7uM
-	 2mZkCrO+OYorB6rwBEGCFI1YAzslqaZgvogLj6pI9UEw9ZdvCY8MeAQN+cYsc/MAcQdBR
-	 xiNd+eBWKUauM/DthlVmiEaCRHol2dvVRXNEkahT3x29Wl1QmoX51vTOTY2mCGawIRQ==
+	t=1796973394;
+	b=TQ26gNCKfbg9B6vt9wDlPKxd7vPtAaxUtEP+P1DFOpoLQTqI3JLSLzqTsNp0EYweZGNs
+	 0dBgzIIw1vFlRloYrmSnEwWGQ5aWVjKv5nQl0UACcraJL2VAKmP0ts6Q4nHvzWN4VOFU7
+	 eCDAhOg7Nx65yUp3tqQP6AA3L2M1SfuGAlhSLtJ3QVIN2UfxjxST+WlSQb5wtwfGeQ5Vf
+	 o4VqNg6m+YHXHXadf+Kpsj0LryzJDAlZKSshrD1VOU1OswCKvhallEDZpAKAwadIz9L2G
+	 Xy9LFMQ01jpamBhhSKYh6O40dotjw8ukwGLA6xTRA2v8kvsATuI3hDth7pbm91EW7Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796966797;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MXKzBSLHWvRKPdaBKA+XSpx4+IqAa/ipAtdxbUyQHhw=;
-	b=hBKHHN35ZvJ6OqjOWQl2FWvy1kzhnfpJ1j9chkd4Rb/2YqygefrAU+L3echCVFcnM22w
-	 QOWr38bQLP6tuNseqbGWIrM4mhdBwvwTHQ+TOC4Zr+RXvbqOOpNGi2P1oQ58trPOJgedJ
-	 HLsoQZbG8fZEv4PjFZmV4elgw6qOD+/+3dO3d4wRBK6VrKjqQGVvUWVEKAx+5hKdVfbfG
-	 bv94Oy8LhgcVJdLf09KC4383F93LGx5ENIA1D7wYfnfUEJvj1JrKpa2gFkvHY28fXg7Rx
-	 SSHn6Tms0VTZ5Je+wALph8bvPxeCz8WJx+6rmnGky5tXJrm14OMPAdvfUd0Ekhfsv5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973394;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=5dX3aLEqi63FMqEOPITZUygOAQfPiq5+fkf6VgBmCPU=;
+	b=eEHad4diObBoifyeRmriaERlvoF+LiGjauAdeJqH6nOitO4Cg6YAwZhACbcjXHr0Scge
+	 +oPj7Bm92PcUe6Trm1I5BaUsvMgRLyxnR/8oI1SKRpZoY3hXX2L/s/fdFsS6CfKhdhghd
+	 QBRMDfe5D8cP/oAOw2rRZn9+Tm4U9cNU6VqkqGSiiO4GAz1+d7N3z+vcRFakxtDELL3al
+	 N9lH47Zfhpk+TNmTVvjOx7DaOyujAeKTPqesEaIz3ZwFbOYR0KtPBCGsL/0mog6ATVSyW
+	 TBx+BHUK5h8bZCG64QpitngCwnwWMDw64Tsr7yfVPEchRRmBcvZFxV44V1OhuHtjCjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=flpeL7sB;
-	arc=none smtp.remote-ip=95.215.58.92
-Received: from mta1.migadu.com (out-92.mta1.migadu.com [95.215.58.92])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=DBUC8xAY;
+	arc=none smtp.remote-ip=212.77.101.9
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D31606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D31606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0939C606A325
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0939C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=flpeL7sB
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MXKzBSLHWvRKPdaBKA+XSpx4+IqAa/ipAtdxbUyQHhw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796966794; v=1; x=1797571594;
- b=flpeL7sBKgGiUZxIvNhEyIMtxHj7v6RWqskqqeqqvHHorcObQGnGPdJjowfsP+DwLNSYCrSI
- wx68tn4ogVLUhcH9d80Lh9YHSD9afXlST/OHg1bpb78/n1DE41Z8vwUDb0Sy8I6HVANevy5PYR9
- T/ofrlJM/RXSvnpKAf0mqJGA=
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b473e0835e94c091;
-	Fri, 11 Dec 2026 05:26:34 +0000
-X-Mizu-Trace-ID: b473e0835e94c091
-X-Migadu-Flow: FLOW_OUT
-From: Lingxing Guo <lingxing.guo@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: 
- linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-In-Reply-To: <sashiko-outbox-260645@kernel.org>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
- <sashiko-outbox-260645@kernel.org>
-Date: Fri, 11 Dec 2026 05:25:44 +0000
-Message-ID: <179696674423.3242124.11253238720207286699@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=DBUC8xAY
+Received: (wp-smtpd smtp.wp.pl 31427 invoked from network); 11 Dec 2026 08:16:24 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796973384; bh=5dX3aLEqi63FMqEOPITZUygOAQfPiq5+fkf6VgBmCPU=;
+          h=From:To:Cc:Subject;
+          b=DBUC8xAYS4lLaoS/KvXXiAXnxN4oP8rXCbi4rbCTUoHWftAMR/7IU+jgh8vg5GRPE
+           O4MT10aeH/gfNVAQIrb3kQzYbhetz+UEbaGcRePRQNYPSpuq4a4g+LEfH9Fh5hJzbL
+           OLSRv3u9kKE9o6eDf5JD+R7kKOUkdqdmDb63tu/qONAR6chZFhTuK6yLv4oFL3LlzQ
+           ZFhDf/oOwgBf2BjaHSEkmNrNhG464i5HnSx7LIB31IkiAZKhHnLIxNVlVolURhQSK8
+           G65hov88iqyKjfClveKj3sC03dkk4ZEu+GIWr+CCr9D67i51a/WemsbAWoxo0VNHbG
+           hP6e40NJdUJCw==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <linux-modules@vger.kernel.org>; 11 Dec 2026 08:16:24 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: linux-modules@vger.kernel.org,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Jordan Rome <linux@jordanrome.com>,
+	Viktor Malik <vmalik@redhat.com>,
+	Petr Mladek <pmladek@suse.com>
+Subject: [PATCH v4 0/3] module/kallsyms: sort function symbols and use binary search
+Date: Fri, 11 Dec 2026 08:16:20 +0100
+Message-ID: <20261211071623.20407-1-stf_xl@wp.pl>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -67,42 +75,48 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-WP-MailID: 72d5546d320f5647e19931b60985379d
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [IVP0]                               
 
-Thanks for the review.
+This series enables binary search over a separate index of core text
+symbols, preserving symbol-table order and supporting livepatch modules.
 
-> Does calling ext4_fc_mark_ineligible() before ext4_fc_eligible() introduce
-> global s_fc_lock contention on every non-extent metadata update?
+v4:
+ - drop sentence about built time increase
+ - add memory additional memory usage information
+ - use symbol_classify name and enum
+ - remove unnecessary +1 offset from binary search indices
+ - remove commented-out debug code
+ - initialize core_kallsyms fields in order in which the data is laid out in layout_symtab()
 
-Repeated updates to an indirect inode can take s_fc_lock more than once
-in the same transaction. The lock is per filesystem. I haven't measured
-the contention. For FIFOs and device nodes, track_inode() already takes
-the journal-data fallback on a journaled filesystem.
+v3:
+ - preserve core symtab order by sorting a separate index array
+ - index core text symbols rather than only function symbols
+ - enable indexed text lookup for livepatch modules
+ - rebase and update commit messages and subjects
+ - sort equal-address by descending symbol index so binary search
+   selects the same alias as linear search
 
-The ordering matters when two transactions overlap. If T1 is already
-ineligible and an indirect inode is dirtied in T2, tracking must advance
-s_fc_ineligible_tid to T2. Returning early on the mount flag would let
-cleanup for T1 clear the flag while T2 still needs a full commit.
+v2: https://lore.kernel.org/linux-modules/20260327110005.16499-1-stf_xl@wp.pl/
+ - fix searching data symbols for CONFIG_KALLSYMS_ALL
+ - use kallsyms_symbol_value() in elf_sym_cmp()
 
-I'd keep the locked update in this patch. A fast path in the common
-helper would also have to account for callers that pass a NULL handle:
-sampling the running TID under j_state_lock doesn't pin the transaction
-after the lock is dropped. I'd consider a separate optimization if
-measurements show this lock is a bottleneck.
+v1: https://lore.kernel.org/linux-modules/20260317110423.45481-1-stf_xl@wp.pl/
 
-> Can ext4_fc_is_non_extent_inode() race with ext4_create_inline_data() and
-> misclassify an inline-data inode as non-extent?
+Stanislaw Gruszka (3):
+  module/kallsyms: include empty names in is_ignored_kernel_symbol()
+  module/kallsyms: sort text symbol indices and use binary search
+  module/kallsyms: enable indexed text lookup for livepatch modules
 
-Yes. A reader can see EXTENTS clear before INLINE_DATA is set. At that
-point the flags also describe a real indirect inode, so tracking has to
-allow for that case. In the interleaving you describe, this can count a
-NON_EXTENT event and force a full commit during inline creation. I'd
-keep that conservative fallback.
+ include/linux/module.h        |   2 +
+ include/linux/module_symbol.h |   6 +-
+ kernel/module/internal.h      |   2 +
+ kernel/module/kallsyms.c      | 195 +++++++++++++++++++++++++---------
+ scripts/mod/modpost.h         |   2 +-
+ 5 files changed, 154 insertions(+), 53 deletions(-)
 
-The plain access to i_inline_off is a separate point. READ_ONCE() and
-WRITE_ONCE() could document the lockless access, but they would still
-leave the window between the two flag updates.
+-- 
+2.52.0
 
-Thanks,
-Lingxing
