@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025152;
-	b=TB7HQopJWYrG6q2V3/cCtlONy/WU+H8DwOT2EicHZ0zER2kC4VcX0cTDEqKYUpSpxuya
-	 0Bv95G9ECgfqUX/74dj2XZ7oZlz5v3rW0MP6Gl+QjYrYLoxmekXgelMHmOZz1yAePC2bF
-	 bVL5FXGas6Yc07bvBM2JSxwSzDs3t92S5yi7jG6qBzdVP/hOfAGMZJtT64ezWp73Dh/ZN
-	 YE5IePLF6Xumy9tO4CxVqWIaRAUmVrLSKSQYR5RhUK+RV82a0habhjlEbaidu4XgVFuLM
-	 s+9THWd3Y7MIGozHwV0puk0ZGcxkjcE7/vsjuuZqvKuWY5YAmxPjDGBUeJfgGQaVdVw==
+	t=1797025397;
+	b=isrIbLrt6ej61wavA/8z7EIOMtvfqCiz89so/mCkywoaKQrplVh1jsTDH3q6w9DcLBqS
+	 hityCEKt9+IyxTCIiKVOKLcvmulhk4eHIWupZk1vcg0XaJHQMm63fhARH6Wi+Jm335pOP
+	 muqdSfxfstPa24tMJWEuzboMo1hMMCa1DFGScV1z6YglLqMBvJDch2vBbAda9IIXSDPH/
+	 FGznYAj9FH2YugJ+K71D+MGo7Fv56LfQmLyF/be8myqoEeZ7qMz/bnC1VfL8/VkuPQuip
+	 umFnXWC7nAx0ujd5/+6OpWURoKnIWiF+PARHHspfCTcmuqYkHQnTDKks+ho2HU1H6Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025397;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=EtH5QmvZxOTEg4y7ATL6wimodWw87C1dsy0O0Fk6yWM=;
-	b=JZvqvKcPEZ6au6aDLjBOjAIcE9//IzoLgmgFgxd9yttraXmzN3tBJMTkjt4L47sC5tyi
-	 pG5UOd7dGat+6389meDIIXpaiUU/qDBk9xMj38xUA7/rr4oA85vxm6y29fQ9nd9e5gtlM
-	 lTcLdgm/J2VEsWTLx4BRf3JJGHGQWaHnPtVxRmJ6cLNrfefAgW+1OseSS6KikFWSdaA7l
-	 BwM7MGeN1vpjFmz6qAN4tkya3i1Lk6is8qQR7sd4B6e52R7JcxNmxd9hE1wWC6Jq7QrlM
-	 ++vj5zyBndonZjuuW6FnnTf809NVJz8ourdrFDaDYaHcAr2dEELTR/+73rCyhwPKhWg==
+	bh=PmMfXm4uhwoiuP1D6W/ro+9Vt5JmsJYuG0Y0nYr+XHs=;
+	b=CFhXABOU2QTh/FOWPVYohdjiVD9bMTsjsWLJgZVO7LzGXv5DJVb/V0TkfeWckLoZ4kSv
+	 vQdgEL2VjdDBOE430xDep7T0kBFCLNBrRxqMhCMwOMIom8zHMDWzpr2U7U487NEkFDYZx
+	 v72Nww2Hn4rSGDh6hjyNRRTB0VllI7sGY34TYlmcYNfj+vo1MnS/lFBRda+32hdZXtOyn
+	 qQzMuo7g/F9toe4Ks5SB5IMnzFIZ6J3Ny215BhNsPbcOIQ31SuBxllG4+3CHYgROUp6EH
+	 pGBGD+x0QTT+Zk8zZ3BNZWFjaFm1a771QFo2J2WAStyPOW19lzfIfJRJhBDIUHvbcvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dwWE3rCU;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=lxuX+YSA;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3456606A31A;
-	Fri, 11 Dec 2026 21:39:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3456606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8145606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:43:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8145606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dwWE3rCU
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A9304120B84;
-	Fri, 11 Dec 2026 21:39:09 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id BFE4120024;
-	Fri, 11 Dec 2026 21:39:07 +0000 (UTC)
-Date: Fri, 11 Dec 2026 16:39:06 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=lxuX+YSA
+Received: from omf11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2AD68140B57;
+	Fri, 11 Dec 2026 21:43:08 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf11.hostedemail.com (Postfix) with ESMTPA id 8EB412002A;
+	Fri, 11 Dec 2026 21:43:06 +0000 (UTC)
+Date: Fri, 11 Dec 2026 16:43:04 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi
- <tom.zanussi@linux.intel.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] tracing/synthetic: Handle dynamic string read
- faults
-Message-ID: <20261211163906.4250acfa@gandalf.local.home>
-In-Reply-To: <20261203152350.3832267-2-lee@kernel.org>
-References: <20261203152350.3832267-1-lee@kernel.org>
-	<20261203152350.3832267-2-lee@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, "Kyuwon Cho" <kyuwon.cho@skku.edu>,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing: scope named triggers to a trace instance
+Message-ID: <20261211164304.5d518a66@gandalf.local.home>
+In-Reply-To: <sashiko-outbox-248354@kernel.org>
+References: <179620737571.2194197.4278377734144085291@skku.edu>
+	<sashiko-outbox-248354@kernel.org>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -65,47 +62,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: BFE4120024
-X-Stat-Signature: rfe7ysn3dhky6gr79tbc3c9u6mo7qkrp
-X-Rspamd-Server: rspamout03
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: 8EB412002A
+X-Stat-Signature: rnqm6agqub6p61nrbamyuthikna5uxbr
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+hkGisr6hsitqNw05ocN1vll8qYmbb/TI=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=EtH5QmvZxOTEg4y7ATL6wimodWw87C1dsy0O0Fk6yWM=; b=dwWE3rCU5kmIDaW/+hgigMt23FUm/uzaeCH/6g8nIZfywm+mm/GfPmREMrs66KtZ8jlqUZD1EcfHeQZWJxjMDF//tjBkh9ePrgY8UbP5j7lI8Np7ga403bo1NjSkfNAOn3BHo1MLnhnmXIjLbwJcooJ7PwMyeLypQvt5ej/xC3U=
-X-HE-Tag: 1797025147-616542
-X-HE-Meta: U2FsdGVkX18T+Xc7q0x0RsgyH2Z6iZ16Noxdi3tBjKeYy9ZLKSK/vCp8Rse2jFDMsLEMszNgNIuJT/tc8R95qEECSSWRB+a4gN6Gb0MUR8VuWfOBzou3V1IcV+44pFKvS+gdSdANg1W/nIyyCjUBQj2kyDMoad2/3Oir9Nu712dhzX5KxJbR9cpZpO3xRoDvW7/lMYZWbgcn0bqwJFCJ42kRVyMf18AV5dyA3D8aO/0ispWBdsm4wInPjgpqKQCcDYmiJQZn7I8zH0bTERR8mgr9uSZHN2/ZwdZtRN6EwOvuuiu1bdkllwYISf6wXXyKfSkR9M6q8Z9enWQ/+hyvNOZ2tvCEqrcc
+X-Session-ID: U2FsdGVkX1/YcCK4rlWl8iBPncY6v/Hg6EOVXH1Hex8=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=PmMfXm4uhwoiuP1D6W/ro+9Vt5JmsJYuG0Y0nYr+XHs=; b=lxuX+YSAmbKaPef7Vds4E9TKY37H/lYaftudzeINVzNhjNf7mnue86P6oT5T2ehEv5n4cEVvWcRRh2ld0WgYb5c04p0UJ+ybepuchBvDdxuLe16tfGMsqJIhvfullnCqf0rqTyrNt8coX8DpDm4YTUErjfzgguw3PcpFMdscjgI=
+X-HE-Tag: 1797025386-66914
+X-HE-Meta: U2FsdGVkX1+y1Ot2I/23lTsts6iiWGY8sAel/uoWxNRR3J8lq3kcOGx9llGlFYP7qhLrtdic/hFW9f2hbPTOVhIN7yS4oCj/baN/tR6pfvy72Gcrln0ARHXthAdMHOtooEYAmlHcDgJK0cVuoqpctDpBDidJ9lTM1PccEd/8F97rT9qvWyTq+rzlPVtEXpDtWGP64lhbYd1EirVxM9nCPKW2nkVglL3qSnkR+DOsJv/vcWLWCn55h/DWDGPP8ly7LITi9WM4DuO7wvK0VK5ekY4xfZ6NIJVV3rLb0Dk+w7UIKQCansAMMKA+7KWNZdnu5yz5uI75EnyLL/QDc5cShesoJGxshgbW
 
-On Thu,  3 Dec 2026 15:23:39 +0000
-Lee Jones <lee@kernel.org> wrote:
+On Thu, 03 Dec 2026 18:12:29 +0000
+sashiko-bot@kernel.org wrote:
 
-> Commit 0934ae9977c2 ("tracing: Fix reading strings from synthetic
-> events") switched synthetic event dynamic strings to use
-> fetch_store_strlen() and fetch_store_string(), relying on commit
-> 2e9906f84fc7 ("tracing: Add "(fault)" name injection to kernel probes")
-> to reserve and store FAULT_STRING when a string address faults.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] tracing: cold tr field pushes list.next to second cacheline
+> --
 > 
-> When commit 4ed8f337dee3 ("Revert "tracing: Add "(fault)" name injection
-> to kernel probes"") and commit 797311bce5c2 ("tracing/probes: Fix to
-> record 0-length data_loc in fetch_store_string*() if fails") later
-> reverted FAULT_STRING injection in favour of recording a 0-length
-> data_loc on fault, synthetic events were left unchanged.
+> commit 691921d27308db5056e717b3e5eb378c3c9b791e
+> Author: Kyuwon Cho <kyuwon.cho@skku.edu>
 > 
-> Consequently, a faulting kernel string address causes get_field_size()
-> to add a negative error code (-EFAULT) to fields_size, under-reserving
-> the trace buffer entry, while trace_string() casts the negative return
-> value to an unsigned length and passes it to fetch_store_string() and
-> write_synth_entry(), corrupting the ring buffer.
-> 
-> Skip non-positive lengths in get_field_size(), record a 0-length
-> dynamic field in trace_string() when fetching a dynamic string fails,
-> and print FAULT_STRING in print_synth_event() when a dynamic string has
-> zero length, matching trace_probe.
+> tracing: scope named triggers to a trace instance
 
-Do you have a reproducer for this?
+BTW, the tracing subsystem uses capital letters in subjects. Please look at
+other commits in a subsystem to understand their policies.
+
+  tracing: Scope named triggers to a trace instance
+
+> 
+> This commit records the owning trace_array on struct event_trigger_data and
+> checks it during named-trigger lookup and pause operations so named histogram
+> triggers are only shared within the same trace instance.
+> 
+> > diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+> > index ff08474d6e798..67e904b8bc033 100644
+> > --- a/kernel/trace/trace.h
+> > +++ b/kernel/trace/trace.h
+> > @@ -1935,6 +1935,7 @@ struct event_trigger_data {
+> >  	struct event_filter __rcu	*filter;
+> >  	char				*filter_str;
+> >  	void				*private_data;
+> > +	struct trace_array		*tr;
+> >  	bool				paused;
+> >  	bool				paused_tmp;
+> >  	struct list_head		list;  
+> 
+> [Severity: Low]
+> Does placing tr here push list.next into a second cacheline on 64-bit
+> kernels?
+> 
+> struct event_trigger_data comes from kmalloc-128, so inserting tr before
+> paused moves list.next from offset 56 to 64.  event_triggers_call() and
+> event_triggers_post_call() only read earlier fields plus list.next, so each
+> active trigger now loads two cachelines instead of one per event.
+> 
+> Since tr is only used under event_mutex on the control path, placing it
+> after list alongside the other named-trigger fields (name, named_list,
+> named_data) keeps list.next in the first cacheline with the same 128-byte
+> struct size.
+> 
+
+This is a legitimate concern, please fix.
 
 -- Steve
-
-> 
-> Fixes: 4ed8f337dee3 ("Revert "tracing: Add "(fault)" name injection to kernel probes"")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
