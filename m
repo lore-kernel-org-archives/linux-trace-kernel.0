@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082480;
-	b=y0bhpTFkfgq9z0YEGWHnMzbrJWb39216/B/vnjZHw1RrMexF/bWgTDWuJMIs7SEiO8jQ
-	 wLFwWv+6fXoztfKCN884C10HO4BHFGddPRN6bHhzIiXKwTn1Qxxlju1Oum4M6a0FF9V9M
-	 oY7F1Z2E1ijp27ujYulKe0GD1SkywjUG6PiNO4Bw1dv9C+MW+yFb2NnActLcJHOHNqoz/
-	 y4I2bAWF3CTVl7O+Xu4mBLKytVcTILN7DqV4BeRExqGXvsLbMZ1rrQwJQsZl41rhR8tBB
-	 KTbS7rnuoPOQBStaowjix5klAmdSJYdHPr6C6qfGjtQe3XxuZe/uq062gewjqhG8E2g==
+	t=1797082485;
+	b=ctOfF7kbGbV3RXmaOHOI6tWCmlB3cOLN6PqhPrChtBEZwWmbh/TukVoppdUkDk5A6oaP
+	 StBhDda5iO+9sDJVpdTUOrGRTZNwtszorJHYWi9+rQHA+VjTXxkYkIUgeEe5YmZ4TfpCo
+	 xjeZ0p/QdMFirPJH2Qb1MX36Q/3FltY4aEAFc5swTvMmWphoG0do0K2YtaHWmOcSRlz3p
+	 GJqbY1bgfQ7Nr60dlyzH0+w/lQqDF3YvJhz/mSGWSbOs51xI8PvEpW63/zsQ4vT0Ipb50
+	 aHmbdzk2fquiheUwkpu2CY5zBTnMytL0gdy+KnYZ2ntd83pfEVIjOeRQMURSgjXajRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JWjpJkP81X7IpmqlCEj/ZTuszHwgN8AvUlvaDYSzxyI=;
-	b=ZLlv+BH9k5lprMjCZac/cjCelUGx0dlX07wunI2g3NNkUojd9Gzocnf7xpea0PLIweKk
-	 LFss7j8lT+lKTJo27sib1ck2UX6wjU+ARxoOuRYwRqfcDFq27Aj1TELV+wnOSwmO7Ihmv
-	 Oh41pjGo2feotGju0bm2JlAzmv091FOl0FSa7ZIC87PMYxKUQH+ECwLDL41/5CLBUQRf2
-	 LAkSyGPTxSwf2mSeRgPqvfFCjl6b7UnGLtOeukip2N4BR1EAT29tFlxxJVQTbkHC1rTc5
-	 90KHjIHPFt+Lgj43akCZS1KMky241Ri+eWpXECXMdTzrUu8NHfZNwqhGMJqXDE19/3A==
+	bh=oxP1Yi21x9wPildGow3bn95zdVo3/Lz5Q6eLpLPNHpU=;
+	b=U6ZcaX/vlFdnngdN+PUGNUFVWLBItGGC0feqUiOXFfV0cKrna8icIijyhKlTBz81C3gv
+	 dEbpjOENQZvuIXWP6PfYbKFRr8MSVcujHznatABRj0mdec3Qzm3oVzw+8xMjK9uMDURDk
+	 y/bVrfoRu+Uf/274OAOFjL8WPUGgCRPBTG405HCb3cAHL8j+oYsW4Nbo7hQWT1wS2+irx
+	 rSXNPxOl4kMJviTH3lpmbFCfZ7wJaMSHg0TYuPyxeX/jc0+2Jam3dYdq6rnUsyJt0NJ6j
+	 alsk7UfUH8lfMwX3yDQDtI5BhRVin/mzVw4k/zt02H9yAzzXps5OLFwaIFwzPZOph5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnNP3YJT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDKbDGEQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74945606A31A;
-	Sat, 12 Dec 2026 13:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EEC606A31A;
+	Sat, 12 Dec 2026 13:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnNP3YJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17E11F01562;
-	Sat, 12 Dec 2026 13:34:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDKbDGEQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF68E1F00936;
+	Sat, 12 Dec 2026 13:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082480;
-	bh=JWjpJkP81X7IpmqlCEj/ZTuszHwgN8AvUlvaDYSzxyI=;
+	s=k20260515; t=1797082485;
+	bh=oxP1Yi21x9wPildGow3bn95zdVo3/Lz5Q6eLpLPNHpU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZnNP3YJTm2iwRoND31r3qAy/v43Q5ah/VKqfKqPjnMCC8K73WbAylLw/3MfJnZGA7
-	 p1UejbslOtHg6wL9EoED11ukfT2g8+xT0lfwEZq2HS6YsJRwHgqZ6FqdUaEmV0SKnP
-	 3pwFAODvO0jfqy6/cQBQYXVL5orBXrjy2t3VIT2woDESGYjNMg7mofC7k0swAPisDA
-	 XBQjR3z6dBRTsNrbml0YIw+ckWI/vsjF+EdVSDq0Z9X3eB1v6PF0oGPfLq5mCX7DPJ
-	 hBQJwCs5YtCBIo0f86Pm84ODJ6I3BY7QrhzlZa4woMmyIv37fWiHVQmvI44MlytsUJ
-	 Cveh0fjmMN4Ig==
+	b=jDKbDGEQNJe0sdgHXEm4vqSPZF5lMnHvd65q+UQqxMOaeTnquDbWbninHQ7o3P+9J
+	 NGmJl0ldVJr3NUOxWdnfcf/htLkZ5fne8TTt8FyRrlgw3Ny+BC1vnI4KIe0Q6xvezZ
+	 +awOeG7kzdDkKGLf67hwaqpp/xp1P4NAcmqyYtYMymkcQXhsmYkA7Zpd28GD9ZY5pV
+	 oqzTCI2SH5+kFQeSethb9CEmL6a8Ri+ypqgfMVbolanqjn9cieVVlZ1xBQ5jOfuciP
+	 3kYH0w1Akl4qbm3VYIYE04A7H3aJoxq70GaQOYsDGia5/Yw8hUG79jbH3unHbYAzgW
+	 g0thvOf90BG1Q==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
-Subject: [PATCH v6 4/5] kprobes: Track optprobe queue state in struct optimized_kprobe
-Date: Sat, 12 Dec 2026 22:34:37 +0900
-Message-ID: <20261212110432.59937-5-mhiramat@kernel.org>
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v6 5/5] kprobes: Inline dummy arch_trampoline_kprobe() implementations
+Date: Sat, 12 Dec 2026 22:34:42 +0900
+Message-ID: <20261212110432.59937-6-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261212110432.59937-1-mhiramat@kernel.org>
 References: <20261212110432.59937-1-mhiramat@kernel.org>
@@ -61,334 +61,270 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-optprobe_queued_unopt(), optprobe_queued_freeing(), and
-optprobe_queued_cooling() linearly scan all generations' lists, causing
-batch operations under kprobe_mutex to degrade to O(N^2).
+Only six architectures (arc, mips, parisc, powerpc, sh, and sparc)
+implement a kprobe-based kretprobe/rethook trampoline; the remaining
+seven kprobes architectures define out-of-line arch_trampoline_kprobe()
+stubs that always return 0.
 
-Track the current queue state in struct optimized_kprobe and update it
-via small queue helpers (including resetting queue_state before
-arch_optimize_kprobes() dequeues optimizing_list) so optprobe_queued_*()
-checks run in O(1) while keeping op->queue_state strictly in sync with
-list membership.
+Introduce CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE for those six architectures,
+provide a nokprobe_inline stub returning 0 in include/linux/kprobes.h
+otherwise, and remove the seven dummy definitions.
 
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
-Changes in v6:
- - Reset op->queue_state to OPTPROBE_QUEUE_NONE before calling
-   arch_optimize_kprobes() in optprobe_finalize_generation().
 Changes in v5:
  - Tighten the commit description.
-Changes in v2:
- - New patch in v2 to make optprobe_queued_*() O(1) and avoid O(N^2)
-   scans in batch unoptimization and reuse paths.
+Changes in v4:
+ - Update commit message to drop the reference to opt_pre_handler().
+Changes in v3:
+ - New follow-up patch in v3 to inline dummy arch_trampoline_kprobe()
+   implementations via CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE.
 
- include/linux/kprobes.h |   9 +++
- kernel/kprobes.c        | 127 ++++++++++++++++++++++------------------
- 2 files changed, 78 insertions(+), 58 deletions(-)
+ arch/Kconfig                       |  6 ++++++
+ arch/arc/Kconfig                   |  1 +
+ arch/arm/probes/kprobes/core.c     |  5 -----
+ arch/arm64/kernel/probes/kprobes.c |  5 -----
+ arch/csky/kernel/probes/kprobes.c  |  5 -----
+ arch/loongarch/kernel/kprobes.c    |  6 ------
+ arch/mips/Kconfig                  |  1 +
+ arch/parisc/Kconfig                |  1 +
+ arch/powerpc/Kconfig               |  1 +
+ arch/riscv/kernel/probes/kprobes.c |  5 -----
+ arch/s390/kernel/kprobes.c         |  6 ------
+ arch/sh/Kconfig                    |  1 +
+ arch/sparc/Kconfig                 |  1 +
+ arch/x86/kernel/kprobes/core.c     |  5 -----
+ include/linux/kprobes.h            | 14 +++++++++-----
+ 15 files changed, 21 insertions(+), 42 deletions(-)
 
+diff --git a/arch/Kconfig b/arch/Kconfig
+index 1163736de1f9..a1a52e2e00a8 100644
+--- a/arch/Kconfig
++++ b/arch/Kconfig
+@@ -291,6 +291,12 @@ config HAVE_OPTPROBES
+ config HAVE_KPROBES_ON_FTRACE
+ 	bool
+ 
++config HAVE_ARCH_TRAMPOLINE_KPROBE
++	bool
++	help
++	  Select this if the architecture implements a kretprobe or rethook
++	  trampoline using a kprobe and provides arch_trampoline_kprobe().
++
+ config ARCH_CORRECT_STACKTRACE_ON_KRETPROBE
+ 	bool
+ 	help
+diff --git a/arch/arc/Kconfig b/arch/arc/Kconfig
+index 80e61175bf52..0123274b6adf 100644
+--- a/arch/arc/Kconfig
++++ b/arch/arc/Kconfig
+@@ -41,6 +41,7 @@ config ARC
+ 	select HAVE_KERNEL_LZMA
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_REGS_AND_STACK_ACCESS_API
+ 	select HAVE_MOD_ARCH_SPECIFIC
+ 	select HAVE_PERF_EVENTS
+diff --git a/arch/arm/probes/kprobes/core.c b/arch/arm/probes/kprobes/core.c
+index 9fd877c87a38..49fe2a71e67a 100644
+--- a/arch/arm/probes/kprobes/core.c
++++ b/arch/arm/probes/kprobes/core.c
+@@ -427,11 +427,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
+ 	regs->ARM_lr = (unsigned long)&__kretprobe_trampoline;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ #ifdef CONFIG_THUMB2_KERNEL
+ 
+ static struct undef_hook kprobes_thumb16_break_hook = {
+diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
+index 4e0efad5caf2..ff2212ac9e23 100644
+--- a/arch/arm64/kernel/probes/kprobes.c
++++ b/arch/arm64/kernel/probes/kprobes.c
+@@ -458,11 +458,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
+ 	regs->regs[30] = (long)&__kretprobe_trampoline;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+diff --git a/arch/csky/kernel/probes/kprobes.c b/arch/csky/kernel/probes/kprobes.c
+index 3c6e5c725d81..938746f7053d 100644
+--- a/arch/csky/kernel/probes/kprobes.c
++++ b/arch/csky/kernel/probes/kprobes.c
+@@ -401,11 +401,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
+ 	regs->lr = (unsigned long) &__kretprobe_trampoline;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+diff --git a/arch/loongarch/kernel/kprobes.c b/arch/loongarch/kernel/kprobes.c
+index ddfefea17472..5870ceb6b889 100644
+--- a/arch/loongarch/kernel/kprobes.c
++++ b/arch/loongarch/kernel/kprobes.c
+@@ -335,9 +335,3 @@ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+ }
+-
+-int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-NOKPROBE_SYMBOL(arch_trampoline_kprobe);
+diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+index dac3ec5120a3..9c0b721df345 100644
+--- a/arch/mips/Kconfig
++++ b/arch/mips/Kconfig
+@@ -79,6 +79,7 @@ config MIPS
+ 	select HAVE_IRQ_TIME_ACCOUNTING
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if !FTRACE_MCOUNT_USE_RECORDMCOUNT
+ 	select HAVE_MOD_ARCH_SPECIFIC
+ 	select HAVE_NMI
+diff --git a/arch/parisc/Kconfig b/arch/parisc/Kconfig
+index 77f67028ad89..85840b4bbe7a 100644
+--- a/arch/parisc/Kconfig
++++ b/arch/parisc/Kconfig
+@@ -85,6 +85,7 @@ config PARISC
+ 	select HAVE_ARCH_KGDB
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_DYNAMIC_FTRACE if $(cc-option,-fpatchable-function-entry=1,1)
+ 	select FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY if DYNAMIC_FTRACE
+ 	select HAVE_KPROBES_ON_FTRACE
+diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+index c3b6cd655606..735a8d26b8c4 100644
+--- a/arch/powerpc/Kconfig
++++ b/arch/powerpc/Kconfig
+@@ -267,6 +267,7 @@ config PPC
+ 	select HAVE_KPROBES
+ 	select HAVE_KPROBES_ON_FTRACE
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if HAVE_OBJTOOL_MCOUNT && (!ARCH_USING_PATCHABLE_FUNCTION_ENTRY || (!CC_IS_GCC || GCC_VERSION >= 110100))
+ 	select HAVE_LIVEPATCH			if HAVE_DYNAMIC_FTRACE_WITH_REGS
+ 	select HAVE_MOD_ARCH_SPECIFIC
+diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
+index 9e2afabf94e8..5efa64e19c3d 100644
+--- a/arch/riscv/kernel/probes/kprobes.c
++++ b/arch/riscv/kernel/probes/kprobes.c
+@@ -363,11 +363,6 @@ int __init arch_populate_kprobe_blacklist(void)
+ 	return ret;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+diff --git a/arch/s390/kernel/kprobes.c b/arch/s390/kernel/kprobes.c
+index e806b124e4ba..337e4e053285 100644
+--- a/arch/s390/kernel/kprobes.c
++++ b/arch/s390/kernel/kprobes.c
+@@ -498,9 +498,3 @@ int __init arch_populate_kprobe_blacklist(void)
+ 	return kprobe_add_area_blacklist((unsigned long)__irqentry_text_start,
+ 					 (unsigned long)__irqentry_text_end);
+ }
+-
+-int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-NOKPROBE_SYMBOL(arch_trampoline_kprobe);
+diff --git a/arch/sh/Kconfig b/arch/sh/Kconfig
+index 5512f446eed1..9d64e16be68d 100644
+--- a/arch/sh/Kconfig
++++ b/arch/sh/Kconfig
+@@ -51,6 +51,7 @@ config SUPERH
+ 	select HAVE_KERNEL_XZ
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_MIXED_BREAKPOINTS_REGS
+ 	select HAVE_MOD_ARCH_SPECIFIC if DWARF_UNWINDER
+ 	select HAVE_NMI
+diff --git a/arch/sparc/Kconfig b/arch/sparc/Kconfig
+index 742ffff8c37f..993969321d9f 100644
+--- a/arch/sparc/Kconfig
++++ b/arch/sparc/Kconfig
+@@ -76,6 +76,7 @@ config SPARC64
+ 	select HAVE_FUNCTION_GRAPH_TRACER
+ 	select HAVE_KRETPROBES
+ 	select HAVE_KPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_ARCH_TLB_REMOVE_TABLE
+ 	select MMU_GATHER_MERGE_VMAS
+ 	select MMU_GATHER_NO_FLUSH_CACHE
+diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
+index 133ff20caccd..0abd8740b2c0 100644
+--- a/arch/x86/kernel/kprobes/core.c
++++ b/arch/x86/kernel/kprobes/core.c
+@@ -1070,8 +1070,3 @@ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+ }
+-
+-int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
 diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
-index e6de7ae55bda..dcce04f9e748 100644
+index dcce04f9e748..fb9a173337ce 100644
 --- a/include/linux/kprobes.h
 +++ b/include/linux/kprobes.h
-@@ -333,12 +333,21 @@ static inline bool is_kprobe_##__name##_slot(unsigned long addr)	\
- DEFINE_INSN_CACHE_OPS(insn);
+@@ -191,9 +191,17 @@ DECLARE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
+ extern void kprobe_busy_begin(void);
+ extern void kprobe_busy_end(void);
  
- #ifdef CONFIG_OPTPROBES
-+enum optprobe_queue_state {
-+	OPTPROBE_QUEUE_NONE = 0,
-+	OPTPROBE_QUEUE_OPT,
-+	OPTPROBE_QUEUE_UNOPT,
-+	OPTPROBE_QUEUE_COOLING,
-+	OPTPROBE_QUEUE_FREEING,
-+};
-+
- /*
-  * Internal structure for direct jump optimized probe
-  */
- struct optimized_kprobe {
- 	struct kprobe kp;
- 	struct list_head list;	/* list for optimizing queue */
-+	enum optprobe_queue_state queue_state;
- 	struct arch_optimized_insn optinsn;
- };
- 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index e5867faeac6f..0b59334ec908 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -599,6 +599,28 @@ static bool optprobe_optimizer_busy(void)
- 	return optprobe_has_queued_probes() || (optprobe_active_gens_count() > 0);
- }
- 
-+static inline void optprobe_queue_add(struct optimized_kprobe *op,
-+				      struct list_head *head,
-+				      enum optprobe_queue_state state)
+-#ifdef CONFIG_KRETPROBES
++#if defined(CONFIG_KRETPROBES) && defined(CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE)
+ /* Check whether @p is used for implementing a trampoline. */
+ extern int arch_trampoline_kprobe(struct kprobe *p);
++#else
++static nokprobe_inline int arch_trampoline_kprobe(struct kprobe *p)
 +{
-+	op->queue_state = state;
-+	list_add(&op->list, head);
++	return 0;
 +}
++#endif
 +
-+static inline void optprobe_queue_move(struct optimized_kprobe *op,
-+				       struct list_head *head,
-+				       enum optprobe_queue_state state)
-+{
-+	op->queue_state = state;
-+	list_move(&op->list, head);
-+}
-+
-+static inline void optprobe_queue_del(struct optimized_kprobe *op)
-+{
-+	op->queue_state = OPTPROBE_QUEUE_NONE;
-+	list_del_init(&op->list);
-+}
-+
- /*
-  * Unoptimize (replace a jump with a breakpoint and remove the breakpoint
-  * if need) kprobes listed on 'unopt_list'.
-@@ -648,14 +670,14 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
- 			 * (reclaiming is done by do_free_cleaned_kprobes().)
- 			 */
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, free_list);
-+			optprobe_queue_move(op, free_list, OPTPROBE_QUEUE_FREEING);
- 		} else {
- 			/*
- 			 * Keep on cooling_list until the quiescence period
- 			 * completes so that kprobe_disarmed() remains false and
- 			 * unregister_kprobes() does not prematurely free it.
- 			 */
--			list_move(&op->list, cooling_list);
-+			optprobe_queue_move(op, cooling_list, OPTPROBE_QUEUE_COOLING);
- 		}
- 	}
- }
-@@ -668,7 +690,7 @@ static void do_free_cleaned_kprobes(struct list_head *free_list)
- 	list_for_each_entry_safe(op, tmp, free_list, list) {
- 		struct kprobe *_p;
++#ifdef CONFIG_KRETPROBES
  
--		list_del_init(&op->list);
-+		optprobe_queue_del(op);
- 		if (WARN_ON_ONCE(!kprobe_unused(&op->kp))) {
- 			/*
- 			 * This must not happen, but if there is a kprobe
-@@ -712,8 +734,11 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
- 
- 		/* Optimization never be done when disarmed */
- 		if (!kprobes_all_disarmed && kprobes_allow_optimization &&
--		    !list_empty(&gen->optimizing_list))
-+		    !list_empty(&gen->optimizing_list)) {
-+			list_for_each_entry(op, &gen->optimizing_list, list)
-+				op->queue_state = OPTPROBE_QUEUE_NONE;
- 			arch_optimize_kprobes(&gen->optimizing_list);
-+		}
- 	}
- 
- 	/* Free cleaned kprobes after quiescence period */
-@@ -728,13 +753,15 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
- 			 * it will be reclaimed after the next quiescence period.
- 			 */
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, &optprobe_gens[optprobe_cur_gen].freeing_list);
-+			optprobe_queue_move(op,
-+					    &optprobe_gens[optprobe_cur_gen].freeing_list,
-+					    OPTPROBE_QUEUE_FREEING);
- 			kick_kprobe_optimizer();
- 		} else {
- 			struct kprobe *_p;
- 
- 			/* Still in use; now safely disarmed */
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 			if (!kprobe_disabled(&op->kp)) {
- 				optimize_kprobe(&op->kp);
- 			} else {
-@@ -781,7 +808,8 @@ static bool optprobe_dispatch_generation(void)
- 	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
- 		if (kprobe_unused(&op->kp)) {
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, &gen->freeing_list);
-+			optprobe_queue_move(op, &gen->freeing_list,
-+					    OPTPROBE_QUEUE_FREEING);
- 		}
- 	}
- 
-@@ -925,47 +953,20 @@ void wait_for_kprobe_optimizer(void)
- 
- bool optprobe_queued_unopt(struct optimized_kprobe *op)
+ #ifdef CONFIG_KRETPROBE_ON_RETHOOK
+ static nokprobe_inline struct kretprobe *get_kretprobe(struct kretprobe_instance *ri)
+@@ -258,10 +266,6 @@ static inline void arch_prepare_kretprobe(struct kretprobe *rp,
+ 					struct pt_regs *regs)
  {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].unoptimizing_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_UNOPT;
  }
+-static inline int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+ #endif /* CONFIG_KRETPROBES */
  
- static bool optprobe_queued_freeing(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].freeing_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_FREEING;
- }
- 
- static bool optprobe_queued_cooling(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].cooling_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_COOLING;
- }
- 
- /* Optimize kprobe if p is ready to be optimized */
-@@ -992,7 +993,7 @@ static void optimize_kprobe(struct kprobe *p)
- 	if (op->kp.flags & KPROBE_FLAG_OPTIMIZED) {
- 		if (optprobe_queued_unopt(op)) {
- 			/* This is under unoptimizing. Just dequeue the probe */
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 		}
- 		return;
- 	}
-@@ -1003,7 +1004,7 @@ static void optimize_kprobe(struct kprobe *p)
- 	}
- 
- 	if (optprobe_queued_freeing(op))
--		list_del_init(&op->list);
-+		optprobe_queue_del(op);
- 
- 	op->kp.flags |= KPROBE_FLAG_OPTIMIZED;
- 
-@@ -1014,7 +1015,8 @@ static void optimize_kprobe(struct kprobe *p)
- 	if (WARN_ON_ONCE(!list_empty(&op->list)))
- 		return;
- 
--	list_add(&op->list, &optprobe_gens[optprobe_cur_gen].optimizing_list);
-+	optprobe_queue_add(op, &optprobe_gens[optprobe_cur_gen].optimizing_list,
-+			   OPTPROBE_QUEUE_OPT);
- 	kick_kprobe_optimizer();
- }
- 
-@@ -1065,9 +1067,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 				}
- 				if (kprobe_unused(&op->kp)) {
- 					hlist_del_init_rcu(&op->kp.hlist);
--					list_move(&op->list, &cur->freeing_list);
-+					optprobe_queue_move(op, &cur->freeing_list,
-+							    OPTPROBE_QUEUE_FREEING);
- 				} else {
--					list_move(&op->list, &cur->cooling_list);
-+					optprobe_queue_move(op, &cur->cooling_list,
-+							    OPTPROBE_QUEUE_COOLING);
- 				}
- 				kick_kprobe_optimizer();
- 			}
-@@ -1082,7 +1086,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 					disarmed = true;
- 				}
- 				hlist_del_init_rcu(&op->kp.hlist);
--				list_move(&op->list, &cur->freeing_list);
-+				optprobe_queue_move(op, &cur->freeing_list,
-+						    OPTPROBE_QUEUE_FREEING);
- 				kick_kprobe_optimizer();
- 			}
- 		} else if (!optprobe_queued_freeing(op)) {
-@@ -1095,7 +1100,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 			 * grace period completes.
- 			 */
- 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
--			list_move(&op->list, &cur->cooling_list);
-+			optprobe_queue_move(op, &cur->cooling_list,
-+					    OPTPROBE_QUEUE_COOLING);
- 			kick_kprobe_optimizer();
- 		}
- 		return disarmed;
-@@ -1108,9 +1114,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 	if (force) {
- 		/* Forcibly update the code: this is a special case */
- 		force_unoptimize_kprobe(op);
--		list_add(&op->list, &cur->cooling_list);
-+		optprobe_queue_add(op, &cur->cooling_list,
-+				   OPTPROBE_QUEUE_COOLING);
- 	} else {
--		list_add(&op->list, &cur->unoptimizing_list);
-+		optprobe_queue_add(op, &cur->unoptimizing_list,
-+				   OPTPROBE_QUEUE_UNOPT);
- 	}
- 	kick_kprobe_optimizer();
- 	return false;
-@@ -1141,8 +1149,9 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- 		force_unoptimize_kprobe(op);
- 		if (!kprobe_gone(ap))
- 			arch_disarm_kprobe(ap);
--		list_move(&op->list,
--			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		optprobe_queue_move(op,
-+				    &optprobe_gens[optprobe_cur_gen].cooling_list,
-+				    OPTPROBE_QUEUE_COOLING);
- 		kick_kprobe_optimizer();
- 		return 0;
- 	}
-@@ -1171,10 +1180,11 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- 	 * rejected it), forcibly fall back to an armed normal breakpoint and
- 	 * cool down the detour buffer.
- 	 */
--	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
-+	if (optprobe_queued_unopt(op)) {
- 		force_unoptimize_kprobe(op);
--		list_move(&op->list,
--			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		optprobe_queue_move(op,
-+				    &optprobe_gens[optprobe_cur_gen].cooling_list,
-+				    OPTPROBE_QUEUE_COOLING);
- 		kick_kprobe_optimizer();
- 	}
- 	return 0;
-@@ -1190,14 +1200,15 @@ static void kill_optimized_kprobe(struct kprobe *p)
- 		if (kprobe_unused(p)) {
- 			if (optprobe_queued_unopt(op) || optprobe_queued_cooling(op)) {
- 				hlist_del_init_rcu(&op->kp.hlist);
--				list_move(&op->list,
--					  &optprobe_gens[optprobe_cur_gen].freeing_list);
-+				optprobe_queue_move(op,
-+						    &optprobe_gens[optprobe_cur_gen].freeing_list,
-+						    OPTPROBE_QUEUE_FREEING);
- 				kick_kprobe_optimizer();
- 			} else if (!optprobe_queued_freeing(op)) {
--				list_del_init(&op->list);
-+				optprobe_queue_del(op);
- 			}
- 		} else {
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 		}
- 	}
- 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
+ /* Markers of '_kprobe_blacklist' section */
 -- 
 2.43.0
 
