@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076403;
-	b=N2r2tijggw7v0kYXs7amg86pWMq10srQhD607h/5oC1VYD0FpEYxwAr7Cz92QMZqMNkU
-	 rM8N1vKPGPNp6tQW5eVMVQxkgT8zL6rfLfwXkn1prhX16nxl+dOzk6tsDwL+IyKBf9huE
-	 XlC20HGX6xztcxKHkuAfJJv438V+Dyc3iD15Lv/47t5gezamuZa3sCerxps67SvLbkip+
-	 k4rwKBx/5ZME5N4fHwnwQLdihqQHJ0s4IwYJxPRIj92LC2zIlcojQ1M3ULSxR0j1o9sCO
-	 DEGcUEwzLMkM6w2y8J9Wo58VgHTxJ69vfrfDdtxRrcxvrws/vN7thjR8T67PN1Gs4sQ==
+	t=1797077953;
+	b=i33ftEThQhh6zlWXzEIPWcN447Q3bet+yl5y+GvfU/f1J47JJ/jBohRp9J5PXWHz8WGR
+	 307cxF7VtQmvC8+B5kmmWqyeBCPu2Aw45IPX751v3ZikLLHxKcsVLRMJZwJLl6rOL2XAm
+	 Ni4HEsQV+A1903jyqORTi7jviCuhLAEV/zlSenPUVtixGl5FbjOD9AN/k+/TQnxrtL/1q
+	 PtBDzjjTyUYBvp50u8xDbocraPCmx+pO8zbiJIzJPNzRAw66QYK0tx/AwmczFXiIkCnti
+	 C9eIcE4XcVDjNTRLeYVh8tDeAdac8/fy/AwWAVhSlQkpMxvoGWtQaVmQK6L9/08q1zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797077953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=T4awVCnK+2ik+ZVhtS00EwJzTZ7J5yLH/5tCMAKGdP8=;
-	b=SK4Qbn+IZVPf4lwq40TStKcSTzaE0BGhii5/OZ1tNB20uT0psRxnahidotnRSkML1qvN
-	 yrfsCG7IEmicdy/jc8/uOhQuRHsOIL4+3jNACxlr3dJnb4aXsx7nP44OlKBivx29ODZ2h
-	 VpYt8r5n6K7IARKlhc/GMvioH9RrsJc3Qofp82TaT05BxgXxOCNDt9YWeNmsgqKHNt/NH
-	 dPEtUQKF6qR9seBgaejXks/v9KNHFKokogwsrPYeV5+UfM8xn+ohKB21Yj0CAPLemdPRp
-	 cO+OnozFpbm27Pc3fReUYlDy0PZ1QIvCo5RGiiSSRkCE67rk2k1scLpi9lr9nNXb/IQ==
+	bh=x+cJZLobEU850+yDV/+QOBAJ9Jz/pTK7BTJUgiUSadk=;
+	b=qwt+jZcPCjLdnYISq5j+MEiIsKgPfPcRa92tHZbFULn7/vTws9v1drdLl71S+vpGKA2E
+	 A6AzaSIBVfpglyojA1rHnjfo7rIpP4hnzgIlbqhTaZt226zcc/nIZoh3WibaZtwnXPhls
+	 Vy87o1ad3fxb9mqu9IfEXLF9zosKK6GPb5VIwsBEFgTIBGxUyGh8/dAwwfw33cGASJTa6
+	 a9NKUKSd8mME+mf+1EH+vyv0JXsHVkkA8IEsLTR3gVMI2AkJ0KuwzmCYuTA7bNhuzWha+
+	 lBWii8wE3/U2i1NBPJHYvNTjSL1NjOC3zYGxqEJCG0ieAUYtUob/YHbNdRrijKKM2aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdLzRzFn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN6YNdQX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBDB606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB13606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdLzRzFn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41C251F00936;
-	Sat, 12 Dec 2026 11:53:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN6YNdQX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11DFB1F00936;
+	Sat, 12 Dec 2026 12:19:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797076402;
-	bh=T4awVCnK+2ik+ZVhtS00EwJzTZ7J5yLH/5tCMAKGdP8=;
+	s=k20260515; t=1797077952;
+	bh=x+cJZLobEU850+yDV/+QOBAJ9Jz/pTK7BTJUgiUSadk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OdLzRzFnVG4fuI3djEG8jd0BGyRsl7lb3/smpMkTbBE+pDB8dv/OJWOeMKYGEMb3b
-	 6vvi73q5gW0aqOI/xw4Zxjm30+vIk25iH0S5Zm+wai+0AoRQCSeu6q/0gMI2wYZjwA
-	 HlNMoJGIbUJVYgCI4ggDYehyuh6Ci9At8CaWJ6eK64vjuYsImO0n2R67P03ZzlM/RL
-	 itvgbDgnfBiS4zNPf/OwaV8+xm95GH7llgfZHIo7LK9z4nQUOUkyNoPPYnl1jiyN+G
-	 t42fEzw1++A0IK6DZewnjMWfD3TUnjtrO/Y8OVTKSGfMf/Vy6OyBkRL6K+u7344zII
-	 btr4IyVrzpCaQ==
+	b=aN6YNdQX3gNb5le1o5O0fExZAzbNKmXp82kSZj8OIts4j6RIfzaqxIx7+MRzJYiDs
+	 zNEz437sRQksmQ0BPQyNPLigxo6cSDpDstfHwZpajxyPGuyazEyqBoONw8sxC70sa1
+	 zR4SPyaUl5PnVyVCKuLXvc0fINRPB6Twdb9c50gDgB8IBZGrar93FKe3Vh7cBMYhcB
+	 iBsDHlsNgWE1puLTx+jV1PlN0Tesz8oNkzxLmH6c/kKQUTR31BY2zPkpN2v2yVHYez
+	 MSDhiypjZpj3N4yIXkTdQZ8053bXD1AeLegQQOVKOsbUmOFdXer8GDj7FzkyugSs9N
+	 v/c2+tozBzZCA==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: sashiko-bot@kernel.org
 Cc: linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 4/5] kprobes: Track optprobe queue state in struct optimized_kprobe
-Date: Sat, 12 Dec 2026 20:53:20 +0900
-Message-ID: <undine-1797076400617658119-047c8b65b4b73aa9@undined.local>
+Subject: Re: [PATCH v5 3/5] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+Date: Sat, 12 Dec 2026 21:19:09 +0900
+Message-ID: <undine-1797077949896949775-f1831f2022b42dfa@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <sashiko-outbox-264022@kernel.org>
-References: <20261211154039.55657-1-mhiramat@kernel.org> <20261211154039.55657-5-mhiramat@kernel.org> <sashiko-outbox-264022@kernel.org>
+In-Reply-To: <sashiko-outbox-263995@kernel.org>
+References: <20261211154039.55657-1-mhiramat@kernel.org> <20261211154039.55657-4-mhiramat@kernel.org> <sashiko-outbox-263995@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,25 +63,33 @@ Content-Transfer-Encoding: 8bit
 
 Hi,
 
-On Fri, 11 Dec 2026 16:55:24 +0000
+On Fri, 11 Dec 2026 16:42:29 +0000
 sashiko-bot@kernel.org wrote:
 
-> [Severity: Low]
-> Does arch_optimize_kprobes() leave op->queue_state stuck at OPTPROBE_QUEUE_OPT
-> after draining gen->optimizing_list?
+> [Severity: Medium]
+> Can holding kprobe_mutex across synchronize_rcu_tasks() stall module
+> management and trigger hung-task warnings?
 >
-> When optprobe_finalize_generation() calls arch_optimize_kprobes(), the x86,
-> arm, and powerpc implementations dequeue probes with list_del_init(&op->list)
-> without resetting op->queue_state to OPTPROBE_QUEUE_NONE.  Every active
-> jump-optimized kprobe then stays in OPTPROBE_QUEUE_OPT while off all lists.
-> ...
-> Exposing optprobe_queue_del() in include/linux/kprobes.h for
-> arch_optimize_kprobes() (or resetting op->queue_state in
-> optprobe_finalize_generation()) would keep op->queue_state in sync.
+> Under PREEMPT_LAZY or with long-running CPU-bound kernel tasks,
+> synchronize_rcu_tasks() can block for seconds to minutes, which is why
+> 06e0d3b89da1 ("kprobes: Make optprobe optimizer multi-generational and
+> asynchronous") avoided synchronous Tasks RCU waits under locks.
+>
+> While kprobe_mutex is held here, kprobes_module_callback() blocks in
+> TASK_UNINTERRUPTIBLE on every module load or unload, and kprobe_optimizer()
+> (woken by kick_kprobe_optimizer() in flush_unoptimizing_kprobes()) also
+> blocks on kprobe_mutex after OPTIMIZE_DELAY, risking hung-task timeouts.
 
-Thanks for finding! Agreed, we need to reset op->queue_state =
-OPTPROBE_QUEUE_NONE in optprobe_finalize_generation() right before calling
-arch_optimize_kprobes().
+Good catch! Actually, this feature is only used via debugfs, so it should
+be used as an emergency knob, or debugging feature. But anyway, to avoid
+hung-task timeout, we need to release kprobe_mutex during a Tasks RCU grace
+period. Since we need to aovid cleaning KPROBE_FLAG_DISABLED while waiting
+it, we need to call wait_for_kprobe_optimizer_locked() in enable_kprobe()
+and __register_kprobe().
+Also, an important point is to serialize arm_all_kprobes() and
+disarm_all_kprobes() with a dedicated kprobes_enabled_mutex in
+kprobes_enabled_set() so concurrent debugfs writes cannot interleave while
+wait_for_kprobe_optimizer_locked() drops kprobe_mutex.
 
 Thank you,
 
