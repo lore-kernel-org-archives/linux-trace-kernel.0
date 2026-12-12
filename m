@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797116547;
-	b=pWVaE+dA/YdxLOJFhpjGPmxTH0kkS3Oq6GFi/fM0V/n26VN2SuPqxtlmSJzVeviKqdld
-	 06iudwWZEwVDTrzNJSzb2NL+JVXI2DuUueUratssflP4H91gcP4S92rBu8HJVzlv3oESV
-	 MsNMd7dWm0TPjX63kWlBakZU3rGirbtY/1nUXD476Wbe5yIcN0jSJmvT/e9BnfPU4krju
-	 lU2PiKDxCi7O3TU4UOcN9IfJ9nVPMZOydSZQnHvWYeJqDJk7Q5M1CvrYaVugShnyshHGW
-	 nmzbm5b0mMcWyeqdfuB5zWzfo4ZuqClev9qz01kJBniDYF/JjMO6doRs5JM7Oa0A3Gw==
+	t=1797116548;
+	b=SrV12B0+8Rg1H+Yef3nj/bP7yy6qp5xdzzbBLAjaNrdPUzrOb/yZDWScwpo7CeP2yny3
+	 BQ5OjYqD51Zz5AkarwZMYtxoTAZ1vSXNUdwrJ0rGDcMVDC+sNfa3uE+W+b7Etnapa6nHu
+	 JI7jnftR42p90Lm3jOu2fI9+5wRzvk7hGG8UXwO33nb/77KC0TBnIsraJzrMaCOFWNdKf
+	 ZOC/IMM3JCZeSvpxuN4jLi+0ItzVz95wHtSSjF2kGuzbRLGM2k7EZAzKzXXXbU3KKGSbo
+	 BA7qcp6t+XjytBzdbivZx99D8UFoQkWD2QNQrxVWrTHIVCqQxZuF5q0RYivwiYMqmVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116548;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jwhTLdaDwQOmjayd07L9xOGRBjCcuWCEHDDiAelTfGE=;
-	b=qnrKremf28RiWN57ium3s6zJV+8RLVopVG/KtSbDt3nE+eoO/UJ5u1HzUwA+4rQ3CpUW
-	 3Ag/OyfLWidrcfHv5NBELK6/7rcnnmUceTKvooZtYvQUjDFo7YFu7PZVutXdbP1rGfwYi
-	 OaY7gRekS/WXMqfU8ompYo4VxglOCWs3Iy4Hplj8gwpMvVwu2bwtaXfxabmHTcBAU/KqZ
-	 FgVOjqa98qCJkX/pCm1o3AsIGnu517pboFQ6e/Z5G16fT9HQcOrVNDEUyhXik98Y4RCqx
-	 rtKc79ckz8mLiWUgugVOAS5ImsKhB1hrtQuIQOLeGIMD+KM8Aanhmpz2hV73DY8FV3w==
+	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
+	b=bHhB46DWHqZ3QrYldQn1UBhrZoNEIHuqnpP2vKvwyRqTgSdnowjBEqoC95atEYeSk10A
+	 hw2x+rsC7YD9Hns0UsQcidrgAtGGWoQYGOg6xaq7IWGzziUqCHOTmzF91iVV0axi0KTPB
+	 BBOABRKOrORJX4+XsB4zIQzQg4lSeigphZe2bQKFh9t49q6koRj0TzVPXud/6fHp3tSXi
+	 d9XSZhLeUT0OHbLdEJHtCRV1VsaSSo+GfUi2CvgnFaXb7jVhrALWioHDJgCWHaItQZzry
+	 PuW+LqiYwTm88orTb3NvhsDH+wBLN6LqB2RQ4V2k1AVDW284vr3MhWQoupaIsxh99xQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGPucWJK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF0F606A681;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26743606A696;
 	Sat, 12 Dec 2026 23:02:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGPucWJK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797116547;
-	b=wBGfE0tKBUuGAsKL1Jp4feR48JE8STEShUQQL+GARLGDSYHKFz8IPzZghuEKcFymtJDc
-	 zeAyE3tOJ+sQAFVf8xfdfulgKcgEMtWlJJYu3zJUd1bYEvaIIxrP5ougeV+jLNYNKHe6u
-	 zwfmdinPrmNfOectzmG8Jukk51M3jfgIZwQVqSj65B1Zj+xYMCfHvqU7tiesCtfCVVxvk
-	 sEjmnn4iEx1jbgj9uS97QhgSqTjT6x5k3Vi2onOFVMBAtDj8jiCBi5w4qnQODC0hdSzTn
-	 L0+p03kOpxDi8Nfkvrod2eaS4cHv7JLQwnILtO7s7CiISoK8W53s6ee5iBLAKSjEa4g==
+	b=B2nyNWUMEGJzU3P1Ep8Blh6kFhzWgkSgIAuFIrhc0PphbZhaa26mkBPnunbp/dGh5QBc
+	 wH+YCg8taXDeV/N0h0I81NHerMKlwk94KPnTF5uUP5L3LZ9iW67lOlsQYG6Gvxte9BdJg
+	 mI4jPuJkQv0ZzEu75tUKZTrYiZn1oFMQqIgIOQYT7G9i8HsrngdpO4PyU2UB+FwZ2oy8i
+	 Cu19erH4IXDxcKJptwnNlPnnazeEHbLp3xiealVjOXuJ7Q2lDi0FCZhK09YeYYrXzNPEO
+	 Oj1wTvLzy19svIWWEByP58y42Yuz5ImoNUzuhSO4uqbe4kTKzslT85WKUewoqmPK6vA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797116547;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jwhTLdaDwQOmjayd07L9xOGRBjCcuWCEHDDiAelTfGE=;
-	b=YlE1pJ5TSF4jomLaR2k61t05Ms8obTmQzT48GWfDh69u8u0tro/R8tpig4hZ2xnYIcse
-	 wKz1wk5FNGWOG3vlsyNYIxOESYUN/7Dc2h5ZmwKMTOxdvA3QSCxnhjqPj0vqLS41LZQei
-	 mnRa48z0bSanDswWowS5bA+Fp3HhW4MG5Xq33ZYkIyrfaUf6S0yVwlwAkidWj2RqePhsA
-	 wy9SfF6H96cOV3J32qbNEJLZeNxVcIpN5A5Vl8xwOcvZvAyDv5/pEifGp00mUofIKGTHA
-	 ipgBAuXg1uopb/JOd1RVOUMEyYeOfB4pK4dKyT3FVlLZpn3+mw1WcDZx0wdu52FlCig==
+	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
+	b=UZM1oz5Nasg7p8jIvWur+aBDe8b9D/GXH5pQVGb2/D6iwfP6+Y8dZC/ZTRIkLYAneCEY
+	 awtsFlnYcjTv/09nSoGH/KMioSEiF6HNlK2ZyPgxZdVtD502CJNL1Mo42r8TgVoIVbkX3
+	 /uUTkZNWSIoyXt+aTfsqs5YGUeK94SWTVlFCyw1lys5xMX1ODANSfWgvnKzIPJ8uDi7Mv
+	 AezqfD+yRjzlRw7Fyc+6PL2M288K8rSlZeHiknN4pIA29AVmirWrSGGCLS9I+uW5sZtxO
+	 3tZeHcdWecbTjRFhD9Jn7QChCE6bebEDQ+ozjamVLB1aNdzp8aJ5WFq+h9ezfN3IA8A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 29C761F01562;
-	Sat, 12 Dec 2026 23:02:26 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EC2421F01564;
+	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797116547;
-	bh=jwhTLdaDwQOmjayd07L9xOGRBjCcuWCEHDDiAelTfGE=;
+	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hGPucWJKfPvpE+Xk7LMAm9z+C1JIk+qucSvKvhXH9okOb86FWjFt0vrhcy5kwLz87
-	 lZ3Tc4SQlRx8cFXcxEHCFdzOmk5Wm+BNINDyDGH7OvgGAzueO5HtAuxxKbxNX6T+w+
-	 T2CMIRWhGG4SgBxThy0Fh2Yzv3XTd8TxMCaeXbiYfKnaECPswV5CVecKe7yJnE95IQ
-	 nkydIiYvIxELQgcKLmvCVFTCSJGAkySveuvsKbCZ/04LEhqJleCSLJRAA71i3prwyW
-	 BZ80Mp8Le2pZ6pIOGhNvP1moJI5sa5tadUKFtcqaYboi+vUBm+VL21u0O2xb26jqA3
-	 LvjFomkB4eGVg==
+	b=b30e7OV99z5m2BgKb6NTseqCQT2H+e1kIkGR9S/9ve5jRgtDiJsQa5y1ResoVcBkM
+	 eoUnOfHg2iawxk62EEtX32MKXg6HVxZsIUOLT8NPHulQ+0u/KVrRAcSB+eL4N4yjKk
+	 Ef3ANrzeJiCwsZQRD+9LikUAg8+LgS+W1r7QtdKAtkCsXk2Uh8g2kCXKCRLvnS9wZY
+	 Dqskn/HtdknOVP2Hv33pjfVcWCHG9O9HOsSEgMhf88s77G5g7nBDZ0oSc7o5F3XCVo
+	 pzfQU5mBszIDClpUmiAZAiYnYe6xGqehah4qa20FHXYMseKujjnkIkGqBMJM70VzP1
+	 oNMi9mx2DuHKA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A96E853115;
+	by lkml.kernel.org (Postfix) with ESMTP id 77C8A53106;
 	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
 From: Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
-Date: Sun, 13 Dec 2026 08:02:20 +0900
-Subject: [PATCH 2/2] selftests/bpf: Add uprobe trigger benchmarks on
- ENDBR64
+Date: Sun, 13 Dec 2026 08:02:19 +0900
+Subject: [PATCH 1/2] uprobes/x86: Emulate ENDBR as NOP
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-uprobe-endbr-v1-2-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+Message-Id: <20261213-uprobe-endbr-v1-1-fc7927b91c41@s.mail.nagoya-u.ac.jp>
 References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
 In-Reply-To: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
 To: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
@@ -103,12 +102,12 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797116544; l=4421;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797116544; l=3353;
  i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; s=20261213;
  h=from:subject:message-id;
- bh=+2LkvNw4qj/9FAdDGBkU2g2xeZM65TQMVhd3NAIkGZU=;
- b=f2UOw2CUxbSAm+36YSw1Fozf8ockEmNN5bwCYdU4fR9y6WxtKNcRF+6VzhihxZt7foXRZxgmu
- pnWh9cFG0m8ApoxGvemnZA++66tnsHSdnnUT0juPaahXekOTjHzJaZ6
+ bh=WEIoX6Nz6TanKT0Uqyo61HUawhQQyNMNKbrHeF/TQg8=;
+ b=43WsqO6TROGQluRZHKy5x9ntgP8+Rnc6cUp3xtaeawPBUgK31OMfKK5oEdiBK6WhRsZfOTCSe
+ Aon5Qjd3vYdBhsVo33gaBy8qrXsONM8sK4jA3cEu4gPNr5sBu25vS+8
 X-Developer-Key: i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; a=ed25519;
  pk=aKfDhjcFRLCdA0l1j8nexj59aNDwIexoZawys+SGsOM=
 X-Endpoint-Received: by B4 Relay for
@@ -119,111 +118,87 @@ Content-Transfer-Encoding: 7bit
 
 From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
 
-The uprobe trigger targets are marked __nocf_check since commit
-af8d27bf15c8 ("selftests/bpf: Mark uprobe trigger functions with
-nocf_check attribute"), so that a distribution's default -fcf-protection
-does not put ENDBR64 in front of the instruction under test. As a result,
-none of them measures a function entry as distributions build it.
+With -fcf-protection, which Fedora and Ubuntu build their packages with,
+most functions start with ENDBR64, so a uprobe on a function entry lands
+on it. branch_setup_xol_ops() does not handle ENDBR, so every hit
+single-steps it out of line and takes a second trap.
 
-Add uprobe-endbr and uretprobe-endbr, whose target starts with ENDBR64,
-and run them from run_bench_uprobes.sh.
+User space IBT is not supported, so ENDBR executes as a NOP there.
+Emulate it as one, like the NOPs handled since commit 610f6e14c29d
+("uprobes/x86: Add support to emulate NOP instructions"). Commit
+e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86") made
+entry probes cheap for functions starting with "push %rbp"; with ENDBR64
+in front of the push, that no longer applies.
+
+Check for ENDBR here rather than in insn_is_nop(), which is also used
+for kernel text, where ENDBR matters. If user space IBT is ever
+supported, uprobes must not put INT3 on ENDBR in IBT-enabled tasks; the
+comment notes this.
+
+trig-uprobe-endbr and trig-uretprobe-endbr (next patch), M/s, KVM guest
+on an i5-1240P host:
+
+                    before   after
+  uprobe-endbr        0.38    3.15
+  uprobe-nop          3.12    3.15
+  uretprobe-endbr     0.34    2.03
+  uretprobe-nop       2.02    2.03
+
+On the bare-metal host (Linux 6.12, unpatched), uprobe-endbr runs at
+0.90 M/s against 2.79 M/s for uprobe-nop.
 
 Signed-off-by: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
 ---
- tools/testing/selftests/bpf/bench.c                |  4 +++
- tools/testing/selftests/bpf/benchs/bench_trigger.c | 30 ++++++++++++++++++++++
- .../selftests/bpf/benchs/run_bench_uprobes.sh      |  3 ++-
- 3 files changed, 36 insertions(+), 1 deletion(-)
+ arch/x86/kernel/uprobes.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/bpf/bench.c b/tools/testing/selftests/bpf/bench.c
-index d5f494184f9d173017ba6bf1e7bc9fca64948902..8b34c8a82f541315c43013258f5cc33269381dc4 100644
---- a/tools/testing/selftests/bpf/bench.c
-+++ b/tools/testing/selftests/bpf/bench.c
-@@ -549,6 +549,8 @@ extern const struct bench bench_trig_uprobe_multi_nop10;
- extern const struct bench bench_trig_uretprobe_multi_nop10;
- extern const struct bench bench_trig_usdt_nop;
- extern const struct bench bench_trig_usdt_nop10;
-+extern const struct bench bench_trig_uprobe_endbr;
-+extern const struct bench bench_trig_uretprobe_endbr;
- #endif
+diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+index fc07bcd0f4627c7bd32bf32155dedeb9617e5114..7c2d8bb81573f389d83e3ad6a2ff2dc48ae6a1e3 100644
+--- a/arch/x86/kernel/uprobes.c
++++ b/arch/x86/kernel/uprobes.c
+@@ -1484,13 +1484,41 @@ static const struct uprobe_xol_ops push_xol_ops = {
+ 	.emulate  = push_emulate_op,
+ };
  
- extern const struct bench bench_rb_libbpf;
-@@ -635,6 +637,8 @@ static const struct bench *benchs[] = {
- 	&bench_trig_uretprobe_multi_nop10,
- 	&bench_trig_usdt_nop,
- 	&bench_trig_usdt_nop10,
-+	&bench_trig_uprobe_endbr,
-+	&bench_trig_uretprobe_endbr,
- #endif
- 	/* ringbuf/perfbuf benchmarks */
- 	&bench_rb_libbpf,
-diff --git a/tools/testing/selftests/bpf/benchs/bench_trigger.c b/tools/testing/selftests/bpf/benchs/bench_trigger.c
-index 61513efc167a3d0700b3af3e993fc960b2d85d95..a064beeba9b2a5aaa2d6851a5eab4a363f864739 100644
---- a/tools/testing/selftests/bpf/benchs/bench_trigger.c
-+++ b/tools/testing/selftests/bpf/benchs/bench_trigger.c
-@@ -396,6 +396,24 @@ static void *uprobe_producer_ret(void *input)
- }
- 
- #ifdef __x86_64__
 +/*
-+ * Function entry as emitted with -fcf-protection: it starts with ENDBR64.
-+ * Naked, so that no frame setup is placed in front of it, and nocf_check,
-+ * so that the compiler does not add a second ENDBR64.
++ * ENDBR64 (f3 0f 1e fa) and ENDBR32 (f3 0f 1e fb) have an effect only when
++ * indirect branch tracking is enabled for the task, which the kernel does not
++ * support for user space; until then they execute as NOPs. Code built with
++ * -fcf-protection starts most functions with ENDBR, so this is where function
++ * entry uprobes land. Emulate it like a NOP rather than single-stepping it out
++ * of line.
++ *
++ * If user space IBT is ever supported, a uprobe must not replace ENDBR with
++ * INT3 in an IBT-enabled task (an indirect branch would raise #CP before the
++ * uprobe runs), so this needs to be revisited then.
 + */
-+__nocf_check __weak __naked void uprobe_target_endbr(void)
++static bool insn_is_endbr(struct insn *insn)
 +{
-+	asm volatile (".byte 0xf3, 0x0f, 0x1e, 0xfa\n\t"
-+		      "ret");
++	/*
++	 * Match the decoded fields, not the four raw bytes: a compare against
++	 * the 0xfa1e0ff3 immediate would put an ENDBR64 into kernel text.
++	 */
++	return insn->length == 4 &&
++	       insn->prefixes.nbytes == 1 &&
++	       insn->prefixes.bytes[0] == 0xf3 &&
++	       insn->opcode.nbytes == 2 &&
++	       OPCODE1(insn) == 0x0f &&
++	       OPCODE2(insn) == 0x1e &&
++	       insn->modrm.nbytes == 1 &&
++	       (insn->modrm.value == 0xfa || insn->modrm.value == 0xfb);
 +}
 +
-+static void *uprobe_producer_endbr(void *input)
-+{
-+	while (true)
-+		uprobe_target_endbr();
-+	return NULL;
-+}
-+
- __nocf_check __weak void uprobe_target_nop10(void)
+ /* Returns -ENOSYS if branch_xol_ops doesn't handle this insn */
+ static int branch_setup_xol_ops(struct arch_uprobe *auprobe, struct insn *insn)
  {
- 	asm volatile (".byte 0x66, 0x2e, 0x0f, 0x1f, 0x84, 0x00, 0x00, 0x00, 0x00, 0x00");
-@@ -562,6 +580,16 @@ static void uretprobe_multi_nop10_setup(void)
- 	usetup(true, true /* use_multi */, &uprobe_target_nop10);
- }
+ 	u8 opc1 = OPCODE1(insn);
+ 	insn_byte_t p;
  
-+static void uprobe_endbr_setup(void)
-+{
-+	usetup(false, false /* !use_multi */, &uprobe_target_endbr);
-+}
-+
-+static void uretprobe_endbr_setup(void)
-+{
-+	usetup(true, false /* !use_multi */, &uprobe_target_endbr);
-+}
-+
- static void usdt_setup(const char *name)
- {
- 	struct bpf_link *link;
-@@ -671,4 +699,6 @@ BENCH_TRIG_USERMODE(uprobe_multi_nop10, nop10, "uprobe-multi-nop10");
- BENCH_TRIG_USERMODE(uretprobe_multi_nop10, nop10, "uretprobe-multi-nop10");
- BENCH_TRIG_USERMODE(usdt_nop, usdt_nop, "usdt-nop");
- BENCH_TRIG_USERMODE(usdt_nop10, usdt_nop10, "usdt-nop10");
-+BENCH_TRIG_USERMODE(uprobe_endbr, endbr, "uprobe-endbr");
-+BENCH_TRIG_USERMODE(uretprobe_endbr, endbr, "uretprobe-endbr");
- #endif
-diff --git a/tools/testing/selftests/bpf/benchs/run_bench_uprobes.sh b/tools/testing/selftests/bpf/benchs/run_bench_uprobes.sh
-index e490b337e9600faaa538f652d913928dc54b0931..8fca6f18020c5a176e806ef6de0830f514a56d76 100755
---- a/tools/testing/selftests/bpf/benchs/run_bench_uprobes.sh
-+++ b/tools/testing/selftests/bpf/benchs/run_bench_uprobes.sh
-@@ -2,7 +2,8 @@
+-	if (insn_is_nop(insn))
++	if (insn_is_nop(insn) || insn_is_endbr(insn))
+ 		goto setup;
  
- set -eufo pipefail
- 
--for i in usermode-count syscall-count {uprobe,uretprobe}-{nop,push,ret,nop10} usdt-nop usdt-nop10
-+for i in usermode-count syscall-count \
-+	 {uprobe,uretprobe}-{nop,push,ret,nop10,endbr} usdt-nop usdt-nop10
- do
- 	summary=$(sudo ./bench -w2 -d5 -a trig-$i | tail -n1 | cut -d'(' -f1 | cut -d' ' -f3-)
- 	printf "%-15s: %s\n" $i "$summary"
+ 	switch (opc1) {
 
 -- 
 2.47.3
