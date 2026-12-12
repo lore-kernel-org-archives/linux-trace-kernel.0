@@ -1,110 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066409;
-	b=uU4iMyylaLigQNeNCmGMk75lLwG+Pcac1ZunCOWRaBTBv2d79S77qgYu2XycvkpwBwr6
-	 v6luU4K9s7LXzFRocMyHZQDZo7gX55ptNfsv8GPmclRpETVbEvK66+hJuJ6bhvcTfuTae
-	 fCk46AaUDVMnKJUso7UAQIg2RX1m5bfcbUsvTUZfvymFD/tfQ21lYiz7BTjCQzT5pEjwm
-	 KNlGOOXPvSy8/3PTZgN4MDWm8PqeqrsfnNEskuLEGsHvoDoGKfGZK0glF1Jujxw08FBso
-	 ca3vKC1UN76YF4dkt/xf8xCAnf3jDFSrNG1vMRQOngxTlz5FK8Hkg//s819fv48leEg==
+	t=1797067531;
+	b=PoiXABwV5aWQQEun4L3NaQNZaUq7RoeuK0J4JFmX9EUh8hY9ckJjN5HMIhjfsQnwCCss
+	 4JY/92AE/9pG00Ajax+S5bciVRGhA7b6fWFtlh5Dsg5q7eQDnZnnSbUXO1LhGXKzdCYKp
+	 TK91XoxgMHoukzZ2csNkd5YXJ4WvrZ1F0LYkSr2/CA+zioXcajxDB5BoLN8JIAkYj/zrp
+	 oheiUQQfHFjBjN6HT6KZr9Oo5Hd7KumNQ2JjIrKwzh3sTP/rek/Qd+mhOQT1MSqV5c3ao
+	 7r+etJRQjPpr8I6Ga88SNN6vzpF2mqqjo13ce/10yJK8db/3n/0WQk4XNDg78XdwUUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066409;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=k1S1AuIVkbXfrrrmQcwDYiBmT9ojnEOi/X1I6IPRtSY=;
-	b=MqLphPx9SqNyIkF509ZWjCRXiqG6atOFEiuY98lsCU9sX7RkcvNdVkT2Cny5ZvTDrdd7
-	 AgNT6YDClPg0RUgWgomZ9KOsZ0ENj2V8b7QmZY1xmFPEZmjb4sVzCFQFmONSSfEfuctQj
-	 zadebDW8Zy8RHdwgfaB3t7xDRYbvYPOpy9hZWIjRupA/pYF2kY9ktinyDasd2gCKZcqrW
-	 QxJ6Ff1rF6dl37URSxVx8tUFshY1YevEKmgBhlgIoKx3KYEQUzQ+n0J9xxO5827IyPP/e
-	 ZB0JY1pbkzw81QgvgGd0qMlaUiEz0Xw+E+wnOhmanSPlAoZU/ExZLUmzjqjrWTzqmZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067531;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2QleGG80QCCDzEmI2rLAlbs3el+GxtsEsDE6pcet8mE=;
+	b=EZpsCmf5q4Cv8KEhR5/8qh0Yv2hQ2KZcoPGkVDpHQ8ZKDxzrIX4hgM5N8uwB3ghoNaQa
+	 B9KEUTQ4OT36DjiSVwIvLDviUET6uL8lYrdtePGhpBZTNXSymJTcjY6gIRzqoLKXMl/Hb
+	 QI41mVoXhERI6ssGhh3IS7UGjd5Z0k6v9KmzcRwnTrfhN3ofowLG677+SnAoVdYgY5N/o
+	 j9cYrgs7gbDLx3KdXwhpTupR6XNXsipUgHoCQ496MIvT3QzgStZF5RRDHCz7Xd0WumPS9
+	 Uav8tAn/pPUao6biIX7mrTG9n4MlvPYR0fXMAm8kbDUga17hzSiDGCbq2xrPRfr0qPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2CiT7XY;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=EfnVxuQ5;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TBhoh1KH;
+	arc=none smtp.remote-ip=125.209.209.16
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B361A606A325
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B361A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1111606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:25:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1111606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2CiT7XY
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so1628775e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:06:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797066407; x=1797671207; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k1S1AuIVkbXfrrrmQcwDYiBmT9ojnEOi/X1I6IPRtSY=;
-        b=y2CiT7XYQKLGsXCYgqIAHFZhjwUj7lxZ6xEfZRn+1awBTkYC5BupI/aa5FAawglHZk
-         LX6oAL3a/nBdpJrW76pR7sycU0kQIJcUCW+pwvFHL8wKhKVlo9paam1+3GFVo8QEeS0v
-         B1jF00vn6rTaqyKCC5KOtryQjIwoASaYitZybEzVUjK7oQhv7jiiTbUdGKeQxQXhdrpJ
-         OJjelGFcxzC9wQmkeVysoyeaSFWTqt+Pj4hwZUEWSc5/xTtt6txJsjjRUAQCNXDGxTIs
-         HYTx/8g1aJo6gIuRP4qWgMkt7cPDrctxem3h0JkMHDvB5ebW1gNkD7aggcgiLfOLj/oc
-         KMHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797066407; x=1797671207;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k1S1AuIVkbXfrrrmQcwDYiBmT9ojnEOi/X1I6IPRtSY=;
-        b=OCNw5OQeFDawaWoEkk7ddmVTzL0hU8KQdZ1Bag/J+nJGpB9PmAwCnM+64Q6pw0DhQU
-         dLEH8BMYz86CXX2QJp42T0sMCBQN8uqzIKuf02PjN/MNkjyb7VnX2bWDCnZJ4iTqMjVM
-         NovWffBHxgexNuWLCUQVKMVMDgjmg+grPbJpY0BXVCo+D1DXTagMfmuhc6pcw/nB1xtq
-         X9vx5CMX0ne9gqapWdDWlEHYKgwQUfjBzn1nzpVNgFsEW2r0k3/Z6L90zwGbCV9ogPU6
-         Is7yJoo6QbeEyPm9xhZ561QjF8I6T1LMuGEqtlHjd8J/lAhchZPFOfqKj0rvSUwOoZQj
-         T/HQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpiLqLMnmzNgjgxKegLmeJbnGOCX+4Ak1xP8c9sGK2tvB3dZACo+NwyM7cb/e7NToFigbZyad3Zq2/uzRVM8sJdFo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/OcoO+R7AUMftB2CqiG0Ta1L0zJSp3fI/73Mp7UUqcCaUVc1E
-	tWFTjNOluVnxBjR4/qi9IYbQPgPXXKuSbmjkp1wXMEvWVRj3M+KdoowM
-X-Gm-Gg: AZFdTZcLkZ2yBY9FX5pSgNJEy0CL0E4VdHFXCzT9IjSpBTop/tDezVo7yYcAlElHHh7
-	Avi9RYQMOmganufwlaa7wa9ouaqnJE2wT10la6k32ehor36EKElhGz33kU5PATfMlyFXoKCzDV6
-	ei70qJwMZ+fE4WivJh3aaJXWSxxCzhkViKfKvoVxwbMy2BgcHGEQA3CBw7ksChIuC3pVSDTPfyj
-	hzf5jVt1ZTChWTt53vs2jqe2giv4mUjK2lAjiPq9De4PjbNh78zU2jDcJaPr7ByMKt92Qku+gtQ
-	savjG/G0Tui3+Z0CIZVp211BHF1m3fo8kKiJ9bQBdudV18bNX0xczJxLlLIe+ucuDs2Cc+qlV/8
-	B3YbZVfGtn46YFeSMOVLEdScNWolsywRXRHGT84fyGdGJFYq3BzW35JHuFP+oLytLWrMhH6s6G4
-	5zmGJL2JzBIcGKLgdlJ9PXX7ZJQ4NbBEtSJu7MapR9FPBQz+lyLvzSllTaGlEARbk4f3aD+svwr
-	zpkSbLtuwj0ID2jTYK//ZuwICmKm/Eu+0cVwb7QbzGejyRww8OCCYB3IWYOLQ/qqv1/ZxvhWv+6
-	p4FoxRgipj950KTFNUNed/FL8rHpMsHNM7y8trVTMwHlHje+oW2k/e+PblccPfq7sbE=
-X-Received: by 2002:a05:600c:3508:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bc3507d308mr17740355e9.34.1797066406845;
-        Sat, 12 Dec 2026 01:06:46 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3496sm10644763f8f.18.2026.12.12.01.06.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:06:46 -0800 (PST)
-Date: Sat, 12 Dec 2026 09:06:45 +0000
-From: David Laight <david.laight.linux@gmail.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=EfnVxuQ5;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TBhoh1KH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797067522;
+	bh=07qH6TY4641cxG/ZXWwCmhd89A7EhXkqkETY6pHx5Fc=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=EfnVxuQ5kaIWG3slY/W0b9WctjS5BcAToKqR4f+riFtQ89iM2gWKw4Zwt0knvgReL
+	 UNpZM9osC2+4WmYF4fT1xv6JpBMRtNX1n4ZIiSDR+q+G+ajo6FRhrpBW1LnE0EvR0U
+	 UnSJbGx0PYXVdcm8RC6qlUFf6zOow7uhqCHR7tOit7cavH0VZBmRRHae4Gg3nx7EfI
+	 7v2lPzLY67m58DNvSdV+Nj5pODQ7TaU5qNkStoO8cWWp4Om4R18rLxMoCFZ8lf7Kyb
+	 yzlXJ1xqhqGN6gP/sCxG/lrewGhxbXPfdfR6fmxmMKIZBK0W2AK/eVOknp4LhnYHr1
+	 7cPYejQnzaWYA==
+Received: from kr1-hmac-real-7 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id cx8s8Oo8SPW4LBQVc28TIg
+  for <linux-trace-kernel@vger.kernel.org>;
+  Sat, 12 Dec 2026 09:25:22 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797067522; bh=07qH6TY4641cxG/ZXWwCmhd89A7EhXkqkETY6pHx5Fc=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=TBhoh1KHsRSj01Gq4HrlcWiER6tf4SZVR7tqluUoJRMTnTpaPqmxVeSnoT53jU8xC
+	 l7bL/6a4Xjo70466VHyFBy3S7GNN/7LDSzZKXetYR8mzWUYwq31kVE8LM0OT2xlhGK
+	 ZcSR/+Hs/l1l39np+ozi+0BPtz7ZobohmMDATHZUO7zwDCvG3gO0oFLj82Z0DIFHOT
+	 8NGLRFJ9J6Q9z5UaUjSCAe8b37BsJQSxzOl+9eX2hwJyiVhZiyWH/ijRsC9FMe1uYo
+	 VJemVRHBM5oX0z9jb8+QFCY0u8u2fTzwe8fuyY5bJrzlEyJGi8R4ILLXvtRYxdTPRG
+	 jaV3yKcmY1mFg==
+X-Session-ID: CuQX8-HnSyu98iXdxX+xEA
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: swnqKAblFqJZ+HmZKou9+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id CuQX8-HnSyu98iXdxX+xEA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 12 Dec 2026 09:25:22 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Lawrence Lin <deduce@gmail.com>, Petr Pavlu <petr.pavlu@suse.com>,
- Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu <mhiramat@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
- =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
- <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
- Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261212090645.7087d6d2@pumpkin>
-In-Reply-To: <20261211170315.3a0fc351@gandalf.local.home>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<20261210170918.983659-1-deduce@gmail.com>
-	<20261211093604.7a207671@pumpkin>
-	<20261211170315.3a0fc351@gandalf.local.home>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing: Fix double free of event probe data on registration failure
+Date: Sat, 12 Dec 2026 18:25:21 +0900
+Message-ID: <179703903735.1977124.4627732198425535429@skku.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -114,67 +87,82 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 17:03:15 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+event_enable_func() hands a newly allocated event_probe_data to
+register_ftrace_function_probe(), and event_enable_init() takes a
+reference on it for each function it maps. If the update of the probe's
+filter hash then fails, register_ftrace_function_probe() calls the free
+callback for those functions. Dropping the last reference in
+free_probe_data() removes the soft mode, puts the event reference and
+frees the data, and the error path of event_enable_func() then does all
+three a second time.
 
-> On Fri, 11 Dec 2026 09:36:04 +0000
-> David Laight <david.laight.linux@gmail.com> wrote:
-> 
-> > On Thu, 10 Dec 2026 11:08:45 -0600
-> > Lawrence Lin <deduce@gmail.com> wrote:
-> >   
-> > > They differ on a module whose local symbols were stripped. After
-> > > "strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
-> > > ftrace locations:
-> > > 
-> > > - for-next disables those 8234 records and lists them as
-> > >   __ftrace_invalid_address___.
-> > > - v3 zeroes them along with the weak ones, leaving 7723 records. This
-> > >   is what the sashiko review of v3 pointed out.
-> > > - The build-time kernel keeps all 15957 records, as the weak ones were
-> > >   decided before the strip (kvm.ko still loses exactly its 18). But
-> > >   with the check gone the 8234 are no longer disabled, and reading
-> > >   available_filter_functions hits the WARN_ON_ONCE() in t_show().
-> > > 
-> > > So deciding at build time is the only one of the three that tells a
-> > > weak function from a stripped static one, but ftrace_module_enable()
-> > > then still needs some answer for records without a symbol. If it keeps
-> > > the check for them, it is back to what for-next costs at enable time,
-> > > and the build step only removes the placeholders.    
-> > 
-> > Just zapping the reloc type a build time doesn't work.  
-> 
-> Why? If they are unused weak functions that code will never be executed.
-> Why do we care if it's updated or not? We just don't want them in the
-> ftrace tables.
-> 
-> Or am I misunderstanding something here?
+Let event_enable_func() hold its own reference on the data while the
+probe is registered and drop it once the registration succeeds. A failed
+registration can then no longer release the data, and the error path
+releases it once.
 
-It doesn't matter for weak symbols (they should never get called).
-But you don't want to leave in the calls to mcount in functions that get
-removed from the symbol table by 'strip --strip-unneeded'.
-(Whether strip-unneeded is a sensible think to do is another matter...)
+Fixes: 8d70725e452c ("ftrace: If the hash for a probe fails to update then free what was initialized")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-David
+register_ftrace_function_probe() fails at that point when an allocation
+in ftrace_hash_move_and_update_ops() fails. The reproducer forces this
+with failslab fail-nth while writing
+"schedule:enable_event:sched:sched_switch" to set_ftrace_filter, which
+needs root in the initial namespace. The decoded report is:
 
-> 
-> -- Steve
-> 
-> 
-> > The full list of relocated mcount_loc addresses is needed to patch out
-> > the calls to mcount.
-> > For x86 the 'call mcount' could be converted to 'cmp $mcount,%eax'
-> > (both are 5 bytes) in the .ko file at build time.
-> > But that won't work for calls that aren't in .text or for architectures
-> > that have absolute addresses in call instructions (nios2 at least).
-> > 
-> > I wonder if some of the work could be done by the module loader?
-> > It has access to the entire .ko file.
-> > (I've not looked at the module loader code.)
-> > 
-> > David  
-> 
+  BUG: KASAN: double-free in event_enable_func
+  event_enable_func (kernel/trace/trace_events.c:4672)
+  ftrace_process_regex.isra.0 (kernel/trace/ftrace.c:5857)
+  ftrace_regex_write.part.0.isra.0 (kernel/trace/ftrace.c:5892)
+  vfs_write (fs/read_write.c:665)
+  ksys_write (fs/read_write.c:719)
+
+  Freed by task 117:
+  kfree (mm/slub.c:6930)
+  free_probe_data (kernel/trace/trace_events.c:4527)
+  register_ftrace_function_probe (kernel/trace/ftrace.c:5643)
+  event_enable_func (kernel/trace/trace_events.c:4661)
+  ftrace_process_regex.isra.0 (kernel/trace/ftrace.c:5857)
+
+The second __ftrace_event_enable_disable(file, 0, 1) on the error path
+then also hits the WARN_ON_ONCE(!trace_buffered_event_ref) in
+trace_buffered_event_disable().
+
+Tested on trace/for-next 7765e45cb979. A reproducer is available on
+request.
+
+ kernel/trace/trace_events.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 0d4195b43208..4e933420d426 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -4657,6 +4657,7 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 	data->enable = enable;
+ 	data->count = count;
+ 	data->file = file;
++	data->ref = 1;
+ 
+ 	ret = register_ftrace_function_probe(glob, tr, ops, data);
+ 	/*
+@@ -4666,8 +4667,10 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 	 */
+ 
+ 	/* Just return zero, not the number of enabled functions */
+-	if (ret > 0)
++	if (ret > 0) {
++		data->ref--;
+ 		return 0;
++	}
+ 
+ 	kfree(data);
+ 
+-- 
+2.43.0
 
