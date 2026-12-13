@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126908;
-	b=N0ReK60KP6A5J/4T7diR4++w+LPfDhfVnOsBxGXfyXVfP6/EyVQ+DCEJVhBRUAGc1Cvy
-	 0ukeeMz6Ynn00LOPQ79zRbClJawwLlnDptg5LcPTBfeRNd8UqLGPLPwe1ArPNuqXiC1FL
-	 EHz1ZWHK7r05rPZGnXfTZuqOqORuOPTggMG3Xqp9GaAKHQZ6x50MhO7GMjL95qHZLcFoi
-	 qdflq1MmJf4lsr+nqe9AIzFQap6TeDNvVVglbB3hQ0kLVpcdl7fiETxKFOYdXSDM8V5HR
-	 tTBJ0RyOQowO4LjDTuZuwzgsmQDTJ+oTH70sDVf95CAJgj6p3jcpROPjnI1MpnPXnmg==
+	t=1797127575;
+	b=pUhmC6blKQi/qqTeCPIy5PBFW8PpAyO4MBOCrJFad8Zp4er+RKzQkZOFDfwZHz/p+TRM
+	 MJo9fdabrZEhwYWBQsDc7oeOIz7z+bj0OpHEiXgupJsOZKyZAMrWE5fht1gwX4wV1ACQF
+	 Lk9vKyWt0RQ7n5fDkyuKKaJORbidrLGByk3K2NkC+EY/4xCneHf6XKzS6ORoF4xIWpEmR
+	 B/hkbk3Sq/DcRb9oJ9+lUGvWBDij9PLtTXs3Dye7C8brxpRkGYKEd/QSt571lIXkU5OR9
+	 Rc7PK9DlCxItkPP0zyJsKJJXfue9u2FuJyN0RnWHHqove+pCd9zIsnEif+WwOxV1+JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126908;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=4AHBvQzdBAPyoEnJ8KrKP6HdBv3H3p85tejyDDUwwb4=;
-	b=nPT7a9TP3qliuSVYgi2KfQepkRqMaksVL9QWKPg5srudc42dILJ1ttcniJxo8TQeaCb0
-	 UCERDtUkBE+m8jSu4xilOkwy3K/1WRFgr1CBq4AkdkEcyb3+rMctE6CyNpxSFdmv7RHwK
-	 yqLRrqQ3dKR1A/XEQbSVeLaqU2/15W1Qt84AcI2YRFCbJ3YBE47kiyT5tTZlA6Lmtnjhd
-	 VsagdZn9hBjcITUcLs8arvyI+EoEF53DtLtR4W8sGTYckqufsAHI36uChMfjljZuzZvvx
-	 ZrQJXqbmcmCAfw9B7pS2uTd8Fc6OZx3Svtr6Clt7zY/e6LZ1v+bIhDxlIwKIV4iXtRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797127575;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=W5fFrniPDggMw16zOOU842uO4yC00OeeAClz1gRZK1M=;
+	b=H3vkJS48QvrNla6ltNF43FdP5NqKTzZCwNvbd4O0KFFkKxkzs4NEfd2Pi8Q66DOO9AkG
+	 JocLg1+UqKmlrV5AptUZc1NafeJvA+/U2Um2fYxg8qdnOOjpWB8/MMGBU6G2uK4fNIxxt
+	 LkEno1wHlzeq7jD1+4YuQELxG1W9gPJtVGBBz3YWcfcqzLe2AtDZYIEzryfED5BsDN4Jk
+	 D6Ethi4Zs3IO5Q9VMe3BiGJM7fSjD76VYRPU1a/YR/6FbVssT5sKqRwn3KCGuijGQ4Ls/
+	 lyJNHw/bV1a8SAy+6X4re4wTnw+HYtabgrlsT6N9BYtHbwP27BFF4KR+TQ7oMPu4iEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n14dMSF8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08217606A697;
-	Sun, 13 Dec 2026 01:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08217606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jn5wk5LWgzMljX;
-	Sun, 13 Dec 2026 02:55:02 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com,
-	Brahmajit Das <bdas@suse.de>
-Subject: [PATCH] tracefs: Avoid racy redundant owner updates in permission checks
-Date: Sun, 13 Dec 2026 07:24:41 +0530
-Message-ID: <20261213015441.3072547-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D32606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:06:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n14dMSF8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3441F00936;
+	Sun, 13 Dec 2026 02:06:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797127575;
+	bh=W5fFrniPDggMw16zOOU842uO4yC00OeeAClz1gRZK1M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n14dMSF8Wb8QpVq3d/c+vahjiFpmM3Q9RlucMV7G/X0jsBmJboMIPGX21IOXISEed
+	 /BsIf/zu6TjX6U15QpR2I9+Q+HAvlKDy01oAO4GDhC24oZM/g9M353V1AlZqVnRyDc
+	 KBxWMo2fbjhw7TGzMvNHbb88VdV32jbeBQgik8coWqPghTx3UFlAb2o/oK6QnS3xhW
+	 OrpmoJuRnHw1bQmO7i+zAsL85aFIqwILrwozr+teVfrBQ6XZdQARxE4cvqRcumHTl+
+	 5eBNt6eCl/qXToUXqH+WR777F9nAJOKDUMCeaPxk4AG95Jc7g+zhZ5JQHfLORNX+qE
+	 QgrtzlIgOtq/w==
+Message-ID: <sashiko-outbox-266201@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tracefs: Avoid racy redundant owner updates in
+ permission checks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brahmajit Das" <listout@listout.xyz>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261213015441.3072547-1-listout@listout.xyz>
 References: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
+ <20261213015441.3072547-1-listout@listout.xyz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,99 +61,120 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jn5wk5LWgzMljX
+Date: Sun, 13 Dec 2026 02:06:14 +0000
 
-From: Brahmajit Das <bdas@suse.de>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tracefs: incomplete KCSAN fix in set_tracefs_inode_owner()
+  and unmarked fields
+- [Low] tracefs: READ_ONCE() on kuid_t/kgid_t triggers SMP Alpha sparse
+  warnings
+--
 
-set_tracefs_inode_owner() is called from tracefs_permission() and
-tracefs_getattr() without any lock. On every call it unconditionally
-stores inode->i_uid and inode->i_gid for inodes whose ownership was
-not explicitly set, even when the value is unchanged. These stores
-race with each other and with lockless readers in the VFS such as
-inode_permission() and may_delete_dentry(), which KCSAN reports:
+commit 898284cdeb14d51da9ef732d3e098686f3b12ce5
+Author: Brahmajit Das <bdas@suse.de>
 
-  BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
+tracefs: Avoid racy redundant owner updates in permission checks
 
-  write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 1:
-   set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
-   tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
-   inode_permission+0x2b4/0x3c0 fs/namei.c:653
-   may_open+0x25b/0x350 fs/namei.c:4275
+This commit skips writing inode->i_uid and inode->i_gid in
+set_tracefs_inode_owner() when the owner is unchanged, and wraps the
+uid and gid accesses in that function with READ_ONCE() and WRITE_ONCE().
 
-  read to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 0:
-   i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
-   HAS_UNMAPPED_ID+0x90/0xd0 include/linux/fs.h:2191
-   may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
-   vfs_unlink+0x43/0x4c0 fs/namei.c:5645
+> diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
+> index 8412a661a147c..19e936108579d 100644
+> --- a/fs/tracefs/inode.c
+> +++ b/fs/tracefs/inode.c
+> @@ -157,8 +157,13 @@ static void set_tracefs_inode_owner(struct inode *in=
+ode)
+>  	kuid_t uid;
+>  	kgid_t gid;
+> =20
+> -	uid =3D root_inode->i_uid;
+> -	gid =3D root_inode->i_gid;
+> +	/*
+> +	 * This runs from ->permission() and ->getattr() without any lock,
+> +	 * so the owner of any of these inodes can be read and updated
+> +	 * concurrently by other callers and by the VFS.
+> +	 */
+> +	uid =3D READ_ONCE(root_inode->i_uid);
+> +	gid =3D READ_ONCE(root_inode->i_gid);
 
-The owner only actually changes after a remount with uid=/gid= or a
-chown of an instance or events root. Only store the new owner when it
-differs from the current one, so the common path is reduced to reads,
-and annotate the remaining accesses with READ_ONCE()/WRITE_ONCE().
+[Severity: Low]
+Will passing kuid_t and kgid_t structs directly to READ_ONCE() trigger
+sparse warnings on CONFIG_SMP Alpha?
 
-This patch was developed with assistance from Claude (claude-opus-5-5).
+On SMP Alpha, __READ_ONCE() casts the loaded value via (typeof(x))__x,
+which makes sparse emit cast-to/from-non-scalar warnings on struct types.
 
-Fixes: 8186fff7ab64 ("tracefs/eventfs: Use root and instance inodes as default ownership")
-Reported-by: syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2001d5c1c7b202318c13
-Signed-off-by: Brahmajit Das <bdas@suse.de>
----
- fs/tracefs/inode.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+Reading the scalar .val member with READ_ONCE() and wrapping it with
+KUIDT_INIT() or KGIDT_INIT() (and writing .val with WRITE_ONCE()) avoids
+this, as done in ef179363b043 ("kernfs: avoid READ_ONCE() on a kgid_t in
+kernfs_new_node()").
 
-diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
-index 5020365ca704..7cd556beb695 100644
---- a/fs/tracefs/inode.c
-+++ b/fs/tracefs/inode.c
-@@ -157,8 +157,13 @@ static void set_tracefs_inode_owner(struct inode *inode)
- 	kuid_t uid;
- 	kgid_t gid;
- 
--	uid = root_inode->i_uid;
--	gid = root_inode->i_gid;
-+	/*
-+	 * This runs from ->permission() and ->getattr() without any lock,
-+	 * so the owner of any of these inodes can be read and updated
-+	 * concurrently by other callers and by the VFS.
-+	 */
-+	uid = READ_ONCE(root_inode->i_uid);
-+	gid = READ_ONCE(root_inode->i_gid);
- 
- 	/*
- 	 * If the root is not the mount point, then check the root's
-@@ -172,21 +177,24 @@ static void set_tracefs_inode_owner(struct inode *inode)
- 		root_inode = d_inode(root_inode->i_sb->s_root);
- 
- 		if (!(rti->flags & TRACEFS_UID_PERM_SET))
--			uid = root_inode->i_uid;
-+			uid = READ_ONCE(root_inode->i_uid);
- 
- 		if (!(rti->flags & TRACEFS_GID_PERM_SET))
--			gid = root_inode->i_gid;
-+			gid = READ_ONCE(root_inode->i_gid);
- 	}
- 
- 	/*
- 	 * If this inode has never been referenced, then update
--	 * the permissions to the superblock.
-+	 * the permissions to the superblock. Only store when the
-+	 * owner actually changes.
- 	 */
--	if (!(ti->flags & TRACEFS_UID_PERM_SET))
--		inode->i_uid = uid;
-+	if (!(ti->flags & TRACEFS_UID_PERM_SET) &&
-+	    !uid_eq(READ_ONCE(inode->i_uid), uid))
-+		WRITE_ONCE(inode->i_uid, uid);
- 
--	if (!(ti->flags & TRACEFS_GID_PERM_SET))
--		inode->i_gid = gid;
-+	if (!(ti->flags & TRACEFS_GID_PERM_SET) &&
-+	    !gid_eq(READ_ONCE(inode->i_gid), gid))
-+		WRITE_ONCE(inode->i_gid, gid);
- }
- 
- static int tracefs_permission(const struct mnt_idmap *idmap,
--- 
-2.56.1
+> @@ -172,21 +177,24 @@ static void set_tracefs_inode_owner(struct inode *i=
+node)
+>  		root_inode =3D d_inode(root_inode->i_sb->s_root);
+> =20
+>  		if (!(rti->flags & TRACEFS_UID_PERM_SET))
+> -			uid =3D root_inode->i_uid;
+> +			uid =3D READ_ONCE(root_inode->i_uid);
+> =20
+>  		if (!(rti->flags & TRACEFS_GID_PERM_SET))
+> -			gid =3D root_inode->i_gid;
+> +			gid =3D READ_ONCE(root_inode->i_gid);
+>  	}
+> =20
+>  	/*
+>  	 * If this inode has never been referenced, then update
+> -	 * the permissions to the superblock.
+> +	 * the permissions to the superblock. Only store when the
+> +	 * owner actually changes.
+>  	 */
+> -	if (!(ti->flags & TRACEFS_UID_PERM_SET))
+> -		inode->i_uid =3D uid;
+> +	if (!(ti->flags & TRACEFS_UID_PERM_SET) &&
+> +	    !uid_eq(READ_ONCE(inode->i_uid), uid))
+> +		WRITE_ONCE(inode->i_uid, uid);
+> =20
+> -	if (!(ti->flags & TRACEFS_GID_PERM_SET))
+> -		inode->i_gid =3D gid;
+> +	if (!(ti->flags & TRACEFS_GID_PERM_SET) &&
+> +	    !gid_eq(READ_ONCE(inode->i_gid), gid))
+> +		WRITE_ONCE(inode->i_gid, gid);
+>  }
 
+[Severity: Medium]
+Does guarding WRITE_ONCE() on a value change eliminate the reported
+KCSAN data race?
+
+With default CONFIG_KCSAN_REPORT_VALUE_CHANGE_ONLY=3Dy, skip_report()
+already ignores same-value rewrites.  Once a remount or root chown
+changes the owner, set_tracefs_inode_owner() still does a lockless
+WRITE_ONCE() while VFS paths perform unmarked plain reads:
+
+CPU0                                CPU1
+tracefs_permission()                vfs_unlink()
+  set_tracefs_inode_owner()           may_delete_dentry()
+    WRITE_ONCE(inode->i_gid, gid)       HAS_UNMAPPED_ID()
+                                          i_gid_into_vfsgid()  <-- data race
+                                      inode_lock(target)
+
+KCSAN still reports a data race when a marked WRITE_ONCE() changes a
+value observed by an unmarked plain read such as i_gid_into_vfsgid().
+
+Companion accesses in this protocol also remain unmarked: rti->flags and
+ti->flags are plain reads here racing with plain read-modify-write
+updates in tracefs_setattr() and tracefs_apply_options().
+
+Similarly, tracefs_apply_options() writes i_uid and i_gid without
+inode_lock or WRITE_ONCE(), and creation paths such as
+tracefs_create_file() plain-read the parent's i_uid and i_gid.
+
+Finally, the commit message mentions a chown of an events root, but
+eventfs directories use eventfs_dir_inode_operations, which has no
+.permission or .getattr callback and never calls
+set_tracefs_inode_owner().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213015441.3072=
+547-1-listout@listout.xyz?part=3D1
