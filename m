@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129220;
-	b=CeEwlGDFwRhhhOgjYIlZnt8d2JG08THRusuqsXVgf4dItSayP28ClwBUohd1GBSjjuM8
-	 pi6dS7nA66QV/zr/9pbTAqXdzm9moxYuXFTgURopvWH1+MD51u5UqgRU4pP0D9y0CJEm7
-	 FXLxO86bA2Kf9Mnx3LgGXmISzatFHSt4pbDLyBOKR2E3z+iktJK5yJiEAkqyLAnfrYv1L
-	 8X2EGhBjSGJxer7vJ2MmsrENB4BYNYetaiQ/1W7eEL3kA4rHqFnFQ7mok/Acjxxe3IKVA
-	 mxbbuzKOpaBizJEJlfo8ie84Q8mw+46xAs9LCJyqUdNcxq5dXcDyr1zZAOcC7xHfIJg==
+	t=1797129275;
+	b=r2Hu8eDJjqTfNmp9MSd1asU5XgP+VFW51PnmULAj1YrpTkcRrRC3BW0PhnGP4Eg7I6TX
+	 EEj7+4ZIvy12SRrrNDzmo+tZ6VzDeaxHbxDukQl/sZbo3kklLKw/iv6hBsUIeuGEQXJzP
+	 OYPonBB6IUT+BMbi0lWwN6QZBNqKD1zF+maeynKi1jSyw9VULN7jrt0HtJ+DSh/rddf3f
+	 U1qtLiIvF5FdYJq0A6T/J259lUoB1AjrgO3RS+o4W4e9IbO52Mel1FDL9zUN0m+OQMsn8
+	 wL1xqZg9hev6QNuNZdF2dfCG+MMb1HHo/VwMeE4inh+eU6F2zKjiL3aLxnTvVL7/4Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129220;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ITjRC/1wy148r6d2x69Yb6VqNMUe4AITsZr9N/04sMU=;
-	b=gX5cg1m+LJ/u5VL/JOyzjWgevKvBEMyVOxol8BG6HBc9KbcIz3dKY+CSmZZ7ZmBv3u6c
-	 pFzugxKdeu5k9vWLeM7nkhQRTdP92csmKNfxVuUXr2Tzsd9hX/y10h18j7t3tKvza83FC
-	 WCeED1zX4ZHwHNi3ZFWe5RDDp91WjfKEY8pv5Yb3Ch/jxapbsY1kv4hvl+J4ZQL71m940
-	 GElbeo7C2KdQVIhJzhsgyHNPMcHY6Rtv4/f5M/rFC9MG2nz9iKMTpu0RTc9jQ8gxFzoXP
-	 bKdjz9hYoUXBCB2aWuJIp0QPDbpU4Y82+52El6gJl8vcZ5L4oDH5rQ8NDpSinvy0pFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129275;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=Hj11DRvsFCsiGyYN3zJc0BZ/PUqbyK9BVdqEeFzSHko=;
+	b=nW2a4GZm2iywuGnPXl8t1oRHn6czpL2xJNpZx8tqtmlIPKepqIp4+3xrcKaSdltTWUL0
+	 A+uTvtck0tsTjv6uMiyuYpPkRJf9geVgXJJi8zjxi/NtAJ9elBE3Vyj2j3xepxV43JGIJ
+	 djRh0GixTLVoIcVIdxlXbIK8TOJWmkjPEQM1vFm5ZnBF+fWM9G+n43PqYig3YNv6zKVLy
+	 A8DSqJMlXpQqgrt6xl31IoqlNyE1K9MC44xFZlhkfrWXodJW8gEegQun5AALHS5wixfaw
+	 /ruRvOpNyMIHpn52ihwDlCpdj4FcRuy4iZ96YxpChUEZvk7fDzDHvZcfJsFyf8cXpoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBJDNK7v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=listout.xyz;
+	spf=pass smtp.mailfrom=listout.xyz;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC64606A31D;
-	Sun, 13 Dec 2026 02:33:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBJDNK7v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2331F00936;
-	Sun, 13 Dec 2026 02:33:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129220;
-	bh=ITjRC/1wy148r6d2x69Yb6VqNMUe4AITsZr9N/04sMU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kBJDNK7vNzKxHDER7SjiaLA2LiqqU8B5uqomYi7pAZkqaiH9vCOLhyu50FZCQvS7Z
-	 IMJrPeFr0xjfSpoHJ2ZFkKg3hHz16BMb6c5VpYwoNztyJguo4Jr9u9sUAxhZ9XCNiq
-	 pTn6CrEbopwfp4O3a6cuTWaUfn+im3FgHlW7jfYsqk1fslcDKJTbqIvH1qxa29DqFh
-	 zn8tsYkE301iKZfSR6oqS7AVzVHcvhvozlwTyOXO0GO/zdsjYzwdvtbkXIKfKEr23f
-	 pNBlNP4nsEr9B6vE5Z42OpyW9NlyvLaoKZC+XB3Un3UVihMUKOyvT6+WcfQ5Lrg0gM
-	 7XcAOUoHgIbJA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Fix double free of event probe data on registration failure
-Date: Sun, 13 Dec 2026 11:33:36 +0900
-Message-ID: <undine-1797129216976205008-8c2f824593bf07b5@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <179703903735.1977124.4627732198425535429@skku.edu>
-References: <179703903735.1977124.4627732198425535429@skku.edu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9335606A31D;
+	Sun, 13 Dec 2026 02:34:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9335606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jn6p75rCbzKmHQ;
+	Sun, 13 Dec 2026 03:34:23 +0100 (CET)
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=listout@listout.xyz
+From: Brahmajit Das <listout@listout.xyz>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com,
+	Brahmajit Das <bdas@suse.de>
+Subject: [PATCH v2] tracefs: Avoid racy redundant owner updates in permission checks
+Date: Sun, 13 Dec 2026 08:04:10 +0530
+Message-ID: <20261213023410.3191200-1-listout@listout.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
+References: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,95 +63,125 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jn6p75rCbzKmHQ
 
-On Sat, 12 Dec 2026 18:25:21 +0900, Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
-> event_enable_func() hands a newly allocated event_probe_data to
-> register_ftrace_function_probe(), and event_enable_init() takes a
-> reference on it for each function it maps. If the update of the probe's
-> filter hash then fails, register_ftrace_function_probe() calls the free
-> callback for those functions. Dropping the last reference in
-> free_probe_data() removes the soft mode, puts the event reference and
-> frees the data, and the error path of event_enable_func() then does all
-> three a second time.
-> 
-> Let event_enable_func() hold its own reference on the data while the
-> probe is registered and drop it once the registration succeeds. A failed
-> registration can then no longer release the data, and the error path
-> releases it once.
-> 
-> Fixes: 8d70725e452c ("ftrace: If the hash for a probe fails to update then free what was initialized")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+From: Brahmajit Das <bdas@suse.de>
 
-Looks good to me.
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+set_tracefs_inode_owner() is called from tracefs_permission() and
+tracefs_getattr() without any lock. On every call it unconditionally
+stores inode->i_uid and inode->i_gid for inodes whose ownership was
+not explicitly set, even when the value is unchanged. These stores
+race with each other and with lockless readers in the VFS such as
+inode_permission() and may_delete_dentry(). With
+CONFIG_KCSAN_REPORT_VALUE_CHANGE_ONLY=n, as used by syzbot, KCSAN
+reports these same-value stores:
 
-Thank you,
+  BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
 
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> register_ftrace_function_probe() fails at that point when an allocation
-> in ftrace_hash_move_and_update_ops() fails. The reproducer forces this
-> with failslab fail-nth while writing
-> "schedule:enable_event:sched:sched_switch" to set_ftrace_filter, which
-> needs root in the initial namespace. The decoded report is:
-> 
->   BUG: KASAN: double-free in event_enable_func
->   event_enable_func (kernel/trace/trace_events.c:4672)
->   ftrace_process_regex.isra.0 (kernel/trace/ftrace.c:5857)
->   ftrace_regex_write.part.0.isra.0 (kernel/trace/ftrace.c:5892)
->   vfs_write (fs/read_write.c:665)
->   ksys_write (fs/read_write.c:719)
-> 
->   Freed by task 117:
->   kfree (mm/slub.c:6930)
->   free_probe_data (kernel/trace/trace_events.c:4527)
->   register_ftrace_function_probe (kernel/trace/ftrace.c:5643)
->   event_enable_func (kernel/trace/trace_events.c:4661)
->   ftrace_process_regex.isra.0 (kernel/trace/ftrace.c:5857)
-> 
-> The second __ftrace_event_enable_disable(file, 0, 1) on the error path
-> then also hits the WARN_ON_ONCE(!trace_buffered_event_ref) in
-> trace_buffered_event_disable().
-> 
-> Tested on trace/for-next 7765e45cb979. A reproducer is available on
-> request.
-> 
->  kernel/trace/trace_events.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 0d4195b43208..4e933420d426 100644
-> --- a/kernel/trace/trace_events.c
-> +++ b/kernel/trace/trace_events.c
-> @@ -4657,6 +4657,7 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
->  	data->enable = enable;
->  	data->count = count;
->  	data->file = file;
-> +	data->ref = 1;
->  
->  	ret = register_ftrace_function_probe(glob, tr, ops, data);
->  	/*
-> @@ -4666,8 +4667,10 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
->  	 */
->  
->  	/* Just return zero, not the number of enabled functions */
-> -	if (ret > 0)
-> +	if (ret > 0) {
-> +		data->ref--;
->  		return 0;
-> +	}
->  
->  	kfree(data);
->  
-> -- 
-> 2.43.0
-> 
-> 
->
+  write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 1:
+   set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
+   tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
+   inode_permission+0x2b4/0x3c0 fs/namei.c:653
+   may_open+0x25b/0x350 fs/namei.c:4275
 
+  read to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 0:
+   i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
+   HAS_UNMAPPED_ID+0x90/0xd0 include/linux/fs.h:2191
+   may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
+   vfs_unlink+0x43/0x4c0 fs/namei.c:5645
+
+The owner only actually changes after a remount with uid=/gid= or a
+chown of the root of a tracefs instance. Only store the new owner when
+it differs from the current one, so the common path is reduced to
+reads, and annotate the remaining accesses with READ_ONCE() and
+WRITE_ONCE(). Access the scalar .val members rather than the kuid_t
+and kgid_t structs, as READ_ONCE() on a struct makes sparse warn on
+SMP Alpha.
+
+When the owner does change, the marked store can still race with the
+unmarked reads in the VFS. That window is the same as for a chown
+racing a path lookup on any filesystem and is not addressed here.
+
+This patch was developed with assistance from Claude (claude-opus-5-5).
+
+Fixes: 8186fff7ab64 ("tracefs/eventfs: Use root and instance inodes as default ownership")
+Reported-by: syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2001d5c1c7b202318c13
+Signed-off-by: Brahmajit Das <bdas@suse.de>
+---
+
+Notes:
+    Changes in v2:
+    - Use READ_ONCE()/WRITE_ONCE() on the .val members to avoid sparse
+      warnings on SMP Alpha (Sashiko)
+    - Fix changelog: eventfs directories never reach
+      set_tracefs_inode_owner() (Sashiko)
+    - Note that syzbot runs with KCSAN_REPORT_VALUE_CHANGE_ONLY=n and
+      that a genuine owner change can still race with VFS readers
+    - Not addressed: pre-existing unmarked accesses to ti->flags and in
+      tracefs_apply_options()/creation paths, which are outside this report
+    - Checked with sparse (git, x86_64) and W=1: no new warnings.
+      Not tested on Alpha or at runtime; no reproducer available.
+    - v1: https://lore.kernel.org/all/20261213015441.3072547-1-listout@listout.xyz/
+
+ fs/tracefs/inode.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
+index 5020365ca704..82e55334cdbf 100644
+--- a/fs/tracefs/inode.c
++++ b/fs/tracefs/inode.c
+@@ -157,8 +157,13 @@ static void set_tracefs_inode_owner(struct inode *inode)
+ 	kuid_t uid;
+ 	kgid_t gid;
+ 
+-	uid = root_inode->i_uid;
+-	gid = root_inode->i_gid;
++	/*
++	 * This runs from ->permission() and ->getattr() without any lock,
++	 * so the owner of any of these inodes can be read and updated
++	 * concurrently by other callers and by the VFS.
++	 */
++	uid = KUIDT_INIT(READ_ONCE(root_inode->i_uid.val));
++	gid = KGIDT_INIT(READ_ONCE(root_inode->i_gid.val));
+ 
+ 	/*
+ 	 * If the root is not the mount point, then check the root's
+@@ -172,21 +177,24 @@ static void set_tracefs_inode_owner(struct inode *inode)
+ 		root_inode = d_inode(root_inode->i_sb->s_root);
+ 
+ 		if (!(rti->flags & TRACEFS_UID_PERM_SET))
+-			uid = root_inode->i_uid;
++			uid = KUIDT_INIT(READ_ONCE(root_inode->i_uid.val));
+ 
+ 		if (!(rti->flags & TRACEFS_GID_PERM_SET))
+-			gid = root_inode->i_gid;
++			gid = KGIDT_INIT(READ_ONCE(root_inode->i_gid.val));
+ 	}
+ 
+ 	/*
+ 	 * If this inode has never been referenced, then update
+-	 * the permissions to the superblock.
++	 * the permissions to the superblock. Only store when the
++	 * owner actually changes.
+ 	 */
+-	if (!(ti->flags & TRACEFS_UID_PERM_SET))
+-		inode->i_uid = uid;
++	if (!(ti->flags & TRACEFS_UID_PERM_SET) &&
++	    !uid_eq(KUIDT_INIT(READ_ONCE(inode->i_uid.val)), uid))
++		WRITE_ONCE(inode->i_uid.val, __kuid_val(uid));
+ 
+-	if (!(ti->flags & TRACEFS_GID_PERM_SET))
+-		inode->i_gid = gid;
++	if (!(ti->flags & TRACEFS_GID_PERM_SET) &&
++	    !gid_eq(KGIDT_INIT(READ_ONCE(inode->i_gid.val)), gid))
++		WRITE_ONCE(inode->i_gid.val, __kgid_val(gid));
+ }
+ 
+ static int tracefs_permission(const struct mnt_idmap *idmap,
+
+base-commit: 239844758791b9204d574c61f67b87e9a08c6b43
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.56.1
+
