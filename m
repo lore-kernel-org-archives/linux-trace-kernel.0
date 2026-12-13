@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129437;
-	b=hbvVuC69vFkkDwAaigBu4XtylgmR9Jc6gfcb7FZ5GQL5xBEijOTvcVo3aBQpWIGvAJQh
-	 egPMQ0+Ko8JRvVKcMr9GxKo7G4wvyD4c63nVbRRxL8OzYO3+9pky2Yi/gZsWoNDolpQWs
-	 X6ZsaHEDJQBypm4hsCQN6s1tBVA8tQcFqmmNfD7xi0OVeTYgWdkT3jy546OiWAealSb9R
-	 AZ1FBYs5XwO4W73YUiKvOU6AXE051PjwAeFszXXdLPWwQDuLkZ9TAI/6boXCry1MIiwM0
-	 vGrj9Of6UxmaeXEHlM3lyonrq+QbTW/9l3w70tCipGfRYPhNz8ye3jONEiOcGlPlUdQ==
+	t=1797129809;
+	b=FJg56dIalzhEsyVT+vQNBTtIxmzxLB7DbC7s3S+F3iuym6hiOIqjZifJ6yID/zrlPXjW
+	 U3guSiDvqZEeJhv0DmG8CarEpjVzwJGiNE1B/vGvqcrpBjayqdeCHM0r96gUqGvo2/exx
+	 57OkslUd5gYTqYIEGOKsFLPd4jyvHnEa4YqwzUP/3ah7ArdREek7h3M8ECNspJ/joEBX7
+	 KMh1ukOTSdz8ozh/J3Fn0M/ulnHNV8+r6vP3vh4ATKvp3mTJG2UjdZB1GmyaKMseRoCKN
+	 7R212/4JnSdPPdQ2kQ1B/vaTP3L52XmkwaACffWdCfXRkI2a98Tfs+0ACxD+QhbrypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129809;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Rspamd-Queue-Id;
-	bh=1m9GKH4nTHD+WxgkIJRIHFF+rYMIbSLWCq7cy0DWlvM=;
-	b=hsV/t8zZoDXOrgU/OdtuFEqUAhEAgbOGGABPNs8VEQWgWamkyQzQyE0FayDVzEnOLIUR
-	 6Q6/898wtUCTFxvwskK32mAo1rvn67EmHfufZIR2UezW05R/iHfRku2Aslwe71LajLaUH
-	 NIdJzP3NcFloVT1E6aFV0f4KwSPV6zpq+jQk39fyQp9RSrHpLZRgLOwyN4gslgvUI9qPJ
-	 gf5+9iaWbELfBFrCWdmnWMcsSW/sHtvUi3NQOt0kiK6YlZXSyYwK2azoD23c10TPLmGxh
-	 umPBlcu0edLfZYdbOdrq7+pJwgVD7NB6SAFldf0tBIp7IjL2eW/83Wr+V3W/NsNDKCA==
+	bh=JZ7S829yof5Uxws3zyv1OdPAcM0+b+mZ01VLgp/86sE=;
+	b=YaO8IEp3IVcIxR3/l7q3GFx/8s60QLjLA+50sXFAUCOA1abFwNB9i8UFwXGb9BhicFf1
+	 e20F571NY8OHD6PJQHvuhWBdxIqh0dL62N1+KH9hg54tu39FCrF9ceoORWNZxfBggbFMK
+	 oQZhecMX8Iu6xx4sbT+86MVlxmU7n4U2FOs/1UvV6k693IrqsOW41OnCOzNQCqJTwVhzJ
+	 DOQOsIREv9stMMP5+bajTDOTXBqfkYm+7ELnnBssAm4ISt4A+Zga3j+fbH/Mf4bOIspLB
+	 G1GWlbtrkpi4Ai9v0Rjo6phticUFvGaTHKrXFA+dExOuCL5RCmrLhDDDnJN89mbZFaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=listout.xyz;
 	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E57606A31D;
-	Sun, 13 Dec 2026 02:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E57606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA1A606A31D;
+	Sun, 13 Dec 2026 02:43:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CA1A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jn6sP5Ln4zKnfv;
-	Sun, 13 Dec 2026 03:37:13 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jn70Y0rtmzKnC2;
+	Sun, 13 Dec 2026 03:43:25 +0100 (CET)
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=listout@listout.xyz
-Date: Sun, 13 Dec 2026 08:07:06 +0530
+	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=listout@listout.xyz
+Date: Sun, 13 Dec 2026 08:13:20 +0530
 From: Brahmajit Das <listout@listout.xyz>
 To: Steven Rostedt <rostedt@goodmis.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>, 
@@ -47,7 +47,7 @@ Cc: Masami Hiramatsu <mhiramat@kernel.org>,
 	syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com, syzkaller-bugs@googlegroups.com
 Subject: Re: [PATCH] tracefs: Avoid racy redundant owner updates in
  permission checks
-Message-ID: <ax4EtnhbsVXyFKi0@listout.xyz>
+Message-ID: <ax4E-Hhvkx5E5JuH@listout.xyz>
 References: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
  <20261213015441.3072547-1-listout@listout.xyz>
  <20261212211555.463129cb@robin>
@@ -63,7 +63,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <20261212211555.463129cb@robin>
-X-Rspamd-Queue-Id: 4jn6sP5Ln4zKnfv
+X-Rspamd-Queue-Id: 4jn70Y0rtmzKnC2
 
 On Sat, Dec 12, 2026 at 21:15:55 -0500, Steven Rostedt wrote:
 > On Sun, 13 Dec 2026 07:24:41 +0530
@@ -98,6 +98,19 @@ On Sat, Dec 12, 2026 at 21:15:55 -0500, Steven Rostedt wrote:
 > > and annotate the remaining accesses with READ_ONCE()/WRITE_ONCE().
 > 
 > What's wrong with writing all the time? It doesn't happen often.
+
+It runs on every ->permission() and ->getattr() call, so every path
+walk, open and stat under tracefs stores to i_uid/i_gid. Those stores
+race with the VFS reading them without locks (HAS_UNMAPPED_ID(),
+generic_permission(), ...), which is what syzbot flags. Marking the
+write with WRITE_ONCE() alone doesn't help, since the VFS reads are
+plain. Skipping the store when nothing changed leaves only reads in
+the common case.
+
+If you'd rather keep the unconditional stores, I can wrap them in
+data_race() instead, but that would also hide the case where the
+owner really changes.
+
 > > 
 > > This patch was developed with assistance from Claude (claude-opus-5-5).
 > 
@@ -136,6 +149,8 @@ On Sat, Dec 12, 2026 at 21:15:55 -0500, Steven Rostedt wrote:
 > There, simple and to the point :-p
 > 
 > 
+
+Fair point, will use your comment in v3.
 > > +	uid = READ_ONCE(root_inode->i_uid);
 > > +	gid = READ_ONCE(root_inode->i_gid);
 > >  
@@ -163,28 +178,59 @@ On Sat, Dec 12, 2026 at 21:15:55 -0500, Steven Rostedt wrote:
 > 
 > -- Steve
 > 
-> >  	 */
-> > -	if (!(ti->flags & TRACEFS_UID_PERM_SET))
-> > -		inode->i_uid = uid;
-> > +	if (!(ti->flags & TRACEFS_UID_PERM_SET) &&
-> > +	    !uid_eq(READ_ONCE(inode->i_uid), uid))
-> > +		WRITE_ONCE(inode->i_uid, uid);
-> >  
-> > -	if (!(ti->flags & TRACEFS_GID_PERM_SET))
-> > -		inode->i_gid = gid;
-> > +	if (!(ti->flags & TRACEFS_GID_PERM_SET) &&
-> > +	    !gid_eq(READ_ONCE(inode->i_gid), gid))
-> > +		WRITE_ONCE(inode->i_gid, gid);
-> >  }
-> >  
-> >  static int tracefs_permission(const struct mnt_idmap *idmap,
-> 
-> -- 
-> You received this message because you are subscribed to the Google Groups "syzkaller-bugs" group.
-> To unsubscribe from this group and stop receiving emails from it, send an email to syzkaller-bugs+unsubscribe@googlegroups.com.
-> To view this discussion visit https://groups.google.com/d/msgid/syzkaller-bugs/20261212211555.463129cb%40robin.
 
-Let me see. Sorry the v2 without seeing your email.
+I'm guessing this is the same as the first question.
+
+Steven, I came up with this, does this look right to you?
+
+--- a/fs/tracefs/inode.c
++++ b/fs/tracefs/inode.c
+@@ -157,8 +157,9 @@ static void set_tracefs_inode_owner(struct inode *inode)
+ 	kuid_t uid;
+ 	kgid_t gid;
+
+-	uid = root_inode->i_uid;
+-	gid = root_inode->i_gid;
++	/* These values are read locklessly */
++	uid = KUIDT_INIT(READ_ONCE(root_inode->i_uid.val));
++	gid = KGIDT_INIT(READ_ONCE(root_inode->i_gid.val));
+
+ 	/*
+ 	 * If the root is not the mount point, then check the root's
+@@ -172,21 +173,24 @@ static void set_tracefs_inode_owner(struct inode *inode)
+ 		root_inode = d_inode(root_inode->i_sb->s_root);
+
+ 		if (!(rti->flags & TRACEFS_UID_PERM_SET))
+-			uid = root_inode->i_uid;
++			uid = KUIDT_INIT(READ_ONCE(root_inode->i_uid.val));
+
+ 		if (!(rti->flags & TRACEFS_GID_PERM_SET))
+-			gid = root_inode->i_gid;
++			gid = KGIDT_INIT(READ_ONCE(root_inode->i_gid.val));
+ 	}
+
+ 	/*
+ 	 * If this inode has never been referenced, then update
+-	 * the permissions to the superblock.
++	 * the permissions to the superblock. Skip redundant stores,
++	 * as they race with lockless readers in the VFS.
+ 	 */
+-	if (!(ti->flags & TRACEFS_UID_PERM_SET))
+-		inode->i_uid = uid;
++	if (!(ti->flags & TRACEFS_UID_PERM_SET) &&
++	    !uid_eq(KUIDT_INIT(READ_ONCE(inode->i_uid.val)), uid))
++		WRITE_ONCE(inode->i_uid.val, __kuid_val(uid));
+
+-	if (!(ti->flags & TRACEFS_GID_PERM_SET))
+-		inode->i_gid = gid;
++	if (!(ti->flags & TRACEFS_GID_PERM_SET) &&
++	    !gid_eq(KGIDT_INIT(READ_ONCE(inode->i_gid.val)), gid))
++		WRITE_ONCE(inode->i_gid.val, __kgid_val(gid));
+ }
+
+ static int tracefs_permission(const struct mnt_idmap *idmap,
+
+If this looks good to you I'm happy to send in a V3
 
 -- 
 Regards,
