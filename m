@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.89
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.37
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797216675;
-	b=IL4Ce2Stc3v9Sey1EsPQ12VE7/EuhngaRiC55YGG2XLzAan1iTgRikF4wNHw2C8yvMNe
-	 Det0ZlfWElCX0sRDIbSAgNR4glU91o3iQQFsLs3dlIkFBcSHsyoJgV0PgB3RO7jYKTdWT
-	 JUgR339Wdvac5JVeRnfLUREqr/im+e8GhwxwdS4UWJpLRH0LEEkMXmQmNIYkEAwPrM31+
-	 GZ9IFAGKXK0RxXMmhKzXr6sFj7DmAfWWg+aReyrhoSYemxI28JiDM6k+oHa2r9I/ouBGR
-	 JMGYQRfihw6FV/m1TuHahTmhYfSXMUBiw38wJ2Tbm3o8XMEeS4NYLv1HZ0HwT3uFlww==
+	t=1797216679;
+	b=VI9rSsOGKBTJulYIDVBqljx1ac5PrGLbD7ZLzfB4cGqSV0E0O2czy08ZvEiwDhx9liQ5
+	 P6QcfI7yHh/Ic3VwnukXPLhBujinVthkqOwcRDlICNPxddz93nLunePbCpbwHabDC5fkD
+	 b0yhNqokbOVoExVeXD/fonRJA6mZQzIv+uAb36XNcqBkAS/YemY1u+/++6rr3ixI0KLjd
+	 LiPA/wPySmg7zgRdJBC3g1oc4IYSQigqXbkIGloAuE31E+VjV/B/+hah/SkXUpHji2bQc
+	 Bg6JTWYfT4mADK1sfy0MOLq5/5DTnmPhA7b5gAiyiJk1s4zOHBH8q6rBCrGhLqc6vSQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216679;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
@@ -24,51 +24,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YiiPdWlpD4UDW/IBoBih+oSvCMsMNOgvyNLbwU1jLB4=;
-	b=UaXd8IWUZyW7QeYVWEUfsDyzzABQxre1DH1PQLpBL/V8e0E3cc3DoiOuz7+/rHlOp1BA
-	 vNiQpACl/j4AKFh+3YNWZIbIxsA07pHSACGvXMQkDUZ4TrR1KFxY8fo/yZmSlY9aJDA0d
-	 mA7c1UaZLsUSD1bi1BWn/7Nhzlw9QAOgUVCK7cTARj9dGHNwath14LvtFkuviExSa9gvs
-	 KZJyZIkHC6egQrI4M4Qzsq3la+cBe87PesRIaPQ2fdHwIKGco5Z9NNTMttNyPM9lDv9MA
-	 PSFkW84Gxd9y5uiyma7SumncLUEFKGqMyCqaK9HJt4XV/ZlEOFUuZlYpQUsdZeNcQ+A==
+	bh=L6Bfq8WogQ5+R7vIGFsEnZrk7+uMuaTJOtaQriL10L4=;
+	b=BpimcnjSJdS2fpBzZRVko21yB0L57P9FdefSG4ylKxHYzncjCEuFFcRGfzHjzx8H8I/q
+	 YafQbcqbetxpTpf34wKM7/U6CYzfcjODN/BreTkkv/h4J/l8ty19mahcw9THl/g3mLu8s
+	 Nnh+BGNfnVIZ9wkFw64qgX3p9m5WvzA49SmyP7sMwDurtJpn6EGjvSO9i18ZjHczBX8Hm
+	 AoU9Igq1+xzzDq6Hu4+9rRy7BvFifeZGgWf3z1b9osedZizhdZXCkK42GF2bq8FJQROFu
+	 deUxMAWaQ2YSETv8RqKK/m6BVcJjqNHXlofLky/IWIQLjlctdQ8GkKNDv1wpPdXJmPA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hotmail.com;
 	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=KIULn+Qg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.89
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azolkn19010089.outbound.protection.outlook.com [52.103.10.89])
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=HOFTkeK9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.37
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azolkn19010037.outbound.protection.outlook.com [52.103.10.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAA0606A31D;
-	Mon, 14 Dec 2026 02:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAA0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1E1606A31D;
+	Mon, 14 Dec 2026 02:51:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1E1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=KIULn+Qg
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=HOFTkeK9
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nW0VXMSUYPB43vjg2heGo5/4Vs2KYYC64/qTrF824leNDzWg/jCyDuJBInknlXiXxHBVAXztDnJV+rUxyfZmMYkfxhdekmQCWs4OhXouOYjFIxhdb8uM6LWLDh7+6iBKzJ59FGVb0mq3XzJKTylO+M9KNHlVayoKfviZjWLobJ4Ftg2zamIkkjLAm6BmEArHU4hYaXhRD6Ij3wUJIXJ8TNLWqhjO5YOL/4aPJMqLxO00Rc0oKD1efgvp5T4mudfkU1Rc/bDImrfrbggI1ZG+tHVkcRrsPlFJDiSQu9+jeq5vjM66j13wkfbrUguqLpMN3RPdeue7b6xaIesigxBTZg==
+ b=WbtbbfffyIauxdmqRVHS2XL0+2yIdBI5eu+FSrN4LQz2EjFm5JevvdKI8zeBXNaQJhat/djIVtUNvENtDoItPt1LaVBnYa3AMfZLuRfCN/+BRminrmO6ouTlJictae/W6eGL6iTKpLy4bGM1W/S2hvddPUC5Ii6eXeMf8sfSN3cghKTxYRZiU+DXw1dTIlGqs9l6KJbRNCRcCQLacmEYz0jeHNCB8/aylRYOS60HmrkJTdRbcJzab7ToFBWmpYY04kd8wokv4YtHbGqbxOTSZxjgKrI1K+UgthNndDoY/etlHxzOEz/c71iZg0M95Hq4mi+8f9CzOYUDxbWavd+fsA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YiiPdWlpD4UDW/IBoBih+oSvCMsMNOgvyNLbwU1jLB4=;
- b=jWBavZIRwBaDiNwC8rtyQu5iIg8GTzMopdKDiIsPCVHCWcb09eBQDR61iy9QN9M+HoXAmGciW17837d5rCEHDMwaX/rVN9HulHKQlQoL3XqirQNhDq0Yif8pK6aV9z7wjiS/MtOj+iB/bT0KIuM31LGKlAJPQ6HLqivhp2dulHXy+xsn28Kj1uhu4Mo6yVSP50BnpRJGBqpfOUxYofYtrkk2GVJ4i8dMlt/hDHZGihAl5Xr3RwWlv8XYZAMB4sbwQU5jZDa01dXHJYXU1WLgSb0IaeC6YbRy49eAVqnRzFqibBLvmRnY4ONY84vwv/KcYLh835vrD9w3/e40IhW9kw==
+ bh=L6Bfq8WogQ5+R7vIGFsEnZrk7+uMuaTJOtaQriL10L4=;
+ b=tt8cfKR52bLep0ZM2F0UOfYfB9MWr1iqHxqLwUrXwRvrBQcoNjPvj22sPOcJ7fFPGwNASlAm5KKFBs84FcWe8r3te0hbsPwf2V5sBe54BUMEEtOzqfqtZRIYlloJ/QVaHzyT2OfINy2l/5lo7RIaMXFmP0XiteV6plgBRN/uo2ycVGelJOEprLT9UByuW39Tk0h9LueRvP73P9gbjkDk2GSmylKQ48f/mrIWKcFnyAmg/EcX27hOVm6yZxDAgGd4Yb0Cb8z5d+hNyBaNg9kf63vFBMfhOGf+DMKvrg5e+eS4O53ZAPJqDnXVZivsF2BdaFAoeOGJDMlHEGcd9rH4VQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YiiPdWlpD4UDW/IBoBih+oSvCMsMNOgvyNLbwU1jLB4=;
- b=KIULn+Qg5kr2JxS1W6RrQQpl318/Lm9kvt4mMljJBoNJQhekH4akd6zsYF1nV0mWyVPk2XkT0uu9MWZjjknBPOvwyCc2nykh7wTKUSd1l60ZrwDvOnGC+hpK0m808CBBkHVquP7/12xAX6LHuvssnc20cBMg+xzSCrWXet/BMtzjcRkgFVa4SyZkA1IHdaOSCBmwMQHEmVHgAfSLF6lCgYimduk4YLBRWYy/M1oPGQjE+HkLK41eTtosY3eb44mThj3TwPrBXRqPA4IVIh7BdNs5pJCmn57idlF9jExIobgKyrW9HjHNeOKDb/oScX7cGNLNlM6sCaao7fuZIIf7lQ==
+ bh=L6Bfq8WogQ5+R7vIGFsEnZrk7+uMuaTJOtaQriL10L4=;
+ b=HOFTkeK90iB+reOPI0mQ4jKllMStBTPYqOwmdbnglQJM1r52S1Cv8XKo/vceHEJA+T3hztTjfvs9Yffy3jy54/anVrITsoELJiRCF3VofOuFG7dujZq44oC1OzjIYAvZqIxC7l/GmUWoJJV5dRadWoq1PBTE1IYR5oU9XTEFRUP6daYraLRsPNU/6a1EBcczMmCHGQTlVeIebk6+J34P1mCo6eKTwdpWFAUK5fM+UcNgNUGcHvpXgCzXdqc3T9bc3vSnZxl1IrMjVBNU6tojaTpj6WU6IJNR/UVGfsHHJv9wSvYbB9ypons1M92BrUI55jR6PMvAXlJpQvkJab0cHA==
 Received: from CY8PR19MB7009.namprd19.prod.outlook.com (2603:10b6:930:5b::17)
  by DS2PR19MB059743.namprd19.prod.outlook.com (2603:10b6:8:401::23) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Mon, 14 Dec
- 2026 02:51:13 +0000
+ 2026 02:51:18 +0000
 Received: from CY8PR19MB7009.namprd19.prod.outlook.com
  ([fe80::905f:ec34:5f65:aaeb]) by CY8PR19MB7009.namprd19.prod.outlook.com
  ([fe80::905f:ec34:5f65:aaeb%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 02:51:13 +0000
+ 02:51:18 +0000
 From: Wei Li <liwei1412@hotmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Gabriele Monaco <gmonaco@redhat.com>,
@@ -81,10 +81,10 @@ To: Steven Rostedt <rostedt@goodmis.org>,
 Cc: linux-trace-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	liwei391@huawei.com
-Subject: [PATCH v2 5/6] tools/rv: Parse the mixed enable state of containers
-Date: Mon, 14 Dec 2026 10:49:56 +0800
+Subject: [PATCH v2 6/6] rv: Do not send the trailing NUL to userspace
+Date: Mon, 14 Dec 2026 10:49:57 +0800
 Message-ID:
- <CY8PR19MB7009CD286453BD7F1660DAA1B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <CY8PR19MB70098C290DE11DC20340E0D9B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
 References: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
@@ -93,7 +93,7 @@ Content-Type: text/plain
 X-ClientProxiedBy: TP0P295CA0044.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:4::6)
  To CY8PR19MB7009.namprd19.prod.outlook.com (2603:10b6:930:5b::17)
 X-Microsoft-Original-Message-ID:
- <20261214024957.538737-6-liwei1412@hotmail.com>
+ <20261214024957.538737-7-liwei1412@hotmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,61 +106,60 @@ MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CY8PR19MB7009:EE_|DS2PR19MB059743:EE_
-X-MS-Office365-Filtering-Correlation-Id: eadb1f18-d8e6-4bbb-0d36-08df598d1da7
+X-MS-Office365-Filtering-Correlation-Id: f25e3d6e-21bc-4ba1-1223-08df598d203c
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|8060799015|51005399006|16051099003|25010399006|260925184616899003|55001999006|24021099003|19110799012|15080799012|12121999013|5072599009|25031999004|23021999003|41001999006|12091999003|40105399003|440099028|3412199025|26104999009;
+	BCL:0;ARA:14566002|8060799015|51005399006|16051099003|25010399006|260925184616899003|55001999006|24021099003|19110799012|15080799012|5072599009|25031999004|23021999003|41001999006|40105399003|440099028|3412199025|26104999009;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?31O1V8dsAQJcrHKtYQXu8IvAGzlxzbxrZ5tclBYNEHvVqY6KNZ5zrwZtmfX2?=
- =?us-ascii?Q?0+ljkV3GtPDbSma6qix9cFXqU+1ZWhnkam2/MGZuOul7DzS3wXo+7VcpZS5O?=
- =?us-ascii?Q?fsv6WvnmTbb4WmeBjOQzMO5itOthUJcmIeHv4U7uPpznCUbYJSWsJoSaOVCf?=
- =?us-ascii?Q?MjeTNNABzNHm3bI79isUeE1Ltb9HXXt7RJNbL3mnXyDagwvkNTNhiKSnRQ8I?=
- =?us-ascii?Q?PspMi54BaGc7ZoeqXUIOT/XKBY43kgea6d+y5HlhmozKdZCyb3aoyeUOyFMN?=
- =?us-ascii?Q?/1cOWkOf1ALPqY1f2L4BD2QaVEZUehXYNQ2CQAtsvTVfkS0Wkow19Jdkbyqb?=
- =?us-ascii?Q?ggBpvxzW+XZYsPMik9dNsO1m8CawYaNkC5hukesayKIDq2RUBQ4VIXKdMnKV?=
- =?us-ascii?Q?xiBq9x2qqtZ/WVBstW9XlVfPM/UAZ0rzDuBEtHWb0bXVUEU55dS4Xd6YLGNW?=
- =?us-ascii?Q?S1jcJ8/BwNuUboTVztl2ruQpe7AjNijmc/c1tEuhDSH0gH9BZ40bzJj4o5It?=
- =?us-ascii?Q?iVI+3Y/KGjlOH6T0LZIXbt37nV60u3G6lVAENFz66NOg8U7CfJ/djPDMqEiw?=
- =?us-ascii?Q?jgx0W1PCzj4v90VurMDl++XM2RwBggN82IljEGNiTbkbynY0vvfeoqiqxqrt?=
- =?us-ascii?Q?CTdMyOmhjv1ZHzT27L7Q/0hn5xD7uXhJYQyhtGZA3eZiw/JxCaEHNEak1qJl?=
- =?us-ascii?Q?hkawpAp1uyJSYRFavakdqzXytZ4que9gaZ+Z7EhA/Yh1TzFJ+e8HH1rJow8T?=
- =?us-ascii?Q?tjkPBh7tzPo5PpelltJxKDLWS+730rgW7STLDpeoTtplbNC3omqVvMcG6SW0?=
- =?us-ascii?Q?YqZsYPKdi0gopYLawl/soa/97GDf8s1zE0DTPUR1tcPOO0BaB4KRuKsgfq+P?=
- =?us-ascii?Q?0J13xpk8v1N19Qs7Jo5hZ2M9S1GMf78nhzuGLD1B2fXCjTh7/OKHKi3tJYcQ?=
- =?us-ascii?Q?WsNgDvM7shYlqh7I7RpmYOi88RHl3lmzN3SpVX9/vZ2ZFdDW9j4fMjQbs4SJ?=
- =?us-ascii?Q?JmZhZ7EBbDi5YyhjB/Mpx79S8Mr+hXcimHqdJhTMMqWSvPS6r46pJnMQL24F?=
- =?us-ascii?Q?jEUlMgv4Ql/LBaOoN/i9jayB6gbhb3OWkCyyOUwskLEl+FpP2jngBWrIzMc7?=
- =?us-ascii?Q?/MeBM1tE2504?=
+	=?us-ascii?Q?/C5YwrD185pPm7nVZgEJX0Fy6gJAJula2zeyGuSuo9tpKvB6skmse5A2k2JS?=
+ =?us-ascii?Q?1+R32OBkl1wp9ymhD0RN1dTzWQZVkdb6q6WBY2cZLrEkeRDVv+RL8gQhQs3n?=
+ =?us-ascii?Q?291vUYDIgQ5xQqs9GAGWN8dfUDYH2E2wAdtFu5WmrY/0lzu1AJZ2PbG3NqVd?=
+ =?us-ascii?Q?H9WekdEszgMMBQkyrML/6M5cNqRhh6eM67yAERJ+Nc7k/kq9XOq5wH052d8G?=
+ =?us-ascii?Q?TljjndbKTHWP/MT7onMJPFXMGxPwLd4vH0DL1p1rebZjt2ogyDWy0GS9KGqk?=
+ =?us-ascii?Q?tGgJz2BSPY4nxj9Sp+KCh40/iMFCsrpLAJ40o36DA2uUUtgAklHVJnGbq5H9?=
+ =?us-ascii?Q?+AkJOhpWJ65s56UZgLAz8M6P7QOAbL1uikTch1q/mGtTbyqlHfi88FT9x4rK?=
+ =?us-ascii?Q?laWMGvjvKL8gi3wzDUE7500UH5wgPw5i07izpJWmPDv9JoUmQC3yd2AqdnwF?=
+ =?us-ascii?Q?5z+Sglm982bZZ4UULRmYlIhHpITigWOCeIa78JpJ9Jm0yKRTBtHUpCeZMCj5?=
+ =?us-ascii?Q?n5a2jSnMpoC8EBluvuPrEtlGnqRlGERgOEGj//kAGstGsuhVxgIFnib6Hs6n?=
+ =?us-ascii?Q?PMLd/vqDHecc+ubCAiKzqoLDTUXj1JGGL6uOIIpOh1wRRZU20osxQp2YOiOZ?=
+ =?us-ascii?Q?ufn84TyvEqErheayfWudCReVFoiXJziCC14obDKiFEP1mIwdnyOh1EwFi8oA?=
+ =?us-ascii?Q?ehuaS20E5GDNBtMqclWXkr+53eNxSfzbsZE6v0CDwW2c+ItYBltyusdS1MCA?=
+ =?us-ascii?Q?b3ey7krUGOigeyQEmndJVFSNeOhvhBI2m+b0icad7qsYi1RnKQEoc6EsdrKL?=
+ =?us-ascii?Q?GXz7pnt4UPybuHdXVw3HbgjA7/qQA24kZr2eyamTPK+wxZ5FJX1wDhQUkWe4?=
+ =?us-ascii?Q?hRRC29T//MgbRYNDhduZFEIbO5gkph7SimtU8WysP7dLtU8FOoLEzzJn3jM0?=
+ =?us-ascii?Q?CNRFqbmCgQyw6g3KCSD4Z3uDqsBHd2Y9UK1VreN3Ao9b7ZHvdfTdbusJSqHb?=
+ =?us-ascii?Q?10vfOFquRao62a5r0cW6iTF+6Q7VdoQsY+RsJqKvbG/W5uGN7HMsoT4JnCgD?=
+ =?us-ascii?Q?GccU/E+I?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?XNrhgVWou2AtfgQrKcnlUO1EhnHciFiJtRVxGmLSjRkirQfAt/X0JBDMSnAr?=
- =?us-ascii?Q?UzfWLWzXZZQ0zTmKz+UJewytNeopzjJrPS9dgn78TRyx7LzLJ07SO+ikPAXy?=
- =?us-ascii?Q?8rO43qZ4/JVyW5dv7elo33yjgFKAacnKZLN3ysUNh8nb01Wm4aEQY/VnWh01?=
- =?us-ascii?Q?+f0vko3Q5c2j9zzEreog2oANZZavsoQwI1+vpzlIkyk19tTtNKchU6+4dHEc?=
- =?us-ascii?Q?2hOHM5sYlBCeC47oR8InuMkDF8GOPK8XkyhyOOoL05J4FIE2DmOJeR/uUbsb?=
- =?us-ascii?Q?mX74uXM+RG0YFfYnxHLCHDqWgyBGtlQppaGEFBdRvW1dyTMKmUrv+tFWLiyH?=
- =?us-ascii?Q?q2vxKItuJ6F6xE4PGbqkplhhcESuqSN+eWtm37j1EDBJPPpbPNWPwqdk4GDP?=
- =?us-ascii?Q?/pVxe8FO/p9AyF8FQLocPLvomOLe1kvtPB03LFJ3fVAeqiC8bySXSti9tFGC?=
- =?us-ascii?Q?2eogl7jU0aF7VnHMyFT5l5B5DPr/ZCAfBFrg6SC18GZdk54pHqTtjrPe5hv0?=
- =?us-ascii?Q?GAJqcVhVw0I+w7LFnq8+goFIBB0Jx1GjfqK0OflqooFJVuV/oNxpvPdewdOi?=
- =?us-ascii?Q?/CgK+NE+9yxUiGpbfVV4MK8lIzXk5UOf2dEtouryWeFAaIMd7SL/WYJKu9ih?=
- =?us-ascii?Q?1OV0v2RZ/oFTC5f7rD7j2GPgHtoxXHJBTI2cSZQzdRHhef3q1tSxcFBBmIN4?=
- =?us-ascii?Q?ZonbrfQmMcNALwngdi6nKwyQw0BcA+nfkkrArCJx8D2gd5pafdU0lk9L8Slb?=
- =?us-ascii?Q?BZS48wUD+/Srz6EAZ4euito0jsc1CKwcxEFiaQwby261nXDwYbBrFm1Tb1lF?=
- =?us-ascii?Q?94TQI0+0XkXEInF6hT9TAjWPGR9b4oEUq4RZUGU5RCmZUVnC1tkNC3S/6eD6?=
- =?us-ascii?Q?7yBy3zYJEE7AOId+f9hNv/DGrZoRcxkgSRQNqMQ5FCT1EnNdX1i9boqV40jq?=
- =?us-ascii?Q?7QIq7Xvb753pq/k45lGMyI+idJUWAFBfdVaE2UFXYcIXTwy8ybPtxqUosire?=
- =?us-ascii?Q?IIqWzC8uOaayV/7ab8Tl1fkfasbwl4DhWKIGryBXZR3G+jhCQ3Jjtvb4+BnX?=
- =?us-ascii?Q?MhfwUTPPYnf+TKDpB6EpaG07LEPy1aGqGmUuTaWz9jsc6yW6aGK2wWB7DhU3?=
- =?us-ascii?Q?JUG7nWO2Yctm8rkFHvPZtjoPrqrd7YFKNxRn+9BPCbmrkiNzmLsc+RpSBxV1?=
- =?us-ascii?Q?kiZFXeoOtOG3kMN2sEAqu1ksC1/wJYsG/UT+uk57JcLJCpyE60D1MzOSksjq?=
- =?us-ascii?Q?TGUK2ZIbaaHvRUIPyKn5vUJiRhOGcxaK0ofIQi0hIiRInptBzXNWxKdx7dKI?=
- =?us-ascii?Q?5X4ASPxdv+ruCP3ADt4vEYGZZn8jxb7Kd/sJ6JKJ1vCscfBVDIV2EU5vCB8q?=
- =?us-ascii?Q?1ruRUpfSbOJreoX7KKtq3zArKMRA?=
+	=?us-ascii?Q?Fb1SteXDeSrS/53wqD5yX0bVXLRCcP488SpRV+AgJElSsZGTtkxdXIuvmdh+?=
+ =?us-ascii?Q?QFad58ysWDzptJ23bMbPSv2qJge2rGTi29AB9FwkV31xsFl0iVQ3Pvno7/Tt?=
+ =?us-ascii?Q?Zl0bBXSS625UyXwkXHP6ZHIT/wlV+rp8VV3nbldCD+LbThWdxWK7412DrKoF?=
+ =?us-ascii?Q?A9uB+yH8gfXYxwfm9O1UkXqoeTz3cvIMq7QN/NnmxKrIxpnAg6DXctprudQH?=
+ =?us-ascii?Q?zwI/M0ZrWLOSomJ3Evn8GrUKn8NqrF4uqLDqK3QyMufMHnU954YK27OeOBic?=
+ =?us-ascii?Q?Jq9KNipNtW3K170H7iLGkaYPU+jVkt8BbUNo69Elp1XeCNYJVpGwHUOlQQtJ?=
+ =?us-ascii?Q?YB4ft3++155WtHodpclUqePAhZgE2qEuudjeUbWc/+VV6VPNXKNTMVG5bdQw?=
+ =?us-ascii?Q?QGko6dd6gqV1fAZA2vOAPWbTW/cZyQqszzdMO3w65Xl7+vZOzb5GXW/Hh6Gf?=
+ =?us-ascii?Q?CHKmcYDq/ewhjBARBQD5/cG7UcjyxGTl+Vx2cozMvNwJUmQX7osVavqSxvtY?=
+ =?us-ascii?Q?joQHbwJR5jZkiZmlq4Rc4XIyneHnskw630V4BDdOh3yUgV1QVgpTB9m5uMr6?=
+ =?us-ascii?Q?AutUZRypEr8GIlzGuapfrXduxYG/CPxMXbhXGf7pGfHbVe6BtUUhh+8Aayii?=
+ =?us-ascii?Q?APirPFB0GefdKCEFRHBQXZS9ikhalwrCFRk9uOVcyE1NXRxBEzA8hlhTHR3e?=
+ =?us-ascii?Q?s0KmnTBEYmFLa4LsYFag0GUJfEiNEyJpRmlWkhEDhtiKLluXTYEQZOAXYQlZ?=
+ =?us-ascii?Q?/Ae6PDUk3Cf0ZGghja29jc2/En8BOH6/8wwX0QT8bYEUfXA8L0T4Uwywd5Xn?=
+ =?us-ascii?Q?cZFdbTv36xs3W1itVTENvwmp8bpIbhIrIZl+Ap9G4yCaQN20Ln5duu+VybT6?=
+ =?us-ascii?Q?FA1bzZknZUsN02jgRm/Q/yvtoa4t8xQJ5ECzMPSfdSVuBWY3Vkzlx+DW/Psi?=
+ =?us-ascii?Q?61WTAUmbl50te2S0cisM+NR4ndSdXfUsXHGtmjjuLjCa6kJ3dHoQpcp6/nzu?=
+ =?us-ascii?Q?J+SbLGdGbItWAOXrrRH7mM0cQVAOz2hiswxEdPRvuyLu7VqqoSmEJhig7rZ3?=
+ =?us-ascii?Q?Ch/xaPU3lf+7r+LblRKmyBtc+X2C+vmH2PKumuJ4M3+LSmfcT1e2NBKEoa4H?=
+ =?us-ascii?Q?5nXntPDU38QSrKhW5o5DjqJqIFcwpV24LLwYCz6NyWCNu8uOkgWv8jAyp1h6?=
+ =?us-ascii?Q?TvT49Pm5VIsetP1aHvqKexq1SW0UDPI5yh04TWn1pbWq5qDdFRS+gfmeSF4N?=
+ =?us-ascii?Q?0zvyHMKWelvqM8SXpRxwXkDoircA5+CYFl3xCf0RYtThpObE1Wg+B8gft6Va?=
+ =?us-ascii?Q?7F1F/jVHyXzgsBq30b08QQ6zFO7tOTBSu4sJs3dwzTlsWkBGGJy/GIMYd9Xn?=
+ =?us-ascii?Q?7xpfywauc/ayI2gVPk7+ZZLCOPW6?=
 X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: eadb1f18-d8e6-4bbb-0d36-08df598d1da7
+X-MS-Exchange-CrossTenant-Network-Message-Id: f25e3d6e-21bc-4ba1-1223-08df598d203c
 X-MS-Exchange-CrossTenant-AuthSource: CY8PR19MB7009.namprd19.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 02:51:13.4925
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 02:51:18.1354
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
@@ -170,115 +169,53 @@ X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR19MB059743
 
 From: Wei Li <liwei391@huawei.com>
 
-A container reports "X" in its enable file when its children have mixed
-states. The rv tool fails to list or start such a container.
+In the rv module, there are three read handlers that pass
+'strlen(buff) + 1' to simple_read_from_buffer(). The terminator byte is
+not data, so the read returns one extra byte. Pass strlen(buff)
+instead.
 
-__ikm_read_enable() cannot parse "X" now and returns -1. 'rv list'
-skips the container line and reports "error reading". 'rv mon' takes -1
-as a true value and reports a spurious "already enabled" info.
-
-Add support of parsing the mixed enable state of containers. Show a
-mixed container as [MIX] in 'rv list'.
-
+Acked-by: Gabriele Monaco <gmonaco@redhat.com>
 Signed-off-by: Wei Li <liwei391@huawei.com>
 ---
- tools/verification/rv/src/in_kernel.c | 40 +++++++++++++++++++++++----
- tools/verification/rv/tests/rv_list.t |  2 +-
- 2 files changed, 35 insertions(+), 7 deletions(-)
+ kernel/trace/rv/rv.c          | 4 ++--
+ kernel/trace/rv/rv_reactors.c | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/tools/verification/rv/src/in_kernel.c b/tools/verification/rv/src/in_kernel.c
-index e6dea4040f8f..2c54a9a5c03b 100644
---- a/tools/verification/rv/src/in_kernel.c
-+++ b/tools/verification/rv/src/in_kernel.c
-@@ -24,26 +24,52 @@ static int config_trace;
- static char *config_initial_reactor;
- static char *config_reactor;
+diff --git a/kernel/trace/rv/rv.c b/kernel/trace/rv/rv.c
+index 0cb786aa2961..85d415d3dcdd 100644
+--- a/kernel/trace/rv/rv.c
++++ b/kernel/trace/rv/rv.c
+@@ -484,7 +484,7 @@ static ssize_t monitor_desc_read_data(struct file *filp, char __user *user_buf,
  
-+/*
-+ * Monitor state. A plain monitor is either disabled or enabled. A container
-+ * monitor tracks its children, may be mixed if only some are.
-+ */
-+enum rv_monitor_state {
-+	RV_MON_DISABLED		= 0,
-+	RV_MON_ENABLED		= 1,
-+	RV_MON_MIXED		= 2,
-+};
-+
- /*
-  * __ikm_read_enable - reads monitor's enable status
-  *
-  * __does not log errors.
-  *
-- * Returns the current status, or -1 if the monitor does not exist,
-+ * Returns enum rv_monitor_state, or -1 if the monitor does not exist,
-  * __hence not logging errors.
-  */
- static int __ikm_read_enable(char *monitor_name)
- {
- 	char path[MAX_PATH];
--	long long enabled;
--	int retval;
-+	char *buffer;
-+	int enabled;
+ 	snprintf(buff, sizeof(buff), "%s\n", mon->description);
  
- 	snprintf(path, MAX_PATH, "rv/monitors/%s/enable", monitor_name);
- 
--	retval = tracefs_instance_file_read_number(NULL, path, &enabled);
--	if (retval < 0)
-+	buffer = tracefs_instance_file_read(NULL, path, NULL);
-+	if (!buffer)
- 		return -1;
- 
-+	switch (buffer[0]) {
-+	case '0':
-+		enabled = RV_MON_DISABLED;
-+		break;
-+	case '1':
-+		enabled = RV_MON_ENABLED;
-+		break;
-+	case 'X':
-+		enabled = RV_MON_MIXED;
-+		break;
-+	default:
-+		enabled = -1;
-+	}
-+
-+	free(buffer);
-+
- 	return enabled;
+-	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff) + 1);
++	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff));
  }
  
-@@ -343,6 +369,8 @@ static int ikm_has_id(char *monitor_name)
-  */
- int ikm_list_monitors(char *container)
- {
-+	const char *set_to_string[3] = {[RV_MON_DISABLED] = "[OFF]", [RV_MON_ENABLED] = "[ON]",
-+		[RV_MON_MIXED] = "[MIX]"};
- 	char *available_monitors;
- 	struct monitor ikm = {0};
- 	char *curr, *next;
-@@ -370,7 +398,7 @@ int ikm_list_monitors(char *container)
- 			list_monitor = 1;
- 			printf("%s%-*s %s %s\n", indent ? " - " : "",
- 			       indent ? MAX_DA_NAME_LEN - 3 : MAX_DA_NAME_LEN,
--			       ikm.name, ikm.desc, ikm.enabled ? "[ON]" : "[OFF]");
-+			       ikm.name, ikm.desc, set_to_string[ikm.enabled]);
- 		}
- 		curr = ++next;
+ static const struct file_operations interface_desc_fops = {
+@@ -753,7 +753,7 @@ static ssize_t monitoring_on_read_data(struct file *filp, char __user *user_buf,
  
-diff --git a/tools/verification/rv/tests/rv_list.t b/tools/verification/rv/tests/rv_list.t
-index 201af33a52cc..f63697a903c1 100644
---- a/tools/verification/rv/tests/rv_list.t
-+++ b/tools/verification/rv/tests/rv_list.t
-@@ -17,7 +17,7 @@ check "verify list subcommand help" \
- all_nested=$(grep : $RVDIR/available_monitors | cut -d: -f2 | paste -s | sed 's/\t/\\|/g')
- all_non_nested=$(grep -v : $RVDIR/available_monitors | cut -d: -f2 | paste -s | sed 's/\t/\\|/g')
- sched_monitors=$(grep sched: $RVDIR/available_monitors | cut -d: -f2 | paste -s | sed 's/\t/\\|/g')
--description_state="[[:space:]]\+[[:print:]]\+\[\(OFF\|ON\)\]"
-+description_state="[[:space:]]\+[[:print:]]\+\[\(OFF\|ON\|MIX\)\]"
- line_nested=" - \($all_nested\)${description_state}"
- line_non_nested="\($all_non_nested\)${description_state}"
+ 	buff = rv_monitoring_on() ? "1\n" : "0\n";
  
+-	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff) + 1);
++	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff));
+ }
+ 
+ static void turn_monitoring_off(void)
+diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
+index 328b7a8083df..3cfb2557bf24 100644
+--- a/kernel/trace/rv/rv_reactors.c
++++ b/kernel/trace/rv/rv_reactors.c
+@@ -356,7 +356,7 @@ static ssize_t reacting_on_read_data(struct file *filp,
+ 
+ 	buff = rv_reacting_on() ? "1\n" : "0\n";
+ 
+-	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff)+1);
++	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff));
+ }
+ 
+ static void turn_reacting_off(void)
 -- 
 2.55.0
 
