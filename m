@@ -1,115 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256285;
-	b=2smBmd/bzz3d3wZ4iwiCLTGWOUp4RzqnWLtLxmak1XbVGD2o5MdLmOcseiKiRnlZMsia
-	 rJ/zcr2TZ7s5jVSy9Cd1HmjJIVYFC2EoUpy/SNTSwAPs4O9vaS8N8NVcLEvcvknai1y82
-	 JqQ1QtQNKGKCnSzvTjmM+YY3loqnOg1gCjzCTHB2PsJx8DN//nUTYbA12IAkT+tFf6xYd
-	 88Ke/sYUHqyFC8fYstC6M5ZeIWw38dsahb9HvbXhQasdfwAuCi3pt/UmdM5ityCouVvCi
-	 1hibXpYKteHRTNYwa5e4HzCnu/jGK2pQkgzUBugUjs6nIExxRDzCf0cOPJAW70ZkjaQ==
+	t=1797257043;
+	b=ZHd9+yyEynoiRVfoyf2wq3Gjb1r5653DzU9gjf+oB3nW3VrJVupdWWxDc4DxUxgPK0S7
+	 +uJC+X9uPZ7bfbtCPP23hPYoWXVBjab/HeUvGTGWZredSLP0yxdorw4tZk3BTIeXR34CK
+	 j2Nbqhy246HwjQWw0F9iI09LVp40G6iu8YnrPVKlvBLYrCg5A4dsMEnIYnFXaaFlwe1cD
+	 aBkvqfWj0LsGa3Sw76xucFCahcygj3as/otNrCAtOrFHlPE4656kFv9QRetlB6kQlkuak
+	 +0/lzhOHBhLDBvMJZPK5feF6w399jgNTcI0we0+SmINNiU4hWA1E716S8+3mIfZlSgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256285;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:User-Agent:
-	 MIME-Version:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Transfer-Encoding;
-	bh=zZ7r2gfjsn4yKW2rva5GoOrcZxxeaZ0Q8zqzQOk/hJY=;
-	b=kFNiOfE9IkT0PkDdaRjIt45wmK9Za1JaNL+932ygqTdIa1qk1zYP8bc32uOi1q8/J/F+
-	 dE56jrPCvq9l5wo+C5kp9RIiflXG0wkoUtDByWqB/+3ki5w0neNMBUPA8vonLqvuUUj7d
-	 Gak5KvQ08kXrcdhL6RwlqsXD2w+qP+3dnauNoqkREghpBBx1BTJXfDV0jbzqvHt8FwtYd
-	 +ZQ+GVCtPCqHOI39GpS/7CppByY7f7hj2+LGHESLxvYUUSpdJh2BpMMaRy5btbaKjjqf0
-	 Bp7nBsryqgLBjo4snl0i6KqZTFyLBuKhXl71677sy9Z8dyxndJlHunseQngPnNaBZ4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257043;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=E2ogpMpDghb5KN+DVB8cSKkG6jI4VR6CwexzzZkUVfs=;
+	b=BuTjnu+i4/VWY90Cwj2gQxa3xuK5quMe1DCNjrF3IKO+PSwI1HVsmjc8CnFMO9ybnIWH
+	 t2wZVNDGBu7JT7rUDh7cH0aBUJNwPP6wBjniYcwHzb9hAoWMcb0YVx76IG5x/mOxt0FIp
+	 0/UmYdF7+XGmKwaM7crz72FvWSeCpj2FX3+4lzCcKq9p85XtWY5jUWvqmekNdbTVuMqNg
+	 KlM2Fs0B077GmohDfDGjVK1fpa2u26bHuu1zugS14me/QsuOPZGHN6W1eyn2fsxrzrGkA
+	 Pp42/OYL3gl9fGbzbnAm7PoB5I/RLhWDUilEZmubuiiBD5szNw5EcY2yMlgOuaWZcQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ic4vj0s1;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tq3oupg8;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94401606A687
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94401606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0E9606A31D;
+	Mon, 14 Dec 2026 14:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ic4vj0s1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797256283;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=zZ7r2gfjsn4yKW2rva5GoOrcZxxeaZ0Q8zqzQOk/hJY=;
-	b=ic4vj0s1oFMGPYEvTIbwIr1fS3WGuabnOFdcOWozUjkL6Knw73CyOg+/QptbiMI2LgQeWY
-	XPlgvuWwzELdOSkUDE9J+Usggas5sJ5qCckUXw2juYt5fpzAtrXXbKHxSwHWKT+2kOUjN2
-	UKG5Bo+1BOj3N3fzaZ3so7YQ6Vuh5U8=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-491-fQ8RvTHXNja6O8wS7np9oA-1; Mon, 14 Dec 2026 13:51:21 +0000
-X-MC-Unique: fQ8RvTHXNja6O8wS7np9oA-1
-X-Mimecast-MFC-AGG-ID: fQ8RvTHXNja6O8wS7np9oA_1797256280
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4e52422c73cso1019670f8f.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:51:21 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256280; x=1797861080;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=zZ7r2gfjsn4yKW2rva5GoOrcZxxeaZ0Q8zqzQOk/hJY=;
-        b=StK2nGVhjCoGOnJds7D9NGPCOs8iQ+yrJyhNegQFpEFqZ6gcSEzGpE1BJzowz7pap4
-         G5qP3EMTgxFd9SMgnsvuZhXUKHZkl45lu74CdyPh0lGyG+jYbXFp3Ybkf5sXS3safvov
-         YYOSEz3AuXbjxthNeX7lv78GA6YS3QB6af4omM4FTAo6cm7CVw0VyEu39AYUG6iEvEsZ
-         agEO6MvZJ3MGl9+ot11EXCz8ToGU4XNHfcjjFn3Gra6l9MaHZlzBSP5OCYJ62pjHCz6H
-         Cu9WMmKU9jizCL2dgzfBSeq0kmuBy5vol+MivwUatJcC1YVj0H2g6JOT7+rB9xn+0fXR
-         3I5g==
-X-Gm-Message-State: AB4q+uELxoaMR/dS20tPkKqpWA9sOSllN+KB9MjNZWHDBY3AK9gQK+xu
-	SeIU9lULhlVUn22tUZLT2GRouw333cq/uFNxRwUztl6S0T1nJWvxxzJYv3MyHe22vFTujRD34Xb
-	9/K5E0Rb29Fnj46Cg8XUg5H7/ReKkdw1RGreXRLFyN3sH/enigzvEbnDnMkHgE6M4HImWPgEe/A
-	==
-X-Gm-Gg: AZFdTZc/oRWvw3SU7Hj2YVkL6sBV0z/V718hHWfM6woI7kKp4PzvXb94cLPMov1bIcV
-	M6aYS+ccOIg+AsRTm+JgyW9mdaF157pAfBnB4nTgwdy3UWHdhw9elW7rPoMu3P9fdW+Vcfdc0dM
-	YvNS3ZaEEG/XZZLFc+Wan1UeWz+sHGW4vp4EfJgt1EBKtRjKvLi2I3OjKnfnkMKxhfGixNEXn1t
-	TL17mP9HD2G6qlYQGZzAEQRbXq/gSFiTlJMWeiRa5AoWWJ0ErBieZH7NdMv1FTWu/kbYYhaRtbs
-	9ZMjPtEKWbNp6ETT4ePR5WnkgHudFm2QFhH1ZORUjloE5wJ1+ZOnZK1zO3063g39SxM404ZNRLz
-	7O+UA1rulzYtitC16RHwrEA3T1zFHE3Rc67W9HhnCrfwScm4Fdr3BERyiXaj9vtl6SeAXvLXeFb
-	IJ
-X-Received: by 2002:a05:6000:481d:b0:4dd:66fb:a17f with SMTP id ffacd0b85a97d-4e55ad9a0f1mr9754427f8f.23.1797256280021;
-        Mon, 14 Dec 2026 05:51:20 -0800 (PST)
-X-Received: by 2002:a05:6000:481d:b0:4dd:66fb:a17f with SMTP id ffacd0b85a97d-4e55ad9a0f1mr9754376f8f.23.1797256279582;
-        Mon, 14 Dec 2026 05:51:19 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9166sm11097478f8f.24.2026.12.14.05.51.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:51:19 -0800 (PST)
-Message-ID: <0c091c456846018f96a91e9ce2e5ae284c51639f.camel@redhat.com>
-Subject: Re: [PATCH v2 1/6] rv: Mark all reactors used by nested monitors
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Wei Li <liwei1412@hotmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Jonathan Corbet
-	 <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	 <rdunlap@infradead.org>, Masami Hiramatsu <mhiramat@kernel.org>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
-Cc: linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
-	liwei391@huawei.com
-Date: Mon, 14 Dec 2026 14:51:17 +0100
-In-Reply-To: <CY8PR19MB700990569902E30BB4B5034AB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
-References: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
-	 <CY8PR19MB700990569902E30BB4B5034AB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tq3oupg8
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B5CC01C1D90;
+	Mon, 14 Dec 2026 14:03:52 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 114B43C;
+	Mon, 14 Dec 2026 14:03:46 +0000 (UTC)
+Date: Mon, 14 Dec 2026 09:03:40 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, ZHANG Zhengyi
+ <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>, David Laight
+ <david.laight.linux@gmail.com>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "x86@kernel.org" <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan
+ <shuah@kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, "linux-trace-kernel@vger.kernel.org"
+ <linux-trace-kernel@vger.kernel.org>, "bpf@vger.kernel.org"
+ <bpf@vger.kernel.org>, "linux-kselftest@vger.kernel.org"
+ <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
+Message-ID: <20261214090340.10fe8f2a@gandalf.local.home>
+In-Reply-To: <ax70Xfpy41pA5Iom@redhat.com>
+References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+	<20261213102315.73cf36b3@pumpkin>
+	<OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
+	<undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
+	<ax70Xfpy41pA5Iom@redhat.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -119,104 +78,33 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: gmzigFbrjY_qi7jvM-vahbs70jZNu6degBQI5mrzRP4_1797256280
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 114B43C
+X-Stat-Signature: aaus1htje383rpodba78gk4ww85kc86h
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18vNZxVLRt3zkgtInbdeMouBHHrrhJYRA4=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=E2ogpMpDghb5KN+DVB8cSKkG6jI4VR6CwexzzZkUVfs=; b=tq3oupg8k7PI5TuYfvk6a6J6BTp3+xpjobgPw8dUtQcv5l8LrLJc5fQf9uLLZmOKNsU3OoZs7r2AlLdjN5TkwGuwIYDMPDrihfvlWOkv1QIIzEZQmijc27xMeX99cMiax8LuquMNIm7qfTj95vwe338alobaECwFsY7XS5zF/W4=
+X-HE-Tag: 1797257026-194651
+X-HE-Meta: U2FsdGVkX1902zb29LObxMgb8JVb7H1gKYVmq6M5wm/0awKpxncVq6fBHa/8SwpA05pBci6k9SjADI8FNmG2tKyE+UqrdeHJ9Oxi73bw9UzepaXQdtFCkhRdaLD0waPyq2YzhOIvuKs7TA4G9dsFH6rM993NVXfvM6JShuaSK3Vz6lTOnsxasEKds7Om0jBuUjFMKuVVXkbaAQXPYg5X6jWF02jAQarkZQKTxOPHse0vw7Vf7zJ4dBPkfn6OoKNSZwtxe6ANcWtMNvK1ST+7HBBSV9UO+vscOPHOq6OoHv1RSyLPOWDTJcVxkCc7QExMiF30NVIaE38ZtnvGk5KwuZOldRuzzc0I
 
-On Mon, 2026-12-14 at 10:49 +0800, Wei Li wrote:
-> From: Wei Li <liwei391@huawei.com>
->=20
-> Each nested monitor carries its own reactor pointer. Changing a single
-> nested monitor's reactor leaves the container view unchanged. The user
-> cannot see which reactors the nested monitors activate.
->=20
-> Mark every reactor in use by the container's nested monitors.
->=20
-> Signed-off-by: Wei Li <liwei391@huawei.com>
-> ---
+On Sun, 13 Dec 2026 20:39:09 +0100
+Oleg Nesterov <oleg@redhat.com> wrote:
 
-Uhm, this approach may also be a bit confusing, one might think all of them=
- are
-enabled concurrently. Which cannot work though.
+> On 12/14, Masami Hiramatsu (Google) wrote:
+> >
+> > We can just reject probing on ENDBR, and improve userspace tools to point
+> > it to the next instruction. That is another way. Note that the reason why
+> > I made kprobes to move the probe address automatically, is that the kernel
+> > already knows the function boundary. In uprobes, we don't know actual
+> > function boundary in the kernel, this means we are not sure where is the
+> > actual next instruction. So it seems better here to make the user-space
+> > analysis tools smarter.  
+> 
+> IMO, this seems like the only sane option.
+> 
 
-Anyway I cannot think of a better way, so let's go ahead with your proposal=
-.
-I'd be more explicit in the documentation (I'll come to that in 4/6).
+Ack
 
-> =C2=A0kernel/trace/rv/rv_reactors.c | 23 ++++++++++++++++++++++-
-> =C2=A01 file changed, 22 insertions(+), 1 deletion(-)
->=20
-> diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.=
-c
-> index 8e57a95d446b..fdfe5cb0434f 100644
-> --- a/kernel/trace/rv/rv_reactors.c
-> +++ b/kernel/trace/rv/rv_reactors.c
-> @@ -134,6 +134,27 @@ static const struct file_operations
-> available_reactors_ops =3D {
-> =C2=A0=09.release =3D seq_release
-> =C2=A0};
-> =C2=A0
-> +static bool monitor_reactor_in_use(struct rv_monitor *mon,
-> +=09=09=09=09=C2=A0=C2=A0 struct rv_reactor *reactor)
-> +{
-> +=09struct rv_monitor *p =3D mon;
-> +=09bool has_children =3D false;
-> +
-> +=09if (rv_is_container_monitor(mon))
-
-This works in C because the next thing is a single statement, but is genera=
-lly
-discouraged in the kernel coding style as not much readable [1].
-
-Use braces when the statement is multiple lines, even if a single statement=
-:
-  =20
-   if (rv_is_container_monitor(mon)) {
-   =09list_for_each_entry_continue(...) {
-   =09=09...
-   =09}
-   }
-
-> +=09=09list_for_each_entry_continue(p, &rv_monitors_list, list) {
-> +=09=09=09if (p->parent !=3D mon)
-> +=09=09=09=09break;
-> +=09=09=09has_children =3D true;
-> +=09=09=09if (p->reactor =3D=3D reactor)
-> +=09=09=09=09return true;
-> +=09=09}
-> +
-> +=09if (!has_children)
-> +=09=09return mon->reactor =3D=3D reactor;
-> +
-> +=09return false;
-> +}
-> +
-> =C2=A0/*
-> =C2=A0 * Monitor's reactor file.
-> =C2=A0 */
-> @@ -142,7 +163,7 @@ static int monitor_reactor_show(struct seq_file *m, v=
-oid
-> *p)
-> =C2=A0=09struct rv_monitor *mon =3D m->private;
-> =C2=A0=09struct rv_reactor *reactor =3D container_of(p, struct rv_reactor=
-,
-> list);
-> =C2=A0
-> -=09if (mon->reactor =3D=3D reactor)
-> +=09if (monitor_reactor_in_use(mon, reactor))
-> =C2=A0=09=09seq_printf(m, "[%s]\n", reactor->name);
-> =C2=A0=09else
-> =C2=A0=09=09seq_printf(m, "%s\n", reactor->name);
-
-Rest looks alright,
-
-Reviewed-by: Gabriele Monaco <gmonaco@redhat.com>
-
-Thanks,
-Gabriele
-
-[1] -
-https://www.kernel.org/doc/html/latest/process/coding-style.html#placing-br=
-aces-and-spaces
+-- Steve
