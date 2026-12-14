@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267198;
-	b=dLKLyyZf2GatYpGB8Odf74A101IM7OABUqc6ImnsXOn8R5ATgFa+8Tch35GHDlgmqA0w
-	 q0sJsjARykMjt5S654FuXH2Dl1H7Z6PWGXxU1zO9lT4cCFNEOlh9++b68O9zuuWWgNFcZ
-	 P6vbCmMj4NgK0WnQ3EHHJHr+igtMYAMnz3GP64aqBk+FQOkwRJgmLLgwGfTnim0zlZUj4
-	 7Gvyx18v4L+l338GVxmxHI+TApcRH1Xgwb1VIqBXu24ktBIdNO2bw5JIv8sJ/oMLqNaWj
-	 JEzgzXIIMhSR0uf4j0ZdGiXv36XI5JXLBqG4DLZkw+iATXjDZOZcc+W5lq3vbBjAKXA==
+	t=1797267293;
+	b=jmbl/sAgnF/pmSvK/N7524eUOz9fCIaptPKxX3gbHWyvkqBmjf8gqF+mYXdmvai8NMph
+	 atKykSBOFjkWdg3arMH9ms3y1VMTO4XMb8W4zqC3uIuBdZU0gNgloqMtltvciQZggJGyq
+	 hyxVCwz1iRwqKkU7Yc1B6IyploxGKz1PQyHL+6uBBJrfaq0ellm95K92CJHJMbNnHLMwD
+	 iCzjVETWid6H8N7ZhMBBIgCgJfWf/nAjqZ+MM3nOWBDF4bpsZ33PkTkLqhIeokLbyzb54
+	 w2tvr39tg7+FinRA7aNJ2HbQW+Z1KzsvtCHBY+d7VxSdrdFWcES/RHYyjtKdpSaemmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267293;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4faezcjp9Xj552tW8PLzNVwj6qK8gzPL4eJo6wWPchU=;
-	b=hg7R2JpYs4X8kAQsG0JPecOsd97SxgDzBzxz+cjqVDOMg4+G6aDJ6V3vE6mBwzFo7Qxl
-	 7Go92oALhI4XhCLbFsLjU8IjCkaCMDSFdZrL7AjLr5lR1nqIQf/g9Aq9vEceD2jO6w4tT
-	 Y9FJnjdGsIFwQ2TJyu+Ijz7f1Y+ucTbk7cLNJY88VVppUXSSUtdH97ZS12V1kDrl6GQKG
-	 pwByaopU8Lr9va3wAb9C71GPhO7m57rUhIm1OIECdpySOQh5eQv/juGLxoXIPazBW9H0c
-	 P8ebnDS2V1P80pwMMLHzO8cW1RH4hNISViEY7Ul+q9ikB4ZiR2Mnn+WP4+Gsvb0YAZg==
+	bh=hpDeN/WOzn/1wQX5PMTE6Vs0zsPzqTuewzprz2adC8o=;
+	b=eu2FTP4jLBvap3H9BTt2DQXjCjaZVLUbZq4gd4a7lkd64bawu1wCE9wkylkLOQzU2bhh
+	 oTTRBEwde7U+ZZYl5M/DvrkNWAi4de0qhUO5BQz+uFkTRruiF1fM09oVyBqOE1UJ1JoTF
+	 2D2OoF8Fuyqm55rlx6GvA/U22YwDaCH2LXxgBONAKxBd2/OiEwulr6u/CizvRGWy+cyz2
+	 u2a86+HpSzEjQC12VWjR0hSv4hXFd5zU0rPqmm1JwhGOmke1sTL/WAnYj4l/AA4bk4tKk
+	 54o1Be86Gh865gYbuyFefkJ+pjz73wC2Fo0NL8/IrxwCoPTvMv+cv8+EQv4w9LhYvpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4z2YVhS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgG0U877;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF51606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDB6606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:54:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4z2YVhS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664451F01564;
-	Mon, 14 Dec 2026 16:53:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgG0U877
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF12A1F00936;
+	Mon, 14 Dec 2026 16:54:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267198;
-	bh=4faezcjp9Xj552tW8PLzNVwj6qK8gzPL4eJo6wWPchU=;
+	s=k20260515; t=1797267293;
+	bh=hpDeN/WOzn/1wQX5PMTE6Vs0zsPzqTuewzprz2adC8o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z4z2YVhSv2B/PEjL9rHtCVYf2IhV9j5QJ/TXjm5Th+KoX9MWblfq7IWNeP3h/qvPw
-	 SXNvAvkiQgcl7eUrws790G5TvJ7x2ggZrfsz0eb9EWvrg3VgAJsZITLtSu3a//RtcB
-	 fHzA318/MCNAUSbnzq3lOLcetsfUDimE+XP6W0rQUi1tjW6go8yeYgdzOs98hPIXCY
-	 3VtXbHBUHh0RmJCCaz8Dg466n9IGdZVek1XcK5RtpjIC38NcoNBQw2fN2ea39WK4ls
-	 h+E2wjHeFykdJQanLYLeFcEBZEL0V9G8e1o1+K5NF4AkKU5CK3QbK2VFDbbXegXgb3
-	 pW1QlyoUUkzYA==
-Message-ID: <sashiko-outbox-269062@kernel.org>
+	b=MgG0U877uxJPQ2jL2tdsPzm4Ay4SsNwjgLoXUvWnEEfsveZ7ri5txQKBQ1aTd8zSV
+	 YNYIlKvltji1pBPoB1NDVJdURZb71lGk/hsrXmL2KQCwrAWnAzDy95gHtnae+nCet+
+	 8574QeRzC05+lcXtMFh37ga3HRGFdqeHM+jkrF6JiLimtVvYuxRhmX6t1Rg0KvC/Tz
+	 b/OuUy956MRT7+n0cnDu//Gk2exVy/5qskvlgmn96gcKkrfZSEYDHyz3yaGSlfPueE
+	 hCuuoqarw0LPAcPupYshUvaZ4YEVCEeNwveygdkL5TWlPvKwPCOkMuA9gA6sbEuAGb
+	 WGWpd2yZ8hr9Q==
+Message-ID: <sashiko-outbox-269065@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 13/15] rv: Add KUnit tests for the tlob monitor
+Subject: Re: [PATCH v9 08/15] rv: Introduce DA_MON_ALLOCATION_STRATEGY
 Reply-To: sashiko-reviews@lists.linux.dev
 To: wen.yang@linux.dev
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <29fa93f1daa4d3771fd378f9abc6344259af5fba.1797263673.git.wen.yang@linux.dev>
+In-Reply-To: <1d0ce4cc94f3af719920611cdeebcc49c7baaf66.1797263673.git.wen.yang@linux.dev>
 References: <cover.1797263673.git.wen.yang@linux.dev>
- <29fa93f1daa4d3771fd378f9abc6344259af5fba.1797263673.git.wen.yang@linux.dev>
+ <1d0ce4cc94f3af719920611cdeebcc49c7baaf66.1797263673.git.wen.yang@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -60,80 +60,101 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 16:53:18 +0000
+Date: Mon, 14 Dec 2026 16:54:52 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] rv: uninitialized pointer dereference on parse failure in
-  rv_test_tlob()
-- [Low] rv: commit message claims two remove-line forms while tlob only
-  supports one
+- [Low] rv: inaccurate locking and sleeping contract comments for
+  DA_ALLOC_POOL
+- [Low] rv: DA_ALLOC_POOL omits da_monitor_ht locking contract in API
+  docs
 --
 
-commit ed476605d413e36a7d29dc247a8527c067497d27
+commit c41c3cac9fd49038a9687b221ffe51156d00fcba
 Author: Wen Yang <wen.yang@linux.dev>
 
-rv: Add KUnit tests for the tlob monitor
+rv: Introduce DA_MON_ALLOCATION_STRATEGY
 
-This commit adds KUnit tests for the tlob monitor's uprobe-line and
-remove-line parsers in rv_monitors_test.c.
+This commit adds a compile-time DA_MON_ALLOCATION_STRATEGY selector
+(DA_ALLOC_AUTO, DA_ALLOC_POOL, and DA_ALLOC_MANUAL) for per-object DA
+monitors using a pre-allocated mempool for DA_ALLOC_POOL, and converts
+nomiss from DA_SKIP_AUTO_ALLOC to DA_ALLOC_MANUAL.
 
-> Add a test case to the shared rv_monitors_test.c suite for the
-> uprobe-line parser: valid lines, malformed paths and offsets including
-> negative values, out-of-range thresholds, and both forms of the remove
-> line.
+> diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
+> index 08a34e71ca839..4dc002b97d593 100644
+> --- a/include/rv/da_monitor.h
+> +++ b/include/rv/da_monitor.h
+> @@ -14,7 +14,45 @@
+>  #ifndef _RV_DA_MONITOR_H
+>  #define _RV_DA_MONITOR_H
+> =20
+> +/*
+> + * Allocation strategy for RV_MON_PER_OBJ monitors, selected before incl=
+uding
+> + * this header.  Defining DA_MON_POOL_SIZE N implies DA_ALLOC_POOL.
+> + *
+> + * DA_ALLOC_AUTO   - kmalloc on demand; unbounded (default).
+> + * DA_ALLOC_POOL   - DA_MON_POOL_SIZE pre-allocated slots.  The start ha=
+ndler
+> + *                   must run in task context; other handlers only call
+> + *                   da_handle_event() and never allocate.
+> + * DA_ALLOC_MANUAL - caller pre-inserts storage; framework links the tar=
+get.
+> + */
 
 [Severity: Low]
-Is "both forms of the remove line" accurate?  tlob_parse_remove_line()
-only accepts the single "-:NAME" form, and tlob_remove_valid[] only tests
-two examples of that syntax.
+Should the DA_ALLOC_POOL documentation state that monitors must serialize
+storage creation and destruction across all objects?
 
-> diff --git a/kernel/trace/rv/monitors/tlob/tlob_kunit.c b/kernel/trace/rv=
-/monitors/tlob/tlob_kunit.c
-> new file mode 100644
-> index 0000000000000..06b212d1103b1
-> --- /dev/null
-> +++ b/kernel/trace/rv/monitors/tlob/tlob_kunit.c
-> @@ -0,0 +1,151 @@
+da_create_pool_storage() notes that the caller holds the monitor's
+serialization lock, but monitor authors configure DA_ALLOC_POOL and call
+da_handle_start_*() and da_destroy_storage() directly.
+
+The comment on da_destroy_storage() also says lockless calls at sched_exit
+are safe once creation cannot recur for that target.  That contradicts the
+locking needed for hash_add_rcu() and hash_del_rcu() on da_monitor_ht,
+since distinct IDs hashing to the same bucket still race.
 
 [ ... ]
 
-> +static void rv_test_tlob(struct kunit *test)
-> +{
-> +	u64 thr;
-> +	char *name, *path;
-> +	loff_t start, stop;
-> +	char buf[128];
-> +	int i, ret;
-> +
-> +	/* NAME and PATH come back NUL-terminated inside buf. */
-> +	strscpy(buf, "p:region /usr/bin/myapp:0x100 0x200 threshold=3D5000",
-> +		sizeof(buf));
-> +	ret =3D rv_tlob_kunit_ops.parse_uprobe_line(buf, &name, &path,
-> +						  &start, &stop, &thr);
-> +	KUNIT_EXPECT_EQ(test, ret, 0);
-> +	KUNIT_EXPECT_STREQ(test, name, "region");
-> +	KUNIT_EXPECT_STREQ(test, path, "/usr/bin/myapp");
-> +
-> +	strscpy(buf, "-:region", sizeof(buf));
-> +	ret =3D rv_tlob_kunit_ops.parse_remove_line(buf, &name);
-> +	KUNIT_EXPECT_EQ(test, ret, 0);
-> +	KUNIT_EXPECT_STREQ(test, name, "region");
+>  /*
+> - * Allow the per-object monitors to run allocation manually, necessary i=
+f the
+> - * start condition is in a context problematic for allocation (e.g. sche=
+duling).
+> - * In such case, if the storage was pre-allocated without a target, set =
+it now.
+> + * da_prepare_storage - allocate or link per-object monitor storage.
+> + * Only the first start allocates; later starts reuse the existing da_mo=
+n.
+> + * Runs in the RCU read-side section of da_handle_start_*(), so it must =
+not
+> + * sleep; DA_ALLOC_POOL and DA_ALLOC_MANUAL qualify.
+>   */
+> -#ifdef DA_SKIP_AUTO_ALLOC
+> -#define da_prepare_storage da_fill_empty_storage
+> -#else
+> -#define da_prepare_storage da_create_storage
+> -#endif /* DA_SKIP_AUTO_ALLOC */
+> +static inline struct da_monitor *
+> +da_prepare_storage(da_id_type id, monitor_target target,
+> +		   struct da_monitor *da_mon)
 
 [Severity: Low]
-Can this dereference uninitialized name and path pointers if
-parse_uprobe_line() fails?
+Are the sleeping and context requirements documented for da_prepare_storage=
+()
+and DA_ALLOC_POOL accurate?
 
-tlob_parse_uprobe_line() and tlob_parse_remove_line() only write *name_out
-and *path_out on success, and KUNIT_EXPECT_EQ() continues on failure.  If
-the first call fails, KUNIT_EXPECT_STREQ() dereferences uninitialized stack
-pointers and can oops instead of reporting a clean KUnit failure.
+da_create_pool_storage() calls mempool_alloc_preallocated(), which takes
+spinlock_t pool->lock.  On CONFIG_PREEMPT_RT that lock can sleep, and
+nesting it under a raw_spinlock_t (such as rq->__lock in sched_switch)
+triggers lockdep warnings even on non-RT kernels.
 
-If parse_remove_line() fails after the first call succeeds, name still
-points to buf + 2, which strscpy() just overwrote with "-:region", so
-KUNIT_EXPECT_STREQ() silently passes.  Using KUNIT_ASSERT_EQ() or guarding
-the checks with if (!ret), as the loops below do, would avoid this.
+Plain task context is therefore not enough for DA_ALLOC_POOL start
+handlers: they need preemptible context with IRQs enabled and no
+raw_spinlock_t held.  Meanwhile, da_prepare_storage() omits DA_ALLOC_AUTO
+even though da_create_empty_storage() uses non-sleeping kmalloc_nolock().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797263673.gi=
-t.wen.yang@linux.dev?part=3D13
+t.wen.yang@linux.dev?part=3D8
