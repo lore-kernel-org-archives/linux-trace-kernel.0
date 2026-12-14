@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.89
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797216672;
-	b=dX0cC71xUcV5+wlzf5MuPvwlpnFjiHKHIiiNud+LvOZnTaIxdxMlb+/zQJt1Qqo0NHAH
-	 CIbXOjBsQmlUY+qUZcW4SXpNZaVOouZKxexHw/Gj0l7vSBtOh0XVPG4+kJh/fz81NeFqK
-	 hDSvEb9bhImjVE4sxIo/r/JzSilxf9Z5PGzLBgHF1qB4vzX3h5i6P3cVTds43JHqnGava
-	 Ga0zL5Bkce7ufa1XioOeEJmn6xOaLDVtD+YBaNAZwGG5sTYCHioi+MDEguqwNSSekF/cr
-	 0ZzY7LHnLYg5VWqkftg2ghj7oC95qDmm6EAp5pww8pPucRzEJT0L5FjzNYUEkeO2oXQ==
+	t=1797216675;
+	b=IL4Ce2Stc3v9Sey1EsPQ12VE7/EuhngaRiC55YGG2XLzAan1iTgRikF4wNHw2C8yvMNe
+	 Det0ZlfWElCX0sRDIbSAgNR4glU91o3iQQFsLs3dlIkFBcSHsyoJgV0PgB3RO7jYKTdWT
+	 JUgR339Wdvac5JVeRnfLUREqr/im+e8GhwxwdS4UWJpLRH0LEEkMXmQmNIYkEAwPrM31+
+	 GZ9IFAGKXK0RxXMmhKzXr6sFj7DmAfWWg+aReyrhoSYemxI28JiDM6k+oHa2r9I/ouBGR
+	 JMGYQRfihw6FV/m1TuHahTmhYfSXMUBiw38wJ2Tbm3o8XMEeS4NYLv1HZ0HwT3uFlww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216675;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
@@ -24,51 +24,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lq+AWG6fgXBja7i4b8SLNsnqkuURBqEUaqTKRtfuW0E=;
-	b=O/qIf6s53ikt3FEQeC9++0ooFsIECbaGX22OMpxwc45O5RAn82Duk5+TCIDWLjpLYkEg
-	 ZhTR6yXiDvnhllPujgskMxGpBExkg+KXijYxNr8NArULXmnFFsdn4yqd4EL/JJnQX9pYW
-	 ELLdQDQ+F1pQ0A0Ae9pYAgwConNSauRHiNXIRoyHoQP7N0pP5KqRMIxJf++yV/L+sP82+
-	 +Uz4qmWpjBWipxwHfFCbU+1Gv2dbCYCBZjdug2vbYPv2AEXoJKVNI+fF8IoijIhu+7EkH
-	 s5M0NUV4KbGehOs+yiuAJruarZ/dSG4CXoq7eVlLGUxBISM74Z1uQXUQ8Ee/yPNmR8g==
+	bh=YiiPdWlpD4UDW/IBoBih+oSvCMsMNOgvyNLbwU1jLB4=;
+	b=UaXd8IWUZyW7QeYVWEUfsDyzzABQxre1DH1PQLpBL/V8e0E3cc3DoiOuz7+/rHlOp1BA
+	 vNiQpACl/j4AKFh+3YNWZIbIxsA07pHSACGvXMQkDUZ4TrR1KFxY8fo/yZmSlY9aJDA0d
+	 mA7c1UaZLsUSD1bi1BWn/7Nhzlw9QAOgUVCK7cTARj9dGHNwath14LvtFkuviExSa9gvs
+	 KZJyZIkHC6egQrI4M4Qzsq3la+cBe87PesRIaPQ2fdHwIKGco5Z9NNTMttNyPM9lDv9MA
+	 PSFkW84Gxd9y5uiyma7SumncLUEFKGqMyCqaK9HJt4XV/ZlEOFUuZlYpQUsdZeNcQ+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hotmail.com;
 	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=AHx42QPU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.20
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012020.outbound.protection.outlook.com [52.103.11.20])
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=KIULn+Qg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.89
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azolkn19010089.outbound.protection.outlook.com [52.103.10.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C54606A31D;
-	Mon, 14 Dec 2026 02:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C54606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAA0606A31D;
+	Mon, 14 Dec 2026 02:51:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAA0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=AHx42QPU
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=KIULn+Qg
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FoRag26DovWQsl77d/rEl22WEzPIQBAp3jYuJM6YesCSSZLP3yeul1AkTP7gcoHXEKF4H9E8ATtethQp3zxTJQnRzLYrcN4BCmGljwjHxAaN/Fq+wGdI1Y5FV0gBKEhojz1++SVHXIMht+IKIHWz1sVvQNTOpxLLYCouDHWVjjYWc/jqUM80RbmizltzikfQgll8i16zpC9+RAZZGUSF8X7mp5ruhiWJN59Fk5TmJfOiX6SdZ0KROMDkNiTahsm5PW3oXxOvXPimzrp1EtwdUQOcaTFTJGbWBqgD0wosI3OtHKGTNhsk7R4ctKD7iJXqWR/w4tYOdakptHgMf3xIsg==
+ b=nW0VXMSUYPB43vjg2heGo5/4Vs2KYYC64/qTrF824leNDzWg/jCyDuJBInknlXiXxHBVAXztDnJV+rUxyfZmMYkfxhdekmQCWs4OhXouOYjFIxhdb8uM6LWLDh7+6iBKzJ59FGVb0mq3XzJKTylO+M9KNHlVayoKfviZjWLobJ4Ftg2zamIkkjLAm6BmEArHU4hYaXhRD6Ij3wUJIXJ8TNLWqhjO5YOL/4aPJMqLxO00Rc0oKD1efgvp5T4mudfkU1Rc/bDImrfrbggI1ZG+tHVkcRrsPlFJDiSQu9+jeq5vjM66j13wkfbrUguqLpMN3RPdeue7b6xaIesigxBTZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lq+AWG6fgXBja7i4b8SLNsnqkuURBqEUaqTKRtfuW0E=;
- b=dZZmyMMbMZBUmxoyvAR22KY6kFXZINPRviAd6X4p4r+hb66dLkA5Yuqp7a0VRsv8SuPr2DOHgEeTQZ3Vlxbz8px5iEY9l1gEBJvJrx9oH3b05qkEPlknMCq+9XCqHJSXbJBwCdgnkc/ceY54oJiZxRarNcb6HE/ugWr7BGy6+Wv+5yOPvEQ3ESfK0lzX19yGC3LA+4seBjOaa5x/mhs/7SVS3D2T68iC/qyFlOeYgxGZWLkLVOyZm0jdTOcInBF+3XteWGlYr0DsbwzG2dl+3r1F8TGEqhSNGPumFIN1csJ56cPyyW0yn9c1MjoT4mCDAKOaoV6ELlTanmWr7751Fw==
+ bh=YiiPdWlpD4UDW/IBoBih+oSvCMsMNOgvyNLbwU1jLB4=;
+ b=jWBavZIRwBaDiNwC8rtyQu5iIg8GTzMopdKDiIsPCVHCWcb09eBQDR61iy9QN9M+HoXAmGciW17837d5rCEHDMwaX/rVN9HulHKQlQoL3XqirQNhDq0Yif8pK6aV9z7wjiS/MtOj+iB/bT0KIuM31LGKlAJPQ6HLqivhp2dulHXy+xsn28Kj1uhu4Mo6yVSP50BnpRJGBqpfOUxYofYtrkk2GVJ4i8dMlt/hDHZGihAl5Xr3RwWlv8XYZAMB4sbwQU5jZDa01dXHJYXU1WLgSb0IaeC6YbRy49eAVqnRzFqibBLvmRnY4ONY84vwv/KcYLh835vrD9w3/e40IhW9kw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lq+AWG6fgXBja7i4b8SLNsnqkuURBqEUaqTKRtfuW0E=;
- b=AHx42QPUMOlaBdJl2OyChOP/+ynOEI++w4nyd8JIAF6mSwzRHBdRl6w5LBJrv9g0qNXX+7bDl4abMoq2UL1Wc0o+e8E4p7eE9+k/ffOTBzVWS+09fnZLYYcNdeLXJ7+nrXrjdFielwDkOwZR+lwJunmY9X9T272/mE2BELX+k9/k9Z6XFSu+OphhJ6LW5XTIBxxuOifn9kwHSyvNtlMKx3GRkbH/LoVBHWFhYFiTGxCpdZcZ6UtxmCMtxpyIrqavcvqTVoBsKJUxWFBpt8qh0aiKW26R2GAZO1o1no3H37zFrlE/gkz/QiU4lCEuPZDDguRMjJQhs0YE6g3PxZYRiw==
+ bh=YiiPdWlpD4UDW/IBoBih+oSvCMsMNOgvyNLbwU1jLB4=;
+ b=KIULn+Qg5kr2JxS1W6RrQQpl318/Lm9kvt4mMljJBoNJQhekH4akd6zsYF1nV0mWyVPk2XkT0uu9MWZjjknBPOvwyCc2nykh7wTKUSd1l60ZrwDvOnGC+hpK0m808CBBkHVquP7/12xAX6LHuvssnc20cBMg+xzSCrWXet/BMtzjcRkgFVa4SyZkA1IHdaOSCBmwMQHEmVHgAfSLF6lCgYimduk4YLBRWYy/M1oPGQjE+HkLK41eTtosY3eb44mThj3TwPrBXRqPA4IVIh7BdNs5pJCmn57idlF9jExIobgKyrW9HjHNeOKDb/oScX7cGNLNlM6sCaao7fuZIIf7lQ==
 Received: from CY8PR19MB7009.namprd19.prod.outlook.com (2603:10b6:930:5b::17)
  by DS2PR19MB059743.namprd19.prod.outlook.com (2603:10b6:8:401::23) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Mon, 14 Dec
- 2026 02:51:09 +0000
+ 2026 02:51:13 +0000
 Received: from CY8PR19MB7009.namprd19.prod.outlook.com
  ([fe80::905f:ec34:5f65:aaeb]) by CY8PR19MB7009.namprd19.prod.outlook.com
  ([fe80::905f:ec34:5f65:aaeb%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 02:51:09 +0000
+ 02:51:13 +0000
 From: Wei Li <liwei1412@hotmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Gabriele Monaco <gmonaco@redhat.com>,
@@ -81,10 +81,10 @@ To: Steven Rostedt <rostedt@goodmis.org>,
 Cc: linux-trace-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	liwei391@huawei.com
-Subject: [PATCH v2 4/6] Documentation/rv: Document the enable and reactor states
-Date: Mon, 14 Dec 2026 10:49:55 +0800
+Subject: [PATCH v2 5/6] tools/rv: Parse the mixed enable state of containers
+Date: Mon, 14 Dec 2026 10:49:56 +0800
 Message-ID:
- <CY8PR19MB7009066D2F393B3646619C4DB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <CY8PR19MB7009CD286453BD7F1660DAA1B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
 References: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
@@ -93,7 +93,7 @@ Content-Type: text/plain
 X-ClientProxiedBy: TP0P295CA0044.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:4::6)
  To CY8PR19MB7009.namprd19.prod.outlook.com (2603:10b6:930:5b::17)
 X-Microsoft-Original-Message-ID:
- <20261214024957.538737-5-liwei1412@hotmail.com>
+ <20261214024957.538737-6-liwei1412@hotmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,59 +106,61 @@ MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CY8PR19MB7009:EE_|DS2PR19MB059743:EE_
-X-MS-Office365-Filtering-Correlation-Id: cfcaa886-a477-4a88-cb15-08df598d1b00
+X-MS-Office365-Filtering-Correlation-Id: eadb1f18-d8e6-4bbb-0d36-08df598d1da7
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|8060799015|51005399006|25010399006|260925184616899003|55001999006|24021099003|19110799012|15080799012|5072599009|25031999004|23021999003|41001999006|40105399003|440099028|3412199025|26104999009;
+	BCL:0;ARA:14566002|8060799015|51005399006|16051099003|25010399006|260925184616899003|55001999006|24021099003|19110799012|15080799012|12121999013|5072599009|25031999004|23021999003|41001999006|12091999003|40105399003|440099028|3412199025|26104999009;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?pNjVYO7gQfK/J7/cLK406IefshF8CBBoVyU+uqe9C0BFwZiObgBeTy/BzThl?=
- =?us-ascii?Q?OdQ5NIcTWPSNvDLAZjbEalesXTQDCJDIXeUJJd4YBrVPEE2CVtr6TgiwuNGj?=
- =?us-ascii?Q?b3YD147aiFQU0N8QaYkl2Cw1nFgAiPf1KnvwLV8UEPX8UexFxhORidcXNcuW?=
- =?us-ascii?Q?sMd7sAmdIO2YGdQezNkZHJdiTaXq4q0tL7WJe6OQYBTVz8IsENeNuqXg57D6?=
- =?us-ascii?Q?hE6kc5bMR1azIstf9KDBtstNDCMP7/AzfeyRzcnpAPNXvbZ+LswjR5FR7E/W?=
- =?us-ascii?Q?MIX/2xuzPmNmaeFCiEWYn0A5IgpDJVXDkCy8MS33OPgeuXCn8sWYFy/jHh2z?=
- =?us-ascii?Q?QerPaP2hTNjHHCOpWAQL5d74u1447iNGd8/cNRAQqk5F+DRSpWo6uCGoA0iB?=
- =?us-ascii?Q?DkPQCZaA4NyRLrcS2WXlUQPdsBV8FJX1JL/xAbNP79209Sduxa65a5WK4pmK?=
- =?us-ascii?Q?eu5Xzd2GN7cZpUtNZoeWHzIuFoBNUavGDCiyMHBJRBXK2i2yYh5drjGViJcS?=
- =?us-ascii?Q?a7tCYaGxmnUOhnyykd1lIVYJeGGGO0B7Hs5jSs8+ld3o/nGwygd7a0lxWVfe?=
- =?us-ascii?Q?gZ+bnlHFYOyAQU/4J//lz/qC/XDHFpF6M1M93WLRPGCRqZVVC2vLlYKDm75h?=
- =?us-ascii?Q?Gd2mI61+6BeegLT/Ho90oARcBfy308z/U0i5XYZFJvpg1Y5L+8zOM8PMjtaS?=
- =?us-ascii?Q?ZC+uw/ANx8/BhcMA+Kll6B+uTYGxPCB1+5suZ/cc5EI136gPcCtwzENGEZK5?=
- =?us-ascii?Q?KdN+kea1cJRQH067WbQHyeZHvC4D4E9CJan0nZZKEQN5S5nv4zgE90jDqn3X?=
- =?us-ascii?Q?6YEasVxsb0XMkMIy6rVLgE3qQXjShQcp7Io/ZFP8bQ3MewXhSWjGWw+8f0nD?=
- =?us-ascii?Q?BpW/4B2JYNxhspStOTKNGzc7TfqHCdmSjbL+heEeQusNmRxEJ1Eh9U1Kn6Xv?=
- =?us-ascii?Q?NCgCx7f7iI0bo2RhFu/eLflvyf0MRSMl3SbdSxALr8BH90t0QC1spO+t+Od8?=
- =?us-ascii?Q?wJuEPyOtC5uItdRkQNixCqycQzZr1Uy3K/cec7p8fj7x5bk=3D?=
+	=?us-ascii?Q?31O1V8dsAQJcrHKtYQXu8IvAGzlxzbxrZ5tclBYNEHvVqY6KNZ5zrwZtmfX2?=
+ =?us-ascii?Q?0+ljkV3GtPDbSma6qix9cFXqU+1ZWhnkam2/MGZuOul7DzS3wXo+7VcpZS5O?=
+ =?us-ascii?Q?fsv6WvnmTbb4WmeBjOQzMO5itOthUJcmIeHv4U7uPpznCUbYJSWsJoSaOVCf?=
+ =?us-ascii?Q?MjeTNNABzNHm3bI79isUeE1Ltb9HXXt7RJNbL3mnXyDagwvkNTNhiKSnRQ8I?=
+ =?us-ascii?Q?PspMi54BaGc7ZoeqXUIOT/XKBY43kgea6d+y5HlhmozKdZCyb3aoyeUOyFMN?=
+ =?us-ascii?Q?/1cOWkOf1ALPqY1f2L4BD2QaVEZUehXYNQ2CQAtsvTVfkS0Wkow19Jdkbyqb?=
+ =?us-ascii?Q?ggBpvxzW+XZYsPMik9dNsO1m8CawYaNkC5hukesayKIDq2RUBQ4VIXKdMnKV?=
+ =?us-ascii?Q?xiBq9x2qqtZ/WVBstW9XlVfPM/UAZ0rzDuBEtHWb0bXVUEU55dS4Xd6YLGNW?=
+ =?us-ascii?Q?S1jcJ8/BwNuUboTVztl2ruQpe7AjNijmc/c1tEuhDSH0gH9BZ40bzJj4o5It?=
+ =?us-ascii?Q?iVI+3Y/KGjlOH6T0LZIXbt37nV60u3G6lVAENFz66NOg8U7CfJ/djPDMqEiw?=
+ =?us-ascii?Q?jgx0W1PCzj4v90VurMDl++XM2RwBggN82IljEGNiTbkbynY0vvfeoqiqxqrt?=
+ =?us-ascii?Q?CTdMyOmhjv1ZHzT27L7Q/0hn5xD7uXhJYQyhtGZA3eZiw/JxCaEHNEak1qJl?=
+ =?us-ascii?Q?hkawpAp1uyJSYRFavakdqzXytZ4que9gaZ+Z7EhA/Yh1TzFJ+e8HH1rJow8T?=
+ =?us-ascii?Q?tjkPBh7tzPo5PpelltJxKDLWS+730rgW7STLDpeoTtplbNC3omqVvMcG6SW0?=
+ =?us-ascii?Q?YqZsYPKdi0gopYLawl/soa/97GDf8s1zE0DTPUR1tcPOO0BaB4KRuKsgfq+P?=
+ =?us-ascii?Q?0J13xpk8v1N19Qs7Jo5hZ2M9S1GMf78nhzuGLD1B2fXCjTh7/OKHKi3tJYcQ?=
+ =?us-ascii?Q?WsNgDvM7shYlqh7I7RpmYOi88RHl3lmzN3SpVX9/vZ2ZFdDW9j4fMjQbs4SJ?=
+ =?us-ascii?Q?JmZhZ7EBbDi5YyhjB/Mpx79S8Mr+hXcimHqdJhTMMqWSvPS6r46pJnMQL24F?=
+ =?us-ascii?Q?jEUlMgv4Ql/LBaOoN/i9jayB6gbhb3OWkCyyOUwskLEl+FpP2jngBWrIzMc7?=
+ =?us-ascii?Q?/MeBM1tE2504?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?PVIIp6vpP+AQlNeEeqLFjxz2KuGSiE2qhmPxMYGYuEUqDoQRzYffDbbtXPxM?=
- =?us-ascii?Q?9eWSzrrsDdPiz1Re68ZtgmqVfBMrB2B+VnZ8mtRsgdgB/7BM4X/XRf7pMUa1?=
- =?us-ascii?Q?ZDLHKZSYa5fGlT/TZtsnRM7uhDf3+8Ri/QLdwBIfYgwY9k9K9+aYgVKC2/UU?=
- =?us-ascii?Q?A+WsIwgF0foZ1aqmwtTSUZioYyWEHBMPYBjK1pVKDq4YqRmRl5Bx0AnJ6bWs?=
- =?us-ascii?Q?QUVdD5nHGnU0u5yaEbdnGW3+xVHEKJMmKSRRsP1CZNo2JwPHxrIVAcJcixQd?=
- =?us-ascii?Q?/jG/sFb8DU8dp1B0NrlYcIfi0QOirMgW6xyJoKqxsuYb5Az71etVh8Hf+CFC?=
- =?us-ascii?Q?xL6fBESz5SDli6CiARoz4hLve8SK8YedqCdZKMhevdgRRMbpMxezKgjng506?=
- =?us-ascii?Q?5WKO2iXYgThzTolg/KDHUc8H54OjQP39Uu9dsKf1GKc9WrtTamhS4GYMy0iV?=
- =?us-ascii?Q?VqMNaiCg9WXVDMIGU4gHmSlaG6oKxeoUjks1+N4eqAeN1S9+x2Xb++LCG0F4?=
- =?us-ascii?Q?pEMYq8QiOPNBUdMSxdkc/84rzkFKsGbi34Mz8bHgjZUdOoIv3dt/wHr8sqWQ?=
- =?us-ascii?Q?H9ZTxe55jr4Kef8faPl5P7f+2qZDNsE272pPg9PSeQCr8HoMolJweMhexFna?=
- =?us-ascii?Q?/fQx6aX/+2l3CksIOjhr9BpeUM3KVWgv2hINK9X9h+/IVGDudMo0g1psNphI?=
- =?us-ascii?Q?Fiw1T8TwLnvAH0eGvYNYogqGg+TNMpRb74cMjeyfUjma7DUhnXZKXrLwqBmR?=
- =?us-ascii?Q?LRuXaGVFiy0/gskPi3FwsYsplyjsHVYWF3STjY3+Pree+Aa6Goy3OpZG+b7h?=
- =?us-ascii?Q?1UBGV/hLJwRrvhros+SLlhh0X7Of5U+gRkcipvKkJTaIOhKFOPiclDgpoLbd?=
- =?us-ascii?Q?reE2JFe//hAAA8BA5vFXv750BeET1lrK9ibhJSdEH20/Y0AQyBRZL4I9JOCU?=
- =?us-ascii?Q?upantvuniTY59trSC1CDU1oQxhuQ5KtX+TRDPCH9gJm3YCLv48xRo6sODBdq?=
- =?us-ascii?Q?HQl8T53PsRk5U8v0BSeQLB2qNagHXFxOsYZ5RK4lR0BpndRsf31d1e9/PUhW?=
- =?us-ascii?Q?46PWlLt2aMr68sGOcL/C1MjkjxvUV4MDqZz+jupwRy05bxgl0fNfSwXvbCUP?=
- =?us-ascii?Q?9BSJTzzoG6enDLi0Jh85SeDUCD4yVCKdq1cMotJnRZt1Rn806vK0dAnv49b8?=
- =?us-ascii?Q?208GlMIUE9TCoSZTTaEmZZsf7jzIjByNyi2sXvbNUU7QschL8RW+gowoTmK7?=
- =?us-ascii?Q?bXAdctN43KylBwOi89CmCZ1l96OsiZUtmmI+AOBLIrxLPvooaFhfLM4ERV4c?=
- =?us-ascii?Q?p7u9CZgPBXI4n8hvC55DMx9AxbtIW6vzIuHxfHOwyiKP3SWvv0seoXlIbSe4?=
- =?us-ascii?Q?za+TH5WNXsWvLTR+kXCzZOg+aYvM?=
+	=?us-ascii?Q?XNrhgVWou2AtfgQrKcnlUO1EhnHciFiJtRVxGmLSjRkirQfAt/X0JBDMSnAr?=
+ =?us-ascii?Q?UzfWLWzXZZQ0zTmKz+UJewytNeopzjJrPS9dgn78TRyx7LzLJ07SO+ikPAXy?=
+ =?us-ascii?Q?8rO43qZ4/JVyW5dv7elo33yjgFKAacnKZLN3ysUNh8nb01Wm4aEQY/VnWh01?=
+ =?us-ascii?Q?+f0vko3Q5c2j9zzEreog2oANZZavsoQwI1+vpzlIkyk19tTtNKchU6+4dHEc?=
+ =?us-ascii?Q?2hOHM5sYlBCeC47oR8InuMkDF8GOPK8XkyhyOOoL05J4FIE2DmOJeR/uUbsb?=
+ =?us-ascii?Q?mX74uXM+RG0YFfYnxHLCHDqWgyBGtlQppaGEFBdRvW1dyTMKmUrv+tFWLiyH?=
+ =?us-ascii?Q?q2vxKItuJ6F6xE4PGbqkplhhcESuqSN+eWtm37j1EDBJPPpbPNWPwqdk4GDP?=
+ =?us-ascii?Q?/pVxe8FO/p9AyF8FQLocPLvomOLe1kvtPB03LFJ3fVAeqiC8bySXSti9tFGC?=
+ =?us-ascii?Q?2eogl7jU0aF7VnHMyFT5l5B5DPr/ZCAfBFrg6SC18GZdk54pHqTtjrPe5hv0?=
+ =?us-ascii?Q?GAJqcVhVw0I+w7LFnq8+goFIBB0Jx1GjfqK0OflqooFJVuV/oNxpvPdewdOi?=
+ =?us-ascii?Q?/CgK+NE+9yxUiGpbfVV4MK8lIzXk5UOf2dEtouryWeFAaIMd7SL/WYJKu9ih?=
+ =?us-ascii?Q?1OV0v2RZ/oFTC5f7rD7j2GPgHtoxXHJBTI2cSZQzdRHhef3q1tSxcFBBmIN4?=
+ =?us-ascii?Q?ZonbrfQmMcNALwngdi6nKwyQw0BcA+nfkkrArCJx8D2gd5pafdU0lk9L8Slb?=
+ =?us-ascii?Q?BZS48wUD+/Srz6EAZ4euito0jsc1CKwcxEFiaQwby261nXDwYbBrFm1Tb1lF?=
+ =?us-ascii?Q?94TQI0+0XkXEInF6hT9TAjWPGR9b4oEUq4RZUGU5RCmZUVnC1tkNC3S/6eD6?=
+ =?us-ascii?Q?7yBy3zYJEE7AOId+f9hNv/DGrZoRcxkgSRQNqMQ5FCT1EnNdX1i9boqV40jq?=
+ =?us-ascii?Q?7QIq7Xvb753pq/k45lGMyI+idJUWAFBfdVaE2UFXYcIXTwy8ybPtxqUosire?=
+ =?us-ascii?Q?IIqWzC8uOaayV/7ab8Tl1fkfasbwl4DhWKIGryBXZR3G+jhCQ3Jjtvb4+BnX?=
+ =?us-ascii?Q?MhfwUTPPYnf+TKDpB6EpaG07LEPy1aGqGmUuTaWz9jsc6yW6aGK2wWB7DhU3?=
+ =?us-ascii?Q?JUG7nWO2Yctm8rkFHvPZtjoPrqrd7YFKNxRn+9BPCbmrkiNzmLsc+RpSBxV1?=
+ =?us-ascii?Q?kiZFXeoOtOG3kMN2sEAqu1ksC1/wJYsG/UT+uk57JcLJCpyE60D1MzOSksjq?=
+ =?us-ascii?Q?TGUK2ZIbaaHvRUIPyKn5vUJiRhOGcxaK0ofIQi0hIiRInptBzXNWxKdx7dKI?=
+ =?us-ascii?Q?5X4ASPxdv+ruCP3ADt4vEYGZZn8jxb7Kd/sJ6JKJ1vCscfBVDIV2EU5vCB8q?=
+ =?us-ascii?Q?1ruRUpfSbOJreoX7KKtq3zArKMRA?=
 X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: cfcaa886-a477-4a88-cb15-08df598d1b00
+X-MS-Exchange-CrossTenant-Network-Message-Id: eadb1f18-d8e6-4bbb-0d36-08df598d1da7
 X-MS-Exchange-CrossTenant-AuthSource: CY8PR19MB7009.namprd19.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 02:51:09.1910
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 02:51:13.4925
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
@@ -168,36 +170,115 @@ X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR19MB059743
 
 From: Wei Li <liwei391@huawei.com>
 
-The "X" value of the enable file and the way the reactors file marks
-the reactors used by nested monitors are undocumented. Document both
-in the monitors section.
+A container reports "X" in its enable file when its children have mixed
+states. The rv tool fails to list or start such a container.
+
+__ikm_read_enable() cannot parse "X" now and returns -1. 'rv list'
+skips the container line and reports "error reading". 'rv mon' takes -1
+as a true value and reports a spurious "already enabled" info.
+
+Add support of parsing the mixed enable state of containers. Show a
+mixed container as [MIX] in 'rv list'.
 
 Signed-off-by: Wei Li <liwei391@huawei.com>
 ---
- Documentation/trace/rv/runtime-verification.rst | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ tools/verification/rv/src/in_kernel.c | 40 +++++++++++++++++++++++----
+ tools/verification/rv/tests/rv_list.t |  2 +-
+ 2 files changed, 35 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/trace/rv/runtime-verification.rst b/Documentation/trace/rv/runtime-verification.rst
-index c700dde9259c..8b1c939f23e6 100644
---- a/Documentation/trace/rv/runtime-verification.rst
-+++ b/Documentation/trace/rv/runtime-verification.rst
-@@ -210,12 +210,15 @@ For example::
+diff --git a/tools/verification/rv/src/in_kernel.c b/tools/verification/rv/src/in_kernel.c
+index e6dea4040f8f..2c54a9a5c03b 100644
+--- a/tools/verification/rv/src/in_kernel.c
++++ b/tools/verification/rv/src/in_kernel.c
+@@ -24,26 +24,52 @@ static int config_trace;
+ static char *config_initial_reactor;
+ static char *config_reactor;
  
- - Writing "0" disables the *MONITOR*
- - Writing "1" enables the *MONITOR*
--- Reading return the current status of the *MONITOR*
-+- Reading returns "0" if the *MONITOR* is disabled, and "1" if it is
-+  enabled. For a container, "X" is returned when only some of its
-+  nested monitors are enabled.
++/*
++ * Monitor state. A plain monitor is either disabled or enabled. A container
++ * monitor tracks its children, may be mixed if only some are.
++ */
++enum rv_monitor_state {
++	RV_MON_DISABLED		= 0,
++	RV_MON_ENABLED		= 1,
++	RV_MON_MIXED		= 2,
++};
++
+ /*
+  * __ikm_read_enable - reads monitor's enable status
+  *
+  * __does not log errors.
+  *
+- * Returns the current status, or -1 if the monitor does not exist,
++ * Returns enum rv_monitor_state, or -1 if the monitor does not exist,
+  * __hence not logging errors.
+  */
+ static int __ikm_read_enable(char *monitor_name)
+ {
+ 	char path[MAX_PATH];
+-	long long enabled;
+-	int retval;
++	char *buffer;
++	int enabled;
  
- **monitors/MONITOR/reactors**
+ 	snprintf(path, MAX_PATH, "rv/monitors/%s/enable", monitor_name);
  
- - List available reactors, with the select reaction for the given *MONITOR*
-   inside "[]". The default one is the nop (no operation) reactor.
-+- For a container, every reactor used by its nested monitors is inside "[]".
- - Writing the name of a reactor enables it to the given MONITOR.
+-	retval = tracefs_instance_file_read_number(NULL, path, &enabled);
+-	if (retval < 0)
++	buffer = tracefs_instance_file_read(NULL, path, NULL);
++	if (!buffer)
+ 		return -1;
  
- For example::
++	switch (buffer[0]) {
++	case '0':
++		enabled = RV_MON_DISABLED;
++		break;
++	case '1':
++		enabled = RV_MON_ENABLED;
++		break;
++	case 'X':
++		enabled = RV_MON_MIXED;
++		break;
++	default:
++		enabled = -1;
++	}
++
++	free(buffer);
++
+ 	return enabled;
+ }
+ 
+@@ -343,6 +369,8 @@ static int ikm_has_id(char *monitor_name)
+  */
+ int ikm_list_monitors(char *container)
+ {
++	const char *set_to_string[3] = {[RV_MON_DISABLED] = "[OFF]", [RV_MON_ENABLED] = "[ON]",
++		[RV_MON_MIXED] = "[MIX]"};
+ 	char *available_monitors;
+ 	struct monitor ikm = {0};
+ 	char *curr, *next;
+@@ -370,7 +398,7 @@ int ikm_list_monitors(char *container)
+ 			list_monitor = 1;
+ 			printf("%s%-*s %s %s\n", indent ? " - " : "",
+ 			       indent ? MAX_DA_NAME_LEN - 3 : MAX_DA_NAME_LEN,
+-			       ikm.name, ikm.desc, ikm.enabled ? "[ON]" : "[OFF]");
++			       ikm.name, ikm.desc, set_to_string[ikm.enabled]);
+ 		}
+ 		curr = ++next;
+ 
+diff --git a/tools/verification/rv/tests/rv_list.t b/tools/verification/rv/tests/rv_list.t
+index 201af33a52cc..f63697a903c1 100644
+--- a/tools/verification/rv/tests/rv_list.t
++++ b/tools/verification/rv/tests/rv_list.t
+@@ -17,7 +17,7 @@ check "verify list subcommand help" \
+ all_nested=$(grep : $RVDIR/available_monitors | cut -d: -f2 | paste -s | sed 's/\t/\\|/g')
+ all_non_nested=$(grep -v : $RVDIR/available_monitors | cut -d: -f2 | paste -s | sed 's/\t/\\|/g')
+ sched_monitors=$(grep sched: $RVDIR/available_monitors | cut -d: -f2 | paste -s | sed 's/\t/\\|/g')
+-description_state="[[:space:]]\+[[:print:]]\+\[\(OFF\|ON\)\]"
++description_state="[[:space:]]\+[[:print:]]\+\[\(OFF\|ON\|MIX\)\]"
+ line_nested=" - \($all_nested\)${description_state}"
+ line_non_nested="\($all_non_nested\)${description_state}"
+ 
 -- 
 2.55.0
 
