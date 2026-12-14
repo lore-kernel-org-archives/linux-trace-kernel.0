@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265833;
-	b=cDZpKILpTz5YjjnsroLVC7eavzcMgIRLVm0aruYC/YCJU1tRqkn2pou3dVH4a/r2SqXp
-	 OyLz3ieb2RmmTZhxj3UBnfKZi8FbRybGjwU5tK5futJPYsS+7ihfbTeV6ACy1r9RgNL/9
-	 0twuj4xM6NrYQTxHSoHqbZtqNUu5DTNSGBCmgaN9OP66LRMqH8i3tJzKnrMtxJ2uRcY2S
-	 d76D+qM4EieVMrr/P4yP+B1M9t1Lq7ADPVsAbee4b9bZjJ1R+H2TjvM5VvibShYRonGg3
-	 hJWcUbWpPcNyJkf/+BPhyY9imB8FSfxvh6/nj+uYb05iZE62jscPz2WsM/q6PD6BEMQ==
+	t=1797265839;
+	b=FIV3bLqS/IRlP4dhSyk1wR51MalSvI4kBU9dLxNC+U4cUL1YeyChoOHINJZhAobAJmIM
+	 VAppxc8/6ZpOqSvb99PKpB/ZM0sdBtVgyvo9qC0wTZuLbq0O0GBRDpm7q1OYyKvhM+XKp
+	 RQ/NTwUkZb6DIlRr6n9MmmQYs1MlAPAEAxiyN5c6CY/yDpw1Qb1BJuyj4txqg9FF38UPX
+	 AKYcq8eyiuuW1GVz2BVtUcNsKyri+5N19vJZtAg5KAzJ6DlqGuUClHRmTtvAQ1fPnh5dP
+	 /tBeQiJZk5KHaNYr8R6x7OBLv1KmV7Wc7KtnFsOW7B1txWGW4shG+u8Ox9Hc4Bl+QhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265839;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vNh7B8yBarTab8D2H7ZowJMuMQ9GaqixkZxwy6110T0=;
-	b=LXLrEA0Dt9/pb/PSfuK6yP3aNpXqLJhv/4Hv0d9nYStPLs/btQPLduzTd01CyebWho4A
-	 bMdsi96Ebs6PvLFHJEWDHnN0ybsqCHNpqH1WLN7T7Qk8ech6pNuxrNoWqa/bwCpMp8VCv
-	 NC57YM/VYdMVtFQIEaIkkD8S3rJZNElwqzz2rwVs7MsyCevQwhiaE6iWWhfmgyfprnNI+
-	 7MBgKuOoenZOLhqDH9qHP3cbSrP3u+BisJipszUDuKhQYaIoJOQoKBiMbc7XhI3DXEbQ1
-	 ukzhjQlgn6UYQvKH7N1rEc1aNL7bFiQF29wi94qQzy90RkL1gkwe9secl0D1j4dou4w==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Gw7oxPNYF/Ho3nUf2vGzOxdYSmHs762MbYE5aKAjR7w=;
+	b=O/fxZV+I+coXeuiP9BxC+U7CJv2xDTE0YexiRNpecXQfRtLBuwuNcNEJQxSTEVVv+k/D
+	 axZ59mot6Wlr2iIxA4vkkQ8567RNyl2JRF9McAVvIe7+GCO7LLygrzNE2wtbQ3DwyUlDg
+	 Q/c9FdMPUcC6H+bCU1lIsze7SabvSuxW+nIiXQ9wRIm8wrvg94BxbRbAc0H2FPyRwvVnq
+	 xNKRvJuDlxrWWOwUcdQISGlq+7vWaFalXD0qIxovkia5CZGnMtVVMl1YfPN9J5gpWSbRz
+	 ablwhyHp0ZCDiEHSNV89emu2w84CBVufFooaGa4B6S/G6RMhh8YO5dmHgwADBsvau2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HgnR58Tz;
-	arc=none smtp.remote-ip=91.218.175.46
-Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Wsy2m3vG;
+	arc=none smtp.remote-ip=91.218.175.50
+Received: from mta0.migadu.com (out-50.mta0.migadu.com [91.218.175.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D913E606A32F
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D913E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C74606A32E
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:30:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C74606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HgnR58Tz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Wsy2m3vG
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FbRvRgmjElVApIns+039Atgv+J1M5388M9JLfNdskwE=;
+DKIM-Signature: a=rsa-sha256; bh=DNrtO+oy7wQF4jt52Oqb+4VtKC8JUWvsSypU1D33NZc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797265831; v=1; x=1797870631;
- b=HgnR58Tz61X1Sk4WgSGt/1xsHdTOfrK8uWi0Q+6VL9b7S4YNBahTKoo1hcXRsKK5+jQsbqT0
- wfjChX9ZGwWG7jIaQUXqDss0nQMQiX/a6aHo51WXqv8MNbH0T1CVDEkxIT2VHk4jLo6vB7VzuIO
- YIcTQ7igU+dUpr5BxjcnioBo=
+ t=1797265836; v=1; x=1797870636;
+ b=Wsy2m3vGVCWfsikY8VwN8OYVIDR68cQG1vp0uQ70YGkfB4CPmhSNJ8oJTlukoo8nq9AB6Fhj
+ F5vDaDoOCqIfX36ZliUE/2AJ3kyLpQZtDykkcR2jiAMAvhU4hs15Zb6+6FFbQH76PC3eFXKNMjR
+ CJ5xHm8abOOZjxdWLhzy7ER4=
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 6ddba945f844286b;
-	Mon, 14 Dec 2026 16:30:30 +0000
-X-Mizu-Trace-ID: 6ddba945f844286b
+Received: by mta11.migadu.com with ESMTPS id a971b6bc99661b2f;
+	Mon, 14 Dec 2026 16:30:35 +0000
+X-Mizu-Trace-ID: a971b6bc99661b2f
 X-Migadu-Flow: FLOW_OUT
 From: wen.yang@linux.dev
 To: Gabriele Monaco <gmonaco@redhat.com>
@@ -53,10 +54,12 @@ Cc: Nam Cao <namcao@linutronix.de>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Wen Yang <wen.yang@linux.dev>
-Subject: [PATCH v9 00/15] tlob: add task-latency-over-budget hybrid automaton monitor
-Date: Tue, 15 Dec 2026 00:29:56 +0800
-Message-Id: <cover.1797263673.git.wen.yang@linux.dev>
+Subject: [PATCH v9 01/15] rv: Represent uninitialised and dying DA monitors
+Date: Tue, 15 Dec 2026 00:29:57 +0800
+Message-Id: <c268ae54bfd30593df25d0d4114f79aadd496671.1797263673.git.wen.yang@linux.dev>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <cover.1797263673.git.wen.yang@linux.dev>
+References: <cover.1797263673.git.wen.yang@linux.dev>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -68,175 +71,301 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wen Yang <wen.yang@linux.dev>
+From: Gabriele Monaco <gmonaco@redhat.com>
 
-This series introduces tlob (task latency over budget), a per-task
-hybrid automaton RV monitor that measures the elapsed (CLOCK_MONOTONIC)
-time across a user-delimited code section and emits an error when it
-exceeds a configurable budget.
+DA monitors overload the monitoring field to represent states that don't
+belong to it. For example, it is used to understand whether a timer (HA)
+was set up and hence needs cancelling.
+Racing events may cause a monitor to reset its monitoring flag while
+concurrently a timer is started, so the monitoring flag loses meaning.
 
-The monitor tracks four states (running, waiting, sleeping, stopped)
-driven by sched_switch and sched_wakeup tracepoints.  A single clock
-invariant, clk_elapsed <= BUDGET_NS(), is enforced by a per-task hrtimer
-(HRTIMER_MODE_REL_HARD).  On expiry error_env_tlob is emitted; which
-phase consumed the budget (running, waiting or sleeping) is recovered
-from event_tlob in user space (see monitor_tlob.rst).
+Add 2 new flags in the struct da_monitor without increasing its size:
+* started: the monitor was started at least once
+* dead: the destruction of the monitor was started
 
-Tasks are registered for monitoring by writing to the tracefs monitor
-file:
-  echo "p:myregion /path/to/binary:OFFSET_START OFFSET_STOP threshold=NS" \
-       >> /sys/kernel/tracing/rv/monitors/tlob/monitor
+These flags keep their status on reset and allow to understand when a
+monitor needs a timer to be set-up, can cancel an already initialised
+timer, or should stop starting/handling events to avoid races.
 
-Two uprobes delimit the measured section without modifying the target
-binary. A task may repeat the START/STOP sequence any number of times:
-the record parks in the "stopped" state and restarts in place.
+These flags don't avoid use after free issues by themselves, but coupled
+with an RCU grace period before freeing monitors (where applicable), can
+guarantee no resources are used after free.
 
-Patches 1-10 are framework changes; 1, 2 and 5 fix existing code.  Patch
-2 does not depend on the rest and can be backported on its own.
+The started flag is published with smp_store_release() and read with
+smp_load_acquire(), so the free path on another CPU sees the timer
+set up.
 
-Patch 1 is Gabriele's "rv: Represent uninitialised and dying DA
-monitors":
-https://lore.kernel.org/r/20261201073453.56226-2-gmonaco@redhat.com
-- smp_store_release/smp_load_acquire on the started flag, so the
-  free-path read on another CPU is ordered.
-- A state-invariant check in the HA timer callback before reporting, so
-  a timer that outlives its session cannot report against the new
-  one. Only monitors with timers use it.
+The timer callback reports a timeout only if the invariant of the
+state it lands in is violated: a timer can outlive the session that
+armed it.
 
-Changes in v9
-=============
-- 1/15: Gabriele's patch with the additions above.
-- 2/15 (was 2/14): read the stored clock once and compare without
-  wraparound, so an unset clock (ENV_INVALID_VALUE) no longer reports a
-  false violation; moved ahead of 3/15 so it does not depend on it
-  (Karl).
-- 4/15 (was 3/14): build conditionally from the Makefile, register
-  teardown as a KUnit action, plain assertive comments (Gabriele).
-- 5/15 (was 4/14): cancel on free when da_monitor_started(), not
-  da_monitoring(), closing the rearm race after a reset (Karl); end
-  da_monitor_destroy() with rcu_barrier() so a timer left on an
-  unlinked storage cannot fire after re-enable (Karl, Gabriele).
-- 6/15 (was 5/14): keep the stale pointer inside the RCU read-side
-  section, wait for twice the budget (Gabriele); add a case that
-  resets, arms late and asserts the timer is gone after destroy, which
-  fails on the old da_monitoring() predicate.
-- 8/15 (was 7/14): no own rcu_barrier(), only mempool_exit(); log a
-  one-time warning when the pool is exhausted (Gabriele).
-- 9/15 (was 8/14): fold the empty check into TARGET_PTR(), no #ifdef in
-  function bodies (Gabriele).
-- 10/15 (was 9/14): rv_uprobe_register() takes the caller's struct
-  path; drop the extra igrab()/iput() (Gabriele). 
-- 12/15 (was 11/14): Kconfig entry placed where rvgen expects it;
-  constraint helpers follow rvgen output, keeping only the start-only
-  timer arming; START and STOP handlers just feed events to the model;
-  path ownership handed over as in trace_uprobe.c; unused includes
-  dropped (Gabriele). 
-- 14/15 (was 13/14): overlap test only checks registration rejection;
-  new test for back-to-back windows of two bindings on one task.
+Fixes: 700782ec8f65 ("rv: Add automatic cleanup handlers for per-task HA monitors")
+Fixes: f5587d1b6ec9 ("rv: Add Hybrid Automata monitor type")
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+Tested-by: Wen Yang <wen.yang@linux.dev>
+---
+ include/linux/rv.h      |  2 ++
+ include/rv/da_monitor.h | 64 ++++++++++++++++++++++++++++++++---------
+ include/rv/ha_monitor.h | 32 +++++++++++++++++++--
+ 3 files changed, 82 insertions(+), 16 deletions(-)
 
-v8: https://lore.kernel.org/all/cover.1793900349.git.wen.yang@linux.dev/
-v7: https://lore.kernel.org/all/cover.1791745088.git.wen.yang@linux.dev/
-v6: https://lore.kernel.org/all/cover.1787243842.git.wen.yang@linux.dev/
-v4: https://lore.kernel.org/all/cover.1783524627.git.wen.yang@linux.dev/
-v3: https://lore.kernel.org/all/cover.1780847473.git.wen.yang@linux.dev/
-v2: https://lore.kernel.org/all/cover.1778522945.git.wen.yang@linux.dev/
-v1: https://lore.kernel.org/all/cover.1776020428.git.wen.yang@linux.dev/
-
-
-Gabriele Monaco (2):
-  rv: Represent uninitialised and dying DA monitors
-  rv: Force environment reset action on HA monitor start
-
-Wen Yang (13):
-  rv: Fix ha_monitor timer and invariant underflow
-  rv: Add a KUnit test for the HA timer underflow
-  rv: Disarm HA timers on the storage free path
-  rv: Add KUnit tests for the storage free path
-  rv: Make da_monitor_reset_hook, sync_hook and EVENT_NONE_LBL
-    overridable
-  rv: Introduce DA_MON_ALLOCATION_STRATEGY
-  rv: Support embedded target types in per-object DA storage
-  rv: Add generic uprobe infrastructure for RV monitors
-  rv: Add tlob model DOT file
-  rv: Add tlob hybrid automaton monitor
-  rv: Add KUnit tests for the tlob monitor
-  selftests/verification: Add tlob selftests
-  selftests/ftrace: Walk up parent dirs to find test.d/functions
-
- Documentation/trace/rv/index.rst              |   1 +
- Documentation/trace/rv/monitor_tlob.rst       | 178 +++++
- include/linux/rv.h                            |   2 +
- include/rv/da_monitor.h                       | 293 +++++++-
- include/rv/ha_monitor.h                       |  85 ++-
- include/rv/rv_uprobe.h                        |  31 +
- kernel/trace/rv/Kconfig                       |   7 +-
- kernel/trace/rv/Makefile                      |   7 +
- kernel/trace/rv/monitors/nomiss/nomiss.c      |   2 +-
- kernel/trace/rv/monitors/opid/opid.h          |   1 +
- kernel/trace/rv/monitors/tlob/Kconfig         |  12 +
- kernel/trace/rv/monitors/tlob/tlob.c          | 681 ++++++++++++++++++
- kernel/trace/rv/monitors/tlob/tlob.h          | 141 ++++
- kernel/trace/rv/monitors/tlob/tlob_kunit.c    | 151 ++++
- kernel/trace/rv/monitors/tlob/tlob_kunit.h    |  18 +
- kernel/trace/rv/monitors/tlob/tlob_trace.h    |  20 +
- kernel/trace/rv/rv_ha_kunit.c                 | 263 +++++++
- kernel/trace/rv/rv_monitors_test.c            |   2 +
- kernel/trace/rv/rv_trace.h                    |   1 +
- kernel/trace/rv/rv_uprobe.c                   |  44 ++
- tools/testing/selftests/ftrace/ftracetest     |  19 +-
- .../testing/selftests/verification/.gitignore |   1 +
- tools/testing/selftests/verification/Makefile |   4 +
- tools/testing/selftests/verification/config   |   3 +
- .../selftests/verification/test.d/functions   |   9 +
- .../test.d/tlob/run_tlob_tests.sh             |  27 +
- .../verification/test.d/tlob/uprobe_bind.tc   |  46 ++
- .../test.d/tlob/uprobe_disable_live.tc        |  78 ++
- .../verification/test.d/tlob/uprobe_multi.tc  |  57 ++
- .../test.d/tlob/uprobe_multi_instance.tc      |  64 ++
- .../test.d/tlob/uprobe_nested_start.tc        |  61 ++
- .../test.d/tlob/uprobe_no_event.tc            |  17 +
- .../test.d/tlob/uprobe_overlap_register.tc    |  41 ++
- .../test.d/tlob/uprobe_pool_exhausted.tc      |  74 ++
- .../test.d/tlob/uprobe_restart.tc             |  65 ++
- .../test.d/tlob/uprobe_restart_violation.tc   |  47 ++
- .../test.d/tlob/uprobe_seq_budget.tc          |  48 ++
- .../test.d/tlob/uprobe_task_exit.tc           |  64 ++
- .../test.d/tlob/uprobe_unbind_live.tc         |  64 ++
- .../test.d/tlob/uprobe_violation.tc           |  52 ++
- .../selftests/verification/tlob_target.c      | 157 ++++
- tools/verification/models/tlob.dot            |  27 +
- tools/verification/rvgen/rvgen/dot2c.py       |   2 +
- 43 files changed, 2924 insertions(+), 43 deletions(-)
- create mode 100644 Documentation/trace/rv/monitor_tlob.rst
- create mode 100644 include/rv/rv_uprobe.h
- create mode 100644 kernel/trace/rv/monitors/tlob/Kconfig
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob.c
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob.h
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob_kunit.c
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob_kunit.h
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob_trace.h
- create mode 100644 kernel/trace/rv/rv_ha_kunit.c
- create mode 100644 kernel/trace/rv/rv_uprobe.c
- create mode 100755 tools/testing/selftests/verification/test.d/tlob/run_tlob_tests.sh
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_bind.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_disable_live.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_multi.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_multi_instance.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_nested_start.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_no_event.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_overlap_register.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_pool_exhausted.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_restart.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_restart_violation.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_seq_budget.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_task_exit.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_unbind_live.tc
- create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_violation.tc
- create mode 100644 tools/testing/selftests/verification/tlob_target.c
- create mode 100644 tools/verification/models/tlob.dot
-
-
-base-commit: 4104c32ea516bcd69e3811494e252c4c6abc8bd6
+diff --git a/include/linux/rv.h b/include/linux/rv.h
+index d83d1a98344e..438a804d3730 100644
+--- a/include/linux/rv.h
++++ b/include/linux/rv.h
+@@ -33,6 +33,8 @@ typedef unsigned int da_state_t;
+  */
+ struct da_monitor {
+ 	bool		monitoring;
++	bool		started;
++	bool		dead;
+ 	da_state_t	curr_state;
+ };
+ 
+diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
+index 942b35428ccd..e905c1c1761e 100644
+--- a/include/rv/da_monitor.h
++++ b/include/rv/da_monitor.h
+@@ -97,6 +97,33 @@ static inline void da_monitor_reset_state(struct da_monitor *da_mon)
+ 	smp_store_release(&da_mon->curr_state, model_get_initial_state());
+ }
+ 
++/*
++ * da_monitor_reset_init - reset a monitor and clear the startup flags
++ */
++static inline void da_monitor_reset_init(struct da_monitor *da_mon)
++{
++	WRITE_ONCE(da_mon->started, false);
++	WRITE_ONCE(da_mon->dead, false);
++	da_monitor_reset_state(da_mon);
++}
++
++/*
++ * da_monitor_started - returns true once da_monitor_start() ran
++ */
++static inline bool da_monitor_started(struct da_monitor *da_mon)
++{
++	/* Pairs with smp_store_release in da_monitor_start(). */
++	return smp_load_acquire(&da_mon->started);
++}
++
++/*
++ * da_monitor_dead - returns true once the monitor storage is being destroyed
++ */
++static inline bool da_monitor_dead(struct da_monitor *da_mon)
++{
++	return READ_ONCE(da_mon->dead);
++}
++
+ /*
+  * da_monitor_reset - reset a monitor and setting it to init state
+  */
+@@ -110,6 +137,8 @@ static inline void __da_monitor_start(struct da_monitor *da_mon, da_state_t stat
+ {
+ 	da_mon->curr_state = state;
+ 	da_monitor_init_hook(da_mon);
++	/* Pairs with smp_load_acquire in da_monitor_started(). */
++	smp_store_release(&da_mon->started, true);
+ 	/* Pairs with smp_load_acquire in da_monitoring(). */
+ 	smp_store_release(&da_mon->monitoring, 1);
+ }
+@@ -173,6 +202,10 @@ static inline bool da_monitor_handling_event(struct da_monitor *da_mon)
+ 	if (unlikely(!da_monitoring(da_mon)))
+ 		return 0;
+ 
++	/* storage is going away: a stale reader may still resolve it */
++	if (unlikely(da_monitor_dead(da_mon)))
++		return 0;
++
+ 	return 1;
+ }
+ 
+@@ -211,11 +244,11 @@ static void da_monitor_reset_all(void)
+ }
+ 
+ /*
+- * da_monitor_reset_state_all - reset the single monitor
++ * da_monitor_reset_init_all - reset the single monitor
+  */
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ /*
+@@ -223,7 +256,7 @@ static inline void da_monitor_reset_state_all(void)
+  */
+ static inline int da_monitor_init(void)
+ {
+-	da_monitor_reset_state_all();
++	da_monitor_reset_init_all();
+ 	return 0;
+ }
+ 
+@@ -281,11 +314,11 @@ static void da_monitor_reset_all(void)
+ }
+ 
+ /*
+- * da_monitor_reset_state_all - reset all CPUs' monitor
++ * da_monitor_reset_init_all - reset all CPUs' monitor
+  */
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ /*
+@@ -298,7 +331,7 @@ static inline int da_monitor_init(void)
+ 	if (retval)
+ 		return retval;
+ 
+-	da_monitor_reset_state_all();
++	da_monitor_reset_init_all();
+ 	return 0;
+ }
+ 
+@@ -376,9 +409,9 @@ static void da_monitor_reset_all(void)
+ 	__da_monitor_reset_all(da_monitor_reset);
+ }
+ 
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ /*
+@@ -397,7 +430,7 @@ static int da_monitor_init(void)
+ 
+ 	task_mon_slot = slot;
+ 
+-	da_monitor_reset_state_all();
++	da_monitor_reset_init_all();
+ 	return 0;
+ }
+ 
+@@ -585,6 +618,7 @@ static inline void da_destroy_storage(da_id_type id)
+ 
+ 	if (!mon_storage)
+ 		return;
++	WRITE_ONCE(mon_storage->rv.da_mon.dead, true);
+ 	da_monitor_reset_hook(&mon_storage->rv.da_mon);
+ 	hash_del_rcu(&mon_storage->node);
+ 	kfree_rcu(mon_storage, rcu);
+@@ -605,9 +639,9 @@ static void da_monitor_reset_all(void)
+ 	__da_monitor_reset_all(da_monitor_reset);
+ }
+ 
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ static inline int da_monitor_init(void)
+@@ -762,6 +796,8 @@ static inline bool __da_handle_start_event(struct da_monitor *da_mon,
+ {
+ 	if (!da_monitor_enabled())
+ 		return 0;
++	if (unlikely(da_monitor_dead(da_mon)))
++		return 0;
+ 	if (unlikely(!da_monitoring(da_mon))) {
+ 		da_monitor_start(da_mon);
+ 		return 0;
+@@ -777,6 +813,8 @@ static inline bool __da_handle_start_run_event(struct da_monitor *da_mon,
+ {
+ 	if (!da_monitor_enabled())
+ 		return 0;
++	if (unlikely(da_monitor_dead(da_mon)))
++		return 0;
+ 	if (unlikely(!da_monitoring(da_mon)))
+ 		da_monitor_start_unaccounted(da_mon);
+ 
+diff --git a/include/rv/ha_monitor.h b/include/rv/ha_monitor.h
+index 78d1bb80aefd..ae739c8d82e6 100644
+--- a/include/rv/ha_monitor.h
++++ b/include/rv/ha_monitor.h
+@@ -164,6 +164,13 @@ static bool ha_verify_constraint(struct ha_monitor *ha_mon,
+ 				 enum events event,
+ 				 enum states next_state,
+ 				 u64 time_ns);
++#if HA_TIMER_TYPE != HA_TIMER_NONE
++static inline bool ha_verify_invariants(struct ha_monitor *ha_mon,
++					enum states curr_state,
++					enum events event,
++					enum states next_state,
++					u64 time_ns);
++#endif
+ 
+ /*
+  * ha_monitor_reset_all_stored - reset all environment variables in the monitor
+@@ -186,7 +193,8 @@ static inline void ha_monitor_init_env(struct da_monitor *da_mon)
+ 	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
+ 
+ 	ha_monitor_reset_all_stored(ha_mon);
+-	ha_setup_timer(ha_mon);
++	if (!da_monitor_started(da_mon))
++		ha_setup_timer(ha_mon);
+ }
+ 
+ /*
+@@ -201,7 +209,7 @@ static inline void ha_monitor_reset_env(struct da_monitor *da_mon)
+ {
+ 	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
+ 
+-	if (likely(da_monitoring(da_mon)))
++	if (likely(da_monitor_started(da_mon)))
+ 		ha_cancel_timer(ha_mon);
+ }
+ 
+@@ -249,7 +257,8 @@ static void ha_handle_sched_process_exit(void *data, struct task_struct *p,
+ {
+ 	struct da_monitor *da_mon = da_get_monitor(p);
+ 
+-	if (likely(da_monitoring(da_mon))) {
++	WRITE_ONCE(da_mon->dead, true);
++	if (likely(da_monitor_started(da_mon))) {
+ 		da_monitor_reset(da_mon);
+ 		ha_cancel_timer_sync(to_ha_monitor(da_mon));
+ 	}
+@@ -293,6 +302,21 @@ static bool ha_monitor_handle_constraint(struct da_monitor *da_mon,
+ 	return false;
+ }
+ 
++/* A timer can outlive the session that armed it. */
++#if HA_TIMER_TYPE != HA_TIMER_NONE
++static inline bool ha_timer_stale(struct ha_monitor *ha_mon,
++				  enum states state, u64 time_ns)
++{
++	return ha_verify_invariants(ha_mon, state, EVENT_NONE, state, time_ns);
++}
++#else
++static inline bool ha_timer_stale(struct ha_monitor *ha_mon,
++				  enum states state, u64 time_ns)
++{
++	return false;
++}
++#endif
++
+ /*
+  * __ha_monitor_timer_callback - generic callback representation
+  *
+@@ -317,6 +341,8 @@ static inline void __ha_monitor_timer_callback(struct ha_monitor *ha_mon)
+ 		return;
+ 
+ 	time_ns = ha_get_ns();
++	if (ha_timer_stale(ha_mon, curr_state, time_ns))
++		return;
+ 	ha_get_env_string(&env_string, ha_mon, time_ns);
+ 	ha_react(curr_state, EVENT_NONE, env_string.buffer);
+ 	ha_trace_error_env(ha_mon, model_get_state_name(curr_state),
 -- 
 2.25.1
 
