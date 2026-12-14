@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291581;
-	b=CWXPuo+bdgRVGuoRchcEIaqdTq5xu6U+0rGm8iLlApQTAXD0bhSP4n02oIIefqrpcGJ7
-	 fcF1f9Y7755QhJTO8CafHisf8M7fUri1UdWG0FpYkVA/4MTX5VcsEWieYoRIBk/5PoYIc
-	 PW7nYorO4BEWS1V0DEU/wCHy0pEt0QIgyKM/zjQD+4m31LyrW5qeLsaWVSNXPgwGlEcuP
-	 fO+QTs9RSe58uEGasNl1wHI/STSvMGAeRMLY+RN6ggOZXN0uGrG45orL5TQFOmSY3OTQD
-	 /3GrpMcQUblBw1a9puAsLZ3Uq7PmEy3l3/IZiTYVoLBWk+7NYDXPwcpMpm5Tn6cy0hw==
+	t=1797291583;
+	b=OMwWTBrZ1eu39UTiSw2Is11P8QWjbTI66NTBtxoXpkFJOt1Wec0e786QS/wBMeZals0o
+	 +SLEZU4PVomOhtkLG00CvxoqOYgWjr0cun2ysStSvxxZmvFl3lECNRZJBr/C9Q8FaNrAO
+	 Rs02ZF4c3vo8Tu62PzYDNUl+A/Tv9YalnSbFs0TFW9x+udrJdDYJHYun1m9OEnlpm3K7X
+	 Ln2cZM20m7/95UAu5JWdOp0yl9Zb6kFup9rcgQg/3hAA8t4zje2BZRWz52zzG8zjNMww5
+	 +O6SHadc0liS7mfMZsDGD8C4Se1I/0D1suzBBE6Qq9qMAo5E7IevvEeplsGa5nO6oiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291583;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=KdIKB7awqSb+yGX4BIUBxFKzGlPU2Tou8EgbhpZuqn4=;
-	b=h1q/fhsu0/0HIuvaZH9tRMAlWlvfVqzIVNrRAFYJ386johYtW85vAQv754j3zIbaPspB
-	 RQvmSh3gWEnFGbTaVe6GYnsCHfyEP1JIfw0ByCG4RIbSnd4DN6uaoTwAv2X0YzRNULuB1
-	 /T5eUHUiWjJa+ZiR7o5u7B9PnPciYMyU04kIyDfVvmy530urYCb9KJo3us5l9qGWzGQJd
-	 oOUBx9sxFDvofu1yGoyDiArM8L3FB7L61E8ybSyO+9dkrLMbYtQX05H66e4azPCjYQvod
-	 c6TBh7JAut4zxmI0phljCNu1o/z6P6eJg40FDC4DyyeB9omfLAS16TzifYdHfL8MAwA==
+	bh=Bxu2V6yeRoC9mi1ykmj4JjvkPee6NloRxrf0wd3tN+Y=;
+	b=jAygJsC0HkVLXAaBN5PcsEeKeFpAGE7EzFXM7n/tSogHxQneHU2XUoAGtCqIA7u614He
+	 FT8qti3mReh+zMlTt6WIcbger/r2mNNi+dzN41nAjsMydyTDejXeAlTxXPFT/SObAw8oq
+	 ml+13EHsh0geN8+LzlWlC83tm/r1tY2yvzLyQpbRXeWH6l9ANtFPLMCGYGyKNfJ9KtJCJ
+	 jSX8kABN3nJrb2WQMvUk/DTiU5JKvR8LinfaeuHgOuoy58+SaKf2sJitZAcUBRF8NBpiS
+	 uVb+DGuU85jD8KdTnHrFGrxxpPtcb8BFcED3htnt0c8uNzmvjBZ3786m4SlR/KuZPKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z2WpntzI;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fuTIqAjn;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20567606A334
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:39:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20567606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FBD606A339
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FBD606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z2WpntzI
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso127516eec.0
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:39:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fuTIqAjn
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87a66so414980c88.1
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:39:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291580; x=1797896380; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797291582; x=1797896382; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KdIKB7awqSb+yGX4BIUBxFKzGlPU2Tou8EgbhpZuqn4=;
-        b=Z2WpntzIUiKhkQKdDshPt6iQlunyHJvrr0Tz7qdk1HPnyzwJK4pyl9pXAnCmV376cf
-         psCFARr1ZE7Q/Ixs2N/agPvKQLjmpEJm1OapJgKZgMQs0TgRFIY44tiF+PoSQaGloFv2
-         uywNAdVX52g+uQrGQy3Gm7KoqkDwiEzU55570wgw/q9OfmUxKy8d6s7OrO+YwSeqj1zU
-         x6NMhahLKFfj4Wl2y/SeWsdP7lTFviAZTCGvWWvvAaYi9LriBJg+cm3/DAQhH0Y4jYBO
-         KthrKIgfHPwnM4kr7p3dNxH8GJr7N7c97LoHdRvsFUYi3N/pgY6VFvio4lr9wcc2KI7R
-         NVuA==
+        bh=Bxu2V6yeRoC9mi1ykmj4JjvkPee6NloRxrf0wd3tN+Y=;
+        b=fuTIqAjnld0nsrMxbQbyMMnab12BnAwIEXIMtmbWfnrvvNbp+O0XF6dcqwt6NEZLyG
+         fjpUaBRbMPDALXju5xWF+YNFS7lBLaemEt0eaYZ9yBJchtRAXcEFCX7qyV+yHD9ojx9Z
+         KhdIRhpDK6zcavFXlX4z1eYgQ8kXaKGbqWhytfoCtsR6ukT0opc7pYn/RVtYz2ny2TjC
+         6Yi4jpqY/ownIzMWxBrHWAwLqf5yxLOQTFzpkBa86JhtLXwhYEy0v1BH1JRG8iu2KXsS
+         Bpnvtk1t6H7jemH5NZjljZgtDghg2uGwaavFgUdLf8HVBfm/Yivq6iAZ9PTTa0wWKUES
+         NdyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291580; x=1797896380;
+        d=1e100.net; s=20260707; t=1797291582; x=1797896382;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KdIKB7awqSb+yGX4BIUBxFKzGlPU2Tou8EgbhpZuqn4=;
-        b=TICyfCaNPBZAviJwbB81qco7xcfYm8tTzkObgsMz7TTAhDXCShHM9LibO1Du5n11Gf
-         2L9XUKKpQgRPz+XChgyNMREfFy+lnhphkTeZ4MSVdRYSA3NTTfWmdsJBjE/L+pT8vS7J
-         nxt/PfUfL/df1s4Zdi+Y6LnDZV7sicL7wHCHinz3bxTRC7CABORLnNNYbkw6lZK3X5Xo
-         NIMk2jXAxWHIBz0zJSqonWMaMX8zNgev+28axsWkOpAI9CsqZQcVSRXMR9hHFluNhDva
-         JfNXacRqcplOC6+K9hgZfQpCLK3PVlsu6NgqpTUAbLhssxa2zhvrzpo2bZqexLDp5JIG
-         p6rQ==
-X-Forwarded-Encrypted: i=1; AL+hErG19uYVl682WEogB6K47ZnbKkPpnfAiAJ+auXOmrCDpJ47Zp23K2YAGNyUyb0xL9ve27oIGI3ymeYsYhmVRk52y8VM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/VZowCaMKnIVkI5mrt2bbK1XYbn27G3Pgsmd1BqHD4iiX1AiZ
-	sNw85kwGkAskDOahMp3Wvi79qu7vU3TNI7gD+vd9w71doKt0sYNgxTjKi2q/H78skyVd0CVDbcX
-	cO5VSR/t/hg==
-X-Received: from dybry7.prod.google.com ([2002:a05:7301:4d07:b0:389:e6cb:b515])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6404:b0:387:47d9:aa0e
- with SMTP id 5a478bee46e88-38a40bb3c7bmr373248eec.31.1797291579741; Mon, 14
- Dec 2026 15:39:39 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:39:20 -0800
+        bh=Bxu2V6yeRoC9mi1ykmj4JjvkPee6NloRxrf0wd3tN+Y=;
+        b=nz2OJsUyCBsJ5GmFzzDfu1TMI2a0/7F2Hmcc3n03qJEgfsKzAL2RF/kJRlOzQokmv9
+         sBNvHxh8P/mG6OuErD2AXNsXTjqiENwrOI0eYNrIfjdW9ho6SoNlfpXlzZxi/1mDFpr/
+         dY2LIGZR/XGrnsxz7UnIY1m+tky/V2BrpCfw6u1Nrj9U2eSi9IQNWQX18pOyMGZQbHsC
+         CRnqZEJUrtDr+QcdcMUSp/MUspvN3JHZ29Zzlb5zkka8m+3YsJY1eRSnJunIe5nItEEM
+         QNbofIMOZN2DvI3lrQbvJPdlsmc7DqDsiuszMUt0LPgWtQdLs6QF5na/bgwo4IOSpj5y
+         cr8A==
+X-Forwarded-Encrypted: i=1; AL+hErGLynT09zVBK4fxJnitMRwdJhr72m/a2MkZoZXxTPUKDJVj1YRYHrDGXrvPk083UInEh/nQhr56ww15dN4WpYqZjB8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DDcF7Ulf4bVQaVqIVj+ckaAnv4cxg2yu3T24P8bsH9BwOugs2
+	eHpAoXHaqxWAzdLzxC5NfmLNiW9mzgO6AxgnmrbZUtl06uGPNB1k+h9b7ZsVmELy1jjw1LtyPpu
+	25Od5vcxzCg==
+X-Received: from dlbay7.prod.google.com ([2002:a05:7022:6607:b0:1b5:b713:6bba])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc1a:10b0:1b6:198c:ef32
+ with SMTP id a92af1059eb24-1b62518d205mr6192801c88.8.1797291581771; Mon, 14
+ Dec 2026 15:39:41 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:39:21 -0800
 In-Reply-To: <20261214233929.2816999-1-irogers@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214233929.2816999-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233929.2816999-3-irogers@google.com>
-Subject: [RFC PATCH v2 02/11] tools headers: Add linux/nospec.h copy from the
- kernel sources
+Message-ID: <20261214233929.2816999-4-irogers@google.com>
+Subject: [RFC PATCH v2 03/11] tools headers: Add linux/unwind_dwarf_cfi.h copy
+ from the kernel sources
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, dylanbhatch@google.com
@@ -99,199 +99,253 @@ Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org,
 	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Copy include/linux/nospec.h to tools/include/linux/nospec.h (using the
-standard /* ... */ header SPDX comment style), include
-<asm-generic/bitsperlong.h> in tools/include/linux/kernel.h for
-BITS_PER_LONG, and register linux/nospec.h in
-tools/perf/check-headers.sh.
+Copy include/linux/unwind_dwarf_cfi.h to
+tools/include/linux/unwind_dwarf_cfi.h for host unwinding verification
+tools under tools/, and add it to tools/perf/check-headers.sh.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/include/linux/kernel.h |   1 +
- tools/include/linux/nospec.h | 149 +++++++++++++++++++++++++++++++++++
- tools/perf/check-headers.sh  |   1 +
- 3 files changed, 151 insertions(+)
- create mode 100644 tools/include/linux/nospec.h
+ tools/include/linux/unwind_dwarf_cfi.h | 218 +++++++++++++++++++++++++
+ tools/perf/check-headers.sh            |   1 +
+ 2 files changed, 219 insertions(+)
+ create mode 100644 tools/include/linux/unwind_dwarf_cfi.h
 
-diff --git a/tools/include/linux/kernel.h b/tools/include/linux/kernel.h
-index c8c18d3908a9..e0108edc2251 100644
---- a/tools/include/linux/kernel.h
-+++ b/tools/include/linux/kernel.h
-@@ -11,6 +11,7 @@
- #include <linux/panic.h>
- #include <endian.h>
- #include <byteswap.h>
-+#include <asm-generic/bitsperlong.h>
- #include <linux/container_of.h>
- 
- #ifndef UINT_MAX
-diff --git a/tools/include/linux/nospec.h b/tools/include/linux/nospec.h
+diff --git a/tools/include/linux/unwind_dwarf_cfi.h b/tools/include/linux/unwind_dwarf_cfi.h
 new file mode 100644
-index 000000000000..a9a0bbf0538c
+index 000000000000..3f341286c44c
 --- /dev/null
-+++ b/tools/include/linux/nospec.h
-@@ -0,0 +1,149 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+// Copyright(c) 2018 Linus Torvalds. All rights reserved.
-+// Copyright(c) 2018 Alexei Starovoitov. All rights reserved.
-+// Copyright(c) 2018 Intel Corporation. All rights reserved.
++++ b/tools/include/linux/unwind_dwarf_cfi.h
+@@ -0,0 +1,218 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
++#ifndef _LINUX_UNWIND_DWARF_CFI_H
++#define _LINUX_UNWIND_DWARF_CFI_H
 +
-+#ifndef _LINUX_NOSPEC_H
-+#define _LINUX_NOSPEC_H
++#include <linux/errno.h>
++#include <linux/types.h>
 +
-+#include <linux/compiler.h>
-+#include <asm/barrier.h>
++/*
++ * Minimal DWARF Call Frame Information (CFI) unwinder subset.
++ *
++ * Evaluates a strictly bounded, non-Turing-complete subset of .eh_frame and
++ * .eh_frame_hdr tables matching SFrame's stack-unwinding state model (plus
++ * fixed-pattern DRAP stack-realignment and signal-frame expressions):
++ *  - Advances PC monotonically through a single FDE (no backward jumps)
++ *  - Tracks CFA = (SP | FP | scratch) + cfa_off or *(FP/SP + cfa_off)
++ *  - Tracks stack save offsets, CFA-relative SP value offsets, and register
++ *    moves for SP, FP, and RA (ignoring callee-saved GPR spills)
++ *  - Rejects general DWARF expressions and DW_EH_PE_indirect FDE/table pointer
++ *    encodings (skipping CIE personality and LSDA fields without dereferencing).
++ */
 +
-+struct task_struct;
-+
-+#ifndef barrier_nospec
-+# define barrier_nospec() do { } while (0)
-+#endif
++/* Hard safety bounds enforced on CIE/FDE lengths, offsets, and state stack */
++#define DWARF_CFI_MAX_CIE_LEN		128U
++#define DWARF_CFI_MAX_FDE_LEN		4096U
++#define DWARF_CFI_MAX_CIE_DELTA		(64U * 1024U * 1024U)
++#define DWARF_CFI_MAX_FDE_COUNT		(4U * 1024U * 1024U)
++#define DWARF_CFI_MAX_STATE_STACK	4U
 +
 +/**
-+ * array_index_mask_nospec() - generate a ~0 mask when index < size, 0 otherwise
-+ * @index: array element index
-+ * @size: number of elements in array
-+ *
-+ * When @index is out of bounds (@index >= @size), the sign bit will be
-+ * set.  Extend the sign bit to all bits and invert, giving a result of
-+ * zero for an out of bounds index, or ~0 if within bounds [0, @size).
++ * enum dwarf_cfi_cfa_rule - Addressing mode for computing the CFA
++ * @DWARF_CFI_CFA_UNDEFINED: CFA rule has not been established yet.
++ * @DWARF_CFI_CFA_SP: CFA = stack pointer + cfa_off.
++ * @DWARF_CFI_CFA_FP: CFA = frame pointer + cfa_off.
++ * @DWARF_CFI_CFA_FP_INDIRECT: DRAP stack realignment: CFA = *(FP + cfa_off).
++ * @DWARF_CFI_CFA_SP_INDIRECT: Signal trampoline frame: CFA = *(SP + cfa_off).
++ * @DWARF_CFI_CFA_REGISTER: Transient prologue/epilogue scratch register:
++ *                          CFA = reg(cfa_reg) + cfa_off.
 + */
-+#ifndef array_index_mask_nospec
-+static inline unsigned long array_index_mask_nospec(unsigned long index,
-+						    unsigned long size)
++enum dwarf_cfi_cfa_rule {
++	DWARF_CFI_CFA_UNDEFINED = 0,
++	DWARF_CFI_CFA_SP,
++	DWARF_CFI_CFA_FP,
++	DWARF_CFI_CFA_FP_INDIRECT,
++	DWARF_CFI_CFA_SP_INDIRECT,
++	DWARF_CFI_CFA_REGISTER,
++};
++
++/**
++ * enum dwarf_cfi_rule - Recovery rule for caller's SP, FP, or return address
++ * @DWARF_CFI_RULE_SAME: Register retains its value from the current frame
++ *                       (or defaults to CFA for SP).
++ * @DWARF_CFI_RULE_OFFSET: Saved on the stack at *(CFA + off).
++ * @DWARF_CFI_RULE_FP_OFFSET: Saved relative to FP at *(FP + off) (DRAP frame).
++ * @DWARF_CFI_RULE_SP_OFFSET: Saved relative to SP at *(SP + off) (sigframe).
++ * @DWARF_CFI_RULE_VAL_OFFSET: Value is CFA + off; only used for SP.
++ * @DWARF_CFI_RULE_REGISTER: Saved in another register (DW_CFA_register).
++ * @DWARF_CFI_RULE_UNDEFINED: Explicitly undefined (DW_CFA_undefined); marks
++ *                            the bottom of a stack (e.g. _start or clone).
++ */
++enum dwarf_cfi_rule {
++	DWARF_CFI_RULE_SAME = 0,
++	DWARF_CFI_RULE_OFFSET,
++	DWARF_CFI_RULE_FP_OFFSET,
++	DWARF_CFI_RULE_SP_OFFSET,
++	DWARF_CFI_RULE_VAL_OFFSET,
++	DWARF_CFI_RULE_REGISTER,
++	DWARF_CFI_RULE_UNDEFINED,
++};
++
++/**
++ * struct dwarf_cfi_arch - Architecture DWARF register numbers and word size
++ * @sp_off: Initial SP offset from the CFA unless a CIE instruction says
++ *          otherwise, caller SP = CFA + @sp_off.
++ *          0 on most ABIs; -160 on s390, where CFA = caller SP + 160.
++ * @ws: Target address/word size in bytes (4 or 8).
++ * @sp_reg: DWARF register number for the stack pointer.
++ * @fp_reg: DWARF register number for the frame pointer.
++ * @ra_reg: Default DWARF return-address column number.
++ */
++struct dwarf_cfi_arch {
++	s32 sp_off;
++	u8 ws;
++	u8 sp_reg;
++	u8 fp_reg;
++	u8 ra_reg;
++};
++
++/**
++ * struct dwarf_cfi_row - Evaluated Minimal DWARF unwind state at a target PC
++ * @cfa_off: Byte offset added to the CFA base register.
++ * @sp_off: Byte offset used to recover SP when @sp_rule is an offset rule.
++ * @fp_off: Byte offset used to load the saved FP when @fp_rule is an offset.
++ * @ra_off: Byte offset used to load the saved RA when @ra_rule is an offset.
++ * @cfa_rule: CFA computation mode (&enum dwarf_cfi_cfa_rule).
++ * @cfa_reg: DWARF register number when @cfa_rule is %DWARF_CFI_CFA_REGISTER.
++ * @sp_rule: Recovery rule for the stack pointer (&enum dwarf_cfi_rule;
++ *           %DWARF_CFI_RULE_SAME indicates caller SP equals CFA).
++ * @sp_reg: DWARF register number holding saved SP when @sp_rule is
++ *          %DWARF_CFI_RULE_REGISTER.
++ * @fp_rule: Recovery rule for the frame pointer (&enum dwarf_cfi_rule).
++ * @fp_reg: DWARF register number holding saved FP when @fp_rule is
++ *          %DWARF_CFI_RULE_REGISTER.
++ * @ra_rule: Recovery rule for the return address (&enum dwarf_cfi_rule).
++ * @ra_reg: DWARF register number holding saved RA when @ra_rule is
++ *          %DWARF_CFI_RULE_REGISTER.
++ * @signal: True if the CIE carries the 'S' signal/interrupt frame augmentation,
++ *          indicating that the saved PC points directly to the interrupted
++ *          instruction rather than after a call instruction.
++ * @ra_signed: True on AArch64 when DW_CFA_AARCH64_negate_ra_state indicates
++ *             that the saved return address carries a PAC signature.
++ */
++struct dwarf_cfi_row {
++	s32 cfa_off;
++	s32 sp_off;
++	s32 fp_off;
++	s32 ra_off;
++	u8 cfa_rule;
++	u8 cfa_reg;
++	u8 sp_rule;
++	u8 sp_reg;
++	u8 fp_rule;
++	u8 fp_reg;
++	u8 ra_rule;
++	u8 ra_reg;
++	bool signal;
++	bool ra_signed;
++};
++
++/**
++ * struct eh_frame_hdr_entry - Binary-search index entry for an FDE
++ * @start_off: Signed 32-bit offset from the table base (or entry field) to the
++ *             FDE's initial PC location.
++ * @fde_off: Signed 32-bit offset from the table base (or entry field) to the
++ *           start of the FDE record in .eh_frame.
++ */
++struct eh_frame_hdr_entry {
++	s32 start_off;
++	s32 fde_off;
++};
++
++/**
++ * struct dwarf_cfi_user_hdr - Parsed user-space .eh_frame_hdr search table
++ * @hdr_uaddr: Base user virtual address of the .eh_frame_hdr segment.
++ * @table_uaddr: User virtual address of the sorted FDE lookup table.
++ * @fde_cnt: Number of entries in the FDE lookup table (bounded by
++ *           %DWARF_CFI_MAX_FDE_COUNT).
++ * @table_enc: Validated DW_EH_PE_* encoding of table entries
++ *             (datarel|sdata4 or pcrel|sdata4).
++ */
++struct dwarf_cfi_user_hdr {
++	unsigned long	hdr_uaddr;
++	unsigned long	table_uaddr;
++	u32		fde_cnt;
++	u8		table_enc;
++};
++
++#ifdef CONFIG_UNWIND_DWARF_CFI
++
++int dwarf_cfi_eval_fde_kmem(const u8 *fde, const u8 *eh_start,
++			    const u8 *eh_end, unsigned long pc,
++			    const struct dwarf_cfi_arch *arch,
++			    struct dwarf_cfi_row *out_row);
++
++int dwarf_cfi_unwind_eh_frame_hdr(const u8 *hdr, size_t hdr_size,
++				  const u8 *eh_start, const u8 *eh_end,
++				  unsigned long pc,
++				  const struct dwarf_cfi_arch *arch,
++				  struct dwarf_cfi_row *out_row);
++
++int dwarf_cfi_parse_user_eh_frame_hdr(unsigned long hdr_uaddr,
++				      size_t hdr_size, u8 ws,
++				      struct dwarf_cfi_user_hdr *out_hdr);
++
++int dwarf_cfi_unwind_user_table(const struct dwarf_cfi_user_hdr *hdr,
++				unsigned long pc, unsigned long signal_pc,
++				const struct dwarf_cfi_arch *arch,
++				struct dwarf_cfi_row *out_row);
++
++/**
++ * dwarf_cfi_unwind_user_eh_frame_hdr() - Evaluate user-space CFI from user hdr
++ * @hdr_uaddr: User virtual address of the binary's PT_GNU_EH_FRAME segment.
++ * @hdr_size: Size in bytes of the PT_GNU_EH_FRAME segment.
++ * @pc: Target user instruction pointer.
++ * @arch: User architecture DWARF register descriptor (native or compat).
++ * @out_row: Output Minimal DWARF unwind row at @pc.
++ *
++ * Convenience wrapper parsing @hdr_uaddr and evaluating the matching FDE for
++ * @pc. Callers unwinding multiple frames from the same mapping should cache
++ * &struct dwarf_cfi_user_hdr via dwarf_cfi_parse_user_eh_frame_hdr() and call
++ * dwarf_cfi_unwind_user_table() directly.
++ *
++ * Return: 0 on success, -ENOENT if @pc is not covered, -EFAULT on unmapped
++ * user memory, or -EINVAL / -EOVERFLOW on invalid encodings.
++ */
++static inline int
++dwarf_cfi_unwind_user_eh_frame_hdr(unsigned long hdr_uaddr, size_t hdr_size,
++				   unsigned long pc,
++				   const struct dwarf_cfi_arch *arch,
++				   struct dwarf_cfi_row *out_row)
 +{
-+	/*
-+	 * Always calculate and emit the mask even if the compiler
-+	 * thinks the mask is not needed. The compiler does not take
-+	 * into account the value of @index under speculation.
-+	 */
-+	OPTIMIZER_HIDE_VAR(index);
-+	return ~(long)(index | (size - 1UL - index)) >> (BITS_PER_LONG - 1);
++	struct dwarf_cfi_user_hdr hdr;
++	int err;
++
++	if (!arch)
++		return -EINVAL;
++
++	err = dwarf_cfi_parse_user_eh_frame_hdr(hdr_uaddr, hdr_size,
++						arch->ws, &hdr);
++	if (err)
++		return err;
++
++	return dwarf_cfi_unwind_user_table(&hdr, pc, /*signal_pc=*/0, arch,
++					   out_row);
 +}
-+#endif
 +
-+/*
-+ * array_index_nospec - sanitize an array index after a bounds check
-+ *
-+ * For a code sequence like:
-+ *
-+ *     if (index < size) {
-+ *         index = array_index_nospec(index, size);
-+ *         val = array[index];
-+ *     }
-+ *
-+ * ...if the CPU speculates past the bounds check then
-+ * array_index_nospec() will clamp the index within the range of [0,
-+ * size).
-+ */
-+#define array_index_nospec(index, size)					\
-+({									\
-+	typeof(index) _i = (index);					\
-+	typeof(size) _s = (size);					\
-+	unsigned long _mask = array_index_mask_nospec(_i, _s);		\
-+									\
-+	BUILD_BUG_ON(sizeof(_i) > sizeof(long));			\
-+	BUILD_BUG_ON(sizeof(_s) > sizeof(long));			\
-+									\
-+	(typeof(_i)) (_i & _mask);					\
-+})
++#endif /* CONFIG_UNWIND_DWARF_CFI */
 +
-+#define __nospec_ulong(x)	((__force unsigned long)(x))
-+
-+/*
-+ * ternary_nospec - 'cond ? a : b' as a data dependency
-+ *
-+ * Unlike '?:', both @a and @b are always evaluated, and which one is
-+ * returned does not depend on a branch the CPU could mispredict.
-+ *
-+ * @cond is tested for non-zero. It has to be a value, not a test the
-+ * compiler can turn back into a branch: if it has seen the same test
-+ * before (e.g. an earlier 'if'), it may fold @cond to a constant. Use
-+ * ternary_nospec_eq() for equality tests.
-+ *
-+ * Architectures can provide __ternary_nospec() as a test and conditional
-+ * move.
-+ */
-+#ifndef __ternary_nospec
-+static __always_inline unsigned long __ternary_nospec(unsigned long cond,
-+		unsigned long a, unsigned long b)
-+{
-+	/* ~0 if cond == 0, 0 otherwise */
-+	unsigned long mask = array_index_mask_nospec(cond, 1);
-+
-+	return (a & ~mask) | (b & mask);
-+}
-+#endif
-+
-+#define ternary_nospec(cond, a, b) ({					\
-+	BUILD_BUG_ON(sizeof(cond) > sizeof(long));			\
-+	BUILD_BUG_ON(sizeof(a) > sizeof(long));				\
-+	BUILD_BUG_ON(sizeof(b) > sizeof(long));				\
-+	(__force typeof((cond) ? (a) : (b)))				\
-+		__ternary_nospec(__nospec_ulong(cond),			\
-+				 __nospec_ulong(a), __nospec_ulong(b)); })
-+
-+/*
-+ * ternary_nospec_eq - '(x == y) ? eq : ne' as a data dependency
-+ *
-+ * @x and @y are anything '==' accepts, and are compared the same way. The
-+ * main use is checking an object's type before treating it as such, e.g.:
-+ *
-+ *	return ternary_nospec_eq(file->f_op, &socket_file_ops,
-+ *				 file->private_data, NULL);
-+ *
-+ * The caller then tests the returned value, never 'x == y' itself. If that
-+ * test is mispredicted, the code that runs speculatively sees NULL rather
-+ * than an object of some other type. An earlier 'x == y' test would also
-+ * let the compiler use one for the other, losing the dependency.
-+ *
-+ * The generic version subtracts and uses __ternary_nospec(). Architectures
-+ * can provide __ternary_nospec_eq() as a compare and conditional move,
-+ * which needs no register for the difference.
-+ */
-+#ifndef __ternary_nospec_eq
-+static __always_inline unsigned long __ternary_nospec_eq(unsigned long x,
-+		unsigned long y, unsigned long eq, unsigned long ne)
-+{
-+	return __ternary_nospec(x - y, ne, eq);
-+}
-+#endif
-+
-+/* @v converted to the type 'x == y' compares in, then to unsigned long */
-+#define __nospec_eq_arg(x, y, v) \
-+	__nospec_ulong((__force typeof(1 ? (x) : (y)))(v))
-+
-+#define ternary_nospec_eq(x, y, eq, ne) ({				\
-+	(void)sizeof((x) == (y));					\
-+	BUILD_BUG_ON(sizeof(1 ? (x) : (y)) > sizeof(long));		\
-+	BUILD_BUG_ON(sizeof(eq) > sizeof(long));			\
-+	BUILD_BUG_ON(sizeof(ne) > sizeof(long));			\
-+	(__force typeof(1 ? (eq) : (ne)))				\
-+		__ternary_nospec_eq(__nospec_eq_arg(x, y, x),		\
-+				    __nospec_eq_arg(x, y, y),		\
-+				    __nospec_ulong(eq), __nospec_ulong(ne)); })
-+
-+/* Speculation control prctl */
-+int arch_prctl_spec_ctrl_get(struct task_struct *task, unsigned long which);
-+int arch_prctl_spec_ctrl_set(struct task_struct *task, unsigned long which,
-+			     unsigned long ctrl);
-+/* Speculation control for seccomp enforced mitigation */
-+void arch_seccomp_spec_mitigate(struct task_struct *task);
-+
-+#endif /* _LINUX_NOSPEC_H */
++#endif /* _LINUX_UNWIND_DWARF_CFI_H */
 diff --git a/tools/perf/check-headers.sh b/tools/perf/check-headers.sh
-index 76fc6e20096c..3e684c851a86 100755
+index 3e684c851a86..1b1bd04a6690 100755
 --- a/tools/perf/check-headers.sh
 +++ b/tools/perf/check-headers.sh
-@@ -193,6 +193,7 @@ check include/uapi/asm-generic/mman.h '-I "^#include <\(uapi/\)*asm-generic/mman
- check include/uapi/linux/mman.h       '-I "^#include <\(uapi/\)*asm/mman.h>"'
- check include/linux/build_bug.h       '-I "^#\(ifndef\|endif\)\( \/\/\)* static_assert$"'
- check include/linux/ctype.h	      '-I "isdigit("'
-+check include/linux/nospec.h	      '-I "^.*[S]PDX-License-Identifier:"'
- check lib/ctype.c		      '-I "^EXPORT_SYMBOL" -I "^#include <linux/export.h>" -B'
- 
- # diff non-symmetric files
+@@ -30,6 +30,7 @@ declare -a FILES=(
+   "include/linux/hash.h"
+   "include/linux/kmsan-checks.h"
+   "include/linux/list-sort.h"
++  "include/linux/unwind_dwarf_cfi.h"
+   "include/uapi/linux/hw_breakpoint.h"
+   "arch/x86/include/asm/cpufeatures.h"
+   "arch/x86/include/asm/inat_types.h"
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
