@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280871;
-	b=GX2YmSA3fVh1lljXz1uAMYmyg8Y+AMP3haQU7yIokIvlP4vYSaJSLLXqDPoVMpTu0o1B
-	 dBlWeelywH3285jYWsHz4TKQg5hrXSLFM2w6BFCIojLm5dt3IemU24Cv+LGnmHfLPJ8/l
-	 yY8ukhoXtE9VvQOtbQOx88DG+V9ecsnGdDtgmX6ZtGCAoQYCRfhHstL5o/8fOusZoG6Sl
-	 5Tk908K7wBJBrhVaqThpTRKuNcRIDTPrvFz8OvlnCWfjG8hbXX2rCzx6P7pLRaTvowXQN
-	 zcOX6xycXPhNGnh6aQnuDnTCrY524lNJlInBZJExt2eAlffxGxJEtQOwjPSRUBkny7w==
+	t=1797289775;
+	b=EG5ExEv4hunACu0zrJBKIrueAlu50h7gixjXv3h2C0Sf24tjk447SyL/fy9+uoVM8FM1
+	 fLjJGUoeGC/JSyG86DVDqWxlpEOEYhIF0pto+gqOSvmh/5pWcMlrkByr6foqquAKA9Gd0
+	 2OaMarzyLYAn0cYUZkCIniglNNxXBTOWQjjRTYLVOfIIVfVwy0H94fo98yUGqfCB0jZRq
+	 oN8u9MAqdATQs7oPlPV+EuL7RU1xWOFSe2Rh+VFn7I5Gt4aSqJjkwiEyLi2myeSFpXy+j
+	 HgWXYJp2LbcFWorglWvHr05fmIwLk9++YLV2RTxPXNs1xxpo8usluLPaAbwscfE5yJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280871;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=vCSBlbqQJvOZnWtYDH9NJSveUNJGAL4BZqKP07GePes=;
-	b=BnG5Mfpw4/VgH/qp59pPEH7/8oKH4QztTHdYgaENqVFRb/vWrAPPqHsT5HVGXlHDuPXr
-	 Ppx+rV65cjzqDzH8yEJXbcJg2moiUwiY0cuPfsjLACdq/KIVVOn88S04IedAf1D+0rbgM
-	 K/9t+1wAiECZAW7q5QH/lFlJaprdjCh9VAPlQlkMMSxSo69F9jL/i7xSuU0oj6uSjIWkH
-	 tGVzBCxw8whPqMWnIqQvfWTCDJ3JfVdhoXSW1Bh1dXddTfWZKQzuDKOfDPcoOroL62+Yo
-	 +kpkvZItSceUmgtFBZ2dFC6bK5hCna2N1XiscI9WhJNSLhivAeEwHCZ+texJ/wXT+kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289775;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PF+CV6dFH3aNdisMpmAk/BN7XzofJyQv8K+p6EpDy7w=;
+	b=M7HfQmN99ZLcvBnwAeWB00eeDF7pIUPTlDHuLnyzFNJe0V17NUGxdcVlyZAH1545qhb6
+	 86MkEiqwYAo2iyyyKEYcJKC9a5+UcPNK/3w56du4aEazgNAJ0Vcfmoa6EXQuH4KZCm59c
+	 ErXVl2QReqvpQ1GWkvy7uBvVlyupZKfskJ+WhdT895gl1IefG0DOgHleQtCtN8GJpUaGH
+	 4jcPk+5qhVJs0TsQ5B44mRaQcFExk1U7o8X3+qadVg8DsBQAvVvQQ9e8so6tT7azMwD5X
+	 yR6ggt3SVVwm5pJ6K+s3UObLpVVVO3jtIapi5Bx3WSf+2lArQN/3XWjZvjZYjbmsg1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jw8Rmuk5;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahvm0oM5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCE7606A31D;
-	Mon, 14 Dec 2026 20:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCE7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D860606A31D;
+	Mon, 14 Dec 2026 23:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jw8Rmuk5
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D97B8402A2;
-	Mon, 14 Dec 2026 20:41:02 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 139BF20025;
-	Mon, 14 Dec 2026 20:41:00 +0000 (UTC)
-Date: Mon, 14 Dec 2026 15:41:00 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: <petegeeg@gmail.com>
-Cc: "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, <linux-trace-kernel@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, "Tom Zanussi"
- <zanussi@kernel.org>
-Subject: Re: [PATCH] tracing: Compare field offset in compatible_field()
-Message-ID: <20261214154100.4a64f7a4@gandalf.local.home>
-In-Reply-To: <20261214195650.0b088a095af8734c@gmail.com>
-References: <20261214154811.0b25605f2f163195@gmail.com>
-	<20261214144818.0b75886c@gandalf.local.home>
-	<20261214195650.0b088a095af8734c@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahvm0oM5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC7F1F01565;
+	Mon, 14 Dec 2026 23:09:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797289775;
+	bh=PF+CV6dFH3aNdisMpmAk/BN7XzofJyQv8K+p6EpDy7w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ahvm0oM5AtX8b7jWPKTBp2MX89IDIA1ASfiR1o68M8YLoNUQfnO9LTOAYfJFZ0IhT
+	 PaPeYtQjL07TkRmS18BdCvaN750DmGcNcmuKnIDIK4rCNsnWM3imrANMZs5WFgCSNE
+	 zcFvCh0hD6JIX6EdHtYdfX6p+eGLH5BaTAZtTS3ciDsb9JHIYtxBL9IlE+HRUHoYyM
+	 LNFYXnz29LeDzn1I6geiItCZ9XFq+KWUazWzYIP7NYrP2HDvKGKoAABIu0Y531R49l
+	 0GXCg865iPdBI3FlITFzuMCFBvDc0NiUUTiXgUgZeZpm0kMORbn1JLOdzqVSIF6yd6
+	 MeGEtWb12arYw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: dave.hansen@intel.com
+Cc: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, David Laight <david.laight.linux@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on panic
+Date: Tue, 15 Dec 2026 08:09:29 +0900
+Message-ID: <undine-1797289769047759810-fbb99a4910802191@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
+References: <20261211085052.19721-1-mhiramat@kernel.org> <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,28 +58,40 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ym4ywiue7qoik3j899jb6h6jbu5f4fgt
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 139BF20025
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+c0eQfUwm5EJPUiUtZjRNj+u/9D1xFhAQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=vCSBlbqQJvOZnWtYDH9NJSveUNJGAL4BZqKP07GePes=; b=Jw8Rmuk5OlCdjnjpHOT6xg0ZFOB4/aFUHq/dcFZrOHrOH0mp/4UQD8c1hF5/AcBJa2VikeGsnLBktjSXmHaK/7YRdntXKu6OhpNidERc3MpSz2btpr3IffwBU6X/qHVc0xKGCj30NBDn7gmzq9Arze6SDGD+TAHN91hORsqncig=
-X-HE-Tag: 1797280860-639551
-X-HE-Meta: U2FsdGVkX1+ikvvKof5haqzpznRO7Nz7ewN79W8GEnaPOIO3fW/tzx1+dPUUSR14kD3OJege5/lImnneHWINJG0za/ibQbzq0+2tFY5GI/4cUVIM3iAwbOBFkBWCdfez54ZQsh8dvxYx8gmaAi6YMHwTMlnbISWxPpMSPVknx2ZUep7Ya5zprXS60skaIYRs6880yq+NxUmDSDFdBytWdLTXKRZY4sUoA0sBuSrJMm9RYsaMFmYtJsQB+u1UUfk7++AuYcMtA6LpoNdPDnw0ZeWiQ//ggPOJC7BawbvZbrDz1XK551JBuyrxV7lTFWP9WaK13SDKUQkh6r+rqvsJ59pl8QducHoP
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 14:56:50 -0500
-<petegeeg@gmail.com> wrote:
+On Mon, 14 Dec 2026 11:27:34 -0800
+Dave Hansen <dave.hansen@intel.com> wrote:
 
-> Yes, good point. I found this through AI-assisted review, not by using
-> named triggers myself. I'm happy to drop this patch, or to send one
-> deprecating named triggers if you'd prefer that route.
+> First, please work on that changelog. Your LLM was too verbose.
 
-Yeah just drop it. There's several things in the synthetic event and
-histogram code I want to deprecate as I don't know of any use cases. I have
-to see the best way to do so.
+OK, let me trim it.
 
-Thanks,
+> This is missing something. Do you _need_ to flush all the CPUs caches,
+> or just the one this handler runs on? Your LLM waxes on about how
+> CLFLUSH broadcasts, but then you also do WBINVD which does not broadcast.
 
--- Steve
+Yes, as Steve explained, the persistent ring buffer has per-CPU buffers
+written by every CPU, so we need dirty lines from all CPUs written back
+to DRAM before reboot.
+If the wbinvd() is misleading, I can drop that because it is just a
+best-effort fallback (and that is not recommend to use this.)
+
+> Also, if you *really* end up needing a >2GB clflush, fix the helper.
+> Don't hack around its type.
+>
+> Convince me that a >2GB flush is sane and we'll consider change the helper.
+
+Indeed, it depends on user's configuration. I personally don't think making
+it bigger than 2GB, but 1) we don't have any limitation of the size, 2) If
+a machine has 256GB of memory or more, 2GB amounts to less than 1%. In such
+a case, it wouldn't be surprising for a user to want to create a ring
+buffer larger than 2GB. Anyway, if we limit this clflush size, we should
+limit the persistent ring buffer size <2GB to avoid this contradiction.
+
+Thank you,
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
