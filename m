@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797222972;
-	b=bvweeII34o2WCuklwJhINyj/ls7HmPk5nPkf93tlvUTUfNuk23fNq9AcprrQg186lZf0
-	 XJMrFDBMIhvX2nT/TBzYTKJG3AmtM5RDwINEAX+zzC+mU0hjabcM+UyrJRk1z/4nXy+Pl
-	 EKg+P8GzX83NzAZTm/FV+B5wXTJDsVf+ZznB0Z2RnWT6L5d6zjDn3Aw55h1VAT4+7qdBC
-	 LL+BFI5r7xFJMBcEkfLe0yy2CPzdPGXzg3OdC6AA1fwHU4hVIIG5SFrv9Hz/vZudg3mCg
-	 Q1D5drD8OkBhOdWBGnDq7271z3i6EZzHfEg4Ov52fMS0itlPDXgiANfOHYLJh2zzXSg==
+	t=1797222973;
+	b=BNbO6Ov3mCEojAWF3WZokhf/8dEv+W8vIzmJxSOitMAcSNqaXURYKyFBHYiG1BOGqvDw
+	 /MzrhvYmaNkz0WUnqkRnKadJTZh41A1YjHO8IKf1EeiKKrLNY8oZ7dgHaDSaa8jMaVb5f
+	 0fFrk3W59VPWRM5Frp9eikhSHZuwV9XTIu8WYmWUUvcdfgDdeGZBcrWPhwGgjgs/3prNr
+	 Keg+Qp9lDFN4NMgw5y/LA/0oqrOB4AV9QTAcGRChx2UPuANSr+NE/bftLqHbadIOP460V
+	 pPjvmgi+EpaJTqhr4RAt4IqHbCoS2nD9rDiytV3JdPmiC1iHAKvhMgo03Z8kv/Yl5Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797222972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797222973;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2ZDFLBicU1XRmvi/u/z1EvbDuQgQaNLLHYL1u4dezHo=;
-	b=Wu7sM/4RFTZ8kxQ314xJNW7+EtcuzxwUQqP+xp5g6R8ODMirEopz/seoPDKNhhW380+W
-	 A6c0+naeO53bLwdtpo3o9f1TyjxiHXIHLRIpnk3wFey2bMNuul/vlTcL6I8DgE54OmB8j
-	 w5I8hlD4YGEEwU6OVmu6VQNtFzJfjE/7PItyFWYKSq9hfXrLt7CCIRYo1pGrMxQjHd1K4
-	 edh6bYD+WKcDD3Yuc+8tCusA2vVeCkQq4JmJOqdgbHrVdo/koCGqyAoV48809t8jNNkFz
-	 pwQ8K/rmLPrxyFN+h7vALAbohbRoTKskGTm0hNURGIvkZIQcO0anMSUi0RnfgBMW+xg==
+	bh=6aFybmta8YdCoMUjE1Sm4S5F1JEtfhT2f+0b5vs6EEo=;
+	b=eByxmUEajJkicf3Gjsp2vTnngCTYgdcwnASgqhJMvwnJknOKf+jF2m3ZQqYMJAX/u+xz
+	 pPRp27P29c9Z6VobzTc3sP+dA6LOF57z1KoMWVhBLZqnPxZFSMwRyi1mh6wCdwfsoVrnN
+	 S/YAkkNK0zw7Y1NkiX6p7TvShWoBIJmm7tacnNKuwO+PS+OwakQHWkYaSGp0GiXRvy1JJ
+	 XCpHQmahLBMsWPZ0uElt26Nm+gi+cBztpWCUYrrcKiA9sxhHCjw+q/jWIoM5H9Uz+r6rZ
+	 o7u9LnS2eTMF9J++KECQ7lI6caSURpoSISYg0n3dwWaReymq+HtU4M/7j3bPWKKXecg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YodZpx3C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHJY5FT6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607C6606A31D;
-	Mon, 14 Dec 2026 04:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC96F606A31D;
+	Mon, 14 Dec 2026 04:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YodZpx3C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1811F01563;
-	Mon, 14 Dec 2026 04:36:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHJY5FT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 747121F01564;
+	Mon, 14 Dec 2026 04:36:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797222972;
-	bh=2ZDFLBicU1XRmvi/u/z1EvbDuQgQaNLLHYL1u4dezHo=;
+	s=k20260515; t=1797222973;
+	bh=6aFybmta8YdCoMUjE1Sm4S5F1JEtfhT2f+0b5vs6EEo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YodZpx3CReuPQCwOm59VmIsktDR2bXZyu8fvYkaUUObP3kldoaWl4R2yRmZilXnDB
-	 7t3Miw8tUP8ILfdJl3xcmy0gAIdTs2lvPrL6tg8lXIzoEFyUc0nBc2lwdjAE4nhz7N
-	 IaupfMRJyAUVsqvHwRw+OSDt0FDX12LS6+ejFLJfhqz5zuMeOWTaEc4GlusnGtMkLH
-	 tC5FXkXp1miXmMWjguNLwje10gyoNBH+QBTvvaasOqAsY3MoXv9t2EANKtX3uPJYaF
-	 Hu6Dmu10U4kGyQimd0/e89/MxIIUxEQ73rN7iCfKXFs4hWGKXG9Id4Sqa20SrqWfyD
-	 fLk3FL+8zUing==
-Message-ID: <sashiko-outbox-267804@kernel.org>
+	b=hHJY5FT6sfNbfwfP1Dtl0I7szRJt+nBGgEPn1tvlGwtwG8wwknc358zllMN/FFBFJ
+	 FQNaC6qmrbXDWMKSr/r67zvy3DA+ApiZ5DU2tmbSWPHtp3fXBhwhBbzkRq7ZWU5ckq
+	 eEjX3G1jpyrFOebWvaeLv9gD8sve1pdq972/vfHCvRvSu9uVYihqFKZ5XYXS4Xxe6J
+	 e0K38T6Obukt0jPsq/9zVH2o5dP4EqdYOGPs4mG3ToiyXF2caUZ2vh95t4o3a9hKuD
+	 yj8O+hA/fUL3Y1+zVZ2Gdyp2Oi5LKlqCnMAZrDVYWPESyeUNIs/SQWyRBSTKmSPmkr
+	 CG0lGOPNCJepg==
+Message-ID: <sashiko-outbox-267805@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 1/2] ftrace: Drop weak function entries of modules
- at build time
+Subject: Re: [PATCH RFC 2/2] ftrace: Skip the weak function check when
+ enabling a module
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lawrence Lin" <deduce@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
  Hiramatsu" <mhiramat@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Mathieu
@@ -55,9 +55,9 @@ Cc: "Luis Chamberlain" <mcgrof@kernel.org>, "Daniel Gomez" <da.gomez@kernel.org>
  =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Yaxiong
  Tian" <tianyaxiong@kylinos.cn>, "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Mitch
  Hen Chez" <mitch9654@gmail.com>, linux-modules@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-In-Reply-To: <20261212-ftrace-mod-weak-buildtime-v1-1-65531f7459df@gmail.com>
+In-Reply-To: <20261212-ftrace-mod-weak-buildtime-v1-2-65531f7459df@gmail.com>
 References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
- <20261212-ftrace-mod-weak-buildtime-v1-1-65531f7459df@gmail.com>
+ <20261212-ftrace-mod-weak-buildtime-v1-2-65531f7459df@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -69,108 +69,127 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 04:36:10 +0000
+Date: Mon, 14 Dec 2026 04:36:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ftrace: mod-weak-mcount breaks x86_64 cross-builds on
-  big-endian hosts
-- [Low] kbuild: missing mod-weak-mcount prerequisite for %.ko in
-  Makefile.modfinal
-- [Low] ftrace: unhandled ELF64 extended section numbering in
-  mod-weak-mcount
+- [High] ftrace: skipping ftrace_mod_rec_is_valid() leaves invalid
+  records enabled
+- [Medium] ftrace: skipping validation exposes uninit offset read in
+  lookup_ip()
+- [Medium] ftrace: repeated O(R*S) symbol scans under ftrace_lock for
+  stripped modules
+- [Medium] ftrace: extra text_poke IPIs and tracing of stripped module
+  local functions
 --
 
-commit cbe2f283f7957a896757be69f5e56f3e82ca6f35
+commit bc4e6f9882fda97c4a63644e6d5cb5389468f289
 Author: Lawrence Lin <deduce@gmail.com>
 
-ftrace: Drop weak function entries of modules at build time
+ftrace: Skip the weak function check when enabling a module
 
-This commit adds the scripts/mod-weak-mcount host tool and runs it during
-module linking on x86_64 to zero out __mcount_loc entries and their
-relocations for overridden weak functions.
+This commit skips the per-record symbol validation and sorted symbol table
+allocation in ftrace_module_enable() when CONFIG_BUILDTIME_MCOUNT_MODULE_WE=
+AK
+is enabled.
 
-> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-> index 01a37ec872b90..732b63a8b4dc8 100644
-> --- a/scripts/Makefile.modfinal
-> +++ b/scripts/Makefile.modfinal
-> @@ -32,11 +32,16 @@ ifneq ($(WARN_ON_UNUSED_TRACEPOINTS),)
->  cmd_check_tracepoint =3D $(objtree)/scripts/tracepoint-update --module $=
-<;
->  endif
+> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+> index 958dd7c9bc8c0..21aebc20d4ed4 100644
+> --- a/kernel/trace/ftrace.c
+> +++ b/kernel/trace/ftrace.c
+> @@ -8157,8 +8157,10 @@ static inline bool ftrace_mod_rec_is_valid(struct =
+module *mod,
 > =20
-> +ifdef CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK
-> +cmd_weak_mcount =3D ; $(objtree)/scripts/mod-weak-mcount $@
-> +endif
-> +
->  quiet_cmd_ld_ko_o =3D LD [M]  $@
->        cmd_ld_ko_o =3D							\
->  	$(LD) -r $(KBUILD_LDFLAGS)					\
->  		$(KBUILD_LDFLAGS_MODULE) $(LDFLAGS_MODULE)		\
-> -		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)
-> +		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)	\
-> +	$(cmd_weak_mcount)
+>  void ftrace_module_enable(struct module *mod)
+>  {
+> +	/* Were the weak functions already dropped when the module was linked? =
+*/
+> +	bool check =3D !IS_ENABLED(CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK);
+>  	struct ftrace_mod_syms *syms __free(kvfree) =3D
+> -		ftrace_disabled ? NULL : ftrace_mod_syms_alloc(mod);
+> +		ftrace_disabled || !check ? NULL : ftrace_mod_syms_alloc(mod);
+>  	struct dyn_ftrace *rec;
+>  	struct ftrace_page *pg;
 
-[Severity: Low]
-Does the %.ko rule in scripts/Makefile.modfinal also need
-$(objtree)/scripts/mod-weak-mcount as a prerequisite when
-CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK is enabled?
+[Severity: High]
+Can skipping runtime validation based solely on
+CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK leave invalid module records with
+FTRACE_FL_DISABLED cleared?
 
-Without it, rebuilding scripts/mod-weak-mcount after modifying
-scripts/mod-weak-mcount.c leaves newer-prereqs empty for existing .ko
-targets, so if_changed skips re-running cmd_ld_ko_o on incremental builds.
+In addition to modules stripped at install time with strip --strip-unneeded
+(after scripts/mod-weak-mcount has already run), VERMAGIC_STRING does not
+encode CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK and there is no per-module
+marker, so unprocessed external modules still carry overridden weak entries.
 
-> diff --git a/scripts/mod-weak-mcount.c b/scripts/mod-weak-mcount.c
-> new file mode 100644
-> index 0000000000000..196eb799184c8
-> --- /dev/null
-> +++ b/scripts/mod-weak-mcount.c
+Even on unstripped in-tree modules, scripts/mod-weak-mcount accepts any
+__mcount_loc entry in [st_value, st_value + st_size) without enforcing
+FTRACE_MCOUNT_MAX_OFFSET or skipping unnamed and is_ignored_kernel_symbol()
+symbols that find_kallsyms_symbol() ignores at runtime.
 
-[ ... ]
+Clearing FTRACE_FL_DISABLED on any such record triggers WARN_ON_ONCE() in
+t_show() (panicking under panic_on_warn=3D1) and ftrace_match_record(), and
+lets active tracing patch invalid callsites via __ftrace_replace_code().
 
-> +	eh =3D map;
-> +	if ((size_t)st.st_size < sizeof(*eh) ||
-> +	    memcmp(eh->e_ident, ELFMAG, SELFMAG) ||
-> +	    eh->e_ident[EI_CLASS] !=3D ELFCLASS64 ||
-> +	    eh->e_ident[EI_DATA] !=3D host_data() || eh->e_type !=3D ET_REL) {
-> +		fprintf(stderr, "%s: not an ELF64 relocatable file in host byte order\=
-n",
-> +			path);
-> +		return 1;
-> +	}
+> @@ -8197,7 +8199,7 @@ void ftrace_module_enable(struct module *mod)
+>  		cond_resched();
+> =20
+>  		/* Weak functions should still be ignored */
+> -		if (!ftrace_mod_rec_is_valid(mod, syms, rec)) {
+> +		if (check && !ftrace_mod_rec_is_valid(mod, syms, rec)) {
+>  			/* Clear all other flags. Should not be enabled anyway */
+>  			rec->flags =3D FTRACE_FL_DISABLED;
+>  			continue;
 
 [Severity: Medium]
-Does rejecting non-host byte order break x86_64 cross-builds on big-endian
-hosts?
+Does skipping ftrace_mod_rec_is_valid() expose an uninitialized stack read
+in lookup_ip() for unresolvable module records?
 
-BUILDTIME_MCOUNT_MODULE_WEAK is a promptless default-y option enabled for a=
-ll
-x86_64 builds with DYNAMIC_FTRACE and MODULES, so cross-compiling on a
-big-endian host such as s390x will fail linking the first module with no way
-to disable it.  Linking with scripts/elf-parse.o, like kallsyms, sorttable,
-and tracepoint-update do, would handle target endianness cleanly.
+When a stripped static function precedes the first surviving symbol in
+MOD_TEXT, clearing FTRACE_FL_DISABLED allows it to reach
+ftrace_match_record() -> lookup_ip() during a filter write or
+process_cached_mods():
 
-> +	sh =3D map + eh->e_shoff;
-> +	shstr =3D map + sh[eh->e_shstrndx].sh_offset;
-> +
-> +	for (i =3D 1; i < eh->e_shnum; i++) {
+kernel/trace/ftrace.c:lookup_ip() {
+	unsigned long offset;
 
-[Severity: Low]
-Can sh[eh->e_shstrndx] read out of bounds on ELF64 objects with 65280 or mo=
-re
-sections?
+	kallsyms_lookup(ip, NULL, &offset, modname, str);
+	if (offset > FTRACE_MCOUNT_MAX_OFFSET)
+		return -1;
+	return 0;
+}
 
-When an ELF64 object uses extended section numbering, eh->e_shstrndx is
-SHN_XINDEX (65535) with the real index in sh[0].sh_link, and eh->e_shnum is=
- 0
-with the real section count in sh[0].sh_size.  Indexing sh[65535] directly
-reads past the section header table when there are 65280..65535 sections, a=
-nd
-looping up to eh->e_shnum silently skips __mcount_loc processing.
+find_kallsyms_symbol() returns NULL without writing *offset, while
+module_address_lookup() still sets *modname =3D mod->name.
 
-The symbol and relocation loops below also skip st_shndx >=3D SHN_LORESERVE
-instead of resolving SHN_XINDEX entries through SHT_SYMTAB_SHNDX.
+When the uninitialized offset is <=3D FTRACE_MCOUNT_MAX_OFFSET (always true
+under CONFIG_INIT_STACK_ALL_ZERO), lookup_ip() returns 0 with an empty name
+and silently matches :mod:<modname> or wildcard filters.  Otherwise it hits
+WARN_ON_ONCE() in ftrace_match_record().
+
+[Severity: Medium]
+Won't leaving stripped local-function records enabled regress filter update
+latency under ftrace_lock?
+
+Previously match_records() and ftrace_graph_set_hash() skipped those records
+in O(1).  With FTRACE_FL_DISABLED cleared, every filter write runs
+ftrace_match_record() -> lookup_ip() -> find_kallsyms_symbol() on each
+stripped record, doing repeated O(R * S) symbol scans under ftrace_lock.
+
+[Severity: Medium]
+Will clearing FTRACE_FL_DISABLED on stripped local-function records also
+cause extra text_poke IPIs and unfilterable tracing overhead?
+
+When global tracing is active at module load (via referenced_filters()) or
+later toggled via __ftrace_hash_rec_update(), skip_record() no longer
+excludes these records, so all stripped local functions get queued into
+smp_text_poke_batch_add().
+
+Every TEXT_POKE_ARRAY_MAX extra records triggers smp_text_poke_batch_finish=
+()
+with cross-CPU broadcast IPIs while holding ftrace_lock and text_mutex.  At
+runtime those stripped functions execute ftrace callbacks that cannot be
+excluded via set_ftrace_notrace because lookup_ip() rejects them.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-ftrace-mod=
--weak-buildtime-v1-0-65531f7459df@gmail.com?part=3D1
+-weak-buildtime-v1-0-65531f7459df@gmail.com?part=3D2
