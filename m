@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797222973;
-	b=BNbO6Ov3mCEojAWF3WZokhf/8dEv+W8vIzmJxSOitMAcSNqaXURYKyFBHYiG1BOGqvDw
-	 /MzrhvYmaNkz0WUnqkRnKadJTZh41A1YjHO8IKf1EeiKKrLNY8oZ7dgHaDSaa8jMaVb5f
-	 0fFrk3W59VPWRM5Frp9eikhSHZuwV9XTIu8WYmWUUvcdfgDdeGZBcrWPhwGgjgs/3prNr
-	 Keg+Qp9lDFN4NMgw5y/LA/0oqrOB4AV9QTAcGRChx2UPuANSr+NE/bftLqHbadIOP460V
-	 pPjvmgi+EpaJTqhr4RAt4IqHbCoS2nD9rDiytV3JdPmiC1iHAKvhMgo03Z8kv/Yl5Iw==
+	t=1797224919;
+	b=04Z8/Egzv/aTZn6zXvgXOy5C5fptGvzIA4FoscsaDUcsHznUiYoIVBHX19/p35BM2Y//
+	 Gi5SZ1TAMCs/zpMT4MIEkHp4WcSEFRFMlt0lzEvCRAFUE0RMOLnGStXTqQ1KHu782uynR
+	 06OndbeECsfXM/9lQoWlPfXG5ffM7/yOJo1FVAGx5VsMSyfioOl4BwmJom8zKeueTTzuF
+	 1GX3nIbfSCx+evPooPBsNe7s/uamlxFekmAINcy53nf3EwJNPX1l7NRqsNm0s9rppUNBo
+	 q6D65D2OHleQJe79DeqQRklqCLRO2nzJHzZfLK1TZtnZyWZ0AWa+3paetweiiSO12Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797222973;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6aFybmta8YdCoMUjE1Sm4S5F1JEtfhT2f+0b5vs6EEo=;
-	b=eByxmUEajJkicf3Gjsp2vTnngCTYgdcwnASgqhJMvwnJknOKf+jF2m3ZQqYMJAX/u+xz
-	 pPRp27P29c9Z6VobzTc3sP+dA6LOF57z1KoMWVhBLZqnPxZFSMwRyi1mh6wCdwfsoVrnN
-	 S/YAkkNK0zw7Y1NkiX6p7TvShWoBIJmm7tacnNKuwO+PS+OwakQHWkYaSGp0GiXRvy1JJ
-	 XCpHQmahLBMsWPZ0uElt26Nm+gi+cBztpWCUYrrcKiA9sxhHCjw+q/jWIoM5H9Uz+r6rZ
-	 o7u9LnS2eTMF9J++KECQ7lI6caSURpoSISYg0n3dwWaReymq+HtU4M/7j3bPWKKXecg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224919;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=Ap4JbjBB9Ag/18uVvmschPJSNobrBQoYI3AcOwBpG9c=;
+	b=vn1o9fy1wBXI5of3iMijHpEyddjjAsJMU7T44jES5rAzX6C3QPbGfxUa3unjYLHwpR+l
+	 /V8CoWoG9Knrz6ReVJyabdM2YJz4dyS0C5p4iE9WK/3sbecx7wIN47YuUg8TvpzAgcOfC
+	 Szv8QCSpl6X5uspUMHECXIK9utFxtF7OZqOZZCdvsuSKM+nS1ygF0+fGCufCXs1DiP43W
+	 HEb0SMJS4qQuxIpv5bxjJrpyke4RoWGcQslFhsWYPcpj3egtI8lW2dwLd0MP7Lra2ApgH
+	 jRnMue3w8sgLTlwMrJc4lWg9kgNOnY/G1SWV/U/m02SukctN+eUIaaHAq++u2+aLWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHJY5FT6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=gNzogWCh;
+	arc=none smtp.remote-ip=198.54.127.71
+Received: from out-zbxj-a71.jellyfish.systems (out-zbxj-a71.jellyfish.systems [198.54.127.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC96F606A31D;
-	Mon, 14 Dec 2026 04:36:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F278606A330
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F278606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHJY5FT6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 747121F01564;
-	Mon, 14 Dec 2026 04:36:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797222973;
-	bh=6aFybmta8YdCoMUjE1Sm4S5F1JEtfhT2f+0b5vs6EEo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hHJY5FT6sfNbfwfP1Dtl0I7szRJt+nBGgEPn1tvlGwtwG8wwknc358zllMN/FFBFJ
-	 FQNaC6qmrbXDWMKSr/r67zvy3DA+ApiZ5DU2tmbSWPHtp3fXBhwhBbzkRq7ZWU5ckq
-	 eEjX3G1jpyrFOebWvaeLv9gD8sve1pdq972/vfHCvRvSu9uVYihqFKZ5XYXS4Xxe6J
-	 e0K38T6Obukt0jPsq/9zVH2o5dP4EqdYOGPs4mG3ToiyXF2caUZ2vh95t4o3a9hKuD
-	 yj8O+hA/fUL3Y1+zVZ2Gdyp2Oi5LKlqCnMAZrDVYWPESyeUNIs/SQWyRBSTKmSPmkr
-	 CG0lGOPNCJepg==
-Message-ID: <sashiko-outbox-267805@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] ftrace: Skip the weak function check when
- enabling a module
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lawrence Lin" <deduce@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Mathieu
- Desnoyers" <mathieu.desnoyers@efficios.com>, "Petr Pavlu" <petr.pavlu@suse.com>, "Nathan
- Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>
-Cc: "Luis Chamberlain" <mcgrof@kernel.org>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Stanislaw
- Gruszka" <stf_xl@wp.pl>, "David Laight" <david.laight.linux@gmail.com>,
- =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Yaxiong
- Tian" <tianyaxiong@kylinos.cn>, "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Mitch
- Hen Chez" <mitch9654@gmail.com>, linux-modules@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-In-Reply-To: <20261212-ftrace-mod-weak-buildtime-v1-2-65531f7459df@gmail.com>
-References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
- <20261212-ftrace-mod-weak-buildtime-v1-2-65531f7459df@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=gNzogWCh
+Received: from fedora (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnp9C4n25z8sWP;
+	Mon, 14 Dec 2026 05:08:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797224898;
+	bh=Ap4JbjBB9Ag/18uVvmschPJSNobrBQoYI3AcOwBpG9c=;
+	h=From:To:Cc:Subject:Date:From;
+	b=gNzogWCh3p5vwY78iaP+PSBsy9EpyWMWLoH52E2uNuHgCwbCsGuxaNi2wTJSuCH1G
+	 0Fv+J9Den8Nd0PiyNnlRdReFqoIThXpHy+67f/kQbKmfjucJNlxYWM8HmFFlMZ1Ud3
+	 UQm/KBrgFB9onywFxe0xSpSdmvw7DDIzHjtqn/LhzX5cTaMUvN4at5IAUZayRUGiZE
+	 JF2cEqlCOobtraEb0wVcarTjnMMUn48el5qZOC0h3VS6oQZnTEtDKqIWiWjld/ntzT
+	 LDaAvy+lr8gyiyZUQIRQxwpKQxb/kdseYOOSo/ARfruCRjy3K3AjKWw0N9dAat4sJg
+	 +gGj7bmB8SYJQ==
+From: Tianyi Chen <hi@tychen.cc>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: hi@tychen.cc,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] docs: tracing: Explain how uprobes handle file replacement
+Date: Mon, 14 Dec 2026 14:08:08 +0900
+Message-ID: <20261214050808.2913602-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -69,127 +73,45 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 04:36:12 +0000
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ftrace: skipping ftrace_mod_rec_is_valid() leaves invalid
-  records enabled
-- [Medium] ftrace: skipping validation exposes uninit offset read in
-  lookup_ip()
-- [Medium] ftrace: repeated O(R*S) symbol scans under ftrace_lock for
-  stripped modules
-- [Medium] ftrace: extra text_poke IPIs and tracing of stripped module
-  local functions
---
+Renaming a byte-for-byte copy over a probed executable leaves the
+listing in uprobe_events unchanged, but running the copy does not
+trigger the probe. Re-enabling the event makes no difference.
 
-commit bc4e6f9882fda97c4a63644e6d5cb5389468f289
-Author: Lawrence Lin <deduce@gmail.com>
+Explain when the kernel looks up the pathname, why a hard link to the
+original can still trigger the probe, and how to trace the replacement.
 
-ftrace: Skip the weak function check when enabling a module
+Assisted-by: LLM
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+---
 
-This commit skips the per-record symbol validation and sorted symbol table
-allocation in ftrace_module_enable() when CONFIG_BUILDTIME_MCOUNT_MODULE_WE=
-AK
-is enabled.
+Notes:
+    On 7.3.8 and a 7.4-rc5 build, re-enabling the event kept tracing
+    the old file. Recreating it picked up the replacement.
 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 958dd7c9bc8c0..21aebc20d4ed4 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-> @@ -8157,8 +8157,10 @@ static inline bool ftrace_mod_rec_is_valid(struct =
-module *mod,
-> =20
->  void ftrace_module_enable(struct module *mod)
->  {
-> +	/* Were the weak functions already dropped when the module was linked? =
-*/
-> +	bool check =3D !IS_ENABLED(CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK);
->  	struct ftrace_mod_syms *syms __free(kvfree) =3D
-> -		ftrace_disabled ? NULL : ftrace_mod_syms_alloc(mod);
-> +		ftrace_disabled || !check ? NULL : ftrace_mod_syms_alloc(mod);
->  	struct dyn_ftrace *rec;
->  	struct ftrace_page *pg;
+ Documentation/trace/uprobetracer.rst | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-[Severity: High]
-Can skipping runtime validation based solely on
-CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK leave invalid module records with
-FTRACE_FL_DISABLED cleared?
-
-In addition to modules stripped at install time with strip --strip-unneeded
-(after scripts/mod-weak-mcount has already run), VERMAGIC_STRING does not
-encode CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK and there is no per-module
-marker, so unprocessed external modules still carry overridden weak entries.
-
-Even on unstripped in-tree modules, scripts/mod-weak-mcount accepts any
-__mcount_loc entry in [st_value, st_value + st_size) without enforcing
-FTRACE_MCOUNT_MAX_OFFSET or skipping unnamed and is_ignored_kernel_symbol()
-symbols that find_kallsyms_symbol() ignores at runtime.
-
-Clearing FTRACE_FL_DISABLED on any such record triggers WARN_ON_ONCE() in
-t_show() (panicking under panic_on_warn=3D1) and ftrace_match_record(), and
-lets active tracing patch invalid callsites via __ftrace_replace_code().
-
-> @@ -8197,7 +8199,7 @@ void ftrace_module_enable(struct module *mod)
->  		cond_resched();
-> =20
->  		/* Weak functions should still be ignored */
-> -		if (!ftrace_mod_rec_is_valid(mod, syms, rec)) {
-> +		if (check && !ftrace_mod_rec_is_valid(mod, syms, rec)) {
->  			/* Clear all other flags. Should not be enabled anyway */
->  			rec->flags =3D FTRACE_FL_DISABLED;
->  			continue;
-
-[Severity: Medium]
-Does skipping ftrace_mod_rec_is_valid() expose an uninitialized stack read
-in lookup_ip() for unresolvable module records?
-
-When a stripped static function precedes the first surviving symbol in
-MOD_TEXT, clearing FTRACE_FL_DISABLED allows it to reach
-ftrace_match_record() -> lookup_ip() during a filter write or
-process_cached_mods():
-
-kernel/trace/ftrace.c:lookup_ip() {
-	unsigned long offset;
-
-	kallsyms_lookup(ip, NULL, &offset, modname, str);
-	if (offset > FTRACE_MCOUNT_MAX_OFFSET)
-		return -1;
-	return 0;
-}
-
-find_kallsyms_symbol() returns NULL without writing *offset, while
-module_address_lookup() still sets *modname =3D mod->name.
-
-When the uninitialized offset is <=3D FTRACE_MCOUNT_MAX_OFFSET (always true
-under CONFIG_INIT_STACK_ALL_ZERO), lookup_ip() returns 0 with an empty name
-and silently matches :mod:<modname> or wildcard filters.  Otherwise it hits
-WARN_ON_ONCE() in ftrace_match_record().
-
-[Severity: Medium]
-Won't leaving stripped local-function records enabled regress filter update
-latency under ftrace_lock?
-
-Previously match_records() and ftrace_graph_set_hash() skipped those records
-in O(1).  With FTRACE_FL_DISABLED cleared, every filter write runs
-ftrace_match_record() -> lookup_ip() -> find_kallsyms_symbol() on each
-stripped record, doing repeated O(R * S) symbol scans under ftrace_lock.
-
-[Severity: Medium]
-Will clearing FTRACE_FL_DISABLED on stripped local-function records also
-cause extra text_poke IPIs and unfilterable tracing overhead?
-
-When global tracing is active at module load (via referenced_filters()) or
-later toggled via __ftrace_hash_rec_update(), skip_record() no longer
-excludes these records, so all stripped local functions get queued into
-smp_text_poke_batch_add().
-
-Every TEXT_POKE_ARRAY_MAX extra records triggers smp_text_poke_batch_finish=
-()
-with cross-CPU broadcast IPIs while holding ftrace_lock and text_mutex.  At
-runtime those stripped functions execute ftrace callbacks that cannot be
-excluded via set_ftrace_notrace because lookup_ip() rejects them.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-ftrace-mod=
--weak-buildtime-v1-0-65531f7459df@gmail.com?part=3D2
+diff --git a/Documentation/trace/uprobetracer.rst b/Documentation/trace/uprobetracer.rst
+index 01f6a78..b4ccd68 100644
+--- a/Documentation/trace/uprobetracer.rst
++++ b/Documentation/trace/uprobetracer.rst
+@@ -18,6 +18,16 @@ current_tracer. Instead of that, add probe points via
+ However unlike kprobe-event tracer, the uprobe event interface expects the
+ user to calculate the offset of the probepoint in the object.
+ 
++The kernel looks up ``PATH`` when you define a probe. Uprobes match mappings
++by inode and file offset, so running the same executable through a hard
++link can also trigger the probe.
++
++If you rename a different file over ``PATH``, ``uprobe_events`` still shows
++the same pathname, but the probe applies to mappings of the old file.
++The kernel does not look up ``PATH`` again when you re-enable the event.
++To trace the replacement, define a new probe at the appropriate offset
++in the new file.
++
+ You can also use /sys/kernel/tracing/dynamic_events instead of
+ uprobe_events. That interface will provide unified access to other
+ dynamic events too.
