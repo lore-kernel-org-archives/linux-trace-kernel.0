@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264708;
-	b=HOElqf8TgZlmIrXPl/Qk80MWEiM6P1afjylrFDKlfO/fow51eauAjsJZA/guINfba/FY
-	 BGcjIVU2Lao9jB00+DZKU04u94av6HCP90CuB4JjPDlcTgUuyR24pC75bIXyLt33M9Wm9
-	 9v/DtHRWzUErBFPRHRSoWidKq+6J/0PLJDyjaxQEY6bJ6SV0CBMlvUxgkNN3hYHpgoD8d
-	 lOGEJloDZOulPrJm+hOCalf6KJn46xRMof/1J3M/pVFNS4jglVdR+KGfI0HroNccCBWcZ
-	 cwslaIIEBcD6d/hJx5IZE5+9Dc1XA/Bq+Syf1mUvMOeMqV6BUurGrWUuNLd1CNwFZRQ==
+	t=1797265271;
+	b=S2PXQ052BeFNMvwHGnoEhRb5lQsyjuDk/Py75f2XTmtgHpPDMHGR9n4HndKJWavBJ4w2
+	 Ayn/7ardkK89cJCwaN5W5MtzV8V4qwop6WoMfh5kOvVVqSjSu9PZrYBE/lpx9teU8xkcp
+	 4kRaebaN1YOXkfvKHIRfCtAd5HFx5kudVS5zMieitxmJQ2NGt98tGvrkjNgF5o4USy15b
+	 svhct9DyM/NOq4j70QxzGK1NaizhvfE0tMtrAohAZis4jircxOWfi+iLjIanfTLUFBuX4
+	 rc30+mQykvY9TkyFAd+RI/1dWhnLi5v/2oJSBouj4kr5Ray+QB8cmFkqmTuSyWuzifw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264708;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2jfQo75z/Hdiihl3gwI5Tuvv2ubnUkEZ5djs7Oez+tU=;
-	b=JmVulrEJWsKixoekAd3nSmPLJnpO6wRnSulz9/UhoDzVl+nMmT7ePEC5sCbkUgzzUio+
-	 81L5RQ/UKTjHDRRJRRmnIOoDiX+wNgFFyW0shZQXNFGUZqJG7mK03sRjKKswwjY/vWVyE
-	 l1LnplpMRHiGkfcCUqFasE4LB/DkKg8ZN00d601newPw5cl1bC/DalOR0i0t9q/eNZf2n
-	 jY0Gj20kHxyzk7rwdsayOyUMIL+VlOAo1r1pPaXe9OpEB8eQVB4Rt4mooXvTyBVkFi29t
-	 I2QKKm/otdGDlc2DNwpkrBT5tKplRlw3WNL1mAPxp3r3ar7qBV6QPmfHYry4fl2pnOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265271;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=QqqPJ0NUC5HO/A2bBIDeQP51129Xq4uKIepisaiR+NA=;
+	b=vtUqaeyrl8UEL/AKA6ZpIEqL0x0lBwwLmIRrNenYMOdOhVZNYjHBBqMVhSQwTr4y4KWP
+	 Txt/TFKY/MmEPz1v20T9aJ4nxovclQ0ZoK6DMlFr9YymF0Ge2+mAUOviWb/ZKujYjquBp
+	 HktImTK16aClkrj8Ew6PnfsCd1Y7AQyX9CVimhdaxH06qcsNg95KnzS4LGoNSCFycuGio
+	 O8cZp/ua6YW8xlJPQICBdbrGIDSLiiCLyIXnRn0W48QvAqBLgrThuedhY49aJHe78iqM2
+	 Jv9pcr0Z/Vil3XlodNbagm+T8vHDivLGaj7mCbtFB6hqWLMOvJ5H+eFLSuDexEzLSCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGdyVxce;
-	arc=none smtp.remote-ip=209.85.222.53
-Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hYJa+Y+g;
+	arc=none smtp.remote-ip=91.218.175.201
+Received: from mta0.migadu.com (out-201.mta0.migadu.com [91.218.175.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8ED7606A32C
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8ED7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D24D606A327
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D24D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGdyVxce
-Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-98301b325c4so1000645241.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:11:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797264707; x=1797869507; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2jfQo75z/Hdiihl3gwI5Tuvv2ubnUkEZ5djs7Oez+tU=;
-        b=iGdyVxceL1s0Jk06bVrKG/NWd5lzaUI9iuU0o5Tolx20O9ZNv3g+GeptvdiKNSO798
-         03NsI1n2wgaKrjbQjUtyqM/2S4oX+2GZI2+mb2+OST5Jmr7UzFaBYSHz6vDae08h9YIk
-         ggF7SPUnd02HRFCOYnY2fOToQoM+DrmPWK4S/dsRH5ScGhoKWOl11pdIhpaZH4GMAbE5
-         fR+N0daLRdSLOibioo8TprvAnHhBUDfiqK8YSnNdK3CCxkGV3OhaHhUhvEeuOuhzvVoB
-         32x4ZcgFHMCq8W4FMGF2UZ4jsxq6L9j+R8WKSQFTwxmf0WXg4KmMCE6jrb1mOMOq3gqm
-         2TKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264707; x=1797869507;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2jfQo75z/Hdiihl3gwI5Tuvv2ubnUkEZ5djs7Oez+tU=;
-        b=dMbNP4MtYaW3PVaAfoRAPd4K96zh7cQ74cWQBgs5oY5zkZ3fEvgL7gOfj7TbS7S2Jx
-         VMOxMBCOYqTTDN36nIiovNHdDDRuiZxun0iOHiell/eeUPeexUU3SJxn2QFoAlgJ4Pmg
-         5fea9N5SnT7Gk/cxwPlj6ZGtSPPh9F6kooeIMq1/0WRmMQXCzRCoDdcFA8kC4xR8tRma
-         RwboomrXBjxmfYDtPUedIg9+Xqt4y+l6u6UZzPidb8BNFz2oufh7VhYnTLV/bJzcziUa
-         rYZ75UfIADdy5z9Xy0RREkIYT1101yvn3qLtq+l1QTcdxADmbH/hP6EpViSo17Jo8Vb/
-         naGg==
-X-Forwarded-Encrypted: i=1; AL+hErHDjZUHMKTimXNww5AG1N4sL6LmpkaLIQI4ZZOqLPyifGsuLmIMcEMlFYdbC9sfheg/BZrI4HbSywCW/A6lk5ez70M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGK8fMKU/Vp+MNdVOj3ZMRwGNXNhyz+cBsNH9ifrVm2MQpMBmmR
-	VCiqzxl8Qdx+Zsc1fjribOCKhGfbWRi2A3BKyy9+5N9CPjPVKwyO1rl+
-X-Gm-Gg: AZFdTZcBOaAKFMzXACVdWyON9NebRWHPb5mrQp+C3u96CPUsqoQsFrkGc1SX44Tv74B
-	8KeeXur8jXlg5g6H5OMKmXfJukl7iL+MiZBcvMud8aOwSLCre6o6eeGpRz66DzS03o8hv1BmU6n
-	ECoq8em+mzI0LP6PDKu4iPF88GH8l++D9Su0xU+A3IT8zXYWV9uWS5LtuuZNvjMXx2YY6hGcy22
-	Yx+BeGOI8cyPQWH4Yoa0h17VpG9k3qZd3uxHSckrgq2eNtiHrvMUL3pf2aCrojLrILMVDn90Pdh
-	e8uLLQ4X+qpVF0z/UPZKCAhqe539eC5zB9PLJidgtLE9fAcB9eiDKpHhhjRmrvmmIZeyxI0eSfe
-	oEdckyNSpv1orNCjy4NetmHmFAmMK8xSLzGeDN2llkKkq/Ocf0HN/qLmoz9Evq5X0sWOim+exGc
-	Epq3uogZZH3P34Ad/iGyY/kAEozDx3rwW/++D2hFHVKPzqAdiW3hOhfCMGe15p7eFE+Zt17fDS2
-	NlUNgRJrlHms+iLcd0K0AW4K2NrL/KR6VTn5rYT3XbFtKeQZdSM/Q68i3aAcuMLB4jS8yyx9bUe
-	+uKgrzmWHvTd82zOlGRCCQ5R9PUGbGaqT1k=
-X-Received: by 2002:a05:6122:4d0b:b0:5f0:35c:60ff with SMTP id 71dfb90a1353d-5f17eacd39cmr3299662e0c.22.1797264706613;
-        Mon, 14 Dec 2026 08:11:46 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id 6a1803df08f44-92407c60e08sm38464796d6.31.2026.12.14.08.11.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 08:11:46 -0800 (PST)
-From: <petegeeg@gmail.com>
-To: "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>
-Cc: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,
- <linux-trace-kernel@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <stable@vger.kernel.org>
-Subject: [PATCH] tracing: Compare field offset in compatible_field()
-Date: Mon, 14 Dec 2026 10:48:11 -0500
-Message-ID: <20261214154811.0b25605f2f163195@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hYJa+Y+g
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jAVHRfvCAMy+2kP70iOAV+gCGpvOYXc5QPFB9z3S7CU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797265268; v=1; x=1797870068;
+ b=hYJa+Y+gg5b4Wt5trFTYwqZ1Tdub9SwrUum9+vY8Qjg2FHPbXddoDhE6iiQ9wV6P8dXUxjap
+ 8u07hRus2bAjP/jyp/Nbvk5OF1sqI2rqomjfQHfWVngEaZAdwvGn/mmAoePzIiwkX23Wz+ME1uq
+ Qxs1a6qnLliBikRdfM9mooKg=
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 513f4f787b2bd337;
+	Mon, 14 Dec 2026 16:20:49 +0000
+X-Mizu-Trace-ID: 513f4f787b2bd337
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH bpf-next v2 0/3] Avoid tasks-trace grace periods when
+ releasing kprobe and uprobe events
+Date: Mon, 14 Dec 2026 11:20:34 -0500
+Message-Id: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -96,46 +61,77 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFIXIGsC/42NQQ6CMBBFr0Jm7RhasFVX3sOwKHSAiaY0LVYM4
+ e5WTuDy/5f//gqRAlOEa7FCoMSRJ5eDPBTQjcYNhGxzBllKJWSp8c0eW9+jpdl0Iz58mFrCIZc
+ OddVqqq2S4tRCNvhAPS+7/Q6/kaNlhiaTkeM8hc9+m8TO/3pIAks8G2NsrSp9Ufb2ZPdajpYSN
+ Nu2fQFm5D2S0AAAAA==
+To: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Andrii Nakryiko <andrii@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Jann Horn <jannh@google.com>, Oleg Nesterov <oleg@redhat.com>, 
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Named histogram triggers shared across events whose identically named
-fields sit at different record offsets silently record wrong values.
-When a second event attaches to an existing named histogram,
-hist_register_trigger() reuses named_data->private_data directly, so
-the second event's records are read with the first event's
-ftrace_event_field descriptors.  compatible_field() checks name, type,
-size, and is_signed, but not field->offset, so sharing a named
-histogram on pid across sched:sched_waking and sched:sched_stat_runtime
-records comm bytes as pid.  Compare field->offset in compatible_field()
-so mismatched cross-event named triggers are rejected with -EINVAL.
+Releasing a kprobe or uprobe perf event that has a BPF program attached
+waits for two tasks-trace RCU grace periods: one in
+perf_event_detach_bpf_prog() and one in perf_trace_event_unreg(). Each
+takes about 20 ms, which adds up when a tool that attached probes one by
+one through perf exits.
 
-Fixes: 5463bfda327b ("tracing: Add support for named hist triggers")
-Cc: stable@vger.kernel.org
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
+Patch 1 frees programs attached to uprobes and tracepoints after a
+tasks-trace grace period instead of waiting in the detach. Patch 2
+waits for a normal RCU grace period in perf_trace_event_unreg() for
+kprobes, whose handlers run with preemption disabled, and patch 3 skips
+the wait there for uprobes, whose unregister already waited for their
+handlers. Patches 2 and 3 touch tracing code and need an ack from the
+tracing side.
+
+Exit time of bpftrace after SIGINT with N probes attached through perf
+links on a 32 vCPU VM, kernels without and with the series among four
+kernels rotating over 3 rounds of 3 runs each, median of the per-round
+medians, range of the per-round medians in parentheses:
+
+  probes        before (ms)        after (ms)   change
+  1 kprobe     190 (189-190)     160 (160-170)     -16%
+  20 kprobes   969 (960-969)     579 (570-579)     -40%
+  60 kprobes  2579 (2540-2629)  1430 (1430-1439)   -45%
+  1 uprobe     200 (189-200)     159 (159-159)     -20%
+  20 uprobes  1500 (1500-1500)   780 (780-780)     -48%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
-Tested on v7.4-rc7 in arm64 QEMU with the ftracetest trigger suite and
-offset checks. Applies before or after Kyuwon Cho's v6 series
-<cover.1797148495.git.kyuwon.cho@skku.edu>, which extends these checks
-to expression operands.
-A minimal reproducer is available privately to maintainers on request.
- kernel/trace/trace_events_hist.c | 2 ++
- 1 file changed, 2 insertions(+)
+V1 -> V2:
+- Free programs attached to uprobes and tracepoints after a tasks-trace
+  grace period instead of skipping the wait in
+  perf_event_detach_bpf_prog() for kprobes only
+- Skip the tracepoint unregister wait for uprobe events (new patch 3)
+- Rebase on the current bpf-next and remeasure
 
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index 7f5ec9ff1..88d455a32 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6473,6 +6473,8 @@ static bool compatible_field(struct ftrace_event_field *field,
- 		return false;
- 	if (field->is_signed != test_field->is_signed)
- 		return false;
-+	if (field->offset != test_field->offset)
-+		return false;
- 
- 	return true;
- }
+v1: https://lore.kernel.org/r/20261207-wip-bpf-detach-kprobe-gp-bn-v1-0-8aaad463796d@linux.dev
+
+---
+Qiliang Yuan (3):
+      bpf: Defer the tasks-trace wait of perf detach to program free
+      tracing/perf: Wait for a normal RCU grace period on kprobe unregister
+      tracing/perf: Skip the tracepoint unregister wait for uprobe events
+
+ include/linux/bpf.h             |  1 +
+ kernel/bpf/syscall.c            |  4 ++--
+ kernel/trace/bpf_trace.c        | 17 ++++++++---------
+ kernel/trace/trace_event_perf.c | 10 ++++++++--
+ kernel/trace/trace_kprobe.c     |  5 ++---
+ 5 files changed, 21 insertions(+), 16 deletions(-)
+---
+base-commit: 54e3802a0d7f58b8f0c0a79a58d01814961da899
+change-id: 20261207-wip-bpf-detach-kprobe-gp-bn-73b7e4d6215b
+
+Best regards,
 -- 
-2.53.0
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
