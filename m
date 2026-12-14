@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265271;
-	b=S2PXQ052BeFNMvwHGnoEhRb5lQsyjuDk/Py75f2XTmtgHpPDMHGR9n4HndKJWavBJ4w2
-	 Ayn/7ardkK89cJCwaN5W5MtzV8V4qwop6WoMfh5kOvVVqSjSu9PZrYBE/lpx9teU8xkcp
-	 4kRaebaN1YOXkfvKHIRfCtAd5HFx5kudVS5zMieitxmJQ2NGt98tGvrkjNgF5o4USy15b
-	 svhct9DyM/NOq4j70QxzGK1NaizhvfE0tMtrAohAZis4jircxOWfi+iLjIanfTLUFBuX4
-	 rc30+mQykvY9TkyFAd+RI/1dWhnLi5v/2oJSBouj4kr5Ray+QB8cmFkqmTuSyWuzifw==
+	t=1797265282;
+	b=sgyw9GiwbrzqcXaDRN+/XaiLPPDknkgzpR29mkCiWqfJBQPH9gsdPvsGyl6HbARCSgx2
+	 9NOAyjEdDUYMFJNU8s9nmD9P1V4VwzH0Jr4Qr0krHy60NkuwUk6mg+Gx/MRiICgQu7a0R
+	 +1kkR7dwHTAJRloxnegIPnWL2TushLUjY/2FgpsXekIvfhTOsByTwfk0OkaOLgxdviPEi
+	 iGjRqpnMRZ5BpU2o8uJZXhUX236FQlu7D7scK3v211zFW5+PF5OMyl3HPuurGMclcrux3
+	 pdiP3sfGLx7562Nfxmwbc1LpOWz1AunioVq+YJDyKY4oesXkxZ/4BYVP0nKJK+l+MOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265282;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer;
-	bh=QqqPJ0NUC5HO/A2bBIDeQP51129Xq4uKIepisaiR+NA=;
-	b=vtUqaeyrl8UEL/AKA6ZpIEqL0x0lBwwLmIRrNenYMOdOhVZNYjHBBqMVhSQwTr4y4KWP
-	 Txt/TFKY/MmEPz1v20T9aJ4nxovclQ0ZoK6DMlFr9YymF0Ge2+mAUOviWb/ZKujYjquBp
-	 HktImTK16aClkrj8Ew6PnfsCd1Y7AQyX9CVimhdaxH06qcsNg95KnzS4LGoNSCFycuGio
-	 O8cZp/ua6YW8xlJPQICBdbrGIDSLiiCLyIXnRn0W48QvAqBLgrThuedhY49aJHe78iqM2
-	 Jv9pcr0Z/Vil3XlodNbagm+T8vHDivLGaj7mCbtFB6hqWLMOvJ5H+eFLSuDexEzLSCw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=e1Hnbc5oTdt2Qx3TqTHrBy+ewumZ0ZYttTvlcHPOolw=;
+	b=G71EkoqSFN1OfPVd6kN1Zs4jzs8BxYPhS1ZqJFO+OsdsCmCViaglMTA4tVdn+HY0CNwh
+	 XBFb6IMywuyTaylI0M7xce9uNjkVQMptVxtZ1FQbBfr5EoVSuhOTDubaQ0YQmVq3itHd1
+	 Bk1D5A274ByoAzbAspjWHTyxmmE0PsBa40gv1mXW/VVfWkfIiAPVMPa6vKMGb6+SMNCdJ
+	 glVk5TgfLWyicBYs/Y8my371J6sKfDvNhdv/o47k23A8rRftc8gWTd4mdEQapiPBdogpF
+	 gDQv9s1cleAmhR8BMKLPepQepA+nWrBp3s8Owc3r0kzvlE5ht7sEAKhyf+21QGSYdBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hYJa+Y+g;
-	arc=none smtp.remote-ip=91.218.175.201
-Received: from mta0.migadu.com (out-201.mta0.migadu.com [91.218.175.201])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rDtbcg8F;
+	arc=none smtp.remote-ip=95.215.58.183
+Received: from mta1.migadu.com (out-183.mta1.migadu.com [95.215.58.183])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D24D606A327
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D24D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5F1606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5F1606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hYJa+Y+g
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rDtbcg8F
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jAVHRfvCAMy+2kP70iOAV+gCGpvOYXc5QPFB9z3S7CU=;
+DKIM-Signature: a=rsa-sha256; bh=643fRbariK64R4HOyODacsyOe13fvta7iPNMh5nltvQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797265268; v=1; x=1797870068;
- b=hYJa+Y+gg5b4Wt5trFTYwqZ1Tdub9SwrUum9+vY8Qjg2FHPbXddoDhE6iiQ9wV6P8dXUxjap
- 8u07hRus2bAjP/jyp/Nbvk5OF1sqI2rqomjfQHfWVngEaZAdwvGn/mmAoePzIiwkX23Wz+ME1uq
- Qxs1a6qnLliBikRdfM9mooKg=
+ t=1797265279; v=1; x=1797870079;
+ b=rDtbcg8FsQtLAuyhqoELr7biTXTkryqKCAKbDlVkyJd6tqzJaVlECA9TBuBuYfSbbf4pU8Rw
+ c47u8HzHweX+mRjohYvMYQ7/aNu1zYN9hE4q4x9LmbcnA664ow8Kz9rLGSxfgzjCRSCD2LHz4jM
+ 0zO8VsJWcNiYa2cj/6FiG5tc=
 X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 513f4f787b2bd337;
-	Mon, 14 Dec 2026 16:20:49 +0000
-X-Mizu-Trace-ID: 513f4f787b2bd337
+Received: by smtp.migadu.com with ESMTPS id 023dfdda6780919f;
+	Mon, 14 Dec 2026 16:21:19 +0000
+X-Mizu-Trace-ID: 023dfdda6780919f
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Subject: [PATCH bpf-next v2 0/3] Avoid tasks-trace grace periods when
- releasing kprobe and uprobe events
-Date: Mon, 14 Dec 2026 11:20:34 -0500
-Message-Id: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
+Date: Mon, 14 Dec 2026 11:20:35 -0500
+Subject: [PATCH bpf-next v2 1/3] bpf: Defer the tasks-trace wait of perf
+ detach to program free
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,10 +62,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFIXIGsC/42NQQ6CMBBFr0Jm7RhasFVX3sOwKHSAiaY0LVYM4
- e5WTuDy/5f//gqRAlOEa7FCoMSRJ5eDPBTQjcYNhGxzBllKJWSp8c0eW9+jpdl0Iz58mFrCIZc
- OddVqqq2S4tRCNvhAPS+7/Q6/kaNlhiaTkeM8hc9+m8TO/3pIAks8G2NsrSp9Ufb2ZPdajpYSN
- Nu2fQFm5D2S0AAAAA==
+Message-Id: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-1-b14fc1b976d5@linux.dev>
+References: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
+In-Reply-To: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
 To: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
  Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
  Andrii Nakryiko <andrii@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
@@ -78,60 +76,114 @@ Cc: Ihor Solodrai <ihor.solodrai@linux.dev>,
  linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
 
-Releasing a kprobe or uprobe perf event that has a BPF program attached
-waits for two tasks-trace RCU grace periods: one in
-perf_event_detach_bpf_prog() and one in perf_trace_event_unreg(). Each
-takes about 20 ms, which adds up when a tool that attached probes one by
-one through perf exits.
+Since commit ef1b808e3b7c ("bpf: Fix UAF via mismatching
+bpf_prog/attachment RCU flavors"), perf_event_detach_bpf_prog() waits
+for a tasks-trace RCU grace period before putting the program: uprobes
+and faultable tracepoints run programs under tasks-trace RCU, while a
+non-sleepable program is freed after a normal RCU grace period only.
 
-Patch 1 frees programs attached to uprobes and tracepoints after a
-tasks-trace grace period instead of waiting in the detach. Patch 2
-waits for a normal RCU grace period in perf_trace_event_unreg() for
-kprobes, whose handlers run with preemption disabled, and patch 3 skips
-the wait there for uprobes, whose unregister already waited for their
-handlers. Patches 2 and 3 touch tracing code and need an ack from the
-tracing side.
+The wait is synchronous and happens for every perf event a program is
+detached from, kprobes included, whose programs run under normal RCU.
+It takes about 20 ms per event, and adds up when a tool that attached
+probes one by one through perf exits. perf_trace_event_unreg() waits
+for a tasks-trace grace period right after, so this removes only part
+of the time; the next two patches deal with that wait.
+
+Mark a program when it is attached to a perf event other than a
+kprobe, and free marked programs after a tasks-trace RCU grace period,
+as is already done for sleepable programs. The detach then no longer
+waits.
 
 Exit time of bpftrace after SIGINT with N probes attached through perf
-links on a 32 vCPU VM, kernels without and with the series among four
-kernels rotating over 3 rounds of 3 runs each, median of the per-round
-medians, range of the per-round medians in parentheses:
+links on a 32 vCPU VM, four kernels rotating over 3 rounds of 3 runs
+each, median of the per-round medians, range of the per-round medians
+in parentheses:
 
   probes        before (ms)        after (ms)   change
-  1 kprobe     190 (189-190)     160 (160-170)     -16%
-  20 kprobes   969 (960-969)     579 (570-579)     -40%
-  60 kprobes  2579 (2540-2629)  1430 (1430-1439)   -45%
-  1 uprobe     200 (189-200)     159 (159-159)     -20%
-  20 uprobes  1500 (1500-1500)   780 (780-780)     -48%
+  1 kprobe     190 (189-190)     179 (179-189)      -6%
+  20 kprobes   969 (960-969)     790 (789-800)     -18%
+  60 kprobes  2579 (2540-2629)  2099 (2050-2120)   -19%
+  1 uprobe     200 (189-200)     170 (170-180)     -15%
+  20 uprobes  1500 (1500-1500)  1070 (1060-1090)   -29%
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
-V1 -> V2:
-- Free programs attached to uprobes and tracepoints after a tasks-trace
-  grace period instead of skipping the wait in
-  perf_event_detach_bpf_prog() for kprobes only
-- Skip the tracepoint unregister wait for uprobe events (new patch 3)
-- Rebase on the current bpf-next and remeasure
+ include/linux/bpf.h      |  1 +
+ kernel/bpf/syscall.c     |  4 ++--
+ kernel/trace/bpf_trace.c | 17 ++++++++---------
+ 3 files changed, 11 insertions(+), 11 deletions(-)
 
-v1: https://lore.kernel.org/r/20261207-wip-bpf-detach-kprobe-gp-bn-v1-0-8aaad463796d@linux.dev
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 2b2d7df145750..40bcd3087efc9 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1980,6 +1980,7 @@ struct bpf_prog_aux {
+ 	bool offload_requested; /* Program is bound and offloaded to the netdev. */
+ 	bool attach_tracing_prog; /* true if tracing another tracing program */
+ 	bool tramp_linked; /* true if it was ever linked to a trampoline */
++	bool tasks_trace_linked; /* true if attached under tasks-trace RCU */
+ 	bool func_proto_unreliable;
+ 	bool xdp_has_frags;
+ 	bool async_cb;
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 596d85c3dd4b5..507a6cc250a49 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -2486,7 +2486,7 @@ static void __bpf_prog_put_rcu_tasks(struct rcu_head *rcu)
+ {
+ 	struct bpf_prog *prog = container_of(rcu, struct bpf_prog_aux, rcu)->prog;
+ 
+-	if (bpf_prog_runs_sleepable(prog))
++	if (bpf_prog_runs_sleepable(prog) || prog->aux->tasks_trace_linked)
+ 		call_rcu_tasks_trace(rcu, __bpf_prog_put_rcu);
+ 	else
+ 		call_rcu(rcu, __bpf_prog_put_rcu);
+@@ -2505,7 +2505,7 @@ static void __bpf_prog_put_noref(struct bpf_prog *prog, bool deferred)
+ 	if (deferred) {
+ 		if (IS_ENABLED(CONFIG_TASKS_RCU) && prog->aux->tramp_linked)
+ 			call_rcu_tasks(&prog->aux->rcu, __bpf_prog_put_rcu_tasks);
+-		else if (bpf_prog_runs_sleepable(prog))
++		else if (bpf_prog_runs_sleepable(prog) || prog->aux->tasks_trace_linked)
+ 			call_rcu_tasks_trace(&prog->aux->rcu, __bpf_prog_put_rcu);
+ 		else
+ 			call_rcu(&prog->aux->rcu, __bpf_prog_put_rcu);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 2031c37273203..021876bea6586 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2000,6 +2000,13 @@ int perf_event_attach_bpf_prog(struct perf_event *event,
+ 	if (ret < 0)
+ 		goto unlock;
+ 
++	/*
++	 * Uprobes and faultable tracepoints run programs under tasks-trace
++	 * RCU, so free the program after a tasks-trace grace period.
++	 */
++	if (!(event->tp_event->flags & TRACE_EVENT_FL_KPROBE))
++		prog->aux->tasks_trace_linked = true;
++
+ 	/* set the new array to event->tp_event and set event->prog */
+ 	event->prog = prog;
+ 	event->bpf_cookie = bpf_cookie;
+@@ -2042,16 +2049,8 @@ void perf_event_detach_bpf_prog(struct perf_event *event)
+ unlock:
+ 	mutex_unlock(&bpf_event_mutex);
+ 
+-	if (prog) {
+-		/*
+-		 * It could be that the bpf_prog is not sleepable (and will be freed
+-		 * via normal RCU), but is called from a point that supports sleepable
+-		 * programs and uses tasks-trace-RCU.
+-		 */
+-		synchronize_rcu_tasks_trace();
+-
++	if (prog)
+ 		bpf_prog_put(prog);
+-	}
+ }
+ 
+ int perf_event_query_prog_array(struct perf_event *event, void __user *info)
 
----
-Qiliang Yuan (3):
-      bpf: Defer the tasks-trace wait of perf detach to program free
-      tracing/perf: Wait for a normal RCU grace period on kprobe unregister
-      tracing/perf: Skip the tracepoint unregister wait for uprobe events
-
- include/linux/bpf.h             |  1 +
- kernel/bpf/syscall.c            |  4 ++--
- kernel/trace/bpf_trace.c        | 17 ++++++++---------
- kernel/trace/trace_event_perf.c | 10 ++++++++--
- kernel/trace/trace_kprobe.c     |  5 ++---
- 5 files changed, 21 insertions(+), 16 deletions(-)
----
-base-commit: 54e3802a0d7f58b8f0c0a79a58d01814961da899
-change-id: 20261207-wip-bpf-detach-kprobe-gp-bn-73b7e4d6215b
-
-Best regards,
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.43.0
 
