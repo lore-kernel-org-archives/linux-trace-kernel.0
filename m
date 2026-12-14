@@ -1,134 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241218;
-	b=IZd1ECEEbti84HSOVe+9lcOxPZ2UgQBHncMPCmdOYfe+v1ctgkZjYXDevdCrKv6wvcmC
-	 tZffEL4SP2inLqeoz8N8Q6f0aZ6pvRk11pKsm0Jc55JvHtvVbIJ5csfiU1nZsEs70TW/r
-	 mv+N0pdF5PjGHzBRpUW7tPYFBZAbqY1UEJgVvN67eqac+XM/9k/Zn/gZwqBAnWTaWpBuq
-	 IZfDozvLbO/nLAb4YAza/Pnbt4D8/3Tp5DGw+hJKs5GtgUh5Q1PD81EK6S9zTyfjz2jh0
-	 KH0ylaL0nxyaOYK2A7Pry9IfnYXkclZcv+40BH/aIyZF6WG5ks4Swli61teEJe22dwg==
+	t=1797242604;
+	b=yYsDyNQGpjXwKEVqjaM//sQ5pDvzVsOVc5fcdNHQKBImTGtx1D18KWoMd1kdwJpePiT9
+	 eLiMVU6xdfJRKmuWH61/zQD17HafyiY1t5ldiUsPCckGzjpEI0+22tay6zIfmiV/yq2cA
+	 QLHpNGqMehwidQj+lIR4aiQVHF38K7CCdUuXfwahXKZvbCbcq62X1wcXEJewmNQUsIGwZ
+	 jCxDxG2ikLnE/Vvzu01KOvGvNrm5fLJTa62eR1inALtzhjIt9pBXO/VMTXfnJmygdwrgq
+	 TBTCe89Q7gRr2C9SWJ2cNwCdcSB0DfdBpxNf3h9aEZiRu3JhlMp63kVvZXFT3yx+udg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
-	b=1kI4K2ejYNov7MM9YWz3r0PwHDWB+fC6q2hZhrv4OcZ3X1/Dbr5vbh6mAW1m8QxAjNLK
-	 Dh3JLvT4zs6/tSAnqDPO0ErW9+ywwesKJzBUTVvx25URK6HTJKmNE55cbiKUILy8qdbNF
-	 Njbcco1gOPcN3uZVtYVR6hLcWIL7C9xYS4NQl1JtypRjXww+5UAlH6au75fLuMRDY+e6S
-	 imgHQQfj99ajNZeEBikISfC3dXgi5mh3xuM0MHJvwrI87VWUNS1soPR4FIfbeTbpc3KyN
-	 l+ntwvv8c7qfQoingy0e82xdQuFNDlfnUrwZBxuK+8s2+8hpe/HQXLIDogjJ0SEe2Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242604;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
+	b=h5ypwZF0vJD4spyAbCjnephhwq1Yfapxv5sF480UTtZjPYNJY+v6O4sM2/PuAWsoaLbm
+	 yYXWzDVIGLGa5Hc1zYbdC5NEgHBtQWConR2dvgdj07Lf4r4pmGhawFu8tVH0TZmIYPxL5
+	 QSh5D/jPpCrnLk+jehmH19cjUJknNJvmewRxI3oXEMowHhyE5xWZsETCJ4ecA6Gj/k5z+
+	 gh98CD//53iH0Cmd2XUhdEAQtkZ5U8mq0+TN0ZPQLMq11odImfUuW2wiDv5hZgFHph5Un
+	 u2Ym3YEp3DEtyGym6TONVc2jEGYIvm/rtgzM6yirn8pa85VbhV1hbIpHGyQEFagTvpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bro/h44Q";
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AF1606A32D
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AF1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7C606A31D;
+	Mon, 14 Dec 2026 10:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bro/h44Q
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1627929f8f.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:40:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
-        b=bro/h44Q7nOn81u+8e2cYFNHK3pBxq/9PKM7O/HDjLXIGzkj0G+ufO8ZUlK4MVD/nl
-         Z2tbTJ7vc9DprN+mmZxzYhxwqX7YOg52q9Avu9pK3m4SaeuoujOZTlU+MIvIlqrDsbsx
-         mCCe1sequKkM9KAILzAprsSr+K5EK941BVEeU1K8f9Ma152G0glDvzRGQvBqBVV6OKHK
-         M+gcBCk5YRReu75mSAxWZTXiFRl5RaCRfgVDgkEpzBiYf5MwSBowFxJwE6q5PMPA67oy
-         ZIR6e96h3+MEIjSCP4c9pMfz0meyNDtN+RwnDgtk6R2gtWXWkyL1YRlGL/RhRX4SUTrb
-         H0Ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
-        b=2qR8+sFlpYaiWRETthfGKjkl4g4PRXMcms28ONFfnDEHoWtQ7dSAhpepTA/xe9a+j7
-         DZHFCv3+UNyWX5elXaA1veto4S9s11F8Xy35EOSzs0LHLg6ss0eXTbynLBvKxovJc4qv
-         w5N652TPpSZV9BntcHaQUesA4wf28mD3oURgebPuRLQ/nrjB5ccZtLioGrydMjBR1r+Z
-         +64mAjakUrW1BuF2REv/MK+yw0fek68EsFW/crDFs8Uw8W3epBtXdYn984JfDmb6+2N7
-         cUB+49DGbIzMPMKLq3YkYYs95xBrjvnY2A3dsS7hM81ocYslMhMZ38FGjryEqelAg2QH
-         6A3A==
-X-Forwarded-Encrypted: i=1; AL+hErHxTsd36eZMigmQeUtdRamn/cfV3iXeNq5f1FtmaU4x28QOHP902JQLKbKJG4+Od8/0WJNkISVhatsBQaBheR7J5lA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8KOs2LCFbT9dTldsw6/wJ+o356xRi++HACVs5NGE31v1RpM9q
-	w586fmy0NA6Q0QtGP1aQxgS/BzeK0/G4Jnv6p6piAhpoSDtOY4sKpZvQ
-X-Gm-Gg: AZFdTZfGdQn9bTaF9MoJgf3rDa2+NCLKOCe7etfxzZ+eomqK6oVT8jy1ddZ3BTJhtwj
-	sjJy6gPiu4ogAAMyIcR7hEyBTuT/eRK2sS6wbL+kN02nFQZBayGuPUcbqUj/g+Tg8w7DZT6r3xR
-	h8TlHc2755jrIKxzAplv3XethwaV+ki8cyFZY/lsZ0krF3u+6/rFBlehl+b9RsVVntI9U5OB9fl
-	evIbHEHUrcx7ki9z09UUJUp8hfGGqjsRM9suN+rmon1LPItASvVzKxYkEuMEHSdktYqo8ubrVWQ
-	JVrGbjeFEnGo6wX4Cx0MB7ny/MsbpzEUpxLR8tVvIyaZuTq0QxNzc5juxXDHsu5J0skE8mY5KHn
-	Rl6FCgzgclxu2Q/i7B/HQoNyQaqxAT24uZRmvCYp6zu2bJHYivueA1zE0Xon8VhZQC4Wbpoi1Hx
-	N6Bj/8PH6fAJ/Bj+tx/S5uSplUeVVTdG7rWEc55AU8ud2xrU0ozt5OubwDWW0tuWxrNBQDIGcrX
-	HLVryn0SYgMGDTdlhIWZfWReQ9CfgFFZd2rLdZoWapqMbxlUXGOY6DNVi08sUYPCDoN49BHeYoN
-	fg==
-X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
-        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Mon, 14 Dec 2026 10:40:11 +0100
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D641F00936;
+	Mon, 14 Dec 2026 10:03:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797242604;
+	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NbtfANcs23Fdh1zoZDm3DCLZp3BiPqe6B7v3KtndH0ykqJ+7DGWBS+2+pKc73FYMB
+	 Rk1MPDoB1pFDAHIAtkBHa9dCZaxvqgup6t8BcH7vYSA7g4YEBxsO5O2ZXqJtQtByBp
+	 VyI2+zAIzEB9nz1+CkBkS6au5eR0QK/9N+WF8hu5so/qSXTG3qdv+cFvmcyzAxNDff
+	 TQhpGqkdR77ebCAprZGvFHzdma3NpeRmz/xynqmNHMwA0ce7iM13o9855qjIiRgIb+
+	 X5iL8j3S9AaQskd0SPRZEeOyRS2Os0dsekdYDf2BqHZirDBzi9SAPiNz5Lv39sQcX9
+	 9/YhU+8hBmzCg==
+Date: Mon, 14 Dec 2026 10:03:08 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
 	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
- can't be unmapped
-Message-ID: <ax-5e60hEViZVZSn@krava>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <ax-7G6j0FSo5NoCF@gremlin>
 References: <cover.1796862702.git.chris@chrisdown.name>
- <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
- <axrwVvcMM0ROzTFG@gremlin>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
+ <axq_lF4hftlq50IK@gremlin>
+ <20261211114524.5ce24fe2@gandalf.local.home>
+ <axw2Y8yWLYpODdz-@gremlin>
+ <20261211140704.755b7980@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -140,72 +91,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
+In-Reply-To: <20261211140704.755b7980@gandalf.local.home>
 
-On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
-> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
-> > trampoline it has just created. The next patch seals all special
-> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
-> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
-> > and warn a second time.
+On Fri, Dec 11, 2026 at 02:07:04PM -0500, Steven Rostedt wrote:
+> On Fri, 11 Dec 2026 18:19:26 +0000
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+>
+> > > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
+> > > been a very good reviewer on those. Because what happens is that the bug
+> > > fix being sent to me can cause another bug, and Sashiko usually catches
+> > > that.
 > >
-> > Nothing is really leaked if the trampoline stays mapped, since
-> 
-> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
-> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
-> whose whole raison d'etre was to eliminate a leak.
-> 
-> And this seems contradictory to the documented requirement of mseal sysmap (even
-> though it's already incorrect in practice) that you're not allowed to remap or
-> unmap special mappings over their lifetime, but here you now are in fact doing
-> that and just hiding the error?
-> 
-> That seems broken?
-> 
-> > get_uprobe_trampoline() reuses any existing trampoline which is in
-> > reach of the probe. The failed optimisation has already warned as
-> > well, so let's just drop the warning on do_munmap().
-> 
-> But the warning is now a direct product of this not being sealed?
-> 
-> This feels like a lazy fix - honestly I think the series must actually establish
-> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
-> to unmap if you really want something sealed, or if it's sensible to unmap, then
-> don't seal.
+> > Yeah that might explain some of the difference in experience
+> > here. Obviously get plenty of those too in mm, but also feature series as
+> > well.
+>
+> mm is also a much bigger subsystem than tracing is so I can imagine you see
+> a lot more crap than I do. I've been very lucky as it's basically 3 to 1
 
-ok, I think it's better to keep unmapping the trampoline when the
-optimization fails.. is there a way we could seal the mapping only
-after the optimization succeeds? from that point on it needs to
-stay mapped anyway
+Yeah, I think people seem to target mm for some reason for a lot of this stuff
+too :)
 
-jirka
+> signal to noise for me with the AI patches. The bugs they find are
+> legitimate bugs. That's probably because there's a lot of rarely used
+> tracing features that have a lot of bugs in them when used excessively.
+> Specifically the histogram and synthetic events (which really need a full
+> rewrite, and I may even use AI to do that! ;-)
 
+Yup we're seeing 'certain' areas of mm we knew were iffy getting actually very
+valid fixes, so alongside the slop there's some good being done there.
 
-> 
+>
+> I usually send Linus fixes in two or maybe three release candidates. Now I'm
+> sending a list of fixes *every* rc release! That has never been the case
+> before.
+>
+> It does make my workload higher, but I actually like the fact that bugs are
+> being fixed. Even if they are for rarely used features. I'm working on making
+> them more known and using them more.
+
+One hopes the fix wave will calm down, time will tell...
+
+But valid AI stuff != slop.
+
+>
+>
+> > > Please take some time off and relax. You deserve it. It really sounds like
+> > > this is taking a toll on you and I do care about how *you* feel.
 > >
-> > Reviewed-by: Jeff Xu <jeffxu@google.com>
-> > Signed-off-by: Chris Down <chris@chrisdown.name>
-> > ---
-> >  arch/x86/kernel/uprobes.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-> > index fc07bcd0f462..f3e99ec2c635 100644
-> > --- a/arch/x86/kernel/uprobes.c
-> > +++ b/arch/x86/kernel/uprobes.c
-> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
-> >  		return PTR_ERR(tramp);
-> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
-> >  	if (WARN_ON_ONCE(ret) && new_mapping)
-> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
-> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
-> >  	return ret;
-> >  }
-> >
-> > --
-> > 2.56.1
-> >
-> 
-> --
-> Cheers, Lorenzo
+> > Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
+> > irate, but at the schloppers more than anything/anybody else...
+>
+> Hey no problem, I fully understand your frustration.
+
+Thanks :) Will buy you a pint at $NEXT_CONF :)
+
+>
+> BTW, completely off topic, but I did order your book and received the
+> digital copy of it, but when am I supposed to get the hard copy?
+
+Ah well yeah :) Let me say that I am as eager as anybody to get the hardback,
+and sorry to everybody who pre-ordered and is still waiting.
+
+So we're currently still in the edit (though making good progress), and hope to
+get things sorted early next year.
+
+Hopefully you should have access to the early access PDF which has the full
+text, albeit unedited.
+
+Thanks for buying the book :)
+
+--
+Cheers, Lorenzo
