@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269476;
-	b=qfBFvPWzCyUmmoJl5LE6gvtue7KRVzOdVbTK8i21J//MTyQcniqzcBdCeIBVeWfc4mTy
-	 8Ax6pyUmiJm/vkfTxoAyFN2+sMT4j0fMNBXhoy//D/pouZeNqRB7rqQ/1WYx80mUEZxxg
-	 q6+bLuORyoiohdzbCqqtKFdRjtYXzhydkdvX7bYQkSGJyabTujPDlncQEYjXEG2g5Lrqh
-	 gzSWwkXDxXhP2DcAb9XQv2MyPNFnx/nLZJFeJA/x4N4zWf0SZDXPgHr98QrW4nORpdEmE
-	 VEcTVvnW9JJyKBQsZOjW3eaoPWVGePdPaeCHOvTmB4ZLciyPpDa0cG2r4sXn4zTpYiw==
+	t=1797269906;
+	b=eT+es+z8t8KPl1PGdLQCXnfH+Ml4HCMU4KE7E/ap4buEOeykRCnZ/PXW3PXY5/U/Bnzl
+	 dqbUkx+kpdqYiLL+AnNt0R3Hgi2RxwGjkox+fJBKbbHseqAkZZ6ejoJ7vR5sy8WF2YXnm
+	 MQL39dnTPjVS92tOFD4U6/U3D8DJ/TRh2xhA/mcVnaP+1AudPccsHmOI4TuOrR7k+FGoL
+	 2AKsGoDEyvhZyGp4osDd8n5ZvpZ9BW5bKJxAGNh/IPg4pNjuubp2sIR5zkitrYLkf7TcM
+	 WQu6otRN9ixJvw5fgGCFt3+vij3aHYI8p6EX6qPtFUnKL8VJNM8nRFBORKh/5jWc+7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZbOUvTWAOPxoFCWcCks131+NFDX8JXj9AvmP8i//3YE=;
-	b=Q+/kh5cq3PhMCj4iKtESSg98PYqB/Lvm9QwvqwoKBiPzD108hDQ9goTUyKuR36jJVLNU
-	 ovwHcCmjwmAxM/gnHZLlbTnyO02GtUNoZ1Mv6Xl/Hp23qRoxus7prvFOXidfap26bfWTh
-	 FEOUJBoXhF+8CxaH+Rpp0YyAIXFwqBZhBaJjti2YOtfFgBwbj3QvONAT9TAUDLKyup7sI
-	 U3Pi2IERu4sMQV7CbXROy2h23Ru7BLlWz5DCvsPa0h66mBm7KpRFH4U7DGDAPL9f50Y83
-	 sAmQPRYJiI6efE4iWFqYiI/FSVntteJ/eZPsaFy6mY93CQEP0CN4V2lr+STnphliRWQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/kWp49Pa+lzUUDN+aqfK5O0jJGXRbz9hNdDMpUCHazY=;
+	b=Ly6B46JNpI+ccaIxsYxsUfi9mtp74gJsNAUg7FlE6vgO1CGearizx5cLhtTTHELT1HEy
+	 0qS+OMiRsoyuYb2FhbVfYMzeuosyJu1ABYnz5uRKBMem9vI9gtdsGk47PFfjlK8jfJFUx
+	 QeeRLDr/ovFO0UHhnWySk+I8BNRDAJiLXzR5eaFUXwrBGqb1UCCEwS5Gap64JXpFwEe4b
+	 CU1us2wGrWa1K3JTXiRPWZOjbeoA3T3xgbr/vBZrshkzw84up8Bcr2HgNCVgIJUdorT1L
+	 yocEP/6z3K2FuyWpBfOy4wyzKL0gYRVivW8AzAM8ZEyyyq8fMGQZqfq6wM7DifS6hig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJxS4Ghq;
-	arc=none smtp.remote-ip=74.125.227.200
-Received: from mail-pi2-f8.google.com (mail-pi2-f8.google.com [74.125.227.200])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yV7wXZPL;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CE0606A33A
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25CE0606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED90606A32E
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ED90606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJxS4Ghq
-Received: by mail-pi2-f8.google.com with SMTP id 41be03b00d2f7-ce1bc87b94aso196512a12.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:31:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yV7wXZPL
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b589050416so5083675c88.0
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:38:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269475; x=1797874275; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797269905; x=1797874705; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZbOUvTWAOPxoFCWcCks131+NFDX8JXj9AvmP8i//3YE=;
-        b=aJxS4GhqWBsEEZ4Y8T1l5lWo6wdD60eo9CCfbcnkGSjXMFZ1LxbW8PXcUuqdrff1WF
-         IveoMnUJKD7nPyUFd9ItHripZALaNaSZz3uFr6H/OVdh29QWu+HxTL2WDoWOfqHvTAHB
-         udJYNsXOQcfaXak+Z7bTe5ChPqoQTsijStx3KTQmjGfetHu9+o0Es+oOtNk7e4QtY/lD
-         QI/lziFOU5lHzhAANIHJvkEC2OtgobHp0B+eIDsZn11o5pTMPDTwDBVnmUCPOnfn5Ifo
-         TIqLMbFJk+Vk4rieff4zjIgARPq98cfrqH0IrS803mlyfuENzQMFEziVGAR5qvFBqrpW
-         DMCA==
+        bh=/kWp49Pa+lzUUDN+aqfK5O0jJGXRbz9hNdDMpUCHazY=;
+        b=yV7wXZPLfO43eONKakzmtI4BWeaSKTnbCcnmxnZif0xk3obJruO/NrVlI0phVfd4lY
+         y9N49XJ51O7Q5dgnoh5wRL+b9V37tqCp3FVVv+ttMXcsHFL34ppUYLpM0nMgISpt+owo
+         jtN2t6VrVibWX/m6cMpiFc+2P6PtlvjRUatf1KQT7odLc/yMp/57+fxS39kOBE7dr/Vn
+         9xxI7nykCP8T4B7N21qcIJqe/kYfhqniS5ehNClrM+F3uUYu12kw2j0TM5rLx+8fCsKX
+         VfpA3VHlqLA+2myGw5Kc21zmEcSiseOaQHUBmNgfS6PZS18cIOAZ1+jRx/KUSeNWpgAt
+         gnEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269475; x=1797874275;
+        d=1e100.net; s=20260707; t=1797269905; x=1797874705;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZbOUvTWAOPxoFCWcCks131+NFDX8JXj9AvmP8i//3YE=;
-        b=C89VJwCSvAOhwPgycGOsSw59Hqz+ZkyCR/mj7bzlUjO9cT8L9BqmxTxwmlCCHHcKeC
-         KOTW7xnaWhn8uxvefqOKg6CTQLt6uinyMyC/TJbY3L0gDnMfVtRUyMd7qBZ2QelU3YEo
-         VcihsPoKzBfPkzaRJdtLfOwJt/BF5BksbB5gEtKhkzXzo5w1xk9MGgkzL7V1ETWqRBw0
-         nsve07a6P1qngJhSlXB5o+OW+pJtfGQuJN1m5oEaeA4JUEdUV9CUUsyxkEzKxEyEIeAE
-         nJKiZvuYNt7JqBQoa7qN2AHy0hcEv8EkkYRw/xqEIQAYir90h/daB/VCo0E4WpXanzck
-         VQ5g==
-X-Gm-Message-State: AB4q+uGYyfp53CoiMhBIjYPrHgZ37Xy5SQ7HR042uA7dUKh78M8+uAqO
-	pGnrhgiyaAZaSILGSgpWCMo/DAMawkfii7F2o19j5QsyBAq+34czCkG2t9ZGCZWjO8cKjf4L3mg
-	=
-X-Gm-Gg: AZFdTZcWNrsKmRQBj9ut22KPoLBq3ARsxPgJIQ+DYvUZit6MpCSem5BjUpYZobtaHvf
-	bJt3grNbDSr+qIgRDSXO5SR1GoEPxa0aNtzVVtX3OMEHMHtnN+gtE0NTvoY+V9BWoppwyLqGW0G
-	lqjXe/glmzN8TkWry3zkrI/3iKbyECNXC6kgPFU2UPfqSbE61L8oE57zf7Ft55vS9rXM7B+aa5E
-	371j3ssI65biMnxzNYM2VmlgcMHxLlW9l6Pyix30u9yLNY/x3J91uoy4lyDxN783fL18o9e2EPU
-	LxEIHD0kz7M1UjFyYfxFE2phGisS0MSYAxkqVZf9G/a8EMAk2x9416yhwh979GEccSDPgULkCWU
-	c6W/RYYw/2Ng66piWqNpLvtdsqJoMxqXrM+AmXgB/Wt4NiDoLW+tOBQbK9FoSYg3Hi2Mam6Lsnx
-	N1aridozfZoLOfuC4GEbPz4+zqkbp4uBlOnNMeJfC2v/FhorfuUrnA/okBUgLRXKF4SWoSJhVon
-	kgW+aFlQWcx4S4cd44uFri0PxDnjoV/knLPF+yqHaCv6iMWV2k4G0UkXy9UhVNHi9yyU8/s+sGd
-	1jXMgeXtqba7kbKoX3+1fl6cvfY35GI5pG/dxWuWZog2AZnahVzkesYNWU2PQorKLF5eBbIhFrv
-	f4Xt6BX2I2AM=
-X-Received: by 2002:a17:90a:dfcd:b0:3b5:7782:10fe with SMTP id 98e67ed59e1d1-3b8ea01143emr5317158a91.48.1797269475381;
-        Mon, 14 Dec 2026 09:31:15 -0800 (PST)
-Received: from mac (ec2-13-115-89-227.ap-northeast-1.compute.amazonaws.com. [13.115.89.227])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b5e527fsm937872a91.5.2026.12.14.09.31.13
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 09:31:14 -0800 (PST)
-From: mahuixin <enjoyyourlife615@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] tools/bootconfig: Return parse errors for standalone configs
-Date: Tue, 15 Dec 2026 01:31:05 +0800
-Message-ID: <20261214173105.84738-1-enjoyyourlife615@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=/kWp49Pa+lzUUDN+aqfK5O0jJGXRbz9hNdDMpUCHazY=;
+        b=WROS+vGTrm2pILI0SGiiB4g4pzn/Vg3Xb/u0sJPBtldmMWK0Is/jd4tVWNihCLHmmM
+         7ro/C/cxxUDLKVWHBTP1xeWk1gqHmFCE+E20NZNh95SPREUxo1Tm287HWa2wlvDffiCk
+         Moi1CBhk6UyibZi91f8XpEovoP23J2q10DpH5OuQZu5wBT1XOg1fcq14wKfBDnkuUhQp
+         /LhRp45zCqgVSLv5n5gsacAq6lRsJKm26v5AA37BcMxPogKlJ9SZbQCJxCsPgKmNQZRE
+         g770j5+SzZVul7TJlCGNpaoEGc8ri4XU6rrqHfud9LhxP+iz5e0i6hQoCPwdzkeNmvhN
+         x/YA==
+X-Forwarded-Encrypted: i=1; AL+hErE2te2lXoMS7aqrnYy2e3h8y2QL4Su/fUxFGYkZtbE1S4FHDE8XPl2m7MZSlv8yJPOx4kywc/+dreDJzOqREEMw4WM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AOWVHkIDgT//uxJlv4sWMLYEsl1s2V9MKLmfLfnP/TeWuuZIK
+	uyMDzWpUxn948pCtI3TKMtYZPbpMsfSRpix5HvVcsM1hl8R6fqRV1fXw
+X-Gm-Gg: AZFdTZfh/xwcaeVThQot1T+UzceZcK4XCYImM1ygngEJlztVrvmg26KIGx5UNgd4lx6
+	a464kwALzNWt09asLSttiIdh5XMsyXejJoBv2SAXuyYM/YrAsPwR0KbSL7GPIhAW8YfWlQSDVeC
+	oOkM4IIHes0gDnvRSEUPu8NFd+KWJcdgkN7IE+Dwa6XqRdShvkznI7ezu4TeTU3eG+S0ycco4td
+	aOxnwUoVvvHu8CAooA7aUB1tOSz+F/zNyirST1sE+Itc965uXfQOtWjvjyrXMqofLGxNkDNTZYc
+	k6CngXKNdzp5EBMujlVYZ2IjhmyVP5GrI3zpxW3vmLrSiihg+ZPQ1perv3oZslJPz0LQ3JZNsEh
+	MQqytL73QstuVojm83vcmpxrAlzScm+at0I+MgMg6kGC9XfVleDWGQlm3ya3K+Ht9jvNrmLI8/m
+	ooKAoQNlCNbCRb/4qd4F09Dt/71JXtL5UOFC+zHccoTnJeQgfli2lfVn5whSk8nRFrlXDyhLYz3
+	gaSEk6sI0QNf1tqT4iPFhxneOCa0EGuWmCmui5mq001XjGzrSZY3Q45Ndt7/huZAJLSSiPNC7Px
+	q1pJQnZtzg==
+X-Received: by 2002:a05:7022:b198:20b0:1b7:7abc:76f9 with SMTP id a92af1059eb24-1b77abc7911mr1192992c88.12.1797269904927;
+        Mon, 14 Dec 2026 09:38:24 -0800 (PST)
+Received: from eldorado ([2600:8802:b00:1f88::287])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm25888141c88.2.2026.12.14.09.38.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:38:23 -0800 (PST)
+From: Florian Fainelli <f.fainelli@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: kaloz@kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org (open list:TRACING)
+Subject: [PATCH] tracing: Batch evaluation maps by trace system
+Date: Mon, 14 Dec 2026 09:38:17 -0800
+Message-ID: <20261214173817.4179345-1-f.fainelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -96,67 +100,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a standalone bootconfig file fails to parse, show_xbc() reports the
-error but returns the file size. If the size is a multiple of 256, the
-shell sees a zero exit status. In particular, Kbuild can accept the empty
-output from bootconfig -C as the generated embedded kernel command line.
+trace_event_update_all() scans an event's print format and sanitizes
+its fields for every matching evaluation map. On a Cobalt Qube2 with
+1,074 events and 899 maps, this processes nearly 24 MB of format strings
+for 2,194 substitutions. Only one field needs a substitution.
 
-Return the parser's error instead of the file size. Keep returning
-success for an empty file, which can also be an initrd with no bootconfig.
+Pass each contiguous run of maps for the same system to both helpers.
+Parse the print format once per run and check candidate identifiers
+against the maps in order. Sanitize each field once per run and search
+the maps only for symbolic array dimensions. Keep sanitizing fields
+for events without a matching map.
 
-Add coverage for all three display modes with a 256-byte config missing
-a closing brace. The new cases fail before the change and all 115 checks
-pass afterwards on arm64 Linux. Also exercised Kbuild's
-lib/embedded_cmdline.bin target. With the same invalid config, make now
-fails and removes the output file. A valid config produces the expected
-command line.
+With event tracing enabled, measure trace_event_update_all() with
+ktime_get_ns() and report the median of three boots per build,
+except for the Qube2 measurement marked below.
 
-AI assistance: OpenAI Codex identified the error path, prepared the
-change and changelog, and wrote and ran the regression tests.
+CPU                                    Before     After  Reduction
+BCM4708 2x Cortex-A9 (SR400AC)      110.61 ms  30.00 ms      72.9%
+A20 2x Cortex-A7 (Lamobo R1)       1696.09 ms 225.47 ms      86.7%
+BCM1250 2x SB1 (Sentosa, 32-bit)    126.37 ms  48.97 ms      61.3%
+BCM1250 2x SB1 (Sentosa, 64-bit)    125.36 ms  40.00 ms      68.1%
+JZ4780 XBurst (CI20, UP)           1097.47 ms 210.00 ms      80.9%
+Alchemy Au1500 (MTX-1)             1006.61 ms 414.29 ms      58.8%
+88F6282 Feroceon (EA4500)           286.47 ms  97.32 ms      66.0%
+4x Cortex-A72 (Pi 4B, 32-bit)       419.45 ms  86.53 ms      79.4%
+4x Cortex-A72 (Pi 4B, 64-bit)       331.94 ms  61.30 ms      81.5%
+RM52xx 250 MHz (Qube2, 64-bit) *      1808 ms    452 ms      75.0%
 
-Fixes: d052e1c6909f ("tools/bootconfig: Show bootconfig compact tree from bootconfig file")
-Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
+* On Qube2, time trace_eval_init() with an explicit worker flush
+  in one boot per build. With normal scheduling, /init started at
+  7.27 s instead of 8.73 s. All 1074 event formats matched.
+
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 ---
- tools/bootconfig/main.c             | 5 ++++-
- tools/bootconfig/test-bootconfig.sh | 7 +++++++
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ kernel/trace/trace_events.c | 80 +++++++++++++++++++------------------
+ 1 file changed, 41 insertions(+), 39 deletions(-)
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 62d245c..5d173f5 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -372,7 +372,10 @@ static int show_xbc(const char *path, bool list, bool render_cmdline)
- 			pr_err("Failed to load a boot config: %d\n", ret);
- 			goto out;
- 		}
--		if (init_xbc_with_error(buf, ret) < 0)
-+		if (!ret)
-+			goto out;
-+		ret = init_xbc_with_error(buf, ret);
-+		if (ret < 0)
- 			goto out;
- 	}
- 	if (render_cmdline)
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 7e131b5..0411ba4 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -279,6 +279,13 @@ xpass grep -q "Brace.is.not.closed.at.4:1" $OUTFILE
- $BOOTCONF -a samples/bad-tree.bconf $INITRD > $OUTFILE 2>&1
- xpass grep -q "Brace.is.not.closed.at.2:1" $OUTFILE
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 60720d9236a1..9fa36ea1a4b0 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -3496,11 +3496,11 @@ static char *eval_replace(char *ptr, struct trace_eval_map *map, int len)
+ }
  
-+echo "Display commands must fail on invalid bootconfig files"
-+# A 256-byte file size would be truncated to a zero exit status.
-+printf '%-256s' 'kernel { loglevel = 4;' > "$TEMPCONF"
-+xfail "$BOOTCONF" "$TEMPCONF"
-+xfail "$BOOTCONF" -l "$TEMPCONF"
-+xfail "$BOOTCONF" -C "$TEMPCONF"
+ static void update_event_printk(struct trace_event_call *call,
+-				struct trace_eval_map *map)
++				struct trace_eval_map **maps, int nr)
+ {
+ 	char *ptr;
+ 	int quote = 0;
+-	int len = strlen(map->eval_string);
++	int i;
+ 
+ 	for (ptr = call->print_fmt; *ptr; ptr++) {
+ 		if (*ptr == '\\') {
+@@ -3531,8 +3531,16 @@ static void update_event_printk(struct trace_event_call *call,
+ 			continue;
+ 		}
+ 		if (isalpha(*ptr) || *ptr == '_') {
+-			if (strncmp(map->eval_string, ptr, len) == 0 &&
+-			    !isalnum(ptr[len]) && ptr[len] != '_') {
++			for (i = 0; i < nr; i++) {
++				struct trace_eval_map *map = maps[i];
++				int len;
 +
- echo "Mixed value and subkey depth/length limits"
- cat > $TEMPCONF << EOF
- k1 = v1
-
-base-commit: 8a0224da5f808694b1fd0d00e26f0c8dcad179b5
++				if (*map->eval_string != *ptr)
++					continue;
++				len = strlen(map->eval_string);
++				if (strncmp(map->eval_string, ptr, len) ||
++				    isalnum(ptr[len]) || ptr[len] == '_')
++					continue;
+ 				ptr = eval_replace(ptr, map, len);
+ 				/* enum/sizeof string smaller than value */
+ 				if (WARN_ON_ONCE(!ptr))
+@@ -3544,8 +3552,10 @@ static void update_event_printk(struct trace_event_call *call,
+ 				 * back to back without something in between.
+ 				 * We can skip that something in between.
+ 				 */
+-				continue;
++				break;
+ 			}
++			if (i < nr)
++				continue;
+ 		skip_more:
+ 			do {
+ 				ptr++;
+@@ -3640,33 +3650,12 @@ static char *sanitize_field_type(const char *type)
+ 	return ret;
+ }
+ 
+-static char *find_replacable_eval(const char *type, const char *eval_string,
+-				  int len)
+-{
+-	char *ptr;
+-
+-	if (!eval_string)
+-		return NULL;
+-
+-	ptr = strchr(type, '[');
+-	if (!ptr)
+-		return NULL;
+-	ptr++;
+-
+-	if (!isalpha(*ptr) && *ptr != '_')
+-		return NULL;
+-
+-	if (strncmp(eval_string, ptr, len) != 0)
+-		return NULL;
+-
+-	return ptr;
+-}
+-
+ static void update_event_fields(struct trace_event_call *call,
+-				struct trace_eval_map *map)
++				struct trace_eval_map **maps, int nr)
+ {
+ 	struct ftrace_event_field *field;
+-	const char *eval_string = NULL;
++	struct trace_eval_map *map;
++	int i;
+ 	struct list_head *head;
+ 	int len = 0;
+ 	char *ptr;
+@@ -3676,19 +3665,24 @@ static void update_event_fields(struct trace_event_call *call,
+ 	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+ 		return;
+ 
+-	if (map) {
+-		eval_string = map->eval_string;
+-		len = strlen(map->eval_string);
+-	}
+-
+ 	head = trace_get_fields(call);
+ 	list_for_each_entry(field, head, link) {
+ 		str = sanitize_field_type(field->type);
+ 		if (!str)
+ 			return;
+ 
+-		ptr = find_replacable_eval(str, eval_string, len);
+-		if (ptr) {
++		ptr = strchr(str, '[');
++		if (ptr && (isalpha(ptr[1]) || ptr[1] == '_')) {
++			ptr++;
++			for (i = 0; i < nr; i++) {
++				map = maps[i];
++				len = strlen(map->eval_string);
++				if (!strncmp(map->eval_string, ptr, len))
++					break;
++			}
++			if (i == nr)
++				goto sanitized;
++
+ 			if (str == field->type) {
+ 				str = kstrdup(field->type, GFP_KERNEL);
+ 				if (WARN_ON_ONCE(!str))
+@@ -3704,6 +3698,7 @@ static void update_event_fields(struct trace_event_call *call,
+ 			}
+ 		}
+ 
++sanitized:
+ 		if (str == field->type)
+ 			continue;
+ 		/*
+@@ -3762,14 +3757,21 @@ void trace_event_update_all(struct trace_eval_map **map, int len, struct module
+ 					last_i = i;
+ 					first = false;
+ 				}
+-				update_event_printk(call, map[i]);
+-				update_event_fields(call, map[i]);
++				/* Keep disjoint runs in their original order. */
++				{
++					int start = i;
++
++					while (i + 1 < len && map[i + 1]->system == last_system)
++						i++;
++					update_event_printk(call, map + start, i - start + 1);
++					update_event_fields(call, map + start, i - start + 1);
++				}
+ 				updated = true;
+ 			}
+ 		}
+ 		/* If not updated yet, update field for sanitizing. */
+ 		if (!updated)
+-			update_event_fields(call, NULL);
++			update_event_fields(call, NULL, 0);
+ 		cond_resched();
+ 	}
+ 	up_write(&trace_event_sem);
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
 
