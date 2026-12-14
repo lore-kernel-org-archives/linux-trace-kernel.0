@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279685;
-	b=JKQL1K1UOmBDyoG/j6R3z+HA0Ch43tMpg04CFGNnuDlN6gck1OCKCvJzCEVpRyFL22ug
-	 9E+qExrWqCB+X10Eq9CHYgsNHzBwZbYinbEUMQqdylhnWAa3NWurlkznk5c0XYav5yR2V
-	 8FA5c5scq6bn9NWFGMx4Pg70t1yc1mkGAaxOqsSBzRO9O9/Iut5A/7vAjz9lvqf1dBtip
-	 ntGpc4DzpEpWo2LSMxzrLAB19nlEb2ttsrNJZZ5OQ6U6zAlTxg0QkUwR7h/q28USoWI37
-	 tN0QQRsa0ngUZpkxWyz5EmYRoCR+4roUOqYcCJ4ZqeTK/HtvyXWLRghkHqYJh2CR3vQ==
+	t=1797280057;
+	b=JH8xQM4T+EkA5E0q8P7o41yyfhMYJIk+KXka+dEyBXeyAXv2nGo/+Iq1rmIsjsikjRiW
+	 H9WTOuHSz31JoSMeWvzCwnLn07fopdzei497NxGuUo70UiX1pzcsYHAkNmoMX0mSe7fJ2
+	 kXaI6lUjeCeHmL5dNmC1JJnhdyxk1sb4UEneKJ1smx5iIIyMhRjf2M8p8bAZDZctfh2ff
+	 mHZyeNt2ep4cqqqrd7YWkbqsdtod1bgkhcH3qVf8KTiRuQJRQYg5WWPApYUMpdfz2dFN2
+	 y2VYxiACnbO/muIi/mk0ekOhg7kdQJe3iK/IdYGMOYH5wSxXldIdwYjeraUzxq0kQEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280057;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=t/C3/mOVt1tOVaZkJ4YD+7tWk5LbaEC6lCy6DuEXMpI=;
-	b=Vy4aNgQ2pqKfvai09uF+9kwRf7NtRcOGQX4s1jqyu7/xgIPlGFaqOo0fWbMzC8p136Ec
-	 GeHRdJV9i3JY1wChroh7TxQtinPjzUNpnkzVY3UXsNz5S4i3PZ8m6sdY/CXL2DUXiRBas
-	 HbhP8vTgYMeblNyjbPgp5iAm6W7GeqYW0rzHzXXgWSiwn3CUoNhQCPRlmjeX0iIf0SFRR
-	 wjD4/O4rdVq0Z++903xx+drz+bRTrEvs/PObu1PG8be0Ma2Ifn5iE91Sma2kqcTYc5R0w
-	 sAbU/QVScaA8eesxoPk7bYOP+FDqheCdbVW3WIyv7guzPxfC65a4ORmHFqhVtywFpnA==
+	bh=T/u6jg1z3iEKDHl0CsJ5KOldd8y+M6O8xZVD6qsLyzQ=;
+	b=YuXzNq4LX6CmUuq83WTWDgrlKo63kyd9MzXG9QWMGlg8SHYpPO4Vtc1zXHfhtriCWbQc
+	 5TdPmfAdohBePnngBVRPdAjgWZYEjudLscBdV0VBwRbq/Zjbzt74UyvFNya5seSFVuJSP
+	 5nxIKsoM1HBNGDGplqHkxZ+lUvxKCZ8R3TqECn0t/pQGIfHRuhU13wSYXoEPf3ZoBV/3P
+	 4bLI1sqwBW2pO8fNTfRX/fmPYxOMTwwElymTRkjfvAhZ7WZjrgYdHMzyWhPOqg7WEzCi4
+	 r0A4I6JhfXksO5unrVqZ/spXNt43Q8Tl2yOp1Fp0iYinqdard7CK/Hg7bRz/sT8KH+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=MZet3uS0;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zb4s9ZwD;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ECC606A31D;
-	Mon, 14 Dec 2026 20:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76ECC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5970606A326;
+	Mon, 14 Dec 2026 20:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5970606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=MZet3uS0
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E869780539;
-	Mon, 14 Dec 2026 20:21:22 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 40A0617;
-	Mon, 14 Dec 2026 20:21:21 +0000 (UTC)
-Date: Mon, 14 Dec 2026 15:21:19 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zb4s9ZwD
+Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id CB952160B7E;
+	Mon, 14 Dec 2026 20:27:32 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 3D67F1B;
+	Mon, 14 Dec 2026 20:27:10 +0000 (UTC)
+Date: Mon, 14 Dec 2026 15:27:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Tomas Glozar <tglozar@redhat.com>
-Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>, Daniel Wagner
- <wagi@monom.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [GIT PULL] RTLA changes for 7.5
-Message-ID: <20261214152119.356cc34f@gandalf.local.home>
-In-Reply-To: <CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
-References: <20261211125813.1140637-1-tglozar@redhat.com>
-	<20261211102346.6101d5ae@gandalf.local.home>
-	<CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, x86@kernel.org, Juergen Gross <jgross@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ bpf@vger.kernel.org, "Paul E. McKenney" <paulmck@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, Tejun Heo
+ <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon
+ <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, linux-arm-kernel@lists.infradead.org, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, Huacai Chen <chenhuacai@kernel.org>, WANG
+ Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, Russell King
+ <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>,
+ Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz
+ <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, Arnd Bergmann
+ <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org,
+ Michal Simek <monstr@monstr.eu>, "James E.J. Bottomley"
+ <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>,
+ linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, Chris Zankel
+ <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, David Hildenbrand
+ <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, Anup
+ Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+Message-ID: <20261214152708.56270e66@gandalf.local.home>
+In-Reply-To: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+References: <20261208212023.2149318-1-song@kernel.org>
+	<CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+	<CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -62,44 +90,44 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 40A0617
-X-Stat-Signature: j7tw1t4i7ud9szqgj4dmmpmfzororqmh
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: ghauert6e41nppt185k1fbdkw5cri8h5
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 3D67F1B
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/AOWMWGZbwx2BtlvjXETisK/VXrJgSdik=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=t/C3/mOVt1tOVaZkJ4YD+7tWk5LbaEC6lCy6DuEXMpI=; b=MZet3uS0x55yldM7wQZNOUA11NxSjdlqTrCDMi9U+7d2n7fpacC/92AsdGV7O1uOFFzt39eWxBOpruyEjjP+4T6I09+xd6TkLERV7nlCXMkQu9vH2WpHQfnnze3oF5VxAcTewAoXDxeeLjglXRL0DBs5CqVOmVJJ6RJ0kjvF66g=
-X-HE-Tag: 1797279681-885616
-X-HE-Meta: U2FsdGVkX18fLnrSvFhbZwLIn/yYtTwsT5a3Wz4wrcfP130OMi1pBa5pG8uAVzbPnkmsn8UvpyL3OolPNans2N04varrPCR3k6pg25Sf3AfGPPOCsraolqZHp+zv8vuMcwSWFc1tTPeGgOK7zpt0LsMs2c1e+PeOJDlJbm/8/ab0+eygWI5ENDumSTRt6dzzftiHIr3jBzNWfATsE5htgT+bCd/IA8cuDHstuS2wgWBvExju94lcJzKbQkgJP0EqcqmnocczTgY4bUxR8tb/UH37/81r44mUGlGTSypHFZN5+zhW7jBnPAcYFXLjmLjlOQXz1lU169es2mIdrv7+rc+FKmVFdhlF
+X-Session-ID: U2FsdGVkX19r8n2jPt165Omq+sxdDy939uDdbY8PB/Q=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=T/u6jg1z3iEKDHl0CsJ5KOldd8y+M6O8xZVD6qsLyzQ=; b=zb4s9ZwDoK1mfG05JX/BjK9KsAM2Gz5DTl+DCvCfioXLS5CC70l8gdSkCzWu4Ji0b5jGv6c5KT1RcaWP+olEebyKIj//IZ5iuaXiUv2NebC85D+fl8/HqAKU37kCjplD5yrv47ZvULz5jVR97YLkC5DxUoanAZqlrKUlq179aWU=
+X-HE-Tag: 1797280030-478856
+X-HE-Meta: U2FsdGVkX1/x95XFJNRrt6GluZTjKEs+1NIfpmeYlx4VRJ+Oy728YxsWOcFMSOYkAsJ1A1dvClNwRpWtGEdDIF7iEnX53sm5xMqn11u9faDuOd28VeTOE0EsYwAA54ucWApOG0qY8OI2qhlGEtOIA4Ieoa4pkg0lzr5r9QohM0xqQHcQiEuccChfU6hivzvPt7qRLRmf6RmOtvwm4yXZtbUGC8y4ulSOiUVseK887ACRLj0WZA5TkkRMZBQgLYHMsltTu9N8HJWveARhhG/Lb2qr46+9oxqPacGXsSfCT9fekqLhA/0aG/IbG47Fi/Vit+ZVQb4aOeqlnpJTk5RxCVMIMd+NINKC
 
-On Mon, 14 Dec 2026 15:36:33 +0100
-Tomas Glozar <tglozar@redhat.com> wrote:
+On Mon, 14 Dec 2026 10:48:15 -0800
+Song Liu <song@kernel.org> wrote:
 
-> In a Ubuntu 26.04 container, I get the following:
-> 
-> /usr/bin/x86_64-linux-gnu-ld.bfd:
-> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcheck.a(check.o):
-> in function `tcase_create':
-> (.text+0x1c6): undefined reference to `floor'
-> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x1d9): undefined reference to `floor'
-> /usr/bin/x86_64-linux-gnu-ld.bfd:
-> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcheck.a(check.o):
-> in function `tcase_set_timeout':
-> (.text+0x6ba): undefined reference to `floor'
-> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x6cd): undefined reference to `floor'
-> collect2: error: ld returned 1 exit status
-> 
-> libm seems to be missing during linking, somehow, on Ubuntu only; on
-> Fedora, this is not an issue for some reason, for example, the rtla-ci
-> script builds unit tests without issue on both Fedora and CentOS
-> Stream containers [3].
-> 
+> On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrote:
+> >
+> > Hi Masami,
+> >
+> > Could you please review this version?
+> >
+> > Hi Steven,
+> >
+> > How should we proceed from here? We are already at 7.4-rc6. Shall
+> > we add this to linux-next soon? =20
+>=20
+> Hi Steven and Masami,
+>=20
+> Could you please share your thoughts on the plan for this work? If we
+> decide to delay the set, maybe we should land some of these
+> s/inline/__always_inline/ changes soon?
 
+I would rather have each of the subsystem maintainers pull in their own
+changes. I could take the ftrace ones now too.
 
-Yeah, but it should build and run on both ubuntu and debian. Can you look
-into a fix?
-
-Thanks,
+If they do not and they have no objection, I could get this ready for after
+the merge window and make a release shortly after -rc1 or -rc2 comes out.
+Then we can give the maintainers the rest of the release cycle to complain
+about it.
 
 -- Steve
+
