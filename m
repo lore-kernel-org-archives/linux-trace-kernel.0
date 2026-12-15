@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343556;
-	b=BCYN+zyymXSY4vqkwH36V6qWgEVchXsbPOPUuaO46vQk/UcwTJyWwsg2Q77por4YiagJ
-	 q9BPZyUu1CATxIfBo+dWaUVcwpHlvNQyaDUCRJbVYj5D1kHGozGX3bTqRZjEp3we2q1C6
-	 +YIGJ8sMue06ntFu8etk+Q5A/GAQZ/XY56CV9KARXzd3mKoD3vNfupLt4avhV1B2a3r7d
-	 M3B0DEpS6xYEc8Npi3avSmQCMgGccHk7VRZaJk6gnM2+imDT4YQLeHDJTPsfPnlPREY1j
-	 IWc2GYJUV+M8aWPZy6Y8kcIxSwgrMd/Usiu0CjXgQ6D2fWjifAnuZnWVMrENCF8QBVw==
+	t=1797343582;
+	b=Vn+hEqx34iFiTLRuyZFOTB0escb4RUm6BQ/wfpMdh1fGLUUqL6Ca1ZYpk0FEmpwNnVHI
+	 JIy9Kb1diEuj2cRYbka6g8C+BaE0nKikxJQtuPIoj3rCbaL53hTWlNpxY/ExlwK8Gkswq
+	 LfnekrSGPIxx82VGGyi9UUzkh4Uod0N3YOTVayxVH1mHpADGVXpH/OtLkQxBfyU8kC7jZ
+	 WHj95UikT5xhaCkIKDjWLhaYXG54nCQmBxB6q1x8srRVAw8VcQgG7lZaok3qocYANReVN
+	 nhvTW1L97sg6JKSZWvB5AQNCpZB2mwGlmJgX2DNLvdgm4LpBimOgR3v4h6f4naj05WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343556;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=f65cBwDiYmpeah79zBlHTOXApWGIaLER8ywKcWPBGZo=;
-	b=gwDjZ3FdwEeJW6AU92xcT+YeLEif5hzBrhWzosjNgP8ApsgNKlI4Pl2RmKAyAGA2hMNb
-	 p6qQYL58Imatjo3O7IKtrx76Dms4b8I5zH2zJuwRqgU+lU5dnp9sUKfW1SuqH5G853flT
-	 PKl9mXvWFuAKtSB5iacegeu80Or82ikTPnMRBs4v6z5uABqWzZxc+nW5Cqt3AAiFGtb+5
-	 oz4Ekh9ZLLbPPiAD8x4X7mtKcMoDoKByTHjCQ3gDWJ3am7MCmbcIqKfZJn2+ayBHyggC3
-	 jx6/0GpMPumFJuQMR13V7aC/jqJxSDqfuGM+qa9aUwnlTQJTTLhWVmW9iEWdqGNs9Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343582;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gXiYv6P5U91NZuYBk3ziw1/wplnlU05HwFgl0UWvcw4=;
+	b=wO7np/fSoUs5ZsdvoYPMC9hh+Bj3ZTuaEGrqKS6oTGO9iTThhD2ql9Zmrz1gdONXs6Pd
+	 DuYYcIHXLYhcVXzSnhmjt3mm57U0XeK+gaHMuQwLSs0jAJSgv0Aw1pYoQzFgo9esQqLqP
+	 Zl5mlW7gw0Va5Y+9mfMNltIXwlcYYmEQoQbaivsqO50QAsRwMx9/sJN/EJdotPnNhzOCz
+	 pHtk5Ds+iDWpCuKvDWHvXEBD6lvo3p7WCCsicDJWrpBj/I9gTJGit8KahtYxOTei4OARY
+	 NpkGG6pT09Qil4/oPg+41vu2XYhm0aD9B9H9L56/VN0NMkrYvW9r5KXhFtQOWXSrn0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=x1MrKMh7;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LD2/474p";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D32F606A31D;
-	Tue, 15 Dec 2026 14:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D32F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC77606A31D;
+	Tue, 15 Dec 2026 14:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=x1MrKMh7
-Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8BCBE4071B;
-	Tue, 15 Dec 2026 14:05:51 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id 915DB20027;
-	Tue, 15 Dec 2026 14:05:49 +0000 (UTC)
-Date: Tue, 15 Dec 2026 09:05:48 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Gabriele Monaco <gmonaco@redhat.com>
-Cc: Tomas Glozar <tglozar@redhat.com>, Chaosheng Qu
- <chaosheng.qu.linux@gmail.com>, Daniel Wagner <wagi@monom.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [GIT PULL] RTLA changes for 7.5
-Message-ID: <20261215090548.23cdb515@gandalf.local.home>
-In-Reply-To: <a3f42828ddcedc53161ff1bd62b0ffdd83f6bd58.camel@redhat.com>
-References: <20261211125813.1140637-1-tglozar@redhat.com>
-	<20261211102346.6101d5ae@gandalf.local.home>
-	<CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
-	<a3f42828ddcedc53161ff1bd62b0ffdd83f6bd58.camel@redhat.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD2/474p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52D21F00936;
+	Tue, 15 Dec 2026 14:06:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797343582;
+	bh=gXiYv6P5U91NZuYBk3ziw1/wplnlU05HwFgl0UWvcw4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LD2/474pSZv3pz21DlbIH57WK92ZEKiJUNgoxTARtb5mujPZLczqrYNyGX1RT0svF
+	 ewZ5j7uUG427l/Rg4o8vR9VT5hWwyXJwuHK2+/3gaauRWITdRnPUKfUGIJ1mcqjejc
+	 qOXdD/U4H9Vx2DTKOMof9mRoAjuuuQcSN4USwgQAEq725wSCvjytPuv53vlD2IC2hy
+	 u58iMn8PYq61vmjwtNiPJTPxHasWJ4ucG5oQ/OxaqIyCPJou7BEK0UmnatCF8s7vfd
+	 uZpsIHlDhcX1GJM+LxCR3lQA8vzVYt0CSwsFwawl9ApUuYQOifcO2mvEcgX+qVHax8
+	 73NxCWM6b9Beg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: lite luna <NicoleBarnes6102@outlook.com>
+Cc: "rostedt@goodmis.org" <rostedt@goodmis.org>, "mathieu.desnoyers@efficios.com" <mathieu.desnoyers@efficios.com>, "mason@kernel.org" <mason@kernel.org>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] tracing: fprobe: Skip coming modules in filter_match_callback()
+Date: Tue, 15 Dec 2026 23:06:19 +0900
+Message-ID: <undine-1797343579215282664-5b539b20b9be49e7@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
+References: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,35 +58,82 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 915DB20027
-X-Stat-Signature: prja73ddww77hy6koiggso5o8r41rbst
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18wBE/uBFjuwYruhuBqQFfXdhm+M92ZhlA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=f65cBwDiYmpeah79zBlHTOXApWGIaLER8ywKcWPBGZo=; b=x1MrKMh7WNwxnpyLvjN8KFejp7GMr0ti5lmT75Htf7k5gEe4Z11z20XwWS+t4uz75dtweUmZZlSAUK8BOMN0oz1HypIKLbsVb514/3SIXfM2KmJQtnVnFFhoPMSyKU05NBVKPufwwzF5qbyLagE6gipxXlIZCs3/azXplxOEcIo=
-X-HE-Tag: 1797343549-834526
-X-HE-Meta: U2FsdGVkX19NgjYcezgEn3zarfxPqARzvdp2ItGNUcbURpGR7bProRH+lmqx9PB70dK8V7n1F9rNDLqLx60RdLxsLWTwOLHWKfZVB/cuyJUIuAW9NZF/m0UY3Tjsc9PGSoneh8Eww1P9Eb5TJERgLGD28PCNAsNZJ5/3D4WexsW4X0H0yolVAhuxmenTq1t0yruswOVuqQGSIL33Klm5uiGRqMVaOYCSjWMq9VJPTW1CArumUBHlbWwvA5ZCehdB2sxvy6uHDxE6tbUtn5eHLbaCFqt6S3+UzmIIF6AqpMFEwFnr1k+jMIgQ3tK9axuji7UGGLhaH4dS9LaJBhG6UqowKxF4NgMT
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026 10:11:44 +0100
-Gabriele Monaco <gmonaco@redhat.com> wrote:
+Hi Lite,
 
-> That's because libcheck isn't using pkg-config and assumes -lcheck, which is the
-> case for fedora but not for ubuntu:
-> 
-> [fedora] # pkg-config --libs --cflags check
-> -lcheck
-> 
-> [ubuntu] # pkg-config --libs --cflags check
-> -pthread -lcheck_pic -lrt -lm -lsubunit
-> 
-> The following should fix:
+On Sun, 13 Dec 2026 04:47:53 +0000, lite luna <NicoleBarnes6102@outlook.com> wrote:
+> From: luna lite <nicolebarnes6102@outlook.com>
+>
+> filter_match_callback() calls try_module_get() on modules matched by
+> __module_text_address(). try_module_get() only rejects MODULE_STATE_GOING,
+> so it succeeds on a module in MODULE_STATE_COMING.
+>
+> If that module's init callback fails, do_init_module() transitions it to
+> MODULE_STATE_GOING, runs synchronize_rcu() and module notifiers, and calls
+> free_module() without checking module reference counts. register_fprobe()
+> then calls register_fprobe_ips() and module_put() on freed module memory.
+>
+> Skip modules in MODULE_STATE_COMING with module_is_coming() before calling
+> try_module_get().
 
-Awesome. I applied your changes and the test now continues.
+The code itself looks good to me.
 
-Can you send this as a real patch?
+----
+>
+> The Dec 7 review of related trace-event and module-core proposals flagged
+> filter_match_callback() among unfixed callers. Mainline does not include
+> the proposed try_module_get_live() helper yet, so this patch fixes the
+> fprobe path directly.
+>
+> Assisted by Antigravity and Gemini for root-cause analysis, patch drafting,
+> and QEMU KASAN testing.
+----
+
+BTW, please do not add these paragraphs to the patch description, this is
+not directly related to the code. It should be placed below the "---" line.
+
+Can you update the patch?
+
+>
+> Fixes: d24fa977eec5 ("tracing: fprobe: Fix to lock module while registering fprobe")
+> Link: https://lore.kernel.org/r/sashiko-outbox-253075@kernel.org
+> Signed-off-by: luna lite <nicolebarnes6102@outlook.com>
+> ---
+> If Chris Mason's proposed try_module_get_live() helper lands first, this
+> check can switch to try_module_get_live(mod). Verified on RISC-V QEMU
+> with KASAN and PROVE_LOCKING across 3 failing-module race iterations plus
+> pre-stress and post-stress live-module fprobe traces.
+
+Also, in the v3 (latest) patch [1], the API name is
+strong_try_module_get(). (please add this link for reference after "---"
+comment too, so that we can easily find the thread.)
+
+[1] https://lore.kernel.org/all/20261208005001.15208-1-mason@kernel.org/
 
 Thanks,
 
--- Steve
+>
+>  kernel/trace/fprobe.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+> index 47d565a1e2..d07c5922ee 100644
+> --- a/kernel/trace/fprobe.c
+> +++ b/kernel/trace/fprobe.c
+> @@ -852,7 +852,7 @@ static int filter_match_callback(void *data, const char *name, unsigned long add
+>  	if (match->addrs) {
+>  		struct module *mod = __module_text_address(addr);
+>  
+> -		if (mod && !try_module_get(mod))
+> +		if (mod && (module_is_coming(mod) || !try_module_get(mod)))
+>  			return 0;
+>  
+>  		match->mods[match->index] = mod;
+>
+> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
