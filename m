@@ -1,82 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324902;
-	b=g1Uj8eOXOrT9RLYnrUCqxbvnB2zQ8HSc7bihNDDsiGxYlNZx3ntqS5Sa75kT2+Im+bh6
-	 v4NO6ax5ywt4kGVoqNbg8HUVjw48p5szMN6Ob8W6YuIaGCfVtGQ0XoBmEC3Hpe0yjqVa7
-	 qloeyd0OeNCucM0+sP1d+jsEyr6dflEI7yReeTAzqlUt+vd72Uw5j4p/EXHIo0mdIcrXE
-	 uOED50cjeWNNvbVW+ANDHaVuEgwJwXXkxOvRiAOA02d41cEM3ijbz2EjC5+UEuLqQhP3e
-	 ZYUSp4+BLTVDGuc8YXp1eUylALT2uLMlndJHW0U68wgxPkgsAA7Rn3YpfLSCuHZ6+rA==
+	t=1797325912;
+	b=U6CkKkQA4YzetqJy5HEUY1YWX2cRJ30gBZMamllt3jYqGl5aHp5BMurIgHHNQoGiYasx
+	 Le2eLWVek8uz3wohJ0cty6oSH4eR/PAIqFUgTEYG/DMCuwifI+tX20iQ7SqCczQvL1g2H
+	 WJuplxrUpNFGnRWFSocyclf4gylBgNBn6w/RafKjzFHLUFv/TsKm1vKWX48wjL40Y+Vx1
+	 6GWbEVAktydXA4t/FjLzyGTNDodJgCRz0jSwcdHCWYmbvOpKIpNBjKRw4Tqavf/U7ZbQg
+	 ugfIviChXb0TUVd4/3GWX96MiB/MLQIbyDo6FHNqvaqP+WbFVFtRiWJDjbyNhCSV8DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324902;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Y35j3teAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=;
-	b=w3pcMI2LIz37xkNfdbOCaYeazk28j0VFKTc9wtNn7Ze3kpRE6baH19izzyxIhtLGmuGq
-	 PggHMi/NPhSFc9KOxxU09OwrYxuhjdRadkLBfW+uGFKsjvOvDnB4DA3U/u6JB3dNbbZur
-	 MJ5BswivTkUN5mXsI+CQ4Ln1Nldu0lVwv4ds41SOZzMW38Q2UhTF8tHZvHjrPdGDLU5Jl
-	 ep+j1HjGGJJnNypoZem7FKdZxa9s+rmFWQdu+jOgIBtXetqAtyYc7z9qiT+/JC89c8B8b
-	 Tp641zo+bDpIwJzaPR0jxnGMTpcU7yb3O970Woq70Qhe5xvu3Ht4BV69JdMHB3J/4ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325912;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OhJkfQgr0z0EXpiubSX/SDcCf1wpLQEhYQertQoJiSQ=;
+	b=waz18jaaDiTDgKNMXiG74lwn7PwuJWTJdiQFB7A5QvfHhHEaeYhPMJNXnKMuSPMEg2X4
+	 A0QgqoiglBlnlBdSuLfzpG5MPkKnGSWudNQi4JOLFRJWnjclH640xKcqI4LU8Eqt2MJTh
+	 VO4ffAIywwLHrl2NPyvKyVvNxJjxdvP9TQ/POKyyQkBuoO2xxlk1UEHRYe+TO5a9eZ1t+
+	 WLUYQeFZwE/JijmyefYFJHnZltVlG/U2nSZjP5JzpMhPSyqBDO7mS10ti3+VbS4aa0Jie
+	 5Bv5vqtSPJbs7+XzYFFi6qu4bPNKQRQSLSAKuj4HBNDPkV5GAo5efsmXn4oET1EJjYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JEfH2cDO;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E6D606A31D;
-	Tue, 15 Dec 2026 08:55:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E6D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C17F606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:11:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C17F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UBdn1815579;
-	Tue, 15 Dec 2026 08:54:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Y35j3t
-	eAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=; b=OCyaqjhW05p5WznHc59tbh
-	FJVcb0pB7uwlQQafJFY4AZEuis5k8FcAGodReUgx4oKXUpsoXYW9DQMZlQZGje+a
-	SFAtaAwlJ+J01/ymwvkH3bgsXHb5590HMhmFzFZ5+xIfChuW1GP2d80RLcmZj6kQ
-	DAynhMtxSJ5IoMXBz9B8KqSzj2In94QgOYDo1MgaL110vnFxUtxBj9+8daLZMkUw
-	gREpabugN50S7knpu3fLtdDKhaquDahuVSw58Nv0gnQY33BPVZfSxCnVMdLTlhtF
-	4yexjyYVoP4qWVQnj+MxQBSk4E8aIMw7dsNLDnsQi6zWd+ksu0hAFEjLkysZ9lSg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemecmp-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:54:20 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF86O3R1867331;
-	Tue, 15 Dec 2026 08:54:19 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ygd53-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:54:19 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8sI5T8061364
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 08:54:18 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F064F5805D;
-	Tue, 15 Dec 2026 08:54:17 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8F9215805A;
-	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
-Received: from [9.68.10.25] (unknown [9.68.10.25])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
-Message-ID: <cf578bf2-672f-4e60-93dd-a4b59343d1f4@linux.ibm.com>
-Date: Tue, 15 Dec 2026 09:54:10 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JEfH2cDO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797325910;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=OhJkfQgr0z0EXpiubSX/SDcCf1wpLQEhYQertQoJiSQ=;
+	b=JEfH2cDO4q09rN9DhXnjpA1Rgs/Xqw2GGHwsZf1COxkvUrCygTrC29kKMP2P5oQ0hVJHwR
+	xOjB3fmwLfBRpQjALRLdIaXnB8XFTyRnp0YHXbCi5YXrL3yxLtwrGrCOZBNtEKvH8WJJEl
+	arw0IYUiFc8mL5/jqRJuAYkAaE9knW8=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-483-QS6zlZFhO-e1tov3e-9wQA-1; Tue, 15 Dec 2026 09:11:47 +0000
+X-MC-Unique: QS6zlZFhO-e1tov3e-9wQA-1
+X-Mimecast-MFC-AGG-ID: QS6zlZFhO-e1tov3e-9wQA_1797325907
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc07bcb7ebso3541025e9.0
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:11:47 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797325907; x=1797930707;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OhJkfQgr0z0EXpiubSX/SDcCf1wpLQEhYQertQoJiSQ=;
+        b=x3qKyeY9ir6D29Ud/E6adXs+FcB+ua8+LMDw3W1rPF089eCL1fk7imRSZYpqUscLOX
+         yRf8fXIWdrGqItZ/kA4Yr4WN5HMcSrgCI+0l0lmwvqrnffyTXVCzKxUkdyd2zPH3dE/x
+         Xfboz2pL6VmVmhlgXrUf2C0emeheRGq4I+5p+DyfVHZCOBALncjrAA4HhaBvB30oOaKc
+         7kWg4dDmlvo2QmEUncMikBaZlsz+rwasSF11IW8OQ/5pMPDkoPQaCh/xMAI2/h5RD4Ji
+         pKJRISVaMLtcVk5e0XLj0p3CnlMAdpANmdpJgznAHivHp1YDygtsJDs6/pGh4pjbeMTq
+         REKA==
+X-Forwarded-Encrypted: i=1; AL+hErHfA08EParkauhmH/vCvve0hfij1C5TxB2jhxziwmIAXR14OzhCVJN5cpW4gQ0p172yQiv6WGzC627dVDjmA5Q8Kt8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+StIJ+z8U8xd+0BDQDBab+JlrEte7PTACgpbVkQovnrixqpSnI
+	qVvDQNMKeunQOPH1alo9drgoh6VA1s65K2Vo1O9i3Ljrnp5/+OeijpZLkl87x/PesDpY4kgLouc
+	JcRZigHROQ3geQh+00ph+wVxg0ASsI+R1UIY5gi803bt6v/fNOdvzcYEMR1gLpOliw5J9cu+IcO
+	a/OgyP7w==
+X-Gm-Gg: AZFdTZdLawH/huq1UGgUCvdTHzsCaPlVZX+uofv6Rl7dq8G7/1IHym8Dt/9vJHkoqZ/
+	vTfS/bxBzpw+6EH6hHvrqwgzKH1p9VrxpIvXXS8BLY9toMI+5YcVzv3dX5MVP+NUZS3BPy8o0uz
+	xB8rTjA8Es0XmLViYV5nibCvaNEhOvMOMTebQTGUXBP+88FLFFUMMgzS+JGppGVBuSb1/NnVlmj
+	2tuUiUjwdf25Ds/CTfQhM/zdg5UvBU8lxORQKvKIX5VHtG2wZ2WJ7yTJq/Q09fvmQLEAn/J+XJE
+	zbFxJeRZoPKCnsoJ44Ru/4BKNIZgN8ht+3KBbAOgbIsvHkCD34qw9MRZlb1DmtzxnKAOxbK408Z
+	3DLaCwUgtT2+FkCRmJtkgCuccqO5ZXdZzeHDv8fkKV3vbKCOfgHzBcJ8erEbylOx15f5pTVxIDh
+	nc
+X-Received: by 2002:a05:600c:5395:b0:4bd:8327:c400 with SMTP id 5b1f17b1804b1-4bd8b919cc2mr30976885e9.9.1797325906668;
+        Tue, 15 Dec 2026 01:11:46 -0800 (PST)
+X-Received: by 2002:a05:600c:5395:b0:4bd:8327:c400 with SMTP id 5b1f17b1804b1-4bd8b919cc2mr30976595e9.9.1797325906279;
+        Tue, 15 Dec 2026 01:11:46 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm50033675e9.5.2026.12.15.01.11.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 01:11:45 -0800 (PST)
+Message-ID: <a3f42828ddcedc53161ff1bd62b0ffdd83f6bd58.camel@redhat.com>
+Subject: Re: [GIT PULL] RTLA changes for 7.5
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Tomas Glozar <tglozar@redhat.com>, Steven Rostedt <rostedt@goodmis.org>
+Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>, Daniel Wagner
+ <wagi@monom.org>, 	linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 10:11:44 +0100
+In-Reply-To: <CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
+References: <20261211125813.1140637-1-tglozar@redhat.com>
+	 <20261211102346.6101d5ae@gandalf.local.home>
+	 <CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -86,97 +119,81 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF CFI
- user unwinding
-To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org, acme@kernel.org,
-        namhyung@kernel.org, dylanbhatch@google.com
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
-        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
-        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-        linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com,
-        agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
-        linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org,
-        shuah@kernel.org, linux-kselftest@vger.kernel.org,
-        linux-perf-users@vger.kernel.org, wnliu@google.com
-References: <20261214233628.2800829-1-irogers@google.com>
- <20261214233628.2800829-7-irogers@google.com>
-Content-Language: en-US
-From: Jens Remus <jremus@linux.ibm.com>
-Organization: IBM Deutschland Research & Development GmbH
-In-Reply-To: <20261214233628.2800829-7-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX176h9VeMTq6p
- 6SaX1nj2+BK6vKukqJxDLBuhedDtkRiDzmzH6LFVscn0+91rQCdQReaCWmxDW6MTvSImssFG8b/
- cTUyykJmiN/+6M5zX6OLtF/vqJ6MBJo=
-X-Proofpoint-GUID: anEmqS2gLnxjViRmX1wsqG1bCnS0zeth
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b21003c cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=1XWaLZrsAAAA:8 a=MqONNTMzmT78Hj8QwZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: ho2K4tVbQemR2IcWsKBSbUPTNFEeHSDI
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX9KuJ2xog/++l
- 1DehBwiktgnPsJk8zhjY7767A9EldOnvaTaEEA849wLFSmmR3WBV8Ve6fkD436obKxySYqTqJTt
- i+lZlV+rDRXeGiX8wSKVkZN8xLsxifnzOQcaTbfasErgEQvERiCWhRlRIgPP3opaISPa76l4ADf
- u/0/ADWsa9J2ZPrf2x0SueQ6BstRQFE9+OE4zgfaMZqhSvoiI+kvd6tJXKCI2bwZBHx16zTSp/d
- AikBBmTwDqVbtX4eOQOlwncjaiptgDR6+YTiEkdw/Bjxeai7UwBmODRVQz7hr7jdU9rdQk5GW8x
- 1ewGvrVyOOXMChJmscqFQbl7H2ULUjg2C3uqbKErG7QVwD1jRRFuna2ubkl53amEnPF/C8X9DZT
- iNAD9f3WkxO2/2ySSHjay1fB59inNvDq7K6+HOn4GF5GSPCwKKhOSy4csboOKQPE/V2FN5lvUAh
- 5lpV69z/wnXuK7ZFucg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: G_jHH1DxzkHEWW6kSDc94o8YssEcYm3S3EAo_Fdv2n0_1797325907
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ian,
+Hi Steve and Tomas,
 
-just as small nit found running b4 shazam to apply your series.
+On Mon, 2026-12-14 at 15:36 +0100, Tomas Glozar wrote:
+> The feature test [2] needs "check.h" in the include path and to link
+> correctly against libcheck.so. You can check where it fails like this:
+>=20
+> root@417a4004a6ce:/linux-7.4-rc6/tools/tracing/rtla# cat
+> feature/test-libcheck.make.output
+>=20
+> In a Ubuntu 26.04 container, I get the following:
+>=20
+> /usr/bin/x86_64-linux-gnu-ld.bfd:
+> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-
+> gnu/libcheck.a(check.o):
+> in function `tcase_create':
+> (.text+0x1c6): undefined reference to `floor'
+> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x1d9): undefined reference to
+> `floor'
+> /usr/bin/x86_64-linux-gnu-ld.bfd:
+> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-
+> gnu/libcheck.a(check.o):
+> in function `tcase_set_timeout':
+> (.text+0x6ba): undefined reference to `floor'
+> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x6cd): undefined reference to
+> `floor'
+> collect2: error: ld returned 1 exit status
+>=20
+> libm seems to be missing during linking, somehow, on Ubuntu only; on
+> Fedora, this is not an issue for some reason, for example, the rtla-ci
+> script builds unit tests without issue on both Fedora and CentOS
+> Stream containers [3].
 
-On 12/15/2026 12:36 AM, Ian Rogers wrote:
-> Provide unwind_user_cfi_arch() in arch/x86/include/asm/unwind_user.h for
-> both 64-bit x86-64 (%rsp=7, %rbp=6, %rip=16) and 32-bit IA-32 compat
-> (%esp=4, %ebp=5, %eip=8) user tasks, select HAVE_UNWIND_USER_CFI on
-> X86_64, and implement unwind_user_cfi_plt_frame() in
-> arch/x86/kernel/stacktrace.c to recognize canonical 64-bit and 32-bit
-> .plt0, lazy .plt, CET/IBT .plt and .plt.sec, and .plt.got stubs lacking
-> linker-synthesized .eh_frame FDEs (e.g. ld.lld).
-> 
-> Signed-off-by: Ian Rogers <irogers@google.com>
+That's because libcheck isn't using pkg-config and assumes -lcheck, which i=
+s the
+case for fedora but not for ubuntu:
 
-> diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
+[fedora] # pkg-config --libs --cflags check
+-lcheck
 
-> +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
-> +			      unsigned long vma_start, unsigned long vma_end,
-> +			      struct unwind_user_frame *out_frame)
-> +{
-...
+[ubuntu] # pkg-config --libs --cflags check
+-pthread -lcheck_pic -lrt -lm -lsubunit
 
-> +	return 0;
-> +}
-> +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
-> +
+The following should fix:
 
-Nit: Move the tailing empty line before the #endif.
-
-Regards,
-Jens
--- 
-Jens Remus
-Linux on Z Development (D3303)
-jremus@de.ibm.com / jremus@linux.ibm.com
-
-IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
-IBM Data Privacy Statement: https://www.ibm.com/privacy/
-
+diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
+index c010049d9720..0aa394f8683d 100644
+--- a/tools/build/Makefile.feature
++++ b/tools/build/Makefile.feature
+@@ -182,8 +182,6 @@ ifneq ($(PKG_CONFIG),)
+   $(foreach package,$(FEATURE_PKG_CONFIG),$(call
+feature_pkg_config,$(package)))
+ endif
+=20
+-FEATURE_CHECK_LDFLAGS-libcheck =3D -lcheck
+-
+ # Set FEATURE_CHECK_(C|LD)FLAGS-all for all FEATURE_TESTS features.
+ # If in the future we need per-feature checks/flags for features not
+ # mentioned in this list we need to refactor this ;-).
+diff --git a/tools/build/feature/Makefile b/tools/build/feature/Makefile
+index 359da8b98bc5..83b704a9fb5c 100644
+--- a/tools/build/feature/Makefile
++++ b/tools/build/feature/Makefile
+@@ -297,7 +297,7 @@ $(OUTPUT)test-libcapstone.bin:
+        $(BUILD) # -lcapstone provided by $(FEATURE_CHECK_LDFLAGS-libcapsto=
+ne)
+=20
+ $(OUTPUT)test-libcheck.bin:
+-       $(BUILD) # -lcheck is provided by $(FEATURE_CHECK_LDFLAGS-libcheck)
++       $(BUILD) $(shell $(PKG_CONFIG) --libs --cflags check 2>/dev/null)
+=20
+ $(OUTPUT)test-compile-32.bin:
+        $(CC) -m32 -Wall -Werror -o $@ test-compile.c
