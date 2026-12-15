@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349506;
-	b=4yAPdWPmoNJw9a9fdbR1wcOKrUvjiL4SPrR9ijbAQ/vdnyyyp0nulrojFVWhDDG0NdTr
-	 bTA1zfDqacTlaPxFA2XYgY0ASHOeKCl3aaA2FoFNkRJhyT0WiTffMadauQHmttznMedue
-	 irJOkTggCry0NKtLi6BqwDbeUNXSQziAiETqlOskrOrvPG2tie6gmc+OOVHEETyCNiY8J
-	 cCZ03OLG5j/FiRDxj0JuAcqVDrwInAKyI9UiZSV8NKVIkoUBtmAEXPkee83OETL5QW0m0
-	 yic9xoD18LndWNgQeGkqQm4N5hIgNDV6qir65al31yA6Nqgs54E5a+GwLVCP9CmWyJw==
+	t=1797349592;
+	b=u2ELcCCpiFqdDw6XUp0MEjugERkYFC0piDZWloB6z3gnr3ECH11jv++MuUiCRGU7FLdi
+	 h6AybFx43yD0aa1Vc3IzwN3FDoleYjjnjHkCqGiEcPQqVXKXaWM+4fmXmviNc99wD0Zth
+	 QVO6S9LfwdvWDpAGQ8VEPJAoOvQ6T5JdFePUPHqC0zdlnT0bCF12XmJSuB4l4EzKWsM6l
+	 epCI5LvKoaLk8+uP06dibw/AB/qiDfkS46OSang4dSvzq6JBytVb6DgHp0jneVKR0Nqox
+	 xOW2Furqv0ZnXdL42hM6BKNaUUP10KEerf5jjNwfhjeCtxo29f4SV8oGvNk+yM1mZ7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349506;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349592;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4fSVowkR9z+a3cPGLeNzo5V53dgzRynas++Vct+f/CU=;
-	b=eUmvDSCrksKGTjPgz95lDd/6XWVrKdg5HFpwD47ByjKSzukQKSaEMJdDWhJN5RXJt+sR
-	 5ppPu0Mr6DfBQwsWl8Eeb5o0uWqELabovDco7/0M4AYzNiQBlCeEYO/ji2iyXZXakYqgG
-	 ExRck/V6ll5eF+Q4+cFmUcKuL4gycU1MhJMI4cDFEUwmSxeemvjuMk82+NsC8hxGAgoxK
-	 akGDN9ogjfGqkW6JG63tjdFksJErIvktWSjKfDso79ZtJAKGA2fZ8BwXEt2Qvz6lP6Byl
-	 xR6t4x7YOMe2OCNHxuSh5qUzgjKGnqdIqXi7A8ryLerg9MteFLwmiNwdap396fd5eXQ==
+	bh=4OSI1axOmyWAk0gXslCBXAfacOXpk3fEMGuYdP5TFwg=;
+	b=c54P9L+6Kz0YVE10w+BU4PhGw8BzySDvxpR3YkQDtkV6n2aiuixn/4odYTWw/YKC5ycW
+	 sIQg1lJhddzWrjcxvmGRdoW8Pt5QKncxhAGPfGv4XgkBbqVGhyJj+/wolZ7WIACdtfWtL
+	 HnnaRFx9XTtqhLjsgvFSDdUGL3Xacku+0itm+ZAFe4YS7bwewwFMMuzNzj7odUKliExAK
+	 MuiTRIkzuYkMJPMbAig1GeYwezafH0wEog7iwfaYLGh5MZgRD6AF0/12+3DcOCyLn+XK0
+	 5z0wRxNtWr2o/+HclqhOH1KF2CT9XziWi+NEEL3eXIcSNOAP752Hlhv929wwle9dyeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crm1uo3U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OO7zMofq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F215606A324
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0B2606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crm1uo3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6651F00936;
-	Tue, 15 Dec 2026 15:45:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OO7zMofq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F0851F01567;
+	Tue, 15 Dec 2026 15:46:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349506;
-	bh=4fSVowkR9z+a3cPGLeNzo5V53dgzRynas++Vct+f/CU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=crm1uo3UMz0rAzBFffuhTz8nbGUylZGvKDj0SWzRmDP0iVobsuEjiNKscwTbQdu3J
-	 xOhoxO+BkbDLbv/MxrPv6u4CS+cnl/JzD7dArCDEUW0ZMa84iVf7wAqROZ0UOHBd+/
-	 PINxsbApk/9oX2tOvcg8IOOhmCOr0CpNKClUWlperrZOJMF+unuHS7iBh2YGv9iAtw
-	 CRzZCBS4ZMSN0CqJ/oNIk1dra3hGNSpnmqSnoFRyWPKcUOVyNbqoEXL2VznFSXzkFA
-	 9vfQpvphMdLTCqWvQSD/HYzsrZ/M4u0UbiItN9lRRcX5UphLy8cLknvbSX7OlJ95DW
-	 1KNRIWfC3oM+w==
-Message-ID: <sashiko-outbox-270998@kernel.org>
+	s=k20260515; t=1797349591;
+	bh=4OSI1axOmyWAk0gXslCBXAfacOXpk3fEMGuYdP5TFwg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OO7zMofq4lDZPh82DF+q5eBdGQ2Fk+4iVJzqJHSsojvO5IuNJ3Ny59B4EZsHKN5Nn
+	 Cw9iFfE4NMaveMmEjCuDpbJsB6tPwIOLS9BS0YIX/OBBKEzEL/wKSE+Q6OGE/wv+P9
+	 MB7M+AVS0NWJSNubqdsGntckZutCxQT9LQ+MeW9/qYES4EJLJ+ocUefbQYWferEr3h
+	 gefKZ7jYhVWOscE3HL6pv9AXPB6h2a+zwVicByDgeoevYZZKcGk+1luXHNXEa0gE1E
+	 XDuT+RY1zIlt4B0W8Nf15V5MG/cg97BbSX4JcJj6BSKu9T/621Gi0suCFlOCqG9f13
+	 sjqIpL4asKZQQ==
+Message-ID: <sashiko-outbox-271000@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] rtla/tests: Fix ldflags for unit tests
+Subject: Re: [PATCH 1/2] tools/build: Fix ldflags check for libcheck
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriele Monaco" <gmonaco@redhat.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261215153748.520313-3-gmonaco@redhat.com>
+To: "Gabriele Monaco" <gmonaco@redhat.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261215153748.520313-2-gmonaco@redhat.com>
 References: <20261215153748.520313-1-gmonaco@redhat.com>
- <20261215153748.520313-3-gmonaco@redhat.com>
+ <20261215153748.520313-2-gmonaco@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -59,28 +60,23 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:45:05 +0000
+Date: Tue, 15 Dec 2026 15:46:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rtla: global _lib_setup for check links rtla and rtla-static
-  against libcheck
-- [Low] rtla: _lib_setup drops pkg-config --libs-only-other flags for
-  unit_tests
-- [Low] rtla: missing Fixes trailer for commit 3a4080e5e426
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tools/build: missing Fixes trailer for commit 153e211fc74a
 --
 
-commit c5b320ea6386430068642aca9c416e0c740095cc
+commit 200152b868f87402e7e27c77f5c94f9d7ff0a28a
 Author: Gabriele Monaco <gmonaco@redhat.com>
 
-> rtla/tests: Fix ldflags for unit tests
+> tools/build: Fix ldflags check for libcheck
 >
-> The unit tests use libcheck and hardcode the -lcheck flag, this however
-> doesn't work on Debian derivatives.
+> The libcheck in the feature check uses the hardcoded -lcheck, which
+> works fine on distros like Fedora but not on Ubuntu.
 >
-> Set the appropriate ldflags with PKG_CONFIG like it's done for
-> libtraceevent and libtracefs. Adapt lib_setup to allow libraries not
-> starting with lib.
+> Dynamically get the correct ldflags using PKG_CONFIG to have the check
+> succeed also on Ubuntu and other Debian derivatives.
 >
 > Reported-by: Steven Rostedt <rostedt@goodmis.org>
 > Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.loca=
@@ -88,79 +84,11 @@ l.home
 > Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
 
 [Severity: Low]
-This fixes the hardcoded -lcheck link flag for unit tests.  Should this
-include:
+This fixes the hardcoded -lcheck flag introduced when the libcheck
+feature test was added.  Should this include:
 
-  Fixes: 3a4080e5e426 ("tools/rtla: Add unit tests for utils.c")
-
-> diff --git a/tools/tracing/rtla/Makefile.config b/tools/tracing/rtla/Make=
-file.config
-> index 0bdd258b76de0..9bb8ccebeea70 100644
-> --- a/tools/tracing/rtla/Makefile.config
-> +++ b/tools/tracing/rtla/Makefile.config
-> @@ -13,10 +13,14 @@ ifndef ($(NO_LIBTRACEEVENT),1)
->    endif
->  endif
-> =20
-> +define _lib_setup
-> +  $(eval LIB_INCLUDES +=3D $(shell sh -c "$(PKG_CONFIG) --cflags $(1)"))
-> +  $(eval LDFLAGS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-L $(1)"))
-> +  $(eval EXTLIBS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-l $(1)"))
-> +endef
-> +
->  define lib_setup
-> -  $(eval LIB_INCLUDES +=3D $(shell sh -c "$(PKG_CONFIG) --cflags lib$(1)=
-"))
-> -  $(eval LDFLAGS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-L lib$(1)=
-"))
-> -  $(eval EXTLIBS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-l lib$(1)=
-"))
-> +  $(call _lib_setup,lib$(1))
->  endef
-> =20
->  $(call feature_check,libtraceevent)
-
-[Severity: Low]
-Does _lib_setup drop pkg-config --libs-only-other flags such as -pthread
-or -Wl,... from check.pc?
-
-The test-libcheck.bin probe in tools/build/feature/Makefile uses
-pkg-config --libs --cflags, whereas _lib_setup only queries --libs-only-L
-and --libs-only-l, and unit_tests links without CFLAGS.
-
-On older glibc (< 2.34) or non-glibc systems where check.pc relies on
--pthread in Libs, feature detection can pass while linking unit_tests
-fails with undefined pthread symbols.  Querying --libs-only-other
-alongside --libs-only-L would match pkg-config --libs.
-
-[ ... ]
-
-> @@ -64,6 +68,7 @@ endif
->  $(call feature_check,libcheck)
->  ifeq ($(feature-libcheck), 1)
->    $(call detected,CONFIG_LIBCHECK)
-> +  $(call _lib_setup,check)
->  else
->    $(info libcheck is missing, building without unit tests support.)
->    $(info Please install check-devel/check)
-
-[Severity: Medium]
-Does calling _lib_setup for check here link the production rtla and
-rtla-static binaries against libcheck?
-
-_lib_setup appends to the global LIB_INCLUDES, LDFLAGS, and EXTLIBS
-variables, which tools/tracing/rtla/Makefile passes when linking both
-$(RTLA) and the static target even though only tests/unit/ uses libcheck.
-
-When only shared libcheck.so is installed without static archives,
-make static fails to link.  On toolchains without --as-needed by default,
-rtla also gains an unintended runtime dependency on libcheck and its
-transitive libraries.
-
-Storing the check pkg-config flags in dedicated variables and applying
-them only to $(UNIT_TESTS_IN) and $(UNIT_TESTS) in Makefile.unit would
-avoid affecting the main rtla targets.
+  Fixes: 153e211fc74a ("tools/build: Add feature test for libcheck")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215153748.5203=
-13-1-gmonaco@redhat.com?part=3D2
+13-1-gmonaco@redhat.com?part=3D1
