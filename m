@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344807;
-	b=b2XCFdjdY3gNL/Vv8U3qY0v9onvm/tuzeROrajuMMdVaGRDNC3NcjeU5hMe1jHQcQ/an
-	 dUB1WCU95WojQtiLZDr6lvzMoR0e4mVS54FgHOxyn4c3dkbP78JU0utjEWZW4qC6LAk4H
-	 LAfojvdq+4/oCh+mAa/J8qDIeKo2JGLddFr4YYGiewAf1aYvAYDu9rWjTu1fxN3zxo8dq
-	 kDCSqjY7I8O+3SH0KLiImTkn+1YaAyvR6CUJOtfx4EC8Ds+ufeEVtcmZkUtPacScMJONB
-	 nI7IHMi3O19Op+0QTqhNaHavXppdG+uh+rhDg07eu6V1oYJF+Lbepf3QinS8QRRyvjQ==
+	t=1797345456;
+	b=YOQ/VOqsJqUVSopqgkR82wJdw5wOQb5hbyq+evIVr4aNXRMVO4L8Z3CE56vLfnR1IGeS
+	 iQTP9oTmiIweQy+IZd+ls1pUKTFsZEmT08nrlLeKNthiyKdKzILZQGqwqdXrK5QZLsTOY
+	 YLw8WGDLC4h49lPXpnSdEQVu8Cr92ahwoFc2XbkVpN0y1Xlja1xSg8kU14RwMO8Qx2ac6
+	 7eBSAVJXsvLJZIfCiBB7bsyrv0jeK9aGmaI68mw4DwP8ugmKiAjjkQ8cVOcUO8UZlm/8z
+	 lk6m7whoVhPxl24iq09SlKSPifPL3I/jfoaG5mgGe+vee6ETShFM9mmyI5OQF4Jhrbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344807;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vdAgfpAl3MoOYaeqUJtCTgtuqeHbruAQPk1KorvbC2Q=;
-	b=kFEb+yRo+SBCAEOWGuCm7nG5nH+xeaKOpKrslRfR4qXt4OeHNOsAAlE039w65YSTUIHA
-	 MJkfr8M5vgmYr70l/xhAbm4LVEQHDxoqj8RHH75FnSe1Be6T9NM9lzzpcftmWi3QkduRQ
-	 I66MWIr65sGKXe/zzuDALGABAr7ZL5u3gbCJx928mcL5xvF8JXdvYrfZfjvvhUJqgIdbk
-	 qVc8hajUUYN4eaRVT1Me7K+imMDctK6X0/UNkD107W7dg7jFHEYvsq1qWQ6yy+/7w+Zg3
-	 pzyG3CtMcSvT9fiLyVQKZ2LYaKHVv48O0oGkAteFqopCpdkFfMpHquks3drzfpV9J/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345456;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=lAXjlY1ULsSOQfB7U8UcyPFkq6fbWU77nfinIzAfn08=;
+	b=WPyxJL/CU84RwYSFJ6hnwkm3hbz13ZMhU7C0/0fLW2wcq0k7DRSUrBB0nkItEYdhUOEv
+	 0ziZuvs4G0srjfyH9XWtsb2Bg9RMZXp1zyA/IyBMqrqP+DS6D4NVwKkhH83kAfyeSI9X7
+	 StEK5zyinKqLo2cALuHwpOrYLB9L+k7s9C0pk+AtfGkAcIel6Lqa3ncdgQafztli6ZjUP
+	 102ZwpZWfyyJpoeiSitqrqCKkS/vBvZZzQi+QxVDcEBKxNV0gO7S6LMW48VO0MIdQtx6C
+	 5Q27OgxCUAzYmpUbyahx1waSBe5aRGPX5koDFtG4QLp8+82fy5+o4Zak3eB9zNIKDDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+fB9SXF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=uxr3LCKq;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2B2606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2EC606A683;
+	Tue, 15 Dec 2026 14:37:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2EC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+fB9SXF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00EF51F00936;
-	Tue, 15 Dec 2026 14:26:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344807;
-	bh=vdAgfpAl3MoOYaeqUJtCTgtuqeHbruAQPk1KorvbC2Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n+fB9SXFO0cY0h3OTAqoMNlXAX/G2c1FesGP85uedxJlPT8YrJliQ+nu6o5r3FM8y
-	 XMFT+bRBUrJ5N9giBtVHUAAn6ujpAB/XLNCxYijhZ15L4lWTi8vVGMdC5PHLF5cuBb
-	 IZ4WqEH7TsjabPF2cDC8NL1zp1dQOQlMO9gICoNbUnB3T6PmqweLOxO65nxBwHnbvc
-	 62ESkxzPDHf1OXZAKNBVyOTTRqT5n/xwoY0142AgP/RsOYTZy+Qlk/RxOU6wKUm21l
-	 NrmnlBIunYUjbQgmAk8wE5OjPORKbOkjRtawhtfx931pP1MRyT1KOdnWKnDt4cwtRQ
-	 lrF1iOA+ZnlVg==
-Message-ID: <sashiko-outbox-270805@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tracing: show tracepoint_string() strings from modules
- in printk_formats
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chaosheng Qu" <quchaosheng000406@163.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <1797343937.113119.213280381830014@163.com>
-References: <1797343937.113119.213280381830014@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=uxr3LCKq
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id D87A816070E;
+	Tue, 15 Dec 2026 14:37:28 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 064CC80012;
+	Tue, 15 Dec 2026 14:37:26 +0000 (UTC)
+Date: Tue, 15 Dec 2026 09:37:25 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Thomas Huth <thuth@redhat.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>, Yury Norov
+ <yury.norov@gmail.com>
+Subject: Re: [PATCH] tracing: Replace __ASSEMBLY__ with __ASSEMBLER__ in the
+ trace_printk.h header
+Message-ID: <20261215093725.529da460@gandalf.local.home>
+In-Reply-To: <20261215081645.84511-1-thuth@redhat.com>
+References: <20261215081645.84511-1-thuth@redhat.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,181 +62,33 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:26:46 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 064CC80012
+X-Stat-Signature: i4iow7o7fj8qbzjra1mkw9jfmm1se3n1
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/fnnTkR0YROuCu3twPdbpWAqDrGFq2ZDc=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=lAXjlY1ULsSOQfB7U8UcyPFkq6fbWU77nfinIzAfn08=; b=uxr3LCKqjb7vOjjXnvGa0yiAkmFmFz6zHoqMH1ZjPsusHDWLaX1oelK0LZpva8B2QkbE5l8SuQ+KUiMRWG6Ds8/XHPTstEmVchcg0rtUoCYaZbIoS0MuUPTPip/vuFlYgblh0BlEBblW1mt/D64ktDAL04iz1/aW5ZE57+ApWyc=
+X-HE-Tag: 1797345446-591685
+X-HE-Meta: U2FsdGVkX1/SsmVbgTXEl1w0VtFG/Ghw7FBimIYVbH/9Yi1A0Zt04NaYP+5X155+FpNhPtxQUFSKLli48sfLIzU1JPzzUNy03CndIEj+eEii/3+6C41KPuto15sK0EQ8wzhe4lq38QzRMQVMO59fbJWWDqe3oqjBEoluhKvZ++iHBoxl/Da1ddRLizNg0C41Ce6NmgpvwLEbTThvwm17M9poYWrBso4GeXrObUGh4z96E5JkWuhO60tvWAQalPkX5Qeo3LAsgiTBhohfmYWvHe/8d0TNZGf0DYcOHtmDykNI0kitp/drEbsnU/vIMhupeH+nbPLnZbjyleMt4TPGRr4XnC9Ft83m
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] tracing: sleeping btrace_mutex lock in
-  trace_is_tracepoint_string()
-- [Medium] tracing: hold_module_tracepoint_str() nulls pointers on alloc
-  failure
-- [Medium] tracing: global btrace_mutex contention in
-  trace_is_tracepoint_string()
-- [Low] tracing: hold_module_tracepoint_str() duplicates bprintk format
-  helper
-- [Low] tracing: missing Fixes trailer for tracepoint_string() module
-  support
---
+On Tue, 15 Dec 2026 09:16:45 +0100
+Thomas Huth <thuth@redhat.com> wrote:
 
-commit 1feb9913842df70a6406ce9a790ef6ef13af48e5
-Author: Chaosheng Qu <quchaosheng000406@163.com>
+>  This fixes the "tracing: Remove trace_printk.h from kernel.h" patch
+>  that is currently in linux-next. Feel free to squash it there if
+>  that's more convenient.
+>  Alternatively, I wonder whether the "!defined(__ASSEMBLY__)" could
+>  simply be completely dropped here ... there does not seem to be
+>  any compelling reason for assembly code to include this header now
+>  that it has been separated from kernel.h?
 
-> tracing: show tracepoint_string() strings from modules in printk_formats
->
-> tracepoint_string() stores the string pointer in the __tracepoint_str
-> section so that userspace can map the pointer in a trace event back to
-> the text.  For built-in code the section is walked when printk_formats
-> is generated, but a module's __tracepoint_str section is never recorded:
-> its tracepoint strings are missing from printk_formats, and
-> trace_is_tracepoint_string() does not recognise them either.
->
-> Record the module section in struct module and handle it the same way as
-> __trace_printk_fmt: copy the strings when the module is loaded so they
-> stay valid, add them to the format list and mark them as tracepoint
-> strings.
->
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D217196
-> Signed-off-by: Chaosheng Qu <quchaosheng000406@163.com>
+I agree that it's pointless to have that check now that it is not included
+in kernel.h
 
-[Severity: Low]
-This looks like a bug fix for missing module __tracepoint_str support.
-Should this include:
+Can you send a v2 that simply removes it?
 
-  Fixes: 102c9323c35a ("tracing: Add __tracepoint_string() to export string=
- pointers")
+Thanks,
 
-and optionally:
-
-  Fixes: 9a6944fee68e ("tracing: Add a verifier to check string pointers fo=
-r trace events")
-
-[ ... ]
-
-> diff --git a/kernel/trace/trace_printk.c b/kernel/trace/trace_printk.c
-> index 98171a2398e41..76fb7d0bdf003 100644
-> --- a/kernel/trace/trace_printk.c
-> +++ b/kernel/trace/trace_printk.c
-
-[ ... ]
-
-> @@ -84,6 +86,39 @@ void hold_module_trace_bprintk_format(const char **sta=
-rt, const char **end)
->  	mutex_unlock(&btrace_mutex);
->  }
-> =20
-> +static void hold_module_tracepoint_str(const char **start, const char **=
-end)
-> +{
-> +	const char **iter;
-> +	char *str;
-> +
-> +	mutex_lock(&btrace_mutex);
-> +	for (iter =3D start; iter < end; iter++) {
-> +		struct trace_bprintk_fmt *tb_fmt =3D lookup_format(*iter);
-> +
-> +		if (tb_fmt) {
-> +			if (!IS_ERR(tb_fmt)) {
-> +				tb_fmt->tracepoint_str =3D true;
-> +				*iter =3D tb_fmt->fmt;
-> +			}
-> +			continue;
-> +		}
-> +
-> +		str =3D NULL;
-> +		tb_fmt =3D kmalloc_obj(*tb_fmt);
-> +		if (tb_fmt) {
-> +			str =3D kstrdup(*iter, GFP_KERNEL);
-> +			if (str) {
-> +				tb_fmt->fmt =3D str;
-> +				tb_fmt->tracepoint_str =3D true;
-> +				list_add_tail(&tb_fmt->list, &trace_bprintk_fmt_list);
-> +			} else
-> +				kfree(tb_fmt);
-> +		}
-> +		*iter =3D str;
-
-[Severity: Medium]
-Does this overwrite valid __tracepoint_str pointers with NULL when
-kmalloc_obj() or kstrdup() fails?
-
-module_trace_bprintk_format_notify() ignores the failure and returns
-NOTIFY_OK, so the module finishes loading with NULL in its
-__tracepoint_str entries.  Unlike __trace_bprintk(), tracepoint_string()
-returns ___tp_str directly with no NULL check.
-
-Modular callers such as mhi_update_channel_state() pass TPS("Updating")
-straight into trace events; a NULL pointer then fails trace_safe_str(),
-triggers WARN_ONCE() in ignore_event() and drops the event, or causes a
-NULL pointer dereference if a caller or probe dereferences it.  On
-allocation failure, either return notifier_from_errno(-ENOMEM) to abort
-module loading or leave *iter unchanged.
-
-> +	}
-> +	mutex_unlock(&btrace_mutex);
-> +}
-
-[Severity: Low]
-hold_module_tracepoint_str() duplicates almost all of
-hold_module_trace_bprintk_format() right above it; the only differences
-are calling trace_printk_init_buffers() and setting tracepoint_str to
-true.  Factoring the shared loop into a helper parameterized by a bool
-would avoid duplicating the locking and list management.
-
-[ ... ]
-
-> @@ -259,7 +301,24 @@ bool trace_is_tracepoint_string(const char *str)
->  		if (str =3D=3D *ptr)
->  			return true;
->  	}
-> +#ifdef CONFIG_MODULES
-> +	{
-> +		struct trace_bprintk_fmt *p;
-> +		bool found =3D false;
-> +
-> +		mutex_lock(&btrace_mutex);
-
-[Severity: High]
-Can trace_is_tracepoint_string() sleep in atomic context or deadlock on
-btrace_mutex here?
-
-output_printk() (under tp_printk) holds
-raw_spin_lock_irqsave(&tracepoint_iter_lock) across
-event_call->event.funcs->trace() -> trace_event_printf() ->
-ignore_event() -> trace_safe_str() -> trace_is_tracepoint_string().
-ftrace_dump_one() (panic/oops/sysrq) and KDB's ftrace_dump_buf() also
-call print_trace_line() with IRQs disabled.
-
-In addition, hold_module_tracepoint_str() and
-hold_module_trace_bprintk_format() hold btrace_mutex across GFP_KERNEL
-allocations, so a tp_printk event or oops dump firing while btrace_mutex
-is held will self-deadlock.  Since trace_bprintk_fmt_list is append-only,
-entries can be published with list_add_tail_rcu() (using
-WRITE_ONCE()/READ_ONCE() for tracepoint_str) and traversed under RCU
-instead of taking btrace_mutex.
-
-> +		list_for_each_entry(p, &trace_bprintk_fmt_list, list) {
-> +			if (p->tracepoint_str && str =3D=3D p->fmt) {
-> +				found =3D true;
-> +				break;
-> +			}
-> +		}
-> +		mutex_unlock(&btrace_mutex);
-
-[Severity: Medium]
-Does taking the global btrace_mutex and scanning trace_bprintk_fmt_list
-here regress trace reading scalability?
-
-trace_safe_str() calls trace_is_tracepoint_string() before checking
-within_module_core(), so every module trace event with a %s field enters
-this path even when the module does not use tracepoint_string().
-
-Concurrent per-CPU trace_pipe readers (which otherwise run in parallel
-under all_cpu_access_lock read lock and per-CPU cpu_access_lock) are
-serialized on btrace_mutex, can stall behind printk_formats reads or
-module-load GFP_KERNEL allocations, and walk an append-only list that
-grows over uptime.  Walking a dedicated tracepoint string list under RCU
-would avoid this contention and these stalls.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1797343937.113119.2=
-13280381830014@163.com?part=3D1
+-- Steve
