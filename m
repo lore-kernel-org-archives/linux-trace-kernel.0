@@ -1,45 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374066;
-	b=F5IWLogZMvaa91u0IGwZCLJCxvap1phkb0IqRHz8j0g2SC/Ek6ykAxC4ygaogLNfAuTm
-	 bi/wEirBrQrn5qojxd7WTbJd0sT1cXjn5iraHBjPrwZl7KKGKwp5z9RTuuKH8Hq2Jhdo+
-	 SkiQC5pwNKAJHP+tOVEoEAATH01vJGZbKqzq5gaR32BuKNw34ni4/tuJ0ulvuJdu0h8cJ
-	 nFs4hNaa18I06CXoUSiGL59xFDzMyPjZWmRfbsX9acQJHzCZgf8N3Dm3nbJNrk8POuJlN
-	 vNZY7FQqcqb1R3gcMYTXyClwXWXQqLKdoxfkRTdIqNYDzd1+vOjOapq2X7dtDXdFUBw==
+	t=1797374097;
+	b=MVWc5EEdG4dhInVn8DLVtRZN7/G/SfIXsI4Kvx1/U6aybT/U5CDpXlYWv0bVLZqz2lAq
+	 prdQtLVp25BHDF51F3a2m9AMVfIT1ZFWLF6ONqB+r6pTsBHabtzlmHhWVrjXCl/Yb50yX
+	 FM54waexyIC06z26i3BcZ28L2m/Rx5/yYKPMzLGAJMsQ4nIV7Tbd5pFJFAJEhk/SzDkar
+	 bdbNmx7Lc3muNJ047ugLCO9ec9M2o64Vs/w7agBQPqTf8FY5hFabj9hmgnSgp4WDcjbzK
+	 P40b4bDxGszHP00q55aZdcUZysXSfkkCL3EhX4HZgEIrf7uqfiqae5w4VKL3QQFREGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374066;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=mRR0WXtr6G4/5zljUGl37yEKiBzfE/Izt4gsz38UneI=;
-	b=HkkT8Nh9ASp4mlUl6CQjbEVyqrZHF5zeMSiBXw2bUZ+RfOSNemM5OvztACeuroTD6Wbf
-	 CO29DEXHKu+TLIfimUYmbifIv5jICr545STpSxcdss0Nm9C2UUcyJcrhI1+f158drVa2Q
-	 Wr4oIHio0h8sg/CxbgxVSLZYiqHyuC3cHuD8Wx99K75otiAjlRPZ2ktJZb1jeOZ/yg95E
-	 UjL4IqhuEEdtszKzVS2JDO6iNBxWMoQWasw+S4EqzzAZPGOwGGZOLrhVpFE+IGyzzSv9m
-	 2uRZMVZTE5lFCQo7sIIa4S3yJ4iQt6J7tU9h2W0Wj7rVwuGy+Th1she9RBT2btssJZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374097;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KbfPnvv4MHj6RVuOpA68ceACIYyu+B6s90tey3FURaU=;
+	b=m6aKupUVM0T893x7WtKJFrvqXBtOPMNf2LmGoIrkr93pyGz7s+EMKNauQ+qk0uaBbeQ3
+	 tMAYK8x7H1q1Rd0rA1XcrRboR4SXK7cBlmvCFLXGCdb8W/Bf27tjeWYKpasLXtY0shFOQ
+	 bnb93W2gtHL1a89vAek8frIuNsTuUtE5vXRhJzMvAh9+h61AQntjoF0qAuaS5i3pCdghQ
+	 Mjt+dOfrLflk44nZXmjVq3nbouBH05RrLVPKbCcugME+f9FuSnwN8cCyuJfRU72mupngK
+	 6wEbLf6XEQpJ/gbW6xQ7SnwhqBM99yy+3WWD5sYswfeKIQWzZCODEp0CfrTM1bz2Kgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcW9+8Sr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH3+cbQ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA36606A31D;
-	Tue, 15 Dec 2026 22:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCD5606A31D;
+	Tue, 15 Dec 2026 22:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcW9+8Sr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04581F00936;
-	Tue, 15 Dec 2026 22:34:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH3+cbQ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE591F00936;
+	Tue, 15 Dec 2026 22:34:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374066;
-	bh=mRR0WXtr6G4/5zljUGl37yEKiBzfE/Izt4gsz38UneI=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=ZcW9+8SrZ/pYZ8ddD5LSDr+4G5EXXgdsiNYbuyeGRs+R6QHloWqp9LSUJw94Ya+eb
-	 bylw6A5RtK6jwJWUtCeS3vwUzzgOGFjLVnVHFTMLqT8sZ4Ns84sERfXPA0+li7HJkU
-	 LJ+tRJdZ65h47fQsYMR2kXiS+Gm1ryC8Unq0JAAzk5pIuClgfg01YZ4Umxb3MmA2p2
-	 pqrI8qVzZC7Xi6zlKW7xYQxs9rA50bkFaZX/40+KEcWdGNNYUGrNOOwUFiIP3T/41U
-	 z2I7L/9VBtpBsUC3SYnv6mnOKs+/AhuXehYX2qdatKrsZ+UQIX09AxSQHkjUohypLB
-	 l6Dz6YxuWFI0w==
-Content-Type: multipart/mixed; boundary="===============8013128116684391077=="
+	s=k20260515; t=1797374097;
+	bh=KbfPnvv4MHj6RVuOpA68ceACIYyu+B6s90tey3FURaU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SH3+cbQ8bGaaDpzg9gqqQFUBLNb6CVbz1QvpRNzHYMBYg3TjDn2AKx387DfU+/ir8
+	 51ZEasVuLdEQYdJJU5IhsQu6AX5AXhwTLKT7Hv7HjA9dqHpCy5I4In++gzmgAXUGoM
+	 M/aj988a59XTHWQidsOpQL5uiuEJ0C7f2d7bXi/lWWS6h+bMKpPAhDsg8RWxTi7WyS
+	 O94Y8DoVR7UJByr2liIxGvPXiF+8IC29cofq8XoMeeBserLBb4WBuan8v2gnxg2yLc
+	 Uwaw1MTlvhpEY2O3UGKIKgM2J+HLarbcixIDRyjgKnVXGrj0KBZnUbsNetfsARUi2F
+	 jSmcwotitfINA==
+Message-ID: <sashiko-outbox-271524@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nikolai Dokutovich" <ndokutovich@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261215221652.95-1-ndokutovich@gmail.com>
+References: <20261215221652.95-1-ndokutovich@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -49,64 +59,78 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c50e437d7c0ea7ef2008742ad1d2d2dcd8b23771a1f575ef8a03b4a54396ae52@mail.kernel.org>
-In-Reply-To: <20261215215837.43356-2-od.bjerke@gmail.com>
-References: <20261215215837.43356-2-od.bjerke@gmail.com>
-Subject: Re: [PATCH bpf-next 1/3] bpf: Fix uprobe_multi pid filter once the thread group leader exits
-From: bot+bpf-ci@kernel.org
-To: od.bjerke@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org
-Cc: od.bjerke@gmail.com,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-kernel@vger.kernel.org,jolsa@kernel.org,oleg@redhat.com,mhiramat@kernel.org,rostedt@goodmis.org,mathieu.desnoyers@efficios.com,peterz@infradead.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,emil@etsalapatis.com,ihor.solodrai@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue, 15 Dec 2026 22:34:23 +0000 (UTC)
+Date: Tue, 15 Dec 2026 22:34:56 +0000
 
---===============8013128116684391077==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] uprobes: signed shift overflow and u64 promotion in
+  valid_ref_ctr_vma()
+--
 
-> bpf: Fix uprobe_multi pid filter once the thread group leader exits
+commit 47f4fb9f00c9605ebe867c251fb33016b258f045
+Author: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-TL;DR: Commit message only: the Fixes: tag may point at the wrong commit
-(46ba0e49b642); the buggy mm check likely came from b733eeade420, the original
-uprobe_multi pid filter support.
+uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
 
->     bpf: Fix uprobe_multi pid filter once the thread group leader exits
->
->     Since commit 46ba0e49b642 ("bpf: fix multi-uprobe PID filtering logic"),
->     uprobe_multi_link_filter() accepts an mm only if it's that of
->     link->task, the thread group leader. The leader can exit before the rest
->     of the process, for example when main() calls pthread_exit(), or when
->     another thread calls execve(). Its ->mm is NULL from then on, so the
->     filter rejects the target's mm too, and the target gets no new
->     breakpoints, whether on attach or in new mappings.
->
->     Compare with the mm of the first thread that still has one, as Oleg
->     suggested in [1].
->
->     [1] https://lore.kernel.org/all/20240827104052.GD30765@redhat.com/
->
->     Fixes: 46ba0e49b642 ("bpf: fix multi-uprobe PID filtering logic")
->     Suggested-by: Oleg Nesterov <oleg@redhat.com>
->     Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
+This commit changes valid_ref_ctr_vma() to check uprobe->ref_ctr_offset
+against the VMA's 64-bit file-offset range instead of comparing an unsigned
+long address from offset_to_vaddr() against vm_start and vm_end.
 
-Is the Fixes: tag pointing at the right commit?
+> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+> index 747c680b1f6ea..02d532265e199 100644
+> --- a/kernel/events/uprobes.c
+> +++ b/kernel/events/uprobes.c
+> @@ -281,14 +281,16 @@ static void delayed_uprobe_remove(struct uprobe *up=
+robe, struct mm_struct *mm)
+>  static bool valid_ref_ctr_vma(struct uprobe *uprobe,
+>  			      struct vm_area_struct *vma)
+>  {
+> -	unsigned long vaddr =3D offset_to_vaddr(vma, uprobe->ref_ctr_offset);
+> -
+> -	return uprobe->ref_ctr_offset &&
+> -		vma->vm_file &&
+> -		file_inode(vma->vm_file) =3D=3D uprobe->inode &&
+> -		(vma->vm_flags & (VM_WRITE|VM_SHARED)) =3D=3D VM_WRITE &&
+> -		vma->vm_start <=3D vaddr &&
+> -		vma->vm_end > vaddr;
+> +	loff_t start;
+> +
+> +	if (!uprobe->ref_ctr_offset || !vma->vm_file ||
+> +	    file_inode(vma->vm_file) !=3D uprobe->inode ||
+> +	    (vma->vm_flags & (VM_WRITE | VM_SHARED)) !=3D VM_WRITE)
+> +		return false;
+> +
+> +	start =3D (loff_t)vma_start_pgoff(vma) << PAGE_SHIFT;
+> +	return uprobe->ref_ctr_offset >=3D start &&
+> +	       uprobe->ref_ctr_offset < start + (vma->vm_end - vma->vm_start);
 
-Commit 46ba0e49b642 only changed the check in uprobe_prog_run() and added
-the early pid < 0 check in bpf_uprobe_multi_link_attach().  Its own commit
-message says the check in uprobe_multi_link_filter() was already correct.
+[Severity: High]
+Can the left shift and unsigned promotion here cause valid_ref_ctr_vma() to
+accept an unrelated VMA on 64-bit kernels?
 
-The line this patch replaces:
+When vma_start_pgoff(vma) is 1UL << (63 - PAGE_SHIFT), start wraps to
+LLONG_MIN, so uprobe->ref_ctr_offset >=3D start is true for any positive
+offset.  Adding unsigned long (vma->vm_end - vma->vm_start) then promotes
+start to unsigned long long, so the upper bound matches every positive offs=
+et.
 
-    return uprobe->link->task->mm == mm;
+An unprivileged user can create such a private writable VMA on any readable
+file via mmap() at pgoff (LLONG_MAX - PAGE_SIZE) >> PAGE_SHIFT, mremap() to
+grow it by two pages (check_prep_vma() does not re-check file_mmap_ok()),
+and munmap() of the first two pages so __split_vma() advances vm_pgoff.
 
-came from the original pid filter support for uprobe_multi links.  Should
-this be:
+This is a regression: the old offset_to_vaddr() check rejected this VMA.
+Now update_ref_ctr() passes a bit-63-set address to get_user_pages_remote()
+and fails with -EFAULT, allowing an unprivileged user to abort system-wide
+uprobe_register() or leak struct uprobe in uprobe_unregister_nosync().
 
-  Fixes: b733eeade420 ("bpf: Add pid filter support for uprobe_multi link")
+Comparing in page-offset units (rejecting ref_ctr_offset <=3D 0, then check=
+ing
+pgoff >=3D vma_start_pgoff(vma) && pgoff - vma_start_pgoff(vma) < vma_pages=
+(vma)
+with u64 pgoff =3D (u64)uprobe->ref_ctr_offset >> PAGE_SHIFT) avoids both
+32-bit truncation and 64-bit overflow.
 
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49659866043
---===============8013128116684391077==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215221652.95-1=
+-ndokutovich@gmail.com?part=3D1
