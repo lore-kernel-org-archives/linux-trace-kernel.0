@@ -1,75 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347329;
-	b=rVG93MQrlkabzCjAVQhb54vyREqMvqXQdj8hru6F8qOCcdQNm3ZBICQVzkhcHOzcjp0i
-	 y0fAUJY3EscjqnyJUhg/GOpZgUoXT+8VNQToKEz+IeUcUnJh9aTNJq5dQFjoKXeMHxdqz
-	 fWbCrP6BNwe+bAiXIIsVqEN+KDP0veng1F3Wf+2BVp9A/wpGQ5cCt4wOLvnspzVf1vxrU
-	 8qfbgS6VNSkY5UjzZOChV8qZzGuqTcrdi9e8vABKKaM4PUvdaUnk35AuBDWc+YeOrwJrW
-	 GENxEf9ydkAP4c9xnuDcipnrAR2j/Nk1XuPr4jipQX0+V6Tw61CBThkXLGZ5WxSM4VA==
+	t=1797347332;
+	b=OHr5elgtBbOsawolNgHhh2sOu86EdfxjBSO2/sMBB8V34IDuMEQ6DBu0MCtoqFMmN+Rl
+	 nglK8ygjlKndK9SvXWnC6hGfdgWqIyvG2UJqwrr6+1IYELCy5ergx9Ng8SmWRVrzO76sM
+	 G3Wdgjxh7BYoeHbz3/TG6QtFQIkq7S0WZLGYUIuHWiHR5ogKnBS59EdJtP6Iv4AeDj4I4
+	 PJ1QxA1apgnf/jTtJwEhePQ0QThYATLYy2yHsW4L9hSeVFthPoGAC2BoxtF+5mxJNihac
+	 wco5i/bPKkkXqdv5l4toNQzjReGUnO1U/CM8YReWZWMX9ppk5lRGz9ouLipMSpFmlCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347332;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
-	bh=PRoV8OxzI76u7e4Z1Oybmcns7yn7MbOeCfshGxePAus=;
-	b=DftRsIcEN8CXMBc+1CjAtj+LmdAg2GFAqb2eAVxVh03O57SO8/sUEdd20ghfk6TGGpfn
-	 pJpqvJkG4ZwFGyQW4bOYD23P0EyM3y0baoJz6sVfUbofC7bFKz4WwB0hZhPoFfFXtaoTQ
-	 k0RdAuZ9U+GIq5HRAzbENQZOVinEHr61TWgVAyjXpA/gY+4js/tJeWt+juT3wbuNp7pde
-	 ysPv5yf4d55fVVC6kfEiiT7DgCo8eXtjao8SDCSPywp42Kmf6RF1eyodUlwFpgIBnbZlG
-	 WbHs6T6WOQLv2QLhuhI8j/ZUZQd8ZZtMptpYrNg4ITuKV2u2QBOuv7fBw7+VuQtcxtA==
+	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type;
+	bh=n8PnITR8A5jT5qQd2A0BRv23i9UYVFFfF9YUxu+25ZY=;
+	b=ppa8qM9TUGbav2KLoSJWsfQcdS0NKhCHSTHi/DyOKCp0I0XlQBfloUu1Ks0wr+L7jnV1
+	 BTdL/6FZ/fMiemWUviBTeYZdtpqNw2plyQvNa5zkap0EeZYyTQA/rRl7ZrL7mXul1lNHM
+	 PX91ROfG3bUFX3eIZxmLw0RuHmgI1jL3GRDZHm9dT2GazRytRBVZULk+e6+EQSbpM5mWz
+	 hue9lpEAfP0QZPjSAtFlXqa+qivUBdjgCwoqiR4tjtPNyRIVpg2YkspVKE2sxBi7OkNl9
+	 8577v2+uHg1hiMa2LfsKV3pB0TLUNw5K1rRH83VGQFVd7HisF7Mgm8ovXl1BJhrTw7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iLEOJxtV;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gmklkrUT;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC47E606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:08:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC47E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B35606A685
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25B35606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iLEOJxtV
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gmklkrUT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797347327;
+	s=mimecast20190719; t=1797347331;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=PRoV8OxzI76u7e4Z1Oybmcns7yn7MbOeCfshGxePAus=;
-	b=iLEOJxtVbKTaBWFUxP3CWtTqKZRwvtbKsPhjFdpi7WWD22wEt7E0sFGTfDKpSMl5Yrr+AZ
-	lJOf8eagFCiL2mv/+e4z0OB2PNUu6kaC9bw6bG30nc1aVy06clXHLJxBszHbNWXrsg24e4
-	UV0cnltQqsVE3MrOYT+E0JAHB6ftZNU=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=n8PnITR8A5jT5qQd2A0BRv23i9UYVFFfF9YUxu+25ZY=;
+	b=gmklkrUTtRQk/F9s7nORhG46sZ75zhH+fcaEJfS/u9ZAgSuWAdQc3Rk9VpOgUphM2gO99p
+	lYxsyuEa1h4zB119bd/jOfapsa1TsBaDCpSDf8dCNTAosfiparh/Cqq8jQIP3OtWIMcKFN
+	7p2xbx50DOpdlVwFHagpvlYr0Gq3eVA=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-195-FwIMm_bwOe-edP2nEgClkw-1; Tue,
- 15 Dec 2026 15:08:43 +0000
-X-MC-Unique: FwIMm_bwOe-edP2nEgClkw-1
-X-Mimecast-MFC-AGG-ID: FwIMm_bwOe-edP2nEgClkw_1797347322
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-197-b6kaZIzfOPiSM-2wvKA8uQ-1; Tue,
+ 15 Dec 2026 15:08:48 +0000
+X-MC-Unique: b6kaZIzfOPiSM-2wvKA8uQ-1
+X-Mimecast-MFC-AGG-ID: b6kaZIzfOPiSM-2wvKA8uQ_1797347327
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 022B21800473;
-	Tue, 15 Dec 2026 15:08:42 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4CADB19560AA;
+	Tue, 15 Dec 2026 15:08:47 +0000 (UTC)
 Received: from gmonaco-thinkpadt14gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9E8701956086;
-	Tue, 15 Dec 2026 15:08:39 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 1A737195608B;
+	Tue, 15 Dec 2026 15:08:44 +0000 (UTC)
 From: Gabriele Monaco <gmonaco@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	Steven Rostedt <rostedt@goodmis.org>,
-	linux-trace-kernel@vger.kernel.org
-Cc: Gabriele Monaco <gmonaco@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-trace-kernel@vger.kernel.org,
+	Gabriele Monaco <gmonaco@redhat.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>,
 	Andrea Righi <arighi@nvidia.com>,
 	Nam Cao <namcao@linutronix.de>
-Subject: [PATCH v5 0/2] rv: Adapt handle racing preemptions in nrp
-Date: Tue, 15 Dec 2026 16:08:27 +0100
-Message-ID: <20261215150829.474610-1-gmonaco@redhat.com>
+Subject: [PATCH v5 1/2] rv: Skip HA auto cleanup for monitors without a timer
+Date: Tue, 15 Dec 2026 16:08:28 +0100
+Message-ID: <20261215150829.474610-2-gmonaco@redhat.com>
+In-Reply-To: <20261215150829.474610-1-gmonaco@redhat.com>
+References: <20261215150829.474610-1-gmonaco@redhat.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -80,61 +84,38 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: _W4SxsOpij2KVWPk36IXAjtTAJVHo1FcP8oqB3qXHZk_1797347322
+X-Mimecast-MFC-PROC-ID: kYDjfeyRuej6p0bcnfk5l6qwWWs6PGVhWGKkfDHM-W8_1797347327
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
 
-As Prateek pointed out and Andrea validated, the schedule_entry event
-may be seen before the set_need_resched event that caused the
-preemption. This rare race can occur because the schedule_entry is
-emitted before taking the rq lock and is now emitted after the flag is
-visible. [1]
-The nrp model expects a strict order and catches this as a violation.
+Some HA monitors do not use timers. Per-task monitors arm a cleanup
+handler on task-exit to disable timers, but this isn't necessary if
+timers are not in use for the monitor.
 
-Add a branch to handle this inverted order. Essentially allowing a
-preemption provided the set_need_resched is visible before being done
-scheduling (switch out or sched_exit if there was no switch).
+Ignore the cleanup handler for monitors that do not use timers.
 
-The nrp model is now transformed to a HA to validate the TIF is set
-during preemption. This triggers a useless timer cleanup callback.
+Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+---
+ include/rv/ha_monitor.h | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-The first patch in this series skips the cleanup callback when not
-necessary.
-The second patch is the main change described above.
-
-Changes since V4 [2]
-* Restore irq_entry event to cover irq with cleared TIF on nested_preempt
-
-Changes since V3 [3]
-* Fix racing corner cases theorised by sashiko
-
-[1] - https://lore.kernel.org/lkml/arqhnt6lW8qiCo19@gpd4
-[2] - https://lore.kernel.org/lkml/20261211162941.288415-1-gmonaco@redhat.com
-[3] - https://lore.kernel.org/lkml/20261210093243.82378-1-gmonaco@redhat.com
-
-To: Steven Rostedt <rostedt@goodmis.org>
-To: linux-trace-kernel@vger.kernel.org
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Andrea Righi <arighi@nvidia.com>
-Cc: Nam Cao <namcao@linutronix.de>
-
-Gabriele Monaco (2):
-  rv: Skip HA auto cleanup for monitors without a timer
-  rv: Adapt handle racing preemptions in nrp
-
- Documentation/trace/rv/monitor_sched.rst | 101 ++++++++++++++---------
- include/rv/ha_monitor.h                  |   5 ++
- kernel/trace/rv/monitors/nrp/Kconfig     |   6 +-
- kernel/trace/rv/monitors/nrp/nrp.c       |  65 +++++++++++++--
- kernel/trace/rv/monitors/nrp/nrp.h       |  58 ++++++++++++-
- kernel/trace/rv/monitors/nrp/nrp_trace.h |   4 +
- kernel/trace/rv/rv_trace.h               |   2 +-
- tools/verification/models/sched/nrp.dot  |  25 ++++--
- 8 files changed, 205 insertions(+), 61 deletions(-)
-
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/include/rv/ha_monitor.h b/include/rv/ha_monitor.h
+index 6e1c7fe5449a..2f66e63b2a59 100644
+--- a/include/rv/ha_monitor.h
++++ b/include/rv/ha_monitor.h
+@@ -39,6 +39,11 @@ static bool ha_monitor_handle_constraint(struct da_monitor *da_mon,
+ #define da_monitor_reset_hook ha_monitor_reset_env
+ #define da_monitor_sync_hook() synchronize_rcu()
+ 
++/* No need for cleanup. */
++#if !defined(HA_TIMER_TYPE) || HA_TIMER_TYPE == HA_TIMER_NONE
++#define HA_SKIP_AUTO_CLEANUP
++#endif
++
+ #if !defined(HA_SKIP_AUTO_CLEANUP) && RV_MON_TYPE == RV_MON_PER_TASK
+ /*
+  * Automatic cleanup handlers for per-task HA monitors, only skip if you know
 -- 
 2.56.1
 
