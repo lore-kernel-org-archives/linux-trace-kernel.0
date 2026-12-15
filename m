@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372549;
-	b=Ks4T7xaH7vJ4VxF/Kyf4ndbhz2ohixLiNLFwFjMs+DTnAZkujZiKN65F7gk5cfilYrsm
-	 kOOE4bbdhOKho6kY5Ncn6yx6G4USczu20H/yLwi3UlsOwY8VotkDkohGEAJAiOC982Xwr
-	 dwuEYCX+02IeaBPVbszi8JI3qFaubtyO7e+kUvYDcAoJPc9rl+ksvwypHOIBP+Vx58VFN
-	 oc75zFthnaULklyu1n9JCjrzm2WcAhczrqAeoPgELbwjM4z21ufi52LEXG5ZNquiMJD5N
-	 TkNGN1lA2bOhQEWV/bK1o+8+bxAmDU8g+8dD/YdKMFRNhkSdOeNatVKqKQ4jDUKO+Eg==
+	t=1797372579;
+	b=bLiGHgnwn9PN9HBQ4HAjz2DOJWUgmwx6LuCIgeKN5a+p9mGybxxkEb/zRR8fcbrr9igV
+	 GhDoVOBJz8s9n8AHvXwxQ8RZTipKaCKza10qxv50QvW4DidNeRzTv+gd3iCu0aN55RwXb
+	 uboBYvtOZXjga6V3Hr4L/VUNLkdaieyCDOuGqi/S/G8wxkaqUYCJLJZlyzta6zGYYk68v
+	 artV5NeyAnhrpZRciXctp+2wAzuA5hkyB5pHbRI+/FpnKIvQEoz3EjgJnG1+hWYL2beHB
+	 yThwhcEhF0I9ZHyHjOzoWXrls/eP0v6Ehga7W+Z66QtlVu8xCWnRXcV8BPUNPsxna3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372579;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LRThWKnkgr89kfvwnd2sCr5fMwxsjKL2NiK6eI0x9k4=;
-	b=BFiPHj72MPaaWKUTvnU1/iNuo6TbghVNrPAkIs53adTMrT9ChSj1BWkvzbujDtzQi+ZU
-	 MscTZbYomGp9pMPZzg/vKCdEs5XaVI6r+YNAIZsXgOIrqmQ0pNNtyK3ySjLolVHInU0FW
-	 XuTEEJlZk1Tjg+g0ctRGPTaHTU3xk7+g25/GiLR4ULX6bG+xChY/eVHEeIMgJSqV2loMt
-	 Guudp+rx0T3ElTD787cAl3gXIVYUeiXyyCEBBeg6O14WVCt5JSf6nji8v5C3hxMusUg+/
-	 C13rmDKbjAB70xXQByQe99Vg75m54wbzJB7er4K9l6b3f00puPQ9xbx7hSE+ygKOVaA==
+	bh=FcUkC7xKNjSjBCWZ7eO2YYxEqnT35q5J8p4uWL/1adQ=;
+	b=BEKnh9QGFAz5yF8IUEacNtzvmwkCxqxHNztDo+GIeLi6fq8QsU2ETgwy5Cs0ahsKfNIq
+	 ZO14XpdthQoEn6Oihc7k8X3t39px1th36Koj7xuRWh9KbPWx8nDD5YAvZcIZ3/+5xwq61
+	 l0ha1qEQurwvQrIkom/xOChoooNGuFM2dRXFiYBs+SZHX038h33avYQGHMaYnArCATMoX
+	 WormVsrLt4hPaJTIaDk5So2PjPGASaes6sTyUddu44SPLpj5ZlZsR5GwhYz2pSpFuz0F6
+	 Z2DGwbrXvpidkEIuhAtn67ktiBowsPBDPWyNz43LaDLjLy4RTZF+AcVwFWVOQakVXZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvCKOdhH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJFf8Kjv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48727606A329;
-	Tue, 15 Dec 2026 22:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A69E606A322;
+	Tue, 15 Dec 2026 22:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvCKOdhH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E001F00936;
-	Tue, 15 Dec 2026 22:09:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJFf8Kjv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 482D61F01564;
+	Tue, 15 Dec 2026 22:09:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797372548;
-	bh=LRThWKnkgr89kfvwnd2sCr5fMwxsjKL2NiK6eI0x9k4=;
+	s=k20260515; t=1797372579;
+	bh=FcUkC7xKNjSjBCWZ7eO2YYxEqnT35q5J8p4uWL/1adQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IvCKOdhH8TqCW3rlvfH2VMaPdWiqyOUfoPc73+jVpENP7o7ztBhRios1goNnLWjkk
-	 ACWeuvtj4p91ftbcPe2hLAIEoRXawuJkIHx4gZriKmO8ZAt8sg/O0fGYFW5TO5CcWa
-	 D/W+kU21bpWuyFEmz2v902GPynt8tzxuLIYb4cum4p4Amnxi981FSBm8/gm9ft+Gy0
-	 Af5Tv20xWxlAPuEkBY5/mrnUgBkGt414bfKG2poQVz0FCCArJns+/jrTgVLdVS2+Wp
-	 edgTaGIO3PtBYNzhFPL65yvc7OhngDzCLXObtVpPkDOT4Q2XmcSzkb39/Yvn3yScSq
-	 o2/CxJ3ODxQjg==
-Message-ID: <sashiko-outbox-271505@kernel.org>
+	b=kJFf8KjvdJ8KU4RYoUKYv9sD+WJZ/qa5e5Xi1z2DcmhHgCqJIm9U7me9zTfsgfrcB
+	 i5q0WH0lAcogbdrMHUWXypdSyxHjI80CI6imhgMiFGmzGgwyalxSXIZ0622QsGexDd
+	 28DD0up1MPz3iGRdGMU4xPIylXGnjfj8irIkOBEpVfsviT0rUTgl33VWhyi5v5qUkM
+	 UnlHKtayVrtf5mybhl2mRgQlctjevFf47qV4WeiRNt3YkLRv7dOgzhxPVIKULKEE3B
+	 ZXoILyeyU49QFv2wGt/aLrjcipmyA7SbYrMTgk/YoixmYNjfbU33AvLRZuRNJW1AJO
+	 90TVr62Z7hPgA==
+Message-ID: <sashiko-outbox-271506@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/3] bpf: Remove inherited uprobe_multi
- breakpoints outside the target
+Subject: Re: [PATCH bpf-next 3/3] selftests/bpf: Add uprobe_multi pid filter
+ tests for fork and leader exit
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Odin Bjerke" <od.bjerke@gmail.com>
 Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261215215837.43356-3-od.bjerke@gmail.com>
+In-Reply-To: <20261215215837.43356-4-od.bjerke@gmail.com>
 References: <20261215215837.43356-1-od.bjerke@gmail.com>
- <20261215215837.43356-3-od.bjerke@gmail.com>
+ <20261215215837.43356-4-od.bjerke@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,78 +61,102 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:09:08 +0000
+Date: Tue, 15 Dec 2026 22:09:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] bpf: uprobe_multi return links never remove inherited child
-  breakpoints
-- [Medium] bpf: uprobe_multi_link_handler() runs filter unconditionally
-  on target hits
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/bpf: pid_filter_fork() races with test_bpf_cookie()
+  under -j
 --
 
-commit ffcf12afdd21a89d8623098f4c0bc2fa0e4aae61
+commit 880704d002afad77b746482d663b21b82eb8da9c
 Author: Odin Bjerke <od.bjerke@gmail.com>
 
-bpf: Remove inherited uprobe_multi breakpoints outside the target
+selftests/bpf: Add uprobe_multi pid filter tests for fork and leader exit
 
-This commit makes uprobe_multi_link_handler() return UPROBE_HANDLER_REMOVE
-when a pid-filtered link's filter rejects current->mm, so breakpoints
-inherited across fork() are removed on the child's first hit.
+This commit adds two uprobe_multi pid filter subtests covering breakpoint
+removal after fork and probing a process whose thread group leader has
+exited.
 
-Link: https://lore.kernel.org/all/ahNzlAfUnymDDGOR@krava/
-
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-> index a098307c63e1e..1cf56dce128ef 100644
-> --- a/kernel/trace/bpf_trace.c
-> +++ b/kernel/trace/bpf_trace.c
-> @@ -3225,6 +3225,14 @@ uprobe_multi_link_handler(struct uprobe_consumer *=
-con, struct pt_regs *regs,
->  	int ret;
+> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c b=
+/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
+> index 7fbcfddc3cc36..2a93cd8b7fc08 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
+> @@ -1212,6 +1212,147 @@ static void test_pid_filter_process(bool clone_vm)
+>  	uprobe_multi_pid_filter__destroy(skel);
+>  }
 > =20
->  	uprobe =3D container_of(con, struct bpf_uprobe, consumer);
-> +	/*
-> +	 * A child forked from the target inherits the breakpoint, but the
-> +	 * program never runs there. It's a pointless trap, and we should
-> +	 * have it removed.
-> +	 */
-> +	if (uprobe->link->task && !uprobe_multi_link_filter(con, current->mm))
-> +		return UPROBE_HANDLER_REMOVE;
+> +static bool func_1_armed(const char *insn, size_t len)
+> +{
+> +	return memcmp((void *)uprobe_multi_func_1, insn, len);
+> +}
 > +
->  	ret =3D uprobe_prog_run(uprobe, instruction_pointer(regs), regs, false,=
- data);
->  	if (uprobe->session)
->  		return ret ? UPROBE_HANDLER_IGNORE : 0;
+> +/*
+> + * The target forks after the attach: the child inherits the breakpoint,=
+ and
+> + * has it removed at its first hit. The target keeps it.
+> + */
+> +static int pid_filter_fork(int go, int ready)
+> +{
+> +	char insn[4];
+> +	char c =3D 1;
+> +	int status;
+> +	pid_t pid;
+> +
+> +	memcpy(insn, (void *)uprobe_multi_func_1, sizeof(insn));
+> +	if (write(ready, &c, 1) !=3D 1 || read(go, &c, 1) !=3D 1)
+> +		return 1;
+> +	uprobe_multi_func_1();
+> +
+> +	pid =3D fork();
+> +	if (pid < 0)
+> +		return 2;
+> +	if (pid =3D=3D 0) {
+> +		uprobe_multi_func_1();
+> +		_exit(func_1_armed(insn, sizeof(insn)) ? 3 : 0);
+> +	}
+> +	if (waitpid(pid, &status, 0) !=3D pid)
+> +		return 4;
+> +	if (status)
+> +		return WIFEXITED(status) ? WEXITSTATUS(status) : 5;
+> +	return func_1_armed(insn, sizeof(insn)) ? 0 : 6;
+> +}
 
 [Severity: Medium]
-Does this miss return-only uprobe_multi links (BPF_F_UPROBE_MULTI_RETURN)?
+Can pid_filter_fork() race with test_bpf_cookie() when test_progs runs in
+parallel with -j?
 
-In bpf_uprobe_multi_link_attach(), return-only links leave consumer.handler
-NULL and only set consumer.ret_handler and consumer.filter.  When a forked
-child hits the inherited entry breakpoint, handler_chain() leaves rc at 0
-and clears remove for the whole consumer list.
+Both test_uprobe_multi_test() and test_bpf_cookie() are non-serial tests,
+so test_progs -j runs them concurrently in separate processes sharing the
+same /proc/self/exe inode.  In prog_tests/bpf_cookie.c,
+uprobe_multi_attach_api_subtest() attaches global (pid =3D -1) uprobe_multi
+links to uprobe_multi_func_1:
 
-The child then keeps trapping on entry and return (arming
-prepare_uretprobe() on every hit) and blocks breakpoint removal for other
-consumers at the same address.  Registering an entry handler for return
-links would fix this, taking care around uc->handler && uc->ret_handler.
+Worker 0 (uprobe_multi_test)        Worker 1 (bpf_cookie)
+pid_filter_fork()
+  memcpy(insn, uprobe_multi_func_1)
+  attach uprobe_multi (pid=3Dchild)
+  fork()
+                                    uprobe_multi_attach_api_subtest()
+                                      attach uprobe_multi (pid=3D-1)
+  grandchild:
+    uprobe_multi_func_1()
+      handler_chain() -> global
+        consumer keeps breakpoint
+    func_1_armed() -> _exit(3)  <-- spurious failure
 
-[Severity: Medium]
-Can this avoid calling uprobe_multi_link_filter() on target hits by
-checking same_thread_group(current, uprobe->link->task) first?
+Because uprobes are shared per (inode, offset), handler_chain() in
+kernel/events/uprobes.c skips unapply_uprobe() while a global consumer is
+attached, leaving the breakpoint armed in the grandchild and failing the
+test with exit status 3.  If test_bpf_cookie() is already attached when
+pid_filter_fork() runs memcpy(), insn records the breakpoint bytes instead
+of the original instruction, which can also fail the grandchild (status 3)
+or target (status 6).
 
-uprobe_prog_run() already performs that cheap pointer comparison right
-below.  Calling uprobe_multi_link_filter() unconditionally adds an extra
-rcu_read_lock(), reads signal->thread_head (which shares a cacheline with
-thread-lifecycle counters), and reads t->mm on the first live thread.
-
-In multi-threaded targets, t->mm sits next to scheduler-hot fields in
-task_struct, so worker threads hitting uprobes across CPUs bounce that
-cacheline on every hit, and walk multiple entries once the leader exits.
-
-Gating uprobe_multi_link_filter() on !same_thread_group() avoids this
-regression on all target hits while preserving fork() and vfork() behavior.
+Probing a dedicated noinline function that no other parallel test attaches
+to globally would avoid this interference.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215215837.4335=
-6-1-od.bjerke@gmail.com?part=3D2
+6-1-od.bjerke@gmail.com?part=3D3
