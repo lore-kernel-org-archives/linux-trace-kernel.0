@@ -1,55 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374097;
-	b=MVWc5EEdG4dhInVn8DLVtRZN7/G/SfIXsI4Kvx1/U6aybT/U5CDpXlYWv0bVLZqz2lAq
-	 prdQtLVp25BHDF51F3a2m9AMVfIT1ZFWLF6ONqB+r6pTsBHabtzlmHhWVrjXCl/Yb50yX
-	 FM54waexyIC06z26i3BcZ28L2m/Rx5/yYKPMzLGAJMsQ4nIV7Tbd5pFJFAJEhk/SzDkar
-	 bdbNmx7Lc3muNJ047ugLCO9ec9M2o64Vs/w7agBQPqTf8FY5hFabj9hmgnSgp4WDcjbzK
-	 P40b4bDxGszHP00q55aZdcUZysXSfkkCL3EhX4HZgEIrf7uqfiqae5w4VKL3QQFREGQ==
+	t=1797378441;
+	b=3tfJEGVB8Zp3T1/VnG8072O9HCUictMiVVfsDzz+n9hJ5Mt/+c6U680etsQTLhfzGBk3
+	 QyoujNfVgNUKU6yaM5qJSYjhcNc52bGQPbySO+YUvKiJbipSpB9gRlzPUCevSE+braLeJ
+	 RZqAPXYh1uBAjCpsrTgDl03EIFipo1mwjMPSLOwzc29QgViLDgNPTrPSF3av9AspWrKQk
+	 DRB6eVwqbR3qIV8tNrtM96FAXs+nz9z3nFom5dJ5mkpW3arzucXAQKfwdVY9NuFXes5n6
+	 Q2wr43lUbwKUtexKJBjX5fw4UkC60go63HHj0+eKn2gtoG9K2N2JTGlf1dGPinvNocg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374097;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KbfPnvv4MHj6RVuOpA68ceACIYyu+B6s90tey3FURaU=;
-	b=m6aKupUVM0T893x7WtKJFrvqXBtOPMNf2LmGoIrkr93pyGz7s+EMKNauQ+qk0uaBbeQ3
-	 tMAYK8x7H1q1Rd0rA1XcrRboR4SXK7cBlmvCFLXGCdb8W/Bf27tjeWYKpasLXtY0shFOQ
-	 bnb93W2gtHL1a89vAek8frIuNsTuUtE5vXRhJzMvAh9+h61AQntjoF0qAuaS5i3pCdghQ
-	 Mjt+dOfrLflk44nZXmjVq3nbouBH05RrLVPKbCcugME+f9FuSnwN8cCyuJfRU72mupngK
-	 6wEbLf6XEQpJ/gbW6xQ7SnwhqBM99yy+3WWD5sYswfeKIQWzZCODEp0CfrTM1bz2Kgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=euuYPKRdJgJrHmIRVn27xP5AHV4OdvL7lyXVwrU9V0M=;
+	b=QrPcRM98X0v3LBkkXyBHvdZlZTFzoU4HbESpOXTjQUII2KNqcHbdqDs4IA0GuosR3qQ2
+	 xCC+qGbGg23PaBp4xUTCnLAiTjftGXqhHReIHG8F7xAdVE7UXemmpl2jY+kxq5Qqx+pNU
+	 o/Yhr4CrLEAC5BcU1Uii/Zw4zmZ5yN5bmY+1nRcNZ3Xep2euFm4BFU7FVleEnicPXz32u
+	 L54gjqZW6KrMGV+t29iOXTWcN7hRzYWw0dj5haMUeKzjg2V5LZ9h7ycGYZpZ0Klgph+9M
+	 ZXyHPVxS3kU//A+ZFONJiqXR9WQsFlXLB/AijV40v06Reov/Yd7W0pQ1iY67jGR2ZKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH3+cbQ8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cHV0N2xu;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCD5606A31D;
-	Tue, 15 Dec 2026 22:34:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB72606A324
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB72606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH3+cbQ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE591F00936;
-	Tue, 15 Dec 2026 22:34:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374097;
-	bh=KbfPnvv4MHj6RVuOpA68ceACIYyu+B6s90tey3FURaU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SH3+cbQ8bGaaDpzg9gqqQFUBLNb6CVbz1QvpRNzHYMBYg3TjDn2AKx387DfU+/ir8
-	 51ZEasVuLdEQYdJJU5IhsQu6AX5AXhwTLKT7Hv7HjA9dqHpCy5I4In++gzmgAXUGoM
-	 M/aj988a59XTHWQidsOpQL5uiuEJ0C7f2d7bXi/lWWS6h+bMKpPAhDsg8RWxTi7WyS
-	 O94Y8DoVR7UJByr2liIxGvPXiF+8IC29cofq8XoMeeBserLBb4WBuan8v2gnxg2yLc
-	 Uwaw1MTlvhpEY2O3UGKIKgM2J+HLarbcixIDRyjgKnVXGrj0KBZnUbsNetfsARUi2F
-	 jSmcwotitfINA==
-Message-ID: <sashiko-outbox-271524@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nikolai Dokutovich" <ndokutovich@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cHV0N2xu
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55ece5e9717so14410891cf.1
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:47:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797378440; x=1797983240; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=euuYPKRdJgJrHmIRVn27xP5AHV4OdvL7lyXVwrU9V0M=;
+        b=cHV0N2xuveuadD84RYPYB1uJDURnUyNTydKnvil3tijSIycMgmu8cbcnInwZ/AGjPv
+         luumSd16wv1f65ofKo2pZpNQHjQqUKhFf8k9BPgvjEOPN0tuLm7zeGcmFTy89YgSEwCK
+         m14yPXdw/YRROBpth4uwx3NvQ3C4U99S2vx+4S7Lr+whwdpccAZK+58BmuvEqr4L6b9t
+         Wg6MA2QOFPliIqE8VFKALziRG/+VYppKgro1emaq84q2XnDmsTBJR5+jBzXlO+uuTo5c
+         YKsxSZ5Ikemh9kCH779SI/26O35ujCpKeqrXzmzjNUOi8vYEf0TwbOWaNYBdgOCEz9y+
+         mSow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797378440; x=1797983240;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=euuYPKRdJgJrHmIRVn27xP5AHV4OdvL7lyXVwrU9V0M=;
+        b=TltMXNLX2Y+dp/8bRGOEgjpf13p1uprtUlVhO2ibG0W7/6tHF7FLkAALSDAfOdEEeG
+         l/Ok2UwSISb7DZTohqCWaSjowkTkF57Xpa0N2IK72zVkYkjPUrFQ3qqR0b2GLU+20R4+
+         O7q325oqRlthbnRdllhHWQPvU7n8n92NvyJUuN593yN8wZyCjGoEs/X1PsOBDQLWrJ2s
+         mrHbxDwo/3jhhOLw4EkjolDSHVheuyg3SuKktXZqHoGpRG1b3HP/ZIUU3GpN9O23LR8+
+         GH1fF1RLhGF8EZajqjzDJM0DQvHjooxJxTj4i+4/hXU0nDykP8RboiGVOsab+b4+BrXs
+         XABA==
+X-Forwarded-Encrypted: i=1; AL+hErF49PkTNPJ5utdxdfT4Zcwg4uRveamsy2DVyuAWoO990tj3E7I9D+RcUEZ3ygvjRg1Y1+XQoe68laDbjm4Z8nuO6RQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoRJMuXZB+3ONIz4mt3yvADUHUpIKqMAjvyfeG3HUFeoFUnWlu
+	0bByXSagUYOptJQczAODhOYxKGOz19nBWLVTih2hdcjlY/yXLIIcfuZA
+X-Gm-Gg: AZFdTZcRwPc/QmfjA0GRaGsPGhYwPkP0vGgQ8JktEg3eKtBFGxL2DGSo+/CqkUq8XSz
+	sQgVsY8kpOskHfQ/7swfuDjvfyiMCXlQ58t6M1qdODnnjweOqAI70j0fb3QjmuZ6ytoeCjdvqrI
+	W/mlcWh5gBwDDQYd9Z2ZAOMnm3XwR6ozebWn+LPQoCSX1LEofJvQ1mxGCnSPE9vCQPRG2GftZhF
+	NGERYsbZXXDxMXY9DDvk3gZEGwhzE4Q1OkZKkIpu9CHj2c02WcjBnbkZNp8bnwr+GKRxaF27ZT5
+	8g/AP4pOPuc++spC3v0zVxE+mvUoyQw7Tq/v8tbLDGcmOiUY6OpsszqtWNjbDFDcagnj46lAUnl
+	KnmzOVKTuDlntr3V4Gkwj4hd9bpebFRY1qZDSXxHosIqdj2szb0G4HYe76iCytmRTBoDmNS4/rP
+	qEJcM9zSY+dDT6ek3dx6C+V4jRqtTxSzcNgcrwbOJ3K7ILg/dLTkLxSEDkgs0HbXcmmRDBjs9l1
+	HX3H3iGEj6wfxIaaAkLd/4h+HIAhCKY8+QPwnTqCI22zxKTziyY20IXeOEwyW5BOHf//yqFWR97
+	JA+yFPtYN0MeQTJgg9fLmQGtjl+2TbNsSKej3lgWjE0ENsmOLdqUBAhxM+YhkAG+rv3M3YYAw2a
+	aiRZuvZIa/VyDhCjzL5UcwDbE7ZvnH0AbAUEFoDxyR2HWNYg=
+X-Received: by 2002:a05:622a:a05:b0:535:a5f7:d598 with SMTP id d75a77b69052e-5603fe26f86mr5064781cf.39.1797378439666;
+        Tue, 15 Dec 2026 15:47:19 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e08702fsm6250101cf.7.2026.12.15.15.47.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:47:19 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Ravi Bangoria <ravi.bangoria@linux.ibm.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
+Date: Wed, 16 Dec 2026 02:47:16 +0300
+Message-ID: <20261215234716.26-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261215221652.95-1-ndokutovich@gmail.com>
 References: <20261215221652.95-1-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,78 +113,81 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:34:56 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] uprobes: signed shift overflow and u64 promotion in
-  valid_ref_ctr_vma()
---
+valid_ref_ctr_vma() uses offset_to_vaddr().  offset_to_vaddr()
+evaluates the address in 64-bit loff_t, but returns unsigned long, so on
+32-bit kernels the result is truncated modulo 4 GiB.  A private writable
+VMA mapping the same inode at a file offset 4 GiB away from
+ref_ctr_offset can therefore alias into the VMA address range:
+valid_ref_ctr_vma() returns true for the wrong VMA, and update_ref_ctr()
+or delayed_ref_ctr_inc() updates an unrelated short in the wrong mapping
+instead of accounting the real reference-counter VMA.
 
-commit 47f4fb9f00c9605ebe867c251fb33016b258f045
-Author: Nikolai Dokutovich <ndokutovich@gmail.com>
+Compare the page offset of ref_ctr_offset against the VMA page-offset
+range instead of forming a byte address.  Shifting vma_start_pgoff() into
+loff_t can overflow on 64-bit: a high-pgoff VMA can be created with
+mmap(), grown with mremap() and split with munmap() so that vm_pgoff
+reaches 2^51, wrapping the shift to LLONG_MIN.  Reject non-positive
+ref_ctr_offset values and compare u64 page offsets, which avoids both the
+32-bit truncation and the 64-bit overflow.
 
-uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
+Reproduced on a 32-bit i386 kernel with CONFIG_UPROBE_EVENTS=y: a uprobe
+at file offset 0 with ref_ctr_offset 0x100, and a file mapped privately
+executable at offset 0 and privately writable at pgoff 0x100000 (4 GiB).
+Before the fix, enabling the event increments the short at offset 0x100 in
+the high mapping from 0x1234 to 0x1235.  After the fix the value stays
+0x1234.
 
-This commit changes valid_ref_ctr_vma() to check uprobe->ref_ctr_offset
-against the VMA's 64-bit file-offset range instead of comparing an unsigned
-long address from offset_to_vaddr() against vm_start and vm_end.
+Also tested on x86-64 with CONFIG_UPROBE_EVENTS=y: a private writable VMA
+moved to pgoff 2^51 via mmap(), mremap() and munmap() is not matched and
+enabling the event succeeds.
 
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 747c680b1f6ea..02d532265e199 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -281,14 +281,16 @@ static void delayed_uprobe_remove(struct uprobe *up=
-robe, struct mm_struct *mm)
->  static bool valid_ref_ctr_vma(struct uprobe *uprobe,
->  			      struct vm_area_struct *vma)
->  {
-> -	unsigned long vaddr =3D offset_to_vaddr(vma, uprobe->ref_ctr_offset);
-> -
-> -	return uprobe->ref_ctr_offset &&
-> -		vma->vm_file &&
-> -		file_inode(vma->vm_file) =3D=3D uprobe->inode &&
-> -		(vma->vm_flags & (VM_WRITE|VM_SHARED)) =3D=3D VM_WRITE &&
-> -		vma->vm_start <=3D vaddr &&
-> -		vma->vm_end > vaddr;
-> +	loff_t start;
-> +
-> +	if (!uprobe->ref_ctr_offset || !vma->vm_file ||
-> +	    file_inode(vma->vm_file) !=3D uprobe->inode ||
-> +	    (vma->vm_flags & (VM_WRITE | VM_SHARED)) !=3D VM_WRITE)
-> +		return false;
-> +
-> +	start =3D (loff_t)vma_start_pgoff(vma) << PAGE_SHIFT;
-> +	return uprobe->ref_ctr_offset >=3D start &&
-> +	       uprobe->ref_ctr_offset < start + (vma->vm_end - vma->vm_start);
+Fixes: 1cc33161a83d ("uprobes: Support SDT markers having reference count (semaphore)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+v2: Reject non-positive ref_ctr_offset values and compare page offsets in
+    u64 instead of forming a byte address, avoiding the 64-bit shift
+    overflow reported by Sashiko.
 
-[Severity: High]
-Can the left shift and unsigned promotion here cause valid_ref_ctr_vma() to
-accept an unrelated VMA on 64-bit kernels?
+ kernel/events/uprobes.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-When vma_start_pgoff(vma) is 1UL << (63 - PAGE_SHIFT), start wraps to
-LLONG_MIN, so uprobe->ref_ctr_offset >=3D start is true for any positive
-offset.  Adding unsigned long (vma->vm_end - vma->vm_start) then promotes
-start to unsigned long long, so the upper bound matches every positive offs=
-et.
+diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+index 747c680b1f6e..ee544089842f 100644
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -281,14 +281,21 @@ static void delayed_uprobe_remove(struct uprobe *uprobe, struct mm_struct *mm)
+ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
+ 			      struct vm_area_struct *vma)
+ {
+-	unsigned long vaddr = offset_to_vaddr(vma, uprobe->ref_ctr_offset);
+-
+-	return uprobe->ref_ctr_offset &&
+-		vma->vm_file &&
+-		file_inode(vma->vm_file) == uprobe->inode &&
+-		(vma->vm_flags & (VM_WRITE|VM_SHARED)) == VM_WRITE &&
+-		vma->vm_start <= vaddr &&
+-		vma->vm_end > vaddr;
++	u64 ref_pgoff, pgoff;
++
++	if (uprobe->ref_ctr_offset <= 0 || !vma->vm_file ||
++	    file_inode(vma->vm_file) != uprobe->inode ||
++	    (vma->vm_flags & (VM_WRITE | VM_SHARED)) != VM_WRITE)
++		return false;
++
++	/*
++	 * Compare page offsets instead of shifting vm_pgoff into a loff_t:
++	 * on 64-bit vm_pgoff can be large enough to overflow the shift.
++	 */
++	ref_pgoff = (u64)uprobe->ref_ctr_offset >> PAGE_SHIFT;
++	pgoff = vma_start_pgoff(vma);
++	return ref_pgoff >= pgoff &&
++	       ref_pgoff - pgoff < vma_pages(vma);
+ }
+ 
+ static struct vm_area_struct *
+-- 
+2.43.0
 
-An unprivileged user can create such a private writable VMA on any readable
-file via mmap() at pgoff (LLONG_MAX - PAGE_SIZE) >> PAGE_SHIFT, mremap() to
-grow it by two pages (check_prep_vma() does not re-check file_mmap_ok()),
-and munmap() of the first two pages so __split_vma() advances vm_pgoff.
-
-This is a regression: the old offset_to_vaddr() check rejected this VMA.
-Now update_ref_ctr() passes a bit-63-set address to get_user_pages_remote()
-and fails with -EFAULT, allowing an unprivileged user to abort system-wide
-uprobe_register() or leak struct uprobe in uprobe_unregister_nosync().
-
-Comparing in page-offset units (rejecting ref_ctr_offset <=3D 0, then check=
-ing
-pgoff >=3D vma_start_pgoff(vma) && pgoff - vma_start_pgoff(vma) < vma_pages=
-(vma)
-with u64 pgoff =3D (u64)uprobe->ref_ctr_offset >> PAGE_SHIFT) avoids both
-32-bit truncation and 64-bit overflow.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215221652.95-1=
--ndokutovich@gmail.com?part=3D1
