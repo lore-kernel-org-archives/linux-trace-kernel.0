@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349020;
-	b=C7cxn8yNE7LaD0Zir3J8VhXy/IXbpbNrh0kx2GicrREHJTlzKlcYzsX+0GkAdwfqyyaP
-	 eLZTWjIPAu9LSwFQ+SSaC/GRfANpavyXmZRmhBEhsilhHuJqxZ4mFgblx/LlQJh1Ffiu4
-	 lz3jdwrSixy6X9WI6AJicwl60DdtJ6+t4XmdWPg0xM/wGR6Tq3NljawmAN4leU4qIlpKI
-	 pSV7yDlUYakhWbnefAMdwCuG/Gar9e1aFi1Hl5DHSiKmmfVcTh1VRRFWTUHrfEagn0Bqh
-	 BfZwm2/OryXoZRnpA/k3TQrwiNk/Q8p74/nzMfh3grXIkd+UF9N/7D9kmpvcTOebBuQ==
+	t=1797349077;
+	b=qnu3vYYb1gFsCXxYHvf4iUyZLHJEfcqTwYkSTczIHTx4CVbggTI9RB6o5eagt9G2att1
+	 d5FOMgPLONXeN0MlBcIHYqijv6ssCEp6wP+H588vmDcpSp4Be9t5Omrtsqk1qiSLQQovm
+	 8pM/fNhWwZN4lMVfUmekHtcSBD7ajF70iArnYqKMqmTlfVVgsmiIuvgQmxbFO6/B0Qju9
+	 kuDK1WzaJsmaVlPjnE1Be7KNEg6DkyRE884pWZC9rLmdYsnU5OOTXABMvGGQbUzHzGjVY
+	 soxCSoqHDw+SGnoBIntZ3HRwrAsfK6lDIIwejgdp3WVU2HiZozyIs716e1SxRp3HIaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349020;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=leqd7OxYmCNypfjLksJqOYtZzHHQ1liBoiAQ02aW/ts=;
-	b=uu9T4IerJlosc+dgClZLqlcVThLtdlSs+umFORe01EuTWn56j/z0hcLwqGCQ6s/mlFRi
-	 /nR0y8J5dyZRpMqkAur+I+PYFQjblaCL73U0qhH4YHWb5HdwId05GJgsYTnG1KP5IJNjq
-	 Ka7attjSnzTLk+BhqRJJphLWLKSXKO4dkXWSSaPwAUNes11I4mrWUh2XZXsbnEvAVTsXV
-	 DAp+1Rlm2ncUDJnzL2Hvyx9x3R0OXzeJWM+jP+VScTas4OzJFyQRoFBwbgcUn9oNjnTNG
-	 I7+nE8XrC/EcI4/FxJdYF5qub6ZOa0XbwELJWP5ewweilnNGOQE5lIibXp+PjLwY6CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349077;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
+	bh=rr452V8aI0P7uRpgno85ptmiQpj/k6IadJ5SqaunxYA=;
+	b=pTAmqLL0jxr68O6iHyQH8V+wwD5breOLY71XHpbaHR4cjLeU/nTussHp50RcX3iuAsVD
+	 CLr/29tH/YRRwTypVqzLb19rfJrUXwjs9Ov5qYNc11iqyDMF739jOLXaUY7AaDjTmOr//
+	 /m1c3BRJdgRmu2S4ymdnZleotXtBm/YGKWHFC6Eq8Dd4ZjsrPBWVHfh22LRHPo1NmTa6q
+	 iwyo7G4dPP4yjR07tpVPU84KMayY7XKOsC7vlx2HMSB/UCzv0ovdYCHT91WQLf1Nv0Q2D
+	 x77qK2CoNjCrl2QBisOknI71AhSZ4ZBr0mNY35JUmNx0CGy1thnwVDcEq17V/LnA2Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMwVOkU4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AbeH78IL;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1691606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C5F606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C5F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMwVOkU4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61B8A1F00936;
-	Tue, 15 Dec 2026 15:37:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349020;
-	bh=leqd7OxYmCNypfjLksJqOYtZzHHQ1liBoiAQ02aW/ts=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bMwVOkU47uggRhRHoCN2IeA0mY+35QwPQHP3ubfsS5efqjTsXUGNUP+cvGilBCQOC
-	 N9n4GKFH3CWzI5PMcqA3KfnlZ3c7Y7nDeQNjBFCHz+9CTEVse5lOwiYa8TGJrbYtre
-	 I0Ze1QF45mxDWmcz8ioXzHsCHrwS1Wg67OFpzsy5mL9VYZZvoGa8H8O9cCp/Q+5Dw+
-	 dBFI9axLu+LEmHhi3KUhE5k0JKmV/eQpGMdVXehEvMjD43yYTf1zzk+V5ww3pTwhwy
-	 +XHC0y11q0ny5vz7iqupEO0JeiwbnzWQ77Mow01JNNAunkenJQOKHIXkcMYRivCyVG
-	 by9ynFc4nRmlw==
-Message-ID: <sashiko-outbox-270980@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] rv: Adapt handle racing preemptions in nrp
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriele Monaco" <gmonaco@redhat.com>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261215150829.474610-3-gmonaco@redhat.com>
-References: <20261215150829.474610-1-gmonaco@redhat.com>
- <20261215150829.474610-3-gmonaco@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AbeH78IL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797349075;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=rr452V8aI0P7uRpgno85ptmiQpj/k6IadJ5SqaunxYA=;
+	b=AbeH78ILqGoj1Xp5/a7z1wv4akDRvK7TMz7ORIPUhev73ePmFpdj0jBDrxpTljRLQPTi6D
+	MicIs5ioRvNjNpiXZ4To0qtH1i3oHw8nG4l1TTNPMVfuIILF+x6WsFI656iD510zrzJ9Mi
+	7f96DdYtzJ+pD7Ydlntd4LvdwRjo6OA=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-383-2sITFzpkN-OvxY1diklF0g-1; Tue,
+ 15 Dec 2026 15:37:53 +0000
+X-MC-Unique: 2sITFzpkN-OvxY1diklF0g-1
+X-Mimecast-MFC-AGG-ID: 2sITFzpkN-OvxY1diklF0g_1797349072
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7630019560B6;
+	Tue, 15 Dec 2026 15:37:52 +0000 (UTC)
+Received: from gmonaco-thinkpadt14gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A9B1018004F5;
+	Tue, 15 Dec 2026 15:37:50 +0000 (UTC)
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	Tomas Glozar <tglozar@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Gabriele Monaco <gmonaco@redhat.com>,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH 0/2] tests/rtla: Fix unit tests build on Debian derivatives
+Date: Tue, 15 Dec 2026 16:37:46 +0100
+Message-ID: <20261215153748.520313-1-gmonaco@redhat.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,139 +77,32 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:36:59 +0000
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Mimecast-MFC-PROC-ID: K5fjzY3qUWa6RSh4jj5ueh2jz1p_PsBCR8DZqCCC1Go_1797349072
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] rv: nrp transitions nested_preempt to preempt_irq on plain
-  irq_entry
-- [Medium] rv: nrp need_resched guard false positive on
-  preempt_schedule_irq() loop
---
+Steve reported that rtla unit tests don't build on Debian although check
+is installed, this is because the build system assumes -lcheck is enough
+to build, which oddly isn't on Debian.
 
-commit d22a365219eb2a930d580abaa4059f50b4c0eaf6
-Author: Gabriele Monaco <gmonaco@redhat.com>
+To: Tomas Glozar <tglozar@redhat.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-trace-kernel@vger.kernel.org
 
-rv: Adapt handle racing preemptions in nrp
+Gabriele Monaco (2):
+  tools/build: Fix ldflags check for libcheck
+  rtla/tests: Fix ldflags for unit tests
 
-This patch converts the nrp runtime verification monitor into a hybrid
-automaton to handle races where schedule_entry_preempt is observed before
-sched_need_resched, adds need_resched =3D=3D 1 guards and an irq_entry_pree=
-mpt
-event, and re-enables the monitor by default on arm64.
+ tools/build/Makefile.feature                |  2 --
+ tools/build/feature/Makefile                |  2 +-
+ tools/tracing/rtla/Makefile.config          | 11 ++++++++---
+ tools/tracing/rtla/tests/unit/Makefile.unit |  2 +-
+ 4 files changed, 10 insertions(+), 7 deletions(-)
 
-[ ... ]
 
-> diff --git a/kernel/trace/rv/monitors/nrp/nrp.c b/kernel/trace/rv/monitor=
-s/nrp/nrp.c
-> index 4b5646a700946..073d1c5060b43 100644
-> --- a/kernel/trace/rv/monitors/nrp/nrp.c
-> +++ b/kernel/trace/rv/monitors/nrp/nrp.c
-> @@ -16,14 +16,47 @@
-> =20
->  #define RV_MON_TYPE RV_MON_PER_TASK
->  #include "nrp.h"
-> -#include <rv/da_monitor.h>
-> +#include <rv/ha_monitor.h>
-> +
-> +static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_nrp env, u64 =
-time_ns)
-> +{
-> +	if (env =3D=3D need_resched_nrp)
-> +		return test_tsk_need_resched(ha_get_target(ha_mon));
-> +	return ENV_INVALID_VALUE;
-> +}
-> +
-> +static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
-> +				    enum states curr_state, enum events event,
-> +				    enum states next_state, u64 time_ns)
-> +{
-> +	bool res =3D true;
-> +
-> +	if (curr_state =3D=3D any_thread_running_nrp && event =3D=3D schedule_e=
-ntry_preempt_nrp)
-> +		res =3D ha_get_env(ha_mon, need_resched_nrp, time_ns) =3D=3D 1ull;
-> +	else if (curr_state =3D=3D rescheduling_nrp && event =3D=3D schedule_en=
-try_preempt_nrp)
-> +		res =3D ha_get_env(ha_mon, need_resched_nrp, time_ns) =3D=3D 1ull;
-> +	return res;
-> +}
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+-- 
+2.56.1
 
-[Severity: Medium]
-Can the need_resched =3D=3D 1 guard on rescheduling_nrp -> any_thread_runni=
-ng_nrp
-cause a false-positive violation when preempt_schedule_irq() loops?
-
-If an interrupt preempts preempt_schedule_common() before
-preempt_disable_notrace() and a remote __resched_curr() races with the
-while (need_resched()) loop in preempt_schedule_irq(), the second iteration
-consumes nested_preempt_nrp without another irq_entry event:
-
-CPU0                                  CPU1
-preempt_schedule_common()
-  <hardirq> (TIF_NEED_RESCHED =3D=3D 1)
-    irq_entry_preempt -> preempt_irq
-    preempt_schedule_irq() [iter 1]
-      __schedule(SM_PREEMPT)
-        schedule_entry_preempt
-          -> nested_preempt
-        clear_tsk_need_resched()
-                                      __resched_curr(rq0, TIF_NEED_RESCHED)
-                                        set_nr_and_not_polling() [flag =3D =
-1]
-    while (need_resched()) [true]
-    preempt_schedule_irq() [iter 2]
-      __schedule(SM_PREEMPT)
-        schedule_entry_preempt
-          -> any_thread_running
-        (spins on rq0->lock)
-                                        trace_sched_set_need_resched_tp()
-                                          -> rescheduling
-                                        rq_unlock(rq0)
-        clear_tsk_need_resched()
-    <iret>
-  __schedule(SM_PREEMPT)
-    schedule_entry_preempt
-      need_resched =3D=3D 0  <-- error_env_nrp in rescheduling
-
-When the interrupt returns, the outer preempt_schedule_common() enters
-__schedule(SM_PREEMPT) with TIF_NEED_RESCHED cleared while the monitor is in
-rescheduling_nrp, triggering a spurious error_env_nrp and ha_react() (which
-resets the monitor or panics with the panic reactor).
-
-[ ... ]
-
-> diff --git a/tools/verification/models/sched/nrp.dot b/tools/verification=
-/models/sched/nrp.dot
-> index 77bb64669416e..7b02404ed30c7 100644
-> --- a/tools/verification/models/sched/nrp.dot
-> +++ b/tools/verification/models/sched/nrp.dot
-> @@ -6,22 +6,33 @@ digraph state_automaton {
-[ ... ]
->  	"nested_preempt" [label =3D "nested_preempt"];
->  	"nested_preempt" -> "any_thread_running" [ label =3D "schedule_entry_pr=
-eempt\nschedule_entry" ];
-> -	"nested_preempt" -> "nested_preempt" [ label =3D "irq_entry" ];
-> -	"nested_preempt" -> "preempt_irq" [ label =3D "sched_need_resched" ];
-> +	"nested_preempt" -> "nested_preempt" [ label =3D "sched_switch_preempt\=
-nschedule_exit_vain" ];
-> +	"nested_preempt" -> "preempt_irq" [ label =3D "sched_need_resched\nirq_=
-entry_preempt\nirq_entry" ];
-
-[Severity: Medium]
-Should plain irq_entry stay on the nested_preempt self-loop rather than
-transitioning to preempt_irq (and likewise in automaton_nrp in
-kernel/trace/rv/monitors/nrp/nrp.h)?
-
-Documentation/trace/rv/monitor_sched.rst states that later nested
-preemptions require irq_entry_preempt, and its state diagram omits
-irq_entry from the nested_preempt -> preempt_irq edge.
-
-With plain irq_entry returning to preempt_irq, a task receiving any
-non-rescheduling interrupt between schedules can bounce indefinitely
-between preempt_irq and nested_preempt, bypassing the need_resched =3D=3D 1
-guard and missing violations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215150829.4746=
-10-1-gmonaco@redhat.com?part=3D2
