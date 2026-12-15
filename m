@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324035;
-	b=VSgrHBGdbfj7xYp0tCfR+HgpKHOakygOIP6LGgxTSB+MWRYl3NQykP0ae8neXRwMEQCj
-	 ZebZaATar/Xjyz2YYJrpYEFr9ljV/FZWZyAY4OZIECXsCXsjnIHSDznjXudZLQMCmsA7E
-	 R+HfHkqHQN+nl4GoMtcXRQM7m/gZS/bmJOdD1TRinaoZ5qJi6eg8KppHaMJ0//1XhS65o
-	 vuj/fV2mqbjrhQOaXLDuxJLCazBx0hxfuAd/ItJoCzqn9Yh8NntuF6iUKvY772Az32xvY
-	 49azf7BGkNkPBAmmoRCASHno+nYL3ZcKBaM75KeqAkcgdAsgOWWJ2WeSpQDcCMvrUxA==
+	t=1797324902;
+	b=g1Uj8eOXOrT9RLYnrUCqxbvnB2zQ8HSc7bihNDDsiGxYlNZx3ntqS5Sa75kT2+Im+bh6
+	 v4NO6ax5ywt4kGVoqNbg8HUVjw48p5szMN6Ob8W6YuIaGCfVtGQ0XoBmEC3Hpe0yjqVa7
+	 qloeyd0OeNCucM0+sP1d+jsEyr6dflEI7yReeTAzqlUt+vd72Uw5j4p/EXHIo0mdIcrXE
+	 uOED50cjeWNNvbVW+ANDHaVuEgwJwXXkxOvRiAOA02d41cEM3ijbz2EjC5+UEuLqQhP3e
+	 ZYUSp4+BLTVDGuc8YXp1eUylALT2uLMlndJHW0U68wgxPkgsAA7Rn3YpfLSCuHZ6+rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324035;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=x0dBVXM+MM/uJx5M7kR1PxD0aHyokl3W8j7K2JO2Uyk=;
-	b=BxlAoAS7YDli6eOX8QyH8r2ptDWqqnnyThVNCph8T0O+qiaE1IBuLWQnMt/5JVTobbra
-	 uBnpnbn4WqKxBNNbWsKPdcXpRjJgWDu79y4xLXM9wk1rXZAslLuJilk0NC7EpIsVokymV
-	 zOrN6aY67ME0bsqRYX4AkRf8Uurb+82BrFpmVdpACVtDSzqnf5I5TfJCJ+O9m3OaoJOey
-	 DRJp+9NSmFLByfn2gTpH5Mo5HyUJLBQ+hDlWKRtEfkYZHlwmw2QvEnBowDapkSJNwxNNX
-	 2Yh54HAIbB11t44yEekhee//XxLta10IzCQa4Nbe3tJAvqiPU0z/B3sq8AYpPHj+6Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Y35j3teAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=;
+	b=w3pcMI2LIz37xkNfdbOCaYeazk28j0VFKTc9wtNn7Ze3kpRE6baH19izzyxIhtLGmuGq
+	 PggHMi/NPhSFc9KOxxU09OwrYxuhjdRadkLBfW+uGFKsjvOvDnB4DA3U/u6JB3dNbbZur
+	 MJ5BswivTkUN5mXsI+CQ4Ln1Nldu0lVwv4ds41SOZzMW38Q2UhTF8tHZvHjrPdGDLU5Jl
+	 ep+j1HjGGJJnNypoZem7FKdZxa9s+rmFWQdu+jOgIBtXetqAtyYc7z9qiT+/JC89c8B8b
+	 Tp641zo+bDpIwJzaPR0jxnGMTpcU7yb3O970Woq70Qhe5xvu3Ht4BV69JdMHB3J/4ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHc4eo6l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3761D606A31D;
-	Tue, 15 Dec 2026 08:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E6D606A31D;
+	Tue, 15 Dec 2026 08:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHc4eo6l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDE2E1F00936;
-	Tue, 15 Dec 2026 08:40:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797324035;
-	bh=x0dBVXM+MM/uJx5M7kR1PxD0aHyokl3W8j7K2JO2Uyk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lHc4eo6lyh/MkfFvvM87sqmA1lxn75TayLi0Fug+dXdDirBSAKa2Z78Q9Ho5XtpIA
-	 5NsGJMqljL3JWJOF0HqgvNC7txV2tbTLMi/f29sxEtN5GAa+YpXmdX6oFSmaje/gyf
-	 GWEmWKYQHa+Pnal9+KzINPsy4uDDk2nWf9L0O/7s14wuJ0ylWfeD0Ha89ciU0pOtQG
-	 0b53Harv10cSpFqHq9glgfab9f7sGeSz768d8FNT8poPX6XW5tqS3SoXR8mRS+Bd0I
-	 pDL1Fwd23GiPJmolPEejVrN73BoX4uZ0x18EX/ZpiE7BWvVHDLYudRi74nXN5Vx/eV
-	 zCr3tdP3cjFiA==
-Message-ID: <sashiko-outbox-270229@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/9] filelock: block new delegations after a recalled
- one is removed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hungyu Lin" <dennylin0707@gmail.com>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>
-In-Reply-To: <20261215081231.96219-4-dennylin0707@gmail.com>
-References: <20261215081231.96219-1-dennylin0707@gmail.com>
- <20261215081231.96219-4-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UBdn1815579;
+	Tue, 15 Dec 2026 08:54:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Y35j3t
+	eAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=; b=OCyaqjhW05p5WznHc59tbh
+	FJVcb0pB7uwlQQafJFY4AZEuis5k8FcAGodReUgx4oKXUpsoXYW9DQMZlQZGje+a
+	SFAtaAwlJ+J01/ymwvkH3bgsXHb5590HMhmFzFZ5+xIfChuW1GP2d80RLcmZj6kQ
+	DAynhMtxSJ5IoMXBz9B8KqSzj2In94QgOYDo1MgaL110vnFxUtxBj9+8daLZMkUw
+	gREpabugN50S7knpu3fLtdDKhaquDahuVSw58Nv0gnQY33BPVZfSxCnVMdLTlhtF
+	4yexjyYVoP4qWVQnj+MxQBSk4E8aIMw7dsNLDnsQi6zWd+ksu0hAFEjLkysZ9lSg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemecmp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:20 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF86O3R1867331;
+	Tue, 15 Dec 2026 08:54:19 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ygd53-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:19 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8sI5T8061364
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 08:54:18 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F064F5805D;
+	Tue, 15 Dec 2026 08:54:17 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8F9215805A;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Received: from [9.68.10.25] (unknown [9.68.10.25])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Message-ID: <cf578bf2-672f-4e60-93dd-a4b59343d1f4@linux.ibm.com>
+Date: Tue, 15 Dec 2026 09:54:10 +0100
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,136 +86,97 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:40:34 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF CFI
+ user unwinding
+To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, acme@kernel.org,
+        namhyung@kernel.org, dylanbhatch@google.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
+        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
+        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+        linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com,
+        agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
+        linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org,
+        shuah@kernel.org, linux-kselftest@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, wnliu@google.com
+References: <20261214233628.2800829-1-irogers@google.com>
+ <20261214233628.2800829-7-irogers@google.com>
+Content-Language: en-US
+From: Jens Remus <jremus@linux.ibm.com>
+Organization: IBM Deutschland Research & Development GmbH
+In-Reply-To: <20261214233628.2800829-7-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX176h9VeMTq6p
+ 6SaX1nj2+BK6vKukqJxDLBuhedDtkRiDzmzH6LFVscn0+91rQCdQReaCWmxDW6MTvSImssFG8b/
+ cTUyykJmiN/+6M5zX6OLtF/vqJ6MBJo=
+X-Proofpoint-GUID: anEmqS2gLnxjViRmX1wsqG1bCnS0zeth
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b21003c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=1XWaLZrsAAAA:8 a=MqONNTMzmT78Hj8QwZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ho2K4tVbQemR2IcWsKBSbUPTNFEeHSDI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX9KuJ2xog/++l
+ 1DehBwiktgnPsJk8zhjY7767A9EldOnvaTaEEA849wLFSmmR3WBV8Ve6fkD436obKxySYqTqJTt
+ i+lZlV+rDRXeGiX8wSKVkZN8xLsxifnzOQcaTbfasErgEQvERiCWhRlRIgPP3opaISPa76l4ADf
+ u/0/ADWsa9J2ZPrf2x0SueQ6BstRQFE9+OE4zgfaMZqhSvoiI+kvd6tJXKCI2bwZBHx16zTSp/d
+ AikBBmTwDqVbtX4eOQOlwncjaiptgDR6+YTiEkdw/Bjxeai7UwBmODRVQz7hr7jdU9rdQk5GW8x
+ 1ewGvrVyOOXMChJmscqFQbl7H2ULUjg2C3uqbKErG7QVwD1jRRFuna2ubkl53amEnPF/C8X9DZT
+ iNAD9f3WkxO2/2ySSHjay1fB59inNvDq7K6+HOn4GF5GSPCwKKhOSy4csboOKQPE/V2FN5lvUAh
+ 5lpV69z/wnXuK7ZFucg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] filelock: unprivileged F_SETDELEG can saturate global
-  delegation bloom filter
-- [Medium] filelock: F_SETDELEG suffers 30-60s cooldown and bloom-filter
-  EAGAINs
-- [Medium] filelock: global spinlock contention and duplicate bloom work
-  in lease paths
-- [Medium] filelock: F_WRLCK downgrade and re-upgrade bypasses
-  delegation_blocked()
-- [Low] filelock: generic_add_lease() checks delegation_blocked() before
-  leases_enable
---
+Hi Ian,
 
-commit 0a50d3138a00efb0d13b7aa71a3d1a3cf574e8b3
-Author: Hungyu Lin <dennylin0707@gmail.com>
+just as small nit found running b4 shazam to apply your series.
 
-filelock: block new delegations after a recalled one is removed
+On 12/15/2026 12:36 AM, Ian Rogers wrote:
+> Provide unwind_user_cfi_arch() in arch/x86/include/asm/unwind_user.h for
+> both 64-bit x86-64 (%rsp=7, %rbp=6, %rip=16) and 32-bit IA-32 compat
+> (%esp=4, %ebp=5, %eip=8) user tasks, select HAVE_UNWIND_USER_CFI on
+> X86_64, and implement unwind_user_cfi_plt_frame() in
+> arch/x86/kernel/stacktrace.c to recognize canonical 64-bit and 32-bit
+> .plt0, lazy .plt, CET/IBT .plt and .plt.sec, and .plt.got stubs lacking
+> linker-synthesized .eh_frame FDEs (e.g. ld.lld).
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-This commit records recalled FL_DELEG inodes in the shared
-blocked_delegations bloom filter when they are unlocked in
-lease_modify(), and rejects new delegation grants in generic_add_lease()
-while delegation_blocked() returns true.
+> diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
 
-> diff --git a/fs/locks.c b/fs/locks.c
-> index 3435f012195b2..640117dad3ca4 100644
-> --- a/fs/locks.c
-> +++ b/fs/locks.c
-> @@ -1629,6 +1629,9 @@ int lease_modify(struct file_lease *fl, int arg, st=
-ruct list_head *dispose)
-> =20
->  	if (error)
->  		return error;
-> +	if (arg =3D=3D F_UNLCK && (fl->c.flc_flags & FL_DELEG) &&
-> +	    lease_breaking(fl))
-> +		block_delegations(delegation_hash(file_inode(fl->c.flc_file)));
->  	lease_clear_pending(fl, arg);
->  	locks_wake_up_blocks(&fl->c);
->  	if (arg =3D=3D F_UNLCK) {
+> +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
+> +			      unsigned long vma_start, unsigned long vma_end,
+> +			      struct unwind_user_frame *out_frame)
+> +{
+...
 
-[Severity: High]
-Can an unprivileged local user saturate the global blocked_delegations
-bloom filter and disable delegations host-wide?
-
-vfs_setlease() lets any inode owner acquire and unlock FL_DELEG
-delegations without CAP_LEASE, including inside an unprivileged user
-namespace.  A user can loop over short-lived owned files, take an F_RDLCK
-delegation via F_SETDELEG, set FL_UNLOCK_PENDING with
-open(path, O_WRONLY | O_NONBLOCK), and unlock to call block_delegations().
-
-Repeating this on a few hundred files before the 30-second swap in
-age_blocked_delegations() keeps both bitmaps saturated, causing
-delegation_blocked() to fail both F_SETDELEG and nfsd's
-__alloc_init_deleg() with -EAGAIN for all users, namespaces, and remote
-NFS clients.
-
-[Severity: Medium]
-Does an F_WRLCK delegation holder bypass delegation_blocked() by
-downgrading to F_RDLCK and immediately upgrading back to F_WRLCK?
-
-When nfsd breaks an F_WRLCK delegation for read in __nfsd_open() or
-nfsd4_deleg_getattr_conflict(), nfsd_open_break_lease() sets
-FL_DOWNGRADE_PENDING and returns -EWOULDBLOCK (NFS4ERR_DELAY) without
-leaving inode->i_readcount elevated.  Because lease_modify() only calls
-block_delegations() for arg =3D=3D F_UNLCK, downgrading to F_RDLCK clears
-FL_DOWNGRADE_PENDING without recording the inode.
-
-Before the NFS client retries, the holder can upgrade back to F_WRLCK
-through the my_fl !=3D NULL branch in generic_add_lease(), which runs before
-delegation_blocked(inode) is checked, starving remote clients with
-repeated NFS4ERR_DELAY responses.  Calling block_delegations() on
-FL_DOWNGRADE_PENDING downgrades and checking delegation_blocked(inode) on
-upgrades to F_WRLCK would close this gap.
-
-[Severity: Medium]
-Will calling block_delegations() here add global spinlock contention and
-duplicate bloom-filter work on the delegation paths?
-
-lease_modify() now takes the global blocked_delegations_lock inside
-file_rwsem and per-inode ctx->flc_lock, serializing recalls across all
-CPUs and bouncing the shared bloom-filter cachelines read by concurrent
-grants.  For nfsd delegations, nfsd4_cb_recall_prepare() already calls
-block_delegations() before nfsd_change_deleg_cb() -> lease_modify()
-repeats it, and __alloc_init_deleg() already checks delegation_blocked()
-before generic_add_lease() checks it again under exclusive inode->i_rwsem,
-file_rwsem, and ctx->flc_lock (where delegation_hash_blocked() also takes
-blocked_delegations_lock every 30 seconds).
-
-Blocked F_SETDELEG callers also have no early check before
-do_fcntl_add_lease(), so each blocked attempt allocates and frees
-file_lease and fasync_struct and acquires inode->i_rwsem, file_rwsem, and
-ctx->flc_lock before returning -EAGAIN.
-
-> @@ -2089,6 +2092,9 @@ generic_add_lease(struct file *filp, int arg, struc=
-t file_lease **flp, void **pr
->  		goto out_setup;
->  	}
-> =20
-> +	if (is_deleg && delegation_blocked(inode))
-> +		goto out;
+> +	return 0;
+> +}
+> +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
 > +
->  	error =3D -EINVAL;
->  	if (!leases_enable)
->  		goto out;
 
-[Severity: Medium]
-Should F_SETDELEG fail with -EAGAIN for 30 to 60 seconds after any recall
-and spuriously on unrelated inodes?
+Nit: Move the tailing empty line before the #endif.
 
-In nfsd, declining a delegation is transparent because OPEN still
-succeeds, whereas here delegation_blocked() surfaces directly as -EAGAIN
-from fcntl(F_SETDELEG).  After any conflicting VFS operation finishes
-(including unlocking an F_WRLCK delegation broken only for
-FL_DOWNGRADE_PENDING), userspace cannot re-acquire a delegation on that
-inode for 30 to 60 seconds.
+Regards,
+Jens
+-- 
+Jens Remus
+Linux on Z Development (D3303)
+jremus@de.ibm.com / jremus@linux.ibm.com
 
-Global bloom-filter hash collisions from recalls on unrelated inodes also
-cause F_SETDELEG on uncontested files to fail with -EAGAIN, and the commit
-message does not note this user-visible behavioral change.
+IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
+IBM Data Privacy Statement: https://www.ibm.com/privacy/
 
-[Severity: Low]
-Does checking delegation_blocked(inode) before !leases_enable return the
-wrong error when leases are disabled?
-
-error is still -EAGAIN here from the lease-list scan above, so when
-fs.leases-enable=3D0 a new F_SETDELEG call that hits in the bloom filter
-returns -EAGAIN instead of -EINVAL and probes the filter unnecessarily.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215081231.9621=
-9-1-dennylin0707@gmail.com?part=3D3
