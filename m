@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351764;
-	b=rBG/BX/q+Rk5QeCllQwWyWRT7mUpriCoZDQ+N47s68FvKpkA4KNChgc1hNwGIKylIkRb
-	 lCDZTq8TKORt69bJIZKZ7bd9F0WBhRN6beJgTJyYrrnhjfy032DSZFAmb4IxLkon+q9Ay
-	 HY9Y331OmSNkNGoM4S32m4cks9cKK3+Sl3LBBXMdw3UBcfiK1tUawtDeG9YG2E4MyM75+
-	 CwDTz3xoeqoqq9WpRG0efe9bpp9Ei0r8yD31A+6v9OvPI2nChgpKRUKBD/Fse6BO0+8q2
-	 /scEJ6TCs3H0DVDujAErocySNs7cOjxEP7yOpDxQDof3e7/1+rrp4Qg2EOnGNvqSLGQ==
+	t=1797351783;
+	b=QcaNQHNU/oqst5PZGR4kRxslDP9S6alAo7PHtk/4vZ4Ik7N901QGyoi6O+Aa+/uzM9uW
+	 i+uYqY+HkB1U1HF27aZIDoeyPlMiNVhdUo28dfFom8juVrh4ACVtIJsxPLbpmWVAIBNoP
+	 6g4LyU9C94UVXV4sv1jL1lDfNZf5GaLgpl7dcmctnLBfsRZc0XNHZXAvf8Ip1BTdVyoJK
+	 0r9PFZEHssN/+U4z3vROiIImDn60TGJFJpOfgy+UxIvLxFxOfetBfppvTziUt3G5Hvr/E
+	 fj+WzMa5/4vZvaud5BhBSDA/zOrqRTlKysQxFw9zuYr+je2e3uAGU63378Vsk5HpMSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351783;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=LLkMJvWLS6MnhcOVZSVe+ESjDbniItRysDCAH3Om1hc=;
-	b=mROXJ6SIsHe3Go0yVZWDjwndQJ/ZNTVOomLm/PTAnS+uSHi7WfhJ6iqK4vrVG2KM0WRC
-	 9QLn61W01tgxnXcuB+1X5wkc/GRKIzw7yIUOwPcgNzILnvO/iZQtFsOy1Bo2EySunoimM
-	 lXtz2CY+sEXxWk2VVm/4HqmKDsT5pGxadKGxC/g41tdw1xvtNY+V/4sw3TKTw4Z9dTpAg
-	 K4hvC+qf21JQUO/mSmtaUK1PGWg+lok8vdW1eW3NvqgZzi6BwHNenrSWjulare/a7jIbU
-	 w+0orI9CN2Z0t9EdPy3EDGkfaiKDrUjqTADA5Il/3RhqiU4zDr2UOSS/2xw2Z7taPfA==
+	bh=SDKQ7ta4TTVGczgl/hcUAzOSy9p7Pe5BXAFAuvsb+Zo=;
+	b=u9vaKOIHUkJk2ivRXNU0e0OZxjboNnclXIzS03EltKkuHxrYlBrGUwWKGFwRa2OZD0Q+
+	 9xRvE12/C7pOjj1Nc7sCNO3E7ifnh9iOaaK6Hl3LA/Dk3Eq6gjTLUtG9h0nVOProQNiX+
+	 pvcJ7069D+TpRlABv8Lur1GWs43j75wQVXsJBdmz++7BflzF7yeHqXlc/+L9ALOxh8DVG
+	 YgFMV2BhWbbviYzQ/AvyWtcN5ZwELJcqazBGaWyS5I5f7FTBtj6AKPAv5sY6CebnypmiN
+	 KO+R/cWD/Cnpjgox7SXqRLUlI7koGeydRdLiQUrdhTU8d2kD0JoBKSYUAVolzD2GMhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=sdsi2Iv1;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=t3W0DIYG;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A1E606A31D;
-	Tue, 15 Dec 2026 16:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A1E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F65E606A31D;
+	Tue, 15 Dec 2026 16:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F65E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=sdsi2Iv1
-Received: from omf01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id CEC6D1A0E4C;
-	Tue, 15 Dec 2026 16:22:41 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf01.hostedemail.com (Postfix) with ESMTPA id 0F0ED6000C;
-	Tue, 15 Dec 2026 16:22:39 +0000 (UTC)
-Date: Tue, 15 Dec 2026 11:22:38 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=t3W0DIYG
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 11F75A83EF;
+	Tue, 15 Dec 2026 16:23:02 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 6B2D820028;
+	Tue, 15 Dec 2026 16:23:00 +0000 (UTC)
+Date: Tue, 15 Dec 2026 11:22:59 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: Gabriele Monaco <gmonaco@redhat.com>
 Cc: linux-kernel@vger.kernel.org, Tomas Glozar <tglozar@redhat.com>,
  linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tools/build: Fix ldflags check for libcheck
-Message-ID: <20261215112238.3c9af28f@gandalf.local.home>
-In-Reply-To: <20261215153748.520313-2-gmonaco@redhat.com>
+Subject: Re: [PATCH 2/2] rtla/tests: Fix ldflags for unit tests
+Message-ID: <20261215112259.06ebb05c@gandalf.local.home>
+In-Reply-To: <20261215153748.520313-3-gmonaco@redhat.com>
 References: <20261215153748.520313-1-gmonaco@redhat.com>
-	<20261215153748.520313-2-gmonaco@redhat.com>
+	<20261215153748.520313-3-gmonaco@redhat.com>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -62,23 +62,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: r9ycbwa7m44fdapfskrjnb1cu39578nj
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 0F0ED6000C
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 6B2D820028
+X-Stat-Signature: 6zewdgmxarerkqiaykzxitony7wipxwe
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+fivlhfnZUNVqXOPS29SzVgm3/lZSYtPc=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=LLkMJvWLS6MnhcOVZSVe+ESjDbniItRysDCAH3Om1hc=; b=sdsi2Iv1nuWvxSiS8CGODVb5YjcNTn6S6ckLX8jI7aPz8F5DKal2dBklTb2l0kTqRJrz9VLmNw8TJEoHo+j5yZ5cPUJjxbF6udEMrnlNaSmOQ8bmfgdImR9zfKFVihlReeUzhLkZNrLuMaxmjW8vZpwF/6EdrW4RhvLwYgbWOBI=
-X-HE-Tag: 1797351759-357960
-X-HE-Meta: U2FsdGVkX19kruaLKhWDhZhh/s3YljN2uKQMUlWKBRntP5E/OJZ3nZrSX62DH/9FlGsdpEZpM/lQVuRKdY/shrHeaAUPTZnsNqzBjMoLG+Ih3NIrlwKsBT3A/neE6Ll4sI1EeN6GvP8Io4T7Wi2TRbwYKH67X0bU25SVRDHRJH7VMnle7PPfWCYsa4aknRkqfLWNdTr80D4YpqKR2FwYjSxzfqwwc+TIXFtx5YImFHLsXirEonp4711huSfjJFM/7so/mDG1Sm2DA3qxch0DqrVs8iV/COZ0zi429atOnkFwTpgdnFD3ppp6yxX0T1nwqslj86KC3MWd5DFoFOZct/jPGZP9bOeA2/raLHfoJbmL9iWiHIvzwmGYtIQsFFkzQK2v1EQIrrSEtZTSPvhhLl16B3qDoYN0pTdDj9+1DNo=
+X-Session-ID: U2FsdGVkX1/wwdwLYceLrFZigLcgETqM+1kF4Onjcdg=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SDKQ7ta4TTVGczgl/hcUAzOSy9p7Pe5BXAFAuvsb+Zo=; b=t3W0DIYGUbtmfwPpU4m1qmcFN2SLFQlxAvTvwYj1DNrvcBL6jZkI0kTuqKEjw319cX1YZExW/uXEBnA1hM+DcMjfqJcUiSiVCChVOn9ZcFDXyODbHLhMpV2K7PjK4Mxg5LbBUq2fzpbF4ldRZhSlRkQ7Q81MfuRk/Q6rG4ryHuo=
+X-HE-Tag: 1797351780-986562
+X-HE-Meta: U2FsdGVkX18Hqh3j9Wq6cJr5723NBIR7a4ez3iiKmoQuxYVIxWulML8nw/Cn79NAh6xR0Xg7HxW6BUdDwuwYeOVzD46aVWEiLXzgu2lu4dCuqLG99eu68hDDBXiw5Dl/cnv9gwempYX+muDjQvCIjLnq/h6JsMfe6ApjNWm82SXOEkTN+EHnXDY7BvHME3kx/tK6YFovP/2UUfHeAPiMI+sFtMDA31AxTl9XNNZU6zL8tBkL7Pbo/B8oTQrXaOUv9YYNyK9p3EIIJqPe9i4PzQOMTPWsiyXvv72PsXjtimH2h+d4IElddyzur/9qNaT3hq/7d3Tx6IkeM6FC1xLT1/b5NNaF5jtF545zFTrOp8O+jwEoLAZ5u+ctQ3uxAwm7zi+UzgJv+dUIbngLOujSvdpJTmOnM4RiteLqLPfh6gg=
 
-On Tue, 15 Dec 2026 16:37:47 +0100
+On Tue, 15 Dec 2026 16:37:48 +0100
 Gabriele Monaco <gmonaco@redhat.com> wrote:
 
-> The libcheck in the feature check uses the hardcoded -lcheck, which
-> works fine on distros like Fedora but not on Ubuntu.
+> The unit tests use libcheck and hardcode the -lcheck flag, this however
+> doesn't work on Debian derivatives.
 > 
-> Dynamically get the correct ldflags using PKG_CONFIG to have the check
-> succeed also on Ubuntu and other Debian derivatives.
+> Set the appropriate ldflags with PKG_CONFIG like it's done for
+> libtraceevent and libtracefs. Adapt lib_setup to allow libraries not
+> starting with lib.
 > 
 > Reported-by: Steven Rostedt <rostedt@goodmis.org>
 
@@ -88,4 +89,3 @@ Tested-by: Steven Rostedt <rostedt@goodmis.org>
 
 > Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.local.home
 > Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
-> ---
