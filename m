@@ -1,115 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325912;
-	b=U6CkKkQA4YzetqJy5HEUY1YWX2cRJ30gBZMamllt3jYqGl5aHp5BMurIgHHNQoGiYasx
-	 Le2eLWVek8uz3wohJ0cty6oSH4eR/PAIqFUgTEYG/DMCuwifI+tX20iQ7SqCczQvL1g2H
-	 WJuplxrUpNFGnRWFSocyclf4gylBgNBn6w/RafKjzFHLUFv/TsKm1vKWX48wjL40Y+Vx1
-	 6GWbEVAktydXA4t/FjLzyGTNDodJgCRz0jSwcdHCWYmbvOpKIpNBjKRw4Tqavf/U7ZbQg
-	 ugfIviChXb0TUVd4/3GWX96MiB/MLQIbyDo6FHNqvaqP+WbFVFtRiWJDjbyNhCSV8DQ==
+	t=1797326862;
+	b=AQveyfpKNyEtu28VeNY3e8FKKqXFrxCbifprW5zbWsrUIvH5FST9wZAaHI76yIKUv7lE
+	 ZMd9np5Ba0WNYcFiSqzh+GLz4SLBMb4d2AqCaF3QMq3Hf5hFfwleE/c9Vsw3GzmmlB82v
+	 mqxWzVSJm7YjWdVoXa/kNEytYIOlQxx9XhUPR10KZacluB3bqLxhnF7NoO7ybTwzmqijS
+	 j8diG39vm74AF1EDtU9DJNvpqx1c4eRn2Ry/MYxjNx/XEYdJvKocTMsoBpxjff/AEbOFd
+	 KTIHn6ZSEutOmB4aHLYR+VMuDDa+QCaa3ySFSyuJQJEEND5wNLZpOZgT0pqHf73ch1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325912;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OhJkfQgr0z0EXpiubSX/SDcCf1wpLQEhYQertQoJiSQ=;
-	b=waz18jaaDiTDgKNMXiG74lwn7PwuJWTJdiQFB7A5QvfHhHEaeYhPMJNXnKMuSPMEg2X4
-	 A0QgqoiglBlnlBdSuLfzpG5MPkKnGSWudNQi4JOLFRJWnjclH640xKcqI4LU8Eqt2MJTh
-	 VO4ffAIywwLHrl2NPyvKyVvNxJjxdvP9TQ/POKyyQkBuoO2xxlk1UEHRYe+TO5a9eZ1t+
-	 WLUYQeFZwE/JijmyefYFJHnZltVlG/U2nSZjP5JzpMhPSyqBDO7mS10ti3+VbS4aa0Jie
-	 5Bv5vqtSPJbs7+XzYFFi6qu4bPNKQRQSLSAKuj4HBNDPkV5GAo5efsmXn4oET1EJjYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326862;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Fdx7qB4CMRg38xr7+n3EUob99pqDmsRIudGAZEQGTNk=;
+	b=i2Hjf2oEbi/Z0s91I8nhN1e3wERmfXyp5XH0912XVa6PY9fU7Suz53jrYLQQwqSVFya6
+	 wtqUaA3OY0cmLFZDsZ34gClxK5dmZ4L4gITdp/Ir1cWNXQLGMeF2Cr0hYE2eH01oa4pOD
+	 pEboWo0L4nLJbw/l+SzpYUComCwrVtEJLw1npayjOXiX+PvMz0mVsOLTYzH6ZDyXpP8SK
+	 p0gitGbwe7YujoICHlFVtcAKjqo9GAsfb479HsYvbO/oLNCXjDcG74xNyrQ9bxig7K66e
+	 CqhaNcA9gTugH9g4A579I173ddufa3NrknS36Blx5mB8iWL2TjqGJE6x5hzY7YlhTvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JEfH2cDO;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Vew/Aifm";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C17F606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C17F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D5D606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44D5D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JEfH2cDO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797325910;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=OhJkfQgr0z0EXpiubSX/SDcCf1wpLQEhYQertQoJiSQ=;
-	b=JEfH2cDO4q09rN9DhXnjpA1Rgs/Xqw2GGHwsZf1COxkvUrCygTrC29kKMP2P5oQ0hVJHwR
-	xOjB3fmwLfBRpQjALRLdIaXnB8XFTyRnp0YHXbCi5YXrL3yxLtwrGrCOZBNtEKvH8WJJEl
-	arw0IYUiFc8mL5/jqRJuAYkAaE9knW8=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-483-QS6zlZFhO-e1tov3e-9wQA-1; Tue, 15 Dec 2026 09:11:47 +0000
-X-MC-Unique: QS6zlZFhO-e1tov3e-9wQA-1
-X-Mimecast-MFC-AGG-ID: QS6zlZFhO-e1tov3e-9wQA_1797325907
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc07bcb7ebso3541025e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:11:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vew/Aifm
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso316889f8f.1
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:27:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797326861; x=1797931661; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Fdx7qB4CMRg38xr7+n3EUob99pqDmsRIudGAZEQGTNk=;
+        b=Vew/AifmQvptTZl48HTsaYtwyTWO3jh2gXnzcn86PXQOisN2XBDOGIC82tfSH6Ld46
+         G4pJ+8BsCbfUySu1DDwOlG98G2pTQwOI7o+WQtkKUoFQLtC7JqBMKfe56pI+61dq17ro
+         cfyDOBCpyhvlPW38UuMsLZPJjI7aMNeQAma5LRkJK9BkCgilKzMSHGVMjOJD4cSqAMkb
+         7S8HMxXgbfyVfR7ErBPy2OuE5TMZatO7GA1+wlQ3Z1cug8jfhtNYNKd+LqsJzKzYFR8B
+         OWJ70wd4BMNuMqMyV36ylgw3lMsPwrmOFSxbaGlBsUSiJOp/JD4xYggO3Igculm0HtqE
+         Q5qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797325907; x=1797930707;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OhJkfQgr0z0EXpiubSX/SDcCf1wpLQEhYQertQoJiSQ=;
-        b=x3qKyeY9ir6D29Ud/E6adXs+FcB+ua8+LMDw3W1rPF089eCL1fk7imRSZYpqUscLOX
-         yRf8fXIWdrGqItZ/kA4Yr4WN5HMcSrgCI+0l0lmwvqrnffyTXVCzKxUkdyd2zPH3dE/x
-         Xfboz2pL6VmVmhlgXrUf2C0emeheRGq4I+5p+DyfVHZCOBALncjrAA4HhaBvB30oOaKc
-         7kWg4dDmlvo2QmEUncMikBaZlsz+rwasSF11IW8OQ/5pMPDkoPQaCh/xMAI2/h5RD4Ji
-         pKJRISVaMLtcVk5e0XLj0p3CnlMAdpANmdpJgznAHivHp1YDygtsJDs6/pGh4pjbeMTq
-         REKA==
-X-Forwarded-Encrypted: i=1; AL+hErHfA08EParkauhmH/vCvve0hfij1C5TxB2jhxziwmIAXR14OzhCVJN5cpW4gQ0p172yQiv6WGzC627dVDjmA5Q8Kt8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+StIJ+z8U8xd+0BDQDBab+JlrEte7PTACgpbVkQovnrixqpSnI
-	qVvDQNMKeunQOPH1alo9drgoh6VA1s65K2Vo1O9i3Ljrnp5/+OeijpZLkl87x/PesDpY4kgLouc
-	JcRZigHROQ3geQh+00ph+wVxg0ASsI+R1UIY5gi803bt6v/fNOdvzcYEMR1gLpOliw5J9cu+IcO
-	a/OgyP7w==
-X-Gm-Gg: AZFdTZdLawH/huq1UGgUCvdTHzsCaPlVZX+uofv6Rl7dq8G7/1IHym8Dt/9vJHkoqZ/
-	vTfS/bxBzpw+6EH6hHvrqwgzKH1p9VrxpIvXXS8BLY9toMI+5YcVzv3dX5MVP+NUZS3BPy8o0uz
-	xB8rTjA8Es0XmLViYV5nibCvaNEhOvMOMTebQTGUXBP+88FLFFUMMgzS+JGppGVBuSb1/NnVlmj
-	2tuUiUjwdf25Ds/CTfQhM/zdg5UvBU8lxORQKvKIX5VHtG2wZ2WJ7yTJq/Q09fvmQLEAn/J+XJE
-	zbFxJeRZoPKCnsoJ44Ru/4BKNIZgN8ht+3KBbAOgbIsvHkCD34qw9MRZlb1DmtzxnKAOxbK408Z
-	3DLaCwUgtT2+FkCRmJtkgCuccqO5ZXdZzeHDv8fkKV3vbKCOfgHzBcJ8erEbylOx15f5pTVxIDh
-	nc
-X-Received: by 2002:a05:600c:5395:b0:4bd:8327:c400 with SMTP id 5b1f17b1804b1-4bd8b919cc2mr30976885e9.9.1797325906668;
-        Tue, 15 Dec 2026 01:11:46 -0800 (PST)
-X-Received: by 2002:a05:600c:5395:b0:4bd:8327:c400 with SMTP id 5b1f17b1804b1-4bd8b919cc2mr30976595e9.9.1797325906279;
-        Tue, 15 Dec 2026 01:11:46 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm50033675e9.5.2026.12.15.01.11.45
+        d=1e100.net; s=20260707; t=1797326861; x=1797931661;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Fdx7qB4CMRg38xr7+n3EUob99pqDmsRIudGAZEQGTNk=;
+        b=c5qolOiEMZn8miptxrKy4HbKJbkrfxcB1f4tOTdfbIaWir8V4h6k12H4DY4BWcEy3P
+         5ycmSqhko/Ui+ONwDeaKn8zRq57rUFvPu7+Yvfoz7OQbY0WwWwi3hkdvwhYoKGI0SPhT
+         KMYyV9SoSHSswLIPxUOA0K6HpmGLmOlcZqaLQtRFNzZIWT904pPPBr5AjY6hW+mkPjG1
+         Jkcovum/3ENWFbPFlvcLtbulGiAsIy/7IGWVSDXc8Xc9pVgYZbUdvP2DpIvBwuyL06xw
+         v/FG8Bsalhq8pibWJpXF2IOOB2wSy7zhi6UJB5ZF82CLKBb7anZR8nZ8W3Ky7MN5LGHC
+         dAmQ==
+X-Forwarded-Encrypted: i=1; AL+hErHsDT0NCEQ9rKHf4sGSzb3FXe9ONIlJRJJ2LeXoISVDbTsBHDik+5Cd+Y2zyZTTqjyPCK/xN5G0/gyjKOdbjnFfoQU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YXOCMl4QHxQ866z9ghryNwO37e8KZ62RdXGIRKB2JPXEI5OEr
+	Y/ST3hSaioQdsEfGGKumy2YnDystEYwYIFcDrI+NdnOYbux3+gtXDcob
+X-Gm-Gg: AZFdTZdh139WmxDi+VOs7hQSI/Fs9wk8gMX6LGCDW4zxaeo7yNBL50/eaiZvD7sJx5O
+	/camMU9HxdkSZ44j8OvR+WJDV1hymdEIRLT9os/85s4McZkc1+wd0NGvuV/SwaaTHS7ng9yHuUw
+	DTtcxnXjqORYna6Eqo3aU84zLh1+A5WT18o2T4Q49bT6HnHPIU7H04k7YjIpbbCDAn1pg2OhYyS
+	R3NztoSyWY8v5Se8focfqIIMlu8TwVcY1DIou4DT7VtRMFvnTizta+3GyZXsBdUK+4RWSmI6HPH
+	P/Mhs2Mj08Q+YaYns3A+Qc3uqImxKVgFHHrIF1/apAMKlSMtbMKhL52jvO57Y09PHVPviywVQTZ
+	nnRh9czhYNjon/hytEjzP1wAmCvuQ5jUj1efoarmEOvpcysLGyQd31Tkt23DN0KYW4hEdDWS4zh
+	3vi8aeQq7QFc5sWb5tjfah+QhEFUbdXXHJs29W25AsRyfYOy4x3a92BAIpyvXZKiIUy0dJMx+ke
+	jK/Mgx9YynJSnJ0HVGc12sgvvbYAv60ZVQDjt4lWi9tSy9WmJbP8qL5C3fxfDIsh+RNsln5aH6e
+	shPf/b9dIjUSWZUUTntQhfdYT2fkjTZIpmF74mn0we9W18McDCPnFCyzVx1mZRv2xQ==
+X-Received: by 2002:a05:600c:3511:b0:4bb:fb24:c500 with SMTP id 5b1f17b1804b1-4bc368c4387mr169839215e9.20.1797326860540;
+        Tue, 15 Dec 2026 01:27:40 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm62035305e9.3.2026.12.15.01.27.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:11:45 -0800 (PST)
-Message-ID: <a3f42828ddcedc53161ff1bd62b0ffdd83f6bd58.camel@redhat.com>
-Subject: Re: [GIT PULL] RTLA changes for 7.5
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Tomas Glozar <tglozar@redhat.com>, Steven Rostedt <rostedt@goodmis.org>
-Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>, Daniel Wagner
- <wagi@monom.org>, 	linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 10:11:44 +0100
-In-Reply-To: <CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
-References: <20261211125813.1140637-1-tglozar@redhat.com>
-	 <20261211102346.6101d5ae@gandalf.local.home>
-	 <CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45)
+        Tue, 15 Dec 2026 01:27:40 -0800 (PST)
+Date: Tue, 15 Dec 2026 09:27:39 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Dave Hansen <dave.hansen@intel.com>, Steven Rostedt
+ <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas
+ <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on
+ panic
+Message-ID: <20261215092739.04d4f9e1@pumpkin>
+In-Reply-To: <undine-1797299964249855577-42b163742d6c16fb@undined.local>
+References: <20261211085052.19721-1-mhiramat@kernel.org>
+	<c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
+	<undine-1797289769047759810-fbb99a4910802191@undined.local>
+	<056be5fc-30de-485f-8393-7d6ac08afba8@intel.com>
+	<undine-1797299964249855577-42b163742d6c16fb@undined.local>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -119,81 +109,46 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: G_jHH1DxzkHEWW6kSDc94o8YssEcYm3S3EAo_Fdv2n0_1797325907
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Steve and Tomas,
+On Tue, 15 Dec 2026 10:59:24 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-On Mon, 2026-12-14 at 15:36 +0100, Tomas Glozar wrote:
-> The feature test [2] needs "check.h" in the include path and to link
-> correctly against libcheck.so. You can check where it fails like this:
->=20
-> root@417a4004a6ce:/linux-7.4-rc6/tools/tracing/rtla# cat
-> feature/test-libcheck.make.output
->=20
-> In a Ubuntu 26.04 container, I get the following:
->=20
-> /usr/bin/x86_64-linux-gnu-ld.bfd:
-> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-
-> gnu/libcheck.a(check.o):
-> in function `tcase_create':
-> (.text+0x1c6): undefined reference to `floor'
-> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x1d9): undefined reference to
-> `floor'
-> /usr/bin/x86_64-linux-gnu-ld.bfd:
-> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-
-> gnu/libcheck.a(check.o):
-> in function `tcase_set_timeout':
-> (.text+0x6ba): undefined reference to `floor'
-> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x6cd): undefined reference to
-> `floor'
-> collect2: error: ld returned 1 exit status
->=20
-> libm seems to be missing during linking, somehow, on Ubuntu only; on
-> Fedora, this is not an issue for some reason, for example, the rtla-ci
-> script builds unit tests without issue on both Fedora and CentOS
-> Stream containers [3].
+> On Mon, 14 Dec 2026 16:27:21 -0800, Dave Hansen <dave.hansen@intel.com> wrote:
+> > On 12/14/26 15:09, Masami Hiramatsu (Google) wrote:
+> > ...  
+> > >> This is missing something. Do you _need_ to flush all the CPUs caches,
+> > >> or just the one this handler runs on? Your LLM waxes on about how
+> > >> CLFLUSH broadcasts, but then you also do WBINVD which does not broadcast.  
+> > > 
+> > > Yes, as Steve explained, the persistent ring buffer has per-CPU buffers
+> > > written by every CPU, so we need dirty lines from all CPUs written back
+> > > to DRAM before reboot.
+> > > If the wbinvd() is misleading, I can drop that because it is just a
+> > > best-effort fallback (and that is not recommend to use this.)  
+> > Yeah, it's super misleading. It just plain doesn't accomplish your
+> > stated goal on an SMP system.
+> > 
+> > In other words, you _either_ need a WBINVD on ~every CPU or you can
+> > CLFLUSH the range. A single WBINVD on a single CPU doesn't make much sense.
+> > 
+> > Please do fix the changelog to make it clear what the data structure
+> > being flushed is and what the goals of this patch are.  
+> 
+> OK.
+> 
+> > 
+> > BTW, the other way to accomplish this would be to actually _do_ a WBINVD
+> > on every CPU while you're shutting it down and completely skip the CLFLUSH.  
+> 
+> At this panic handler, IIUC, we can not use IPI. So we just warn it and
+> skip if CLFLUSH is not supported. (And need to document it)
 
-That's because libcheck isn't using pkg-config and assumes -lcheck, which i=
-s the
-case for fedora but not for ubuntu:
+CLFLUSH was added with SSE2 (P4, P-Mobile, K-8 era).
+Older cpu are still supported but are really unlikely to be used.
+They are also almost all 32bit cpu.
 
-[fedora] # pkg-config --libs --cflags check
--lcheck
+David
 
-[ubuntu] # pkg-config --libs --cflags check
--pthread -lcheck_pic -lrt -lm -lsubunit
 
-The following should fix:
-
-diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
-index c010049d9720..0aa394f8683d 100644
---- a/tools/build/Makefile.feature
-+++ b/tools/build/Makefile.feature
-@@ -182,8 +182,6 @@ ifneq ($(PKG_CONFIG),)
-   $(foreach package,$(FEATURE_PKG_CONFIG),$(call
-feature_pkg_config,$(package)))
- endif
-=20
--FEATURE_CHECK_LDFLAGS-libcheck =3D -lcheck
--
- # Set FEATURE_CHECK_(C|LD)FLAGS-all for all FEATURE_TESTS features.
- # If in the future we need per-feature checks/flags for features not
- # mentioned in this list we need to refactor this ;-).
-diff --git a/tools/build/feature/Makefile b/tools/build/feature/Makefile
-index 359da8b98bc5..83b704a9fb5c 100644
---- a/tools/build/feature/Makefile
-+++ b/tools/build/feature/Makefile
-@@ -297,7 +297,7 @@ $(OUTPUT)test-libcapstone.bin:
-        $(BUILD) # -lcapstone provided by $(FEATURE_CHECK_LDFLAGS-libcapsto=
-ne)
-=20
- $(OUTPUT)test-libcheck.bin:
--       $(BUILD) # -lcheck is provided by $(FEATURE_CHECK_LDFLAGS-libcheck)
-+       $(BUILD) $(shell $(PKG_CONFIG) --libs --cflags check 2>/dev/null)
-=20
- $(OUTPUT)test-compile-32.bin:
-        $(CC) -m32 -Wall -Werror -o $@ test-compile.c
