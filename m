@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348505;
-	b=S9Zgb8dO86fwwdVTdE4iYnFrRIHlOR2KSXpjoo8VcHDL+35yI9BNTNfmSCD/LHkwSFeC
-	 Hz8P/8M9Svapj3SZPn75mroANeNRhF2FHglIkkkqV9GEFmq9kfknZrFzqymYrL5sYCqGm
-	 JsgpzL4kMGgTmpUIJ/T8rxgK7ShUKP7WKn3gPy262NTVoc9yYJ72FxeLM912wdo+C3gbB
-	 MJ/gdWdd8KBeVo1Ml/ds4P00JmjqjN+s9ErNyFeB7Q+NjTTcRuYVISQ7h7pQFcVJsF/8V
-	 GYZhYxUzgD9czmQ3r4w5nYMekB0yBSdYWwlSuVUI+BuHwdQFkImYemxhsSRviEnpeUQ==
+	t=1797348847;
+	b=JbpLRCecXBuRAhAHYQ7MxONXjPaX+JnsOKizV2HrsxjfAjNEShVljst8ikdX/GEX0FXY
+	 tL6XPzYkYbcvPMmMpto95cAqpWYMb8a92mC2ZszGqlEdpu5x9xCcZugKpjmOJpbqHRvR7
+	 XTpH1Pejg9QjpbO+MI0akPHIdihZfUgU8FbedM2wMZuVzpURIKUDd/MiDtS8yRgmqooIW
+	 UqH6ALc9l/nnrfk881volnswbOaA10Hu77JBx61p+8xUiEPyslTuNnNffxUWgNyhGR1MC
+	 rh7pEMUKWvO2OvjxNsrWSIjUWVl+bxx41+pFwq+xfF/k1I6BD+xuRgI7IL/GHDK9s/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348505;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=3yiT1U2UOP641fIgymuLZvwHiunl63Vc5qqNyR9ljzc=;
-	b=16Ivj0AoivWMz5C53K4/tZOgNPXM4K3qcWgA0ii8b4VXe65qneR3htbzzWc4N7sZMRT/
-	 E2HirIj97VMBtVf3ahgO//4ofEyo002xHPH3lOckmhCigZhcs8oCii58w11+tt8Xw4w43
-	 Y7MizLZ62U3bjObuAtygFRJj/pkfXLZIm0YQkg5hZIT10bjJFyVO7O+z6ktakxfurkLPe
-	 WgbhnfzjYcS3uKO7JbhM7S+xBG6Iq2+I5b669K3mszglXxG6O+DAOPp+JHI5kmMVrJBgT
-	 rFkGc3JVQ6GVl7tP3Ya0Bp0Ht7RR6X8fBxz5hC/M6hbbzRTeFTlnbZfAX8RoqR3fwbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348847;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0l7Q08eInLJiSWkjLYqjuJEIqrVJAWwPGvfvKvHueEk=;
+	b=rZ6Qgw/Uy7mFYxV3+xaFOIEdFw1oS0sMIwoaRpO3jTkrxyoyAKsn4NXqizZ2OFh4n/Gd
+	 60KS95OWZiUzdfLYejBvYwPuitRlvdMi2zLXnh7N2fByffpOD2hWw/YVZpqJYPtZL4n4u
+	 OwkyDVP+Rwz+MCBgL+fK8+wGE3Pzg0ELajqsouUJ85SuEpKmDxU1j/OIw5jNVu3ket0v8
+	 HAwL/uR4SJfgewYWbI+UJqKkOUoGIpSctgAsE7afjqJ81n4fhaabfAREsI6UNZ2sASsh5
+	 +glZBcMrr/TKVkjPlQN4TZorkdgKWDYW0KwLNZedbpWze9oq9uEg8S402CSbozkeWmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=rsjrpnyu;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6X5VE0r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF619606A329
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:28:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF619606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E70606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=rsjrpnyu
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4ECFB140984;
-	Tue, 15 Dec 2026 15:28:23 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 96E1720015;
-	Tue, 15 Dec 2026 15:28:21 +0000 (UTC)
-Date: Tue, 15 Dec 2026 10:28:20 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Chaosheng Qu"
- <quchaosheng000406@163.com>, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: show tracepoint_string() strings from modules
- in printk_formats
-Message-ID: <20261215102820.6476ca2a@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-270805@kernel.org>
-References: <1797343937.113119.213280381830014@163.com>
-	<sashiko-outbox-270805@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6X5VE0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11FD21F00936;
+	Tue, 15 Dec 2026 15:34:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797348847;
+	bh=0l7Q08eInLJiSWkjLYqjuJEIqrVJAWwPGvfvKvHueEk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j6X5VE0rRM1Vmwbk0NEALIRj5YyMi8jw99uFHWZXuP9CfqWfjbkEOrbz1OU4IVCVg
+	 NM34gqkoS3rECkDW/ptEcKshAYz0gZn4BajkfDyNSjRmL5G6gCVutQ/Q+cOB+GCr0I
+	 E4p4cDmdz6vdGJm1CrsuAhDsyrUZTRdqa2K8qUigKc9UMPd9dzBsF0VCqM30gj1D/t
+	 iQc0A0btUz22kLUVtc0kwQkFuIkVNHCFfQHcQ5QqP3POYt0p9vdZhrwteGm5o1jyW1
+	 9z+p/6a9JiRyteThR9ZzBFnutuoRW3lB6ltjyvGPr+4NX9vq/t9l1EclcIus6M9eFB
+	 OiD8zjOXfbjcA==
+Message-ID: <sashiko-outbox-270973@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 1/5] x86/static_call: Add
+ arch_static_call_transform_queue() and apply()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jim Cromie" <jim.cromie@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261215-tracepoint-batch-v1-1-ba652060c3f6@gmail.com>
+References: <20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com>
+ <20261215-tracepoint-batch-v1-1-ba652060c3f6@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,30 +61,146 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 96E1720015
-X-Stat-Signature: afxp4g44a3kn8ir57ch7cwzxpz4fwehu
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX188at2ksZ94qx+khkxnC8JWEtY81dwqzFQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=3yiT1U2UOP641fIgymuLZvwHiunl63Vc5qqNyR9ljzc=; b=rsjrpnyu+AANVKCKGt+k5p89eYeKnkgVimfCTshCNh7J53LEsVV2CBJkZ8PxVBFJm8fumJM5oWBfVpg4wZ0/2qMyn62rvbVtznUo3ZTy0EHcyaWi9TRv9H6BP7uWDm2vq7O+gz+a79vQvnZ71n0OFXIwS50enEw2gkTlps7c7s0=
-X-HE-Tag: 1797348501-320538
-X-HE-Meta: U2FsdGVkX1/yUw/CMNHFpvbXNGk9HDAJKLukKuh0/U5FzNSG6EKew8uxkIERbwbvHVtpjkulWkvq5Lr8072ItP3+0KiIakyAWiGVCKEUQn3S43zcY/elrkFv4BB0zMq2OP5mXUOkl3kXzTrMj2NsDmv3TIdXoEppdc//cux6D7gWOv/5oKwgZyqtIMkpN86aOJsA+N9kNeea51keCBuXu4DIrjP3qrlC5tDoTekT+wPqwl0Z8a0ia2FTtR1E034OSSLXbwRQVKXr+VoJN9WqfdzFTjWCVDPveZYLArnYrB7P/mvLg2AgWOxwve0PbF1o1H2jfHXBngRZdZVjC57yeqQ1NKQcMjVF
+Date: Tue, 15 Dec 2026 15:34:06 +0000
 
-On Tue, 15 Dec 2026 14:26:46 +0000
-sashiko-bot@kernel.org wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] x86/static_call: unlocked text_poke_array batch races across
+  subsystems
+- [High] x86/static_call: memcmp() skips batch duplicate check on
+  A->B->A updates
+--
 
-> [Severity: Low]
-> This looks like a bug fix for missing module __tracepoint_str support.
-> Should this include:
-> 
->   Fixes: 102c9323c35a ("tracing: Add __tracepoint_string() to export string pointers")
-> 
-> and optionally:
-> 
->   Fixes: 9a6944fee68e ("tracing: Add a verifier to check string pointers for trace events")
+commit 8c9dd71e9e38e91e8cbcdedd114e62b3479086b8
+Author: Jim Cromie <jim.cromie@gmail.com>
 
-It's not a bug fix, it's an enhancement.
+x86/static_call: Add arch_static_call_transform_queue() and apply()
 
--- Steve
+This commit adds queued x86 static_call patching hooks
+(arch_static_call_transform_queue() and arch_static_call_transform_apply())
+backed by smp_text_poke_batch_try_add() and smp_text_poke_batch_finish().
+
+> diff --git a/arch/x86/kernel/static_call.c b/arch/x86/kernel/static_call.c
+> index bab9406e6d6ac..fbff28f14daac 100644
+> --- a/arch/x86/kernel/static_call.c
+> +++ b/arch/x86/kernel/static_call.c
+
+[ ... ]
+
+> @@ -134,12 +134,18 @@ static void __ref __static_call_transform(void *ins=
+n, enum insn_type type,
+>  	}
+> =20
+>  	if (memcmp(insn, code, size) =3D=3D 0)
+> -		return;
+> +		return true;
+> =20
+> -	if (system_state =3D=3D SYSTEM_BOOTING || modinit)
+> -		return text_poke_early(insn, code, size);
+> +	if (system_state =3D=3D SYSTEM_BOOTING || modinit) {
+> +		text_poke_early(insn, code, size);
+> +		return true;
+> +	}
+> +
+> +	if (batch)
+> +		return smp_text_poke_batch_try_add(insn, code, size, emulate);
+> =20
+>  	smp_text_poke_single(insn, code, size, emulate);
+> +	return true;
+>  }
+
+[Severity: High]
+Can the early memcmp() check skip duplicate-address detection in batch mode?
+
+In batch mode, live text at insn stays unchanged until
+arch_static_call_transform_apply() runs.  If a site is queued as A -> B and
+reverted to A before apply, memcmp(insn, code, size) =3D=3D 0 returns true =
+before
+smp_text_poke_batch_try_add() can report the duplicate address.
+
+The stale (insn -> B) entry remains in text_poke_array and gets applied whi=
+le
+key->func holds A, desynchronizing control flow.  If B belongs to a module
+that later unloads, subsequent calls jump into freed module text.
+
+In batch mode, __static_call_transform() should not short-circuit on live
+text without checking whether insn is already queued in text_poke_array.
+
+[ ... ]
+
+> +bool arch_static_call_transform_queue(void *site, void *tramp, void *fun=
+c, bool tail)
+> +{
+> +	bool queued =3D true;
+> +
+> +	if (system_state =3D=3D SYSTEM_BOOTING) {
+> +		arch_static_call_transform(site, tramp, func, tail);
+> +		return true;
+> +	}
+> +
+> +	mutex_lock(&text_mutex);
+> +
+> +	if (tramp && !site) {
+> +		__static_call_validate(tramp, true, true);
+> +		queued =3D __static_call_transform(tramp, __sc_insn(!func, true),
+> +						 func, false, true);
+> +	}
+> +
+> +	if (queued && IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
+> +		__static_call_validate(site, tail, false);
+> +		queued =3D __static_call_transform(site, __sc_insn(!func, tail),
+> +						 func, false, true);
+> +	}
+> +
+> +	mutex_unlock(&text_mutex);
+> +	return queued;
+> +}
+> +
+> +void arch_static_call_transform_apply(void)
+> +{
+> +	mutex_lock(&text_mutex);
+> +	smp_text_poke_batch_finish();
+> +	mutex_unlock(&text_mutex);
+> +}
+
+[Severity: High]
+Does dropping text_mutex between arch_static_call_transform_queue() and
+arch_static_call_transform_apply() allow concurrent text-patching subsystems
+to race on the global text_poke_array?
+
+All live x86 text patching shares a single 256-entry text_poke_array whose
+only common lock is text_mutex.  Because static_call updates serialize on
+static_call_mutex while jump_label uses jump_label_mutex (both under shared
+cpus_read_lock()), they can interleave on text_poke_array:
+
+CPU0 (jump_label_mutex)           CPU1 (static_call_mutex)
+__jump_label_update()             arch_static_call_transform_queue()
+                                    fills text_poke_array (256)
+                                    mutex_unlock(&text_mutex)
+  arch_jump_label_transform_queue()
+    returns false (queue full)
+  __jump_label_finish()
+    flushes all 256 entries
+    mutex_unlock(&text_mutex)
+                                  arch_static_call_transform_queue()
+                                    refills text_poke_array (256)
+                                    mutex_unlock(&text_mutex)
+  BUG_ON(!arch_jump_label_transform_queue(...))
+                                  <-- panics (queue full again)
+
+Concurrent text_mutex callers such as __bpf_arch_text_poke() also flush
+queued static_call pokes mid-batch via smp_text_poke_single(), and
+arch_static_call_transform_apply() flushes pending jump_label pokes early.
+
+In addition, kgdb_arch_set_breakpoint() checks mutex_is_locked(&text_mutex)
+assuming no batch is active when unlocked, so a breakpoint on a queued site
+can be overwritten at apply time.
+
+To isolate batches across subsystems, either hold text_mutex across the who=
+le
+batch (as ftrace does) or pass a caller-owned batch buffer to
+smp_text_poke_batch_finish().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-tracepoint=
+-batch-v1-0-ba652060c3f6@gmail.com?part=3D1
