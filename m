@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361143;
-	b=CcmrXNq1UEhyIFOfCnF1vNcJVdZ0nLga052xYm9DM13TO0Sg9MpqKK0CvjIuJ8aWpmXV
-	 c+gE7B+6hl2c/PhTigWXOeZNgz3Tn8CmE57aStX2w/TytMRySYJO25vtv6POEP7BZVtmd
-	 D07jC0ut4HKs3W7XdecmfNukHRFRTMb6t0ucuoq6mo+VYHQ8/C53013kXtnkjtc49SZoi
-	 B/0LtGpWWhpkP3L3TJ936RFaF01Tdd/ozfptq5gUCytMqlTjLEP4BxzVZO+PHro6IW+eJ
-	 Ra8GuTNTUy9nHZDv6n/RBn1O9YD+qO6zVJ0emqI153v590xWptvWSNIc0jVB+0eUoig==
+	t=1797368408;
+	b=dl8yM4/Jwsm+o7j6iAuCbHH2JLG1W3F5kn0lI9fat4bdQrMgMOp9dvAtYFfJDJezSQb1
+	 QCURV50G23dvboCw2N7L/QekR1tm5y0/KR8GBZJgnZATqLjAHGUWqhSsAtvRe1uh38aTX
+	 NBnHffY4CDPvyXmToDAlUlDXSbXA7TyIxC9XVxuXQd0aoLi97UFC/YlwBd8cn70bQ2u8e
+	 795tnPQDIwCDqBN1lCi1tjTS3c0UmiVlPd2VypHAbzAIfRq9mcmjSq6pibL9K0/uZfX+b
+	 2zG5MTSSreJQqvEHWZNro2tGMIcjvmmEHw4L8Cq3F9q23MyCwxwtxtpJouLrKyw+ung==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361143;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=W2BjayVUqznk5B2XfxGSUoDofe/Zi8w8XNw8J4C6kA4=;
-	b=rYuziZtIHhLdWDvKrdDgoQCcPmIB5jT/51Fwn6KEXUBVI7sxV7LaNNAtf4CnZMJh/bUj
-	 4toIZt4XNnRZ1pI6azU4CJ6A7zgYnGizNEx/mbAFLJHFrjqoeYbubKD4D2z1pFUyYR7fT
-	 mBsuHMXXBFCvG4oBjf19D/PYYNosPT8YTHOdTwZNunrBZLlAYO/ASi0dBG1UtJOURYu6D
-	 bqlAca3fW2j3Dq1WnpT66GwQgSVZ1ADURGh4RACNpS59X/lAIcbiOmveb7eJEmO6sKfOA
-	 M1Bl+1gndeqYyZKoTJ73CFkEApF4WfBYRpBQ/WU8NEBXQcachemBVtq/KA6QKupZs6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368408;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=AX3IlBZ8gIbqJcbvoWRD72trkYGs0Z2C3CE7oNPX/Xk=;
+	b=ws/XPszZBUzZk2U+zepBMo1IVkVGr8vP7peeajQsaNAr0cbQBUkjqDOsGqoL9NB76Vii
+	 9Vbgou3MZKRRJjNEwyt51yTOVeRkz7DUtDfaGukDjIPDP07q7wK7TKevV5z613BsfyInr
+	 MIc+uBkMLPFFucu5PSqN9yo2c0JK3g8W2X4Hwo4grOyKIyTlIfT46p6WOkcOOqQQxLixW
+	 KBmlpgEX5yJZj1YMYQ2QZN5syefiDcJLRpQfL1h1d6f5+kpiqlmbhrlOrK3VFEUm3T8VS
+	 fAaYU+bsRDqacRBG2GWF0L/MVYonxrndyk2RJ8/QQ3/74CoCHTd8KwAuP6xYp/D/TUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFlCJbAg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6DGzVFC4;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7AC606A31D;
-	Tue, 15 Dec 2026 18:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CC2606A31D;
+	Tue, 15 Dec 2026 21:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27CC2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFlCJbAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520F41F00936;
-	Tue, 15 Dec 2026 18:59:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797361143;
-	bh=W2BjayVUqznk5B2XfxGSUoDofe/Zi8w8XNw8J4C6kA4=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=ZFlCJbAg6jCrjN+WKnFw/quT0VigpcGF1/H+GSl1ArdcGeXyC+uO56iT4jyOb8b3D
-	 jPXvYHBpzDYocCvOp6VWxaawsSGAuqb1h1O3/d6u93h7B7bqts0Gdjzl9lE1kntD14
-	 DcExRSS3NiAZxzNc07MPkFJYg4XCsPpR82Bklc6zI4zIGWcptvsRXgIstbFdBwFRvj
-	 t0nqTTSbkd9rYrUuv+Wna2VpgXlKhRenU0+GRWpO0xd4B9dLRgK5YPwKk2bVY1NJ40
-	 AncdrACTcs+lZ4hjSfus/ZbhOcX87nxm9UFog/kuciM94aVZMpEtDZnnX8msZ2LkvC
-	 Qm4zLcH3iA7Xw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id F2B40CE0C3B; Tue, 15 Dec 2026 10:59:02 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:59:02 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Song Liu <song@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
-	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
-	peterz@infradead.org, ojeda@kernel.org,
-	david.laight.linux@gmail.com, kernel-team@meta.com,
-	Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
-Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching()
- __always_inline
-Message-ID: <4b104298-2f63-42a3-8231-b982b0e36b60@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-17-song@kernel.org>
- <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
- <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
- <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
- <3b87cdba-5f41-48f1-b8d7-a9825026979c@paulmck-laptop>
- <CAPhsuW5TVhuOSme0f+wbfoJPj0y3GdB_RgtMHpu38r_q7_aozw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6DGzVFC4
+Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4AD4D40823;
+	Tue, 15 Dec 2026 20:59:58 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id DCC142002C;
+	Tue, 15 Dec 2026 20:59:53 +0000 (UTC)
+Date: Tue, 15 Dec 2026 15:59:52 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Cc: deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
+ Gruszka <stf_xl@wp.pl>, David Laight <david.laight.linux@gmail.com>,
+ Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong
+ Tian <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch
+ Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
+ at build time
+Message-ID: <20261215155952.40471032@gandalf.local.home>
+In-Reply-To: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
+References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -71,30 +70,50 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPhsuW5TVhuOSme0f+wbfoJPj0y3GdB_RgtMHpu38r_q7_aozw@mail.gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 6motjxs9g3yowy4qit3zihzohiwr47xc
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: DCC142002C
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/e8AJREgYgVh2baixN48MLQkVP3S+fxy8=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=AX3IlBZ8gIbqJcbvoWRD72trkYGs0Z2C3CE7oNPX/Xk=; b=6DGzVFC4GpI3dg8kpbeFpVVgLh+XY9CUT69xcXnJ18ODm60u/+b9avw3HUuiJtLWgGgSXwTVf3z2J0rHhz3U9/+i3yXd67k0zEgxbZW8FG7Ve8ipLRBQ1vDRnle7R396qT0lzEG1org6St6ZOXkBl8nf7vAxhvbC1a8P7WMsib8=
+X-HE-Tag: 1797368393-86193
+X-HE-Meta: U2FsdGVkX188dEp9pSxXPCaM1pKtjGuRnjVR+KC5UxbLiTe/fPIf1Ih0wcLuTd6jQzRgoTNKXoyjAD9+8dlZtv+AhoyI1i+qkfoNpOXdGJer3RHqqLvqfRCMR3slznxU2KR1ZO2++97Sjorkd9oxoXmLT6KWSVePtGX+cLfnzgWiOLRJm0/4GSBJ4T9Pr9VKu/o/ooHczykFnheyDG01a54xys9ENxyXE0ghd222061M0E0oZAn6p8P1q/nAq6of5xz6hEGZsNTl9qYTMiZV181vjH9nzUOf3C+w+eaOlRcqY3dyOMTCgDIHDlFMiMd5klSjr2AXnhoxn1G/j2fvMAhFlCoEf3U+
 
-On Tue, Dec 15, 2026 at 09:54:53AM -0800, Song Liu wrote:
-> Hi Paul,
+On Sat, 12 Dec 2026 22:35:43 -0600
+Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org> wrote:
+
+> What is not solved:
 > 
-> On Tue, Dec 15, 2026 at 9:27 AM Paul E. McKenney <paulmck@kernel.org> wrote:
-> >
-> [...]
-> > >
-> > > [1] https://lore.kernel.org/live-patching/20261214152708.56270e66@gandalf.local.home/
-> >
-> > Just to make sure we are in sync, these two patches are to go via RCU,
-> > correct?  If not, please point me in the right direction.
-> >
-> > https://lore.kernel.org/all/20261208212023.2149318-13-song@kernel.org/
-> > https://lore.kernel.org/all/20261208212023.2149318-17-song@kernel.org/
+> - Patch 2 breaks modules whose local symbols were removed, as with
+>   INSTALL_MOD_STRIP=--strip-unneeded. kvm.ko stripped that way has no
+>   symbol for 629 of its functions. for-next and patch 1 disable those
+>   records. With patch 2 they are no longer disabled, and reading
+>   available_filter_functions hits the WARN_ON_ONCE() in t_show(). The
+>   build step cannot help here, as the symbols are removed after it. If
+>   ftrace_module_enable() has to keep a check for records without a
+>   symbol, it is back to what it costs in for-next, and patch 1 only
+>   removes the placeholder lines.
 > 
-> Yes, these patches should go via RCU.
+> - As in vmlinux, the call to __fentry__ in a dropped weak function is
+>   no longer turned into a nop, as there is no record for it. Nothing can
+>   reach that code [3].
+> 
+> - x86_64 only. The tool reads ELF64 files of the byte order of the host
+>   with RELA relocations, and does not handle entries that are in front
+>   of the function, as on arm64 and riscv. Petr suggested to do this in
+>   scripts/sorttable.c, next to the code for vmlinux [4]; this is a
+>   separate tool only because that was the quickest way to try it.
+> 
 
-Thank you for the confirmation.  I have pulled them into my local -rcu
-tree for testing.  If that goes well, I will reassert my RB and let Joel
-and/or Boqun take things from there.
+What I am thinking is to not zero them out at build time but instead make a
+new section of ones that we would drop (in sorted order). Then change the
+ftrace_mod_rec_is_valid() to simply search the list of functions in this
+new section. If it's found, then do the full search of kallsyms. If not,
+consider it valid.
 
-							Thanx, Paul
+This would keep the same updates as exists today but would make the search
+(and module load) much faster.
+
+-- Steve
