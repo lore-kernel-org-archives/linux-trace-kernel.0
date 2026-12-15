@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349500;
-	b=Clwx7P5XsloL3akb7UN2NeTZVYyO8EBcSjIhkP/6skUPufjR6Jox7gr3B/e7OqZsn44f
-	 gmqJUA4eRcAfCy7FpALdO/LM9muxVIwubEqAttCvm8gmiAmv8hrbp14zfm85uz5DWOkpu
-	 D6AOj7A5kg9VGBkJygYeMhzH/ps9HHvm4r1x3p+HXw0kVPWo5+/ekoIwV1wjKh1RaSLnV
-	 YrgrLzspY/WapgbdpraX83g7bzG6/W4SOKpB+yxccgP3L9crMo02hOW4YcH+C+gTHevxf
-	 5jvB5aAV1Atj2IzxGargiCoUz1yTmMwZ1uQfLWnF8rHob2K12OodJ4n02ycqd/VQkNg==
+	t=1797349506;
+	b=4yAPdWPmoNJw9a9fdbR1wcOKrUvjiL4SPrR9ijbAQ/vdnyyyp0nulrojFVWhDDG0NdTr
+	 bTA1zfDqacTlaPxFA2XYgY0ASHOeKCl3aaA2FoFNkRJhyT0WiTffMadauQHmttznMedue
+	 irJOkTggCry0NKtLi6BqwDbeUNXSQziAiETqlOskrOrvPG2tie6gmc+OOVHEETyCNiY8J
+	 cCZ03OLG5j/FiRDxj0JuAcqVDrwInAKyI9UiZSV8NKVIkoUBtmAEXPkee83OETL5QW0m0
+	 yic9xoD18LndWNgQeGkqQm4N5hIgNDV6qir65al31yA6Nqgs54E5a+GwLVCP9CmWyJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349500;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349506;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QfAYTlhjp/1V5RmSu+9w81d24LwHHDr8tFWA/f6aIgY=;
-	b=s4FhNuTQ+5pU2c7+uzUS5+uoWz0rxaw5Js48QysTp8OKe9alxSLzP2vOk2HHXNYw1HeA
-	 RE9APd+SRMqlFcoIpQXrFkoSQl7uwv9HoqQwQBJYtl3zXKBaIaHlsZt9HxTgP0Pngrb75
-	 n3WFGj5XTASNZerCByltZGZ2VRrBfIPck+QDFZ13+3KWXPUdHdIMKupKilTh8dMNqdVDm
-	 afelFQh6riXQIGwO3IFgfpbDPV0X6JVQqb5JPFUUB2qRbeF6JOjBRQ893q0THN3vT1Pgx
-	 1xGghdQRwpuBl5cOjiqdSyn5YyJyAOZWh0OvSlbO4jafNNk5b+O69m5qdbEsvq9ahPA==
+	bh=4fSVowkR9z+a3cPGLeNzo5V53dgzRynas++Vct+f/CU=;
+	b=eUmvDSCrksKGTjPgz95lDd/6XWVrKdg5HFpwD47ByjKSzukQKSaEMJdDWhJN5RXJt+sR
+	 5ppPu0Mr6DfBQwsWl8Eeb5o0uWqELabovDco7/0M4AYzNiQBlCeEYO/ji2iyXZXakYqgG
+	 ExRck/V6ll5eF+Q4+cFmUcKuL4gycU1MhJMI4cDFEUwmSxeemvjuMk82+NsC8hxGAgoxK
+	 akGDN9ogjfGqkW6JG63tjdFksJErIvktWSjKfDso79ZtJAKGA2fZ8BwXEt2Qvz6lP6Byl
+	 xR6t4x7YOMe2OCNHxuSh5qUzgjKGnqdIqXi7A8ryLerg9MteFLwmiNwdap396fd5eXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3Lf7S6H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crm1uo3U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF4A606A322
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:45:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F215606A324
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3Lf7S6H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69B671F0156E;
-	Tue, 15 Dec 2026 15:45:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crm1uo3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6651F00936;
+	Tue, 15 Dec 2026 15:45:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349500;
-	bh=QfAYTlhjp/1V5RmSu+9w81d24LwHHDr8tFWA/f6aIgY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V3Lf7S6HpmAWB7C+zgDaKw/qqOrxR9qxXuGEQY/z5u4fK7SetAN1aGJDWWA5IizkX
-	 zI73W0ZYooRjhbsjetZrk4wqHBboBnsw5+ULzMqSRpsuuq1qyPYJGspsv8Epj/KBHF
-	 2WqATrrZICs9pei/hQMLri4HUip7ncJ+sT7csP3LZzlIlfwyyTaEpi1DLN+6tBFaTK
-	 PY6/u1WpnzCX6V4suPvKKrISRH7Dzpkz5Bhv/QV4B7OLAf2q76tmP8u0+YFAsVWpng
-	 phmQVBI7d26Mc/PX9Z+yrp21xIu+VUbQixlpgxVR/FNRJfRWNEEsQsvu6RNjgj0v1X
-	 av9ymvr4P0CPw==
-Message-ID: <sashiko-outbox-270997@kernel.org>
+	s=k20260515; t=1797349506;
+	bh=4fSVowkR9z+a3cPGLeNzo5V53dgzRynas++Vct+f/CU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=crm1uo3UMz0rAzBFffuhTz8nbGUylZGvKDj0SWzRmDP0iVobsuEjiNKscwTbQdu3J
+	 xOhoxO+BkbDLbv/MxrPv6u4CS+cnl/JzD7dArCDEUW0ZMa84iVf7wAqROZ0UOHBd+/
+	 PINxsbApk/9oX2tOvcg8IOOhmCOr0CpNKClUWlperrZOJMF+unuHS7iBh2YGv9iAtw
+	 CRzZCBS4ZMSN0CqJ/oNIk1dra3hGNSpnmqSnoFRyWPKcUOVyNbqoEXL2VznFSXzkFA
+	 9vfQpvphMdLTCqWvQSD/HYzsrZ/M4u0UbiItN9lRRcX5UphLy8cLknvbSX7OlJ95DW
+	 1KNRIWfC3oM+w==
+Message-ID: <sashiko-outbox-270998@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 4/5] tracing: Batch tracepoint updates across mass
- event enable/disable
+Subject: Re: [PATCH 2/2] rtla/tests: Fix ldflags for unit tests
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jim Cromie" <jim.cromie@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261215-tracepoint-batch-v1-4-ba652060c3f6@gmail.com>
-References: <20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com>
- <20261215-tracepoint-batch-v1-4-ba652060c3f6@gmail.com>
+To: "Gabriele Monaco" <gmonaco@redhat.com>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261215153748.520313-3-gmonaco@redhat.com>
+References: <20261215153748.520313-1-gmonaco@redhat.com>
+ <20261215153748.520313-3-gmonaco@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,121 +59,108 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:44:59 +0000
+Date: Tue, 15 Dec 2026 15:45:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] tracing: __ftrace_set_clr_event_nolock() queues no-op files
-  into batches
-- [Low] tracing: split __free(kfree) init of batch in
-  __ftrace_set_clr_event_nolock()
-- [Low] tracing: mixing guard(tracepoint_batch) with goto in
-  tracing_sched_register()
-- [Low] tracing: split __free(kfree) init in
-  __ftrace_set_clr_event_nolock()
+- [Medium] rtla: global _lib_setup for check links rtla and rtla-static
+  against libcheck
+- [Low] rtla: _lib_setup drops pkg-config --libs-only-other flags for
+  unit_tests
+- [Low] rtla: missing Fixes trailer for commit 3a4080e5e426
 --
 
-commit f64877bb28a9c7ae4f012e09250b00489d48f1da
-Author: Jim Cromie <jim.cromie@gmail.com>
+commit c5b320ea6386430068642aca9c416e0c740095cc
+Author: Gabriele Monaco <gmonaco@redhat.com>
 
-tracing: Batch tracepoint updates across mass event enable/disable
+> rtla/tests: Fix ldflags for unit tests
+>
+> The unit tests use libcheck and hardcode the -lcheck flag, this however
+> doesn't work on Debian derivatives.
+>
+> Set the appropriate ldflags with PKG_CONFIG like it's done for
+> libtraceevent and libtracefs. Adapt lib_setup to allow libraries not
+> starting with lib.
+>
+> Reported-by: Steven Rostedt <rostedt@goodmis.org>
+> Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.loca=
+l.home
+> Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
 
-This commit batches tracepoint registrations and unregistrations in
-tracing_sched_register(), tracing_sched_unregister(), and
-__ftrace_set_clr_event_nolock() using tracepoint_batch.
+[Severity: Low]
+This fixes the hardcoded -lcheck link flag for unit tests.  Should this
+include:
 
-> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 394d7cde1a703..9ef7f3a392fde 100644
-> --- a/kernel/trace/trace_events.c
-> +++ b/kernel/trace/trace_events.c
+  Fixes: 3a4080e5e426 ("tools/rtla: Add unit tests for utils.c")
+
+> diff --git a/tools/tracing/rtla/Makefile.config b/tools/tracing/rtla/Make=
+file.config
+> index 0bdd258b76de0..9bb8ccebeea70 100644
+> --- a/tools/tracing/rtla/Makefile.config
+> +++ b/tools/tracing/rtla/Makefile.config
+> @@ -13,10 +13,14 @@ ifndef ($(NO_LIBTRACEEVENT),1)
+>    endif
+>  endif
+> =20
+> +define _lib_setup
+> +  $(eval LIB_INCLUDES +=3D $(shell sh -c "$(PKG_CONFIG) --cflags $(1)"))
+> +  $(eval LDFLAGS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-L $(1)"))
+> +  $(eval EXTLIBS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-l $(1)"))
+> +endef
+> +
+>  define lib_setup
+> -  $(eval LIB_INCLUDES +=3D $(shell sh -c "$(PKG_CONFIG) --cflags lib$(1)=
+"))
+> -  $(eval LDFLAGS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-L lib$(1)=
+"))
+> -  $(eval EXTLIBS +=3D $(shell sh -c "$(PKG_CONFIG) --libs-only-l lib$(1)=
+"))
+> +  $(call _lib_setup,lib$(1))
+>  endef
+> =20
+>  $(call feature_check,libtraceevent)
+
+[Severity: Low]
+Does _lib_setup drop pkg-config --libs-only-other flags such as -pthread
+or -Wl,... from check.pc?
+
+The test-libcheck.bin probe in tools/build/feature/Makefile uses
+pkg-config --libs --cflags, whereas _lib_setup only queries --libs-only-L
+and --libs-only-l, and unit_tests links without CFLAGS.
+
+On older glibc (< 2.34) or non-glibc systems where check.pc relies on
+-pthread in Libs, feature detection can pass while linking unit_tests
+fails with undefined pthread symbols.  Querying --libs-only-other
+alongside --libs-only-L would match pkg-config --libs.
 
 [ ... ]
 
-> @@ -1371,12 +1493,16 @@ __ftrace_set_clr_event_nolock(struct trace_array =
-*tr, const char *match,
->  			      const char *mod, char *filter)
->  {
->  	struct trace_event_file *file;
-> +	struct trace_event_file **batch __free(kfree) =3D NULL;
->  	struct trace_event_call *call;
->  	char *module __free(kfree) =3D NULL;
->  	const char *name;
-> +	unsigned int nr_batch =3D 0;
->  	int ret =3D -EINVAL;
->  	int eret =3D 0;
-> =20
-> +	batch =3D kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL=
-);
-> +
->  	if (mod) {
->  		char *p;
-
-[Severity: Low]
-This isn't a bug, but batch is unconditionally allocated before any
-control flow, so it can be defined and initialized in a single statement
-instead of declaring it as NULL and assigning it below.
-
-> @@ -1421,8 +1547,20 @@ __ftrace_set_clr_event_nolock(struct trace_array *=
-tr, const char *match,
->  		if (filter)
->  			ret =3D apply_event_filter(file, filter);
-> =20
-> -		if (!filter || !ret)
-> -			ret =3D ftrace_event_enable_disable(file, set);
-> +		if (!filter || !ret) {
-> +			if (batch && call->class->reg =3D=3D trace_event_reg) {
-> +				batch[nr_batch++] =3D file;
-> +				if (nr_batch =3D=3D EVENT_TP_BATCH_SIZE) {
-> +					ret =3D ftrace_event_enable_disable_batch(tr, batch,
-> +										nr_batch, set);
-> +					nr_batch =3D 0;
-> +				} else {
-> +					ret =3D 0;
-> +				}
-> +			} else {
-> +				ret =3D ftrace_event_enable_disable(file, set);
-> +			}
-> +		}
-> =20
->  		/*
->  		 * Save the first error and return that. Some events
+> @@ -64,6 +68,7 @@ endif
+>  $(call feature_check,libcheck)
+>  ifeq ($(feature-libcheck), 1)
+>    $(call detected,CONFIG_LIBCHECK)
+> +  $(call _lib_setup,check)
+>  else
+>    $(info libcheck is missing, building without unit tests support.)
+>    $(info Please install check-devel/check)
 
 [Severity: Medium]
-Does queueing every matching file into batch[] before filtering no-ops
-split sparse updates into multiple text-poke IPI flushes?
+Does calling _lib_setup for check here link the production rtla and
+rtla-static binaries against libcheck?
 
-ftrace_event_enable_disable_batch() drops already-disabled, soft-mode, and
-already-enabled files only after batch[] hits EVENT_TP_BATCH_SIZE.  When
-disabling a few dozen active events across ~1,500-2,500 events, no-ops
-fill the chunks and force a flush per 256-event window instead of one.
+_lib_setup appends to the global LIB_INCLUDES, LDFLAGS, and EXTLIBS
+variables, which tools/tracing/rtla/Makefile passes when linking both
+$(RTLA) and the static target even though only tests/unit/ uses libcheck.
 
-Filtering on enabled and soft_mode state (and updating
-EVENT_FILE_FL_SOFT_DISABLED_BIT) before queueing into batch[] would ensure
-every slot is a real tracepoint update.
+When only shared libcheck.so is installed without static archives,
+make static fails to link.  On toolchains without --as-needed by default,
+rtla also gains an unintended runtime dependency on libcheck and its
+transitive libraries.
 
-[ ... ]
-
-> diff --git a/kernel/trace/trace_sched_switch.c b/kernel/trace/trace_sched=
-_switch.c
-> index 1bd351c1fbfb5..c1ca71797dd95 100644
-> --- a/kernel/trace/trace_sched_switch.c
-> +++ b/kernel/trace/trace_sched_switch.c
-> @@ -53,6 +53,8 @@ static int tracing_sched_register(void)
->  {
->  	int ret;
-> =20
-> +	guard(tracepoint_batch)();
-> +
->  	ret =3D register_trace_sched_wakeup(probe_sched_wakeup, NULL);
->  	if (ret) {
->  		pr_info("wakeup trace: Couldn't activate tracepoint"
-
-[Severity: Low]
-This isn't a bug, but tracing_sched_register() still uses goto-based error
-unwinding (fail_deprobe and fail_deprobe_wake_new), so adding
-guard(tracepoint_batch)() mixes scope-based cleanup with goto labels in
-the same function.
+Storing the check pkg-config flags in dedicated variables and applying
+them only to $(UNIT_TESTS_IN) and $(UNIT_TESTS) in Makefile.unit would
+avoid affecting the main rtla targets.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-tracepoint=
--batch-v1-0-ba652060c3f6@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215153748.5203=
+13-1-gmonaco@redhat.com?part=3D2
