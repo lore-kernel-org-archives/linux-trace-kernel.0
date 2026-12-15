@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332445;
-	b=07t3pGGwH45y3gp13BRTJzd1oAR++Ta/sYhX2o05V/EJvxbrSAIBZaYojqeeUQJqIuZW
-	 tdiJ79Ghj0ZQUZ57dftmW/82QPdFEVCMVktOw5H//etcUhtbsl9U7zRWTErRqmcj1emJM
-	 LOwCkO0UHwfSC6DRFd/V5cqmlzGQytNiIXfjoamPOCBLmh3L8h0sn9BUoa7V+FeTy3OCd
-	 pAirNoLqCA+DhuNS8Y2h3ii2G8h6V/zeq427Nxa5uvbSbpmj8Er0h2tZyIHpBAi6k1BDZ
-	 TgOLzUfnQIE5+540BG9lpFWyYpgpjAHMwQaTJtKTHfNn5O9LMVdAh5ICpAtbDj9IHfg==
+	t=1797335886;
+	b=yaWWVVIGvJiSkDnmM7tZWTODQUMvYjEgqZ5cmNsPzS1oZzaklUyO/OdbfjkyWic2yGv6
+	 8zfhkLgfcaMj3WNTjxOtFPd+yFtu8X/qrboN+ixaHQGDhogNuR2jsRFevXnHpCADTLwAw
+	 evC/JICrtkgAHqYp5Sl7Rt0zBxO+aGUrK1+yNhh79kBS4rOMEiV4EPUQ+8UYrdRjTx55d
+	 /p3aAIdzYad6HVShiwtJ/Oeh5YG8doBVbLNlHjryxouy7IiaipK7z7SgNu54fuilmS508
+	 kqCOKYvkx/UJejB1/aOqsAHsJJkSEdlVYk9OaOqRGigUGEuaDdgXDk8WyeL5Goo3thQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332445;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wY3Ak3uF3HoyCTBxgeHwSJAu01k1RNJAvH/TOVCuXwM=;
-	b=GcTgMrwm5oCP6AZUb5MLrLRCRjCkIt1dsR8Y3Kqyv3c9/k7oBdDPXCjaCEqMMvfyziNP
-	 7lVqRSKt2+xr3Pe5u7615mqfQrFZ6qIWhBKeoR9Pf5G0HXMM0VJk0UjRYEGvmgaPRQTSn
-	 AUobbVpDBuLPTTkBtnhQw6nncPkpB+kzZeamnqlRRvpNFb578/f5m5vRzZmQUX4qrzFAm
-	 CyUsxKA7xLtQgXnQ7YXHUCtORcB05l2UHy/vUjEV8WRiI+L7tCHZuwK7p7dEwBkXvddPY
-	 hQ3yg5yf51yHJ89ZERiFX/rKJMntgZfgjdTWF4hmcvGCEDJ8Xey3M43cbIFQnv69xtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335886;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=JNW98eVO4zRKGvf2pUYdByZezDrzXPMW/W/cHgHpiL0=;
+	b=FoFtArcBTb9WZlkSEWUGvBpSJQLPcI1vFU4wy9ZajUP0/rH3GJYvWSnbVxyK/fOPTnUx
+	 l8aj2dJqFDD6vbe+lr54hfUfNM620hnBmqqyhhwm1g0qyNIPfqKMdQW20HJDO8pRTtVH3
+	 jG3AI7Po6aqbnop9YqJ7yEcbPVLJIh/Cw8jUOcnuKnGZYJ5sLp87dmyw7iS2tut4XAl3L
+	 jEicKiAoukGG8ogX1SOFJgHbljE2s6Ovl1ddRAInEaTDAFezQeA7xmYnjQsVdHw4LBDJ8
+	 8wymyy8G1qu4ho7TRKmyoMOKvZPuT8zAwVCZmlLb4Wm8sTp8pm+JSUJtwgIRvr1u7/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1t+l7EZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=hVOCOTFR;
+	arc=none smtp.remote-ip=198.54.127.149
+Received: from out-2z4y-a149.jellyfish.systems (out-2z4y-a149.jellyfish.systems [198.54.127.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BE0606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:00:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853CA606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 853CA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1t+l7EZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16611F00936;
-	Tue, 15 Dec 2026 11:00:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332444;
-	bh=wY3Ak3uF3HoyCTBxgeHwSJAu01k1RNJAvH/TOVCuXwM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i1t+l7EZvZsa1o+u8ZmxtDneE84oINTDkIN5cpPyJKpcv0F8jIC4THrj/gFJBaR+g
-	 +QICB8oQ4H7kba7RPufN8445SiEKglWoCoAPC6zW7naLhHLJEzu75XWW1R3xiFiWgz
-	 Kr9NwcIE93Mfg5zY1mJ7O51WuYp44mqcb3McuGDGpdGu2GMPGqfTIM10S1LQlFf360
-	 f4R9Iwjz9icWEyHiLMUTJ9H8BiCba9taEpqTmgiO5+WdmKPfRuNckZH2niB3INgHFq
-	 OYsqUXhtsKP/lU/dmckdFkD9T8fjxOG8MUYASo4rFJDoMuc01hXIaEZLBWT/uXvH8g
-	 2OBUVMz/Tv7Lw==
-Message-ID: <sashiko-outbox-270444@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] arm64: probes: Reset BTYPE when simulating an
- instruction
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Odin Bjerke" <od.bjerke@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261215104727.74721-1-od.bjerke@gmail.com>
-References: <20261215104727.74721-1-od.bjerke@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=hVOCOTFR
+Received: from [10.18.116.108] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jpbCN1317z6tkL;
+	Tue, 15 Dec 2026 11:57:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797335878;
+	bh=JNW98eVO4zRKGvf2pUYdByZezDrzXPMW/W/cHgHpiL0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=hVOCOTFRO8fzvo0MntNSage5PAT95ima8RN1iVJ820+n7zLx7SHURfKi3mnaQVmYF
+	 BLv99K35CwluJvYIuWZ2KNVvLtz5hLJQzH1R2O1s4eyrMkyFBfd2tjfg8ZgNf21vJL
+	 /Own7IGC3kB2SYTdDUc67NiTPdDBF+s99xOUF0K3wYXouSZwQ12bCIBQH7CerAgbGn
+	 79yIfrRqOwNW+Z4swYhf+abgbMunQKsCmunxkL1uuCn1dmpuw03hU/Nts8IPPOBtWO
+	 aG70cyRL7ZTb4/PNcytb9yK9rvVlXGWlwyuyzZNQG09JXnxK7hOcsxZRKOmThXvjpx
+	 QIDs9sDOWunQA==
+From: Tianyi Chen <hi@tychen.cc>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: Jeff Layton <jlayton@kernel.org>, cel@kernel.org, alex.aring@gmail.com,
+    viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, tytso@mit.edu,
+    adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, ojaswin@linux.ibm.com,
+    ritesh.list@gmail.com, yi.zhang@huawei.com, neil@brown.name,
+    okorniev@redhat.com, dai.ngo@oracle.com, tom@talpey.com,
+    rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+    mjguzik@gmail.com, zhaogongyi@bytedance.com, hi@tychen.cc,
+    linux-fsdevel@vger.kernel.org, linux-nfs@vger.kernel.org,
+    linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters into file locking
+In-Reply-To: <20261215081231.96219-2-dennylin0707@gmail.com>
+References: <20261215081231.96219-1-dennylin0707@gmail.com>
+    <20261215081231.96219-2-dennylin0707@gmail.com>
+Date: Tue, 15 Dec 2026 20:57:50 +0900
+Message-ID: <179733587047.496706.13511428046225938253@tychen.cc>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,111 +76,22 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:00:44 +0000
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-Envelope-From: hi@tychen.cc
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: probes: update_pc() lacks __kprobes or __always_inline
-- [Low] arm64: probes: simulate_br_blr() clears BTYPE instead of setting
-  it
-- [Low] arm64: probes: update_pc() may turn probed guarded insns into
-  BTI pads
---
+> +	return jhash_3words(lower_32_bits(inode->i_ino),
+> +			    upper_32_bits(inode->i_ino),
+> +			    inode->i_generation, inode->i_sb->s_dev);
 
-commit c1226b8f55b232e800c88c02c0ae93f0079c9690
-Author: Odin Bjerke <od.bjerke@gmail.com>
+I tried v5 on btrfs. Only the original got a recall, but the
+snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
+on the copy and succeeded on a new file in the same snapshot.
 
-arm64: probes: Reset BTYPE when simulating an instruction
+The original and its copy share s_dev, i_ino and i_generation.
+Their filehandles differ in root_objectid (256 vs 257 here).
 
-This commit adds an update_pc() helper that sets regs->pc and clears
-PSR_BTYPE_MASK in regs->pstate, and converts the simulate_*() instruction
-handlers in simulate-insn.c to use it.
+I wonder if we can keep that distinction here.
 
-Link: https://lore.kernel.org/all/20261214184053.7427-1-od.bjerke@gmail.com/
-
-> diff --git a/arch/arm64/kernel/probes/simulate-insn.c b/arch/arm64/kernel=
-/probes/simulate-insn.c
-> index 89fbeb32107e3..8375c04d36e97 100644
-> --- a/arch/arm64/kernel/probes/simulate-insn.c
-> +++ b/arch/arm64/kernel/probes/simulate-insn.c
-> @@ -65,6 +65,17 @@ static inline int update_lr(struct pt_regs *regs, long=
- addr)
->  	return err;
->  }
-> =20
-> +/*
-> + * Set the PC once the simulated instruction has completed, and reset
-> + * PSTATE.BTYPE as executing it would have (BR and BLR would set it, whi=
-ch
-> + * is not emulated).
-> + */
-> +static inline void update_pc(struct pt_regs *regs, unsigned long pc)
-
-[Severity: Medium]
-Should update_pc() be marked __always_inline or __kprobes?
-
-Plain inline does not force inlining, so under -Os or instrumentation the
-compiler can emit an out-of-line copy into probeable .text.  If a kprobe is
-placed on the ret instruction of an outlined update_pc(), hitting any
-simulated kprobe reenters kprobe handling and triggers BUG():
-
-arch_simulate_insn()  (KPROBE_HIT_SS)
-  simulate_*()
-    update_pc()
-      <brk on outlined update_pc() ret>
-        reenter_kprobe()  (KPROBE_REENTER)
-        simulate_ret()
-          update_pc()
-            <brk on outlined update_pc() ret>
-              reenter_kprobe()  <-- BUG()
-
-Declaring update_pc() as static __always_inline or static inline void
-__kprobes avoids placing an out-of-line copy in probeable .text.
-
-> +{
-> +	instruction_pointer_set(regs, pc);
-> +	regs->pstate &=3D ~PSR_BTYPE_MASK;
-> +}
-
-[Severity: Low]
-Can unconditionally clearing PSR_BTYPE_MASK here turn a probed simulated
-instruction on a guarded page into a synthetic BTI landing pad?
-
-This rests on an ARM64 architectural detail that could not be confirmed from
-the kernel source: when an indirect branch with non-zero PSTATE.BTYPE targe=
-ts
-a BRK instruction on a BTI-guarded page (PTE_GP set), does hardware exempt
-BRK from BTI checks and take the BRK64 exception instead of a BTI exception?
-
-If so, because arm_probe_decode_insn() steps BTI and PACIxSP landing pads
-out-of-line, every instruction reaching simulate-insn.c is a non-landing-pad
-instruction.  Clearing PSR_BTYPE_MASK without checking whether the probed
-page is guarded would suppress the BTI fault on an illegal indirect branch.
-
-[ ... ]
-
-> @@ -151,7 +162,7 @@ simulate_br_blr(u32 opcode, long addr, struct pt_regs=
- *regs)
->  		if (update_lr(regs, addr + 4))
->  			return;
-> =20
-> -	instruction_pointer_set(regs, b_target);
-> +	update_pc(regs, b_target);
->  }
-
-[Severity: Low]
-Should simulate_br_blr() set PSTATE.BTYPE instead of clearing it when
-system_supports_bti() is true?
-
-Calling update_pc() clears PSR_BTYPE_MASK to PSR_BTYPE_NONE, so placing a
-uprobe or kprobe on a BR or BLR instruction disables hardware BTI landing-p=
-ad
-validation at b_target on guarded pages.
-
-Because simulate_br_blr() already decodes xn and distinguishes BLR from BR,
-it could set PSR_BTYPE_C for BLR (matching setup_return() in signal.c),
-PSR_BTYPE_JC for BR x16/x17, and PSR_BTYPE_J for other BR registers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104727.7472=
-1-1-od.bjerke@gmail.com?part=3D1
+Thanks,
+Tianyi
