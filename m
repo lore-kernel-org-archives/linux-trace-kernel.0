@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351783;
-	b=QcaNQHNU/oqst5PZGR4kRxslDP9S6alAo7PHtk/4vZ4Ik7N901QGyoi6O+Aa+/uzM9uW
-	 i+uYqY+HkB1U1HF27aZIDoeyPlMiNVhdUo28dfFom8juVrh4ACVtIJsxPLbpmWVAIBNoP
-	 6g4LyU9C94UVXV4sv1jL1lDfNZf5GaLgpl7dcmctnLBfsRZc0XNHZXAvf8Ip1BTdVyoJK
-	 0r9PFZEHssN/+U4z3vROiIImDn60TGJFJpOfgy+UxIvLxFxOfetBfppvTziUt3G5Hvr/E
-	 fj+WzMa5/4vZvaud5BhBSDA/zOrqRTlKysQxFw9zuYr+je2e3uAGU63378Vsk5HpMSQ==
+	t=1797352177;
+	b=OHPsMpeFGuNG1PMNglxwH55DzZhN5ClHpMMPMZ99LkTQtS47EVQWCEyuDmitJq3wWH+r
+	 HH/CZgrdQ/59ndgVZBVVqr5Er8NSe33pKPJU4s0yGMqU1gKR1DkbalWGDYJWfhK8Q6kKu
+	 5x3qdWwIxlceEvhrHeYNg/OWE1r3aWDdgG68q5Iznkcl4eB7Y2hWt6WPQouhGxkt1Ywq2
+	 GNqLspPLQTrTzsSuuoVtRCXZi/Vy4r4f3IXuJkrB0uskRRquo0LMrDf0J/uSIRqgQzMRb
+	 EL4eGaAG6LIwZgRhYFXmJrRR7dxkO39MVTSnFOOCNdQnOMq9nAVmggkVuvvW67XUqnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351783;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=SDKQ7ta4TTVGczgl/hcUAzOSy9p7Pe5BXAFAuvsb+Zo=;
-	b=u9vaKOIHUkJk2ivRXNU0e0OZxjboNnclXIzS03EltKkuHxrYlBrGUwWKGFwRa2OZD0Q+
-	 9xRvE12/C7pOjj1Nc7sCNO3E7ifnh9iOaaK6Hl3LA/Dk3Eq6gjTLUtG9h0nVOProQNiX+
-	 pvcJ7069D+TpRlABv8Lur1GWs43j75wQVXsJBdmz++7BflzF7yeHqXlc/+L9ALOxh8DVG
-	 YgFMV2BhWbbviYzQ/AvyWtcN5ZwELJcqazBGaWyS5I5f7FTBtj6AKPAv5sY6CebnypmiN
-	 KO+R/cWD/Cnpjgox7SXqRLUlI7koGeydRdLiQUrdhTU8d2kD0JoBKSYUAVolzD2GMhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352177;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=FZFWeZWWff4f2i9dy27LsZ1wP1jG9WSJCLTlkOdwI28=;
+	b=3+geJyiasqlyA5IPqbgzx3winzmEsnvDcDawOw98q2kVbG4G+8M9rHJ4NIe+cOFlv5kQ
+	 TDWt46g3CoVX93gM11CrHKW3P6rFBOUyR/jgEXIBGciH1zF6NDBcuuXz7MBsV1pdic3g7
+	 BSIcpiBr9Ws/xp6ZWofrPKHU6XIKWQgVqiSOZTBUksKEAQmhoDfU2yUyYTg+epwYYy0pL
+	 Gl3VOa0nd/+JBpWjXn9kQUHnNcNL69GmJQ/IvwXKKQ0+y6N/4fr2sneRf/HZBDTN2x/8c
+	 XjKPej18SaLskgIEUae3cB8cVtL+Z6oap+q75NYSdpcVfEumTclUYXeP3Hh8yIWMY6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=t3W0DIYG;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EnQJcuNV;
+	arc=none smtp.remote-ip=209.85.222.53
+Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F65E606A31D;
-	Tue, 15 Dec 2026 16:23:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F65E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3839A606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3839A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=t3W0DIYG
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 11F75A83EF;
-	Tue, 15 Dec 2026 16:23:02 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 6B2D820028;
-	Tue, 15 Dec 2026 16:23:00 +0000 (UTC)
-Date: Tue, 15 Dec 2026 11:22:59 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Gabriele Monaco <gmonaco@redhat.com>
-Cc: linux-kernel@vger.kernel.org, Tomas Glozar <tglozar@redhat.com>,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] rtla/tests: Fix ldflags for unit tests
-Message-ID: <20261215112259.06ebb05c@gandalf.local.home>
-In-Reply-To: <20261215153748.520313-3-gmonaco@redhat.com>
-References: <20261215153748.520313-1-gmonaco@redhat.com>
-	<20261215153748.520313-3-gmonaco@redhat.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EnQJcuNV
+Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so422718241.2
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:29:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797352176; x=1797956976; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FZFWeZWWff4f2i9dy27LsZ1wP1jG9WSJCLTlkOdwI28=;
+        b=EnQJcuNVfG6hbwjzY5ER1PnS1d+Kvhkft7G+I8mET0Q0+1dHoe/5bO302excJwYlcG
+         GjTarwt+C5mKqNcVmY90nJPP+BHj4PgkSePFpbEXl5LuZe7Gmai5dVjc3GGUJDFOatOo
+         EUw/9LzH0uMoSE11703shCPu4mOdaS/vrZGY72DGFrFrVLz3QI11a/nH8m8ZCgVf8O+J
+         XkhKRJ+bwQo1QHeIJ+GB7rZoUd6J6sYVdTxU36QuAj4QaV+KRNtyfyUAYQM2cJjOnitk
+         kDGThr8ACTPMzTckrsnX//BK+CrVWcz0BW7hNsJiZGjSNng7PzXTkG1SEEM1fUuNd47d
+         N1Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797352176; x=1797956976;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FZFWeZWWff4f2i9dy27LsZ1wP1jG9WSJCLTlkOdwI28=;
+        b=eP646I9vED765whlbfdm5rHXMhlbb5s9uufqOCzaMJx0Ji9aKfTnQZuMevJ1F7ssgE
+         bzjOo6JhXnXIsdZ6Pw5mjSSajCNUXRUjoU2udjIpOFxsRcPkiEgMZDEXLypIO5IqMrYn
+         phoyUyX6QKQd0UjIc0eVGvtMtKIXj0nl7OrZI82Q1+fDyc0581cAshIPXEDkI+m9HJ6g
+         DPSD2MdB2003EfdjgmNbolAP2gnIWtTR0P8Pa9gvGiGtI/zKLEQeDJLS1WFJFKls3NdX
+         /1vdivGxaxKatqtp4k/iMlwL6KLGKVMcrzcjjpOqxFRyOz1A3unBsQQJFrHp2Bdf1bDH
+         DDMQ==
+X-Forwarded-Encrypted: i=1; AL+hErFd+TC+6jcHjny8Lk+0JHHI7hEY9ZWpyDGJm0r4vwjLN6IqELhoMPgpqvuOUJ0oq7FLqmfBzpX22EVT+U4ARnoOxHs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZMDKy+a8wLA++YZBj2uZfNQmMJK0yyFWFHLOhpAvuanui9kMh
+	7e3iOJh1wJhviOcWwICbfU4nDG42yVsXf2HrN4ERN7IxADJzyPCQn2A9
+X-Gm-Gg: AZFdTZe5yOPByuCAxV9O6d9FsWD1pHOyVExHzr36/YhsJxrJvt8RRc9chEbNu+ykX7e
+	MTg+CXIMoguVjPYwDU0zJ1TJfRtw8FIN6yUeec1UNVKrFTjY8ARjj66pxFifcvs8vy1RhmeL4ue
+	84pmX+3NgvZF0+jCbTwsDWRk6tdYb8c7BQqouyjVpoydLg20YIFh6GWIg2oFl9IJ8Lp1jLfFrdX
+	ps6njOq3E9YJrGe+YJ8BGRKax54jhYYNyDGRbJU2PBZja/U4A9I0waxBzzwYtLIcbfnGnwsIJnv
+	qyVKrsiXTLoojRE8zBW/nus0b3cJqSxBfhAjj2S2kcWrXzqP9FLD6CZKa2YnCxD+Q75dCtanQ8b
+	210CrSK/WHWCTuH3lqUiM184QXBBTd5ZPSCcPlIMAeGjdIghXMt5QJIruF3drzpT25f5NWhsi3w
+	UrO3Dz4dZCWXNKpUTVLj8C7QYjXw1AkEm98aF33Pg/I5h7w53/zoKST8EBlwxyztU9329UAhEPA
+	XWJkvvoB+109jofUPljFa2OifDxJDP9ftT9Q/EJzBmKI5xtYDY7q1yiKooV7Bcp2c5pfVQyugBt
+	jEz8mGTuywEH1rwbwoBh1Btni8If/Wzz4FFAksX1loGUGouMLX3ulgwLm0x0S8W0h4yvZDyuTy/
+	p4niMsS/oMbslrnoioVHFIIq0V7FM1P8sTW2Fq65Q5LMXyDf2JRh5xyY=
+X-Received: by 2002:a05:6102:149d:b0:7cb:bda3:27ab with SMTP id ada2fe7eead31-7dbbf2efcc8mr1366977137.13.1797352175828;
+        Tue, 15 Dec 2026 08:29:35 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc075fd2bsm801842137.3.2026.12.15.08.29.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:29:35 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 08:29:33 -0800
+Message-Id: <DNLG65RTCVO5.297LIF1FAY5CI@gmail.com>
+Cc: "Song Liu" <song@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Jann Horn" <jannh@google.com>, "Oleg
+ Nesterov" <oleg@redhat.com>, <bpf@vger.kernel.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v2 2/3] tracing/perf: Wait for a normal RCU
+ grace period on kprobe unregister
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Steven Rostedt" <rostedt@goodmis.org>, "Qiliang Yuan"
+ <qiliang.yuan@linux.dev>
+In-Reply-To: <20261215111402.7fa17921@gandalf.local.home>
+References: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev> <20261214-wip-bpf-detach-kprobe-gp-bn-v2-2-b14fc1b976d5@linux.dev> <20261215111402.7fa17921@gandalf.local.home>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,32 +107,17 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 6B2D820028
-X-Stat-Signature: 6zewdgmxarerkqiaykzxitony7wipxwe
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/wwdwLYceLrFZigLcgETqM+1kF4Onjcdg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SDKQ7ta4TTVGczgl/hcUAzOSy9p7Pe5BXAFAuvsb+Zo=; b=t3W0DIYGUbtmfwPpU4m1qmcFN2SLFQlxAvTvwYj1DNrvcBL6jZkI0kTuqKEjw319cX1YZExW/uXEBnA1hM+DcMjfqJcUiSiVCChVOn9ZcFDXyODbHLhMpV2K7PjK4Mxg5LbBUq2fzpbF4ldRZhSlRkQ7Q81MfuRk/Q6rG4ryHuo=
-X-HE-Tag: 1797351780-986562
-X-HE-Meta: U2FsdGVkX18Hqh3j9Wq6cJr5723NBIR7a4ez3iiKmoQuxYVIxWulML8nw/Cn79NAh6xR0Xg7HxW6BUdDwuwYeOVzD46aVWEiLXzgu2lu4dCuqLG99eu68hDDBXiw5Dl/cnv9gwempYX+muDjQvCIjLnq/h6JsMfe6ApjNWm82SXOEkTN+EHnXDY7BvHME3kx/tK6YFovP/2UUfHeAPiMI+sFtMDA31AxTl9XNNZU6zL8tBkL7Pbo/B8oTQrXaOUv9YYNyK9p3EIIJqPe9i4PzQOMTPWsiyXvv72PsXjtimH2h+d4IElddyzur/9qNaT3hq/7d3Tx6IkeM6FC1xLT1/b5NNaF5jtF545zFTrOp8O+jwEoLAZ5u+ctQ3uxAwm7zi+UzgJv+dUIbngLOujSvdpJTmOnM4RiteLqLPfh6gg=
 
-On Tue, 15 Dec 2026 16:37:48 +0100
-Gabriele Monaco <gmonaco@redhat.com> wrote:
+On Tue, Dec 15, 2026 at 11:14 AM Steven Rostedt <rostedt@goodmis.org> wrote:
+> I wonder if a better solution is to allow batching of freeing perf events?
 
-> The unit tests use libcheck and hardcode the -lcheck flag, this however
-> doesn't work on Debian derivatives.
-> 
-> Set the appropriate ldflags with PKG_CONFIG like it's done for
-> libtraceevent and libtracefs. Adapt lib_setup to allow libraries not
-> starting with lib.
-> 
-> Reported-by: Steven Rostedt <rostedt@goodmis.org>
+exactly.
+kprobe_multi and uprobe_multi links do the batching already.
 
-Tested-by: Steven Rostedt <rostedt@goodmis.org>
+Qiliang,
+sounds like bpftrace is still using old links?
+Teach it to use _multi.
 
--- Steve
+we don't need these patches.
 
-> Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.local.home
-> Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+pw-bot: cr
