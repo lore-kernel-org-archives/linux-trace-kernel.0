@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343582;
-	b=Vn+hEqx34iFiTLRuyZFOTB0escb4RUm6BQ/wfpMdh1fGLUUqL6Ca1ZYpk0FEmpwNnVHI
-	 JIy9Kb1diEuj2cRYbka6g8C+BaE0nKikxJQtuPIoj3rCbaL53hTWlNpxY/ExlwK8Gkswq
-	 LfnekrSGPIxx82VGGyi9UUzkh4Uod0N3YOTVayxVH1mHpADGVXpH/OtLkQxBfyU8kC7jZ
-	 WHj95UikT5xhaCkIKDjWLhaYXG54nCQmBxB6q1x8srRVAw8VcQgG7lZaok3qocYANReVN
-	 nhvTW1L97sg6JKSZWvB5AQNCpZB2mwGlmJgX2DNLvdgm4LpBimOgR3v4h6f4naj05WA==
+	t=1797343845;
+	b=qY8x2EU1g06CIbiqx15c33JxmpBw7dvNQ8+52QC2jQ1pG+Q29bXR9cclNccpA2Ba26MH
+	 cxK9OB7wrjsrkZa31cgqE89PgQnuYh8LyH1OS33t3xs5vDTvob3r2wN8EU3oms77pa1Mi
+	 pirACs72rVN15cBbmUl+QtP1353UmDR3XI9tIY7JMyNoLrScPxG4Bf4NXfnmUjkShXjw7
+	 MLTcQDjWJE/8SthR4riOR/3YwqFTUpTa/f0dVnLKn9+SdTxK+xdHgjDMKTJJ7KU11HLKr
+	 8Vxl2CZULC3YHuDOiXgYkfCyf7Gz6I7Y000r65JfnxLahuvSLdFi2+sQEd/432/pnVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343582;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gXiYv6P5U91NZuYBk3ziw1/wplnlU05HwFgl0UWvcw4=;
-	b=wO7np/fSoUs5ZsdvoYPMC9hh+Bj3ZTuaEGrqKS6oTGO9iTThhD2ql9Zmrz1gdONXs6Pd
-	 DuYYcIHXLYhcVXzSnhmjt3mm57U0XeK+gaHMuQwLSs0jAJSgv0Aw1pYoQzFgo9esQqLqP
-	 Zl5mlW7gw0Va5Y+9mfMNltIXwlcYYmEQoQbaivsqO50QAsRwMx9/sJN/EJdotPnNhzOCz
-	 pHtk5Ds+iDWpCuKvDWHvXEBD6lvo3p7WCCsicDJWrpBj/I9gTJGit8KahtYxOTei4OARY
-	 NpkGG6pT09Qil4/oPg+41vu2XYhm0aD9B9H9L56/VN0NMkrYvW9r5KXhFtQOWXSrn0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343845;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=IODP3uONVrbTO89y0VPMR61vH9JujKVRTaPde2sQybw=;
+	b=ljtrwC66q4lVVbx36G58i8V5dtUn5PJAnHn6ymeL+pRSbr7alB/xXI3QDR4FZQPmbcCk
+	 kbxkTZPc5ALlh8X+9qESoDAwtzspDX5TT1DIcHkMhmcqLGM9kGGJ+0iKFWzm3kzLcXx53
+	 ii0Fr5ZMFM/bwRhT7ItSnQ0+S+ljcxdnKUp07YkByHcdVokmXQ6PDHwO0IvGCiDFxwXgW
+	 LBPFinWrdIISsXc7DLIW6eFsXf+dEuH9/iFIZP+dHjgXTlq41xpyVUNr0mzVh2LRosjYf
+	 lpbFyXPRteujSfswHqytNhqzIHvtBB0jIWOCmTGWATkqr5TbcTnEpKYTz8symR3Jvxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LD2/474p";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6KWgDl9R;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC77606A31D;
-	Tue, 15 Dec 2026 14:06:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA586606A31D;
+	Tue, 15 Dec 2026 14:10:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA586606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD2/474p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52D21F00936;
-	Tue, 15 Dec 2026 14:06:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343582;
-	bh=gXiYv6P5U91NZuYBk3ziw1/wplnlU05HwFgl0UWvcw4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LD2/474pSZv3pz21DlbIH57WK92ZEKiJUNgoxTARtb5mujPZLczqrYNyGX1RT0svF
-	 ewZ5j7uUG427l/Rg4o8vR9VT5hWwyXJwuHK2+/3gaauRWITdRnPUKfUGIJ1mcqjejc
-	 qOXdD/U4H9Vx2DTKOMof9mRoAjuuuQcSN4USwgQAEq725wSCvjytPuv53vlD2IC2hy
-	 u58iMn8PYq61vmjwtNiPJTPxHasWJ4ucG5oQ/OxaqIyCPJou7BEK0UmnatCF8s7vfd
-	 uZpsIHlDhcX1GJM+LxCR3lQA8vzVYt0CSwsFwawl9ApUuYQOifcO2mvEcgX+qVHax8
-	 73NxCWM6b9Beg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: lite luna <NicoleBarnes6102@outlook.com>
-Cc: "rostedt@goodmis.org" <rostedt@goodmis.org>, "mathieu.desnoyers@efficios.com" <mathieu.desnoyers@efficios.com>, "mason@kernel.org" <mason@kernel.org>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] tracing: fprobe: Skip coming modules in filter_match_callback()
-Date: Tue, 15 Dec 2026 23:06:19 +0900
-Message-ID: <undine-1797343579215282664-5b539b20b9be49e7@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
-References: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6KWgDl9R
+Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 296801A08E0;
+	Tue, 15 Dec 2026 14:10:38 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id 35B982F;
+	Tue, 15 Dec 2026 14:10:36 +0000 (UTC)
+Date: Tue, 15 Dec 2026 09:10:35 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: Tomas Glozar <tglozar@redhat.com>, Chaosheng Qu
+ <chaosheng.qu.linux@gmail.com>, Daniel Wagner <wagi@monom.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] RTLA changes for 7.5
+Message-ID: <20261215091035.66c4bde3@gandalf.local.home>
+In-Reply-To: <20261215090548.23cdb515@gandalf.local.home>
+References: <20261211125813.1140637-1-tglozar@redhat.com>
+	<20261211102346.6101d5ae@gandalf.local.home>
+	<CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
+	<a3f42828ddcedc53161ff1bd62b0ffdd83f6bd58.camel@redhat.com>
+	<20261215090548.23cdb515@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,82 +64,84 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 35B982F
+X-Stat-Signature: j59zbwr9df5g7sw9c4uf8i3dopz3aqud
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18J50rAExV1Epf8Y9Il5IBYQ97LCrDicKo=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=IODP3uONVrbTO89y0VPMR61vH9JujKVRTaPde2sQybw=; b=6KWgDl9RXUkcicmRFbRv6vRrIYNtrldI4il03AxLJTsKv1Fs9YM3xeeGHWMuWNcSA2CTW/Jdyd8vGVmAX78J0VmhyTt+hlMF2j3CrINDhBja3euspOqCARBUqwSDp3MecxogBtMXLGQcN68JBSRFdyzZfqGHDhsaP9dI2JqVXUg=
+X-HE-Tag: 1797343836-609898
+X-HE-Meta: U2FsdGVkX19p7bGJW9KhTIE54HKO2jCePwpRKdFHtGQLZ5LiQlWVYXuSj3vomnjMPRsxN9IZwVgWjo3dFw5HxAkXr0n2nR8G1vgL2cAPyzwecJRnRaSyO/yN+KOR14iPCxPFUysLM/wGaUvvLXlXeTJ6uVvmvcQZ5uM8nFuQJPg+Vop6ODgzwkzfZhFbPGBGtsRWoWjZPRR2fTUyrkbCJJ/w5VkbcbZQ6WnWTfoqo8fHMSBDeSMuEyaL2z9Kst+Mjik90S7k13mBPQYnnjV8S5JnC2Xr8z4MH9ga0/T8zG6yI89Oh8VHxh2ekmf3Ha0/5HIqW2paX5duvJO0gM23BP4kBtnTwSY1UjUCNX+iHWEVHnDojl6VzPMj6XqC8TR0Od+sIXx2zZZbZTSJYrGkCQ==
 
-Hi Lite,
+On Tue, 15 Dec 2026 09:05:48 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-On Sun, 13 Dec 2026 04:47:53 +0000, lite luna <NicoleBarnes6102@outlook.com> wrote:
-> From: luna lite <nicolebarnes6102@outlook.com>
->
-> filter_match_callback() calls try_module_get() on modules matched by
-> __module_text_address(). try_module_get() only rejects MODULE_STATE_GOING,
-> so it succeeds on a module in MODULE_STATE_COMING.
->
-> If that module's init callback fails, do_init_module() transitions it to
-> MODULE_STATE_GOING, runs synchronize_rcu() and module notifiers, and calls
-> free_module() without checking module reference counts. register_fprobe()
-> then calls register_fprobe_ips() and module_put() on freed module memory.
->
-> Skip modules in MODULE_STATE_COMING with module_is_coming() before calling
-> try_module_get().
+> On Tue, 15 Dec 2026 10:11:44 +0100
+> Gabriele Monaco <gmonaco@redhat.com> wrote:
+> 
+> > That's because libcheck isn't using pkg-config and assumes -lcheck, which is the
+> > case for fedora but not for ubuntu:
+> > 
+> > [fedora] # pkg-config --libs --cflags check
+> > -lcheck
+> > 
+> > [ubuntu] # pkg-config --libs --cflags check
+> > -pthread -lcheck_pic -lrt -lm -lsubunit
+> > 
+> > The following should fix:  
+> 
+> Awesome. I applied your changes and the test now continues.
 
-The code itself looks good to me.
+I spoke too soon. It continued but then failed the build:
 
-----
->
-> The Dec 7 review of related trace-event and module-core proposals flagged
-> filter_match_callback() among unfixed callers. Mainline does not include
-> the proposed try_module_get_live() helper yet, so this patch fixes the
-> fprobe path directly.
->
-> Assisted by Antigravity and Gemini for root-cause analysis, patch drafting,
-> and QEMU KASAN testing.
-----
+# make unit-tests
 
-BTW, please do not add these paragraphs to the patch description, this is
-not directly related to the code. It should be placed below the "---" line.
+Auto-detecting system features:
+...                           libtraceevent: [ on  ]
+...                              libtracefs: [ on  ]
+...                             libcpupower: [ on  ]
+...                                libcheck: [ on  ]
+...                                  libbpf: [ on  ]
+...                         clang-bpf-co-re: [ on  ]
+...                       bpftool-skeletons: [ on  ]
 
-Can you update the patch?
+make[1]: Entering directory '/work/git/linux.git/tools/tracing/rtla'
+make[2]: Entering directory '/work/git/linux.git/tools/lib/subcmd'
+  INSTALL libsubcmd_headers
+make[2]: Leaving directory '/work/git/linux.git/tools/lib/subcmd'
+make -f /work/git/linux.git/tools/build/Makefile.build dir=. obj=unit_tests
+make[2]: Entering directory '/work/git/linux.git/tools/tracing/rtla'
+make[2]: Leaving directory '/work/git/linux.git/tools/tracing/rtla'
+make -f /work/git/linux.git/tools/build/Makefile.build dir=. obj=rtla
+make[2]: Entering directory '/work/git/linux.git/tools/tracing/rtla'
+make[2]: Leaving directory '/work/git/linux.git/tools/tracing/rtla'
+make[2]: Entering directory '/work/git/linux.git/tools/lib/subcmd'
+make[2]: Leaving directory '/work/git/linux.git/tools/lib/subcmd'
+  LINK    /work/git/linux.git/tools/tracing/rtla/unit_tests
+/usr/bin/x86_64-linux-gnu-ld.bfd: /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcheck.a(check.o): in function `tcase_create':
+(.text+0x1b7): undefined reference to `floor'
+/usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x1cb): undefined reference to `floor'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcheck.a(check.o): in function `tcase_set_timeout':
+(.text+0x68a): undefined reference to `floor'
+/usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x69d): undefined reference to `floor'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcheck.a(check_log.o): in function `subunit_lfun':
+(.text+0x5fe): undefined reference to `subunit_test_pass'
+/usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x611): undefined reference to `subunit_test_start'
+/usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x621): undefined reference to `subunit_test_fail'
+/usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x669): undefined reference to `subunit_test_error'
+collect2: error: ld returned 1 exit status
+make[1]: *** [tests/unit/Makefile.unit:7: /work/git/linux.git/tools/tracing/rtla/unit_tests] Error 1
+make[1]: Leaving directory '/work/git/linux.git/tools/tracing/rtla'
 
->
-> Fixes: d24fa977eec5 ("tracing: fprobe: Fix to lock module while registering fprobe")
-> Link: https://lore.kernel.org/r/sashiko-outbox-253075@kernel.org
-> Signed-off-by: luna lite <nicolebarnes6102@outlook.com>
-> ---
-> If Chris Mason's proposed try_module_get_live() helper lands first, this
-> check can switch to try_module_get_live(mod). Verified on RISC-V QEMU
-> with KASAN and PROVE_LOCKING across 3 failing-module race iterations plus
-> pre-stress and post-stress live-module fprobe traces.
+Looks like that "$(PKG_CONFIG) --libs --cflags check" needs to be added to
+the LIBS variable somewhere.
 
-Also, in the v3 (latest) patch [1], the API name is
-strong_try_module_get(). (please add this link for reference after "---"
-comment too, so that we can easily find the thread.)
+Building with:
 
-[1] https://lore.kernel.org/all/20261208005001.15208-1-mason@kernel.org/
+ EXTLIBS=`pkg-config --libs --cflags check` make unit-tests
 
-Thanks,
+makes it finish the build and everything passed.
 
->
->  kernel/trace/fprobe.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 47d565a1e2..d07c5922ee 100644
-> --- a/kernel/trace/fprobe.c
-> +++ b/kernel/trace/fprobe.c
-> @@ -852,7 +852,7 @@ static int filter_match_callback(void *data, const char *name, unsigned long add
->  	if (match->addrs) {
->  		struct module *mod = __module_text_address(addr);
->  
-> -		if (mod && !try_module_get(mod))
-> +		if (mod && (module_is_coming(mod) || !try_module_get(mod)))
->  			return 0;
->  
->  		match->mods[match->index] = mod;
->
-> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+-- Steve
