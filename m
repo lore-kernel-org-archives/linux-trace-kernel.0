@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370483;
-	b=BpzzYGlWWxcmBVdM7anLmeDcX+z/27CRqRkfFVQT7BSFc1Kg0bhEbjqs/Ntlr0CDEqUL
-	 FdJVq4Qo0ug5IDJM7vppuk4ySm4Vha0Gtonl/6GyRw/v8aZr3PLSFgFepolEcgOBtK8CK
-	 C31SNechhCD5lI8B7o5fhyj1SHYG9SirJO+J9dzHOPoygHDj3/95VHk0MiMNBPWeEgK48
-	 qBzz1QKknps8isk6KJFd8s/CCKsiJinVR6Qpe+A94D+N2mTutxzoOvPSGovQj3ckBwvYO
-	 ULI7eWABBed3bSKEvfgxZbsmLm54oOZKSKMto/czi27cApTgw89kXoCqbhci7/H4iqg==
+	t=1797370775;
+	b=qc+mIB35FtlgGmv2tTmf4kV3/HZAvoJ5mjfs3TS5mWiETeFJS615H3JP+2zLwSiqyNY6
+	 UWmwAIATqakG+4lwb7fm9YLdDrSXRnISiFF4liU+ebTSNpcxEl19lMYfJlZE8P9NclSlf
+	 h5U6AvXUCuwlaTnHVTugvt5tICbTcK2e6TGdmKmR5K0XiIzg+vC3B3cJ5FmHPEXG4MURY
+	 L2w2OT7F6tpANyr8KvnlSMSYguqRGIEpMeXuRoYbDXB8uO82IwMaaDajpgT5T3ICcATFO
+	 6+StKtpJ4VMk1BrXKZ8brx3tJtCtKbuUuhtwIrM3Q2d9cDEDfOKXvL5K33SwbxeaFnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370775;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=YYkc52QqnbMDwfcv++lPBVYej7IZuEThL/PhorddmJs=;
-	b=03KVtfMpw+QSzocqnMzbZXI7XADfcwvtmZgrsYGA6iNgPbiehdC3Lc1wjCUYgPKX6UW0
-	 vsAUrkzdWwVP8SI9z//EKUTDtmZbjadKgREmSow91ZWMW2qbGzQmuywJ8Iy/EVnUzA7rU
-	 7BBLkmCDx7oji/q+3M5DoNHrTVrj36jFre6n1qqXquXvEA3v5ZSQELMilvcaasZkGFo3t
-	 SeMxhO4ZiioFV2BjAE3C6beOtAnb/C2But0GubN+hr1ykRxbDLcyllnHqyZaephzQ/FRF
-	 3A2sDHhq7umqGNPSrfaQSSjun25ihqX0nDsHWxrVAjE6q36JmvJrNzLlh6zdAz7Dkpg==
+	bh=Pd0ixP1G1Fufb7/tR+IOqJH+zlyqn7/QKa2RPcUaT7I=;
+	b=RIqrgCDUlgnfmd4dtLwEp3UIgACN0G1lgy2wHYk+qhOsL9+iXoLKPsUyuSVCHlD39CsQ
+	 tRdJPT7v0/KUsQ/0CXCV7axMIVYmfqXLTF9UkgtmDZAt6BNTHeIIYxpcBQ7dPIijca8uP
+	 pZTpAPvB7RKCGMJtRhMvVxQoncQXgeSECVco55RAnbvr47xA2uqs6U2SLwcOpfAY+bUev
+	 Ao2WS0GxizAAGFfnwODlDOJDvuhD9hgA7OPn/SjFqtfhQdYt4rQvRdVzu9BW3MTVR93ZZ
+	 jLwEo7aVRDhpMIwjlTFHWzHkf9GrTMU/zsov7ULsnLLVe1F2hvYCQiKrXHprGZ7mU4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ONRQjwGE;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fV25Y4TQ;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B74606A321;
-	Tue, 15 Dec 2026 21:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B74606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E31606A31D;
+	Tue, 15 Dec 2026 21:39:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E31606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ONRQjwGE
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 4B96214055D;
-	Tue, 15 Dec 2026 21:34:35 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 608368000E;
-	Tue, 15 Dec 2026 21:34:33 +0000 (UTC)
-Date: Tue, 15 Dec 2026 16:34:31 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fV25Y4TQ
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 432ADA8491;
+	Tue, 15 Dec 2026 21:39:27 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 790F920026;
+	Tue, 15 Dec 2026 21:39:25 +0000 (UTC)
+Date: Tue, 15 Dec 2026 16:39:24 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 Cc: linux-trace-kernel@vger.kernel.org, Mathieu Desnoyers
  <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>,
  "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo
  <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] tracing/eprobe: Handle
- trace_event_trigger_enable_disable() failure in enable_eprobe()
-Message-ID: <20261215163431.1106d876@gandalf.local.home>
-In-Reply-To: <20261206215935.55714-3-mhiramat@kernel.org>
+Subject: Re: [PATCH v3 3/4] tracing: Publish trace_buffered_event with
+ release barrier
+Message-ID: <20261215163924.38e75e1c@gandalf.local.home>
+In-Reply-To: <20261206215935.55714-4-mhiramat@kernel.org>
 References: <20261206215935.55714-1-mhiramat@kernel.org>
-	<20261206215935.55714-3-mhiramat@kernel.org>
+	<20261206215935.55714-4-mhiramat@kernel.org>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -65,63 +65,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 608368000E
-X-Stat-Signature: 5gmciiz7nhswigsdquuyg9db7s66bfhu
-X-Rspamd-Server: rspamout03
+X-Stat-Signature: s33ob68ihf1pdciosyhjm9ba8doh9o3t
+X-Rspamd-Server: rspamout08
+X-Rspamd-Queue-Id: 790F920026
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18S47CNLXQmFLON7fO8Z0YdT9xlb/xMbC0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=YYkc52QqnbMDwfcv++lPBVYej7IZuEThL/PhorddmJs=; b=ONRQjwGE/nLu+slm42he4SoOdY5op+rCpdW2cDbQnx8COcv95VgumR4PWtoF5k6HtjJVa/42oFhWpklwSRF64d0ukZ51M3P+Ea7w8zE4uaS0Dl5NRvDkyEScKskVc6slRStu5ixgY+iCUTt+LYjU0QySNFfEuJiCzV/KLV76CVw=
-X-HE-Tag: 1797370473-185789
-X-HE-Meta: U2FsdGVkX1+5+pbUy+RjRFBDNYxY+NsSc8BFa6ML+SLXC0KaeAhI/MqB8hmrDVllKat05Flqjm6mVBbiUxVWiKCbVCcs+peczH012KL5rH2DjkH0Tkc7WOzktPH1tdDg9Qoo9Dy4na0SxX1hoZaTYVteYjAzcC6f6/AA5aNHoOGVmtCb/lv1RTt1TlEsZCbbjGgVwk+eeBQ9UxpRt9JsS3X0fip1UEO3Dk6FXdY0GNcYg9Jb3S8GnqKFM4Tz0RyMcdQUbfZ3dr3F4l4p8Cl+ghkXbV4m+AhmjlRWCo6uezk6wYdR02cbtd65aBcWSBV4fRVFoBl7o/xwopHc18Ik0HOq7M7Zp4BB
+X-Session-ID: U2FsdGVkX18PVan7x9mvE6NL1xDPzszgUUJBYxkbGJY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Pd0ixP1G1Fufb7/tR+IOqJH+zlyqn7/QKa2RPcUaT7I=; b=fV25Y4TQFbEtDC4TjudIkQzwxfmdqRGAufdMdjuQsqA94U+YhtSfAlg6Mok+/RrnwFFyoYtb4LXRqwPCPNvff+uW5nBFMHcB81NZB8+XMh3WWyFjDV7k7Hv+m384N75VTunx+f1GUSct9dxMT1qx3JgnTVXq/JZI1fEt+2jg2qo=
+X-HE-Tag: 1797370765-491394
+X-HE-Meta: U2FsdGVkX1/XCT8Pb7HkXPYO91fQu6Ta+z4Xn3dWPpwZx4nfNvvTmRT93UFqmL/3Eg9GHZZVhIpSt7VonibJr2qHvBrOm/pqCRDX4bHZbsNyVbFCmVva9otJVFZ6EEA8h0iUU33sFL6Bt5emN1jugEI6EG2qnf8pwfqCEtcxdBdqEVLdmxkDvK4lOzcA2twjM3E/HrnfJ6ePKRe/sbe87r6b9E//RyQymy7aIYkAYRJ9Jh/sj/nuOlA2bGPu6+4e7reEBeca37ElhM1IqiWMizUBYFgrq7fhQqsuNsZ3xL6QD9byjmVex6f7uOm+/9xyVNLKXnoysOZjVf3XLpeTWJBoEmEVbA0B
 
-On Mon, 07 Dec 2026 07:29:49 +0900
+On Mon, 07 Dec 2026 07:29:55 +0900
 "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-> diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-> index f65393fb1c10..61733cefc4d6 100644
-> --- a/kernel/trace/trace_eprobe.c
-> +++ b/kernel/trace/trace_eprobe.c
-> @@ -581,6 +581,7 @@ static int enable_eprobe(struct trace_eprobe *ep,
->  	struct event_trigger_data *trigger;
->  	struct trace_event_file *file;
->  	struct trace_array *tr = eprobe_file->tr;
-> +	int ret;
->  
->  	file = find_event_file(tr, ep->event_system, ep->event_name);
->  	if (!file)
-> @@ -591,7 +592,19 @@ static int enable_eprobe(struct trace_eprobe *ep,
->  
->  	list_add_tail_rcu(&trigger->list, &file->triggers);
->  
-> -	trace_event_trigger_enable_disable(file, 1);
-> +	ret = trace_event_trigger_enable_disable(file, 1);
-> +	if (ret < 0) {
-> +		struct event_filter *filter = rcu_access_pointer(trigger->filter);
-> +
-> +		list_del_rcu(&trigger->list);
-> +		trace_event_trigger_enable_disable(file, 0);
+> trace_buffered_event_enable() allocates a per-CPU page without __GFP_ZERO,
 
-This just looks wrong. If the trace_event_trigger_enable_disable() failed,
-it shouldn't expect its caller to undo it. Seems that
-trace_event_trigger_enabled_disable() needs to be fixed to clean up on
-error.
+Would this still be needed if we allocate with __GFP_ZERO?
 
-> +		tracepoint_synchronize_unregister();
-> +		if (filter)
-> +			free_event_filter(filter);
-> +		kfree(trigger->private_data);
-> +		kfree(trigger);
-
-The above is the same code in disable_eprobe(). I'm not sure if you used an
-AI agent or not as AI loves to duplicate code :-p, but I rather make this
-into a helper function that both use.
+I think we should anyway as we don't want stale data in the event as well.
 
 -- Steve
 
 
-> +		return ret;
-> +	}
->  	update_cond_flag(file);
->  
->  	return 0;
-
+> zeroes the ring_buffer_event header with memset(), and assigns the pointer
+> to per_cpu(trace_buffered_event, cpu) without a release barrier. Remote
+> CPUs running already-enabled events (for example when adding a filter or
+> entering soft mode) read trace_buffered_event with a plain per-CPU load
+> and immediately dereference event->type_len in trace_event_setup() ->
+> rb_event_data().
+> 
+> On weakly-ordered architectures such as arm64, a remote CPU can observe
+> the newly published pointer before the header zeroing is visible, reading
+> stale event->type_len bits that can trigger WARN_ON_ONCE, corrupt the
+> event header, or invoke skip_time_extend() and write past the buffer near
+> max_len. This ordering guarantee is also required before deferring
+> trace_buffered_event_enable() until after event registration succeeds.
+> 
+> Publish per_cpu(trace_buffered_event, cpu) with smp_store_release() in
+> trace_buffered_event_enable(), clear it with WRITE_ONCE() before freeing
+> in trace_buffered_event_disable(), and read it via
+> READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) on remote-CPU fast paths.
+> 
+> Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
