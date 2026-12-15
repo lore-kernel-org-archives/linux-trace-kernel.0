@@ -1,54 +1,141 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337749;
-	b=JYwTu4FuXodoK8aq7tvycVGqW/9K6Dp+9q1aLp+I6ME15eMIaK+OuwEXd4bA48If97sv
-	 TRLV5vpc17wWbNYSclj6+g7GQinmsXrrgjwUaVPXW4QuA6wU+f1EdHrPQnfORAUsF+7yP
-	 7TMfaqKwJejelPiCxe4OzE3WXF5Hb8AgyPi1LXv5Q3zeK41OFTRNXbQ/8qQTUQpmBJLjx
-	 TcbMwT+/1Bim81yTp3mLngDZvbg/bR2FO2dKSm6iSwxyzqtZ5JFE0GQ5L8+LBiJRvlBJ9
-	 jpM4YY84PwWtIN/xPJjye0Al9WDEa4FjlqO+ruV8Q82qJUZBlEoV9B1CnpucwIkxqFg==
+	t=1797339755;
+	b=vcF6MtEyG6gMOKZlGHDRRYOXQQcjoM+ZvyKyijlTA3DaHWSShFVEz41XY2ncWI5vvyDe
+	 oDFSAyZ/4nnjszR5f7jjIxBepaJtdZvYAP6HiRR+C0pQuM5Lfz/HHuhxB0W7fWy7+/uC5
+	 1eunu5P1bV61nABNRFr8JZG2lqc9EohESDjHOKbw3gY4TSdTPfhoKB+vvzTV2ggAxOtsf
+	 HnK/xJJjWyLH1NdPcVxa0hT/rtT893irwzXY7jiEtjyagrIUofJgq7u5wJVzVUXhQsQs1
+	 XhMCtgfIiPmI0aXbEi2UjcZ0RNqP3v2g+37SmdXXRdmQ9nKywnzFcOUBdyUV74o3jzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337749;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=m456hhZmqiOvYDL+ZknLA3M8q9xuMQmKPDB9iofHS2g=;
-	b=2gDbYs9QbVFg4MNBEjKasc4XPMP4LAbxnI1VeCz6nXOaB1Dhw8pE/OUHsvrJ95H3PXrq
-	 Axq5SvWLXwx9lNjViBEti9oUv/I75oU8ltlVb3UetVgTp0Q2pwGFPvTS7zMv50/8zIg1O
-	 U94XXGAM5X/tc83WGY5coXcEfbpmfJ+xqPgIEClZrg14G2mGwLsOaRNYz8NJAeh3nvWRx
-	 eN4Vnvyz8CoCzpchO6TJyhmgwgl3XoOpB6aVRUSyeT5OGwtdfBavmQsVOAGSbqjqUw8bm
-	 J/bMu328vYU3kR2SUftaatRVWV7tiiSVxl5Xlg2arlOK5i0c8/bfbY7grJKuAtJGf/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339755;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
+	b=zgtNy3qOcu0I9wcBmRUNgm9BcuWplOmIactD0oO7z6Rtypb54RrhrlOUaQNxh6syTu8P
+	 flGtcWUbD43X3WfzFWRkiT+obkxXnNvq4G411WrELsTMbFj2b6yjAA3AldLsiNf/VZF8q
+	 4DB4U9gZF8AzynmerfJwNoymv98ZYujNM/LqQS7TN5txOGo80GW7Xr1eLC/lAKHUP3/AL
+	 pLRGp0x0fky6iVI+25m27zCEo3Tcy88E3bwbWwJTZwQ7H9dDDtUonuIlST8lY0JzPdOvl
+	 3RnAb9r3uN6yXofhuAalGk32BOmBsJwKaMTcbcSkHfIoP4nyV8y3SR3xMYcFaVy9i2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKR0pOv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EDC606A329;
-	Tue, 15 Dec 2026 12:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159B6606A31D;
+	Tue, 15 Dec 2026 13:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKR0pOv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29211F01564;
-	Tue, 15 Dec 2026 12:29:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBBA11F00936;
+	Tue, 15 Dec 2026 13:02:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797337749;
-	bh=m456hhZmqiOvYDL+ZknLA3M8q9xuMQmKPDB9iofHS2g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JYKR0pOvWFX7cuFFbvzsNxuVLRsyh1uNYgE0rwBOzXAUFRC9nfVwnoXiQvEsbv++H
-	 uMiWMPSKfdOszNUYuj77sGqwkR3OvDoGm6x01FX9Qx2sNqyBu87ggjPTF44JHFRUbj
-	 S01VyNMPUCYC/cZrGHUE4qO9Lse1TkDovTRHG781kGH2BcO0oog25KSLh6JF7bV7i4
-	 FNQF05HIXywp8Z3yJoTohAzHwRsBW80neu2Ydhx1SHWr55jnx7GTn9sX8L/1D+NLaq
-	 4HJ1/eIqNrFKJoYguz8E0hQhJYWDhYGQlKVRXuoj4DRXYSFTFN18TKs8RmV53QR+R5
-	 Xku0CL2eq5NHg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: NicoleBarnes6102@outlook.com
-Cc: "rostedt@goodmis.org" <rostedt@goodmis.org>, "mathieu.desnoyers@efficios.com" <mathieu.desnoyers@efficios.com>, "mason@kernel.org" <mason@kernel.org>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] tracing: fprobe: Skip coming modules in filter_match_callback()
-Date: Tue, 15 Dec 2026 21:29:05 +0900
-Message-ID: <undine-1797337745640778561-bc6bca8bdba31516@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
-References: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
+	s=k20260515; t=1797339754;
+	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bp7jShYfhJWLJsjgREo390C3MRCQ4F/cUCi/U0FLzLGb5R26k6Q7cV2N7UN09tG9z
+	 G6qlOCS7K/NiSXJ8iTqtrOIhDNxIEEfOm9zXNZMu+DWiiAg7v6ItczXhiRjiA9vgAA
+	 N2mD7oTkVUnwFOO4fmPBR91yWQbAHkCwFdIj+2I2rJyk+KWGKFY866SnknBNbL94z1
+	 ch2cDL95Q/+4miMVFmpO/XRT2ow8vPFKyWiNkwTpoQcb0ccmJYG8AV2OiSnzoimRad
+	 7dXKJYQkrlaZU02CV8COJeUjcaRV1afImGUi/lELrXrVVD26jsSbr3Ey/IvetDNWTF
+	 mwDNjvAS+Fs+g==
+Message-ID: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
+Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
+ into file locking
+From: Jeff Layton <jlayton@kernel.org>
+To: Tianyi Chen <hi@tychen.cc>, Hungyu Lin <dennylin0707@gmail.com>
+Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
+	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
+ dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
+ mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
+ zhaogongyi@bytedance.com, 	linux-fsdevel@vger.kernel.org,
+ linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 08:02:30 -0500
+In-Reply-To: <179733587047.496706.13511428046225938253@tychen.cc>
+References: <20261215081231.96219-1-dennylin0707@gmail.com>
+	    <20261215081231.96219-2-dennylin0707@gmail.com>
+	 <179733587047.496706.13511428046225938253@tychen.cc>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,28 +145,41 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Dec 2026 04:47:53 +0000
-luna lite <nicolebarnes6102@outlook.com> wrote:
+On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
+> > +=09return jhash_3words(lower_32_bits(inode->i_ino),
+> > +=09=09=09    upper_32_bits(inode->i_ino),
+> > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
+>=20
+> I tried v5 on btrfs. Only the original got a recall, but the
+> snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
+> on the copy and succeeded on a new file in the same snapshot.
+>=20
+> The original and its copy share s_dev, i_ino and i_generation.
+> Their filehandles differ in root_objectid (256 vs 257 here).
+>=20
+> I wonder if we can keep that distinction here.
+>=20
+>=20
 
-> filter_match_callback() calls try_module_get() on modules matched by
-> __module_text_address(). try_module_get() only rejects MODULE_STATE_GOING,
-> so it succeeds on a module in MODULE_STATE_COMING.
->
-> If that module's init callback fails, do_init_module() transitions it to
-> MODULE_STATE_GOING, runs synchronize_rcu() and module notifiers, and calls
-> free_module() without checking module reference counts. register_fprobe()
-> then calls register_fprobe_ips() and module_put() on freed module memory.
->
-> Skip modules in MODULE_STATE_COMING with module_is_coming() before calling
-> try_module_get().
+Right. I tried to articulate that when I responded to the earlier
+version, but this is not unique enough.
 
-Good catch! Let me pick this up for probes/fixes.
+I think instead of doing this, you should generate a filehandle for
+each entry and use that as the key. Some notes:
 
-Thanks,
+1. nfsd will need to be switched to use the exportfs-fid-based key
+instead of a hash of the knfsd_fh.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2. When setting a delegation, you'll likely want to keep a copy of the
+filehandle in the file_lease struct, since trying to do allocations at
+lease break time is sketchy.
 
+I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
+back to ino/gen on error" helper, called only from sleepable context,
+with the result cached in nfs4_file and file_lease. That fixes btrfs
+subvolumes (and anything else whose handle carries more than ino/gen)
+without making encode_fh run under a spinlock.
+
+--=20
+Jeff Layton <jlayton@kernel.org>
