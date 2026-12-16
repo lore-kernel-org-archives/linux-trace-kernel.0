@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797381997;
-	b=SEJAGd341ldyTOMLY9IYssSKuHldK9nF/+uIcjFKtHbF4q+1MzVfiyySePgdC4FMahMq
-	 7B4cRC5BLQ29YX24/6UUiyLuyalPsnFbyhxvoP6vKfsalz+iqJYrnBuhhLP6li6yzkyi0
-	 oDtwYoptOB6qhl+R2tLbpY4e3tewl2Id3iNHClLLEgZsv2N6/IuTQElZIbuddmf3ymy+R
-	 QaZvJV/iMvRloaMy2TD8YRFDZWZDD77wxAFdvgJhzkCIrRdzHtDJLOMsbktvYUuyJP1tF
-	 8oyBZ5C0ZLYs77sK6mMncWX16UEHCCMoGL2R0HQB0fA1GDmjCvYPYb58+9u5CGrvCTw==
+	b=ey9r+9q/dDK3ZjY0W6eA+UySmsLDbBcBT8qXJZQGETk2D95Frs26lBf0XVBMq2T/zxv5
+	 nQrK2vXD4dHpW8wrB6gBk1Le4n1CsjdZK6iEGr9RwaIamzJBgrff9UV7qU7W9Mp3ldvju
+	 11zGV15VR4iaZOA+M1Q+x43z9hiQcTtiiGPhPVavSaPPNr6QG1qXRXx7dLRQrjzlptK3D
+	 5EVlMRc6Fu5J2+aiA37dZiIApiqdivi/YQxGKP+j7w1/UkYMZlII/cVUGRiO1wwMxnQWq
+	 CWNNNZJC58BL8FpQA5xrKsUkZFmGDr+1rjOvpBN9gNRFAO+wTD9rFuoev68I85LVz7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797381997;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,54 +13,54 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hmjxvxueStjxUTBlsh5tTauyiz3ajS9by4efIZ9SrkQ=;
-	b=M617ReU4jpKYlfXHn6+KIzIreFrH/cLTRa/vT/wi+oZORQXPdkneL4ZwuUcVy0kjlY+i
-	 35IU2y4dkhwWyd0anb+aiMMWKAHf6cFfLR3JZ2p5PAJHyKOKxsmPuKrRpKn25rN2ZkCmN
-	 tHG3sCZUywbQNq4kVjtKQJt+jjQoNAySWd18VKLibHBA5DFsaC1EKj+kJpVNR+jTDQlZE
-	 SiSinwrEToIw9HFzK2DbE8a7qOQpBM+47VvYYk5Ff5+hdEnijzXGmeOjWXzX+C3eMC+f9
-	 YoRzs4EZwfwjqNCDtS8+XA1uj2pO/ZUnUh38+3m/4fHNW15OMEFKJvpq7t4OAADotGQ==
+	bh=42GJXnF42jPB+j3ORxMvBLOSipu8zpjsRPdC2/Jhs/8=;
+	b=r6Ws6KhJRvjB7fT96SxEIONOLSnvoqLPjavhgaron8NU4D59vZgkE5TKN9/D3nmdx2GE
+	 JU9NwhXIdPbQuCf3qSDcnrzykzuYub9e3xi6LBYdR6a4pSNvawC7SKt3lzWgcSdFM9ANy
+	 HAGEkwaFJcdhYftN7dLJIW4dRP/iya3r3No9Fh83R5HIY8wgmWpBsTbNx38Ulb2P1E139
+	 xmMwnEpIdTdLq1ir6Ex5dfXWu5+6BceU55MIR/dUZAVTe6ZK+jOjU8hYpqi08xWcU7HNI
+	 K2g39/QfAG/TLe/OI84IeCxplChG87yGXrr+ZDg8oW575klARrfr+nIPoUSlzTMAoIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DIVfdX5d;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="aTvFPV/3";
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55F260A263E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE631606A697;
 	Wed, 16 Dec 2026 00:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55F260A263E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE631606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DIVfdX5d
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aTvFPV/3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797381997; x=1828917997;
+  t=1797381998; x=1828917998;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Ry+FPMvGi6uCVfJ+GSmuDaotfLhin/BqGr6EmOHlr4Q=;
-  b=DIVfdX5dQkEaB7yE6iwgLyR7hUjzITF5HZ403dM2Mmfj2mXrck44JZbT
-   XYPWpJuRe3IYXwKCmEu2Ft7Rd2IjEqi+Mh1fwHLtI7/WOLv5VBCrJHrba
-   ESDh0QIcilLtSuIYHvQRkL3J1TyCGeglxjTn4Duv+Q98NfxX2qTGENXli
-   JvG18L6dFBhDupHC7cxaDQaDgIIPw6juAkYMYEcWQQTMV93lkVSUhWr8r
-   n9vpWFC44tFzQ45Ofpmvmol7MF99csy1xMXF1alTgl7wnZDKRJJAaSi2J
-   Qyo0c6rOqC3XoYbX4VmV2bI+dWL1XyrSbftqUoOUkLkvYTmMqpqRW6zqU
+  bh=JJA9YPBC01JNa10hwmCFgNHwu1YZyQjp0lxJNaHU2+E=;
+  b=aTvFPV/32E+fBYok84CAhZQYljRPwvlyRTY9tTCOGhAVhMJCkVxU2+s5
+   /suqMRguyx0PodUo1MVG4aff/rEN04NBBjypL1lNA2OcHxbfuo9KKIkUd
+   gk7DySfr7xiNOrz1Oe9CVIkf4+CCeaUcaEEx84KM6BvY3g4ZVTH/oFZVc
+   Y3/ugKfiNYLykKGX0QqILBzdLEWLpN/6xG6yhqVWpf6nAXEOWntKMYvsT
+   FmK2yOTBRmFcFff6dhws03oMPVWX8bQcCWGZ6p7EkERccdaBZUHkpebyX
+   XtFzoFz3uJQz4QJPz52wtzF48HgAQlLYgWv/+4gquOk+AXWffEfKRIIbt
    g==;
-X-CSE-ConnectionGUID: juKlKCx3QbGmT6VHRQcang==
-X-CSE-MsgGUID: dj3YDiYLQXeiqX1n1m1TYw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220400"
+X-CSE-ConnectionGUID: x1aVX6OBQRmrfnUJ3oF7Bw==
+X-CSE-MsgGUID: AgRmgR0uQ7u1+WxSZT+ChQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220410"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="1220400"
+   d="scan'208";a="1220410"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
   by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:36 -0800
-X-CSE-ConnectionGUID: t4h3gsCBSg6fOihNly6wWQ==
-X-CSE-MsgGUID: awm7PDrwQAe5FgczIvnUXw==
+X-CSE-ConnectionGUID: wQwj9o9+TYCVnEb+FR2JqQ==
+X-CSE-MsgGUID: bxDJZ9fVQNSffHGsnamp/w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17084835"
+   d="scan'208";a="17084841"
 Received: from jf.intel.com ([10.165.154.102])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:35 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:36 -0800
 From: Ehab Ababneh <ehab.ababneh@intel.com>
 To: ilpo.jarvinen@linux.intel.com,
 	hansg@kernel.org,
@@ -80,9 +80,9 @@ Cc: ashok.raj.linux@gmail.com,
 	linux-trace-kernel@vger.kernel.org,
 	peterz@infradead.org,
 	sathyanarayanan.kuppuswamy@linux.intel.com
-Subject: [PATCH v4 15/18] platform/x86/intel/ifs: Remove limit on number of batch files
-Date: Tue, 15 Dec 2026 17:48:50 -0700
-Message-ID: <20261216004853.429364-16-ehab.ababneh@intel.com>
+Subject: [PATCH v4 16/18] platform/x86/intel/ifs: Add Intel Diamond Rapids server support
+Date: Tue, 15 Dec 2026 17:48:51 -0700
+Message-ID: <20261216004853.429364-17-ehab.ababneh@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216004853.429364-1-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
@@ -97,56 +97,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tony Luck <tony.luck@intel.com>
+From: Jithu Joseph <jithu.joseph@intel.com>
 
-Writing to the current_batch sysfs file rejects batch numbers above
-0xff. That limit was expected to be enough, but Diamond Rapids needs
-more than 256 IFS test image (batch) files.
+Intel Diamond Rapids CPU is a Dual-Core Module (DCM) based system
+where two cores in a module form a group that must simultaneously
+run the In-Field Scan (IFS) testing. The intel_ifs driver already
+supports IFS for this type of DCM-based system. Add the Diamond
+Rapids CPU model ID for IFS support.
 
-Remove the limit check on the batch number supplied by the user.
-
-Signed-off-by: Tony Luck <tony.luck@intel.com>
+Signed-off-by: Jithu Joseph <jithu.joseph@intel.com>
 Signed-off-by: Ehab Ababneh <ehab.ababneh@intel.com>
 Tested-by: Yi Lai <yi1.lai@intel.com>
 ---
- Documentation/ABI/testing/sysfs-platform-intel-ifs | 10 +++++++---
- drivers/platform/x86/intel/ifs/sysfs.c             |  2 +-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ drivers/platform/x86/intel/ifs/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/ABI/testing/sysfs-platform-intel-ifs b/Documentation/ABI/testing/sysfs-platform-intel-ifs
-index 11cd2f412d81..2b922c2cd821 100644
---- a/Documentation/ABI/testing/sysfs-platform-intel-ifs
-+++ b/Documentation/ABI/testing/sysfs-platform-intel-ifs
-@@ -46,9 +46,13 @@ What:		/sys/devices/virtual/misc/intel_ifs_<N>/current_batch
- Date:		Nov 16 2022
- KernelVersion:	6.2
- Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
--Description:	Write a number less than or equal to 0xff to load an IFS test image.
--		The number written treated as the 2 digit suffix in the following file name:
--		/lib/firmware/intel/ifs_<N>/ff-mm-ss-02x.scan
-+Description:	Write a number to load an IFS test image.
-+		The number written is used as the <batch> suffix in the
-+		following file name:
-+		/lib/firmware/intel/ifs_<N>/ff-mm-ss-<batch>.scan
-+		where ff, mm and ss are the CPU family, model and stepping,
-+		and <batch> is the number written, in lowercase hex,
-+		zero-padded to at least 2 digits (e.g. 02, ff, 100).
- 		Reading the file will provide the suffix of the currently loaded IFS test image.
- 		This file is present only for device instances where a test image is applicable.
- Devices:	intel_ifs_0
-diff --git a/drivers/platform/x86/intel/ifs/sysfs.c b/drivers/platform/x86/intel/ifs/sysfs.c
-index c71e28adf3e3..a3193366905a 100644
---- a/drivers/platform/x86/intel/ifs/sysfs.c
-+++ b/drivers/platform/x86/intel/ifs/sysfs.c
-@@ -94,7 +94,7 @@ static ssize_t current_batch_store(struct device *dev,
- 	int rc;
- 
- 	rc = kstrtouint(buf, 0, &cur_batch);
--	if (rc < 0 || cur_batch > 0xff)
-+	if (rc < 0)
- 		return -EINVAL;
- 
- 	if (down_interruptible(&ifs_sem))
+diff --git a/drivers/platform/x86/intel/ifs/core.c b/drivers/platform/x86/intel/ifs/core.c
+index 5c03d37b9466..707c6638da14 100644
+--- a/drivers/platform/x86/intel/ifs/core.c
++++ b/drivers/platform/x86/intel/ifs/core.c
+@@ -25,6 +25,7 @@ static const struct x86_cpu_id ifs_cpu_ids[] __initconst = {
+ 	X86_MATCH(INTEL_GRANITERAPIDS_D, ARRAY_GEN0),
+ 	X86_MATCH(INTEL_ATOM_CRESTMONT_X, ARRAY_GEN1),
+ 	X86_MATCH(INTEL_ATOM_DARKMONT_X, ARRAY_GEN1),
++	X86_MATCH(INTEL_DIAMONDRAPIDS_X, ARRAY_GEN0),
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(x86cpu, ifs_cpu_ids);
 -- 
 2.43.0
 
