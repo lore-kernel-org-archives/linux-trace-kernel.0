@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381997;
-	b=b+S9grnnJjn46IimyxfCrYrD8Bk81VzZobnJYQTY+oMjKM8tw79MRln5PjLm7bNoO1Y3
-	 0W9xRD5gJnj9Ivek1P91pSUgXh6A30T2OS5Y7O6V5c9KlemRyzGWO1KoMnuuMW7H37YwJ
-	 erdexo1Wxu7wOu1igkQeQhTRWZ7/dFGVJOFSI4EjO8T5aWSPCmCSzTsIcHUuhF0SwCCxT
-	 KdLz3MCOJ9mYncV582lrfOMrH+eBetSWaoJSmV10AgQ++hqIZr84FEGDg3vLCnI4159w9
-	 9Y88YJhK9/8t2jMU+OOOgf5g4sxEDB7evUPD8Gp40iEIjR8PCKtZkzCPYgqV5rUSEpA==
+	t=1797381998;
+	b=i/Z39mjfb7ayAvr0qN1oOkDDXpdoXxzo3IEpkqf8jcNhAKhhigjCAXvsFRINT+OrcQFI
+	 OOVLv6Jjfp6OCV+zg60BAsKxK7Hq63OY68NGUleyIiGci4KUHc0fb28omzcv2ZU2Ztnl5
+	 lMqK2m7U/W6ruiNc+leMcDTbYj/6KDTqh29BAtABr+9bFsFX2ankricpEungcshWxzZ/T
+	 jdiaFjaziWjYtkzhfiMnL/QtK5DYaCV+rgerVbzS5s5K8yzIdx/lil1wyU5h6uwOlo3aq
+	 iRJZ9Oa59ff+zmlpr+Vx48/+RLkMe+3oqvgwcjiXhvElW14tjM5Bv/sLlVyx07MGvAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381998;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ME5b1kf7kfO5RSrbFMnbOcW5Q7PcKypaoCZbHoOwROI=;
-	b=Kl42oGW5N+OeXc63CYbHB4v6nVDjc18EGnA/W8uBM7MOxdOBoCstKTzTC+Y+YeFq8EeX
-	 dAZd2IhQzobNwE6Mdlv3V+8g57Y6uCH2yYSCRKvCZQZDA/9zrjyeCfnYOGkbMhVSn/uW7
-	 pCCp5gmfA0y5ma4qAFc86euvjkFhgv+Hib03f+HnGd01+GH7ZiRiiwD6YEn2f/oFxSvPz
-	 s/wzliw+KnRYMz5x+jygNYwFVEcJx6xqSPHUI4TLHinOcgPOIaFBJlnQZLPVmTFnIcgco
-	 1jVn6P/OOP7NTgmwXMeA6U39xyb5gCFzrPHXRYTlogK6qDdH3Dgc9RaI4iu0Ee3GnVw==
+	bh=qSAa0NnQVQB3qbE4vIzxnKL9TLgLfWnwGEIeEwcbcYk=;
+	b=ozXd2O8j0fKRSJow4TcXpVBl8Vo9qjKOQ5QZY7bcrBVia5mzyEIfX5XTPai5KagHkEZQ
+	 MN4lKjgyeHOMZhPeLCyMRTd6vKBspcp3OliPXtFtGbPDSddb8K7aNx3ca5EXMWmlPc7Ij
+	 Po/2ahehdDPZUUZ3ogguf9LjJlmuuvhLoRRlAyMLH9o7vFuyjrAXdiyjj0MNw5YiaVGa9
+	 gBGMWw3owpxlYkMuzMUyf0Fc97EmpzWjnh/WvTmaX5OvHDQiWv+Jzk0zfKNleYJUhAPje
+	 i0olbh/2QJCpROUocHRXQU3IMoJnIBH/n/QQblUftyHRRkxmkbrP4kGYBkC9KfFPWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+yncCCx;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=As5wbZUM;
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37309606A69B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8615060A3801;
 	Wed, 16 Dec 2026 00:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37309606A69B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8615060A3801
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+yncCCx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=As5wbZUM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797381998; x=1828917998;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=HjYsuqAYX970gyjFzSepJdTbTCfBS+pHPDU/NC5cTco=;
-  b=M+yncCCxuilSY8uHaQSb6Ll5Q0/qEGqZGH/IbB38DjR9kij5UtbHnISP
-   io6/jPFGCf5IpLqXeXO8fMQgCuIYtMn08VZqcjZOF5c77wESx5P8WA4KR
-   dZ9ICYmGSKlc0v9w68pBYTySE+ym4MssODRe6i3Ee1EGBhxVp5siwYxgJ
-   v4v8mAdJGfR9h5iatNQ/ezOnbk2M0zU8fwiQ2QDR4+0uSuuON2OlHy0I7
-   w1nK8/p/Vu53d7R4VjpslAfpZvyh+8mlwGKNsEw+B47WXy2yNlpOZm+eS
-   s8I6jEXLJpN8uWn6OYpqFNOQWpLvtR1TmP+Ms2Jsp9SQTukyHYsiymuNS
-   g==;
-X-CSE-ConnectionGUID: d8uwDUtuR3ysBtooFxqtBw==
-X-CSE-MsgGUID: cLRZDKugS+ebYmn8yF/LWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220421"
+  bh=E9Hqj8zZrYe6du4IN7JNcF7GwdU3tefjK4B73bquUh8=;
+  b=As5wbZUMvxrgErpDYqNvN572WuPCIoy9IwivWNLNNEj04zrhI8plWWx2
+   ft2/24e79MIDRg00c7iGZbXf4uh008xX8h4N61F9JofWI27upM48N3UyW
+   D++nL6BLmiTwrlg7+wMlTyW5zb8bz2nG+v5yPfuX+WSgn8SdRFo0k2WkX
+   OZBhBbgHXkJ2HtmS3gTmDyiXpBVfaAJr9vO2chSj8eBU+qmE3xXF6x32r
+   KcBg9tdt+QytxCtKoI0HV5FALI2oPDgonCUAVgfHhmv1kBuOO1stKcp0T
+   KlDog7XPSlgoiiWcxbPKdH1DEHD559rpPAnWHCe5vIjiBbhtJNtZFaUxG
+   w==;
+X-CSE-ConnectionGUID: krfS9467Q5CPsgBUCGhTFg==
+X-CSE-MsgGUID: Mf9wk8MwThegmS8aCX1Tuw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220430"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="1220421"
+   d="scan'208";a="1220430"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
   by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:37 -0800
-X-CSE-ConnectionGUID: 7dnzbdS1S9y+jfgPvxKe0A==
-X-CSE-MsgGUID: 6wyw3wCHQaS0V9S3C9Sbnw==
+X-CSE-ConnectionGUID: ixptY9qGRWmQpu0fI8OCJw==
+X-CSE-MsgGUID: Yo23MqBxROO3jrx6AF0gMQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17084845"
+   d="scan'208";a="17084849"
 Received: from jf.intel.com ([10.165.154.102])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:36 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:37 -0800
 From: Ehab Ababneh <ehab.ababneh@intel.com>
 To: ilpo.jarvinen@linux.intel.com,
 	hansg@kernel.org,
@@ -80,9 +80,9 @@ Cc: ashok.raj.linux@gmail.com,
 	linux-trace-kernel@vger.kernel.org,
 	peterz@infradead.org,
 	sathyanarayanan.kuppuswamy@linux.intel.com
-Subject: [PATCH v4 17/18] platform/x86/intel/ifs: Update IFS documentation
-Date: Tue, 15 Dec 2026 17:48:52 -0700
-Message-ID: <20261216004853.429364-18-ehab.ababneh@intel.com>
+Subject: [PATCH v4 18/18] Documentation/ABI: Update IFS ABI doc
+Date: Tue, 15 Dec 2026 17:48:53 -0700
+Message-ID: <20261216004853.429364-19-ehab.ababneh@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216004853.429364-1-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
@@ -99,11 +99,6 @@ Content-Transfer-Encoding: 8bit
 
 From: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 
-Update the simultaneous IFS testing domain in the IFS documentation from
-a core to a group that shares the same SCAN engine, which works for both
-the traditional Hyper-Threading (HT) systems and the Dual-Core Module (DCM)
-based systems (e.g., Diamond Rapids).
-
 Add documentation for the new sysfs interfaces {status, details,
 addnl_details, cpus_ran}_list.
 
@@ -111,135 +106,77 @@ Signed-off-by: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 Signed-off-by: Ehab Ababneh <ehab.ababneh@intel.com>
 Tested-by: Yi Lai <yi1.lai@intel.com>
 ---
- drivers/platform/x86/intel/ifs/ifs.h | 73 +++++++++++++++++++---------
- 1 file changed, 51 insertions(+), 22 deletions(-)
+ .../ABI/testing/sysfs-platform-intel-ifs      | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
-diff --git a/drivers/platform/x86/intel/ifs/ifs.h b/drivers/platform/x86/intel/ifs/ifs.h
-index db1f50dd8942..9a7401532dd3 100644
---- a/drivers/platform/x86/intel/ifs/ifs.h
-+++ b/drivers/platform/x86/intel/ifs/ifs.h
-@@ -14,11 +14,11 @@
-  * Introduction
-  * ------------
-  *
-- * In Field Scan (IFS) is a hardware feature to run circuit level tests on
-- * a CPU core to detect problems that are not caught by parity or ECC checks.
-- * Future CPUs will support more than one type of test which will show up
-- * with a new platform-device instance-id.
-- *
-+ * In-Field Scan (IFS) is a hardware feature that runs circuit-level tests on
-+ * all CPUs in a group, where all CPUs share the same SCAN test engine to
-+ * detect problems that are not caught by parity or ECC checks. Future CPUs
-+ * will support more than one type of test, which will show up with a new
-+ * platform-device instance-id.
-  *
-  * IFS Image
-  * ---------
-@@ -59,19 +59,19 @@
-  * Running tests
-  * -------------
-  *
-- * Tests are run by the driver synchronizing execution of all threads on a
-- * core and then writing to the ACTIVATE_SCAN MSR on all threads. Instruction
-- * execution continues when:
-+ * Tests are run by the driver synchronizing execution of all CPUs in a group
-+ * that share the same SCAN test engine, then writing to the ACTIVATE_SCAN MSR
-+ * on all CPUs. Instruction execution continues when:
-  *
-  * 1) All tests have completed.
-  * 2) Execution was interrupted.
-  * 3) A test detected a problem.
-  *
-- * Note that ALL THREADS ON THE CORE ARE EFFECTIVELY OFFLINE FOR THE
-+ * Note that ALL CPUs IN THE GROUP ARE EFFECTIVELY OFFLINE FOR THE
-  * DURATION OF THE TEST. This can be up to 200 milliseconds. If the system
-- * is running latency sensitive applications that cannot tolerate an
-+ * is running latency-sensitive applications that cannot tolerate an
-  * interruption of this magnitude, the system administrator must arrange
-- * to migrate those applications to other cores before running a core test.
-+ * to migrate those applications to other CPUs before running a group test.
-  * It may also be necessary to redirect interrupts to other CPUs.
-  *
-  * In all cases reading the corresponding test's STATUS MSR provides details on what
-@@ -81,30 +81,59 @@
-  * The IFS driver provides sysfs interfaces via /sys/devices/virtual/misc/intel_ifs_<n>/
-  * to control execution:
-  *
-- * Test a specific core::
-+ * Test a specific group::
-  *
-  *   # echo <CPU#> > /sys/devices/virtual/misc/intel_ifs_<n>/run_test
-  *
-- * when HT is enabled any of the sibling CPU# can be specified to test
-- * its corresponding physical core. Since the tests are per physical core,
-- * the result of testing any thread is same. All siblings must be online
-- * to run a core test. It is only necessary to test one thread.
-+ * Any CPU in the same group that shares the same SCAN test engine can be
-+ * specified to test its corresponding group. Offline CPUs in the group do
-+ * not take part in the test; if the test then does not pass, the driver
-+ * warns. It is only necessary to test one CPU in the group.
-  *
-- * For e.g. to test core corresponding to CPU5
-+ * For e.g. to test a group corresponding to CPU5
-  *
-  *   # echo 5 > /sys/devices/virtual/misc/intel_ifs_<n>/run_test
-  *
-- * Results of the last test is provided in /sys::
-+ * The result of the last test for the whole group is provided in /sys::
-  *
-  *   $ cat /sys/devices/virtual/misc/intel_ifs_<n>/status
-  *   pass
-  *
-- * Status can be one of pass, fail, untested
-+ * Status can be one of pass, fail, untested. It is pass only if all CPUs in
-+ * the group passed. Otherwise it is fail if any CPU failed, or untested if
-+ * any CPU was not fully tested. The per-CPU files below show which CPU did
-+ * not pass.
-  *
-- * Additional details of the last test is provided by the details file::
-+ * Additional details of the last test are provided in /sys. If the group
-+ * did not pass, they are for the first CPU with the reported status::
-  *
-  *   $ cat /sys/devices/virtual/misc/intel_ifs_<n>/details
-- *   0x8081
-+ *   0x7f0080
-+ *
-+ * For intel_ifs_0, there are following additional sysfs files:
-+ *
-+ * All CPUs in the same group that ran the test are provided in /sys::
-+ *
-+ *   $ cat /sys/devices/virtual/misc/intel_ifs_0/cpus_ran_list
-+ *   5,149
-+ *
-+ * The results of the last test for all CPUs in the same group are provided
-+ * in /sys::
-+ *
-+ *   $ cat /sys/devices/virtual/misc/intel_ifs_0/status_list
-+ *   pass pass
-+ *
-+ * Additional details of the last test for all CPUs in the same group are
-+ * provided in /sys::
-+ *
-+ *   $ cat /sys/devices/virtual/misc/intel_ifs_0/details_list
-+ *   0x7f0080 0x7f0080
-+ *
-+ * More additional details of the last test for all CPUs in the same group
-+ * are provided in /sys::
-+ *
-+ *   $ cat /sys/devices/virtual/misc/intel_ifs_0/addnl_details_list
-+ *   0xc44191a 0xc44191a
-  *
-  * The details file reports the hex value of the test specific status MSR.
-  * Hardware defined error codes are documented in volume 4 of the Intel
-@@ -125,7 +154,7 @@
-  * uses the subrange feature to restart an interrupted test.
-  *
-  * 2) Hardware allows for some number of cores to be tested in parallel.
-- * The driver does not make use of this, it only tests one core at a time.
-+ * The driver does not make use of this, it only tests one group at a time.
-  *
-  */
- #include <linux/cpumask_types.h>
+diff --git a/Documentation/ABI/testing/sysfs-platform-intel-ifs b/Documentation/ABI/testing/sysfs-platform-intel-ifs
+index 2b922c2cd821..4f65f08eacb7 100644
+--- a/Documentation/ABI/testing/sysfs-platform-intel-ifs
++++ b/Documentation/ABI/testing/sysfs-platform-intel-ifs
+@@ -22,6 +22,10 @@ KernelVersion:	6.2
+ Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
+ Description:	The status of the last test. It can be one of "pass", "fail"
+ 		or "untested".
++		When the test ran on a group of CPUs (see cpus_ran_list), it
++		is "pass" only if all of them passed. Otherwise it is "fail"
++		if any CPU failed, or "untested" if any CPU was not fully
++		tested. status_list shows the result of each CPU.
+ Devices:	all
+ 
+ What:		/sys/devices/virtual/misc/intel_ifs_<N>/details
+@@ -31,6 +35,8 @@ Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
+ Description:	Additional information regarding the last test. The details file reports
+ 		the hex value of the STATUS MSR for this test. Note that the error_code field
+ 		may contain driver defined software code not defined in the Intel SDM.
++		When a group test did not pass, the details are for the first
++		CPU with the reported status (see details_list).
+ Devices:	all
+ 
+ What:		/sys/devices/virtual/misc/intel_ifs_<N>/image_version
+@@ -56,3 +62,43 @@ Description:	Write a number to load an IFS test image.
+ 		Reading the file will provide the suffix of the currently loaded IFS test image.
+ 		This file is present only for device instances where a test image is applicable.
+ Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/cpus_ran_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The CPU list of the last test. These CPUs share the same SCAN
++		test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/status_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The status list of the last test for CPUs sharing the same
++		SCAN test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/details_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The detail status list of the last test for CPUs sharing the
++		same SCAN test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
++
++What:		/sys/devices/virtual/misc/intel_ifs_<N>/addnl_details_list
++Date:		Dec 2026
++KernelVersion:	7.5
++Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck@intel.com>
++Description:	The additional detail status list of the last test for CPUs
++		sharing the same SCAN test engine.
++		A rejected run_test write (e.g. for an offline CPU, or with no
++		test image loaded) runs no test and leaves this file unchanged.
++Devices:	intel_ifs_0
 -- 
 2.43.0
 
