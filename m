@@ -1,56 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438307;
-	b=yo148RAlsSbYjer9iCo6gYkFfx0hVI2tdpziBm4dgN6eYnBBqIvA65cYdnc32axaZyyk
-	 GRoAtN7YVZJAzxhnPBcG4Iuf/ddbfXKtbWqQLRvMv/9xKn1G+X7UzhXKMZ7ZKlOOj5Hun
-	 3ZxWOVaOGgq1q9R5CbcdSKhXN06FRMPyFHwtPGO1zuodtr+AKecnGpPDZszgm3u/1OB3y
-	 UOnrYnTBJDKgHVu/zYvSN55RO/YA+7k4jG1xn1vbgszu9dvrNSUB56qUGJcS8IQD3PJnl
-	 cimBId6K8+EUQ8nZCfKgyKQvbTxiaOU5+ADnSuC8/VPz01lbQZ5Lt4RwXkY/7dNFlQQ==
+	t=1797438354;
+	b=HYGnp1SieC7SclVgl/QMnbOHLYuy/KOWYLp/F4H/1xThS64/2VMdHS9KBmd6VADpuWOB
+	 V5geWIlfc3Kq2z1zYDJSbte7yQrKx57iUZ+wJnIIvPnxClfUT0GZjdoEpCXQiiDxNI9td
+	 IelwSi2+ioe2V8xGsNkg/fofZsVm1D6B3kSW9Gb9h08x0qcDufetL3xS5Cj3LxhnOEBUv
+	 T7dy8/2gfmjZvH4mN9wYH7+vMsS4bdEl/uRfjY1/lIB9QCBw4NeZX2aFhRu1lLCjvkmDl
+	 /7Cd3F/vUheHOoca/4r1H9QpC4+5xHXYT9PjKHLpx7YMGcvkufUXaP/5H4WKkpL42Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438307;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iDXmm9DfXiFKPNFqzcAOTuOxCujeL2epPFOyfEnRVGQ=;
-	b=BWCujL6E9npmTOgdA2V6oI4Mc7TPHERB+xDYxnlZLNEqNLu7fsXnPD+7GvClt8rqn+hL
-	 TKIT+QC7MPgFxsgL9sk3qM+tu+i8UI96OklCDXAalllx/mBTA3BYeWv3dmmoY8M7vo3Vf
-	 Nv8D9w52/9ln+s1fT2SMX9KaCN/Co3K7PfRGYO9SW9t6rTryOPKfOcYyBPG+wr51pbydw
-	 q8T2Xw9bivJRPVJ25vnEanMcq//d0/Jo7MCa6EDv37qEy+dIRE86dDffRmigxr2SSkCVy
-	 U4DtxRzVq8g0+Ebrj/5YF1/Iit37LdPbWNL9G9br7odj+cupesBtF0ZffCzQmXTtxiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438354;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=XoinqkKpqQpjcaEL0KpwEO/VufMPmeej7jtw7tuN5KGXw2xtyApRT9E0rAvS12CsDw9K
+	 GYOHJLbMm8ZGtpI06YCqAvTO0Li6dsCoXidMItxzEXJt2Z4/U2yGxVFz1wQUQb/EOTuZL
+	 dezSzck1Q1UUGc3lOyG6zTYMfTK4XIJSyBxluQMbLEVoA/OdkRa09HoFklpxkgJ8VYHFo
+	 ztWNbhtLdMg3qB5JDsWE02NcgaiG3r956JzkPfYbqp+Q5ABebn3mgYTQSebLJpLtt7wJJ
+	 GkIQGhkNTxEad7l5ZN0J4t5i1BMIELZc2svt9OQts2hzkMd2QUYQXTeTYNeUPopYUfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkCDRFn3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3808606A33C
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:25:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD04606A31D;
+	Wed, 16 Dec 2026 16:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD04606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkCDRFn3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D87D1F0156A;
-	Wed, 16 Dec 2026 16:25:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438307;
-	bh=iDXmm9DfXiFKPNFqzcAOTuOxCujeL2epPFOyfEnRVGQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=PkCDRFn3AMsxCqpoNZZ76GzvhUuV8vm7XLqk5nCUJ8D4RvIRzav5H52NgjVB7x7pr
-	 ipZq4Eltrqgg4kg4n9mvwRLiLK+MJ/O9w3JDdeL/rfI7P+BB5UcRRrnPJVrknNnrcW
-	 xn+b/4/Hwoehjivhhrc+BXAjyBbmnGiYS3m9S06aHNe3sZMqlAsrYpehODXzTacQZ0
-	 Jnh+9tsLFATtT/VQBrGPHFue79GHoxzCOVrv7yF3tFgKMA38SrZ44W02b2YNxm0V8x
-	 T7oxSNzGM20TLTlOIXeTNFtBnTnjuouRQql60tyRxPpl6HjJbKG5d5Fled86+WXC5e
-	 TH9KBbGTPOF+g==
-Message-ID: <sashiko-outbox-273464@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/6] tracing: Publish trace_buffered_event with
- release barrier
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216144524.46878-3-mhiramat@kernel.org>
-References: <20261216144524.46878-1-mhiramat@kernel.org>
- <20261216144524.46878-3-mhiramat@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id AB1EF1F822;
+	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
+	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
+	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797438351;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
+	QIP8cFaZCbN3hMAA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
+	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
+	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797438351;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
+	QIP8cFaZCbN3hMAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9181113505;
+	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Af0CIY+7ImslHgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 16:25:51 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 3772A13D9F0; Wed, 16 Dec 2026 17:25:51 +0100 (CET)
+Date: Wed, 16 Dec 2026 17:25:51 +0100
+From: Jan Kara <jack@suse.cz>
+To: Theodore Tso <tytso@mit.edu>
+Cc: Jan Kara <jack@suse.cz>, Lingxing Guo <lingxing.guo@linux.dev>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+Message-ID: <kc56qvbeywk3o36co6yvggfk4337ivhzhckxrccc7ekgoivwlq@5hcekv3qzvac>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+ <ayIt9YfJQh8igazl@mit.edu>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,89 +117,95 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:25:07 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayIt9YfJQh8igazl@mit.edu>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.cz,linux.dev,dilger.ca,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] tracing: hot-path overhead from READ_ONCE(*this_cpu_ptr()) on
-  commit paths
---
+On Wed 16-12-26 01:45:40, Theodore Tso wrote:
+> On Tue, Dec 15, 2026 at 03:00:52PM -0500, Jan Kara wrote:
+> > > Add the NON_EXTENT reason and report the missing counters in the fast
+> > > commit statistics tracepoint. Extend KUnit coverage for directory
+> > > formats, create-only updates, whiteouts and ineligible TID tracking.
+> > 
+> > Adding tests is good but:
+> > 1) The functionality that's easy to test from shell / with xfs_io etc.
+> > should go to fstests.
+> > 
+> > 2) Tests should be a separate commit not to clutter this patch with kernel
+> > functional changes.
+> 
+> So there are tradeoffs here.  KUnit tests are much faster to run that
+> xfstests --- it's one of the reasons why for things which can be
+> tested easily using unit tests.  Even if your LLM (with the
+> appropriate agentic skills / instructions) can automatically build
+> S390 kernels and run them under qemu to catch big-endian bugs, or run
+> kvm-xfstests[1], it's *slow* compared to KUnit tests.  (And the AI
+> Slop patches coming from security labs don't seem to care about
+> correctness or verification.  Sigh...)
+> 
+> [1] https://github.com/tytso/teds-kernel-skills/blob/main/skills/kvm-xfstests/SKILL.md
 
-commit ff40d6cb7bd0ecaa33738b5462dcada8efad4e1c
-Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Yeah, I understand your reasons, they are valid, but it's not only that
+fstests are easier to review but also they are easier to generalize for
+other filesystems / other filesystem configurations. As you say it's a
+tradeoff...
 
-tracing: Publish trace_buffered_event with release barrier
+> It is true that the KUnit tests are are much harder to review.  The
+> way I've been dealing with it is a do first pass I filter out the test
+> code, using a script like mbox_filterdiff.py (see attached).  One of
+> the reasons why I've been keeping the fix+test in the same patch is
+> makes it easier to cherry pick or reorder patches, and it also reduces
+> the sheer *number* of commits.
+> 
+> For example, in the course of generating KUnit tests for jbd2, the
+> incidental bugs found while the LLM wrote the KUnit tests, resulted 30
+> bug fix commits, and then when I ran that 30 patch series against
+> Sashiko, it found another 11 pre-existing issues which I also fixed
+> up, for a total of 41 bug fix commits to jbd2.  So the bug fixes found
+> in the course of agentically creating the KUnit test was nearly 3
+> times as many as the commits for the needed to implment the KUnit
+> tests.
+> 
+> I'm still in the process of validating those bug fixes commits and
+> deduping them against the patches that have come in recently, and I'll
+> look at trying to split up the bug fixes themes which can go in
+> separate a few patch series.  But doubling the number of patches (and
+> hence e-mails to linux-ext4) isn't necessarily a feature...
 
-This commit allocates per-CPU trace_buffered_event pages with __GFP_ZERO,
-publishes them with smp_store_release(), clears them with WRITE_ONCE()
-before freeing, and switches reader fast paths to
-READ_ONCE(*this_cpu_ptr(&trace_buffered_event)).
+I'm not convinced doubling the number of patches is really a problem (at
+least it's less annoying for me than having to filter patches through a
+complex script ;) and the separation of tests also has the advantage that
+one can just quickly skim through test patches whereas I pay much more
+attention to kernel code changes. But I guess preferences can differ.
 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index bfe405f1fbe9f..c37a5f3e58e90 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-
-[ ... ]
-
-> @@ -6613,7 +6619,7 @@ static int tracing_time_stamp_mode_open(struct inod=
-e *inode, struct file *file)
-> =20
->  u64 tracing_event_time_stamp(struct trace_buffer *buffer, struct ring_bu=
-ffer_event *rbe)
->  {
-> -	if (rbe =3D=3D this_cpu_read(trace_buffered_event))
-> +	if (rbe =3D=3D READ_ONCE(*this_cpu_ptr(&trace_buffered_event)))
->  		return ring_buffer_time_stamp(buffer);
-> =20
->  	return ring_buffer_event_time_stamp(buffer, rbe);
-> diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-> index 0211db62d6a12..f01ffe4e5fd4d 100644
-> --- a/kernel/trace/trace.h
-> +++ b/kernel/trace/trace.h
-> @@ -1693,7 +1693,7 @@ __buffer_unlock_commit(struct trace_buffer *buffer,=
- struct ring_buffer_event *ev
->  	__this_cpu_write(trace_taskinfo_save, true);
-> =20
->  	/* If this is the temp buffer, we need to commit fully */
-> -	if (this_cpu_read(trace_buffered_event) =3D=3D event) {
-> +	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) =3D=3D event) {
->  		/* Length is in event->array[0] */
->  		ring_buffer_write(buffer, event->array[0], &event->array[1]);
->  		/* Release the temp buffer */
-> @@ -1708,7 +1708,7 @@ static inline void
->  __trace_event_discard_commit(struct trace_buffer *buffer,
->  			     struct ring_buffer_event *event)
->  {
-> -	if (this_cpu_read(trace_buffered_event) =3D=3D event) {
-> +	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) =3D=3D event) {
->  		/* Simply release the temp buffer and enable preemption */
->  		this_cpu_dec(trace_buffered_event_cnt);
->  		preempt_enable_notrace();
-
-[Severity: Medium]
-Does replacing this_cpu_read(trace_buffered_event) with
-READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) add unnecessary hot-path
-overhead on these comparison-only paths?
-
-__buffer_unlock_commit() is inlined into trace_function() and every
-tracepoint commit, even when no filters or buffered events are active.  On
-x86_64, *this_cpu_ptr() replaces a single %gs-relative load with two
-dependent loads (this_cpu_off plus dereference).
-
-On arm64 with CONFIG_LTO, READ_ONCE() emits an ldar/ldapr acquire load with
-a memory clobber, and on CONFIG_DEBUG_PREEMPT kernels, this_cpu_ptr() adds
-an out-of-line debug_smp_processor_id() call.
-
-Only trace_event_buffer_lock_reserve() dereferences the loaded pointer in
-trace_event_setup(), so only that site needs an address-dependency chain
-paired with smp_store_release().  The three comparison-only sites never
-dereference the pointer, and this_cpu_read() is already single-copy-atomic.
-
-Can these three sites keep using this_cpu_read(trace_buffered_event), and
-trace_event_buffer_lock_reserve() use raw_cpu_ptr() since preemption is
-already disabled there?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216144524.4687=
-8-1-mhiramat@kernel.org?part=3D2
+								Honza
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
