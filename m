@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382927;
-	b=m1XamMzL+aHWG+uf3TFNJTxFmwSGae+flkoR+w8zhkdYmsV7EKbSvB3uRtYuxnc0tcr1
-	 iHgs4c97p27npeVo3PoC4itxrCF0abMR0wJNd7z4moOfGi9v5WamD0nmn4ljQxcYrvV8/
-	 YhX1bYHNEXaXTvCguq6vmuUQ4mAmGzuhe/thRhgX1m64S2Y8IEY8IGqUOaZ69KX+MITQG
-	 HOugERHahu20dDfJ9V4igbPkbBnZyAv+5aLLPsmhIjnc9490MZaHu/A67GgzqO/q+u83w
-	 zLqZCKOlUJ+ZO13YKp2WWLMptcb6n1itaYsubEPt49y1dFbyKKdTm4HoVcsMQyADlOQ==
+	t=1797382949;
+	b=f23WZgntg5tpipAHQilvSWDE7rFiCWHTM9+5IozLTU+ltNdw0rfov8J5xAYe/4OdOC2U
+	 FZxtyBwqALh12PmA+JdeokV1UJONyzMjIa2K/TyWtHZfoQCqU1jQ3/dGFJ+aQkFdVt4Ah
+	 2Q7UAZTGzNsmtqNG6W6+h6+vPLCDn94POpdkSnOOjRmRNjbfqs+U5tyb3EscTEv+Y6CeE
+	 d0wEFxDgpkvUWLtW6CgCtMgekS6ulMaznSVAnMeDkzQ0EQha8nvZ8DP+mgOQIA5F1yZv/
+	 9yW28LTvihOooY1LCyHreugy3wbp9VyXqIfjPJR7j4J2Agi4DJDig8KvFXaENYSiyTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382949;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ovx54ArEIwf4gpV05qasO4J6djM4K5Cwz3J3nC5jh6I=;
-	b=cIoOwZfqdsrLknL2j62aA835oHIef9wL9m/bb+8t3nvWv5NRo9fFh8T4mheS9hr97O45
-	 lgSoYRLT+gSB7xYhiFDyVNVfZn982KyJwdu+6xXTvhfY35uoiWAS+jhxNQzov+fKHLe3m
-	 I4antHKcv36oPH+2Lj4VyN8Zj0flNZwWsvAMavqQKtNEu+Kj6yVORiiOxhZM0lIf9EPyN
-	 0RjYLA5/NK/fz5stZqXqEUece1kdvAjFQ57VvYiToQv4uPoKfKCDI6Q+RWtRdkiUbSqJx
-	 uJ1jg3foFlTkIxPM7djcsyQNjkfLNlbikr8IyfX6KFEUx6oSFSaK4aKddEOqx3Z74PQ==
+	bh=QNs2o/NGSUKNVr7MVKlTNOEwLC+k7om8j3zNO/gnXZc=;
+	b=jN5kfVuc40DkwLDnZeX83DUiYmZsoYtTRVjAdJDPqjn9pVcJ560aYo6IA8PXrJPiD67z
+	 671QCxD/0L/PUJ0kBwRIQBWOqaAzvPGUvWs5d/+eBOC6nr0eoFr2YH++YRGgWGLs91dL6
+	 MXmFsMSdymdwLxm+EXNn4TKhWuuqfEHJh0FqQqhOupqfnWGzv1E68uca0/bVGrgRWaHfB
+	 cL/bCH9y1RTVZRogUuQLLZmXrBAWxtVWlgUurz/Gw+j0adzJpRl86nZ1Tp9OLSlLDlxpq
+	 wihCRHiA8k+KKPC7WZ2plgGkN83u7bHb4/k5IPuol4a1j0VMs0p5FEZoAsWed1ebAPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/WeLA7M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikBOvNcJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B671606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:02:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D159606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/WeLA7M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF671F00936;
-	Wed, 16 Dec 2026 01:02:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikBOvNcJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C91F1F00936;
+	Wed, 16 Dec 2026 01:02:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382926;
-	bh=ovx54ArEIwf4gpV05qasO4J6djM4K5Cwz3J3nC5jh6I=;
+	s=k20260515; t=1797382949;
+	bh=QNs2o/NGSUKNVr7MVKlTNOEwLC+k7om8j3zNO/gnXZc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S/WeLA7MqPemnrgL/WHGm2tmPVhznJmd/GJcDVFZY5pTQsuWNBccdmwpjvDxjnGxk
-	 I18nrZHynWjyCPrRqXFfXYNg6NW9OiE8yhnJQIgvHCjHSj876iSdYO6OJV87iRXSKs
-	 cnGsRlFEIGMKlkAZqJSRM94fZn5tfLHj9d6htRG4DJMt17k0po3YoAJHkmxmt6II4a
-	 WlGQkF9gaT6GLTyNczkHRvs6ofsm/K/DoRVRTxgzMxtKUbjrMav4+lAHVulwu3taOT
-	 vv/Uji7s50QZTAm8xKzkuHFdo9POBWtb9CRqQ/isW2Ijd4lWqXDwsGw/8Pe3HSYlvP
-	 qUMpqovQlbEbg==
-Message-ID: <sashiko-outbox-271753@kernel.org>
+	b=ikBOvNcJnXtZcqQfsqfd8sFV5Zj5CVA3fOPtEakwlSjL2K9C2yGZgD54sWyLXwcPD
+	 k8A76E/x/q3e5654ToDIXy3lmHrjX8Pwx4RTWx/0bc8+f9UQM9YCNTkGzTI1GTSKz2
+	 03FSWSEFs31M8Cnm+JJ201DDNhRKlLgBqhwTDVWTGN0fs+U7iDbMIyN6hXtYOL75qH
+	 eXnNVOEoIORf4Mi/NBMbwTAojJvHSu/k3S+iH/bsA25DnN1cKQ0cly1uNMnIT645Id
+	 lk7tPnz8lvURB1Cyf3aDg5MtMxkjGncCwAaOBPBZwfnZMp4AcVEJs1ckNgqTrPu6M8
+	 JtjDAvwogMKag==
+Message-ID: <sashiko-outbox-271754@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/18] platform/x86/intel/ifs: Track and report scan
- results on a per-CPU basis
+Subject: Re: [PATCH v4 18/18] Documentation/ABI: Update IFS ABI doc
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ehab Ababneh" <ehab.ababneh@intel.com>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216004853.429364-13-ehab.ababneh@intel.com>
+In-Reply-To: <20261216004853.429364-19-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
- <20261216004853.429364-13-ehab.ababneh@intel.com>
+ <20261216004853.429364-19-ehab.ababneh@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,203 +60,137 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:02:06 +0000
+Date: Wed, 16 Dec 2026 01:02:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] platform/x86/intel/ifs: doscan() overwrites SMT siblings
-  outside grp_cpumask
-- [Medium] platform/x86/intel/ifs: update_test_result() publishes
-  transient status
-- [Low] platform/x86/intel/ifs: wrong partial-completion attribution on
-  group abort
-- [Low] platform/x86/intel/ifs: sibling rendezvous mismatch when
-  all_lp_join is false
+- [Low] Documentation/ABI: intel-ifs run_test still states tests are
+  per-core
+- [Low] Documentation/ABI: intel-ifs *_list entries omit format and MSR
+  contracts
+- [Low] Documentation/ABI: intel-ifs *_list misstates SCAN engine CPU
+  membership
 --
 
-commit 8f79d1f8f97ba37844af0711eee1d184ca0ee9f9
-Author: Jithu Joseph <jithu.joseph@intel.com>
+commit 3d9caea4d6201afbb94b463702046271f3adf753
+Author: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 
-platform/x86/intel/ifs: Track and report scan results on a per-CPU basis
+Documentation/ABI: Update IFS ABI doc
 
-This commit records per-CPU scan results in a new per-CPU ifs_scan_n
-structure during group IFS scans, updates restart and chunk-progress logic
-to account for all CPUs in grp_cpumask, and reports the worst-case group
-outcome through the existing status and details sysfs files.
+This commit updates the status and details descriptions for group tests and
+documents the new cpus_ran_list, status_list, details_list, and
+addnl_details_list sysfs attributes for Intel IFS.
 
-> diff --git a/drivers/platform/x86/intel/ifs/runtest.c b/drivers/platform/=
-x86/intel/ifs/runtest.c
-> index 14e7f38385251..ae2c27755827a 100644
-> --- a/drivers/platform/x86/intel/ifs/runtest.c
-> +++ b/drivers/platform/x86/intel/ifs/runtest.c
-
-[ ... ]
-
-> @@ -193,13 +192,14 @@ static void ifs_stop_cpus(struct ifs_data *ifsd, in=
-t cpu, cpu_stop_fn_t fn, void
->   */
->  static int doscan(void *data)
->  {
-> -	int cpu =3D smp_processor_id(), start, stop;
-> +	struct ifs_test_output *pcpu_scan;
->  	struct run_params *params =3D data;
->  	union ifs_status status;
->  	struct ifs_data *ifsd;
-> -	int first;
-> +	int start, stop;
-> =20
->  	ifsd =3D params->ifsd;
-> +	pcpu_scan =3D this_cpu_ptr(ifsd->result_ptr);
-> =20
->  	if (ifsd->generation) {
->  		start =3D params->activate->gen2.start;
-> @@ -209,9 +209,6 @@ static int doscan(void *data)
->  		stop =3D params->activate->gen0.stop;
->  	}
-> =20
-> -	/* Only the first logical CPU on a core reports result */
-> -	first =3D cpumask_first(&ifsd->grp_cpumask);
-> -
->  	wait_for_sibling_cpu(ifsd, &scan_cpus_in, NSEC_PER_SEC);
+> diff --git a/Documentation/ABI/testing/sysfs-platform-intel-ifs b/Documen=
+tation/ABI/testing/sysfs-platform-intel-ifs
+> index 2b922c2cd8212..4f65f08eacb7f 100644
+> --- a/Documentation/ABI/testing/sysfs-platform-intel-ifs
+> +++ b/Documentation/ABI/testing/sysfs-platform-intel-ifs
+> @@ -22,6 +22,10 @@ KernelVersion:	6.2
+>  Contact:	"Jithu Joseph" <jithu.joseph@intel.com>
+>  Description:	The status of the last test. It can be one of "pass", "fail"
+>  		or "untested".
+> +		When the test ran on a group of CPUs (see cpus_ran_list), it
+> +		is "pass" only if all of them passed. Otherwise it is "fail"
+> +		if any CPU failed, or "untested" if any CPU was not fully
+> +		tested. status_list shows the result of each CPU.
+>  Devices:	all
 
 [Severity: Low]
-Can wait_for_sibling_cpu() return early without waiting for an SMT sibling
-when all_lp_join is false?
+Should the run_test entry earlier in this file also be updated to describe
+group testing?  It still says that writing a CPU number triggers a per-core
+test for one online core, which conflicts with the group-test semantics
+added here.
 
-When all_lp_join is false, build_cpugroup_mask() puts only the requested
-CPU into ifsd->grp_cpumask, so wait_for_sibling_cpu() computes all_cpus as
-1.  However, ifs_stop_cpus() calls stop_core_cpuslocked(), which runs
-doscan() and do_array_test() on every online thread in cpu_smt_mask(cpu),
-bypassing the rendezvous on SMT-enabled CPUs with
-MSR_INTEGRITY_CAPS_ALL_LP_JOIN clear.
-
->  	/*
-> @@ -227,29 +224,106 @@ static int doscan(void *data)
-> =20
->  	trace_ifs_status(ifsd->cur_batch, start, stop, status.data);
-> =20
-> -	/* Pass back the result of the scan */
-> -	if (cpu =3D=3D first)
-> -		params->status =3D status;
-> +	pcpu_scan->test_details =3D status.data;
-> =20
->  	return 0;
->  }
-
-[Severity: Medium]
-Does this unconditionally overwrite test_details for SMT siblings outside
-ifsd->grp_cpumask?
-
-When all_lp_join is false, ifs_stop_cpus() dispatches doscan() to all
-online threads in cpu_smt_mask(cpu) via stop_core_cpuslocked(), whereas
-build_cpugroup_mask() sets only the requested CPU in ifsd->grp_cpumask.
-Because ifs_test_core() only clears ifs_test_output for grp_cpumask and
-can_restart_test_group(), group_min_chunk(), and update_test_result() only
-iterate over grp_cpumask, an SMT sibling outside grp_cpumask has its
-test_details overwritten with a stale test_result, and any scan failure or
-error on that sibling is silently ignored.
+When ifsd->all_lp_join is set, ifs_stop_cpus() calls
+stop_cluster_cpuslocked() and build_cpugroup_mask() uses
+topology_cluster_cpumask(cpu), so a single write halts and tests an entire
+multi-core cluster rather than one core.
 
 [ ... ]
 
-> +static void update_test_result(struct device *dev, int reason)
-> +{
-> +	struct ifs_data *ifsd =3D ifs_get_data(dev);
-> +	struct ifs_test_output *pcpu_scan;
-> +	union ifs_status *scan_status;
-> +	int lcpu, report_cpu =3D ifsd->cpu;
-> +	u32 reached_chunk;
+> @@ -56,3 +62,43 @@ Description:	Write a number to load an IFS test image.
+>  		Reading the file will provide the suffix of the currently loaded IFS t=
+est image.
+>  		This file is present only for device instances where a test image is a=
+pplicable.
+>  Devices:	intel_ifs_0
 > +
-> +	ifsd->status =3D SCAN_TEST_PASS;
+> +What:		/sys/devices/virtual/misc/intel_ifs_<N>/cpus_ran_list
+> +Date:		Dec 2026
+> +KernelVersion:	7.5
+> +Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck=
+@intel.com>
+> +Description:	The CPU list of the last test. These CPUs share the same SC=
+AN
+> +		test engine.
+> +		A rejected run_test write (e.g. for an offline CPU, or with no
+> +		test image loaded) runs no test and leaves this file unchanged.
+> +Devices:	intel_ifs_0
 > +
-> +	for_each_group_scan_status(lcpu, ifsd, pcpu_scan, scan_status) {
-> +		reached_chunk =3D ifsd->generation ? scan_status->gen2.chunk_num :
-> +				scan_status->gen0.chunk_num;
-> +
-> +		if (scan_status->signature_error) {
-> +			pcpu_scan->test_result =3D SCAN_TEST_FAIL;
-> +			message_fail(dev, lcpu, *scan_status);
-> +		} else if (scan_status->control_error || scan_status->error_code ||
-> +			   reached_chunk < ifsd->valid_chunks) {
-> +			/* E.g. timeout, or another CPU in the group stopped the scan */
-> +			if (!scan_status->control_error && !scan_status->error_code)
-> +				scan_status->error_code =3D reason;
-> +			pcpu_scan->test_result =3D SCAN_NOT_TESTED;
-> +			message_not_tested(dev, lcpu, *scan_status);
-> +		} else {
-> +			pcpu_scan->test_result =3D SCAN_TEST_PASS;
-> +		}
-> +
-> +		if (result_rank[pcpu_scan->test_result] > result_rank[ifsd->status]) {
-> +			ifsd->status =3D pcpu_scan->test_result;
-> +			report_cpu =3D lcpu;
-> +		}
-> +	}
-> +
-> +	ifsd->scan_details =3D per_cpu_ptr(ifsd->result_ptr, report_cpu)->test_=
-details;
->  }
-
-[Severity: Medium]
-Can concurrent sysfs readers observe a transient "pass" or mismatched
-status and details while update_test_result() runs?
-
-status_show() and details_show() in drivers/platform/x86/intel/ifs/sysfs.c
-read ifsd->status and ifsd->scan_details without holding ifs_sem.  Writing
-SCAN_TEST_PASS to ifsd->status before the loop, logging via message_fail()
-or message_not_tested() inside the loop, and updating ifsd->scan_details
-last widens the window:
-
-CPU0                              CPU1
-update_test_result()
-  ifsd->status =3D SCAN_TEST_PASS
-  message_fail() -> dev_err()
-                                  status_show()
-                                    reads ifsd->status  <-- sees "pass"
-  ifsd->status =3D SCAN_TEST_FAIL
-                                  details_show()
-                                    reads ifsd->scan_details  <-- stale
-  ifsd->scan_details =3D ...
-
-Accumulating the worst result in a local variable and updating
-ifsd->scan_details and ifsd->status once after the loop would avoid
-exposing transient states.
-
-> @@ -260,16 +334,24 @@ static void update_test_result(struct device *dev, =
-int cpu, union ifs_status sta
->   */
->  static void ifs_test_core(int cpu, struct device *dev)
->  {
-> -	union ifs_status status =3D {};
-> +	int reason =3D IFS_SW_PARTIAL_COMPLETION;
-
-[ ... ]
-
-> @@ -300,20 +382,15 @@ static void ifs_test_core(int cpu, struct device *d=
-ev)
->  		atomic_set(&scan_cpus_in, 0);
->  		ifs_stop_cpus(ifsd, cpu, doscan, &params);
-> =20
-> -		status =3D params.status;
-> -
->  		/* Some cases can be retried, give up for others */
-> -		if (!can_restart(status))
-> +		if (!can_restart_test_group(dev))
->  			break;
+> +What:		/sys/devices/virtual/misc/intel_ifs_<N>/status_list
+> +Date:		Dec 2026
+> +KernelVersion:	7.5
+> +Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck=
+@intel.com>
+> +Description:	The status list of the last test for CPUs sharing the same
+> +		SCAN test engine.
+> +		A rejected run_test write (e.g. for an offline CPU, or with no
+> +		test image loaded) runs no test and leaves this file unchanged.
+> +Devices:	intel_ifs_0
 
 [Severity: Low]
-Is IFS_SW_PARTIAL_COMPLETION the right error code to stamp on sibling CPUs
-when the loop aborts here on a non-restartable error?
+Is "for CPUs sharing the same SCAN test engine" accurate here and in
+details_list and addnl_details_list below?
 
-Because reason defaults to IFS_SW_PARTIAL_COMPLETION, breaking out via
-!can_restart_test_group(dev) causes update_test_result() to assign
-IFS_SW_PARTIAL_COMPLETION to any incomplete sibling with no hardware error
-code and log that maximum forward progress retries were exceeded, even
-though retries were never exhausted.  If that sibling has a lower CPU
-number than the CPU that hit control_error or IFS_CORRUPTED_CHUNK, both
-have SCAN_NOT_TESTED (equal rank), so report_cpu stays on the
-lower-numbered CPU and ifsd->scan_details reports the synthetic 0xFE code
-instead of the hardware error.
+build_cpugroup_mask() only puts the single requested CPU into grp_cpumask
+when ifsd->all_lp_join is clear, even on platforms like Sierra Forest where
+multiple cores share a SCAN engine.  Even with all_lp_join set, offline CPUs
+sharing the engine are excluded from topology_cluster_cpumask(cpu).
+
+Describing these files as reporting results for the CPUs that ran the last
+test (listed in cpus_ran_list) would match what the driver actually emits.
+
+> +
+> +What:		/sys/devices/virtual/misc/intel_ifs_<N>/details_list
+> +Date:		Dec 2026
+> +KernelVersion:	7.5
+> +Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck=
+@intel.com>
+> +Description:	The detail status list of the last test for CPUs sharing the
+> +		same SCAN test engine.
+> +		A rejected run_test write (e.g. for an offline CPU, or with no
+> +		test image loaded) runs no test and leaves this file unchanged.
+> +Devices:	intel_ifs_0
+> +
+> +What:		/sys/devices/virtual/misc/intel_ifs_<N>/addnl_details_list
+> +Date:		Dec 2026
+> +KernelVersion:	7.5
+> +Contact:	"Ehab Ababneh" <ehab.ababneh@intel.com>, "Tony Luck" <tony.luck=
+@intel.com>
+> +Description:	The additional detail status list of the last test for CPUs
+> +		sharing the same SCAN test engine.
+> +		A rejected run_test write (e.g. for an offline CPU, or with no
+> +		test image loaded) runs no test and leaves this file unchanged.
+> +Devices:	intel_ifs_0
+
+[Severity: Low]
+Should these four *_list entries also document their output format, initial
+value, and MSR semantics so userspace parsers can rely on them?
+
+Before any test has run, all four attributes report "none".  After a test,
+cpus_ran_list uses Linux cpulist range format (%*pbl), while status_list,
+details_list, and addnl_details_list emit space-separated values in
+ascending CPU order corresponding one-to-one with the expanded cpus_ran_lis=
+t.
+
+details_list emits 0x-prefixed hex values of each CPU's STATUS MSR
+(including driver-defined software error codes).
+
+addnl_details_list emits 0x-prefixed hex values of MSR_LAST_SAF_WP when
+ifsd->generation (SAF_GEN) is non-zero, and 0x0 per CPU on SAF_GEN=3D0
+platforms where doscan() skips reading that MSR.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216004853.4293=
-64-1-ehab.ababneh@intel.com?part=3D12
+64-1-ehab.ababneh@intel.com?part=3D18
