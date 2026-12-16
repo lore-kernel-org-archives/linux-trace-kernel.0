@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459040;
-	b=2ZpsdDwFOwBHE0vPiOSPosvRjtjXTS0Q+TVMGpWezjvFZScx+o7/Q2oFMO2/u+TYrWCN
-	 aC+tJwHid9aViBxfl57fdlfsmTXP/B9PjEHn1qIpy0rppOnIr3MlGFsX0Rl3uJDTpXTHj
-	 VgVt8WjqYIob489KcrEEYlpyCyk+BidnxgGeB/GoZrnmzvBgmhFIJhH36lvtqgaMW7cNj
-	 aTd8qaRdyMk0gsDwI9qrGBebrXU7NVlLqYilbX8FJFusmpMm98MT+qHVTEkaitk9TmXou
-	 eueX+rMh4V5fa8fZlhPEPE69aLjhYezgU36sPhLfkstCLFSINcdueL20QEpToYzCSsw==
+	t=1797460821;
+	b=yvh7xpxkmTuf8V4d+eGHnWBkdMNaiOB9YW8Djm2x5QiuFeS2fmK67CMpo+sV4Ik2fZmZ
+	 jCAK70M1CWSq/Q2UbHPhZd0zNoZSjf3mb+pWmJbCZDgtbx3Q1y0jvhweLgkKOWNpW8TAs
+	 +BqfzTsIHyxziG5YK/czP4vVp/EgoG6xPyvcLmUtYrifreZ5fJosYNq/fTyDzndUA/Ayx
+	 ZkDtbz+Muv5hRCGFjCURKn6SLvFrFTNVdCOKkht713dswa2rjiJokswV7tYKI1UvR7Z9i
+	 Qdfr0SJ4hL9HnNE+iLknBhetPuEkDSpYrfHiiaPOGjv3B4EF71ut3LwVGoAQZ5ReeOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459040;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=I3rYI71RKrle9IMjNpznuee0pVQpXUoEg/CmceBPsV4=;
-	b=U2pLZxKCRoUM314T7jRK5nndLnJJWoC6wAgr45w/S7mp1bOmPdAAoxM/ARSe4XbwqaE9
-	 WusoJliksk1yshwteEDijzqmopH2kM4j9BGzglBRr+sIB4nL8tOx4xKZ4tArTKhqMQsly
-	 G7cLl/xplOLgzlQHClp2TRn5QpO0aZCwOONWI7+Eu0sc29oxToXXJzYna7N/Lpzd8Ibpi
-	 1kn1Lap9FUqYU/YGUWxmdxmJmQvPvj14u2p0DbtJE3waQXZXhqyrPkP0ycQoraOkQN0KF
-	 Zo8WO7prEtgxZ9IyvTImsnC7vfCpqflnvwqZyF5x9rIDDJ/pfk9Y/AHGqjuK5fmOzFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EFWfWnKau5St5BJ2omLM5mV133GhAF8QGYiFiYI0MyA=;
+	b=GiVD8NaV/bmLMCv8gjCFBmbXCJBkRWrh0xxZhhJvMCfLX4PN//Zf8qKusZrDeoGR9Zxk
+	 NjDnV5CRk3x9Q++vMywkHGiHnv3LoET4Knn6XZY/fC/+TOD2drGNgLNFifu1Kq3LI+1kD
+	 5Agr5V/gDIA5JJORnvjbEKDqRPi7Yh2oLvtz91LqRdgVmj3sWR0CwzGdIfJUsc+57/qLF
+	 xZPbRN29x1S35sXahNinv4fwVuXdRvT01YnECQxDCKEzgeSnpwL0tMYoG8gGYIMYnNL2n
+	 4st8vzBaBxXXto0ZwnEG0sqvxz4IgPRQLMp2xZwhXJB/W7Z2GfrrpyReBuoclHQ720Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Ci6ij59O;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIigTopD;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14408606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14408606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB737606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB737606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Ci6ij59O
-Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A92581A0121;
-	Wed, 16 Dec 2026 22:10:37 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id E91962E;
-	Wed, 16 Dec 2026 22:10:35 +0000 (UTC)
-Date: Wed, 16 Dec 2026 17:10:34 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Masami Hiramatsu (Google)"
- <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/6] tracing: Publish trace_buffered_event with
- release barrier
-Message-ID: <20261216171034.6e43057a@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-273464@kernel.org>
-References: <20261216144524.46878-1-mhiramat@kernel.org>
-	<20261216144524.46878-3-mhiramat@kernel.org>
-	<sashiko-outbox-273464@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIigTopD
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a2a394335so64597eec.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:40:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797460820; x=1798065620; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EFWfWnKau5St5BJ2omLM5mV133GhAF8QGYiFiYI0MyA=;
+        b=mIigTopDNxPipi+1kiwPL967vYy/vZlnw/haMwKApBkwJGBfgb++kp/unWkFjKBcpr
+         5jqmY1isdvd6/an/XvdLJuYbABC37EcZ+nLM5MWXulbD5Itm7jDxlYyfxLAGVDm9ULzb
+         osgvHMVXsnss+MtNVWKSjT5TVhbbrklNA9qFLKlEx1Z0+DY5DqdOPwgSPCViPY/KSXM1
+         L5ogGzawsNWyLVu0Fbm/vXx0WzTRheC6+RHZwJTN2lxr0jE0ChTvJj0URcwY7L8Fp5ei
+         ePyFSeTzDL+PxzA+XruhSqFLJev41+5AQ03llKb6lSNj/w+PNGt9sNsaPGH9TRnqI3P6
+         ZElA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797460820; x=1798065620;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EFWfWnKau5St5BJ2omLM5mV133GhAF8QGYiFiYI0MyA=;
+        b=RId670bTrubAiIv5q61vTC3uRlKhybFm20KDx0oq2BlxOiQTvMzkf9dpBky0Hxa/aM
+         n/3c5Yr+JJl/kuXMnz6A6OQhKeKdR0auF33L0hhtcUwdYnZvhvgMzjN58HcAugGlImQJ
+         PpGOQSTk3s5/lVTGT05WwwweA3f84M79NTROdURLZCkp3SGCM+7KJfG0ZvF9j3OpnC5O
+         +O0rY51FvPxGW7y/0ZaUYliuPal8FZyXpheb9wyuWom3oS7FShAxyX8QLMjBfIyTE24h
+         FbHXL764mX6kJvKPLw+FEdK5YQeDiatHBZOlBo+MxuRt3TsmfnCNAPCx/3g0pFhF0YP+
+         LEoA==
+X-Forwarded-Encrypted: i=1; AL+hErFFAP/1WRKt7TFN6fzqaR9L+iSrmSOy9qJL+7gs8PVCW7WzNj6boiISKFxnH3vnar39IA7pbeZJ64FAA6A0WEAp8BI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2HNe0eRA9PR7RbGGLcHpD+0pCBxEUwVhIyojp9+Gcm6g4CVvW
+	MKGNdDf49Ev6QndheP6EZufz89txOX7W9JwihvKA8dFsUyVUEhLBVKnX19iE0Q==
+X-Gm-Gg: AZFdTZfuX/RBaZk4i5V0hKCBELWpy14uuGX+cobSO6/2wN5esT3p1fGf4zg2NrgNBGl
+	IyFfWbdYOcVA/c7cxdSMNl1KAf5CFSqg88SSUDu9lJcZ/hFs9/xGbgpYxRfZ6+iMy7h6gprafVp
+	IfS0rI7nnpUKQQXC8uT/cLu+iPiNLAFWZKH3C2r6Jr2Du7qSm+cSTJh4pfyKtoUjMZjiTcQgfVT
+	xcVPxN4AJ9k2uS+E0MhQqy0JDfuob0uDPylFtajTuGpuk0Ya61xmW2uoSFX2IPjXB88JJtYGNqm
+	Q+BCFclJiohZ2jYvtWQHIXeh6OPlw23sOjCZSg4TiI77tOg1dSX3G63VhaM2G3Mli0BKMorRKLe
+	2Cw4V64RivBa6loF9l7My4uBQFmBQdW1Bai55mFKnwNvLwPPcR7CCAj3L8z3JhN0soIWQfJ6jKA
+	fPYHJG1BwJzFKemL/2emdANkNiul1yC6eYwBmxFnpkxngpqxC+1wlT8UpLil4giFeNtyL1wvUBC
+	OiOLo+26MLw8sshwbazJJPOOSAwHAOwMQjAF7LCuPLFGpL7QcaaJHZmHECidDICKhaJYuxTda6E
+	TlLSSbjhuvtsUQXts7C0uEJGs8nOkA==
+X-Received: by 2002:a05:7300:2d04:b0:36e:b05e:9a74 with SMTP id 5a478bee46e88-38a577f775emr4427872eec.30.1797460819648;
+        Wed, 16 Dec 2026 14:40:19 -0800 (PST)
+Received: from eldorado ([2600:8802:b00:1f88::287])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm14908441eec.7.2026.12.16.14.40.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 14:40:18 -0800 (PST)
+From: Florian Fainelli <f.fainelli@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: kaloz@kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org (open list:TRACING)
+Subject: [PATCH v3] tracing: Batch evaluation maps by trace system
+Date: Wed, 16 Dec 2026 14:40:14 -0800
+Message-ID: <20261216224015.137562-1-f.fainelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -62,79 +98,225 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: E91962E
-X-Stat-Signature: 6cqx41q5h7xc8u3c8zefxn9zyer5b3pt
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18G1utBxOg651sbCVuXxE47hUs04RvkMbE=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=I3rYI71RKrle9IMjNpznuee0pVQpXUoEg/CmceBPsV4=; b=Ci6ij59O7VUNz2zRuG9lyJu6Ixg9ulq8bCchGTk5nMDBRp/FlI3lizN3o/Z4i+k0pKBJhfSZDzXtGbKnBWw/kCiQwCd16DLmWFB119FRVcb3fPJx6b/ASwfjBf0uxIv98fb0FBobEOPFL7Jc5gL+dxYRuyDnC9oXrZ2u2pZMWE4=
-X-HE-Tag: 1797459035-107024
-X-HE-Meta: U2FsdGVkX18B3ho2Hc+GGK3Epj16kujSPlc/CEDg8HZGdV7DFNVyNhJYdn30IPOhxVXTZLvXvDYJ0xGBtklDcUWuowMxWPZZzgIK8belylL155Sv5kMv/SW4VKPds2u5fbWltdTbZU0a32jTjLxRNniLfItb1qHbdX8AJ17mAzA2SDwwXeglQ3HaRgT+96B10M8WZVunWxJQt8ff/mtIV0pGZN/xOgqugF1B7byxsLJ0saoMtlfXudmGXHvu1NtuxSjiUNIP5gubcWSWckhAwPsQ3vt8Prh7/r+DJDOryYr2X2rtEyltN8RsNUdlxf5Xmx29y3MfWlcce9o2afvV/cj6cva4jbsZbOrup+QDoj0BumkjO+OSEw==
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 16:25:07 +0000
-sashiko-bot@kernel.org wrote:
+trace_event_update_all() scans an event's print format and sanitizes
+its fields for every matching evaluation map. On a Cobalt Qube2 with
+1,074 events and 899 maps, this processes nearly 24 MB of format strings
+for 2,194 substitutions. Only one field needs a substitution.
 
-> [ ... ]
-> 
-> > @@ -6613,7 +6619,7 @@ static int tracing_time_stamp_mode_open(struct inode *inode, struct file *file)
-> >  
-> >  u64 tracing_event_time_stamp(struct trace_buffer *buffer, struct ring_buffer_event *rbe)
-> >  {
-> > -	if (rbe == this_cpu_read(trace_buffered_event))
-> > +	if (rbe == READ_ONCE(*this_cpu_ptr(&trace_buffered_event)))
-> >  		return ring_buffer_time_stamp(buffer);
-> >  
-> >  	return ring_buffer_event_time_stamp(buffer, rbe);
-> > diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-> > index 0211db62d6a12..f01ffe4e5fd4d 100644
-> > --- a/kernel/trace/trace.h
-> > +++ b/kernel/trace/trace.h
-> > @@ -1693,7 +1693,7 @@ __buffer_unlock_commit(struct trace_buffer *buffer, struct ring_buffer_event *ev
-> >  	__this_cpu_write(trace_taskinfo_save, true);
-> >  
-> >  	/* If this is the temp buffer, we need to commit fully */
-> > -	if (this_cpu_read(trace_buffered_event) == event) {
-> > +	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
-> >  		/* Length is in event->array[0] */
-> >  		ring_buffer_write(buffer, event->array[0], &event->array[1]);
-> >  		/* Release the temp buffer */
-> > @@ -1708,7 +1708,7 @@ static inline void
-> >  __trace_event_discard_commit(struct trace_buffer *buffer,
-> >  			     struct ring_buffer_event *event)
-> >  {
-> > -	if (this_cpu_read(trace_buffered_event) == event) {
-> > +	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
-> >  		/* Simply release the temp buffer and enable preemption */
-> >  		this_cpu_dec(trace_buffered_event_cnt);
-> >  		preempt_enable_notrace();  
-> 
-> [Severity: Medium]
-> Does replacing this_cpu_read(trace_buffered_event) with
-> READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) add unnecessary hot-path
-> overhead on these comparison-only paths?
-> 
-> __buffer_unlock_commit() is inlined into trace_function() and every
-> tracepoint commit, even when no filters or buffered events are active.  On
-> x86_64, *this_cpu_ptr() replaces a single %gs-relative load with two
-> dependent loads (this_cpu_off plus dereference).
-> 
-> On arm64 with CONFIG_LTO, READ_ONCE() emits an ldar/ldapr acquire load with
-> a memory clobber, and on CONFIG_DEBUG_PREEMPT kernels, this_cpu_ptr() adds
-> an out-of-line debug_smp_processor_id() call.
-> 
-> Only trace_event_buffer_lock_reserve() dereferences the loaded pointer in
-> trace_event_setup(), so only that site needs an address-dependency chain
-> paired with smp_store_release().  The three comparison-only sites never
-> dereference the pointer, and this_cpu_read() is already single-copy-atomic.
-> 
-> Can these three sites keep using this_cpu_read(trace_buffered_event), and
-> trace_event_buffer_lock_reserve() use raw_cpu_ptr() since preemption is
-> already disabled there?
+Pass each contiguous run of maps for the same system to both helpers.
+Parse the print format once per run and check candidate identifiers
+against the maps in order. Sanitize each field once per run and search
+the maps only for symbolic array dimensions. Keep sanitizing fields
+for events without a matching map.
 
-I agree with Sashiko here. These are called at every event and is a hot path.
+With event tracing enabled, measure trace_event_update_all() with
+ktime_get_ns() and report the median of three boots per build,
+except for the Qube2 measurement marked below.
 
-Can we do as Sashiko suggests?
+CPU                                    Before     After  Reduction
+BCM4708 2x Cortex-A9 (SR400AC)      110.61 ms  30.00 ms      72.9%
+A20 2x Cortex-A7 (Lamobo R1)       1696.09 ms 225.47 ms      86.7%
+BCM1250 2x SB1 (Sentosa, 32-bit)    126.37 ms  48.97 ms      61.3%
+BCM1250 2x SB1 (Sentosa, 64-bit)    125.36 ms  40.00 ms      68.1%
+JZ4780 XBurst (CI20, UP)           1097.47 ms 210.00 ms      80.9%
+Alchemy Au1500 (MTX-1)             1006.61 ms 414.29 ms      58.8%
+88F6282 Feroceon (EA4500)           286.47 ms  97.32 ms      66.0%
+4x Cortex-A72 (Pi 4B, 32-bit)       419.45 ms  86.53 ms      79.4%
+4x Cortex-A72 (Pi 4B, 64-bit)       331.94 ms  61.30 ms      81.5%
+RM52xx 250 MHz (Qube2, 64-bit) *      1808 ms    452 ms      75.0%
 
--- Steve
+* On Qube2, time trace_eval_init() with an explicit worker flush
+  in one boot per build. With normal scheduling, /init started at
+  7.27 s instead of 8.73 s. All 1074 event formats matched.
+
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+---
+Changes in v3:
+
+- Added comment to explain the shortcut when then first character in a
+  string don't match (Steven)
+- Removed the anonymous block (Steven)
+
+Changes in v2:
+- Keep the original cursor when eval_replace() fails and skip the
+  offending token instead of abandoning the rest of the batch. This
+  lets later tokens in the same print format be replaced. Thanks to
+  Sashiko for pointing this out.
+
+ kernel/trace/trace_events.c | 93 ++++++++++++++++++++-----------------
+ 1 file changed, 50 insertions(+), 43 deletions(-)
+
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 60720d9236a1..d8c8b3fc2a2a 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -3496,11 +3496,11 @@ static char *eval_replace(char *ptr, struct trace_eval_map *map, int len)
+ }
+ 
+ static void update_event_printk(struct trace_event_call *call,
+-				struct trace_eval_map *map)
++				struct trace_eval_map **maps, int nr)
+ {
+ 	char *ptr;
+ 	int quote = 0;
+-	int len = strlen(map->eval_string);
++	int i;
+ 
+ 	for (ptr = call->print_fmt; *ptr; ptr++) {
+ 		if (*ptr == '\\') {
+@@ -3531,12 +3531,26 @@ static void update_event_printk(struct trace_event_call *call,
+ 			continue;
+ 		}
+ 		if (isalpha(*ptr) || *ptr == '_') {
+-			if (strncmp(map->eval_string, ptr, len) == 0 &&
+-			    !isalnum(ptr[len]) && ptr[len] != '_') {
+-				ptr = eval_replace(ptr, map, len);
+-				/* enum/sizeof string smaller than value */
+-				if (WARN_ON_ONCE(!ptr))
+-					return;
++			for (i = 0; i < nr; i++) {
++				struct trace_eval_map *map = maps[i];
++				char *next;
++				int len;
++
++				/*
++				 * Skip strlen() and strncmp() if the first
++				 * characters differ.
++				 */
++				if (*map->eval_string != *ptr)
++					continue;
++				len = strlen(map->eval_string);
++				if (strncmp(map->eval_string, ptr, len) ||
++				    isalnum(ptr[len]) || ptr[len] == '_')
++					continue;
++				next = eval_replace(ptr, map, len);
++				/* Skip only the token that is too short. */
++				if (WARN_ON_ONCE(!next))
++					goto skip_more;
++				ptr = next;
+ 				/*
+ 				 * No need to decrement here, as eval_replace()
+ 				 * returns the pointer to the character passed
+@@ -3544,8 +3558,10 @@ static void update_event_printk(struct trace_event_call *call,
+ 				 * back to back without something in between.
+ 				 * We can skip that something in between.
+ 				 */
+-				continue;
++				break;
+ 			}
++			if (i < nr)
++				continue;
+ 		skip_more:
+ 			do {
+ 				ptr++;
+@@ -3640,33 +3656,12 @@ static char *sanitize_field_type(const char *type)
+ 	return ret;
+ }
+ 
+-static char *find_replacable_eval(const char *type, const char *eval_string,
+-				  int len)
+-{
+-	char *ptr;
+-
+-	if (!eval_string)
+-		return NULL;
+-
+-	ptr = strchr(type, '[');
+-	if (!ptr)
+-		return NULL;
+-	ptr++;
+-
+-	if (!isalpha(*ptr) && *ptr != '_')
+-		return NULL;
+-
+-	if (strncmp(eval_string, ptr, len) != 0)
+-		return NULL;
+-
+-	return ptr;
+-}
+-
+ static void update_event_fields(struct trace_event_call *call,
+-				struct trace_eval_map *map)
++				struct trace_eval_map **maps, int nr)
+ {
+ 	struct ftrace_event_field *field;
+-	const char *eval_string = NULL;
++	struct trace_eval_map *map;
++	int i;
+ 	struct list_head *head;
+ 	int len = 0;
+ 	char *ptr;
+@@ -3676,19 +3671,24 @@ static void update_event_fields(struct trace_event_call *call,
+ 	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+ 		return;
+ 
+-	if (map) {
+-		eval_string = map->eval_string;
+-		len = strlen(map->eval_string);
+-	}
+-
+ 	head = trace_get_fields(call);
+ 	list_for_each_entry(field, head, link) {
+ 		str = sanitize_field_type(field->type);
+ 		if (!str)
+ 			return;
+ 
+-		ptr = find_replacable_eval(str, eval_string, len);
+-		if (ptr) {
++		ptr = strchr(str, '[');
++		if (ptr && (isalpha(ptr[1]) || ptr[1] == '_')) {
++			ptr++;
++			for (i = 0; i < nr; i++) {
++				map = maps[i];
++				len = strlen(map->eval_string);
++				if (!strncmp(map->eval_string, ptr, len))
++					break;
++			}
++			if (i == nr)
++				goto sanitized;
++
+ 			if (str == field->type) {
+ 				str = kstrdup(field->type, GFP_KERNEL);
+ 				if (WARN_ON_ONCE(!str))
+@@ -3704,6 +3704,7 @@ static void update_event_fields(struct trace_event_call *call,
+ 			}
+ 		}
+ 
++sanitized:
+ 		if (str == field->type)
+ 			continue;
+ 		/*
+@@ -3757,19 +3758,25 @@ void trace_event_update_all(struct trace_eval_map **map, int len, struct module
+ 		 */
+ 		for (i = last_i; i < len; i++) {
+ 			if (call->class->system == map[i]->system) {
++				int start = i;
++
+ 				/* Save the first system if need be */
+ 				if (first) {
+ 					last_i = i;
+ 					first = false;
+ 				}
+-				update_event_printk(call, map[i]);
+-				update_event_fields(call, map[i]);
++
++				/* Keep disjoint runs in their original order. */
++				while (i + 1 < len && map[i + 1]->system == last_system)
++					i++;
++				update_event_printk(call, map + start, i - start + 1);
++				update_event_fields(call, map + start, i - start + 1);
+ 				updated = true;
+ 			}
+ 		}
+ 		/* If not updated yet, update field for sanitizing. */
+ 		if (!updated)
+-			update_event_fields(call, NULL);
++			update_event_fields(call, NULL, 0);
+ 		cond_resched();
+ 	}
+ 	up_write(&trace_event_sem);
+-- 
+2.53.0
+
