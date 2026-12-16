@@ -1,70 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435370;
-	b=JKowchghnOFFe02rBZSxU6qVK+uAyIzLzSYL3FMBo2jxs8/sjYBJi2AoQ+wCtxmPPD1L
-	 vtOJZyctCCkR4hY0ENqiquQOmGj1MxwqtkC/WgfWft4H4uETnLFhKmHa94c7mGDz9pW85
-	 UyejIMhhwh93cRL2bm93AnDz1U6vF7YdKfkpoBPjR9cVq6qBQY0cJEGiq/A2HrL0MLza3
-	 iLSg9iXEQsu2wYwu4foGxSjrdv2gJ5ismDwsmVQYMXuPZ2nWyFmbCiSl8vsfzfNUXMsji
-	 +NbT/hr0W0918En/XQC+rR18c6GVPol1sItUTnCQyAgrTkjRbitKWLfL7HxWdwjq0gw==
+	t=1797437223;
+	b=myu2WFyRTyHW4f2SGXcDpIh8tpcxunK69nF8JdlK76KsXu4Ira0r0HHbr5j+xgXxDeBe
+	 mjMQA0UnbDC9nrkdZ+dw6Ap8Rj7QFbRBwGzJVOmchbf09F3s5yue5Qdwg7RX+cDZGKNbu
+	 H13XJ5w4NCgIGkkI5eS1jFdPEXRfi0icXaQmBN8aCjE6U5pUxNuWx/UpAXGQMlFIwH9rn
+	 gvgODhXowObbZ4ea7amaZXi7sufueeCnrZWSBlH7X5uT8r8arGBG+7IeqR8/oxIpN7a03
+	 PrkLMjURAR19mRl26Nju77MlYWTPc0bYMvqfzDTbWp2lkInGDs8yjjtqnWIqb/LkFKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435370;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=XanKW9VQqggO3E2/MT24yAHZ4sZlvmWyE7Ghh+cwjHE=;
-	b=CYPuDXOwh5G1YsBfjJrLzYSjUOa8fWS6E/xTCACzfDi6kFKeQY3PXtXdWVCG0DyZkGyV
-	 kBbTl24Lnx8FwXJ0NIn7vY2k30B4UDDAssSNYfPFtx/fkW1RjWNPqWIQIn9q6WknT94uA
-	 SMVGO9RtEHeNtT5rn7N9j5umfNZL55hrxaSAv+h2yuF707NGDVt44viItpQ1OS8g7DsFX
-	 dRncQgZeVE9jTxXNtVbAzNteEuhX9jAoXpsmkmYGPrlzkrP0/EunkHLGunKaTcGQDCGO9
-	 u3wB51LCzn8d3EtMCcaUlJSzIS5oHP+C75DqpQvlEoMss0ffJChPo9vxawMLsvdrIqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437223;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=C8A7QguLwELniq+Zz5iYTzYfEXDd6abpcUtyZ8b56u0=;
+	b=PehcRfVFVDS+PVq4YxLpxjJXDCVnGtzZf6jBiDby4xaeR+7DhUThZon46WDxBmPTLD0r
+	 RCG8Wjf/B9899hju+5AeDwWvlZKQ57FHb8YX4SrXRty28tboA0SiJDn8sonlRj/ebqxuC
+	 4d0BeQP6xm9xncgBaLbsShkly8B/k5YIIFUxu/SAsFD7fmu4g2AooNcA8uIeqh1a5dldH
+	 w4xTq4iDKIn65wanV+NiBpuKB1dHM8eIIO9SC0yv7LHtj/+6U7IZHf2m0U+/IjjsM7jUE
+	 82kLqX2GxOLESpkysrQEgfvYGliv5pMhSu333ek0OydjMJHwME3YpXrrIV0NznE+QCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zcHwfYLF;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KCNUGx/F";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AE7606A321;
-	Wed, 16 Dec 2026 15:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AE7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8710606A33B;
+	Wed, 16 Dec 2026 16:07:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zcHwfYLF
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0FB771C43F3;
-	Wed, 16 Dec 2026 15:36:00 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id CFFE433;
-	Wed, 16 Dec 2026 15:35:55 +0000 (UTC)
-Date: Wed, 16 Dec 2026 10:35:49 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>,
- deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
- Gruszka <stf_xl@wp.pl>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
- at build time
-Message-ID: <20261216103549.2be70931@gandalf.local.home>
-In-Reply-To: <20261216153142.043ad2ff@pumpkin>
-References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
-	<20261215155952.40471032@gandalf.local.home>
-	<20261215222547.2715a8a8@pumpkin>
-	<20261216092130.58e4b857@gandalf.local.home>
-	<20261216153142.043ad2ff@pumpkin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCNUGx/F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8F21F00936;
+	Wed, 16 Dec 2026 16:07:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437223;
+	bh=C8A7QguLwELniq+Zz5iYTzYfEXDd6abpcUtyZ8b56u0=;
+	h=From:To:Cc:Subject:Date;
+	b=KCNUGx/FQ3eIyo6tDItNjpoPb/yOs0DZXa/r5dC+QXJaq+mFC382bl+cLuojUpS31
+	 rcKW+Gin35Lc3F16meKabJsd3FiZq4uHWjjIr9xzGEYh5dZt8tKDpxUvyvIk2UOsFQ
+	 jUU7zCuFWGdc1CURrMNr+0DjC1cBptgBJgiQm0O3Z+fTjXUWXSABDsjkuJe3GCrWH5
+	 nq20n4VszCiwEhljR0rzShC0LCLncV2AfE+Ye8QppXrXErDJ4AEZCX7Sjz+cVTpw/1
+	 +Ejfhwlx54Tb6gHnoJniAMqx9cATLNMQ3GKYUXyXCkVGBH8Ym9b4423zPaV8+qr+8W
+	 84PcgAxFE+XpQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/6] tracing: Roll back event flags and soft/trigger-mode refs on register failure
+Date: Thu, 17 Dec 2026 01:06:59 +0900
+Message-ID: <20261216144524.46878-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -74,43 +55,59 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: CFFE433
-X-Stat-Signature: ukidmfj4ynyrsggijsp3wx3uux8wtf6x
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18/tBmllfw39mgbAfS3Ysov8lt0JXYQ9FQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=XanKW9VQqggO3E2/MT24yAHZ4sZlvmWyE7Ghh+cwjHE=; b=zcHwfYLF8Kx0TKQaA3HhI+aszTGukmWkFPFzsBkvT0kmtz1nM7rIWL4Rm1m7oy/NYALWpdHru6hxDvHs5TiyB1k8lvE6sDECdQVsFu1WX1CBMde0kW2FbkGsA7Zwh1PvX/T1PcxIwsg2klZjdX6CCn+lEVFD2SV3+vaMhRIbV68=
-X-HE-Tag: 1797435355-274438
-X-HE-Meta: U2FsdGVkX18103i6QU4tCX7m+WXEFhTiOF/TQ7/zGeEft733KLNpbMxMvYOnLNNkzFveAiPB6OZ7C+ccv6La62w8oVh8Q0sc30iOSRKduthxjHChUeUSNCd87xa80Xcu6aH+0xN0CZhWp4Qx1EQ/6DAQFHjbH3tNGA/IlbrwY90cf6VF+ZRrXhmVSXWE+f8+wPjt7h6Nri4lMQ79E7tMQCVyWImLg48fD6ElcJzu2pjhY32wioMo5HkSvT9qJtoqwr9lWrceZV3WzKUIiTEs/Ynn9if2aqq8Bt+uQuhUP1IYvwKEAi7q830lOeC86rXAEZoKCxAWANxV0EsQ9mISJ6IefgSyDDnvA+O0BLn54phc7A84UhNJjomR1HKSou1aSngLQFw70XKAnnrV9AALIw==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 15:31:42 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
+Hi,
 
-> On Wed, 16 Dec 2026 09:21:30 -0500
-> Steven Rostedt <rostedt@goodmis.org> wrote:
-> 
-> > On Tue, 15 Dec 2026 22:25:47 +0000
-> > David Laight <david.laight.linux@gmail.com> wrote:
-> >   
-> > > Is it worth putting that code into the module loader?
-> > > It processes the symbol table, elf sections and relocation information
-> > > while the module code is still writeable.
-> > > It could probably use the relocation info from the mcount section to
-> > > directly patch out the calls as well as determining which symbols
-> > > (if any) they apply to.    
-> > 
-> > You mean on the user space side of the module loader?  
-> 
-> I've not looked at which bits do what.
-> But I thought most of it was in kernel since 2.6?
-> 
+This series fixes flag and reference-count leaks in the event enable and
+trigger registration error paths when call->class->reg(call,
+TRACE_REG_REGISTER, file) fails, along with a missing release barrier
+when publishing trace_buffered_event to remote CPUs.
 
-Do we really want to add ftrace specific code into the module loader?
+Note: [1/6] was already accepted for the next merge window and is kept
+here only so the remaining patches apply cleanly on top of it.
 
-If all it takes is marking the weak functions at compile time and checking
-them at boot up (since there's very few of them) then just let ftrace
-infrastructure handle it.
+Here is the previous version:
+ https://lore.kernel.org/all/20261206215935.55714-1-mhiramat@kernel.org/
 
--- Steve
+Changes in v4:
+- [1/6] Keep unchanged as base context for the following patches.
+- [2/6] Allocate trace_buffered_event pages with __GFP_ZERO, drop the
+  redundant memset(), and tighten the commit description.
+- [3/6]-[5/6] Split v3 [4/4] into per-file patches (trace_events.c,
+  trace_events_trigger.c, trace_events_hist.c) and keep the
+  `goto out_unreg;` label in event_hist_trigger_parse().
+- [6/6] Move after the rollback patches, drop the temporary disable call
+  on error, and factor cleanup into free_eprobe_trigger().
+
+This is required for wprobe series.
+
+This series is based on trace-v7.4-rc5 (f19be31878d4).
+
+Thank you,
+
+Masami Hiramatsu (Google) (6):
+  tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register
+    failure
+  tracing: Publish trace_buffered_event with release barrier
+  tracing: Roll back soft-mode refs on register failure
+  tracing/trigger: Roll back trigger-mode refs on register failure
+  tracing/hist: Do not call event_trigger_unregister() on
+    hist_trigger_enable() failure
+  tracing/eprobe: Handle trace_event_trigger_enable_disable() failure in
+    enable_eprobe()
+
+ kernel/trace/trace.c                | 20 +++++++++++------
+ kernel/trace/trace.h                |  4 ++--
+ kernel/trace/trace_eprobe.c         | 33 +++++++++++++++++++----------
+ kernel/trace/trace_events.c         | 26 ++++++++++++++++-------
+ kernel/trace/trace_events_hist.c    | 20 +++++++++--------
+ kernel/trace/trace_events_trigger.c |  4 ++++
+ 6 files changed, 70 insertions(+), 37 deletions(-)
+
+
+base-commit: f19be31878d4ad53a0ff709056a697109aec4bce
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
