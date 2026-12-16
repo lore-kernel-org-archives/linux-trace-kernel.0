@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433670;
-	b=W5scWthkoTpi0vUgPeGgK09f1Ct6EIuGmiMCV8cuOfbJCFEVqkPZlZmRQSYrykOxt/lp
-	 ceEmlJ89FoB+N+Ei5xctEXequIGqno+bykWGJ+BDeQUXrDEAamWrVjnLw/a+9z1+xb+Jk
-	 y7u5bK05x0SAprKyk79M7wKgxY+p30r/hA6Omrwe4RXGOYF2H+RvBMXrd8rUnyw1URQ/2
-	 8od1LIqYm79DQxmr0riEv1QIIDrCy7xQUpR8JlkF5gurWtpbVmoXIYTunJAeDz4hLwM60
-	 a0gnrRLKeK+S+BmzYapqfnql+3Njmx3yz6/5Pn3rjWR1looA0csRE7omGoPuIAhCxAg==
+	t=1797433672;
+	b=uu4xMU+bLgiwr4MQhaBecTI2B6U8jmdvsGEr6BljX62YKh7DJkz60aBixuM4Olg1d5jk
+	 gCoL9o7n2k2eF3XpUX4rWMWnKCo+/pBJJsBQgak7SISWA+mVUNM9SsQ69tTPApQUvADNC
+	 3R8l+FzF2kFzkBLpqi9viuWK5U5K75sCx+ya6CdHHJsMeFFjXW+1/2gKSw/H1MK4ftaTw
+	 K+JOTu8SVaVH5j0ePGQsdu2zyFay3+SAn9wwGbbp1ycMYVulks9T0w5p+szgHSpWrVlNJ
+	 3ub4Vpz/2k0feelqSbl9VdOCfOhsNiV0oX73vGvIb0mlw6Cd5JwYkDdNYZPK/RuOa6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kk4AlEeRppLG7JLK2DoE/0nYoMbOoMro/7VtVvdMCAA=;
-	b=BwDuJ3hS8t/nJ/yOjMUtTnSi7Y/bZj1BNjK72A1Hi4r+TYVrBYBPSVckIfBjOBiEC4JD
-	 u7odGiajjTU6KuSuyKI+K4cE/ri9DTjyjidzBXHsYIPO+lI8IbRnkrzRA1G7hv6cEt4RW
-	 w1lE/YUr1gZBqD25bTHMU6oG8+OJdNW9JA0B67ZqCapLPcoBitda2D0bUIKchkoo7MWCT
-	 T/G0ZbW47loHNE2hHCJAryx9bf+Ss3dgjAHssmLqNRNqWbZpzZU0q3gGVQpK2LmnM6Kdm
-	 tmPEOMc/S7pQyHBZtoaTfn/sDnSDFiz5jT2KgNf9BPe2JO4Sl1DPo9mKuscT6k9fr8Q==
+	bh=SuCNB/YM3gGC4jUA5udZzIL2lOQRPvkEnwyRIGoQY6o=;
+	b=FbYyWJo9JpwekwLmcF73oi38ceE3FAnxCuqoHYwUfCs6K9EgyQGkYGCCDKFLMEmSCjkW
+	 h9lKQXi7DtBi7g6MtPDDcKUU9eGc77lFvLPlI+Hu2djiXDhgg9TqttSh7a6OfmuGMWRxi
+	 U4Vs5uIf2yz43LsodED4MxNqDEPXJAD0+UDiM9JJmIMqkFOcPFqacQj17j6Sndkhttbyv
+	 16xpFvlX7aYdrV0nM1KmGS49dMPVF+HIbkJcGu2l11z/1fry2c/1K3veHD2PNRZCSMNkm
+	 bbPnp2+ABQYh0KKIlBEACfzStWGUxt03+fZmKqRH1C7yjMSztue8BiP1+KZAzgDXmYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfTTTxCb;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LP2Ik8RC;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8C360A2633
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:07:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E8C360A2633
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F223260A3815
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F223260A3815
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfTTTxCb
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-389b4de3b08so279192eec.1
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:07:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LP2Ik8RC
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so1744607eec.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:07:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797433670; x=1798038470; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797433671; x=1798038471; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kk4AlEeRppLG7JLK2DoE/0nYoMbOoMro/7VtVvdMCAA=;
-        b=FfTTTxCb8wK37GPLfIY/aoPFbBySuho4fuWr5Q35OmnkkYL+BZY1RonrCzjyypB1BG
-         R8imAqEGEYPLMr2+qEl907pomfBSTpUV4jW0x+TCDRsRmApCUUm1UnFv4K7ay9SSzneC
-         xLiskT+wZkxMoQmEMcjnCVoLsgm71HbqM1rD4XGyFkVwToLxi0ityXDDnwnAdyFODvkq
-         BWuWXHEkM87SpXmcYDpb2QxJLNdKe5yvdeUwgP1q4vh4pwHJDB/zXXgfj/EzmwJCiL+b
-         IFT6b5oelDEGhb3GR3pSUOSgXKy6NkcEnkfO2zUjivYRGViz53tkmMXupqu5n9Bgrdyp
-         ig6w==
+        bh=SuCNB/YM3gGC4jUA5udZzIL2lOQRPvkEnwyRIGoQY6o=;
+        b=LP2Ik8RCGbJJoTNp/MXFEuyEeYDfO2e3CJVLfNL2+2LIjZ1JXawut8/9CWX9KDOT/2
+         8sEpMlztDgKTjDiwlgSYg3SA3FyW84f3XnJTAEwBr0Mw6QECOg5JBRvYQnIesUoSCllo
+         PFOd9K6sWuP/HdDijd7saBAl9jmzHdyyt/UM4x3DY3R5sofWTQaPcMrOuSve/T9qcxPT
+         YymWy6hbMn79xeIJ6QhmVSUEgyAOrX6n5/LR5frwKxUNiijACBDrsK896YLfpvWlILIK
+         QxY55e4Qn2wCrPMe3vzfD6olYNCF+wBkUatqb1fsJTwAO0yXBcbkNxpnIbNcYiw4AFIG
+         kvjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433670; x=1798038470;
+        d=1e100.net; s=20260707; t=1797433671; x=1798038471;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kk4AlEeRppLG7JLK2DoE/0nYoMbOoMro/7VtVvdMCAA=;
-        b=Y+04Ct4867a+Z5yVLqkjKzqq/Wbmry6KBUP5sj6DiDbueosYwnnZ4jlxsWADx7qLJc
-         fp3u8LoKeMVEtegKNUWnSFykNZGspvUSSJcAEasH8UUKm0fkSJZGCGIji2gZ8Wl2AzSx
-         +jfTTFWSdOhofKmBZF2TKVPtvmlJMwfM+Y9u8oC6aoaAgLaQZ95+V1sF0dq9isdfs5Tw
-         sUqIl2jZ5BOBhOX7aaXqDBYIi1GRbcTIhgWHKImO9WLPs9jRa+/20OYown3ZYKMAUXrk
-         K/qlPwiQCvrmi0ubIC/PXbDWNMjyTG1rXTO2OFJJWbAu1TNxhQsCwMus+EjwBG1AchvD
-         60qQ==
-X-Forwarded-Encrypted: i=1; AL+hErFreARWiyAoQ+8+kHCLJg0+FBvSV3DTYaALkXwa5mHXIt9Z4sEZmarBDr//yxGKmoPoX3h7Bk8vygenoOfzYm3Dih8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE52OPdEuA/agUkLN8Pj0kETwKxddI7POXcAz1NC/pMY5r6BsgB
-	2TltrabAJMUTQuZyaEKAGKft+De7mvcPuD3IshExmehnGh4zsBC4t0Z9
-X-Gm-Gg: AZFdTZdVLw6daLxyYVeKYmiAEDZIs8Ue7zeHVo9d1BU6huzMdER7AZa5+gjfepPnfDM
-	skOSdHqbB8LH6aXiGccG457OEYUHH1iForIM20DV9CeU0x3a+1GL8CaxrE6zs0gF+PoXC7Khc81
-	YIKkuTCTRxD3Cu1rp2qoCsfi2FQTdwxp4mKJOSfjlZNyPXUV95ry0HrNyCNT1wn4x4k4kIzBarZ
-	cfokqVCEWHY+O2u/Cdj/4n9tlqFkbcOyak+l4QV7B6AJm6a0as/mciXsHPAysg7HGP4/0syvKwb
-	DuReroM9kJP6Zo2wEAILwC1I70vgj/wURqc+w2Vl2lnQd24xd+ZAAjEcplMS+mPh8+gJBcjU/e+
-	0gDa+hD3L5W4vCqgyh+Ecc5ZQxHGHhGmgGFcacBVyUkv46v3qKmW2nyeNINMCoANI2JDR+JKiNO
-	zc+dovFqiibIpcKHWDFv1wo8T6PI4ucIVTwV/mX27sEPd+3VL+RLPajI+5HZHvej69ztShMfsA/
-	Z2CbeJQXkSXGafdUkbX6eNuTq3X96Urmg+561WjEg+7bUekPHXKLknegwNM0Pcnh4Y4bj3qrz7V
-	GDt43psm5SR9Khtg+tFbfVJdbDVdSiyAW1HuEid/rXHuFtd9UD57n4/+TJ3GjhWZGSEZ1Mh4J2Z
-	AevBDKJ0/ID2gyRXf3yuLP01DqpPxvV3u/pyRteE1F3WIOesh64u0wF/5mzxI
-X-Received: by 2002:a05:7300:72cd:b0:36a:1f4f:3e9 with SMTP id 5a478bee46e88-38a542e7b44mr4916948eec.20.1797433669644;
-        Wed, 16 Dec 2026 07:07:49 -0800 (PST)
+        bh=SuCNB/YM3gGC4jUA5udZzIL2lOQRPvkEnwyRIGoQY6o=;
+        b=EdTNufHE1O4+2Fn05Ol29/xu/moE6NEAwcARAV7gMYukVRgS5u55mzohs9ZQ8UXcjP
+         cbHE5LDeek7UcfIaLo+awbeXXD9p6WHjrOuArPsQNDI2pFnOaqoGM5GaUgkIQc8WAMvZ
+         OTsBYwKje+D5gWHu4iuiyNPiRA6uZE/20tulXLfl91dWQwJosLIjXcsUNZIav9/p4dul
+         LWR6DONgKKtc4o4YlTHyTUb38La+N0df5WaAr+zpJ4J46w4EpJlvz6lyOuWkpyfWSYDh
+         G0EGJKfISsXR58SGyzpH/MR8TvBMbAMt+CJu0AmSlK0ZK97Z6YwZ+ClaKKBWU8ipZyNW
+         fkcg==
+X-Forwarded-Encrypted: i=1; AL+hErGp1/NQTFQbh5KyY86XMs81RmsQw+cbv3eFHIYyaApR72z7jxvDcaphtvMuouCy7uqTbq8qnbS2XPOalgBRDxdfF5g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/Cl1SbSyUK0/3qkn9P8Ch2caeT269ek+9I/D0TAgC1vWU+ErO
+	QrgzXWZgyxl2EFBv/vV0Dp7thmRJ1ORR8TjkB51Mdo1UhKd7MxISFWiK
+X-Gm-Gg: AZFdTZcpOHf4uzKz7wYmCdVeZO/KM5rRe6lYmAY7KCAYriPv9WGC4YiAhGfMPKVW2Xa
+	S8qvSNl5jjbfVeockqYr5YnVioJBlyuGJKlCud8HbzdJxrHInO5bgtgUI1579/JimrKJQ4TBRa+
+	oVSfxY9Kh2UqOFlwuMsACVhMsgmSKW49NtujCZUVs/FdrbZqdmShrv7iqFw15N9ChLZLjWWUigK
+	ipzCvkT7saG8RWHBKejouXju6Z4+/JeACvQxy66o6SEZv7TsKLwmK9OzdNjn1Ju91OpyoDUdZrs
+	WjI2XoVBN0yGz+f2Zxxfr+i+xmIzfB7JYhbyp9/5uMbu+Qgsm9jw2QcVwoNwjT/sIxYDp6XEKFA
+	1tBcc2pOduoQ9olZvszrMarafFhxVp6cGhX28xb45UkBUn6h+/yScwwvZ9v16T1BMzXnhVcHq2i
+	7yzYDngsZ7k053rDyMVw4xov73OP8joyi03rcjYgVBd0bZloCYofe4ZHKydAc3rkVX4OIedAuc8
+	J17PFWUWWQruUg5pp6b91HCy+BjkmRDy7Ce3P9TEeN9KaOxxDfOPwPiAhLfLs7VHODfa3c7rloF
+	CKY2aRD2I8sVsxxv65ukkWkfOxhpkRpKXxsyUFNb07EeftgoXpLEEhzenyPPBp7hgz7fpoxyqiS
+	I4fPflgKW4zJ7jNsGHHKUbSB/+se6+XcCW1e+SOzvqn0gGmQ0aUAt/pB0sG8=
+X-Received: by 2002:a05:693c:65c5:b0:389:aa56:1ec8 with SMTP id 5a478bee46e88-38a576638c2mr2373563eec.15.1797433671020;
+        Wed, 16 Dec 2026 07:07:51 -0800 (PST)
 Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:07:49 -0800 (PST)
+        Wed, 16 Dec 2026 07:07:50 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
 To: jlayton@kernel.org
 Cc: cel@kernel.org,
@@ -108,9 +108,9 @@ Cc: cel@kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dennylin0707@gmail.com
-Subject: [PATCH v6 07/10] ext2: use inode_set_generation() for EXT2_IOC_SETVERSION
-Date: Wed, 16 Dec 2026 15:07:27 +0000
-Message-ID: <20261216150730.96063-8-dennylin0707@gmail.com>
+Subject: [PATCH v6 08/10] ext4: use inode_set_generation() for EXT4_IOC_SETVERSION
+Date: Wed, 16 Dec 2026 15:07:28 +0000
+Message-ID: <20261216150730.96063-9-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216150730.96063-1-dennylin0707@gmail.com>
 References: <20261216150730.96063-1-dennylin0707@gmail.com>
@@ -125,37 +125,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-EXT2_IOC_SETVERSION lets the owner of a file change i_generation, which
-is part of the key of the delegation bloom filters. Set it with
-inode_set_generation(), so that an inode that is blocked from new
-delegations after a recall stays blocked under its new generation.
+Without metadata_csum, EXT4_IOC_SETVERSION lets the owner of a file
+change i_generation, which is part of the key of the delegation bloom
+filters. Set it with inode_set_generation(), so that an inode that is
+blocked from new delegations after a recall stays blocked under its new
+generation.
 
 Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
- fs/ext2/ioctl.c | 3 ++-
+ fs/ext4/ioctl.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext2/ioctl.c b/fs/ext2/ioctl.c
-index f2218455fa47..13011533399e 100644
---- a/fs/ext2/ioctl.c
-+++ b/fs/ext2/ioctl.c
-@@ -17,6 +17,7 @@
- #include <asm/current.h>
- #include <linux/uaccess.h>
- #include <linux/fileattr.h>
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712..86870fbcd216 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -14,6 +14,7 @@
+ #include <linux/compat.h>
+ #include <linux/mount.h>
+ #include <linux/file.h>
 +#include <linux/filelock.h>
- 
- int ext2_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
- {
-@@ -78,7 +79,7 @@ long ext2_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- 
- 		inode_lock(inode);
- 		inode_set_ctime_current(inode);
--		inode->i_generation = generation;
-+		inode_set_generation(inode, generation);
- 		inode_unlock(inode);
- 
- 		mark_inode_dirty(inode);
+ #include <linux/quotaops.h>
+ #include <linux/random.h>
+ #include <linux/uaccess.h>
+@@ -1611,7 +1612,7 @@ static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 		if (err == 0) {
+ 			inode_set_ctime_current(inode);
+ 			inode_inc_iversion(inode);
+-			inode->i_generation = generation;
++			inode_set_generation(inode, generation);
+ 			err = ext4_mark_iloc_dirty(handle, inode, &iloc);
+ 		}
+ 		ext4_journal_stop(handle);
 -- 
 2.43.0
 
