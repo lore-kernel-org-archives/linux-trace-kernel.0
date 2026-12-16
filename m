@@ -1,59 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435040;
-	b=P/gTJs21K5yQslp7qFWPGI/2ONwyW3KNdw98EYzZe6eRegRPh9ZM22Mx7Y+igzkmoYDf
-	 me7CrwZn7YYHidmohsIAnKopKfN+pVDXamJxuIyLQzpBSVZPDarKtkFEPeXtrdu32BFLB
-	 Wp4damfeuQMEz9bvnv0F5fWwR2T2g63mrZS5rciZBKk5xU19l2p600Nv2CkPp/ogXb/7o
-	 gTvliXhpiwnJrPeFoRX3We+7wpUQBgOchQPGd+EAxJ7dnNMKdnynwcGidseJXGKfi+y9Y
-	 hWwNqGepRbDLflZojzL3t5wj5zAOgyfM5lBYn58GZEYQvP4fYlMKbEC341R55BqJpPQ==
+	t=1797435105;
+	b=E4dYg4VMqlRNgZ5F6geGvTWwXf7Dya5twubeznXs7i7DFDrOh5TgZncefOnOE5GNesGm
+	 MtBkEFzqZJd7G0vLk3/p6AzdCkKWs8HDipJ5FHleNoBH19pQzoS/KrHYc+8yrGGTXxXs6
+	 kc2jMVJ5RmBskbm6Aj1TaatJsTdiCJScndYsGZq+pSEQlqx0x96Oz2To0X0JMEz2bRBnY
+	 oLG8DvSWk106NHpHlROotJgd6SViX2+qi8ZNUw14zliaoFAfFZnJLuuQ2E5jc4x/Bxaw8
+	 HQITP7gnZZh7ReVpcqvxX0jY1KNXsG7vo1OsMg3Z2Vz2S0Rx9JqaSNZdzKCx758X4dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435040;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kXU+kLMOB/h6aACRHeW8rL/zMoknE8IbNnyXoUYmZPU=;
-	b=Puy9MjjSQPl03KDJztcZ9ePWoGpywSnXmKnmjrwcA1w8JgIy4s8QGS6gIPowus3NURY4
-	 wVKwopCEoZJqo2K4EXGphBTdL6bWABquuThfmoYIQeormwneI3J9R2BhyRr8KtjRTcZC8
-	 miFNQueFZLMd+Bu5MMskFRVvbuNm7Squs45PWBGZiu3cjntOzJJ6oOlwbTkOcRpcddfGJ
-	 6d0jP+MMqyvTmc0yb9LEFFPXeqrhmQf0vjkld1B/EG+p6IsvOOXiKsvv2Wg1Z88pat0aL
-	 zMVHqAcqfJdvnDq6KMxFr/+UE9rn1cDCmiJbDyotJByaD9zJCLwSeFVsNZeSKcXfr/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435105;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+meVkULPgwhGknbNX676I4hnJp1e0Fc2x+6KFZGoDQ0=;
+	b=mx4bnpOn5QB9hQcwqOhEcgt9aBpJ/qGhWqYvGEmq5iESXm3NCO5jkhzYclpjNjQEEfC1
+	 QgRNtFl0gQtOshoMjI+6r/HBC2y3NCIFl/Y4qXfLynWyqwsiAJQ0PfnlPcDSLsqDR8IjT
+	 S1eTN4BESZn2qWvWtysv4TStLG6xFvyIICmHNkiiMp4LKgcU7fyo/3AjZ8kEw27UOJuN2
+	 wIwis/rHbKppIrnBzFVSDBTukOtkIkjdoFsigKVb1W/vh0wurQg3AkkgCmCMQLzP/WQxS
+	 t6WNabSlHKjsIYnWQMfWQ00NcDYkRytIFw2eGiH1VrKhdVVmOOY2ZahsabATlAL7gEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAMvnwI3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPyCdNxj;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C517606A321;
-	Wed, 16 Dec 2026 15:30:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFFD606A322
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:31:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AFFD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAMvnwI3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5AE1F01569;
-	Wed, 16 Dec 2026 15:30:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435040;
-	bh=kXU+kLMOB/h6aACRHeW8rL/zMoknE8IbNnyXoUYmZPU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BAMvnwI3QKTX4LRVMWuKl0H9HLSIaybwZUzoaByXB4gom/agQFMhtBFkcbQP3ODrq
-	 ozEcGcMeAXtAn3Y2+kL5p6wf2ekV51OPvWMBlUdJjeswBq1STWW9OOwqYdh77QLuTI
-	 Aio4aOGYStnwhyZLRHQqxxHbsD6ezRmlUgWMl1/6p3drtAgFoXUld/7YzvswIu7q/m
-	 zyqIj/hAV4HdzaZHm5gSh+sAa7AW7/JmD2imsEbC5O7gOl4rVAtYI5t7zxL3wKkhko
-	 ibvq0XhaW/nYoLSJ1xbZQNSjW6xa5eHKBdvNmmRcd0HTi+RkmE1YcojWDEK//eTJgF
-	 ju4CnnkAFsSFg==
-Message-ID: <sashiko-outbox-273330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 03/10] filelock: block new delegations after a
- recalled one is removed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hungyu Lin" <dennylin0707@gmail.com>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>
-In-Reply-To: <20261216150730.96063-4-dennylin0707@gmail.com>
-References: <20261216150730.96063-1-dennylin0707@gmail.com>
- <20261216150730.96063-4-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPyCdNxj
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so15826865e9.2
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:31:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797435104; x=1798039904; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+meVkULPgwhGknbNX676I4hnJp1e0Fc2x+6KFZGoDQ0=;
+        b=zPyCdNxj3ONp3yW5ynpxCw9Z9ntQhMyxZomc1UtDSfvG/byMOGxyu+thzR9E6gzRb5
+         6N0NzUNpDxdyhW/tj1iG3FI+z+my4evJJMvrD0OiMev2ckipfdOv5yt7vAjLGE4qRYUX
+         Mk18/EwbzzwuVHx9lSRVz8iAGJD4eUURtgOC4O1Eq8XmrLcCi+ThpJk8CEI9gRjxizsZ
+         6wNU1/ChwuPjg4i5GEe8irIDgdaXSnbgA3y72zwmSOmDkjflxCGAsfbpahtDMBiuLHb2
+         SZoWO4QeyFSehYdZaLTLiNIbf7fVaFsX8ca0X2udlmvS24znztWec4slDG38ZsNYg3Kp
+         39WQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797435104; x=1798039904;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+meVkULPgwhGknbNX676I4hnJp1e0Fc2x+6KFZGoDQ0=;
+        b=jL7hh7Idrvl2v+a8RjeUDHqtN2OEr26Gn13oLr4IPavVVYD2z61KCe/Kgw4AlvTLC2
+         kS5llHW0QtI3aHmB+uvgSCsZgVPUJNggDXuYDkXTL8PaWi3H5NY+MPsCjGZtNIYyaA/g
+         sxP5k/deHLecxGx9CHaeXl5kt7DV8cOJWoFK7IwSfUoXWAQq1+0vUynmCGFC6arnw2G9
+         exbh9MneslHbmqurdyEmQK7oCb1s2p+Oreg5lAGt7DJ1FJqtlNaa7P5IQ+RZo3vKKojX
+         dtSOwWd3Oj1cem07mjhyjzfnm8HL5V1vw3Qjt9uzKgBvbG2FY2R5q2QelHORtPrO+UNV
+         Cm9g==
+X-Forwarded-Encrypted: i=1; AL+hErHi8taxq+PJdM1HNCIVCv+p6FS9ppB7PPYz+3Uc+EEP8iEE4xKpCQxEDF6jXldFJ7+hfs/CUjL7oPpZHEIqkBr5Atk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPzyAMaFU3UQai7MRwtuifX0HeQ+Drn7QIuYat8Qodz3WOXiB/
+	nzE3zRu5bF+i+kbEPLOAi+Kty9ef0/eg9FSg9Jtkj1sK5DX5qADzkdQB
+X-Gm-Gg: AZFdTZeDEHJQwQpOHLGi7y+bUWYH16x5UVud8tJuFRj0JqTmKHTpN7uy+qDaiuUN5fI
+	/8XlnJmi9QgjiUnN8vdg+z2C8thK6hX6WKsPtW8hInQpaj3YoEUz036ZnbltJd3RemvtJK5q/pa
+	IoMi9sbyUhBxfvA1PJfGcxgyIicsvapz0C8ny98sJLrhIBmz8b0QtRqMvhw8EtfNNdfOkjbavKD
+	RE0Lvc/NypkilLSHCwY8dl+2Jd/bbEKHwm1SiCKPS3HGyuhMfW8bFhPksebECXBNrHhDwle605v
+	r8pFymeW05j7b1aElgmXYjXWdNhZL9do+zAhRWog20zzTCqJBFnb0gBM3QQLAOMlPPsTnh8EVI6
+	nbm0Fmls0BzV3wHr3hGg335yTKOd2p/8CEq8RduW/JFY8rpzqB4qCAU25EBDaoqVH2u+UwKh62R
+	6otpGukbk6VBndoQWSohnfYQSBE8rEbPvNDo5TycJzNwVUvwRXGBc5Z3DxX0p6Xwf5F9+i79xSx
+	W5ZAFfv9jkz1BrNqJKRp9rTeOfgcwf2OoI3z0v0T2MG82lILYNP0aYW4A4bpxy6w2O6fRFNOjsO
+	UyFm8rdI1eulbabol4eo2SwbCs2ME7VS02jYZRw5vYoHW/Y46ZlbxK/F6j7RM/vJ51W/7pOw3yg
+	Yz3lB3ulFik4=
+X-Received: by 2002:a05:600c:1d2a:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bd936a263cmr49471655e9.10.1797435103889;
+        Wed, 16 Dec 2026 07:31:43 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9281374esm31827235e9.0.2026.12.16.07.31.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:31:43 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:31:42 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>,
+ deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
+ Gruszka <stf_xl@wp.pl>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
+ at build time
+Message-ID: <20261216153142.043ad2ff@pumpkin>
+In-Reply-To: <20261216092130.58e4b857@gandalf.local.home>
+References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
+	<20261215155952.40471032@gandalf.local.home>
+	<20261215222547.2715a8a8@pumpkin>
+	<20261216092130.58e4b857@gandalf.local.home>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,173 +113,30 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:30:38 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] filelock: downgrade and upgrade bypass delegation recall
-  blocking
-- [Medium] filelock: unprivileged F_SETDELEG can saturate shared bloom
-  filter
-- [Medium] filelock: uninitialized stack fh in delegation_hash() on
-  CephFS
-- [Medium] filelock: bloom lock contention and duplicate nfsd work in
-  lease paths
-- [Medium] filelock: sleeping delegation_hash() called under exclusive
-  i_rwsem
---
+On Wed, 16 Dec 2026 09:21:30 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-commit 63a38dfd0c47388190827cc070abd4d9397c69e9
-Author: Hungyu Lin <dennylin0707@gmail.com>
+> On Tue, 15 Dec 2026 22:25:47 +0000
+> David Laight <david.laight.linux@gmail.com> wrote:
+> 
+> > Is it worth putting that code into the module loader?
+> > It processes the symbol table, elf sections and relocation information
+> > while the module code is still writeable.
+> > It could probably use the relocation info from the mcount section to
+> > directly patch out the calls as well as determining which symbols
+> > (if any) they apply to.  
+> 
+> You mean on the user space side of the module loader?
 
-filelock: block new delegations after a recalled one is removed
+I've not looked at which bits do what.
+But I thought most of it was in kernel since 2.6?
 
-This commit records a breaking delegation's hash in the shared bloom
-filters when it is removed in lease_modify(), and rejects new
-delegations in generic_add_lease() when that hash is blocked.
+David
 
-> diff --git a/fs/locks.c b/fs/locks.c
-> index 61f33e70c873b..1ea8a38090043 100644
-> --- a/fs/locks.c
-> +++ b/fs/locks.c
-> @@ -1640,6 +1640,9 @@ int lease_modify(struct file_lease *fl, int arg, st=
-ruct list_head *dispose)
-> =20
->  	if (error)
->  		return error;
-> +	if (arg =3D=3D F_UNLCK && (fl->c.flc_flags & FL_DELEG) &&
-> +	    lease_breaking(fl))
-> +		block_delegations(fl->fl_deleg_hash);
->  	lease_clear_pending(fl, arg);
->  	locks_wake_up_blocks(&fl->c);
->  	if (arg =3D=3D F_UNLCK) {
+> 
+> -- Steve
+> 
 
-[Severity: Medium]
-Does restricting block_delegations() to arg =3D=3D F_UNLCK let a downgrade
-and re-upgrade bypass delegation recall blocking?
-
-When nfsd_open_break_lease() breaks an F_WRLCK delegation for read
-(NFSD_MAY_READ), it sets FL_DOWNGRADE_PENDING and returns -EWOULDBLOCK
-without holding i_readcount.  If the holder downgrades to F_RDLCK,
-lease_modify() skips block_delegations() and clears FL_DOWNGRADE_PENDING.
-
-Before the retrying NFS client returns, the holder can either unlock
-(with lease_breaking() now false) and take a fresh F_WRLCK delegation,
-or upgrade directly in generic_add_lease(), where the my_fl !=3D NULL
-path jumps to out_setup before delegation_blocked().  That also lets an
-existing F_RDLCK holder upgrade to F_WRLCK even when the inode is
-already blocked in the bloom filter, starving retrying NFS readers with
-NFS4ERR_DELAY.
-
-[Severity: Medium]
-Can an unprivileged local user saturate the shared bloom filter and
-block delegations for other users and nfsd?
-
-vfs_setlease() lets any file owner use F_SETDELEG without CAP_LEASE.
-A user can loop over short-lived owned files, taking an F_RDLCK
-delegation, triggering FL_UNLOCK_PENDING via open(O_WRONLY | O_NONBLOCK),
-and closing, to fill blocked_delegations via lease_modify().
-
-Once saturated, generic_add_lease() and nfsd's __alloc_init_deleg()
-reject delegation requests with -EAGAIN across other users and remote
-NFSv4 clients until the filter ages out.
-
-[ ... ]
-
-> @@ -2055,6 +2058,9 @@ generic_add_lease(struct file *filp, int arg, struc=
-t file_lease **flp, void **pr
->  	if (is_deleg && !inode_trylock(inode))
->  		return -EAGAIN;
-> =20
-> +	if (is_deleg)
-> +		lease->fl_deleg_hash =3D delegation_hash(inode);
-> +
->  	percpu_down_read(&file_rwsem);
->  	spin_lock(&ctx->flc_lock);
->  	time_out_leases(inode, &dispose);
-
-[Severity: Medium]
-Can delegation_hash() read uninitialized stack memory when encoding a
-CephFS snapshot directory?
-
-delegation_hash() (added in commit "filelock: move nfsd's delegation
-bloom filters into file locking") passes an uninitialized stack buffer
-fh[] to exportfs_encode_fid() and hashes the result with jhash2().  On a
-CephFS snapshot directory, such as via NFSv4 GET_DIR_DELEGATION,
-ceph_encode_snapfh() reads sfh->ino before assigning it:
-
-fs/ceph/export.c:ceph_encode_snapfh() {
-    ...
-	if (no_parent) {
-		if (!S_ISDIR(inode->i_mode))
-			goto out;
-		sfh->parent_ino =3D sfh->ino;
-		sfh->hash =3D 0;
-	}
-	sfh->ino =3D ceph_ino(inode);
-    ...
-}
-
-This copies 8 bytes of uninitialized kernel stack memory into
-sfh->parent_ino, causing jhash2() to read uninitialized memory and
-produce non-deterministic hashes.  Zero-initializing fh in
-delegation_hash() prevents hashing unwritten bytes, and
-ceph_encode_snapfh() should assign sfh->ino before copying it.
-
-[Severity: Medium]
-Should delegation_hash() run while holding exclusive inode->i_rwsem?
-
-On overlayfs, which routes delegations through generic_setlease(),
-delegation_hash() -> exportfs_encode_fid() -> ovl_encode_real_fh()
-performs a GFP_KERNEL allocation, and on non-upper directories with
-nfs_export=3Don, ovl_check_encode_origin() -> ovl_connect_layer() can
-trigger copy-up I/O.  Doing this under exclusive inode->i_rwsem stalls
-concurrent writes, truncates, and metadata operations on that inode.
-
-This also recomputes the hash under inode->i_rwsem on every nfsd grant
-even though nfsd4_file_hash_insert() already cached fi_deleg_hash, and
-on existing-lease updates (my_fl !=3D NULL) where lease->fl_deleg_hash is
-discarded.  Computing the hash before inode_trylock() or reusing nfsd's
-cached hash would keep inode->i_rwsem hold times short.
-
-[ ... ]
-
-> @@ -2104,6 +2110,10 @@ generic_add_lease(struct file *filp, int arg, stru=
-ct file_lease **flp, void **pr
->  	if (!leases_enable)
->  		goto out;
-> =20
-> +	error =3D -EAGAIN;
-> +	if (is_deleg && delegation_blocked(lease->fl_deleg_hash))
-> +		goto out;
-> +
->  	locks_insert_lock_ctx(&lease->c, &ctx->flc_lease);
->  	/*
->  	 * The check in break_lease() is lockless. It's possible for another
-
-[Severity: Medium]
-Does updating and checking the shared bloom filter inside lease_modify()
-and generic_add_lease() add lock contention and duplicate nfsd work?
-
-lease_modify() now acquires blocked_delegations_lock under file_rwsem
-and ctx->flc_lock on every recalled delegation unlock, and
-delegation_blocked() acquires it on 30-second swap boundaries under
-exclusive inode->i_rwsem, file_rwsem, and ctx->flc_lock.  Because
-blocked_delegations_lock, the counters, and the bitmaps share
-cachelines, recalls serialize and bounce cachelines across unrelated
-inodes.
-
-For nfsd, this also duplicates work already done outside those locks:
-__alloc_init_deleg() already checks delegation_blocked(), and
-nfsd4_cb_recall_prepare() already calls block_delegations() before
-nfsd_change_deleg_cb() -> lease_modify() calls it a second time,
-doubling spinlock acquisitions and bd->entries updates.
-
-In addition, userland F_SETDELEG has no pre-check before
-do_fcntl_add_lease(), so every blocked request allocates and frees
-file_lease and fasync_struct and acquires inode->i_rwsem, file_rwsem,
-and ctx->flc_lock before returning -EAGAIN.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216150730.9606=
-3-1-dennylin0707@gmail.com?part=3D3
