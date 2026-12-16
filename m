@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404343;
-	b=f32cgYA8gJeWuH1kKg2LWXZRdt7zZ58my7Qkd3W4NBHVEilgVxPuJj2lDBtJGSNdsJ2X
-	 Ape5zmBUNzb1TzR6bB20oK/nPzel5VRI9e2UywR9v2mdNr7vkJRz1XOxr+IFole7XFAhJ
-	 ha874UIVIOE3xzPYelGqftfXFScJWlAJGZ9qHE16WxA/myvO00dwtSbz3EstaZEpJBE8l
-	 GqBZ2odU1fPCmGUzXdxr4p1HFAGnpqVvC1ChRGkXBZ6Wx9zZfZYNQMDUr7D4k5H508AgZ
-	 e7yXX1az4O6HZdoApUG2P1r31dYkUQCaMlSILeQYHU7junzjYM5WdSGnwKo1ylHeQCQ==
+	t=1797404865;
+	b=d/igjqNes7omigF0nrKHt0mabe5rg31PpHTEbzfNaQPGKsa9LOLodt1L1mUFZ5EsRyF/
+	 irjfJoE16XHL+SX9yRuzoK+l1DwR4IuSi7qTpE4yb7UMGY5VJS2Vgl5qoyiNCDY4me7FK
+	 Gf7Rt9+idof+O4bBhpgIUU4z5h4YeDtGKtpLDRg+u8jr0f+RtUcOB61xsr3sSPIYHVj9a
+	 NdicFMiLqhSNdaGfTqECK8GJn8eW17nBrM2CxyY71OBJWGn1w8CAvNQr46S15ZSrMvQOZ
+	 k4OhtO816o7MAnmBPLETfjoPgz/knZiiM6QwwPNFZxZSST38Fu6bo4KGIY7d9gpwllw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404343;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=XUQl83Wql/CE7slM3FLEndWA3tkHasJbgmCzc+1lbM8=;
-	b=FeV+9JCB7r+aEsFh9KBv1I0oC1Rp7uCaxi9Mqif3Gr5NTXFSRPiEwbqSWPTiU9ra7vLz
-	 lUB8h0fNJvx9Ycn/1A4b5K9lMvBuK4gsgGDomvWo2We0zhICyqehq6N7dhl+ctJMQDsON
-	 ptdPyeSgrzWgqvji6svxbdo9byjVmrdCRj07q4IUKItnlJ+5kOG4ttyPOFDXgU7Cs4iu/
-	 Cvd441FKp6Xq3ESc/App2yi6iEOUqfi0RQTdh/Vp4t4g3vffDR2Dd6n73vmn45JY46SZ4
-	 ZZzlrp92DYxj2bRVIC+6ZyI37+uNSRZIL6FigucJP1nojTl4vLqXOKSdgLs0BvHKM2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404865;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Rsj2foh1lK6wfLyXG/+KVrXv5Jg09cu3iC8RS4R1LIU=;
+	b=uWzpazgiwB6CYtTrIpUTwqyBsjrirTP3dqxxKJ/cESAhJw40Y+xDN5tms03tRX520XR6
+	 PWW5zzA6jcNMJ2VagONZ4n5WPc9odk49WzMLKubW/+PcNq/TfTrkBNoT5Ps7B0aDbF4gO
+	 Ov+GGTxxlxVgjEQdiEGLB9u5wqUpqYtAD0IctCr9eRloqPcV6beTINMbDOep96xty+ryy
+	 GwwkoOCa31GZ6iiz1Ungp/o276/y39k2Txa+8gOCSyM0GpW5bA0XmH8GDi3jbcY4cp2jO
+	 1NckFTaWUnIV95B+lQQC6Iqj51HeBPzKzsO+bMei/Dq0bE2yb0FWMtaoXnq+csvTUFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SbquNlD2;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nprfl2DG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9DB606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC9DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1D7606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SbquNlD2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797404341;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XUQl83Wql/CE7slM3FLEndWA3tkHasJbgmCzc+1lbM8=;
-	b=SbquNlD2AQQdb5dEtU97et1f+cyKAQU34O47ZgsqExzwTt2KANLppdL9DukGnObWxDn+Xe
-	D36dOQlEG3uCGcEfHxhraSK/tTZPS/7t4KCsf+SGXETn/5NlvL6b3AL3A38XR+ocs8hlA7
-	V1pouTyICJNt/77Qm5YyZ1iwEAYORuY=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-618-Nut-3UB-M7uUeji_Aef4Ew-1; Wed,
- 16 Dec 2026 06:58:59 +0000
-X-MC-Unique: Nut-3UB-M7uUeji_Aef4Ew-1
-X-Mimecast-MFC-AGG-ID: Nut-3UB-M7uUeji_Aef4Ew_1797404338
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3ED9A195608A;
-	Wed, 16 Dec 2026 06:58:58 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 1EBE358E;
-	Wed, 16 Dec 2026 06:58:55 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	Tomas Glozar <tglozar@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Costa Shulyupin <costa.shul@redhat.com>,
-	linux-trace-kernel@vger.kernel.org
-Cc: Gabriele Monaco <gmonaco@redhat.com>
-Subject: [PATCH v2 2/2] rtla/tests: Fix ldflags for unit tests
-Date: Wed, 16 Dec 2026 07:58:12 +0100
-Message-ID: <20261216065809.74085-6-gmonaco@redhat.com>
-In-Reply-To: <20261216065809.74085-4-gmonaco@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nprfl2DG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD021F01562;
+	Wed, 16 Dec 2026 07:07:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797404865;
+	bh=Rsj2foh1lK6wfLyXG/+KVrXv5Jg09cu3iC8RS4R1LIU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Nprfl2DGSfx8mDaIELD4MFRs5BxgSzjVtXZ9IzeSkB6wW73JTry4cy+pbsk0IcdfK
+	 z9GPfIvasqlb/181cM7XuFz8Q6DnbqMd98/g6Zprid/4dcxBRLzStsadg6cKyC2O9a
+	 ekrxgXCb3c6bJoOeLGTs+E3VqgeelGwY0ulkYGCDhNEhOUbbknO7IzZyHYYiY5UqNn
+	 diAQHRa3FFG7KDoTTby0KpLIkuIG0k7AH0eIBMCuvasbmCfcl5cU2xayavjhe7CE5K
+	 G1PvyD5lc5EnlahXU8sEsrNJh43I44gtNya/E7LHjbHWJAkb8S3q5024m7pygsN1z4
+	 COABa84HQdNUA==
+Message-ID: <sashiko-outbox-272353@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] tools/build: Fix ldflags check for libcheck
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gabriele Monaco" <gmonaco@redhat.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261216065809.74085-5-gmonaco@redhat.com>
 References: <20261216065809.74085-4-gmonaco@redhat.com>
+ <20261216065809.74085-5-gmonaco@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -82,44 +60,54 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-X-Mimecast-MFC-PROC-ID: 2gK0W27QtahiwB0xzB3WvBp2jBXKlxQz-ijp9s6iQa8_1797404338
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Date: Wed, 16 Dec 2026 07:07:44 +0000
 
-The unit tests use libcheck and hardcode the -lcheck flag, this however
-doesn't work on Debian derivatives.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tools/build: feature-all fast path falsely enables
+  feature-libcheck
+--
 
-Set the appropriate flags with PKG_CONFIG appending them to the target
-only.
+commit c2b96dff35d7722225b40a1cf1bd22616c6b7f92
+Author: Gabriele Monaco <gmonaco@redhat.com>
 
-Reported-by: Steven Rostedt <rostedt@goodmis.org>
-Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.local.home
-Tested-by: Steven Rostedt <rostedt@goodmis.org>
-Fixes: 3a4080e5e426 ("tools/rtla: Add unit tests for utils.c")
-Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
----
- tools/tracing/rtla/tests/unit/Makefile.unit | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+tools/build: Fix ldflags check for libcheck
 
-diff --git a/tools/tracing/rtla/tests/unit/Makefile.unit b/tools/tracing/rtla/tests/unit/Makefile.unit
-index 839abda64b76..26d7df1254a3 100644
---- a/tools/tracing/rtla/tests/unit/Makefile.unit
-+++ b/tools/tracing/rtla/tests/unit/Makefile.unit
-@@ -3,8 +3,11 @@
- UNIT_TESTS := $(OUTPUT)unit_tests
- UNIT_TESTS_IN := $(UNIT_TESTS)-in.o
- 
-+$(UNIT_TESTS): EXTLIBS += $(shell $(PKG_CONFIG) --libs check)
-+$(UNIT_TESTS_IN): CFLAGS += $(shell $(PKG_CONFIG) --cflags check)
-+
- $(UNIT_TESTS): $(UNIT_TESTS_IN) $(RTLA_IN) $(LIBSUBCMD) $(LIB_STRING) $(LIB_STR_ERROR_R)
--	$(QUIET_LINK)$(CC) $(LDFLAGS) -o $@ $^ $(EXTLIBS) -lcheck
-+	$(QUIET_LINK)$(CC) $(LDFLAGS) -o $@ $^ $(EXTLIBS)
- 
- $(UNIT_TESTS_IN): fixdep $(LIBSUBCMD_INCLUDES)
- 	make $(build)=unit_tests
--- 
-2.56.1
+This commit drops the hardcoded -lcheck from FEATURE_CHECK_LDFLAGS-libcheck
+and instead queries pkg-config directly in the test-libcheck.bin rule.
 
+> diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
+> index c010049d97207..0aa394f8683d8 100644
+> --- a/tools/build/Makefile.feature
+> +++ b/tools/build/Makefile.feature
+> @@ -182,8 +182,6 @@ ifneq ($(PKG_CONFIG),)
+>    $(foreach package,$(FEATURE_PKG_CONFIG),$(call feature_pkg_config,$(pa=
+ckage)))
+>  endif
+>
+> -FEATURE_CHECK_LDFLAGS-libcheck =3D -lcheck
+> -
+>  # Set FEATURE_CHECK_(C|LD)FLAGS-all for all FEATURE_TESTS features.
+>  # If in the future we need per-feature checks/flags for features not
+>  # mentioned in this list we need to refactor this ;-).
+
+[Severity: Low]
+Can removing FEATURE_CHECK_LDFLAGS-libcheck cause the feature-all fast path
+to falsely enable feature-libcheck when libcheck is not installed?
+
+When FEATURE_TESTS is set to all (as in make -C tools/perf feature-dump),
+libcheck is included from FEATURE_TESTS_EXTRA.  Previously, -lcheck in
+FEATURE_CHECK_LDFLAGS-all made test-all.bin fail when libcheck was absent,
+falling back to individual feature checks.
+
+Because test-all.c does not include test-libcheck.c, test-all.bin can now
+succeed without libcheck.  The ifeq ($(feature-all), 1) branch then sets
+feature-libcheck to 1 without re-checking libcheck, recording
+feature-libcheck=3D1 in FEATURE-DUMP.
+
+Adding $(call feature_check,libcheck) under ifeq ($(feature-all), 1) would
+fix this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216065809.7408=
+5-4-gmonaco@redhat.com?part=3D1
