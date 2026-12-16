@@ -1,71 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379231;
-	b=OXWgs0RwMQgyeiZCf9YFbOI0Bk4cMl204ZP3Y3e9RXiF5ytAaHeNmq7wCReX2vuzmAwQ
-	 op6JgOJ8dWB8SdVP86ofPR+r0wGmqR+c2lNDshGejNNGCS0y8WTJkkeYtMisXmORqsrke
-	 fXIuk+QOFiDL5uPZShdXs7pQruQAot4boWvI/ltCkBNgPXENetIgB1Oc9T3k/0mAkcxg3
-	 GSBhWhITu/1C/qoDVnXVMsWG9AX+4UwWVrmdY3R9Q1ji40IoQLT5vd0Mgk47L8NDuKP+Z
-	 q6EihMxvouBwkd5kDqcsqvGmOdxAAZQaXgdLdltNFdlfn9V0Wt8PpqBGVmTIvVOsVMQ==
+	t=1797381493;
+	b=oO1tn3Pjq4pwDNv7iCmlAJ2f+X9cs7EgGaqnZi1gpYLMab07Q4LK6Euz0LhJl5wKs9I4
+	 aLJ3MBuCLu6w6gpOT1Pb6YsaQJP9DG04q1l3BPeFX8v+bKRMXV3e3uF5NtwLEexPW8SRm
+	 U9kJO79o5AnoNmWZS0sQmcfdSrJwcpzibznF5aibAbbqJLxZS1NRBNm0CiSxYUfD8eoKW
+	 eFnQ+wiRnqL4eB8eYWxhJp/YZ4rAwZu0oEREt01mZLwIMwx6LOcFq7dXKHP/xX/2zJ3BZ
+	 J4eoTEOK7nW+UJ4RILV9kUTSdJop21XBwgiUG9nd90vtBZgm3EpiMnqrtnkMMu1KhSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379231;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381493;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
-	b=N/CfW9cmDkyoNjLOPIwdZ1sVBiYevD6kT47w789NkMtldYbyQPu6L2kzHgc+XUwFUNv7
-	 uFRP2seyOgYdDtk69YkeoCeccVzmbhBvD4ebBNm9NFwCNcH517xPzd8ddPmq/GjBuUbTw
-	 rlovxpmg2aJTnGNhKSZVOlbBNACAAEW8gdjuqxPx4ZlVa4WVnT1MmYbkV9E0nN3JHoLxP
-	 UxmT1kfSs3L9VGpNY0veF+uGBUT1djRiC96z3YY2cxL5jUMKN4PDN8zNpMnJB8BBGwKMj
-	 fYOCLv1NYcd+O4uC7W95u/bB7qzyGcLNG4RNlD25Eaji4+UFgojVbM2turvbT3nTXcA==
+	bh=e36/l6NbDgiYKh0DfoYO32CEytnUm6CEFzUH3ERIYBM=;
+	b=VQxfMEEqXJ+8vWZX/SSXwFcluqi1AP80CCkrwy1vUcj1Xa8S8oRTJyOUgXNgwPGAzgDN
+	 0a5PqrAVfGWFw+pGgqwcuWBhPKKo2/e0FZnyG4cUoOK3j09BgCA4FkDzCJiM23mrgtx8q
+	 1P6Q4cXe/ysfY3HFoOlensniikZm+N4aCahju6lUTmSU384emW/J3OMD+GlnxqwN8FflI
+	 V8brWaJKeKevdcyfIL4KW6i6QJ9A9g2SR4CAWlbx8w41Bq4BexNkEMwF20aq1Zx5s59x/
+	 RoHqKavBTkDvUs45zD1tJPqMFQJkgSJxqbp+jthfiHfRfQQOgv3G/aCca+x1TUGj9bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KweD20z2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63CC606A31D;
-	Wed, 16 Dec 2026 00:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEED606A322;
+	Wed, 16 Dec 2026 00:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A5D1F00936;
-	Wed, 16 Dec 2026 00:00:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797379231;
-	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mbXRvaistLH//QrF8XJKT0Q2DB5ccURIP4jtcewbVMNfDESpYIZGgVN3r7XgEkmt2
-	 Dt63OhlSfKPCjloSCBtVyg6VgvzgH4yHNipQ39pHCFD1BB8W/BoOTOPKi3zo5W/MIO
-	 sLHGHUEVCrUNZVhZJVUY7McaWX2FEzwNXFZ7hpz4=
-Date: Tue, 15 Dec 2026 16:00:29 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Barry Song <baohua@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Dave Chinner <david@fromorbit.com>, David
- Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Lorenzo
- Stoakes <ljs@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Muchun Song <muchun.song@linux.dev>,
- Kairui Song <kasong@tencent.com>, Axel Rasmussen
- <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
- <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-trace-kernel@vger.kernel.org,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>, "open list:BPF [MISC]:Keyword:(?:b|_)bpf(?:b|_)"
- <bpf@vger.kernel.org>, Ridong Chen <chenridong@xiaomi.com>
-Subject: Re: [PATCH v7 7/7] mm/mglru: add tracepoint for aging
-Message-Id: <20261215160029.d50f620308ca5e3dc4e14ede@linux-foundation.org>
-In-Reply-To: <CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
-References: <20261104130817.849089-1-ridong.chen@linux.dev>
-	<20261104130817.849089-8-ridong.chen@linux.dev>
-	<CAGsJ_4y_Ay0mYO3ic72oepjtW6KYf2sKRXEHb3Ff8uwKrOJZjQ@mail.gmail.com>
-	<4f830c30-f99c-4f75-851b-1a3f6d1342b1@linux.dev>
-	<auvisj8NeTJ8FunG@MiWiFi-R3L-srv>
-	<CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KweD20z2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519C91F01562;
+	Wed, 16 Dec 2026 00:38:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797381493;
+	bh=e36/l6NbDgiYKh0DfoYO32CEytnUm6CEFzUH3ERIYBM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KweD20z2xPc2q1cVek6e2O4IiASq5NcPmzbL261du2EssqyboPX6JkGcDof3HLpTN
+	 pGV/TgEuz6tGq92V8IrIE0dkvKoZeInjKkgk9xRsqEbYIg4oW+lJYtZ1r8cHOEa82l
+	 ttb88D/zm+79lRCKv+b3ccB0qN0bKsWi/uLt2y57SuWlI+R+wY+3Y3xkCKZMPNwq4D
+	 B5JftKaWbH+otuj28sp8LjNelx/OSRc7X9b/6e60TmWgnznJTj7IsKGDZLHs52Ism5
+	 BZptLxXDKOez4YTgPYNR0Ak/ugiXeTJ+EKggX09oF+n1frTUtokxtPzGwwg3ZJuvnG
+	 b+2op+tM1hjLg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: rostedt@goodmis.org
+Cc: linux-trace-kernel@vger.kernel.org, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/4] tracing: Publish trace_buffered_event with release barrier
+Date: Wed, 16 Dec 2026 09:38:09 +0900
+Message-ID: <undine-1797381489481069659-33d70136f31c5a66@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261215163924.38e75e1c@gandalf.local.home>
+References: <20261206215935.55714-1-mhiramat@kernel.org> <20261206215935.55714-4-mhiramat@kernel.org> <20261215163924.38e75e1c@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -74,37 +57,28 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, 5 Nov 2026 11:33:50 +0800 Barry Song <baohua@kernel.org> wrote:
+On Tue, 15 Dec 2026 16:39:24 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-> > > Updating it would be fine with me, but I'd slightly prefer the current
-> > > output, to keep it consistent with the debugfs lru_gen_full file. It
-> > > also prints a fixed window of MAX_NR_GENS generations from the oldest
-> > > to the newest, marking the ones below min_seq with 'x'. The event
-> > > reports anon_min_seq and file_min_seq in place of the 'x', so the
-> > > generations that don't exist can still be told apart, and they always
-> > > read 0. Keeping the same window and order makes it easy to compare the
-> > > event with debugfs, e.g. when looking at both while debugging.
-> > >
-> > > That said, if others such as Baolin, Baoquan or Kairui also prefer
-> > > printing only the existing generations from the youngest to the
-> > > oldest, I'm happy to send another version with that change.
-> >
-> > I like oldest -> youngest a little better because when I am thinking
-> > about MGLRU logic in my mind, I would put min_seq in the left, max_seq
-> > in the right, then wrap around from right to left.
-> >
+> > trace_buffered_event_enable() allocates a per-CPU page without __GFP_ZERO,
 > 
-> OK. We have both left-handed and right-handed people
-> in the world. Somehow, I feel like a right-handed person
-> trying to write with my left hand when reading from
-> oldest to youngest. But I'm perfectly fine with that!
+> Would this still be needed if we allocate with __GFP_ZERO?
 > 
-> Thanks for sharing your thoughts, Ridong and Baoquan!
+> I think we should anyway as we don't want stale data in the event as well.
 
-I don't bekieve anything came of this.  Someone please send a hotfix
-against 7.5-rcX in January if we want to alter this presentation in
-7.5.
+Yeah, even if the writer uses __GFP_ZERO + smp_wmb() / smp_store_release(),
+the reader still need another barrier on weakly-ordered arch (such as
+arm64), especially for hot-path which uses __this_cpu_read(). To fix this
+in the writer side, it needs to use IPI to set the per-cpu variable.
+
+BTW, `READ_ONCE(*this_cpu_ptr(&trace_buffered_event))` looks a bit ugly. We
+eventually need `this_cpu_read_once()` macro for this kind of use case
+(update per-cpu variable from other cpu).
+
+Thank you,
+
+
