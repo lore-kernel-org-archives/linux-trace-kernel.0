@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392221;
-	b=anm1zOMZZBM2NFPmpS9HM4M7BybOxyXdBZWES5Aa2grreaXvelBbz9a5PhDjyzYxYk9Y
-	 7AR0pfmsex4Sh6VFoGwoIJvtQjUW4XWtqWTmZpvN/DidhOU/JnDg9+Bga2jR6/N+SX0rO
-	 IGB42Ig7B9j+540n/bSgt1z083dIgKMxBhgdne8JlXN99MiXgU+UYoJ0B11fAZ8AV+n8T
-	 8w8nstZT7WzTP2vFnDUJ7/pTix63fyZGCky/L6KGHKAcT8QyTm8b+6GfxKXKt6L5TMsyN
-	 F6be5jeo+7gmV1ipj/3k8jh7b+rQwTTd0okh1YGSnu1zmQLZNDaSpY8a7/UmlBGMOjA==
+	t=1797392503;
+	b=Z78pYz56a9fWkvPTS6hUNb0firS1Fw54vWi8TOAQI4FQkp7t3CBrL9NE7cCtE8W2Tfbt
+	 h/uGDipe6H2S4i8IaQbaAqYcujJOBv0YutuwMV8EXOP064lNkf5KXS/Aj/c3EDeXkO7Km
+	 iLBPEuAcWDy1xCCJFWg++d8scFAjOmQphOzIDHFBkzVYwzZUfv/kh498lPx/vVcikgNyx
+	 o/fge/W0Whz6TcsmbxWdD3QUAPRh5E4pu+DuxD+WoAHwUaVZUnH7icwUDXjuChjScVLrW
+	 WOEr9Lx9zzjb0qfmGLQfScoTg5pTW3GgWyVLQM5C/wVwXQDEn+AOObVbJjDDPa3PX2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=p/6m1cAVFsbzZLeH+5f5zDrKoPJBpyByaGoDWjjVf+U=;
-	b=3HdGFholbLWph9iYbLtfc/qJpceraenSg+I2vEw4Il3UB205h4KgCUAy+460TIVws408
-	 g/IHvLdTKeRYnEgR6EmMSAZ7m2wW3y8P1xo+HwTpsFacMMjnGwzAOddq2eDVys7TNrkC+
-	 8MmPqiO0zBFudqYZPw3TQgLcBRqlsk5gfIHd2JCHa4fKVAiKybs3kHk2PZCzWRKDE8uNE
-	 aFaaTcU7XUBCmJQ1QQkp3AJOXGMW38VMeLbFxbz0KGtfvNXc/B+r6Men+KJAhhPZ8KQ+5
-	 F4JAxiHfekOU09UQb1gdNHQP4Wc3DwzG2cVVRl3jsYlCZVCwV/hNJcvQcbg9Ew8xldA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392503;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=67PGGLyOpOS6UFhkYNNM3McLr2NIudz936m7NSXQJ5c=;
+	b=ZF6hVUSidioHXdfLL2co5wpv/XinZpoDrqFAywx/5qtJZMnOaTZzCzp+H7b2y2bZqEJP
+	 q0OSUt0gpP6rYFhkdRz8a3UrSyEqVs6+Tf1QbhfhBngIhInnQzJlswqzIsGsfCtrrF9/0
+	 ibFY2yTLRy1TByw/0lS181745nL/eQvubRIl/D3/xedRqoThRNwIzQM7JGrrLzmobFTFY
+	 ffG5QaCDODrKx9h1b7yc8C+4yGQPx1erXDpT5so96VRPYk/lI2eYegtJOrm8UP0vD2b3/
+	 IHdfPX88y+m+6qK67DGm+Kv/7iRtcd/AVg93SVIQ0W9bW6hC4UCPo0qV78VhGJPGgLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPfBjex2;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IvW52V87;
+	arc=none smtp.remote-ip=95.215.58.252
+Received: from mta1.migadu.com (out-252.mta1.migadu.com [95.215.58.252])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C996D606A321
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C996D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B9C606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:41:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9B9C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPfBjex2
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1038942b3a.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:37:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797392220; x=1797997020; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p/6m1cAVFsbzZLeH+5f5zDrKoPJBpyByaGoDWjjVf+U=;
-        b=hPfBjex2XVvRwT4QmXzEC6HHu7h5sAqZsM3Y8lx8kWMC1hGqUCIHn5ILb/Q40arEZ7
-         hfcLpV1sXN3ZA0kssPHJPKXAy5jvN5vmv5SUrvqpjSGXPDSaxafQhtTlg4+2vtbYW8iG
-         qbG3F3fSu3rHkuV1FVXcGFOughSGZQXcf4HKUpuAWpMWYvAVMAIDAj5rLIJRMLIHSZr9
-         xiLyE7O7r9l3/FKXek0pfFISN1jnEqe097fKELWrSKGZPCQ706kVC55LgIBIvt7d7s/q
-         hiwoYcQhp4CFhvPSL99XE5xueGq4Oz71odxTHXFbT0pzDzT7RagHqNRoc/FPASCWTo1N
-         P+UQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392220; x=1797997020;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p/6m1cAVFsbzZLeH+5f5zDrKoPJBpyByaGoDWjjVf+U=;
-        b=hDe4CyYOQZRqBMCFZVYD9vgsAFhRI2Eb3UY6rbKUb1Hkr5c0UxzzcyfUSGRzSo9Q9e
-         I3EmzL/1FW5PoE51w8uwy9R7qJcXgW2aWh3IxijzsRUBLKgJ7cgUzSvZlvCSRYptLqtd
-         cKU3uzamFnsah2cyEROl8kdBKggXYP7i4eJg/cA4SmsWmt2cVA5eASoEaZs3JGf3GnS9
-         L7hB84WmJr8VZ00WQJmiHKfH4fby1ipDw9xEPLRTFkfnMuGnO21XFVmlItuL/uSjRWOe
-         u5yN0gYBpdGueFeyfjFLPK3JF9QXxmK5GqXTfFKZnWdNBRJYJn5WLqKcdLIzJpD9Gu2C
-         B9HA==
-X-Forwarded-Encrypted: i=1; AL+hErGsURbHe9GG5XqCTc0jBJscYVFvrgH/OzkeoduveaLl/66oKqbo/lF60DxUkO88dW1qOiSfLBxuVF2Y5jgulMfZ5Bk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8gFyeAFFJ/3PGFWtIkHJHxLPDysb3RKXA68wRDDjuWvvSKu8W
-	yLNaGRBJhRUcA6NjV5xJeZmpyXXA7Lp1wRa/u5Y+nZcjWzmZlVyRtfA=
-X-Gm-Gg: AZFdTZfMKUhDVKjwE/+e4+lhEtL/QC12XB5amDovdWPQzt+BhEkdGzjeemDPec2ddIr
-	fbIH2Lq87hYEfYXP3Yk4wpcQGcO6Wm8WWDfiF5vkWFbKszCXKCKmoMX0GU125K+Ng6g7VY+7zis
-	UuU+LATuXyMqQBUozo5nBGu9vCaYj3Ha4pmw029JCIfTCrW1OOcLzPPSwZQlg8TtN5PzmIFiHNa
-	e2ZiytZdtvJFIJnGAzYcN3E2dUH1Tfazb4Iz44mRVBvIe6ekmhOJIIldYJ62Frcb2MB1FZG5Bx8
-	6uH7ji4Jp6xEXI9yBIv74Sx2IFeBevDMYyJDi+juTwPscpnGtK97Cjp1sZYNGDvg91KA/pHqTpT
-	+C1w58GwDejUNnyvnq27/6NPdPJQYLTodGFwfuw8xyoAGZRjKR1d1YaZkeEN437JhpmYxmJTGpv
-	6TQIRout4AZMC0O2L/Jg0u+1Yxv5bmM3dsNgrWlj5r/lPeDyr60Bhvlf2VOMX+43TeqjNBKhN08
-	0pWXoFlWPODG+aWpSNwpZKOKEdVQ8lRfETpnQSHAWGjw6XRYXE2u2RVjQQtKGLjcgPxw9mWCvZT
-	SfjsX6gK03mHlZxi6RJ6rFFeXOZ77Kwjg32b678xlKyuaw4AzZ7RHUYgWtTv7Rv4LMVO6N3S9BB
-	A
-X-Received: by 2002:a05:6a00:800c:b0:88b:9eca:951a with SMTP id d2e1a72fcca58-8f0a0586d10mr749044b3a.1.1797392220091;
-        Tue, 15 Dec 2026 19:37:00 -0800 (PST)
-Received: from Jinwoo-Park.tailf4dc5a.ts.net ([220.73.47.51])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7ab74110sm3487585b3a.57.2026.12.15.19.36.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:36:59 -0800 (PST)
-From: Jinwoo Park <jinwoopark2202@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IvW52V87
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=w37WSEERpn244R9Eox7Vlu72J7d1XF8yulKd6lb3hhg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797392500; v=1; x=1797997300;
+ b=IvW52V87wfddx8KFyswYz/yUbhN38rRl5W2CkJ4sNIw1cKWRiCqoFp64Dxc7aPQ5/c6GseFQ
+ Kwlw9PMcbOTXvD7gRP2q3YVBjvVU/e5WlASnERYLGkx/MRNR1Nd95/EYEaJOmm9ME1WUXM25lAZ
+ 98LZlOx7tMvaZ5eBVhCmaHbg=
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5178c0dc09d81b31;
+	Wed, 16 Dec 2026 03:41:40 +0000
+X-Mizu-Trace-ID: 5178c0dc09d81b31
+X-Migadu-Flow: FLOW_OUT
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+To: bpf@vger.kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	oleg@redhat.com,
+	peterz@infradead.org,
+	ljs@kernel.org,
+	jannh@google.com
+Cc: alexei.starovoitov@gmail.com,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	mhiramat@kernel.org,
+	jolsa@kernel.org,
+	akpm@linux-foundation.org,
+	liam@infradead.org,
+	surenb@google.com,
+	david@kernel.org,
+	vbabka@kernel.org,
+	hughd@google.com,
+	kees@kernel.org,
+	mingo@redhat.com,
+	tglx@kernel.org,
+	x86@kernel.org,
+	gourry@gourry.net,
+	martin.kelly@crowdstrike.com,
+	andrey.grodzovsky@crowdstrike.com,
+	linux-open-source@crowdstrike.com,
 	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jinwoo Park <jinwoopark2202@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] tracing/syscalls: Zero the padding of perf syscall event records
-Date: Wed, 16 Dec 2026 12:33:48 +0900
-Message-Id: <20261216033348.1971-1-jinwoopark2202@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	linux-mm@kvack.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when mmap_lock is busy
+Date: Tue, 15 Dec 2026 19:41:22 -0800
+Message-ID: <20261216034126.786115-1-jp.kobryn@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -101,75 +93,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-perf_syscall_enter() and perf_syscall_exit() build their record in the
-per-CPU buffer returned by perf_trace_buf_alloc(). That buffer is shared
-by the perf handlers of all tracepoints and is not cleared between uses:
-perf_trace_buf_alloc() only zeroes the trailing u64.
+register_for_each_vma() walks every mapping of the probed file while
+holding dup_mmap_sem for writing. As it visits each mapping it may sleep on
+the mmap_lock of the owning process. Meanwhile fork() takes dup_mmap_sem
+for reading. The semaphore keeps fork() from adding a child mapping after
+register_for_each_vma() has collected them. But one process with a busy
+mmap_lock can stall every fork() in the system.
 
-On 64-bit, struct syscall_trace_enter and struct syscall_trace_exit have
-a 4 byte hole between 'nr' and the first 8 byte member. Neither handler
-writes it, so the record keeps whatever an earlier tracepoint record left
-at that offset, for example the upper half of a kernel pointer.
+Remove the semaphore and let the two sides detect each other instead.
+register_for_each_vma() raises a per-file counter before it collects the
+mappings. dup_mmap() checks this counter under i_mmap_lock after inserting
+each child VMA, in case that VMA was added too late to be collected. On the
+fork side, a new flag "in_fork" is set on the child mm's uprobes_state.
+register_for_each_vma() checks the flag to identify when it has reached the
+child too early. In both cases the breakpoint installation/removal is
+queued on the child mm's uprobes_state for deferred fixup after the new mm
+has been fully set up and assigned to the child's task->mm.
 
-Syscall events are TRACE_EVENT_FL_CAP_ANY, which lets an unprivileged,
-task bound event use PERF_SAMPLE_RAW on them, and the raw record is
-copied to the ring buffer as is. The stale bytes therefore reach user
-space.
+On a VM with 8 CPUs, a uprobe was toggled 30 times on a file mapped by two
+processes. One kept its mmap_lock busy through repeated madvise()
+POPULATE_READ and DONTNEED calls on an 8GB mapping. The other called fork()
+and waitpid() in a loop and timed each fork() call. The data below shows
+the median of the slowest fork() during each toggle.
 
-Clear the fixed part of the record before filling it in.
+uprobe action  unpatched  patched
+enabling       204 ms     0.24 ms
+disabling      256 ms     0.29 ms
 
-The problem was found with the help of an AI coding assistant during a
-review of the perf tracepoint code and confirmed with a reproducer.
+With no uprobes, fork() latency stays within about 1% of the unpatched
+kernel. This was measured with one process running the fork() and waitpid()
+loop, and then with 8 processes each running the same loop concurrently,
+one per CPU (pinned). Since fork() now checks the counter for each file
+mapping it copies, both cases were repeated with each process mapping 1000
+more pages of the benchmark binary separately. The data below shows the
+median fork() latency.
 
-Fixes: 53cf810b1934 ("tracing: Allow syscall trace events for non privileged users")
-Cc: stable@vger.kernel.org
-Assisted-by: ClaudeCode:claude-mythos-5-2
-Signed-off-by: Jinwoo Park <jinwoopark2202@gmail.com>
----
-Notes (not part of the commit message):
+forking processes  added file mappings  unpatched    patched
+1                  0                      20.9 us    21.0 us
+1                  1000                  133.3 us   133.9 us
+8                  0                      45.2 us    45.6 us
+8                  1000                 2199.2 us  2222.6 us
 
-Tested on x86-64 with a mainline build from 2026-12-09 (7.4.0-rc6, KASAN):
-without the patch a PERF_SAMPLE_RAW sample of syscalls:sys_exit_munmap
-taken by an ordinary user (perf_event_paranoid=2) carries non-zero bytes
-at offset 12..15 of the record; with the patch they stay zero. The build
-is warning-free. kernel/trace/trace_syscalls.c is unchanged up to
-741be8d29b7e (2026-12-14). The same behaviour is seen on v6.12.121
-(e.g. 0xffff8d67 and 0xffffe01d there), where the fix was not built.
+With stress-ng --fork, the difference between the kernels is smaller than
+the observed variation between runs on the same kernel. The data below
+shows the median bogo ops/s.
 
-A reproducer exists. It is not posted here; I will send it to the
-maintainers separately.
+forking processes  unpatched  patched
+1                  3438       3558
+8                  18648      18670
 
-An alternative would be to clear the whole record in
-perf_trace_buf_alloc(). I kept the change local to the two events whose
-raw data an unprivileged user can read.
+This is a continuation of the series originally submitted by Alexei [0].
+Patches 1 and 2 are x86 fixes from v1 that patch 3 needs. Patch 3 is new
+and removes dup_mmap_sem. Patch 4 is the selftest from v1 with an
+additional subtest to cover inherited perf events.
 
- kernel/trace/trace_syscalls.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
+I can rebase onto another tree if preferred.
 
-diff --git a/kernel/trace/trace_syscalls.c b/kernel/trace/trace_syscalls.c
-index d9190fdc030d92..f1adcde8235bc8 100644
---- a/kernel/trace/trace_syscalls.c
-+++ b/kernel/trace/trace_syscalls.c
-@@ -1485,6 +1485,13 @@ static void perf_syscall_enter(void *ignore, struct pt_regs *regs, long id)
- 	if (!rec)
- 		return;
- 
-+	/*
-+	 * The per-CPU buffer is shared with every other perf tracepoint
-+	 * handler and is not cleared between uses. Clear the fixed part of
-+	 * the record so that the padding between ->nr and ->args does not
-+	 * hand stale data from an unrelated event to user space.
-+	 */
-+	memset(rec, 0, sizeof(*rec));
- 	rec->nr = syscall_nr;
- 	memcpy(&rec->args, args, sizeof(unsigned long) * sys_data->nb_args);
- 
-@@ -1608,6 +1615,8 @@ static void perf_syscall_exit(void *ignore, struct pt_regs *regs, long ret)
- 	if (!rec)
- 		return;
- 
-+	/* See perf_syscall_enter(): do not leak the padding after ->nr */
-+	memset(rec, 0, sizeof(*rec));
- 	rec->nr = syscall_nr;
- 	rec->ret = syscall_get_return_value(current, regs);
- 
+Changes since v1:
+- v1 kept dup_mmap_sem and avoided sleeping under it. v2 removes it so
+  uprobes no longer excludes fork() (Lorenzo).
+- No trylock or retry loop on mmap_lock (mm feedback from Jann, Lorenzo).
+- The fix is now in uprobes instead of core mm (Lorenzo). dup_mmap() keeps
+  its signature. task->mm is set where it was before. What fork() still
+  does though is check the counter for each file VMA in dup_mmap(), queue a
+  fixup if needed, and flush the pending fixups after copy_mm().
+- Patches 1, 2, 5 and 6 of v1 are replaced by patch 3.
+- Patch 7 of v1 is no longer needed. Breakpoints in the child are handled
+  after task->mm is set.
+- Patch 8 of v1 is dropped. v1 needed it because busy processes were moved
+  to the end of the walk. v2 keeps the order, so it can be sent separately.
+- Patches 3 and 4 of v1 (now 1 and 2 in v2) have updated changelogs but no
+  code changes. Patch 4 of v1 (now 2 in v2) no longer says that all callers
+  handle the error since handler_chain() ignores it (BPF CI bot).
+
+[0] v1: https://lore.kernel.org/bpf/20261022015712.1297331-1-alexei.starovoitov@gmail.com/
+
+Alexei Starovoitov (3):
+  uprobes/x86: Finish an unoptimization which failed half-way
+  uprobes/x86: Don't WARN if an optimized probe can't be written
+  selftests/bpf: Test uprobes and fork() with busy mmap_lock
+
+JP Kobryn (CrowdStrike) (1):
+  uprobes: Replace dup_mmap_sem with per-file synchronization
+
+ arch/x86/kernel/uprobes.c                     |  23 +-
+ include/linux/uprobes.h                       |  32 +-
+ kernel/events/uprobes.c                       | 154 ++++-
+ kernel/fork.c                                 |  12 +-
+ mm/mmap.c                                     |  12 +
+ .../selftests/bpf/prog_tests/uprobe_busy_mm.c | 575 ++++++++++++++++++
+ .../selftests/bpf/progs/uprobe_busy_mm.c      |  22 +
+ 7 files changed, 797 insertions(+), 33 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+ create mode 100644 tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
+
+
+base-commit: d4c2f1852c7e4fac2c291eb804715c485a54ac01
+-- 
+2.56.1
+
