@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456906;
-	b=W5mkWWdvCU00DcE4CQA9VvXGoyO10GAbq8DsVMaSZSJ+jQSEqX2b5LmXcA1auNEOD0rk
-	 5mQ1MI3NEthFjfwiVOSBD9YGWSPh6hwG4qi5fqcunEEpuV3xNZiBEqqY3eCGKfdzsmEXN
-	 InvmjHEyDu2iRahcvcubeiO6qdo3n1K9wEeJVNnXoOULfD4e8u/uk0H/xEtAQVnJcFg4C
-	 XODwnb51BA0Z7oUcbibQD5c3mKThhPoe3Yx9JCtPQGBEFEdjNqwctBiREZVGT1bD3LyMX
-	 9X6Qa6xOYU8SwdVbcKIjErZLyjdd0WK7VMgceW7ZFBB2Fz/W4FASBB9Cma9uMlthFZQ==
+	t=1797457484;
+	b=AhPOwonjuGFU7tzgCjObsnMDlKoCc53f16KzKWS3hgedogp1wYvRkcnep+0VajHQdxF3
+	 ac5rLxSvONZ0WrBj/xxY9mLLIcyrE8ke+FSA/5tX3jN9FAqntOSgP0lDu+p5mL3gYRvX2
+	 02/GqeB+jhio+9ytpRDk00o7lRY3iShJ7XdLk5VoiyLxFYXjY4JuSda40MPvXb+521OVM
+	 l1kVC+ADwwedKmQjMOXIYv3xSuNER2zIr/aBzv9n3ZxflW3Qr0x5vg2Y4zR7ORgGNHkBY
+	 xhWvRPV9SE4vyVP4/zdyTuT9xzYyGIgEO16W/g+MiWH+Ty5kegsbvbDImaHVQkGmAPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456906;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hrBxJVzpVRM8PHz8yGGVurabclaR6Bw5IYN7aRdMPqk=;
-	b=jYk8ezVGdNLNKwVgvjB6HUGKofOtjjCE+PLFiBkQqKxh0HrI+9VZjMU+OGHnaIzrK1yR
-	 96Thh3/O4/PDHPhwtU8VDdSiaOkCzof3NJCVxe6jgyVDWANacVIed3eWDugIfRLCRmBNt
-	 IdwN8BXodZaf8qDy53R2vN5MjEyvfj8RBwsEEXtNCM8GUaZZD30pVVZYwzseyOJBhvvZB
-	 YDPFdP99v663zLGtituFh8PMa596z1HWB1R2syXcetG3GWK6739f/5ENYFfPoTZZR6FrB
-	 fvl1FBYgMalWrVyTynZT+iw7F91JFOQ9wNcUcWy8anvOZpM4owtsy1P3W4+zwbU6l9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457484;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=i5HbXmXKdm7cFEMwRGpHN/9WZWM+hZGYp6eG80A8rYQ=;
+	b=n9IWi9WgblxLILyckvb0XhBWBOcvzZVoOBmvwvN6mJSrDHowh7pRynXdu3T4zq3XKdFm
+	 4TzaiKkDMqAfAhhRB4M9WUN8kaQLsZbg6WPZIH6kn6ibDE/x3DcNhXNPUtomBzRlEpX45
+	 vNEmEx+YLkmnnX8pB35oQQvcuXtVAyXGsLH0bOv8Z1qVztwG6cy5zshkP7irxS40LHhzr
+	 7Yzf8Zs+GuwGV5UE5cW+Ah1s7Vua7y1AiKGbGZTFeoFeae3nCotFVL5FIJS/uOJFZ927Z
+	 IObDNjYRkj3WRfo35Tv2rnFWo38Wbe1c6MqslaeuUA4haYSXLHqMfm0ZW1piY0ZNbhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfYHmddR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=IU1xcPRE;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E00C606A32E
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B7E606A33E;
+	Wed, 16 Dec 2026 21:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B7E606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfYHmddR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D471F01562;
-	Wed, 16 Dec 2026 21:35:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456905;
-	bh=hrBxJVzpVRM8PHz8yGGVurabclaR6Bw5IYN7aRdMPqk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CfYHmddREho7vi1iXOhrwEIMBFBq97aiQP25mtFQMGFqX7xwez+Bgh92K6oZLNWOt
-	 cgVGoHz5Z1ZFZMabzOB7WKXp1b1/ruF86W0Oe7m1IT633dBE1W2ZvvjSfNhH32uQaB
-	 Ppz1oBKvz185LxGM3TQY1EaHi9DcKZ/5gD0CBCQ5ak1yzEs7OZfRTsAcgDKU7EwH8X
-	 c6goaHlPML6oafmb/xkqk5CnHKcH8oTc3tCBkfAFSQjnYgXryjMrJa27tE9xavBdkm
-	 kzvr7OpOK+IrTWZ/n3HzUB6zsaczwoYGrWxJwQ4CQn/XVk+LijcP0g9eMvNMURw4sG
-	 FzHYL8fVlF1uQ==
-Message-ID: <sashiko-outbox-273957@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3 6/6] selftests/ftrace: Add concurrent static_call
- and jump_label batch test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jim Cromie" <jim.cromie@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216-tracepoint-batch-v3-6-ec68132b0a41@gmail.com>
-References: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
- <20261216-tracepoint-batch-v3-6-ec68132b0a41@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=IU1xcPRE
+Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 71C821C455B;
+	Wed, 16 Dec 2026 21:44:38 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id AD94120028;
+	Wed, 16 Dec 2026 21:44:36 +0000 (UTC)
+Date: Wed, 16 Dec 2026 16:44:35 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Liu Zhenlong <dragonliu2018@gmail.com>
+Cc: mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing/filter: avoid redundant strlen() in pointer
+ string filters
+Message-ID: <20261216164435.37bfaad9@gandalf.local.home>
+In-Reply-To: <20261216073122.72937-1-dragonliu2018@gmail.com>
+References: <20261216073122.72937-1-dragonliu2018@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,156 +60,169 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:35:05 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: AD94120028
+X-Stat-Signature: 8abchkkwhhk6i89p6zn8nsgezbg6emub
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+aVadyS+I0330v1OUyajepbp3t6AeIPEo=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=i5HbXmXKdm7cFEMwRGpHN/9WZWM+hZGYp6eG80A8rYQ=; b=IU1xcPREMGchdnCh5nVclZLKt4AeRVd+epuAe8+C8HoQxto72McvgH5NyqJ25HvI2ZULXcDm9xmfrXNDGf1xwIZg9yz45jN7OSrM/+C/kEM/Pcl/gxoOtzIYp1XBTgc5/PYfDMCDa1sZ3kT6QJi5FNN2E86UfzDi6zt1lo6Gkuk=
+X-HE-Tag: 1797457476-311026
+X-HE-Meta: U2FsdGVkX19PUZhkN5gKSBcsX+tc4ywGYF8xvu3k3aLfY8MB5UCDAECQT/tmlRPRktOJkjCHvG7B4E/upzt1axjSPmpDRJTmNLjWdyq2tDALYx1NRWZXUSW1XcqunGMfX3Kfndio5+/Wy4nTzd5ne+2Jsn27xUO9tpIplfBaia3X/ZlDZScMkt8dpjwOW9rFkoTphRq7EV5kqEqhYCnTrFVsIHEHbHgJGHwufpQ+VXyz40rm33HsxXoOr3uDTsWeOMaXmeiblNzuKbzAU0plyWX52iDpvOBSfyyRIY7RZlcuOwFEysltGmnLElnbphZc7vEvHU8J5feHEu/PnEKeR5F2WbIuFY+0WUID3vEMPFLhj3mxvV2zpp94UnHSO5V7
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] selftests/ftrace: INT/TERM/HUP trap in cleanup() returns
-  without exiting
-- [Low] selftests/ftrace: config omits CONFIG_DYNAMIC_DEBUG=3Dy for new
-  test
-- [Low] selftests/ftrace: event-batch-race.tc hardcodes drivers/acpi/*
-  target
-- [Low] selftests/ftrace: event-batch-race.tc misses concurrent
-  static_call_batch
-- [Low] selftests/ftrace: event-batch-race.tc omits post-enable
-  set_event check
-- [Low] selftests/ftrace: saved_dd restores dynamic_debug +p at file
-  granularity
---
+On Wed, 16 Dec 2026 15:31:22 +0800
+Liu Zhenlong <dragonliu2018@gmail.com> wrote:
 
-commit a95bd1a44b7bdc8752abecf2ea2639379f97843f
-Author: Jim Cromie <jim.cromie@gmail.com>
 
-selftests/ftrace: Add concurrent static_call and jump_label batch test
+Note the tracing subsystem uses capital letters in the subject:
 
-This commit adds an ftrace selftest that toggles function_graph tracing
-concurrently with dynamic_debug pr_debug callsites, followed by a mass
-set_event enable and clear.
+  [PATCH] tracing/filter: Avoid redundant strlen() in pointer string filters
 
-> diff --git a/tools/testing/selftests/ftrace/test.d/event/event-batch-race=
-.tc b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
-> new file mode 100644
-> index 0000000000000..8abe75234e620
-> --- /dev/null
-> +++ b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
-> @@ -0,0 +1,91 @@
+> Pointer string filters (char * fields and .ustring) copy the string into
+> a per-CPU buffer with strncpy_from_kernel_nofault() or
+> strncpy_from_user_nofault(), and then call strlen() on the copy to get
+> the length for the regex matcher.
+> 
+> Both helpers already return the number of bytes copied, including the
+> trailing NUL, so it is exactly the length filter_pchar() needs.
+> Propagate that value to the matcher and drop the strlen(). This saves one
+> linear scan of up to USTRING_BUF_SIZE bytes per predicate evaluation.
+> 
 
-[ ... ]
 
-> +DD_CTL=3D"/proc/dynamic_debug/control"
-> +if [ ! -w "$DD_CTL" ]; then
-> +	echo "$DD_CTL not writable"
-> +	exit_unsupported
-> +fi
+> Compile-tested with gcc 14.2.0 (x86_64 defconfig, W=1). Not runtime-tested,
+> as my build environment cannot boot the kernel.
 
-[Severity: Low]
-Should tools/testing/selftests/ftrace/config also enable
-CONFIG_DYNAMIC_DEBUG=3Dy?  CONFIG_DYNAMIC_DEBUG defaults to n, so kernels
-built with make kselftest-merge lack /proc/dynamic_debug/control and will
-always skip this test as unsupported.
+The above comment can go below the "---".
 
-> +
-> +if ! grep -q '^drivers/acpi/' "$DD_CTL"; then
-> +	echo "no drivers/acpi/* dynamic_debug callsites"
-> +	exit_unsupported
-> +fi
+> 
+> Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
+> ---
+>  kernel/trace/trace_events_filter.c | 29 ++++++++++++++++++-----------
+>  1 file changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+> index 2b040131fd90..096b50056be0 100644
+> --- a/kernel/trace/trace_events_filter.c
+> +++ b/kernel/trace/trace_events_filter.c
+> @@ -803,10 +803,11 @@ struct ustring_buffer {
+>  
+>  static __percpu struct ustring_buffer *ustring_per_cpu;
+>  
+> -static __always_inline char *test_string(char *str)
+> +static __always_inline char *test_string(char *str, int *len)
+>  {
+>  	struct ustring_buffer *ubuf;
+>  	char *kstr;
+> +	long copied;
+>  
+>  	if (!ustring_per_cpu)
+>  		return NULL;
+> @@ -815,16 +816,19 @@ static __always_inline char *test_string(char *str)
+>  	kstr = ubuf->buffer;
+>  
+>  	/* For safety, do not trust the string pointer */
+> -	if (strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE) < 0)
+> +	copied = strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE);
+> +	if (copied < 0)
+>  		return NULL;
+> +	*len = copied;
 
-[Severity: Low]
-Does hardcoding drivers/acpi/* as the only dynamic_debug target cause
-unnecessary skips on non-ACPI kernels?  Even with CONFIG_DYNAMIC_DEBUG
-enabled, non-ACPI builds skip the test, and enabling +p across all of
-drivers/acpi/* can flood kernel logs on live ACPI systems.
+No need for the extra variable. Make len long and:
 
-Selecting an available prefix dynamically from $DD_CTL, or falling back
-across a table of quiet subsystems, would avoid both.
+	*len = strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE);
+	if (*len < 0)
+		return NULL;
 
-> +
-> +saved_dd=3D$(awk '$1 ~ /^drivers\/acpi\// && $3 ~ /p/ {
-> +	sub(/:.*/, "", $1); print "file " $1 " +p"
-> +}' "$DD_CTL" | sort -u)
+>  	return kstr;
+>  }
+>  
+> -static __always_inline char *test_ustring(char *str)
+> +static __always_inline char *test_ustring(char *str, int *len)
+>  {
+>  	struct ustring_buffer *ubuf;
+>  	char __user *ustr;
+>  	char *kstr;
+> +	long copied;
+>  
+>  	if (!ustring_per_cpu)
+>  		return NULL;
+> @@ -834,8 +838,10 @@ static __always_inline char *test_ustring(char *str)
+>  
+>  	/* user space address? */
+>  	ustr = (char __user *)str;
+> -	if (strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE) < 0)
+> +	copied = strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE);
+> +	if (copied < 0)
+>  		return NULL;
+> +	*len = copied;
 
-[Severity: Low]
-Will stripping :lineno here leave extra dynamic_debug callsites enabled
-after cleanup()?  Without a line number, ddebug_change() matches the whole
-file, so replaying "file <path> +p" permanently enables +p on every
-default-class callsite in any file that previously had one enabled line.
+Same here.
 
-The awk filter also matches classed callsites (class:<name>), causing
-cleanup() to enable unrelated default-class callsites in the same file.
-Preserving :lineno (which ddebug_parse_query() accepts) and excluding
-classed entries would restore the exact prior state.
+>  
+>  	return kstr;
+>  }
+> @@ -853,12 +859,11 @@ static int filter_pred_string(struct filter_pred *pred, void *event)
+>  	return match;
+>  }
+>  
+> -static __always_inline int filter_pchar(struct filter_pred *pred, char *str)
+> +static __always_inline int filter_pchar(struct filter_pred *pred, char *str,
+> +					int len)
+>  {
+>  	int cmp, match;
+> -	int len;
+>  
+> -	len = strlen(str) + 1;	/* including tailing '\0' */
+>  	cmp = pred->regex->match(str, pred->regex, len);
+>  
+>  	match = cmp ^ pred->not;
+> @@ -870,12 +875,13 @@ static int filter_pred_pchar(struct filter_pred *pred, void *event)
+>  {
+>  	char **addr = (char **)(event + pred->offset);
+>  	char *str;
+> +	int len;
 
-> +
-> +# Stress concurrent static_call_update() (via function_graph) against
-> +# jump_label static_key_batch() (via dynamic_debug) on text_poke_array.
-> +cleanup() {
-> +	if [ -n "${pid_fg:-}" ]; then
-> +		kill "$pid_fg" 2>/dev/null || :
-> +		wait "$pid_fg" 2>/dev/null || :
-> +	fi
-> +	if [ -n "${pid_dd:-}" ]; then
-> +		kill "$pid_dd" 2>/dev/null || :
-> +		wait "$pid_dd" 2>/dev/null || :
-> +	fi
-> +	echo 'file drivers/acpi/* -p' > "$DD_CTL" 2>/dev/null || :
-> +	if [ -n "$saved_dd" ]; then
-> +		printf '%s\n' "$saved_dd" | while IFS=3D read -r q; do
-> +			echo "$q" > "$DD_CTL" 2>/dev/null || :
-> +		done
-> +	fi
-> +	do_reset
-> +}
-> +trap cleanup EXIT INT TERM HUP
+	long len;
 
-[Severity: Medium]
-Can trapping INT, TERM, and HUP directly to cleanup() swallow termination
-signals and let the script keep running?  In POSIX sh, returning from a
-signal trap does not exit the shell, and cleanup() neither exits nor clears
-pid_fg and pid_dd.
+Works too.
 
-If a signal arrives during the set_event phase (such as a harness timeout),
-cleanup() runs and returns 0, execution resumes through exit 0, and
-ftracetest reports a pass for a killed test while running cleanup() a
-second time on EXIT.
+>  
+> -	str = test_string(*addr);
+> +	str = test_string(*addr, &len);
+>  	if (!str)
+>  		return 0;
+>  
+> -	return filter_pchar(pred, str);
+> +	return filter_pchar(pred, str, len);
+>  }
+>  
+>  /* Filter predicate for char * pointers in user space*/
+> @@ -883,12 +889,13 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
+>  {
+>  	char **addr = (char **)(event + pred->offset);
+>  	char *str;
+> +	int len;
+>  
+> -	str = test_ustring(*addr);
+> +	str = test_ustring(*addr, &len);
+>  	if (!str)
+>  		return 0;
+>  
+> -	return filter_pchar(pred, str);
+> +	return filter_pchar(pred, str, len);
 
-If a signal arrives during wait "$pid_fg" instead, cleanup() reaps both
-workers and execution resumes into wait "$pid_dd" (failing with 127) before
-running cleanup() again on already-reaped PIDs.
+As this would be no different than:
 
-Trapping cleanup only on EXIT, exiting non-zero from dedicated signal traps
-(or re-raising the signal), and clearing pid_fg and pid_dd in cleanup()
-would ensure immediate termination and single cleanup execution.
+	*len = copy;
 
-[ ... ]
+which both do a conversion from long to int.
 
-> +# Also exercise sparse event enable/disable and clear_events batching.
-> +echo '*:*' > set_event
-> +echo > set_event
+>  }
+>  
+>  static __always_inline int filter_dyn_string(struct filter_pred *pred,
+> 
+> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
 
-[Severity: Low]
-Does this test actually race multi-key static_call_batch against jump_label
-batching as the description states?  During the concurrent phase, pid_fg
-only toggles function_graph, which calls single-key static_call_update() in
-ftrace_graph_enable_direct() without staging a multi-key batch.
-
-The only path exercising scoped_guard(static_call_batch) (via
-tracepoint_batch_flush()) is this set_event block, which runs after both
-workers have exited.  The comment also claims sparse event enable/disable,
-whereas '*:*' and truncate only perform a full enable and clear.
-
-> +
-> +count=3D$(cat set_event | wc -l)
-> +if [ "$count" -ne 0 ]; then
-> +	fail "set_event not empty after clear"
-> +fi
-
-[Severity: Low]
-Should the test verify that set_event became non-empty before clearing it?
-If mass event enable batching returns 0 without arming any events,
-echo > set_event clears zero events without exercising batched disabling
-and this final empty check passes silently.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-tracepoint=
--batch-v3-0-ec68132b0a41@gmail.com?part=3D6
+-- Steve
