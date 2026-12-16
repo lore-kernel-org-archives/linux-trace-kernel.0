@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382822;
-	b=UubgKl9zk4XYUruWJ/5SaYBDjx33q1EWhGovN4VIopjIPbyGwR0lKHun1SVN3PrvAUHG
-	 M0o21w7X83+TgjtHsiiG417urxp7fnfbemiSMMTh8MCtGKCCJ75AoVHoJeS6zt8iiSJI6
-	 Xnj7vBHjAbIx0t+KkGKpNV/gcvRKIN+7KhjZTKelP2x58tnFx9AcywMfUJgY09Qntk1HH
-	 onoNb/kCfJPDOAU19n05XaclfmCUcK/bAJXCcsZ/tMtIpYiJyUzNtcYEl4RD8mZM4g6OB
-	 115hhGmZ2vW7oWhUer4Z9krxjYFbd6SQju0E04WGJyLapkgbpJCq4Z0A61v+ZgWkRrw==
+	t=1797382869;
+	b=SuSlLW7B0iFoGTmOqgwxiWW2Gj1WzeQbXIr8yo5XcO/4sajjSJ9QkIU7MoeW2qIgxYxI
+	 wBTr/W3bQCtu5OiyJULp9XaTmX7Wng4c2STuab7AbwlQJNgpspRXsWjJw21VyG/7tEJ/f
+	 1k0PYM9z0WvJkr9evzfg8MbopLH+pI4u8bE97gA86Nm1SFgVgK7XiFCIZWyeqaQrNazfq
+	 o7QvqtQRlTbFRtGEMSd0itXAliaTZIgtrYrtqeXIJgcF/ozyp/xY61eIItp1nDMa/Ww3n
+	 SdYFz67WZk0Yn76i16Zwt0w6Yc0qplAyOiPX/MEoEM+atLihxNhXkRlnS+Gq7XNV6LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382869;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=33kVGD9VOzL1F++OLND269hwhZcFbS7Mycrr4IUvHxE=;
-	b=BWqGWtLneOSHF8mtSh1nRCdbL1MHUfr6AVbc23nCyBDti0aepSLuTj/T53CccttO9do0
-	 dwmkGZyhFHpBUGJxqyEz+s3LJ2ONov1a0C3Uv9LF6hc7mRtWpfuCYFxKhM61drYzh6BGx
-	 o5f4E4cbBDaztHRW9qiOurnA63Oas4ElUVJscFJZut7dtTW/1p0AVoAOHvLm/jlDrjv/U
-	 LsyVcylyUt0CFEAhamGdvM1f/yIhZlptPMMswpnPiXEX5aHc5IHm9o43n+bV0eIGWPlmI
-	 cQYrgBJ8fO25pT1xHLzq88dIkCnhkkwWXroywQRdZ0sTUQdbr8DS+E/bhEXBu0RV28A==
+	bh=E709p+iOJ5n7Zc6zsTxDv2WnpnAEX2mUHB+xEqpb4QA=;
+	b=U8S8X5KxKd2R6T/elP+pqGtF1yJZX+6bOQPPNuaPqReIbvVOKwh4mU53u08UuDYNS8bi
+	 axX9MGiAI7OTx6aU9u7YSQA+9laMpTiA15vy6lSwSPMG59h9BWx4jGfSd7FQbUuvEJGfp
+	 ScAHDIEUWKkH0U7otp0OjCV7bLgPffWjTdXPsEZHUqih45huSBw1QThU8KFVxC+mK8dqv
+	 BrvnDjEDQ6zRMijrMONgRauoL/8qZRQ7sX5ecQQOyuiPp4LuPIGNZqr7LhyWGCcuKRXx1
+	 RspXTraMaG6h1vXSq5z/MdNgJYMe8J9pn7WqkBvuhZPrZH3H07T2GHagmu7WoQF1V1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2rnELfZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i74wZXE9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85AD606A326
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06CAF606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2rnELfZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710811F00936;
-	Wed, 16 Dec 2026 01:00:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i74wZXE9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3E2D1F00936;
+	Wed, 16 Dec 2026 01:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382822;
-	bh=33kVGD9VOzL1F++OLND269hwhZcFbS7Mycrr4IUvHxE=;
+	s=k20260515; t=1797382868;
+	bh=E709p+iOJ5n7Zc6zsTxDv2WnpnAEX2mUHB+xEqpb4QA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G2rnELfZQNHcyRJGrMMwN2lv0y2IHMDDB9K7EKBOSr0fc2BvyTty99seJ5HpDtv6k
-	 cODuPKTVHhcgcouyzQE0thv2YWRibRfH1CsG5Ac4z+QAazKEGQzZI16W5lumiLugwL
-	 F9TQHIUhHF5g87X1WlQXxVuhnr9oP6R1p4HX682iTyD3wBnw/wwXVskf1LOfjelPRL
-	 FoGTfWgtTr91EzUbZgRJLN2c5rxVG71LDu0u/OFu3PHl38+zBf7T9kGOUwXjbbsl4H
-	 GEfK4K6VD10st+Q3Hy4JkcG1d8vhk7VYja4PLOyPkEnWyaYIMOWmV19p1KegHqKbB7
-	 BMFA4bRNcNPRA==
-Message-ID: <sashiko-outbox-271748@kernel.org>
+	b=i74wZXE9Koga0vuLy04fLOAsMa9wdK0OopKzlcSma8xRV5mR7hFYUxNOnvV9xgfha
+	 eJ90oR7vlxzKjQHFNj7XIPUpaMZZVS4O8YdXwscb9tSAGp/H5jtpTueV3hNZ/wgsmV
+	 N8mLfWByAhDba4xIwQ85vK0CcPwfbJJGHzmrheJBKvarBdCx1kxnki7JusXMYzMvAD
+	 MGQguFbQqc5+5YL7O6ISjecyikvHd1J37lVl6rYUtyD3PfYIwugbpfx1HNF32FAJKv
+	 lwCbCIwzP5hWMotarBtwQJ0g5Jal8X//GBSFyeZmiQTQI0HcuTa8IrAhmfgj/auqLF
+	 FPTwVjp4M30Sw==
+Message-ID: <sashiko-outbox-271751@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 15/18] platform/x86/intel/ifs: Remove limit on number
- of batch files
+Subject: Re: [PATCH v4 17/18] platform/x86/intel/ifs: Update IFS
+ documentation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ehab Ababneh" <ehab.ababneh@intel.com>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216004853.429364-16-ehab.ababneh@intel.com>
+In-Reply-To: <20261216004853.429364-18-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
- <20261216004853.429364-16-ehab.ababneh@intel.com>
+ <20261216004853.429364-18-ehab.ababneh@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,58 +61,104 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:00:22 +0000
+Date: Wed, 16 Dec 2026 01:01:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] intel/ifs: signed int batch mismatch in TRACE_EVENT(ifs_status)
-- [Low] selftests/intel/ifs: test_ifs.sh globs only two-hex-digit batch
-  files
+- [Low] platform/x86/intel/ifs: ifs.h doc contradicts !all_lp_join and
+  SAF_GEN=3D0
+- [Low] platform/x86/intel/ifs: ifs.h overstates per-CPU group status
+  for intel_ifs_1
 --
 
-commit 3098c0617782e2ca70399062c269e794c2d08489
-Author: Tony Luck <tony.luck@intel.com>
+commit 8e0506006e393710bbf3e728074853434c47ea1a
+Author: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 
-platform/x86/intel/ifs: Remove limit on number of batch files
+platform/x86/intel/ifs: Update IFS documentation
 
-This commit removes the 0xff upper bound check in current_batch_store()
-and updates the sysfs ABI documentation so batch numbers above 255 can
-be loaded.
+This commit updates the In-Field Scan documentation in ifs.h to describe
+testing across a group of CPUs sharing a SCAN engine rather than a single
+core, and documents the new *_list sysfs files for intel_ifs_0.
 
-> diff --git a/drivers/platform/x86/intel/ifs/sysfs.c b/drivers/platform/x8=
-6/intel/ifs/sysfs.c
-> index c71e28adf3e3d..a3193366905a6 100644
-> --- a/drivers/platform/x86/intel/ifs/sysfs.c
-> +++ b/drivers/platform/x86/intel/ifs/sysfs.c
-> @@ -94,7 +94,7 @@ static ssize_t current_batch_store(struct device *dev,
->  	int rc;
-> =20
->  	rc =3D kstrtouint(buf, 0, &cur_batch);
-> -	if (rc < 0 || cur_batch > 0xff)
-> +	if (rc < 0)
->  		return -EINVAL;
-> =20
->  	if (down_interruptible(&ifs_sem))
+> diff --git a/drivers/platform/x86/intel/ifs/ifs.h b/drivers/platform/x86/=
+intel/ifs/ifs.h
+> index db1f50dd89423..9a7401532dd3b 100644
+> --- a/drivers/platform/x86/intel/ifs/ifs.h
+> +++ b/drivers/platform/x86/intel/ifs/ifs.h
+
+[ ... ]
+
+> @@ -81,30 +81,59 @@
+>   * The IFS driver provides sysfs interfaces via /sys/devices/virtual/mis=
+c/intel_ifs_<n>/
+>   * to control execution:
+>   *
+> - * Test a specific core::
+> + * Test a specific group::
+>   *
+>   *   # echo <CPU#> > /sys/devices/virtual/misc/intel_ifs_<n>/run_test
+>   *
+> - * when HT is enabled any of the sibling CPU# can be specified to test
+> - * its corresponding physical core. Since the tests are per physical cor=
+e,
+> - * the result of testing any thread is same. All siblings must be online
+> - * to run a core test. It is only necessary to test one thread.
+> + * Any CPU in the same group that shares the same SCAN test engine can be
+> + * specified to test its corresponding group. Offline CPUs in the group =
+do
+> + * not take part in the test; if the test then does not pass, the driver
+> + * warns. It is only necessary to test one CPU in the group.
 
 [Severity: Low]
-Should TRACE_EVENT(ifs_status) in include/trace/events/intel_ifs.h be
-updated to use u32 (or unsigned int) for batch?
+Does this hold on CPUs where all_lp_join is false, such as Sierra Forest
+and Clearwater Forest?
 
-doscan() passes u32 ifsd->cur_batch to trace_ifs_status(), where batch is
-declared as signed int in TP_PROTO and __field(int, batch).  Now that
-cur_batch is no longer capped at 0xff, values >=3D 0x80000000 are recorded
-as negative integers in tracefs, which breaks ftrace filter comparisons
-such as batch > 0xff and structured trace consumers.
+When !ifsd->all_lp_join, build_cpugroup_mask() puts only the requested CPU
+into grp_cpumask and ifs_stop_cpus() calls stop_core_cpuslocked().  Testing
+only one CPU in a shared SCAN engine group would leave the other cores
+untested.
+
+Also, ifs_group_complete() returns true when !ifsd->generation ||
+!ifsd->all_lp_join, so do_core_test() does not warn about offline siblings
+on generation 0 CPUs (Sapphire Rapids and Emerald Rapids).
+
+>   *
+> - * For e.g. to test core corresponding to CPU5
+> + * For e.g. to test a group corresponding to CPU5
+>   *
+>   *   # echo 5 > /sys/devices/virtual/misc/intel_ifs_<n>/run_test
+>   *
+> - * Results of the last test is provided in /sys::
+> + * The result of the last test for the whole group is provided in /sys::
+>   *
+>   *   $ cat /sys/devices/virtual/misc/intel_ifs_<n>/status
+>   *   pass
+>   *
+> - * Status can be one of pass, fail, untested
+> + * Status can be one of pass, fail, untested. It is pass only if all CPU=
+s in
+> + * the group passed. Otherwise it is fail if any CPU failed, or untested=
+ if
+> + * any CPU was not fully tested. The per-CPU files below show which CPU =
+did
+> + * not pass.
+>   *
+> - * Additional details of the last test is provided by the details file::
+> + * Additional details of the last test are provided in /sys. If the group
+> + * did not pass, they are for the first CPU with the reported status::
+>   *
+>   *   $ cat /sys/devices/virtual/misc/intel_ifs_<n>/details
+> - *   0x8081
+> + *   0x7f0080
 
 [Severity: Low]
-Does tools/testing/selftests/drivers/platform/x86/intel/ifs/test_ifs.sh
-also need to be updated to match batch suffixes longer than two hex
-digits?
+Does this description of per-CPU group aggregation and per-CPU files apply
+to intel_ifs_1 (Array BIST) as well, or only to intel_ifs_0?
 
-Both test_ifs_scan_available_imgs() and prepare_ifs_test_env() search for
-"${CPU_FMS}-[0-9a-fA-F][0-9a-fA-F].scan", so batch files numbered above
-0xff are silently skipped during selftests.
+plat_ifs_array_attrs[] exposes only details, status, and run_test with none
+of the *_list files, and neither ifs_array_test_core() nor
+ifs_array_test_gen1() tracks or aggregates per-CPU results across a group.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216004853.4293=
-64-1-ehab.ababneh@intel.com?part=3D15
+64-1-ehab.ababneh@intel.com?part=3D17
