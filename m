@@ -1,54 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378638;
-	b=qg8P2SOnqXNyzVKZxc+WqKL6XJcYy3mL/u0joLPhk/eKHRYOT/6uZZVLEoN6DrSjfijL
-	 Wg6vQJ22PnsWbVrbSq2EfIWFS12KWDaW1q7JtmgdP3Wp/6V6w2B6Y84t/qM9q9zUXxONW
-	 Az7uIGfNWMqMZICAiyrD42p6xsNq6VcBze+Rl/FiXRuo/NZEdTy4hrjPoCFKt6cuTTJAC
-	 y4fQ5l4BCEV7mgz8DLrTDIqpOuQ66KK6MrDWYPpatuLFhdc871NR40CMsbkVt9f7c0aAX
-	 TNSygY6KPHo0+ZKNCPqKJD7WNptP3JAFW1kwwWKyz80/hhSnKZKQXBdeKMgXM+kjoYw==
+	t=1797379231;
+	b=OXWgs0RwMQgyeiZCf9YFbOI0Bk4cMl204ZP3Y3e9RXiF5ytAaHeNmq7wCReX2vuzmAwQ
+	 op6JgOJ8dWB8SdVP86ofPR+r0wGmqR+c2lNDshGejNNGCS0y8WTJkkeYtMisXmORqsrke
+	 fXIuk+QOFiDL5uPZShdXs7pQruQAot4boWvI/ltCkBNgPXENetIgB1Oc9T3k/0mAkcxg3
+	 GSBhWhITu/1C/qoDVnXVMsWG9AX+4UwWVrmdY3R9Q1ji40IoQLT5vd0Mgk47L8NDuKP+Z
+	 q6EihMxvouBwkd5kDqcsqvGmOdxAAZQaXgdLdltNFdlfn9V0Wt8PpqBGVmTIvVOsVMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378638;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379231;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dWEAZNIpWsOF45yFuVCXTMKwx6Gy8Hi3VwHvZm6Zsg0=;
-	b=SMSBYbWy10dCIM2/feTczQSorNV5PzgGvHo/OHpFjHkj4usAC17Q6Jn0cHCaFNt+zF0b
-	 XiIRvTq1Qcbb43qB6efplNfRZmLFG07igl1AQqHIIkhyvTT7U8ldzVYP4LOdd8HSA/N67
-	 TfpkETVAeQUUCKpAfWeUgjnHsmcw+PGc3EfH0FgrEnGXicXD+JNdzqZHGrA0waoCrmBWL
-	 Z+TNM5w/g26pN8TvJOnPnhpVWHSHaF60bBIyjQZy/DUumhLQX4RYheN8aCa6mx+124Puz
-	 32Q+taTINCELjQzxz0NNR76cEDwEyw1TH7LixMyg0XjnLS4sn+HWoL+4uMXOp3SQ9YA==
+	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
+	b=N/CfW9cmDkyoNjLOPIwdZ1sVBiYevD6kT47w789NkMtldYbyQPu6L2kzHgc+XUwFUNv7
+	 uFRP2seyOgYdDtk69YkeoCeccVzmbhBvD4ebBNm9NFwCNcH517xPzd8ddPmq/GjBuUbTw
+	 rlovxpmg2aJTnGNhKSZVOlbBNACAAEW8gdjuqxPx4ZlVa4WVnT1MmYbkV9E0nN3JHoLxP
+	 UxmT1kfSs3L9VGpNY0veF+uGBUT1djRiC96z3YY2cxL5jUMKN4PDN8zNpMnJB8BBGwKMj
+	 fYOCLv1NYcd+O4uC7W95u/bB7qzyGcLNG4RNlD25Eaji4+UFgojVbM2turvbT3nTXcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4S13ZlM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE82D606A31D;
-	Tue, 15 Dec 2026 23:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63CC606A31D;
+	Wed, 16 Dec 2026 00:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4S13ZlM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C5AE1F01565;
-	Tue, 15 Dec 2026 23:50:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378638;
-	bh=dWEAZNIpWsOF45yFuVCXTMKwx6Gy8Hi3VwHvZm6Zsg0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S4S13ZlMfvFnhDBgjmLVS2f+2o3PAyA1o6I/e+QB3W+5ThjmaZfKtWp+3YzOz+/mm
-	 jODYEekUqSuqU2pU9aPDo1OY3RAIA1Eh9V/IPjIo5BZHp9LxhAucZ6u9axAy8r8VVS
-	 YUZqDAkGD3qvs7uNfp5OI1Nexqca60qtDN5uinKTqOZs1Y1tyCUPE6waq6ei0gkLvU
-	 1BGnRfAq3mQpxEhA8KL2T+E+a2edWlsroNV3JUB5CUTAwGSJjpycb0Hxgu+oSz8uA7
-	 5iBGf7d1fbLECr5jRrpNAeVRsjRupHF7DYet+LUkL2XwoDwGZrrHV7E8xtsPR/CTBY
-	 gLjxRvpF6RGEA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, David Laight <david.laight.linux@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] x86/mm: Change clflush_cache_range() size parameter to size_t
-Date: Wed, 16 Dec 2026 08:50:33 +0900
-Message-ID: <undine-1797378633294298156-8e6422af9482c76f@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261215153310.55349-2-mhiramat@kernel.org>
-References: <20261215153310.55349-1-mhiramat@kernel.org> <20261215153310.55349-2-mhiramat@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A5D1F00936;
+	Wed, 16 Dec 2026 00:00:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797379231;
+	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mbXRvaistLH//QrF8XJKT0Q2DB5ccURIP4jtcewbVMNfDESpYIZGgVN3r7XgEkmt2
+	 Dt63OhlSfKPCjloSCBtVyg6VgvzgH4yHNipQ39pHCFD1BB8W/BoOTOPKi3zo5W/MIO
+	 sLHGHUEVCrUNZVhZJVUY7McaWX2FEzwNXFZ7hpz4=
+Date: Tue, 15 Dec 2026 16:00:29 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Baoquan He <baoquan.he@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Dave Chinner <david@fromorbit.com>, David
+ Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Lorenzo
+ Stoakes <ljs@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Muchun Song <muchun.song@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Axel Rasmussen
+ <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
+ <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-trace-kernel@vger.kernel.org,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>, "open list:BPF [MISC]:Keyword:(?:b|_)bpf(?:b|_)"
+ <bpf@vger.kernel.org>, Ridong Chen <chenridong@xiaomi.com>
+Subject: Re: [PATCH v7 7/7] mm/mglru: add tracepoint for aging
+Message-Id: <20261215160029.d50f620308ca5e3dc4e14ede@linux-foundation.org>
+In-Reply-To: <CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
+References: <20261104130817.849089-1-ridong.chen@linux.dev>
+	<20261104130817.849089-8-ridong.chen@linux.dev>
+	<CAGsJ_4y_Ay0mYO3ic72oepjtW6KYf2sKRXEHb3Ff8uwKrOJZjQ@mail.gmail.com>
+	<4f830c30-f99c-4f75-851b-1a3f6d1342b1@linux.dev>
+	<auvisj8NeTJ8FunG@MiWiFi-R3L-srv>
+	<CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -57,74 +74,37 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 00:35:01 +0900, Masami Hiramatsu (Google) <mhiramat@kernel.org> wrote:
-> clflush_cache_range() and clflush_cache_range_opt() currently take an
-> unsigned int size parameter, limiting a single call to <4GB on 64-bit
-> systems. Callers such as arch_invalidate_pmem() already pass a size_t,
-> and upcoming persistent ring buffer flushing on panic can also flush
-> ranges larger than 2GB/4GB on large-memory systems.
+On Thu, 5 Nov 2026 11:33:50 +0800 Barry Song <baohua@kernel.org> wrote:
+
+> > > Updating it would be fine with me, but I'd slightly prefer the current
+> > > output, to keep it consistent with the debugfs lru_gen_full file. It
+> > > also prints a fixed window of MAX_NR_GENS generations from the oldest
+> > > to the newest, marking the ones below min_seq with 'x'. The event
+> > > reports anon_min_seq and file_min_seq in place of the 'x', so the
+> > > generations that don't exist can still be told apart, and they always
+> > > read 0. Keeping the same window and order makes it easy to compare the
+> > > event with debugfs, e.g. when looking at both while debugging.
+> > >
+> > > That said, if others such as Baolin, Baoquan or Kairui also prefer
+> > > printing only the existing generations from the youngest to the
+> > > oldest, I'm happy to send another version with that change.
+> >
+> > I like oldest -> youngest a little better because when I am thinking
+> > about MGLRU logic in my mind, I would put min_seq in the left, max_seq
+> > in the right, then wrap around from right to left.
+> >
 > 
-> Change the size parameter of clflush_cache_range() and
-> clflush_cache_range_opt() to size_t so callers do not need to truncate
-> or manually chunk large ranges.
+> OK. We have both left-handed and right-handed people
+> in the world. Somehow, I feel like a right-handed person
+> trying to write with my left hand when reading from
+> oldest to youngest. But I'm perfectly fine with that!
 > 
+> Thanks for sharing your thoughts, Ridong and Baoquan!
 
-Hmm, as Sashiko mentioned [1], would we need Cc: stable for this patch too?
-
-Cc: stable@vger.kernel.org
-
-[1] https://lore.kernel.org/all/sashiko-outbox-270996@kernel.org/
-
-Thank you,
-
-> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> ---
->  arch/x86/include/asm/cacheflush.h | 2 +-
->  arch/x86/mm/pat/set_memory.c      | 4 ++--
->  2 files changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/cacheflush.h b/arch/x86/include/asm/cacheflush.h
-> index b192d917a6d0..b3a2b5f1bef1 100644
-> --- a/arch/x86/include/asm/cacheflush.h
-> +++ b/arch/x86/include/asm/cacheflush.h
-> @@ -8,6 +8,6 @@
->  #include <asm-generic/cacheflush.h>
->  #include <asm/special_insns.h>
->  
-> -void clflush_cache_range(void *addr, unsigned int size);
-> +void clflush_cache_range(void *addr, size_t size);
->  
->  #endif /* _ASM_X86_CACHEFLUSH_H */
-> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> index b1d5c5a0ffb4..d115a9afef47 100644
-> --- a/arch/x86/mm/pat/set_memory.c
-> +++ b/arch/x86/mm/pat/set_memory.c
-> @@ -325,7 +325,7 @@ static unsigned long __cpa_addr(struct cpa_data *cpa, unsigned long idx)
->   * Flushing functions
->   */
->  
-> -static void clflush_cache_range_opt(void *vaddr, unsigned int size)
-> +static void clflush_cache_range_opt(void *vaddr, size_t size)
->  {
->  	const unsigned long clflush_size = boot_cpu_data.x86_clflush_size;
->  	void *p = (void *)((unsigned long)vaddr & ~(clflush_size - 1));
-> @@ -346,7 +346,7 @@ static void clflush_cache_range_opt(void *vaddr, unsigned int size)
->   * CLFLUSHOPT is an unordered instruction which needs fencing with MFENCE or
->   * SFENCE to avoid ordering issues.
->   */
-> -void clflush_cache_range(void *vaddr, unsigned int size)
-> +void clflush_cache_range(void *vaddr, size_t size)
->  {
->  	mb();
->  	clflush_cache_range_opt(vaddr, size);
-> -- 
-> 2.43.0
-> 
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+I don't bekieve anything came of this.  Someone please send a hotfix
+against 7.5-rcX in January if we want to alter this presentation in
+7.5.
