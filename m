@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382810;
-	b=y43C7s7QiFG2M3zy8Fj2decfI25vXejPQr/flfso2Jyill2xGtJbXyytVsczzcj9JPek
-	 3CuSnCAt4uEi5lsbNBunRDSUWTSUkI/kxKe72hBN3PqQmv9EMy7wZUdB1BXp0cXz313kr
-	 LRt5f22JVFpUlfzkRZeZe06ZL6GTJXFS+L7zugBf6obzaAXAuJLi6fbT8sJ2xrP3TJWri
-	 5JU39cwAySU1y5906i7AMkc/2koyiUkUxgegfV9PcdTEpc+6YaZ0pXU9BoetvgzcTZb8G
-	 R/Vvap2zXE0A7xk0e9wBOo33TMqtGma0PBCpFH64mIzncvNrNz0dCsdWMrb7o1o6/4g==
+	t=1797382822;
+	b=UubgKl9zk4XYUruWJ/5SaYBDjx33q1EWhGovN4VIopjIPbyGwR0lKHun1SVN3PrvAUHG
+	 M0o21w7X83+TgjtHsiiG417urxp7fnfbemiSMMTh8MCtGKCCJ75AoVHoJeS6zt8iiSJI6
+	 Xnj7vBHjAbIx0t+KkGKpNV/gcvRKIN+7KhjZTKelP2x58tnFx9AcywMfUJgY09Qntk1HH
+	 onoNb/kCfJPDOAU19n05XaclfmCUcK/bAJXCcsZ/tMtIpYiJyUzNtcYEl4RD8mZM4g6OB
+	 115hhGmZ2vW7oWhUer4Z9krxjYFbd6SQju0E04WGJyLapkgbpJCq4Z0A61v+ZgWkRrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382822;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mjJAU52v/xqare0ZMlAK8nDfYbKKjgaUOuFdxrjqJSU=;
-	b=BCEVWBfpDrtKPzKXvIebP8lB1Pq1AganOOTo6dSHlP2VB2OE17FEBKszls8j386hJENW
-	 /J8ZYz8XgUkE5+10j5HYe0qjDuutXwAfAtn9LbXjQCEs0ppLhOC6ic8zO66DjxNjICEg8
-	 Q5RmEIkDBQ9t11FV3AbRjQL4V9SUcJBRGwwoU78qg2OH1QzwXHY6CP7674IJfFqFCVwvH
-	 Z4P43Nv0qqm7UwaEBihh1tKyOZtER0ycs5dxxBdxNl998uei2ZcF7Mb0/MPBj7U66E6T6
-	 pjcZVBGez5LDruxAOgxgGQ/ndNbfInWjIPDDiU8lSAVH5a3pa/hzZzaxvUHW6Xs53gw==
+	bh=33kVGD9VOzL1F++OLND269hwhZcFbS7Mycrr4IUvHxE=;
+	b=BWqGWtLneOSHF8mtSh1nRCdbL1MHUfr6AVbc23nCyBDti0aepSLuTj/T53CccttO9do0
+	 dwmkGZyhFHpBUGJxqyEz+s3LJ2ONov1a0C3Uv9LF6hc7mRtWpfuCYFxKhM61drYzh6BGx
+	 o5f4E4cbBDaztHRW9qiOurnA63Oas4ElUVJscFJZut7dtTW/1p0AVoAOHvLm/jlDrjv/U
+	 LsyVcylyUt0CFEAhamGdvM1f/yIhZlptPMMswpnPiXEX5aHc5IHm9o43n+bV0eIGWPlmI
+	 cQYrgBJ8fO25pT1xHLzq88dIkCnhkkwWXroywQRdZ0sTUQdbr8DS+E/bhEXBu0RV28A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgH+m2GL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2rnELfZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CBB606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85AD606A326
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgH+m2GL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F821F00936;
-	Wed, 16 Dec 2026 01:00:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2rnELfZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710811F00936;
+	Wed, 16 Dec 2026 01:00:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382809;
-	bh=mjJAU52v/xqare0ZMlAK8nDfYbKKjgaUOuFdxrjqJSU=;
+	s=k20260515; t=1797382822;
+	bh=33kVGD9VOzL1F++OLND269hwhZcFbS7Mycrr4IUvHxE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cgH+m2GLGjrcTOMmuaOIueGmbysrtRbg+yxYB/Y+CPAYKUSdlcPoWHLUXFU8nMLKr
-	 rhMcloaNbdHveJBeCfq24MIzRbQp0p/BuDh8IGA28U8XYx9vL+UYW+UFMvUlDJT79P
-	 gE+xvVEVvvNTrWd60RQSxrFUFrsnagz/gwfoAXitS8rpS8UFoZukMjKqeXytEhoy7r
-	 2OobfzFV/9Z8X44A1OBL0z4B5XrCkuwWDrMi716rXSjfYcRlsCKfXEjbZOFUG8+G2Q
-	 ewfIYmlTD/jbDTDx9cuNJcnZyrlokYtP+rKRYogZ8KriU/Oy8IK8SvVrgqiR/hwVIH
-	 81AXj0nnhB7PA==
-Message-ID: <sashiko-outbox-271747@kernel.org>
+	b=G2rnELfZQNHcyRJGrMMwN2lv0y2IHMDDB9K7EKBOSr0fc2BvyTty99seJ5HpDtv6k
+	 cODuPKTVHhcgcouyzQE0thv2YWRibRfH1CsG5Ac4z+QAazKEGQzZI16W5lumiLugwL
+	 F9TQHIUhHF5g87X1WlQXxVuhnr9oP6R1p4HX682iTyD3wBnw/wwXVskf1LOfjelPRL
+	 FoGTfWgtTr91EzUbZgRJLN2c5rxVG71LDu0u/OFu3PHl38+zBf7T9kGOUwXjbbsl4H
+	 GEfK4K6VD10st+Q3Hy4JkcG1d8vhk7VYja4PLOyPkEnWyaYIMOWmV19p1KegHqKbB7
+	 BMFA4bRNcNPRA==
+Message-ID: <sashiko-outbox-271748@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 16/18] platform/x86/intel/ifs: Add Intel Diamond
- Rapids server support
+Subject: Re: [PATCH v4 15/18] platform/x86/intel/ifs: Remove limit on number
+ of batch files
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ehab Ababneh" <ehab.ababneh@intel.com>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216004853.429364-17-ehab.ababneh@intel.com>
+In-Reply-To: <20261216004853.429364-16-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
- <20261216004853.429364-17-ehab.ababneh@intel.com>
+ <20261216004853.429364-16-ehab.ababneh@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,75 +61,58 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:00:09 +0000
+Date: Wed, 16 Dec 2026 01:00:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] platform/x86/intel/ifs: unlocked sysfs show handlers race
-  with store writers
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] intel/ifs: signed int batch mismatch in TRACE_EVENT(ifs_status)
+- [Low] selftests/intel/ifs: test_ifs.sh globs only two-hex-digit batch
+  files
 --
 
-commit 4ab10a532e94f42a6b18029dfe1dfa22ea1ad2eb
-Author: Jithu Joseph <jithu.joseph@intel.com>
+commit 3098c0617782e2ca70399062c269e794c2d08489
+Author: Tony Luck <tony.luck@intel.com>
 
-platform/x86/intel/ifs: Add Intel Diamond Rapids server support
+platform/x86/intel/ifs: Remove limit on number of batch files
 
-This commit adds the INTEL_DIAMONDRAPIDS_X CPU model ID to ifs_cpu_ids[]
-to enable In-Field Scan support on Intel Diamond Rapids servers.
+This commit removes the 0xff upper bound check in current_batch_store()
+and updates the sysfs ABI documentation so batch numbers above 255 can
+be loaded.
 
-> diff --git a/drivers/platform/x86/intel/ifs/core.c b/drivers/platform/x86=
-/intel/ifs/core.c
-> index 5c03d37b94660..707c6638da14d 100644
-> --- a/drivers/platform/x86/intel/ifs/core.c
-> +++ b/drivers/platform/x86/intel/ifs/core.c
-> @@ -25,6 +25,7 @@ static const struct x86_cpu_id ifs_cpu_ids[] __initcons=
-t =3D {
->  	X86_MATCH(INTEL_GRANITERAPIDS_D, ARRAY_GEN0),
->  	X86_MATCH(INTEL_ATOM_CRESTMONT_X, ARRAY_GEN1),
->  	X86_MATCH(INTEL_ATOM_DARKMONT_X, ARRAY_GEN1),
-> +	X86_MATCH(INTEL_DIAMONDRAPIDS_X, ARRAY_GEN0),
->  	{}
->  };
->  MODULE_DEVICE_TABLE(x86cpu, ifs_cpu_ids);
+> diff --git a/drivers/platform/x86/intel/ifs/sysfs.c b/drivers/platform/x8=
+6/intel/ifs/sysfs.c
+> index c71e28adf3e3d..a3193366905a6 100644
+> --- a/drivers/platform/x86/intel/ifs/sysfs.c
+> +++ b/drivers/platform/x86/intel/ifs/sysfs.c
+> @@ -94,7 +94,7 @@ static ssize_t current_batch_store(struct device *dev,
+>  	int rc;
+> =20
+>  	rc =3D kstrtouint(buf, 0, &cur_batch);
+> -	if (rc < 0 || cur_batch > 0xff)
+> +	if (rc < 0)
+>  		return -EINVAL;
+> =20
+>  	if (down_interruptible(&ifs_sem))
 
-[Severity: Medium]
-Can the unlocked sysfs show handlers in drivers/platform/x86/intel/ifs/sysf=
-s.c
-race with run_test_store() and current_batch_store() on ifsd state?
+[Severity: Low]
+Should TRACE_EVENT(ifs_status) in include/trace/events/intel_ifs.h be
+updated to use u32 (or unsigned int) for batch?
 
-Both store handlers serialize under ifs_sem, while none of the sysfs show
-handlers acquire it.  In update_test_result(), ifsd->status is set to
-SCAN_TEST_PASS before inspecting the per-CPU results, and ifsd->scan_details
-is updated only after the loop:
+doscan() passes u32 ifsd->cur_batch to trace_ifs_status(), where batch is
+declared as signed int in TP_PROTO and __field(int, batch).  Now that
+cur_batch is no longer capped at 0xff, values >=3D 0x80000000 are recorded
+as negative integers in tracefs, which breaks ftrace filter comparisons
+such as batch > 0xff and structured trace consumers.
 
-CPU0                              CPU1
-run_test_store()
-  down_interruptible(&ifs_sem)
-  do_core_test()
-    ...
-    update_test_result()
-      ifsd->status =3D SCAN_TEST_PASS
-                                  status_show()
-                                    reads ifsd->status  <-- spurious pass
-      for_each_group_scan_status()
-        ifsd->status =3D SCAN_TEST_FAIL
+[Severity: Low]
+Does tools/testing/selftests/drivers/platform/x86/intel/ifs/test_ifs.sh
+also need to be updated to match batch suffixes longer than two hex
+digits?
 
-A concurrent status_show() can therefore report pass for a failing or untes=
-ted
-scan, and details_show() can observe scan_details from a previous run.
-
-Similarly, the *_list_show() handlers read ifsd->grp_cpumask and per-CPU
-results while build_cpugroup_mask() rewrites the multi-word cpumask and
-ifs_test_core() zeroes and retries per-CPU state, which can yield an empty
-line instead of "none", torn CPU lists, or mid-test values.
-
-In current_batch_store(), ifsd->cur_batch is written before
-ifs_load_firmware() updates ifsd->loaded, so current_batch_show() can
-report the new batch as loaded while loading is in progress or fails.
-
-Acquiring ifs_sem in the sysfs show handlers would serialize them against
-run_test_store() and current_batch_store().
+Both test_ifs_scan_available_imgs() and prepare_ifs_test_env() search for
+"${CPU_FMS}-[0-9a-fA-F][0-9a-fA-F].scan", so batch files numbered above
+0xff are silently skipped during selftests.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216004853.4293=
-64-1-ehab.ababneh@intel.com?part=3D16
+64-1-ehab.ababneh@intel.com?part=3D15
