@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797381993;
-	b=o8hdKRwEayYnYEa/4lLyEQnVvii4Zql3dnASjAI9stAUpZudGadSlQtyC9BpcIgzg/in
-	 0uMTvjMYyfWEnAropX1UO/cWooQJNbU69kYILWysuK0PSgD5vLy/hqQyR0ei3hPA7bFsG
-	 Z8nfCR323NHj0lh3+tYT8axyp8mCnbKwDMPug65DQ6Jk7CHDZIeZ8zHbuOmPX2Eee/R6A
-	 h7rrJObabedjNTWBJvEF6or41DcJNUy9h5aKthsJlMsNtRa/ncrtzDkcRm3fZd+fwYubl
-	 VmV7Zg8/NsIokwI3rKDZgTLtbK2rwgkKR+cu3CKZPMbexuoiTMt27d5k005VR56Kgfw==
+	b=sKLPSMw17+YslHQQloGa5aVqrW3/5Uj8IckNtb+aVlbP5z0A5DviRmP+CYiiUDeEW3yL
+	 6Y68jMdgKXHBC+X5zVkK5pd6p6XaGtC4jQSY3gLHb3w5g8shP/G9vGbr7gm8LeoYOPQ9C
+	 jQyRNYdYYXL3uXFm+09TPhswoY23toNjOM1jQ1jakSchFYrb4QiqoB/ZF6Y2QQZbJbOxt
+	 u9t6IdXOHAINHh79E/i/UN40PXIn3j3Q0q5zd3FJiuNGnNS8X7h0bg9bmRvrRb45V6JhT
+	 YqCPP72+M6564UuMfu+nBGIivRMn5rk4FATFPHyWWB2hYEGs4yI9mRKxjfYdpR2UO3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797381993;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=J9Y1kysi2NOKxMM3wC84RhPDoiJh/LHWsAb+urLyqfQ=;
-	b=KCdNtWD+E9dd7+TFaSSjeQW4r+rChD+aJ/gD6IThhFALvFNNYSkr6/IZVauSvMOjNW+s
-	 /VFH1nR+QmCMs2Gt8T4DuaMKiwtE3jpvNlctxF1qzlqIaRLOYDIJaE68IrXExn+spVsGF
-	 q0wZvQMYvbi84uZFWkU67DLMH0WbgDrAG6odPsMG5L9knNLMEA2gzUGE6HoiYTwweNzZ8
-	 zk0MLGJd/eIhRPMf3aT40VLlB/5n8r6nSzwTeHIAt6MPGSWdETRT346MkdGk1luWgzyOv
-	 wy5aMZNHOelHwWdYwxfyKo3CxEY5qMjHrVna728LPD4LBD8Mvv4EmKbz6WZMVJZY1yQ==
+	bh=fIALKS6j1QHbo6lCje8nv06Y9CozFk03PXZTpPMpa3M=;
+	b=j7kLccBrz0Y6Y3pr5J7KqIFCOOQY9sJafRTz6fIhB2QLdDxMTb67z50NBP7EFzWiuVjX
+	 HF9sRcJhR/gEuePyaxH8cjUDt9oR+WmIJyd2F1DGC4WRCr5ydfPZhDOKgVrXezvzsPP/8
+	 rVeSCcetO2PHnQtE89pJS4T+iobQv+iYi7qkOySg3tqj70FFujS/ZwF/LRYgFdIgDIr6r
+	 MTQRfLadLnzq72jJ6EcAxYALut/2N8m1gMDpjaN6RFkNaOk90rCSyyTKXPbVc0Hy1n84/
+	 FETyP0NDZFExiG2W7IqMV8KJSjLya2NYLXlIYTRuoWxwezuLjiX+wav1qCWF9/sDezg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oErNd1gm;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IvOTTUiH;
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832D0606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8F5606A682;
 	Wed, 16 Dec 2026 00:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832D0606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8F5606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oErNd1gm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IvOTTUiH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797381993; x=1828917993;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=rrisfWJXr7g2P/AvqlJhTxMbVMAMPI8R1i3RPfCpnjE=;
-  b=oErNd1gm8mrOc+5JDJCYA3kE+0MV0gEeIpJ6ne0Ixu8Mg4pR2PVtWwkw
-   9BE2EayqWb6zFTLOtCAiWsWLl2EpHucvmnbZi6cHHdbdBuBjrIs9ta9Qc
-   J7SlFd0n4WKkc4TRksw1+qeH/+BqflDRGrJJ9g+QGiaSxQCIPXQ6UxJTi
-   bDJfYg6O+z6vIbawlnBnHxgnH5t7SKaF+4TZO4RLWAyU/6uhYtTofnhsA
-   deEsh+4F3IBsmPN3UBeNLSfyyuRy2vPzxXEEqZdeCYyWE5+j4orXHLD79
-   OjH/XblfgovsC98L1PEmWwQdBzYFTzjoOR7QLE1q69vY6BNbRUFgHZOqg
-   g==;
-X-CSE-ConnectionGUID: Jlw8pZ7YTmGV43j/yjNtVw==
-X-CSE-MsgGUID: 3pHSCt3FSBa9pyb/P3x5lQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220296"
+  bh=QLwZ1mSEPrbAIFjkVbImtbWEdEayXGy0Zjs+ER9nAf4=;
+  b=IvOTTUiHHOWIc5+VqrP/jkHKQrrqLaMROIZmHUE1PJ5RIgyfv3xwa4Gd
+   KK67klRDYukzFxV8gFzjcnCA3hN2OeTi0x8NPzvv5R4+UiK+5aJhugN6h
+   ZeA3xekBhOGsRT+RJMOGg6isyL1Kmw9bLGYWi09tT1Gkcarsq+1lJ935g
+   neeBCx5pS7fZSj2GNxudU88fe1h+gViKcdlAPDXDbI1slLR3iO31whufp
+   nt/hPG3jCBEQotDLLNdZ2k22JpdO4GN2WgP1bdvfq2BpJ8K+c9SEnOPzO
+   jAV6TOOOAWDzt7zHoDfI7DsI2C0AVm9k9PVTqbjuS0Io31mHwSBNmDvZj
+   A==;
+X-CSE-ConnectionGUID: yQu7ysgpT52L13+NAVVZjA==
+X-CSE-MsgGUID: GqOeb0XNTjeinkPgSr2p8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220305"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="1220296"
+   d="scan'208";a="1220305"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
   by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:32 -0800
-X-CSE-ConnectionGUID: xrjfuhVsRrq4UzneoN3LAw==
-X-CSE-MsgGUID: sty4RL6BQjqi6bk0YtzO2w==
+X-CSE-ConnectionGUID: jSXfLfwfQzeQVWNFKpbMVA==
+X-CSE-MsgGUID: SlwG/w49Te2QZjm83zhDug==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17084787"
+   d="scan'208";a="17084792"
 Received: from jf.intel.com ([10.165.154.102])
   by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:31 -0800
 From: Ehab Ababneh <ehab.ababneh@intel.com>
@@ -80,9 +80,9 @@ Cc: ashok.raj.linux@gmail.com,
 	linux-trace-kernel@vger.kernel.org,
 	peterz@infradead.org,
 	sathyanarayanan.kuppuswamy@linux.intel.com
-Subject: [PATCH v4 04/18] platform/x86/intel/ifs: Use u64 to define the bits of IFS MSR registers
-Date: Tue, 15 Dec 2026 17:48:39 -0700
-Message-ID: <20261216004853.429364-5-ehab.ababneh@intel.com>
+Subject: [PATCH v4 05/18] platform/x86/intel/ifs: Early return on the IFS image hash/chunk error
+Date: Tue, 15 Dec 2026 17:48:40 -0700
+Message-ID: <20261216004853.429364-6-ehab.ababneh@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216004853.429364-1-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
@@ -99,139 +99,106 @@ Content-Transfer-Encoding: 8bit
 
 From: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 
-The IFS (In-Field Scan) related MSR registers are all 64-bit wide.
-Use a single u64 within a struct to define the bits of an IFS MSR
-register in a more compact form, instead of using {u16, u32} for
-each bit, to enhance readability. union ifs_scan and union ifs_status
-keep a 32-bit lower half, whose layout differs between SAF
-generations, and define their upper 32 bits with a single u32.
+Return immediately upon encountering a hash error or chunk error in the
+IFS (In-Field Scan) test image to avoid meaningless assignments following
+these errors.
 
-No functional changes.
+Additionally, assign the boolean value 'true' instead of '1' to the
+boolean variable 'ifs_pkg_auth', and use SZ_1K macro instead of '1024'
+for better readability.
 
 Signed-off-by: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
 Signed-off-by: Ehab Ababneh <ehab.ababneh@intel.com>
 Tested-by: Yi Lai <yi1.lai@intel.com>
 ---
- drivers/platform/x86/intel/ifs/ifs.h | 66 ++++++++++++++--------------
- 1 file changed, 33 insertions(+), 33 deletions(-)
+ drivers/platform/x86/intel/ifs/load.c | 34 ++++++++++++---------------
+ 1 file changed, 15 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/platform/x86/intel/ifs/ifs.h b/drivers/platform/x86/intel/ifs/ifs.h
-index 0f5cdc1ad14d..f52287745366 100644
---- a/drivers/platform/x86/intel/ifs/ifs.h
-+++ b/drivers/platform/x86/intel/ifs/ifs.h
-@@ -156,26 +156,26 @@
- union ifs_scan_hashes_status {
- 	u64	data;
- 	struct {
--		u32	chunk_size	:16;
--		u32	num_chunks	:8;
--		u32	rsvd1		:8;
--		u32	error_code	:8;
--		u32	rsvd2		:11;
--		u32	max_core_limit	:12;
--		u32	valid		:1;
-+		u64	chunk_size	: 16,
-+			num_chunks	:  8,
-+			rsvd1		:  8,
-+			error_code	:  8,
-+			rsvd2		: 11,
-+			max_core_limit	: 12,
-+			valid		:  1;
- 	};
- };
+diff --git a/drivers/platform/x86/intel/ifs/load.c b/drivers/platform/x86/intel/ifs/load.c
+index dde3f5eb379f..0edbf9eedc12 100644
+--- a/drivers/platform/x86/intel/ifs/load.c
++++ b/drivers/platform/x86/intel/ifs/load.c
+@@ -123,7 +123,6 @@ static void copy_hashes_authenticate_chunks(struct work_struct *work)
+ 	int i, num_chunks, chunk_size;
+ 	struct ifs_data *ifsd;
+ 	u64 linear_addr, base;
+-	u32 err_code;
  
- union ifs_scan_hashes_status_gen2 {
- 	u64	data;
- 	struct {
--		u16	chunk_size;
--		u16	num_chunks;
--		u32	error_code		:8;
--		u32	chunks_in_stride	:9;
--		u32	rsvd			:2;
--		u32	max_core_limit		:12;
--		u32	valid			:1;
-+		u64	chunk_size		: 16,
-+			num_chunks		: 16,
-+			error_code		:  8,
-+			chunks_in_stride	:  9,
-+			rsvd			:  2,
-+			max_core_limit		: 12,
-+			valid			:  1;
- 	};
- };
+ 	ifsd = ifs_get_data(dev);
+ 	msrs = ifs_get_test_msrs(dev);
+@@ -131,17 +130,16 @@ static void copy_hashes_authenticate_chunks(struct work_struct *work)
+ 	wrmsrq(msrs->copy_hashes, ifs_hash_ptr);
+ 	rdmsrq(msrs->copy_hashes_status, hashes_status.data);
  
-@@ -183,21 +183,21 @@ union ifs_scan_hashes_status_gen2 {
- union ifs_chunks_auth_status {
- 	u64	data;
- 	struct {
--		u32	valid_chunks	:8;
--		u32	total_chunks	:8;
--		u32	rsvd1		:16;
--		u32	error_code	:8;
--		u32	rsvd2		:24;
-+		u64	valid_chunks	:  8,
-+			total_chunks	:  8,
-+			rsvd1		: 16,
-+			error_code	:  8,
-+			rsvd2		: 24;
- 	};
- };
+-	/* enumerate the scan image information */
+-	num_chunks = hashes_status.num_chunks;
+-	chunk_size = hashes_status.chunk_size * 1024;
+-	err_code = hashes_status.error_code;
+-
+ 	if (!hashes_status.valid) {
+ 		ifsd->loading_error = true;
+-		hashcopy_err_message(dev, err_code);
++		hashcopy_err_message(dev, hashes_status.error_code);
+ 		goto done;
+ 	}
  
- union ifs_chunks_auth_status_gen2 {
- 	u64	data;
- 	struct {
--		u16	valid_chunks;
--		u16	total_chunks;
--		u32	error_code	:8;
--		u32	rsvd2		:24;
-+		u64	valid_chunks	: 16,
-+			total_chunks	: 16,
-+			error_code	:  8,
-+			rsvd2		: 24;
- 	};
- };
++	/* enumerate the scan image information */
++	num_chunks = hashes_status.num_chunks;
++	chunk_size = hashes_status.chunk_size * SZ_1K;
++
+ 	/* base linear address to the scan data */
+ 	base = ifs_test_image_ptr;
  
-@@ -216,8 +216,8 @@ union ifs_scan {
- 				u16	stop;
- 			} gen2;
- 		};
--		u32	delay	:31;
--		u32	sigmce	:1;
-+		u32	delay	: 31,
-+			sigmce	:  1;
- 	};
- };
+@@ -153,14 +151,13 @@ static void copy_hashes_authenticate_chunks(struct work_struct *work)
+ 		wrmsrq(msrs->copy_chunks, linear_addr);
+ 		rdmsrq(msrs->copy_chunks_status, chunk_status.data);
  
-@@ -236,10 +236,10 @@ union ifs_status {
- 				u16	chunk_stop_index;
- 			} gen2;
- 		};
--		u32	error_code		:8;
--		u32	rsvd2			:22;
--		u32	control_error		:1;
--		u32	signature_error		:1;
-+		u32	error_code		:  8,
-+			rsvd2			: 22,
-+			control_error		:  1,
-+			signature_error		:  1;
- 	};
- };
+-		ifsd->valid_chunks = chunk_status.valid_chunks;
+-		err_code = chunk_status.error_code;
+-
+-		if (err_code) {
++		if (chunk_status.error_code) {
+ 			ifsd->loading_error = true;
+-			auth_err_message(dev, err_code);
++			auth_err_message(dev, chunk_status.error_code);
+ 			goto done;
+ 		}
++
++		ifsd->valid_chunks = chunk_status.valid_chunks;
+ 	}
+ done:
+ 	complete(&ifs_done);
+@@ -199,16 +196,15 @@ static int copy_hashes_authenticate_chunks_gen2(struct device *dev)
+ 		wrmsrq(msrs->copy_hashes, ifs_hash_ptr);
+ 		rdmsrq(msrs->copy_hashes_status, hashes_status.data);
  
-@@ -247,10 +247,10 @@ union ifs_status {
- union ifs_array {
- 	u64	data;
- 	struct {
--		u32	array_bitmask;
--		u16	array_bank;
--		u16	rsvd			:15;
--		u16	ctrl_result		:1;
-+		u64	array_bitmask		: 32,
-+			array_bank		: 16,
-+			rsvd			: 15,
-+			ctrl_result		:  1;
- 	};
- };
++		if (!hashes_status.valid) {
++			hashcopy_err_message(dev, hashes_status.error_code);
++			return -EIO;
++		}
++
+ 		/* enumerate the scan image information */
+ 		chunk_size = hashes_status.chunk_size * SZ_1K;
+-		err_code = hashes_status.error_code;
+-
+ 		num_chunks = get_num_chunks(ifsd->generation, hashes_status);
  
+-		if (!hashes_status.valid) {
+-			hashcopy_err_message(dev, err_code);
+-			return -EIO;
+-		}
+ 		ifsd->loaded_version = ifs_header_ptr->rev;
+ 		ifsd->chunk_size = chunk_size;
+ 	} else {
+@@ -344,7 +340,7 @@ static int scan_chunks_sanity_check(struct device *dev)
+ 			ret = -EIO;
+ 			goto out;
+ 		}
+-		ifs_pkg_auth[curr_pkg] = 1;
++		ifs_pkg_auth[curr_pkg] = true;
+ 	}
+ 	ret = 0;
+ 	ifsd->loaded_version = ifs_header_ptr->rev;
 -- 
 2.43.0
 
