@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399192;
-	b=sSIDEahXovXgkpFxB1A9wL9/q3n+4x6Re2HgoQbXbCg5Z91pX/BqNlXtUlpWyJgDMUOo
-	 XUMNQmMMDWmO6skzW6iz4P3bm+DeqhIs6ZI9Yb1/w7MTcTWQZfRN3BqeZm33qJDQeTwlZ
-	 zfjelcmdktwN0PzYmxWOZh8I21YDWQFZsFYUzth5vJkaKNcfUGJqqrSvLZZSErXCkEEmP
-	 BzWJbzdiKR9C3/G9lhAVu9YXoy6cyvItCaq2RocFdxetXhDsMfQZDUbfL9UVWAUax3gWi
-	 2Gz9T0S7iZPoQD/reSvkGjMDA7C5ZPXHaIgw3JDKa7qCuhw4NARZHEUxT/Xs/4eTrIA==
+	t=1797399193;
+	b=laQiWQJKmJqDlMNxi6+Dd2JjeGgPmwweOcyh5Ct1kMLGTiLdvwHfH3ndhWsJ7Rw/GHVK
+	 TUkBeXVRGsgD2r3f4G3aywRpMmZT9RghN5o/UUjCM88b4g2g/qsE81D0cwzrivAVC5DZk
+	 /ibFStg9/bakmNW8vQ5Xf5wIilxGRSWHHI6Re5Sf+hGrGuypB0/44uAzm8nQVxn9Xyn9G
+	 B+7v8nF/rU/+1Yh9fVnE+ur7B2jWsAUJj4/+BM4XjZa2hrD/8uobRq/WDrr58aTklFOee
+	 1HrVYYhujilyUOiu6TD1ug2rTjuaGyk0aTg5eSdRHrQvSnInaYgaqLq5uPl2+i/K9Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399193;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=HwLRvj2D1VE6GxfrE0QUQFQUPgdstVVMn+UNdxgX+C0=;
-	b=4jHbxoyn7c81VHCoMH59Axc1eFykovDynSQX4uO9nCLV3ynoGf6cbNB7S1i9RlFlA2XB
-	 jYY9/OaBmtBv9Mst2X+fSabCp8PhahqDGyecSIaW4KSO5VFW0lf+PYax/KqEYUdyAOs81
-	 n67FFbG7t8owNSrzYvIEhFIjOyI/99F+qgEbG7oUoUph1A/fgDRDy56n9mWd2wmNOUCUg
-	 abpVEzxaFl5XUih5qsAkHKwyHGvepl8Lv0/0KePDsoMEri2+aEoGJLp9Lnp+ybQHgRoek
-	 w6M7oc0g2Qb5D7FSZZTC8ai/QaErHYIeT7y6HP2w14JoTrk+qTZwgmA+h8eg3KZjdYQ==
+	bh=Bmgaf8rqPMK/aIkokRSLZWU85FDUGJp5sOz5aObUMF0=;
+	b=3wK/vLguFHo1+J1uEPCMawbvs8qOHiDSHSg7WVn/e/FyG3iTaRuNqeyjhLuTP7D6pEyX
+	 cU/GKbp0fV/GioSKRokc7zRToISJXracs6tJAbN9fkzWLCdg2mko/mDQBBC+zcJHS+N89
+	 i42OeeotWlIY0d39Y41DRW3bEJXBxobcFE3n7oCgLu5pRON1FXRAH4tkYA95KitWvJk5Q
+	 OSa4XB6yRhRi6CzCV0sb+yL/RQh0gc/N3Gr/GLFCfhCHPWVxvBxkREHhZpPG/Z5sNif5v
+	 Z02uhpxcsyORvEdU5UsgMwpmZl1Es0dVYeGCzVd2Ice9aVCzkZr+93JQxQnddMgJREw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lfF5akm7;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NqDJKZmB;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E5F606A327
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:33:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E5F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366F4606A329
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366F4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lfF5akm7
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso2201028eec.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:33:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NqDJKZmB
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso4491064eec.1
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:33:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797399191; x=1798003991; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797399192; x=1798003992; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HwLRvj2D1VE6GxfrE0QUQFQUPgdstVVMn+UNdxgX+C0=;
-        b=lfF5akm7qIGgrRUU64cQkiDMhq8XbQsvBsQRTDIJrvFAXgbeHrc41uQAbT/38ZdzMe
-         4urk2IG/lzi1g2Lm2dFtMZ8fBmC9eEhVzahiXiVix6ys+96QTWfRU/xs0+EKIR0mJ8GP
-         oeT2KsjSnpdmdZcavy/S4/khjevR2uN8Y1vahxCTsTFDxiZeeLFsQTnppFEye8/vye+A
-         BWVsz8xYNf0sg5kZQ8+VbRVt0tIIxEX5aybpTMLoL8PDG9A06NbT8DvEuPYbrDZRojRs
-         81kW9MvpCntvBOrN0CKlDz4x28A8XhmFTXBXtyI91yvyg3BrkRBIg7qTUZwA2U7YgAU2
-         LUqA==
+        bh=Bmgaf8rqPMK/aIkokRSLZWU85FDUGJp5sOz5aObUMF0=;
+        b=NqDJKZmBtcZCqWGD9DE13fXyG6ECIDzAmxiBUCIqv2rVNjEG7eoCSel+VHKoyOmpYR
+         Kx/sInIj6CvMFEGlFaavBDmGbJ1qw/H0C1iTwkZssDfoZMfopZOGc60bFPGa49wMXwUc
+         FiUCyxp79o35CKzhqQrb83mOIyAIYjtQ8vC4ebpfrRlG6xiL9YyPFWx8Br1LzzFCPR4k
+         o+3F1V5++1lfqiuGWTwXpF96aXdJmlKpMYNOpvn5kdj8YzSTVVurR909W7s19zgQhs23
+         aAAtGmWsGBkVeG8mvdpTeOdto+XlyFN5xTq2euglqL7B6HqFFZeaSAihhhLj1mZXcWWx
+         2xUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399191; x=1798003991;
+        d=1e100.net; s=20260707; t=1797399192; x=1798003992;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HwLRvj2D1VE6GxfrE0QUQFQUPgdstVVMn+UNdxgX+C0=;
-        b=SOjpu+l3NgU3CSrXokjBdEEKFkj26wxS1GKJVi75uDS+KDDPVv1XLqeszO4m91nhqQ
-         g40mvN8v4L+mo7V8tlySRR/KEZEBvrliCbWENWCLeZa0NYPybaNpNXipueI4cYFUmGay
-         KhRzNqRZ3UobmEOKls3R3+q+98NBw66WCzev5qxA1le0yfMZz1RJL+2gI0QYnPZyCZVc
-         DFspphQ6HdkggcE79jvx0GUgqQlQU4zOT3V0Mu6HSHkkaTzSzFFOxkQv8HYd0mMMTrf3
-         ErFfDjrevnYlw3OnOz5qmHATS0AT8tp+0lDxQAAIK2AYPxFvbPc1Cy3Lk02aP6t1fI2t
-         FRww==
-X-Forwarded-Encrypted: i=1; AL+hErGZ7/z8NZ6mG9n2PFslMUW7Cpzyp86NBJ77Nz453YSAqEj6vuOmFDvVQqpJfc8zC9w+uqdcuTZS9jcVFOOrBF3/axk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEY0/n9t6cmCIndcJ4A9J0G8IguZ4M0jExd8N4wM02sgtxHxY0v
-	z79x5TfpoMeczDRRGgBgBNkRTSG0g8fAhueUYhsTNKrm/LFvNcN0B4gYdw4b1fBL+kgIh4Q4ZeR
-	S0nDuYbouNg==
-X-Received: from dybmi43.prod.google.com ([2002:a05:7301:fab:b0:387:48d8:26c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9c87:b0:387:58bf:9f57
- with SMTP id 5a478bee46e88-38a540d579fmr2510453eec.17.1797399190268; Tue, 15
- Dec 2026 21:33:10 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:32:26 -0800
+        bh=Bmgaf8rqPMK/aIkokRSLZWU85FDUGJp5sOz5aObUMF0=;
+        b=F4nrcQ2IoM89y1a2GvFcjye7a4KGI3kQqvTffzvRo3imSlrBkqqnxb9YMdE7DjyMvm
+         FZVwvnd506iCNbjjhu7g0Sr1A6GjSXD6eJAk7CXFLk3CJl9UidOgFtScE0Vkd9uMGY4X
+         3CDm8TpziwEtZ8vR75I8dvlH1GoJKYwVpoOI/vp9hA/QGDvN4z0mD34ERpNLtY063lsy
+         Y418x3cJbXoCpy3LokPhHAcXWyb947y2/jn7t3hUAAad925N7mD+iLAEYSGzGKR9Qu0d
+         Y8D4wQ18cGjqoLws0jTSm06DsCWRrY5erdrhRUeeElsQ3u4YOER4IwroZNwHoBudSWqD
+         OklQ==
+X-Forwarded-Encrypted: i=1; AL+hErHEyIzbPU5btFvf0KriMTI+/dsVER+vDIBfhwW5YD2DQydjrNxqdH+hsYqCCu+JCwwZzxY0rzgq4oRW/BrjmVoeGn8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJmH4/T7ralxdaHKbRe7KIoRYpzm979dAK6AIbLbe/0sIzn+eX
+	S5dOrUTUK34Zq5VpD0lQR9Hb6IXcuULDqBOxjXYV4F0tQOFMx83g0Q2/40I88hp0xsQHNHdVvom
+	I2RGjuXSZ9g==
+X-Received: from dybfx23.prod.google.com ([2002:a05:7300:c397:b0:368:2c6d:de10])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4b15:b0:389:acac:40f1
+ with SMTP id 5a478bee46e88-38a5780097cmr1460806eec.29.1797399192039; Tue, 15
+ Dec 2026 21:33:12 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:32:27 -0800
 In-Reply-To: <20261216053228.145757-1-irogers@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216053228.145757-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216053228.145757-15-irogers@google.com>
-Subject: [RFC PATCH v5 14/16] selftests/perf_events: Support s390 in
- unwind_user_cfi test
+Message-ID: <20261216053228.145757-16-irogers@google.com>
+Subject: [RFC PATCH v5 15/16] selftests/perf_events: Enable FDE-less PLT stub
+ test on s390
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com
@@ -101,43 +101,79 @@ Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
 	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-From: Jens Remus <jremus@linux.ibm.com>
+Enable HAVE_PLT_STUB_TEST on __s390x__ in unwind_user_cfi.c by adding
+synthetic canonical 64-bit s390x .plt and .plt0 stubs lacking .eh_frame
+FDEs and clobbering the preferred frame pointer (r11) in
+cfi_plt_caller().  This exercises signal-interrupted PLT stub recovery
+via s390's unwind_user_cfi_plt_frame() hook.
 
-Enable the Minimal DWARF CFI deferred user unwinding selftest on s390.
-The s390 64-bit (s390x) ELF ABI only designates r11 as "preferred" frame
-pointer, so clobber r11 in cfi_clobber_fp().
-
-The JIT frame-pointer stub sub-test is not applicable, since it relies
-on a standard frame-pointer record, which s390 does not have.
-
-Signed-off-by: Jens Remus <jremus@linux.ibm.com>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/testing/selftests/perf_events/unwind_user_cfi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../selftests/perf_events/unwind_user_cfi.c   | 30 +++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
 diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-index 8d2da9ae06dc..cc9bc8c732aa 100644
+index cc9bc8c732aa..3306bbb6a9b3 100644
 --- a/tools/testing/selftests/perf_events/unwind_user_cfi.c
 +++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-@@ -687,6 +687,8 @@ static int cfi_clobber_fp(int x)
- 	register long bad_fp asm("x29") = 0x13579bdfL + x;
- #elif defined(__riscv)
- 	register long bad_fp asm("s0") = 0x13579bdfL + x;
+@@ -4,7 +4,7 @@
+  *
+  * Verifies that deferred user-space stack unwinding (PERF_RECORD_CALLCHAIN_DEFERRED)
+  * accurately walks user callchains compiled with -fomit-frame-pointer across:
+- *   1. Standard SP-based frames with the frame-pointer register (%rbp / x29 / s0)
++ *   1. Standard SP-based frames with the frame-pointer register (%rbp / x29 / s0 / r11)
+  *      explicitly clobbered to defeat FP unwinding
+  *   2. Dynamic alloca()/VLA FP-based frames (DW_CFA_def_cfa_register)
+  *   3. 64-byte aligned stack-realigned frames (DRAP on x86-64)
+@@ -164,7 +164,7 @@ static __always_inline uintptr_t caller_return_ip(void)
+ }
+ 
+ #if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__) || \
+-	defined(__riscv)
++	defined(__riscv) || defined(__s390x__)
+ #define HAVE_PLT_STUB_TEST 1
+ 
+ static uintptr_t expect_ip_plt_main;
+@@ -295,6 +295,30 @@ asm(
+ 	".option pop\n"
+ 	".popsection\n"
+ );
 +#elif defined(__s390x__)
-+	register long bad_fp asm("r11") = 0x13579bdfL + x;
++asm(
++	".pushsection .text\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_ret)
++	"br %r14\n"
++	".p2align 4\n"
++	"plt_test_plt0:\n"
++	"stg %r1, 56(%r15)\n"
++	"larl %r1, plt_test_got\n"
++	"mvc 48(8,%r15), 8(%r1)\n"
++	"lg %r1, 16(%r1)\n"
++	"br %r1\n"
++	".p2align 4\n"
++	PLT_TEST_FUNC(plt_test_stub)
++	"larl %r1, plt_test_got\n"
++	"lg %r1, 0(%r1)\n"
++	"br %r1\n"
++	"basr %r1, %r0\n"
++	"lgf %r1, 12(%r1)\n"
++	"jg plt_test_plt0\n"
++	".long 0\n"
++	".popsection\n"
++);
+ #endif
+ 
+ static volatile sig_atomic_t plt_sigsegv_hits;
+@@ -325,6 +349,8 @@ static int cfi_plt_caller(int x)
+ 	register long bad_fp asm("x29") = 0x2468ace0L + x;
+ #elif defined(__riscv)
+ 	register long bad_fp asm("s0") = 0x2468ace0L + x;
++#elif defined(__s390x__)
++	register long bad_fp asm("r11") = 0x2468ace0L + x;
  #else
- 	long bad_fp = 0x13579bdfL + x;
+ 	long bad_fp = 0x2468ace0L + x;
  #endif
-@@ -742,7 +744,7 @@ int main(void)
- 	ksft_print_header();
- 
- #if !defined(__x86_64__) && !defined(__i386__) && !defined(__aarch64__) && \
--	!defined(__arm__) && !defined(__riscv)
-+	!defined(__arm__) && !defined(__riscv) && !defined(__s390x__)
- 	ksft_exit_skip("Architecture lacks Minimal DWARF CFI user unwind support\n");
- #endif
- 
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
