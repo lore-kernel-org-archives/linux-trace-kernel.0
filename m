@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439632;
-	b=uIFZbwbgCPzL6p+Xz4WB7uKb2NhiWdJWA8aoWKvWZtYFAwK8GPCQtq5bXsUrMLZvmGta
-	 qPrr/WQQYFnFYa6xMg/EiMwWvaGme+3PxCSSJpX4arIZ4whRAG0k/kcByGodkmMggoB6V
-	 sBz86LvufnXhuQ2+1pX34FsCNW05HKBAH/TwWKRwyvjs0Jf54wsgXQc8i7UEWsyvW4rVm
-	 /6BZmGZ6ShnNSog8FiwUmGvM6Pp7kq+8iF91f3kLuZBxVZihFsauWqStZqBHsp43Wc/bZ
-	 hISU2A+GtaIiwi3UMVi6pQPXprPl02HPYJI/oMo1bh2t07MZACOI7S6GayEXZmzibVw==
+	t=1797439983;
+	b=DygXcRmbcqRFEWe8wqiCi7r0A1bCAWeDswZpWDmPcoOfxRhPAJOoSAx5uSHybDPqMOgJ
+	 eqdMX7bUdOd0+UZoBDCDcw+JOMVDfXD2LQYrv9lvm0kjjijP+Cj1OCLhc6ZxQtdjxtRyV
+	 eQ6GPjxydlt9yffZlXQQPmnZVjC0DN9cE5mLXmXTPla7raKVfCuaovLBBt+EHbToC+AWR
+	 F6sWup60/p4TX7TNMAucuxHcmkWYIKpEVxt+mXWLR74Raqx9VzdF+n5GJRqal7loGChX2
+	 LV/0HjVvveJkAQR7pLPXQcK7OcbYbHetw7OgZ9cPGNqUt7eZ89DOnh6smJ6AAZG1AFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439632;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Envelope-From;
-	bh=1cP22YjEBlBNzO/FOqDJ2fKQ/SFwb1lglEy5DOl/INk=;
-	b=L4NdjwmEW8nrsxMGME3Sxz9JFUwYAjODhSLf/x8cjIvHuTxm0KK/CER960bAlNcMoCXY
-	 gV+D9O9FxxX5H6Z5yPckalzYFEf67m9eMYGmyGzLtZ/oOQjXTm8+rnfNU0t0nu0FpwRkM
-	 2CMa5ImQF7rskP0pTnNERD9oRyYw5jPhg6WuycY+EQ+3qpnof1y4hH5QSBgX8J0MFekWF
-	 ScTsyYWD8IqDaNwKqTbsKX9qSFOgYFg2pK7pm4N3vncQql3b87qIfbYr+RUG0/2CNmEij
-	 rNcG8++d9pnidOr9nemdG0O7GgU9e2pomMwUSEa0Ewf4UP8p0WG3V8ZrwWwpJukXF1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439983;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=I6UdA7DjJgV4R838FSZouf9ECmkv5JsxGxICBwjR14k=;
+	b=euUYCqem6YEwcn8v6eaiSVxfoUk5G4JtT1RS+BF+CU2O9fsFV4QsqDJiASNXfD62blMg
+	 Q1UM0s1xWJ3t12X85aOiJloOjEP3Ni3+jrcjM+7ynRWYJ2pJNdFLrNcDCmP4d2ou7FqiO
+	 nfjdmlntC/MK21BEGh6vWUpHFWzAg9h143gz/1F93TO2OZOq3EaTZTAY8Dhx7Abk8L3oC
+	 hoEmsgCG9F4fOvfk8PtO8Y7bTxsHJp03PjZ3Fr27xzJspw0DVQ6RCciwLikwA9sUzOL0b
+	 Nk2JM/+U9UhvMXnjIzjhjiGwUOO4WSA7mVASPiQrMP+XN/tW9i5OP1mduxvIUfQ66WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=leBCEWZ8;
-	arc=none smtp.remote-ip=63.250.43.79
-Received: from out-2uec-a79.jellyfish.systems (out-2uec-a79.jellyfish.systems [63.250.43.79])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdPE+ISy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294A2606A321
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 294A2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AFA606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=leBCEWZ8
-Received: from [10.18.116.108] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jqKZ8658dz8sWP;
-	Wed, 16 Dec 2026 16:46:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797439607;
-	bh=1cP22YjEBlBNzO/FOqDJ2fKQ/SFwb1lglEy5DOl/INk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=leBCEWZ8uL8VbEWKvs+xj1GPvJfw+SeGwpW/NcCllw3p52q5NzfvibTJepyxGfmXm
-	 XJLQgNDOWnw3nhR9B1gSO5AthEhadtSJBOrfsjTpWi4fz8573zh1iFeiJJMM5eZeZ9
-	 P13L5yu3ynpS8LzS6enyhP8sTwd0NANYR34VmAYWzZpX0x373/+5rEM8fjDUPCUiUd
-	 RqyFR5oWp37f+c2QiBPIe1nX7QYx0tGGmAhiCGdtzbkvQc1uWrmqdcCioTUledE4Ds
-	 HLgUVtysz1RkKhflVfdYy3zEMasPYQPa2+2H7/ArNgyp+/Jw5/JeXscf6RPCJmrDk/
-	 +Y/PmMiWnqMfA==
-From: Tianyi Chen <hi@tychen.cc>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: jlayton@kernel.org, cel@kernel.org, alex.aring@gmail.com,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, tytso@mit.edu,
- adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, ojaswin@linux.ibm.com,
- ritesh.list@gmail.com, yi.zhang@huawei.com, neil@brown.name,
- okorniev@redhat.com, dai.ngo@oracle.com, tom@talpey.com, rostedt@goodmis.org,
- mhiramat@kernel.org, mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
- zhaogongyi@bytedance.com, hi@tychen.cc, linux-fsdevel@vger.kernel.org,
- linux-nfs@vger.kernel.org, linux-ext4@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 00/10] filelock: share nfsd's delegation recall filter
-In-Reply-To: <20261216150730.96063-1-dennylin0707@gmail.com>
-References: <20261216150730.96063-1-dennylin0707@gmail.com>
-Date: Thu, 17 Dec 2026 01:46:38 +0900
-Message-ID: <179743959834.866857.15290702958999756392@tychen.cc>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdPE+ISy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD4011F00936;
+	Wed, 16 Dec 2026 16:53:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439982;
+	bh=I6UdA7DjJgV4R838FSZouf9ECmkv5JsxGxICBwjR14k=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=cdPE+ISy7RIen1XWCoDqFidimjfgf7ZjZhUFuIMhjJrd5b/BNJk3OJoVQvh6DHPn1
+	 HGm/97kT7peR3+S7CClu8GB/hGQehK51a6FIPfQU3jCF4H07j97KJmV59CBS30FP/z
+	 Njw6WoB0W0WAYizZpkvKr5b6c/VeVyDU8uf0zlOIkwTp4gTSCTHq/mE28rwTDZgIQr
+	 /vTePZGcy71tJD72xY3EcwzM6LTA8qdVR8IAWB2pAM9IfPJh6McA2kAYCgC0hcSbn2
+	 pmA2QFmLKDByzHZKysf7bksr4ETjwqxSyvami9LTVPzU7/MiiVs6gltp9EqSy+UUnw
+	 bKLFkDXJjkW5Q==
+Message-ID: <sashiko-outbox-273538@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/6] tracing/hist: Do not call
+ event_trigger_unregister() on hist_trigger_enable() failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261216144524.46878-6-mhiramat@kernel.org>
+References: <20261216144524.46878-1-mhiramat@kernel.org>
+ <20261216144524.46878-6-mhiramat@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -76,16 +60,101 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Envelope-From: hi@tychen.cc
+Date: Wed, 16 Dec 2026 16:53:02 +0000
 
-Hi Hungyu,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tracing/hist: split out_unreg patch breaks bisectability and
+  stable backports
+- [Low] tracing/hist: inaccurate Fixes trailer citing 92383cef6679
+--
 
-The btrfs snapshot test passes both ways now. :)
-With patch 10, I no longer see false positives across superblocks.
+commit 1b115bf973f3956a3abc88004fb037cf3d75585a
+Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-For the local F_SETDELEG path:
+> tracing/hist: Do not call event_trigger_unregister() on hist_trigger_enab=
+le() failure
+>
+> Commit 92383cef6679 ("tracing: Undo the registration when enabling the
+> histogram trigger fails") made event_hist_trigger_parse() call
+> event_trigger_unregister() when hist_trigger_enable() fails, which in
+> turn calls trace_event_trigger_enable_disable(file, 0) to compensate for
+> the tm_ref and sm_ref leaks on registration failure.
+>
+> Now that trace_event_trigger_enable_disable() rolls back file->tm_ref
+> and file->sm_ref itself on failure, calling event_trigger_unregister()
+> from event_hist_trigger_parse() double-decrements and underflows both
+> refcounts and can trigger an unmatched trace_buffered_event_disable().
+> In addition, hist_trigger_enable() currently masks the real registration
+> error with -1 (-EPERM).
+>
+> Unlink the trigger and update the cond flag directly in
+> hist_trigger_enable() on failure, propagate the real error code, and
+> release filter buffering and trigger_data at out_unreg instead of calling
+> event_trigger_unregister().
+>
+> Fixes: 92383cef6679 ("tracing: Undo the registration when enabling the hi=
+stogram trigger fails")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Tested-by: Tianyi Chen <hi@tychen.cc>
+[Severity: Low]
+Is the Fixes tag accurate here?
 
-Thanks!
-Tianyi
+Commit 92383cef6679 ("tracing: Undo the registration when enabling the
+histogram trigger fails") did not introduce the refcount underflow; it
+called event_trigger_unregister() to pair leaks that existed before the
+earlier rollback patches in this series.
+
+The -1 (-EPERM) error masking in hist_trigger_enable() came from
+067fe038e70f ("tracing: Add variable reference handling to hist
+triggers").  For the error-code propagation fix, should this cite:
+
+  Fixes: 067fe038e70f ("tracing: Add variable reference handling to hist tr=
+iggers")
+
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events=
+_hist.c
+> index 7f5ec9ff19e56..3c018d4cdcfc5 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
+
+[ ... ]
+
+> @@ -7004,8 +7003,11 @@ static int event_hist_trigger_parse(struct event_c=
+ommand *cmd_ops,
+> =20
+>  	return ret;
+>   out_unreg:
+> -	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
+> -	/* The unregister frees trigger_data, skip out_free */
+> +	hist_data =3D trigger_data->private_data;
+> +	if (hist_data->enable_timestamps)
+> +		tracing_set_filter_buffering(file->tr, false);
+> +	if (trigger_data->cmd_ops->free)
+> +		trigger_data->cmd_ops->free(trigger_data);
+>  	goto out;
+>   out_free:
+>  	remove_hist_vars(hist_data);
+
+[Severity: Medium]
+Does splitting this out_unreg change out of the earlier rollback commits
+break bisectability and stable backports?
+
+At commit "tracing: Roll back soft-mode refs on register failure" and
+commit "tracing/trigger: Roll back trigger-mode refs on register
+failure", event_hist_trigger_parse() still calls
+event_trigger_unregister() on hist_trigger_enable() failure.
+
+A failed histogram trigger enable in that window double-decrements and
+underflows file->sm_ref and file->tm_ref, and calls
+trace_buffered_event_disable() without a matching enable.
+
+Because this patch carries Cc: stable@vger.kernel.org and a Fixes tag,
+backporting it without those rollback commits would also reintroduce the
+tm_ref, sm_ref, and trace_buffered_event_ref leaks.  Should this change
+be folded into the rollback commits instead?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216144524.4687=
+8-1-mhiramat@kernel.org?part=3D5
