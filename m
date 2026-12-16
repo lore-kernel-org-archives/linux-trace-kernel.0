@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797452401;
-	b=x3xWD5cZwjRbR92EIzSLKUHdxbxWUt3xTHfcDki+5lY7M6wnTa/IGGRWrtjjvy6J3oaD
-	 LUy5A+RyiIfgjWz6/9w7Huqiqg8IVyN47qGk2EpaNDS9lwJYoeH0tzXXTx1RD+YTSSRFJ
-	 hZZimMpZdDu2Iuyy34eeG5dDs7Z8Q9U0p97swsfj+z+gO3d0hCvIXr9BwqAuCfDAwQIQY
-	 cGYc2Zz6IkUIPUW/Bf6SHw/9DURo8G/IrHDd5cUxWAansRqKkqqmhmqckja5XtE8G1t+K
-	 D3UEo0Y5Xsy9sY8R6RDA/isPovNN45BcsF67sTPosY1d+p31XKO/BgCbc5WtGAkdOMw==
+	b=OiOw3V/B9SS6yfJNvbPOrLG/6whHGNrC/tKofFvFVloHHXmE9EcTA2I0hrEN6l1FqBmP
+	 M6lfcEMavRtF3ImHT/26zbTGN7lD20FjOfPwvwxuLq7UFAC+c/hR7vIwTICgzb5UvFULT
+	 jVFv09qyYE5rv3mZPYVnL5NEUXUAhRdka32lY0X32mlE257AjhEE8O62xYuRSaX0vlFvq
+	 mf9SMvWGrZ0rVXaaLoU1qVBJ9JQ9csSNwVNuwoj4kR/H60IHo57jr7+hvpB8FRxHSKGNF
+	 giyPV8wQAuRuygBgH05Ri+9t0PcWUYC6uT+5+nQv5TIxr2yWTTFq+jx5GxCYVJ5gAwg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797452401;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4zhehY4ioXSVxnl1pX1MTHsfeXhKer2pBtzcq7lSz78=;
-	b=Y1g0MYtNZoTEFnzVBsbwnSAFVrb29K1gSaA78KlLHfkntlDuQpxryw/Gx+HNMQLvIDIz
-	 ei7t9tpesp5jvG9Ea20v2jx3L8ZwLgDWz8W2daTJC4zdVSettFdHzj9WYENZ9FklszEAJ
-	 ymhuF3zutTYoyBo4vSleGXgNzIOkMw9Ykl+AkErJWcR3MqP4YqjvV4v+AcCOGa7JUSfiN
-	 d/MqO1prHD9VUr1JccVGnYreHl1boACSCywK15zyBJylQjj9lTxT7T83bBKc16S9hSxEG
-	 0FdPM6h4WJBlO/fL0tBAKwQHu1Qm2Q45weSpryL/sBq+jFZzcXBPl3DmJ1OLrpXjxjw==
+	bh=Aouft+QJyFjtipkQqenbAIXzpTW6ZKUHDB7pj0egXhg=;
+	b=L4j6mkq7VId1DT+mM6joPqLiQvowBXoxy4XmvpU8K696f0XgCf818WYucWKLi8903z2Z
+	 8iB3w6I5whzEw0xViZsm2j2GEW4osvjMQXvmXR2c/sr+9BZzXiXTz00ubdqU1hrvuG7Nm
+	 rpPDhV3egq0nH7Lrgvu37ZP/07/nlK/5rI/zQ/TYTBj5bAubJXfdyBu7uboGQNdW5Onso
+	 z1CWdCNuBSRiu1Zf424f3aOW/QXfvZ3+GSsPQ+BZUSl/htrRgS9qOKn1ENSDBzBm6tDhE
+	 X/kFhdsvYhwSikGfMC6KwQWtzyZp+JfbFvCTaqs6jGqpgFYiVS51TLV7qUbhyuIRknA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDHb1Ll6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDbwXW1z;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75340606A6BC;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DACE606A6AF;
 	Wed, 16 Dec 2026 20:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDHb1Ll6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDbwXW1z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797452401;
-	b=P1ZuhxRjxc7SVBr2Fv2TRBctybsz5BkHgPzccIinIlN3H670ABZim2on/MS9o+dYnFbU
-	 g3+cBkwhDUpbY4PCepsVfRexermJlln6zbGDiVP21XLRS+aSU7ZzAxUXqZ5kBgXDVtsCL
-	 e1v3r7Na2Bldy7OMo7mgU4DSByJ56XI+ZDOn30fNdNzVesoXlhXxJA8qh3bx2UXhaMOiv
-	 1YUF/A06zFUu+DmIw8ZOryd8pcmINYeT+6GOFzEdhBNVNBNGtI9zmjrBqHvaoUUWqwkYn
-	 X8e9hQstTen/C5RPBz2xjctCgWf7JOdqs6Yu3qThB4YEfGMw/AMOmG0H5AOCWVSf7rw==
+	b=VaINXLE7Nu7/tbVc+ma+R7cKCgXZ9BdIDyQx2EK4qmo2aB1ZGANx+AaZb54ERPttwP1R
+	 uo7Y8gYLMmd2hoNjteTrAY/WWPQv1YisrYlwfXeTsTpuw4ZcpSRSF9KW5+2uuilwE6Dtr
+	 5emLp/1emjcAtYLLu0zHJ3jgDS9JXKpiMDrFTQikSww+/1uCZ2Xm+r2D6EneuPii0rYKr
+	 EdANc0J3DW2DDW7e0jR93dpcquHUTTa/Q2CJAEUuIMzsP6G081atPssQlO31/lHInATUX
+	 4f0P0+BZT9gtWbx58x1W929qgoyxmsDv1ZKNfbNHZW83s6aGe3Xl2Kl+D12aMp2LaaA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797452401;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4zhehY4ioXSVxnl1pX1MTHsfeXhKer2pBtzcq7lSz78=;
-	b=gNN40q9yEkD7dseKrKFrnnGHQUcLLE3L3mkrxqO+aXhaaX7sH8gb/mDgTCH2EuR0t4OQ
-	 VEuAgcnwBRy4NI5rwiVm8imihwfKtDN8GPOj6ZNDwajfJaGp9g0S+MxiYU3A9rs1PhB1n
-	 M+1WYmC6EsmV7ghdbHd228ROw0DPGH/A6ZEHaqpQTBfOi+8Y7r1UhAQ7QJj7AeN8gNomU
-	 +Dht+ZtWJbwQD/dOOfB/TqIEWjCtZCmUV4T87XPh3D1AzDEVw9pr23r9vQOHTEqY2Dgvu
-	 UEP/Ga4nGXYkb4tsmNUmhNeK2furOpBCaGk095Gcfe1qsazIzOm4/z0JCr8DmlM+i5Q==
+	bh=Aouft+QJyFjtipkQqenbAIXzpTW6ZKUHDB7pj0egXhg=;
+	b=f1IdidoNBDlKnzXn2dQ5T+vV+qRpFn1zRoiA0uIxhm7DO1sa4PkiOxrip89erpxB/yrF
+	 iRq1HG7Hv/RxFyWRFIHE48DdhQIl4WEduOiHyWCLVoJc1AjAwcmzUzKdpTT8ijzYEPtvw
+	 A046qRRbk4udTSkOTEJ6pI0dlmglDqt7ooZZQhPYqq3MlMIdPht4qCIyWNG95HGmgrLSG
+	 BinPLuFqBVvdOQ4H01prTj7C3x8eHLR/JEK7JCqvx04d5Z6jLWy9TVAKMJTTIcwyrq15U
+	 p179QiReUOkWCmzetRuBKHo3kfx8Dn48PBfTN2U6TkD7jhbthKKsz8NuGBGruyMUIWg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6263A1F01567;
+	by smtp.kernel.org (Postfix) with ESMTPS id A4C711F01566;
 	Wed, 16 Dec 2026 20:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452400;
-	bh=4zhehY4ioXSVxnl1pX1MTHsfeXhKer2pBtzcq7lSz78=;
+	s=k20260515; t=1797452401;
+	bh=Aouft+QJyFjtipkQqenbAIXzpTW6ZKUHDB7pj0egXhg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oDHb1Ll61OrYF2gm6y6IJoULAJmpA5I1KJW9yz50qAt9gdGoWb0l5ZhGOuH6UwIC/
-	 ZOJzZ/KbUg6M0BfY6LOTT1XM8aepBdJpRFMrkarMA1+cOShv+DIM5+xEyRkgwyH3d0
-	 Z6xtxjoPAzz+c26zlH8oJYYldWvSOFAIas9z08upm1BqZpwWBdMM+2dIe92Z8LIX9k
-	 qemLSSb6Gp4n4ueyK2ehCI7VPWl/QEHQ7ecxbt8yeJpkWF4Ukfq0a5xIRfCLTVD8dX
-	 4HRG8XpFBpQ6QixyEmgSs/I0hKDj/czdmVLe8s1O1TlKjQlFAOheHw8RAz0mUcVmVM
-	 BmHKv1m/nml0w==
+	b=aDbwXW1zEPC6Lajm+dqEDBy48T46LgqwYDm3UmdMRiJ9rggDpBo2UK7dAX11A2KDx
+	 yOGuNDhddlmto9MRvINJNzLf9pOHTbrYLBGuca082UgSrPois1FCdEkBGM6aSKC/Xq
+	 YH77FEpV8PRUuu/SB2JmTH+8s42tQOTaA3BUtcZWWUoADRZdMjoqYsQjiJPTjEahRk
+	 tbBCp44y9oGoiWGk5o+md6PslruWf1R7W0Z/mSDbHyzI0P8Aqfx6Od5RcN1BU82iui
+	 03hLmUG1aiHi5qYV6mlbTM9iF0F050ORE1KAHh+DdQ+S2SnY33/0ZsvCt4u+AHih5O
+	 fqSJ7PYd/4Zyw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF1F8548CC;
-	Wed, 16 Dec 2026 20:19:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2D6D7548D0;
+	Wed, 16 Dec 2026 20:19:58 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 13:19:53 -0700
-Subject: [PATCH RFC v3 3/6] tracepoint: Add tracepoint_batch API
+Date: Wed, 16 Dec 2026 13:19:54 -0700
+Subject: [PATCH RFC v3 4/6] tracing: Batch tracepoint updates across mass
+ event enable/disable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-tracepoint-batch-v3-3-ec68132b0a41@gmail.com>
+Message-Id: <20261216-tracepoint-batch-v3-4-ec68132b0a41@gmail.com>
 References: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
 In-Reply-To: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -98,11 +99,11 @@ To: Peter Zijlstra <peterz@infradead.org>,
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797452396; l=13549;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797452396; l=7487;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=3RCzI/o8HYP3HY/TPWcpqGXoz8bMDzv1vPfWIH5009E=;
- b=IQ9jk4WOtOwystUtEoK/JvI/KY3t+K12KAgE6F44AaIbmf95icP5YikfEfs+4Lm55oB1gQSPB
- Rfu9ragOjUwCQ0NQUPbsutFYUILZ0Vexghx0qHpDd6E/KmbJbC1sAH2
+ bh=D/4DxOQUHvKSeIuE5JwgBLUj3O0H6Ug7b2gexmMu7qs=;
+ b=h1v+AA/hbsYLGTxTBFEOBCbUQivxrKDeQZFzA0eT9XtPO7rLSi+N8WrUegHLuD/7P9KUi8eLj
+ 7nAbxRT8nLPBjqejQsNKCF7DAl+phi9o1cMKGgvxp7wZT5NsOm9GXXH
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -113,433 +114,242 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-Enabling or disabling many tracepoints at once -- such as writing to
-/sys/kernel/tracing/events/enable -- currently performs a separate
-static_call update and static_branch update for every tracepoint,
-sending multiple sets of cross-CPU text-poke IPIs per tracepoint.
+__ftrace_set_clr_event_nolock() enables or disables matching trace
+events one at a time, triggering separate static_call and jump_label
+text-poke IPI sequences for every tracepoint event (hundreds to
+thousands of events on "echo 1 > events/enable" or instance teardown).
+tracing_sched_register() and tracing_sched_unregister() likewise
+toggle three scheduler tracepoints sequentially.
 
-Because static_call and jump_label require opposite ordering between
-enable (patch static_call before enabling static_key) and disable
-(disable static_key before resetting static_call and clearing tp->funcs),
-batching must stage transitions at the tracepoint layer and flush each
-text-patching layer in turn.
+Use tracepoint_batch while preserving the existing lock order
+(event_mutex -> {sched_register_mutex | syscall_trace_lock} ->
+tracepoints_mutex):
 
-Add tracepoint_batch_begin/end() and DEFINE_LOCK_GUARD_0(
-tracepoint_batch, ...):
+1. Wrap tracing_sched_register() and tracing_sched_unregister() in
+   guard(tracepoint_batch)() under sched_register_mutex.
 
-1. Track tp_batch_owner under tracepoints_mutex (batches do not nest)
-   with tracepoints_batch_lock/unlock() so tracepoint_probe_{register,
-   unregister}() calls inside the guard stage TP_FUNC_{0,1,2}
-   transitions in tp_batch_queue[256] while returning regfunc and
-   allocation errors immediately.
-
-2. Flush early on direction change (add vs remove), duplicate
-   tracepoint revisit, or queue full so each flush has one clean
-   enable or disable phase ordering without nesting static_call_mutex
-   and jump_label_mutex.
-
-3. On enable flush, run tp_rcu_cond_sync() once, batch all
-   tracepoint_update_call() updates inside static_call_batch, publish
-   tp->funcs, batch all static_branch_enable() updates inside
-   static_key_batch, and release old probes. On disable flush, batch
-   static_branch_disable() first, sync if needed for 2 -> 1
-   transitions, batch tracepoint_update_call(), clear tp->funcs and
-   record the RCU snapshot, and release old probes.
+2. Collect matching trace_event_reg() files in 256-entry chunks inside
+   __ftrace_set_clr_event_nolock() (falling back to single-event
+   updates if allocation fails), running cmdline/tgid recording
+   refcounts and non-tracepoint event callbacks outside
+   scoped_guard(tracepoint_batch) so tracepoints_mutex never nests
+   above sched_register_mutex or syscall_trace_lock.
 
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- include/linux/tracepoint.h |   8 ++
- kernel/tracepoint.c        | 267 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 258 insertions(+), 17 deletions(-)
+ kernel/trace/trace_events.c       | 149 +++++++++++++++++++++++++++++++++++++-
+ kernel/trace/trace_sched_switch.c |   4 +
+ 2 files changed, 151 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/tracepoint.h b/include/linux/tracepoint.h
-index e0d838c9ce93..4afdeab333d2 100644
---- a/include/linux/tracepoint.h
-+++ b/include/linux/tracepoint.h
-@@ -20,6 +20,7 @@
- #include <linux/rcupdate_trace.h>
- #include <linux/tracepoint-defs.h>
- #include <linux/static_call.h>
-+#include <linux/cleanup.h>
- #include <linux/cfi.h>
- 
- struct module;
-@@ -139,6 +140,9 @@ static inline void call_tracepoint_unregister_syscall(struct rcu_head *rcu, rcu_
- {
- 	call_rcu_tasks_trace(rcu, func);
- }
-+
-+void tracepoint_batch_begin(void);
-+void tracepoint_batch_end(void);
- #else
- static inline void tracepoint_synchronize_unregister(void)
- { }
-@@ -150,8 +154,12 @@ static inline void call_tracepoint_unregister_atomic(struct rcu_head *rcu, rcu_c
- {  }
- static inline void call_tracepoint_unregister_syscall(struct rcu_head *rcu, rcu_callback_t func)
- {  }
-+static inline void tracepoint_batch_begin(void) { }
-+static inline void tracepoint_batch_end(void) { }
- #endif
- 
-+DEFINE_LOCK_GUARD_0(tracepoint_batch, tracepoint_batch_begin(), tracepoint_batch_end())
-+
- #ifdef CONFIG_HAVE_SYSCALL_TRACEPOINTS
- extern int syscall_regfunc(void);
- extern void syscall_unregfunc(void);
-diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
-index dffef52a807b..910f969cf25d 100644
---- a/kernel/tracepoint.c
-+++ b/kernel/tracepoint.c
-@@ -13,6 +13,7 @@
- #include <linux/slab.h>
- #include <linux/sched/signal.h>
- #include <linux/sched/task.h>
-+#include <linux/cleanup.h>
- #include <linux/static_key.h>
- 
- enum tp_func_state {
-@@ -280,6 +281,210 @@ static void tracepoint_update_call(struct tracepoint *tp, struct tracepoint_func
- 	__static_call_update(tp->static_call_key, tp->static_call_tramp, func);
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 394d7cde1a70..9ef7f3a392fd 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -943,6 +943,128 @@ static int ftrace_event_enable_disable(struct trace_event_file *file,
+ 	return __ftrace_event_enable_disable(file, enable, 0);
  }
  
-+#define TP_BATCH_SIZE 256
++#define EVENT_TP_BATCH_SIZE 256
 +
-+enum tp_batch_dir {
-+	TP_BATCH_NONE,
-+	TP_BATCH_ADD,
-+	TP_BATCH_REMOVE,
-+};
-+
-+struct tp_batch_entry {
-+	struct tracepoint *tp;
-+	struct tracepoint_func *old;
-+	struct tracepoint_func *new_funcs;
-+	enum tp_func_state state;
-+};
-+
-+static struct task_struct *tp_batch_owner;
-+static enum tp_batch_dir tp_batch_dir;
-+static struct tp_batch_entry tp_batch_queue[TP_BATCH_SIZE];
-+static unsigned int tp_batch_nr;
-+
-+static void __tracepoint_batch_finish(void)
++static int ftrace_event_enable_disable_batch(struct trace_array *tr,
++					     struct trace_event_file **files,
++					     unsigned int nr, int enable)
 +{
-+	bool has_func_0 = false, has_func_1 = false;
-+	unsigned int i;
++	unsigned int i, nr_todo = 0;
++	int ret = 0, eret = 0;
++	bool soft_mode;
 +
-+	lockdep_assert_held(&tracepoints_mutex);
++	switch (enable) {
++	case 0:
++		for (i = 0; i < nr; i++) {
++			struct trace_event_file *file = files[i];
++			int disable;
 +
-+	if (!tp_batch_nr) {
-+		tp_batch_dir = TP_BATCH_NONE;
-+		return;
-+	}
++			soft_mode = atomic_read(&file->sm_ref) != 0;
++			disable = !soft_mode;
++			if (disable && (file->flags & EVENT_FILE_FL_ENABLED)) {
++				clear_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags);
++				files[nr_todo++] = file;
++			}
++			if (soft_mode)
++				set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
++			else
++				clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
++		}
++		if (!nr_todo)
++			break;
 +
-+	if (tp_batch_dir == TP_BATCH_ADD) {
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			if (tp_batch_queue[i].state == TP_FUNC_1) {
-+				has_func_1 = true;
-+				break;
++		scoped_guard(tracepoint_batch) {
++			for (i = 0; i < nr_todo; i++) {
++				struct trace_event_file *file = files[i];
++				struct trace_event_call *call = file->event_call;
++
++				ret = call->class->reg(call, TRACE_REG_UNREGISTER, file);
++				WARN_ON_ONCE(ret);
 +			}
 +		}
-+		if (has_func_1)
-+			tp_rcu_cond_sync(TP_TRANSITION_SYNC_1_0_1);
 +
-+		scoped_guard(static_call_batch) {
-+			for (i = 0; i < tp_batch_nr; i++)
-+				tracepoint_update_call(tp_batch_queue[i].tp,
-+						       tp_batch_queue[i].new_funcs);
++		for (i = 0; i < nr_todo; i++) {
++			struct trace_event_file *file = files[i];
++
++			if (file->flags & EVENT_FILE_FL_RECORDED_CMD) {
++				tracing_stop_cmdline_record();
++				clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
++			}
++			if (file->flags & EVENT_FILE_FL_RECORDED_TGID) {
++				tracing_stop_tgid_record();
++				clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
++			}
++		}
++		ret = 0;
++		break;
++
++	case 1:
++		for (i = 0; i < nr; i++) {
++			struct trace_event_file *file = files[i];
++
++			clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
++			if (!(file->flags & EVENT_FILE_FL_ENABLED))
++				files[nr_todo++] = file;
++		}
++		if (!nr_todo)
++			break;
++
++		for (i = 0; i < nr_todo; i++) {
++			struct trace_event_file *file = files[i];
++
++			if (tr->trace_flags & TRACE_ITER(RECORD_CMD)) {
++				tracing_start_cmdline_record();
++				set_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
++			}
++			if (tr->trace_flags & TRACE_ITER(RECORD_TGID)) {
++				tracing_start_tgid_record();
++				set_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
++			}
 +		}
 +
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			struct tp_batch_entry *e = &tp_batch_queue[i];
++		scoped_guard(tracepoint_batch) {
++			for (i = 0; i < nr_todo; i++) {
++				struct trace_event_file *file = files[i];
++				struct trace_event_call *call = file->event_call;
 +
-+			rcu_assign_pointer(e->tp->funcs, e->new_funcs);
-+			if (e->state == TP_FUNC_2 && e->new_funcs[0].data != e->old[0].data)
-+				tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
++				ret = call->class->reg(call, TRACE_REG_REGISTER, file);
++				if (ret) {
++					pr_info("event trace: Could not enable event %s\n",
++						trace_event_name(call));
++					if (!eret)
++						eret = ret;
++					continue;
++				}
++				set_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags);
++				set_bit(EVENT_FILE_FL_WAS_ENABLED_BIT, &file->flags);
++			}
 +		}
 +
-+		if (has_func_1) {
-+			scoped_guard(static_key_batch) {
-+				for (i = 0; i < tp_batch_nr; i++) {
-+					if (tp_batch_queue[i].state == TP_FUNC_1)
-+						static_branch_enable(&tp_batch_queue[i].tp->key);
++		if (eret) {
++			for (i = 0; i < nr_todo; i++) {
++				struct trace_event_file *file = files[i];
++
++				if (file->flags & EVENT_FILE_FL_ENABLED)
++					continue;
++				if (file->flags & EVENT_FILE_FL_RECORDED_CMD) {
++					tracing_stop_cmdline_record();
++					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT, &file->flags);
++				}
++				if (file->flags & EVENT_FILE_FL_RECORDED_TGID) {
++					tracing_stop_tgid_record();
++					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT, &file->flags);
 +				}
 +			}
++			ret = eret;
++		} else {
++			ret = 0;
 +		}
-+
-+		for (i = 0; i < tp_batch_nr; i++)
-+			release_probes(tp_batch_queue[i].tp, tp_batch_queue[i].old);
-+	} else if (tp_batch_dir == TP_BATCH_REMOVE) {
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			if (tp_batch_queue[i].state == TP_FUNC_0)
-+				has_func_0 = true;
-+			else if (tp_batch_queue[i].state == TP_FUNC_1)
-+				has_func_1 = true;
-+		}
-+
-+		if (has_func_0) {
-+			scoped_guard(static_key_batch) {
-+				for (i = 0; i < tp_batch_nr; i++) {
-+					if (tp_batch_queue[i].state == TP_FUNC_0)
-+						static_branch_disable(&tp_batch_queue[i].tp->key);
-+				}
-+			}
-+		}
-+
-+		if (has_func_1)
-+			tp_rcu_cond_sync(TP_TRANSITION_SYNC_N_2_1);
-+
-+		scoped_guard(static_call_batch) {
-+			for (i = 0; i < tp_batch_nr; i++)
-+				tracepoint_update_call(tp_batch_queue[i].tp,
-+						       tp_batch_queue[i].new_funcs);
-+		}
-+
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			if (tp_batch_queue[i].state == TP_FUNC_0)
-+				rcu_assign_pointer(tp_batch_queue[i].tp->funcs, NULL);
-+		}
-+
-+		if (has_func_0)
-+			tp_rcu_get_state(TP_TRANSITION_SYNC_1_0_1);
-+
-+		for (i = 0; i < tp_batch_nr; i++)
-+			release_probes(tp_batch_queue[i].tp, tp_batch_queue[i].old);
++		break;
 +	}
 +
-+	tp_batch_nr = 0;
-+	tp_batch_dir = TP_BATCH_NONE;
++	return ret;
 +}
 +
-+static void tracepoint_batch_prepare(struct tracepoint *tp, enum tp_batch_dir dir)
-+{
-+	if (!tp_batch_nr)
-+		return;
-+
-+	if (tp_batch_dir != dir || tp_batch_nr >= TP_BATCH_SIZE) {
-+		__tracepoint_batch_finish();
-+		return;
-+	}
-+
-+	for (unsigned int i = 0; i < tp_batch_nr; i++) {
-+		if (tp_batch_queue[i].tp == tp) {
-+			__tracepoint_batch_finish();
-+			return;
-+		}
-+	}
-+}
-+
-+static void tracepoint_batch_queue_entry(struct tracepoint *tp,
-+					 struct tracepoint_func *old,
-+					 struct tracepoint_func *new_funcs,
-+					 enum tp_func_state state,
-+					 enum tp_batch_dir dir)
-+{
-+	tp_batch_dir = dir;
-+	tp_batch_queue[tp_batch_nr++] = (struct tp_batch_entry){
-+		.tp = tp,
-+		.old = old,
-+		.new_funcs = new_funcs,
-+		.state = state,
-+	};
-+}
-+
-+/**
-+ * tracepoint_batch_begin - Begin a tracepoint registration/unregistration batch
-+ *
-+ * Acquires @tracepoints_mutex and stages tracepoint_probe_register()/
-+ * unregister() transitions until tracepoint_batch_end(). Batches do not nest.
-+ *
-+ * Locking: holds @tracepoints_mutex until tracepoint_batch_end(). Callers
-+ * must not acquire locks ordered outside @tracepoints_mutex (such as
-+ * syscall_trace_lock or mmap_lock) or nest inside static_key_batch.
-+ *
-+ * Visibility & lifetime: staged registrations/removals return 0 before
-+ * updating tp->key or tp->funcs, and final probe removal keeps the probe live
-+ * until flush or tracepoint_batch_end(); do not rely on static_key_enabled()
-+ * or call tracepoint_synchronize_unregister() / free probe data mid-batch.
-+ */
-+void tracepoint_batch_begin(void)
-+{
-+	mutex_lock(&tracepoints_mutex);
-+	WRITE_ONCE(tp_batch_owner, current);
-+}
-+
-+/**
-+ * tracepoint_batch_end - End a tracepoint batch and flush pending updates
-+ *
-+ * Flushes staged static_key and static_call updates before releasing
-+ * @tracepoints_mutex.
-+ */
-+void tracepoint_batch_end(void)
-+{
-+	lockdep_assert_held(&tracepoints_mutex);
-+	if (WARN_ON_ONCE(READ_ONCE(tp_batch_owner) != current))
-+		return;
-+
-+	__tracepoint_batch_finish();
-+	WRITE_ONCE(tp_batch_owner, NULL);
-+	mutex_unlock(&tracepoints_mutex);
-+}
-+
-+static void tracepoints_batch_lock(void)
-+{
-+	if (READ_ONCE(tp_batch_owner) == current) {
-+		lockdep_assert_held(&tracepoints_mutex);
-+		return;
-+	}
-+
-+	mutex_lock(&tracepoints_mutex);
-+}
-+
-+static void tracepoints_batch_unlock(void)
-+{
-+	if (READ_ONCE(tp_batch_owner) == current) {
-+		lockdep_assert_held(&tracepoints_mutex);
-+		return;
-+	}
-+
-+	__tracepoint_batch_finish();
-+	mutex_unlock(&tracepoints_mutex);
-+}
-+
-+DEFINE_LOCK_GUARD_0(tracepoints_batch_lock, tracepoints_batch_lock(),
-+		    tracepoints_batch_unlock())
-+
- /*
-  * Add the probe function to a tracepoint.
-  */
-@@ -288,8 +493,12 @@ static int tracepoint_add_func(struct tracepoint *tp,
- 			       bool warn)
+ #ifdef CONFIG_MODULES
+ struct event_mod_load {
+ 	struct list_head	list;
+@@ -1371,12 +1493,16 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
+ 			      const char *mod, char *filter)
  {
- 	struct tracepoint_func *old, *tp_funcs;
-+	enum tp_func_state state;
- 	int ret;
+ 	struct trace_event_file *file;
++	struct trace_event_file **batch __free(kfree) = NULL;
+ 	struct trace_event_call *call;
+ 	char *module __free(kfree) = NULL;
+ 	const char *name;
++	unsigned int nr_batch = 0;
+ 	int ret = -EINVAL;
+ 	int eret = 0;
  
-+	if (READ_ONCE(tp_batch_owner) == current)
-+		tracepoint_batch_prepare(tp, TP_BATCH_ADD);
++	batch = kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
 +
- 	if (tp->ext && tp->ext->regfunc && !static_key_enabled(&tp->key)) {
- 		ret = tp->ext->regfunc();
- 		if (ret < 0)
-@@ -306,13 +515,21 @@ static int tracepoint_add_func(struct tracepoint *tp,
- 		return PTR_ERR(old);
+ 	if (mod) {
+ 		char *p;
+ 
+@@ -1421,8 +1547,20 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
+ 		if (filter)
+ 			ret = apply_event_filter(file, filter);
+ 
+-		if (!filter || !ret)
+-			ret = ftrace_event_enable_disable(file, set);
++		if (!filter || !ret) {
++			if (batch && call->class->reg == trace_event_reg) {
++				batch[nr_batch++] = file;
++				if (nr_batch == EVENT_TP_BATCH_SIZE) {
++					ret = ftrace_event_enable_disable_batch(tr, batch,
++										nr_batch, set);
++					nr_batch = 0;
++				} else {
++					ret = 0;
++				}
++			} else {
++				ret = ftrace_event_enable_disable(file, set);
++			}
++		}
+ 
+ 		/*
+ 		 * Save the first error and return that. Some events
+@@ -1435,6 +1573,13 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
+ 		ret = eret;
  	}
  
-+	state = nr_func_state(tp_funcs);
-+	if (READ_ONCE(tp_batch_owner) == current &&
-+	    (state == TP_FUNC_1 || state == TP_FUNC_2)) {
-+		tracepoint_batch_queue_entry(tp, old, tp_funcs, state,
-+					     TP_BATCH_ADD);
-+		return 0;
++	if (nr_batch) {
++		ret = ftrace_event_enable_disable_batch(tr, batch, nr_batch, set);
++		if (ret && !eret)
++			eret = ret;
++		ret = eret;
 +	}
 +
  	/*
- 	 * rcu_assign_pointer has as smp_store_release() which makes sure
- 	 * that the new probe callbacks array is consistent before setting
- 	 * a pointer to it.  This array is referenced by __DO_TRACE from
- 	 * include/linux/tracepoint.h using rcu_dereference_sched().
- 	 */
--	switch (nr_func_state(tp_funcs)) {
-+	switch (state) {
- 	case TP_FUNC_1:		/* 0->1 */
- 		/*
- 		 * Make sure new static func never uses old data after a
-@@ -362,6 +579,10 @@ static int tracepoint_remove_func(struct tracepoint *tp,
- 		struct tracepoint_func *func)
+ 	 * If this is a module setting and nothing was found,
+ 	 * check if the module was loaded. If it wasn't cache it.
+diff --git a/kernel/trace/trace_sched_switch.c b/kernel/trace/trace_sched_switch.c
+index 1bd351c1fbfb..c1ca71797dd9 100644
+--- a/kernel/trace/trace_sched_switch.c
++++ b/kernel/trace/trace_sched_switch.c
+@@ -53,6 +53,8 @@ static int tracing_sched_register(void)
  {
- 	struct tracepoint_func *old, *tp_funcs;
-+	enum tp_func_state state;
+ 	int ret;
+ 
++	guard(tracepoint_batch)();
 +
-+	if (READ_ONCE(tp_batch_owner) == current)
-+		tracepoint_batch_prepare(tp, TP_BATCH_REMOVE);
+ 	ret = register_trace_sched_wakeup(probe_sched_wakeup, NULL);
+ 	if (ret) {
+ 		pr_info("wakeup trace: Couldn't activate tracepoint"
+@@ -84,6 +86,8 @@ static int tracing_sched_register(void)
  
- 	tp_funcs = rcu_dereference_protected(tp->funcs,
- 			lockdep_is_held(&tracepoints_mutex));
-@@ -373,7 +594,28 @@ static int tracepoint_remove_func(struct tracepoint *tp,
- 		/* Failed allocating new tp_funcs, replaced func with stub */
- 		return 0;
- 
--	switch (nr_func_state(tp_funcs)) {
-+	state = nr_func_state(tp_funcs);
-+	if (READ_ONCE(tp_batch_owner) == current) {
-+		switch (state) {
-+		case TP_FUNC_0:
-+			if (tp->ext && tp->ext->unregfunc && static_key_enabled(&tp->key))
-+				tp->ext->unregfunc();
-+			tracepoint_batch_queue_entry(tp, old, tp_funcs,
-+						     TP_FUNC_0, TP_BATCH_REMOVE);
-+			return 0;
-+		case TP_FUNC_1:
-+			rcu_assign_pointer(tp->funcs, tp_funcs);
-+			if (tp_funcs[0].data != old[0].data)
-+				tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
-+			tracepoint_batch_queue_entry(tp, old, tp_funcs,
-+						     TP_FUNC_1, TP_BATCH_REMOVE);
-+			return 0;
-+		default:
-+			break;
-+		}
-+	}
+ static void tracing_sched_unregister(void)
+ {
++	guard(tracepoint_batch)();
 +
-+	switch (state) {
- 	case TP_FUNC_0:		/* 1->0 */
- 		/* Removed last function */
- 		if (tp->ext && tp->ext->unregfunc && static_key_enabled(&tp->key))
-@@ -437,15 +679,12 @@ int tracepoint_probe_register_prio_may_exist(struct tracepoint *tp, void *probe,
- 					     void *data, int prio)
- {
- 	struct tracepoint_func tp_func;
--	int ret;
- 
--	mutex_lock(&tracepoints_mutex);
-+	guard(tracepoints_batch_lock)();
- 	tp_func.func = probe;
- 	tp_func.data = data;
- 	tp_func.prio = prio;
--	ret = tracepoint_add_func(tp, &tp_func, prio, false);
--	mutex_unlock(&tracepoints_mutex);
--	return ret;
-+	return tracepoint_add_func(tp, &tp_func, prio, false);
- }
- EXPORT_SYMBOL_GPL(tracepoint_probe_register_prio_may_exist);
- 
-@@ -466,15 +705,12 @@ int tracepoint_probe_register_prio(struct tracepoint *tp, void *probe,
- 				   void *data, int prio)
- {
- 	struct tracepoint_func tp_func;
--	int ret;
- 
--	mutex_lock(&tracepoints_mutex);
-+	guard(tracepoints_batch_lock)();
- 	tp_func.func = probe;
- 	tp_func.data = data;
- 	tp_func.prio = prio;
--	ret = tracepoint_add_func(tp, &tp_func, prio, true);
--	mutex_unlock(&tracepoints_mutex);
--	return ret;
-+	return tracepoint_add_func(tp, &tp_func, prio, true);
- }
- EXPORT_SYMBOL_GPL(tracepoint_probe_register_prio);
- 
-@@ -507,14 +743,11 @@ EXPORT_SYMBOL_GPL(tracepoint_probe_register);
- int tracepoint_probe_unregister(struct tracepoint *tp, void *probe, void *data)
- {
- 	struct tracepoint_func tp_func;
--	int ret;
- 
--	mutex_lock(&tracepoints_mutex);
-+	guard(tracepoints_batch_lock)();
- 	tp_func.func = probe;
- 	tp_func.data = data;
--	ret = tracepoint_remove_func(tp, &tp_func);
--	mutex_unlock(&tracepoints_mutex);
--	return ret;
-+	return tracepoint_remove_func(tp, &tp_func);
- }
- EXPORT_SYMBOL_GPL(tracepoint_probe_unregister);
- 
+ 	unregister_trace_sched_switch(probe_sched_switch, NULL);
+ 	unregister_trace_sched_wakeup_new(probe_sched_wakeup, NULL);
+ 	unregister_trace_sched_wakeup(probe_sched_wakeup, NULL);
 
 -- 
 2.56.1
