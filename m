@@ -1,113 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438354;
-	b=HYGnp1SieC7SclVgl/QMnbOHLYuy/KOWYLp/F4H/1xThS64/2VMdHS9KBmd6VADpuWOB
-	 V5geWIlfc3Kq2z1zYDJSbte7yQrKx57iUZ+wJnIIvPnxClfUT0GZjdoEpCXQiiDxNI9td
-	 IelwSi2+ioe2V8xGsNkg/fofZsVm1D6B3kSW9Gb9h08x0qcDufetL3xS5Cj3LxhnOEBUv
-	 T7dy8/2gfmjZvH4mN9wYH7+vMsS4bdEl/uRfjY1/lIB9QCBw4NeZX2aFhRu1lLCjvkmDl
-	 /7Cd3F/vUheHOoca/4r1H9QpC4+5xHXYT9PjKHLpx7YMGcvkufUXaP/5H4WKkpL42Tw==
+	t=1797438914;
+	b=Oy+aKxrg+EVg1LY9K+0VcWzXCZsu/vHJHm3jDuKp50WcZf54UaR+V/FG4+A+gjG9jXId
+	 S1Bc9K0DulU2pNKphDwWTCRrjN9450wZreFpPXELQe64JbsxH4zzhid+hTgmbT7fYHVYv
+	 wgeQDSRbNbCm0j0G4sfpfGsSesEzmaQrYqkhG14YZUSJafswe8u2d0djbfiwnEo7ss35D
+	 bYD62llkumkgusur8T2pDvAGB5dClC44s0tZPvedLxWXlf1XqotVLyjgNRolOMfIcU1Dt
+	 1+NQyFQsqD0PbK+/4FNUoUaizIksH/gCvaAkghaJXDl0nAyHaxJWKqV4/sNhyQKaVPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438354;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=XoinqkKpqQpjcaEL0KpwEO/VufMPmeej7jtw7tuN5KGXw2xtyApRT9E0rAvS12CsDw9K
-	 GYOHJLbMm8ZGtpI06YCqAvTO0Li6dsCoXidMItxzEXJt2Z4/U2yGxVFz1wQUQb/EOTuZL
-	 dezSzck1Q1UUGc3lOyG6zTYMfTK4XIJSyBxluQMbLEVoA/OdkRa09HoFklpxkgJ8VYHFo
-	 ztWNbhtLdMg3qB5JDsWE02NcgaiG3r956JzkPfYbqp+Q5ABebn3mgYTQSebLJpLtt7wJJ
-	 GkIQGhkNTxEad7l5ZN0J4t5i1BMIELZc2svt9OQts2hzkMd2QUYQXTeTYNeUPopYUfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438914;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PZjMvqOWcIxAlPE1bTHl9OIZZrMQnKwgpW5GtlNHfMw=;
+	b=fClIkKkGnj8IcwlHxHf0A4WyAxJ+RUH+8henhCrkOLYbDQUjKh9EAEKECKgfkCsgvkZU
+	 Zs2PNqxeph4r2DD50VB5MfW0xXdPdolU4oMNvpzHY4aI23it0t9yRG29siBffta84Pxtt
+	 qn6o3V8jWVMe/Q9cAYxCIpU1zDpq19HOyuDWFoyndgEkZRh0R5cE5xN2q6E1OnwclF2Wm
+	 V66UZAt+NfFEKPz600W5smkgTphiSJBr9F6EWd0iGyAvrMN0lRCT7jxJjAJ8aE5A/7T4g
+	 9CobFYeGD12rk26Kr/GhJjZFTSC82x5dEeX/tb8Jdw4LZmbxz6XoBBDMmyAFjVkuikw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9VqtsH1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD04606A31D;
-	Wed, 16 Dec 2026 16:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD04606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D20606A322
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AB1EF1F822;
-	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
-	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
-	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797438351;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
-	QIP8cFaZCbN3hMAA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
-	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
-	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797438351;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
-	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
-	QIP8cFaZCbN3hMAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9181113505;
-	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Af0CIY+7ImslHgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 16:25:51 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 3772A13D9F0; Wed, 16 Dec 2026 17:25:51 +0100 (CET)
-Date: Wed, 16 Dec 2026 17:25:51 +0100
-From: Jan Kara <jack@suse.cz>
-To: Theodore Tso <tytso@mit.edu>
-Cc: Jan Kara <jack@suse.cz>, Lingxing Guo <lingxing.guo@linux.dev>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-Message-ID: <kc56qvbeywk3o36co6yvggfk4337ivhzhckxrccc7ekgoivwlq@5hcekv3qzvac>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
- <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
- <ayIt9YfJQh8igazl@mit.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9VqtsH1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8E51F01562;
+	Wed, 16 Dec 2026 16:35:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797438914;
+	bh=PZjMvqOWcIxAlPE1bTHl9OIZZrMQnKwgpW5GtlNHfMw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=g9VqtsH1oS8Ogx/QgQYB6jwojF0Va6cGmtavbPoJ1c1h9hSX8jUp2dhPJMDX2rBr2
+	 O2hlGTVlB0ipp9L8/JQhBZO19d/7ry+htEzmPDxszIL9TcZk9BO0jQUV/k+O8rNuSY
+	 cExETOkO+oi7U0YCFWeAwQ8DrZaHtqNjfWPeOk6aM0ooKpp7mmiy8OI75OrEddKd0n
+	 UbBGKnojaFIxOdbx4cooLX4LduijtjSqtuURMk6XS024WqfJ7EIQs1AMOF8liJpuZt
+	 e3VxBBoy3lnLDod7lEJqj0ZDHtleYjDLI7bG+ICixXERz43lQjcxPxwsRWS4OicW8q
+	 mVg+987lRolOg==
+Message-ID: <sashiko-outbox-273486@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/6] tracing: Roll back soft-mode refs on register
+ failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261216144524.46878-4-mhiramat@kernel.org>
+References: <20261216144524.46878-1-mhiramat@kernel.org>
+ <20261216144524.46878-4-mhiramat@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -117,95 +60,113 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayIt9YfJQh8igazl@mit.edu>
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[16];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[suse.cz,linux.dev,dilger.ca,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -11.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+Date: Wed, 16 Dec 2026 16:35:13 +0000
 
-On Wed 16-12-26 01:45:40, Theodore Tso wrote:
-> On Tue, Dec 15, 2026 at 03:00:52PM -0500, Jan Kara wrote:
-> > > Add the NON_EXTENT reason and report the missing counters in the fast
-> > > commit statistics tracepoint. Extend KUnit coverage for directory
-> > > formats, create-only updates, whiteouts and ineligible TID tracking.
-> > 
-> > Adding tests is good but:
-> > 1) The functionality that's easy to test from shell / with xfs_io etc.
-> > should go to fstests.
-> > 
-> > 2) Tests should be a separate commit not to clutter this patch with kernel
-> > functional changes.
-> 
-> So there are tradeoffs here.  KUnit tests are much faster to run that
-> xfstests --- it's one of the reasons why for things which can be
-> tested easily using unit tests.  Even if your LLM (with the
-> appropriate agentic skills / instructions) can automatically build
-> S390 kernels and run them under qemu to catch big-endian bugs, or run
-> kvm-xfstests[1], it's *slow* compared to KUnit tests.  (And the AI
-> Slop patches coming from security labs don't seem to care about
-> correctness or verification.  Sigh...)
-> 
-> [1] https://github.com/tytso/teds-kernel-skills/blob/main/skills/kvm-xfstests/SKILL.md
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tracing: hist trigger registration failure underflows sm_ref
+  before patch 5
+- [Medium] tracing: enable_eprobe() failure underflows sm_ref on disable
+  before patch 6
+--
 
-Yeah, I understand your reasons, they are valid, but it's not only that
-fstests are easier to review but also they are easier to generalize for
-other filesystems / other filesystem configurations. As you say it's a
-tradeoff...
+commit e7cf329c85d01552e1b4ec4d1c4f6d2f5e428c7a
+Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-> It is true that the KUnit tests are are much harder to review.  The
-> way I've been dealing with it is a do first pass I filter out the test
-> code, using a script like mbox_filterdiff.py (see attached).  One of
-> the reasons why I've been keeping the fix+test in the same patch is
-> makes it easier to cherry pick or reorder patches, and it also reduces
-> the sheer *number* of commits.
-> 
-> For example, in the course of generating KUnit tests for jbd2, the
-> incidental bugs found while the LLM wrote the KUnit tests, resulted 30
-> bug fix commits, and then when I ran that 30 patch series against
-> Sashiko, it found another 11 pre-existing issues which I also fixed
-> up, for a total of 41 bug fix commits to jbd2.  So the bug fixes found
-> in the course of agentically creating the KUnit test was nearly 3
-> times as many as the commits for the needed to implment the KUnit
-> tests.
-> 
-> I'm still in the process of validating those bug fixes commits and
-> deduping them against the patches that have come in recently, and I'll
-> look at trying to split up the bug fixes themes which can go in
-> separate a few patch series.  But doubling the number of patches (and
-> hence e-mails to linux-ext4) isn't necessarily a feature...
+tracing: Roll back soft-mode refs on register failure
 
-I'm not convinced doubling the number of patches is really a problem (at
-least it's less annoying for me than having to filter patches through a
-complex script ;) and the separation of tests also has the advantage that
-one can just quickly skim through test patches whereas I pay much more
-attention to kernel code changes. But I guess preferences can differ.
+This patch defers trace_buffered_event_enable() until after
+call->class->reg() succeeds and rolls back EVENT_FILE_FL_SOFT_DISABLED_BIT
+and file->sm_ref when soft-mode registration fails in
+__ftrace_event_enable_disable().
 
-								Honza
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+> index f33fd00d26044..294f1688a8b13 100644
+> --- a/kernel/trace/trace_events.c
+> +++ b/kernel/trace/trace_events.c
+> @@ -884,12 +884,8 @@ static int __ftrace_event_enable_disable(struct trac=
+e_event_file *file,
+>  		 */
+>  		if (!soft_disable)
+>  			clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
+> -		else {
+> -			if (atomic_inc_return(&file->sm_ref) > 1)
+> -				break;
+> -			/* Enable use of trace_buffered_event */
+> -			trace_buffered_event_enable();
+> -		}
+> +		else if (atomic_inc_return(&file->sm_ref) > 1)
+> +			break;
+> =20
+>  		if (!(file->flags & EVENT_FILE_FL_ENABLED)) {
+>  			bool cmd =3D false, tgid =3D false;
+> @@ -922,6 +918,11 @@ static int __ftrace_event_enable_disable(struct trac=
+e_event_file *file,
+>  						  &file->flags);
+>  					tracing_stop_tgid_record();
+>  				}
+> +				if (soft_disable) {
+> +					clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
+> +						  &file->flags);
+> +					atomic_dec(&file->sm_ref);
+> +				}
+>  				pr_info("event trace: Could not enable event "
+>  					"%s\n", trace_event_name(call));
+>  				break;
+> @@ -931,6 +932,9 @@ static int __ftrace_event_enable_disable(struct trace=
+_event_file *file,
+>  			/* WAS_ENABLED gets set but never cleared. */
+>  			set_bit(EVENT_FILE_FL_WAS_ENABLED_BIT, &file->flags);
+>  		}
+> +		if (soft_disable)
+> +			/* Enable use of trace_buffered_event */
+> +			trace_buffered_event_enable();
+>  		break;
+>  	}
+
+[Severity: Medium]
+Can a failed histogram trigger registration underflow file->sm_ref and
+trace_buffered_event_ref at this commit?
+
+When hist_trigger_enable() fails, trace_event_trigger_enable_disable(file, =
+1)
+leaves file->tm_ref at 1 and the trigger stays on file->triggers.
+event_hist_trigger_parse() then jumps to out_unreg and runs
+hist_unregister_trigger() -> trace_event_trigger_enable_disable(file, 0).
+
+Because file->tm_ref drops to 0, __ftrace_event_enable_disable(file, 0, 1)
+underflows file->sm_ref from 0 to -1 and calls trace_buffered_event_disable=
+()
+without a matching enable.  With file->sm_ref at -1, soft_mode stays true,
+so instance removal skips TRACE_REG_UNREGISTER, causing a use-after-free.
+
+Commit "tracing/trigger: Roll back trigger-mode refs on register failure" a=
+nd
+commit "tracing/hist: Do not call event_trigger_unregister() on
+hist_trigger_enable() failure" fix this later in the series, so ordering the
+hist fix before this patch avoids a bisect and stable backport regression.
+
+[Severity: Medium]
+Does an enable_eprobe() registration failure also underflow file->sm_ref and
+trace_buffered_event_ref when the eprobe is later disabled?
+
+enable_eprobe() links the trigger onto file->triggers and ignores the error
+from trace_event_trigger_enable_disable(file, 1), leaving file->tm_ref at 1
+while this patch rolled file->sm_ref back to 0.  When disable_eprobe() later
+calls trace_event_trigger_enable_disable(file, 0), file->tm_ref drops to 0.
+
+__ftrace_event_enable_disable(file, 0, 1) then underflows file->sm_ref to -1
+and calls trace_buffered_event_disable() without a matching enable, leaving
+soft_mode stuck on so instance removal skips TRACE_REG_UNREGISTER and frees
+struct trace_event_file while still registered (use-after-free).
+
+Commit "tracing/trigger: Roll back trigger-mode refs on register failure" a=
+nd
+commit "tracing/eprobe: Handle trace_event_trigger_enable_disable() failure=
+ in
+enable_eprobe()" fix this later in the series, so ordering the eprobe fix
+before this patch avoids a bisect and stable backport regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216144524.4687=
+8-1-mhiramat@kernel.org?part=3D3
