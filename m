@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457484;
-	b=AhPOwonjuGFU7tzgCjObsnMDlKoCc53f16KzKWS3hgedogp1wYvRkcnep+0VajHQdxF3
-	 ac5rLxSvONZ0WrBj/xxY9mLLIcyrE8ke+FSA/5tX3jN9FAqntOSgP0lDu+p5mL3gYRvX2
-	 02/GqeB+jhio+9ytpRDk00o7lRY3iShJ7XdLk5VoiyLxFYXjY4JuSda40MPvXb+521OVM
-	 l1kVC+ADwwedKmQjMOXIYv3xSuNER2zIr/aBzv9n3ZxflW3Qr0x5vg2Y4zR7ORgGNHkBY
-	 xhWvRPV9SE4vyVP4/zdyTuT9xzYyGIgEO16W/g+MiWH+Ty5kegsbvbDImaHVQkGmAPw==
+	t=1797458898;
+	b=3575iB/3tabkMxo0TzeeN/nJX1RM3nI/3W8cb+/JLwHqmkshKanJUMrPKRkTJP4xaurF
+	 lg3DjgfOP/VPnWapyR1Q1mQJpWgarzuej2F1gD0Mjkdr2tfE2AYsw+xhfa4CepdWWZw7t
+	 8ohfnoXdeZ60UCXZIwD9OVNkWtZFpXuctBz+vOBk9fozlH3UFg0O+uoGC5US/3/JnU6gV
+	 Jbm3zZgrHsy/mzKRaF3vIPOor4SwU0m1X1OVTNTx64Pt8HeR3C8LYS4khmTzwey0VoC0/
+	 9kudeJKfQ9sUvquxFoszxMr/wilTWQs4yTPOPNecG+W7kkrexE+Acf3lOtjfCwEjPLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457484;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=i5HbXmXKdm7cFEMwRGpHN/9WZWM+hZGYp6eG80A8rYQ=;
-	b=n9IWi9WgblxLILyckvb0XhBWBOcvzZVoOBmvwvN6mJSrDHowh7pRynXdu3T4zq3XKdFm
-	 4TzaiKkDMqAfAhhRB4M9WUN8kaQLsZbg6WPZIH6kn6ibDE/x3DcNhXNPUtomBzRlEpX45
-	 vNEmEx+YLkmnnX8pB35oQQvcuXtVAyXGsLH0bOv8Z1qVztwG6cy5zshkP7irxS40LHhzr
-	 7Yzf8Zs+GuwGV5UE5cW+Ah1s7Vua7y1AiKGbGZTFeoFeae3nCotFVL5FIJS/uOJFZ927Z
-	 IObDNjYRkj3WRfo35Tv2rnFWo38Wbe1c6MqslaeuUA4haYSXLHqMfm0ZW1piY0ZNbhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458898;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=WsFdoj955IZxsDsV/aAG/wwCkg50KqFq3lXFdkk4lps=;
+	b=RBqmf6KRXMNVbepb529ntdNhfaf4jF7aDLbO80PEekNG7UXw0f45w/TzKufGOGa412Qg
+	 T5FKf9ikbNq+ma3262ARKvyJ+F7nlv0+9USR7ESMKfJb8h6lOLFcSL3PMWCWwB8LwYHM1
+	 ghCvSEHCS9FpStNA1kkNb5hOQz7ibTXoQrzwKGPv4Im9smWWtZGAUu5wvEgj0WgUxBbNR
+	 O8DohMrJI3i/Tot+GFeyS1nl40dJOwk+k8R/EFlGgy/FYgiIqQ0qFt8wzu3ub2Ga3RqiX
+	 QrCOErzaBHvLoOnbfhvNlX4ZvoN3UcAEDNYIHwrN351sY2Hd6O3abjQVEly4MdFzYpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=IU1xcPRE;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rCNKsD7K;
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B7E606A33E;
-	Wed, 16 Dec 2026 21:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B7E606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E44606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E44606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=IU1xcPRE
-Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 71C821C455B;
-	Wed, 16 Dec 2026 21:44:38 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id AD94120028;
-	Wed, 16 Dec 2026 21:44:36 +0000 (UTC)
-Date: Wed, 16 Dec 2026 16:44:35 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Liu Zhenlong <dragonliu2018@gmail.com>
-Cc: mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing/filter: avoid redundant strlen() in pointer
- string filters
-Message-ID: <20261216164435.37bfaad9@gandalf.local.home>
-In-Reply-To: <20261216073122.72937-1-dragonliu2018@gmail.com>
-References: <20261216073122.72937-1-dragonliu2018@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rCNKsD7K
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f01145a64bso10731e0c.2
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:08:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797458897; x=1798063697; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WsFdoj955IZxsDsV/aAG/wwCkg50KqFq3lXFdkk4lps=;
+        b=rCNKsD7KkOPdNGHeoFoNF7Ruv+KkcfiJoVDINGw2odplNW6wwsFCd+eb253rsxS+Bk
+         XyzQ5dY+AhpAS+NKrgC2VlJ2phveTDiO4L7R4/JZj8YOEN8KGumTg7yLSEW1FCsvuxOG
+         kb8a1petCytJR21AzALMQ5eh21gSeJt053NKyyBKequIioc+vzLJRAM0AbH5WRvyKdpw
+         XEXIxFqxNVLNi+FTQ4oeEY9V4h9Ju1BD+nDhFYStHhRmUy06sN3ZglUGA7BPp+COXhdV
+         sg8v2aMKbjCcgW7odQxqaUCItqaMsJxzLxrsAw9h0/dQyPMvZHa9qGO2gz5GNsMcFJ2Y
+         4t4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797458897; x=1798063697;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WsFdoj955IZxsDsV/aAG/wwCkg50KqFq3lXFdkk4lps=;
+        b=gNW10KCn82fOLaJwtONekEDiO7CGsrn4AxXyic01AwCHoxSZAXStlnygutTkGUbHwn
+         J8f2ssPt4gdndZWBP5pQM4TF+AeTW87gCxRlg+5avyN4pLkuLdnXw3LENdddRG3Y8/9J
+         ZlydjJ05yyUZQ/eNBo1MxvSQ/c2jvWkV1A1xSrUdOJ9Q7Z0OUBPPKqygwWbvhHyZ6HYt
+         G/QGRpx96u8flZ6E2IHNU7uBj6BNWgjxLTHPDTnQDdihf5zRvRpkPMLlSv3y1YmmthLU
+         4nusEsCSjNTSGFalzA0CL1N6CND67DfMsowLNBX4W6tPwBZVcspdjWmFTxLv1tPRrQd9
+         zMnA==
+X-Forwarded-Encrypted: i=1; AL+hErFuhZCniIFNN4OYTyzrbU4PvH+40O9igJ7mq2MbTXCa1TTqf8eApMVXzIahO1fSMzAkj7xN1XhfR1u0LYASmqtiSSg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEm/c42hgF4WL8bW/zTTyQ9OLNUAX+qfLTxepexegJHRn+Yj6Ca
+	u6YoRBTYsIiXRzBuYmvw6vjC1NUcJHe8ayT033S58A9kS6sRmCA7lOI5
+X-Gm-Gg: AZFdTZcn8VbB3qD7Wi1zqS9MzttwBIfq9BB3BnAlBmzQ2VjukR1A8f70v2Wipb5kkXu
+	LDHMm204eJnLdlOOWIcdbrhNSIZxyL7hpcZU79fef69ACd2vKai84zfYa18No+TEawWBmRH3ErZ
+	hxT/e5/9snd45xBIYz9INNG+AdJtks36JkZbGzHSLNAoASKVQduP2zhcoU5Yswq+7SYdxWgoSRh
+	jXd2b0Oj0bVynNxJg4jF2cH1On2/wKuBSh6hOv0N47DLLeoHil+ftfC0pYUQGAcLrsdLUI7cDkV
+	jyx+ql3YmKILwwrW7sNefcQXyj5a+T1turgXbvntEuL2AUFnwOyQiTK9HKuCjChyOKWkeXHbs3h
+	qTns5uy3Wp47g4AO3CgNUaMXmNIpevfHOegFTcaFNVUHhh4fzULK3EdmVrDG7u0CxcTorxQf4XD
+	gR9MBMOR6puShUz7ALVI2r3Tmj+pZGT3oPnBQNbvsZaCgM4Bysy5J83/AM6+lD7t3qiy6a5lxni
+	nJgyD5lU2KDjzFxS848zgR/w7W/1TglvBqE6fg9gjOreORuJ0sa0U2Xp+bQatvhymaXRPsgi5qI
+	PNdDE0cphEvhddHUdBaDgeIWdDOg2NnwxmGAv48L1MS7X2TMjPLM2OcQsY2kp+h5Z2KbyK0BoF0
+	AXk1HXqXtJ68jSwbxoRnVzlY6bnthT4BG1K8cT3YWdCR114KChyGmH5e9SL237MdBZJVhVac3Na
+	ay
+X-Received: by 2002:a05:6122:1c84:b0:5f0:4b92:93ff with SMTP id 71dfb90a1353d-5f1ab6d506bmr2248340e0c.20.1797458896949;
+        Wed, 16 Dec 2026 14:08:16 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1b013fbsm1766006e0c.8.2026.12.16.14.08.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 14:08:16 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 14:08:13 -0800
+Message-Id: <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>, <bpf@vger.kernel.org>,
+ <daniel@iogearbox.net>, <andrii@kernel.org>, <oleg@redhat.com>,
+ <peterz@infradead.org>, <ljs@kernel.org>, <jannh@google.com>
+Cc: <eddyz87@gmail.com>, <memxor@gmail.com>, <mhiramat@kernel.org>,
+ <jolsa@kernel.org>, <akpm@linux-foundation.org>, <liam@infradead.org>,
+ <surenb@google.com>, <david@kernel.org>, <vbabka@kernel.org>,
+ <hughd@google.com>, <kees@kernel.org>, <mingo@redhat.com>,
+ <tglx@kernel.org>, <x86@kernel.org>, <gourry@gourry.net>,
+ <martin.kelly@crowdstrike.com>, <andrey.grodzovsky@crowdstrike.com>,
+ <linux-open-source@crowdstrike.com>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-mm@kvack.org>, <linux-perf-users@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
+ mmap_lock is busy
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <20261216034126.786115-1-jp.kobryn@linux.dev>
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,169 +111,10 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: AD94120028
-X-Stat-Signature: 8abchkkwhhk6i89p6zn8nsgezbg6emub
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+aVadyS+I0330v1OUyajepbp3t6AeIPEo=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=i5HbXmXKdm7cFEMwRGpHN/9WZWM+hZGYp6eG80A8rYQ=; b=IU1xcPREMGchdnCh5nVclZLKt4AeRVd+epuAe8+C8HoQxto72McvgH5NyqJ25HvI2ZULXcDm9xmfrXNDGf1xwIZg9yz45jN7OSrM/+C/kEM/Pcl/gxoOtzIYp1XBTgc5/PYfDMCDa1sZ3kT6QJi5FNN2E86UfzDi6zt1lo6Gkuk=
-X-HE-Tag: 1797457476-311026
-X-HE-Meta: U2FsdGVkX19PUZhkN5gKSBcsX+tc4ywGYF8xvu3k3aLfY8MB5UCDAECQT/tmlRPRktOJkjCHvG7B4E/upzt1axjSPmpDRJTmNLjWdyq2tDALYx1NRWZXUSW1XcqunGMfX3Kfndio5+/Wy4nTzd5ne+2Jsn27xUO9tpIplfBaia3X/ZlDZScMkt8dpjwOW9rFkoTphRq7EV5kqEqhYCnTrFVsIHEHbHgJGHwufpQ+VXyz40rm33HsxXoOr3uDTsWeOMaXmeiblNzuKbzAU0plyWX52iDpvOBSfyyRIY7RZlcuOwFEysltGmnLElnbphZc7vEvHU8J5feHEu/PnEKeR5F2WbIuFY+0WUID3vEMPFLhj3mxvV2zpp94UnHSO5V7
 
-On Wed, 16 Dec 2026 15:31:22 +0800
-Liu Zhenlong <dragonliu2018@gmail.com> wrote:
+On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
+> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
+> I can rebase onto another tree if preferred.
 
-
-Note the tracing subsystem uses capital letters in the subject:
-
-  [PATCH] tracing/filter: Avoid redundant strlen() in pointer string filters
-
-> Pointer string filters (char * fields and .ustring) copy the string into
-> a per-CPU buffer with strncpy_from_kernel_nofault() or
-> strncpy_from_user_nofault(), and then call strlen() on the copy to get
-> the length for the regex matcher.
-> 
-> Both helpers already return the number of bytes copied, including the
-> trailing NUL, so it is exactly the length filter_pchar() needs.
-> Propagate that value to the matcher and drop the strlen(). This saves one
-> linear scan of up to USTRING_BUF_SIZE bytes per predicate evaluation.
-> 
-
-
-> Compile-tested with gcc 14.2.0 (x86_64 defconfig, W=1). Not runtime-tested,
-> as my build environment cannot boot the kernel.
-
-The above comment can go below the "---".
-
-> 
-> Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
-> ---
->  kernel/trace/trace_events_filter.c | 29 ++++++++++++++++++-----------
->  1 file changed, 18 insertions(+), 11 deletions(-)
-> 
-> diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-> index 2b040131fd90..096b50056be0 100644
-> --- a/kernel/trace/trace_events_filter.c
-> +++ b/kernel/trace/trace_events_filter.c
-> @@ -803,10 +803,11 @@ struct ustring_buffer {
->  
->  static __percpu struct ustring_buffer *ustring_per_cpu;
->  
-> -static __always_inline char *test_string(char *str)
-> +static __always_inline char *test_string(char *str, int *len)
->  {
->  	struct ustring_buffer *ubuf;
->  	char *kstr;
-> +	long copied;
->  
->  	if (!ustring_per_cpu)
->  		return NULL;
-> @@ -815,16 +816,19 @@ static __always_inline char *test_string(char *str)
->  	kstr = ubuf->buffer;
->  
->  	/* For safety, do not trust the string pointer */
-> -	if (strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE) < 0)
-> +	copied = strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE);
-> +	if (copied < 0)
->  		return NULL;
-> +	*len = copied;
-
-No need for the extra variable. Make len long and:
-
-	*len = strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE);
-	if (*len < 0)
-		return NULL;
-
->  	return kstr;
->  }
->  
-> -static __always_inline char *test_ustring(char *str)
-> +static __always_inline char *test_ustring(char *str, int *len)
->  {
->  	struct ustring_buffer *ubuf;
->  	char __user *ustr;
->  	char *kstr;
-> +	long copied;
->  
->  	if (!ustring_per_cpu)
->  		return NULL;
-> @@ -834,8 +838,10 @@ static __always_inline char *test_ustring(char *str)
->  
->  	/* user space address? */
->  	ustr = (char __user *)str;
-> -	if (strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE) < 0)
-> +	copied = strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE);
-> +	if (copied < 0)
->  		return NULL;
-> +	*len = copied;
-
-Same here.
-
->  
->  	return kstr;
->  }
-> @@ -853,12 +859,11 @@ static int filter_pred_string(struct filter_pred *pred, void *event)
->  	return match;
->  }
->  
-> -static __always_inline int filter_pchar(struct filter_pred *pred, char *str)
-> +static __always_inline int filter_pchar(struct filter_pred *pred, char *str,
-> +					int len)
->  {
->  	int cmp, match;
-> -	int len;
->  
-> -	len = strlen(str) + 1;	/* including tailing '\0' */
->  	cmp = pred->regex->match(str, pred->regex, len);
->  
->  	match = cmp ^ pred->not;
-> @@ -870,12 +875,13 @@ static int filter_pred_pchar(struct filter_pred *pred, void *event)
->  {
->  	char **addr = (char **)(event + pred->offset);
->  	char *str;
-> +	int len;
-
-	long len;
-
-Works too.
-
->  
-> -	str = test_string(*addr);
-> +	str = test_string(*addr, &len);
->  	if (!str)
->  		return 0;
->  
-> -	return filter_pchar(pred, str);
-> +	return filter_pchar(pred, str, len);
->  }
->  
->  /* Filter predicate for char * pointers in user space*/
-> @@ -883,12 +889,13 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
->  {
->  	char **addr = (char **)(event + pred->offset);
->  	char *str;
-> +	int len;
->  
-> -	str = test_ustring(*addr);
-> +	str = test_ustring(*addr, &len);
->  	if (!str)
->  		return 0;
->  
-> -	return filter_pchar(pred, str);
-> +	return filter_pchar(pred, str, len);
-
-As this would be no different than:
-
-	*len = copy;
-
-which both do a conversion from long to int.
-
->  }
->  
->  static __always_inline int filter_dyn_string(struct filter_pred *pred,
-> 
-> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-
--- Steve
+Once you respin the patches 1-3 should probably go via tip tree.
+Later selftest/bpf can be applied via bpf-next.
