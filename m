@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433665;
-	b=RntqOGjev4bI/dJQsGQFXNoM+2CrtFEcC/ImPW3DAdRpx0xOabJO0GOutC1odvCrJPzy
-	 SF8STYBU6z4u+ZjKYyNhLJ2fXtb7kRwdbneTq0B5Zzrwzb+opun1zpBL7dpiRry9joqBw
-	 q0DVU8kPdxg1mwbB62UsJU/phv6rZtzrIdoEkK+eBJIcsE8o+TbT0C1U5g/M1ZPiTtmpJ
-	 JmMZGBUq3YmQkzmJrQhPkSBRZ6SoWL68a8OmzEzy3KqK5iN7i5aLexrOQsP8D7pADuydb
-	 +1Bi3mhvJtXAQr3HG7tNiFbiMUZU3nYsgOgFP2Rwi2Vu+derrz4ZvsdY7Hie7vwq5Xw==
+	t=1797433666;
+	b=kDZFAxXeJhb2mCoKShytUFyccAotoj6usao53EGec3RayjoWZ86ijmvLEUOKNwM33x2c
+	 QPth8LFUvLHcUmXYuGQMZCLISbTuZDlm0vUYhptozvi9WQ958oiZ24IN3nbcarAVdTeLb
+	 ktrPLUyvw+cdH0za74HhjyB8bsTLclbiKuFJ4azUL41ZzBZIdNyY3fAWri/7pFCDRL+mv
+	 e8yi6xjjbjvRCKnew4DsoElnqZpCeLZyillIxD9eLSuIuQVnZoD0Dnqq3NHn9qwHXMujQ
+	 u5wxnGpqygf6ZwjwikFv4tft1cu5L9QLer1MoegBKhfQ5ACJWFPvWZ/TwxZd7QxdGBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YcETe0m5vett2H28PXHRB1hAhkDZBKzpTFSnPmXLRrs=;
-	b=QytZ80RXVO22kGjRJyoKBW3mNNrFz1iITYBTgy2K5HxCX2Ry1SdtWND6psDkpUQmNcX6
-	 YDx325G4TuC8WUxrbrg8rgtUGoZGHnQ7bVhTBLo72dUKPPdSW9ki/x3Cpa2MJYC22dEYb
-	 HrUSDjsC2R3R6EvQVRgo6DNqVA1Db1gnmwLxHBffSJn2s8CLo9DM6GPUgOSkzW+aWcEGK
-	 o1Ftvp8nuFkrvxJoFUdaiR++xtyz1WbQQOnFFYXjRrdrTBb+48e5lPa6APQfxjYGF1LFc
-	 xhBejN9yCNo0cyW54uEm+m6junaSEh6NVIinjID6PRxeDPF5B/3Ai5Qf7IjAh/Wnohw==
+	bh=Qhnfa6TSpwh8EqVmHJ1AzvzKFGFEktpAEXg3xaud41Y=;
+	b=ygqCC6P8IGKU9W7OWxAq84byOdTk0ZlGy3Tjq3CG3wCCBGwMgiSHWmX2kXXz5WgvQBjQ
+	 EbFbnBBi9zs1tf/dFQz83WiLkFV30JrnD3iIKD3lO6UYaSUlxf1SusnSXKuigpTMrsdul
+	 K2jQTt+cuinE5tzWI6QM8sWtrn9lhV9e74k8ey3As/TXflbLWh6LEVHt+1Z2Mbf/IldrR
+	 1PLylRrj0RUJXRcOSP4hAahCx0y4iWsElbOxGP0vhBdzbIK0JhXYdecZ2BOHXRN9CGXXD
+	 U5LO6EpFCgAjQKMckBSYuaH/sTW3sdEDjea1+HvvJIoVoal/SjkfWudgknnbQMbpW1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKw7mLFQ;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mind26rj;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C7E606A691
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C7E606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA15A606A691
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:07:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA15A606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKw7mLFQ
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-33e5ae86ff2so401947eec.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:07:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mind26rj
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so492808eec.0
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:07:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797433663; x=1798038463; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797433665; x=1798038465; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YcETe0m5vett2H28PXHRB1hAhkDZBKzpTFSnPmXLRrs=;
-        b=AKw7mLFQ3VPT5bom8knOOLE0EGl8HA2hVVNtrWuXKEHTfYKaYN1jxghrZbJ9m3TsAf
-         rNGDmIrnWB4IpqsZl4kS7lqTkslGlBLy6pILOQQ2Up5DqFUEbwl6udTobhPcUBdutmd3
-         3o2VC6fKfzKzXjBS8Yk8EnIuRvIb4/UiIrdKyXhGtADQe2/81fwn+tr8c3I7CgZIleFt
-         9uIlghniocWzMnsiGaRlPl8mBnTwdYaZ+PPjX0VidmjNXpaZvyu5PM8yFsZ00YpJLWZ5
-         oymNAU9kmHXQmAD2Mjix8NR5nzci4pS09YDNw2w6wgJEulvWeCRZHfS2oVy/EUc+oUeH
-         HC5w==
+        bh=Qhnfa6TSpwh8EqVmHJ1AzvzKFGFEktpAEXg3xaud41Y=;
+        b=Mind26rj1KJba5727Gnda6A5PHPi6BNvANsfnH1jf91KBVXK3jWaNpxoLMvIfk7R+Q
+         Hh+86Xo5rRhMs2XWB3D6GNMcVouUBE+Q+OrozJG4Yv22cOgoO3hw+RNKLGUqKTOnQmXB
+         oBEPos9UMorLMhy+XtMKZKlrC8K5GAf5X2yZ/rkS5+EAY+h2iQiZOiBolBoD2BK2Lc1G
+         Hriu6lqqUhqbeKH35EnbUgSpSydJa+0O43ZCsuTiWRhLv7dPBADwFPf/Jh8Il/EnNR03
+         RIRk7iFuyDk4BW6dgeYaMAWe/R/AAxLWypCTlXMVy04OzStqNghK+fH/ATntewkDJ7aD
+         6MEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433663; x=1798038463;
+        d=1e100.net; s=20260707; t=1797433665; x=1798038465;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YcETe0m5vett2H28PXHRB1hAhkDZBKzpTFSnPmXLRrs=;
-        b=HbD0Y5ZYUgj/PoPIadA1UQ1Y/kspwtLFJMO++4ogrl3LQXhTazREVtsKE3GgTYbMMM
-         aeAQKYTbF65BxG/Q9xKKmMJQ+3yf6WyZCM4ACJqtfPeyvjwjoVv/BEf/yLyi2SVFaBUJ
-         fAnlH+KFqzA9IBBp8wZNvot52jdWSpnaZzMML8HEThJ+H9iZm5+ekmIRUdrbhBG3m9EM
-         TGp1Peffg+tWO0mNKcDwLFp0oY3Do0csOllQZGmmBLJeBWPkpnYghzE4GAqbdNxh1pAz
-         wOwIOorP29flXFv2LIcbfRX31HWXdrJL5F2/K6NZhV5B+Nkd4BHfVwrHRttXyQXEq29W
-         8s+g==
-X-Forwarded-Encrypted: i=1; AL+hErFD0vff9a5m+/2N5cgSxVe91xpxdIAe1O7M0+XKfO+vI7HPLnhAWpcHINTWwCig2NJMx0j1DR/ft2C0qsSGMXrdZ4k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUkDyxRQmmJjk4yGIazKCJtAnhXF8/TLMqJTm5/g1/YIAfG9+J
-	oCqWsKZcr8R2TFq8HDyuTl3sdHGVKl8thYmcZ0B/m1lbNw7lfARVXrqF
-X-Gm-Gg: AZFdTZek7/yjqFUFn6VnToEfP9ELqfxB5MmMYd3ElwOcIV3+7AzxTnXaVCsPdWj/Pjv
-	AIrEO0tkFkjmmJmZ3F+TUGrnRmv7tHVnQXqTix2ZrwF/y1CD9JW/IgbpMtJXUQRkPw6/Jji8yrk
-	hTPIqAwsuChjopr73Xqkym+A3BnyzWDXeIo5HY2ojlqYHA5flNX87moTGtaUIRhw4gDXTRslEZr
-	gwTBDrBr1W+TJb/wXYUlF2oKEN5UJj5I9WbZFhumFUbSSL4xifLyuwORc2CJG8iM80iqz5xdZHQ
-	6dDiF2TDY4pzloqTJT9iHBdFjvmR0YKwZjmtNjt58k0b01Qgn3sGROpVIvrtrCJZmNzkcXjLhvC
-	xgpVmsq5L91AWJWlGrqUoMONFyVc7m/BiM9V3cyORCJcTZi4Hd2ptfOSB479UcRfSgKtSZH7+rd
-	kLiDpBQHkZ6TLFLMhNW+88f1mz4+8LEQy5H1nTJzCWAnrm/z5AZxUhXi5vrMYE9rAFOCrV/vaod
-	1uwx1BDC//ZIxxreV1wqQlBy34QaCxinw6XcMIP7OgqNg8av0/Gc2nWPSQ8fdVAf9ZTZyk+pLcB
-	eoSVFD7E4LEgbl7uQP1g7bmINlDHlMb6u17Fzu1sTkKIeM/zBggK4YnB0h5qs84fQzD7TiqyXtR
-	qkyCqtNBxmCUgadSr8S0Rfp525hFQc7cMzzsTSxcG7W2lns+oLMc1pry1yAU=
-X-Received: by 2002:a05:7300:220b:b0:389:c077:ce9 with SMTP id 5a478bee46e88-38a543773b8mr4729558eec.10.1797433663401;
-        Wed, 16 Dec 2026 07:07:43 -0800 (PST)
+        bh=Qhnfa6TSpwh8EqVmHJ1AzvzKFGFEktpAEXg3xaud41Y=;
+        b=EfjP81g4g4QRx/f0a2fOXb6q7VRF5QopIfhIFYFz6u4QMJeBkf3xgFRkux0j1umbvu
+         OzkcKtQGLOWwJcs7imrULCzs+X79jnrExcnhONd0TQMIF8BlcNCwifH5y1D6Vf/jMv7N
+         r47SQnRtg5miUmSH/UfC9OCOxqPVUHwnlrEYA4d5+kg5xqHwrFC+ANh1WKXshJSV5TcC
+         N6Qm+JYrbj+LiB623a96lpiHifBANfNFVU76dh26VcfVMUzNZluJi3Xex8ozmDiSLoLn
+         j8GuX/u71DQBezJFsSzYPSt1KzdX5cnpO2VehBcQttJ2QFSW1zUoxasuybgzFNydNAcv
+         nbDQ==
+X-Forwarded-Encrypted: i=1; AL+hErHRoVbP/xcc0hDp6Ac322TB6GFniuYJFjCPDMMMaFmvK8OTLeLQCq3qN7rOzWnP/iprHL//bn1tYGVBNO7O2WaneG4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnOVZm0KMzi7sILwR70NZ/F97YfvsYrHmWlN15hLeigkxur7bX
+	ipuBTbWm9YFxH7TPVG59CtT+ZvN7vUTnZsHAACukYvHk/HlSvBboJ/R0
+X-Gm-Gg: AZFdTZcA1GY3xHX27UbfPpGF985qUUNkYU7cjK2WTgZWz8vcQ9Vxg6J9cAVqZw+R063
+	iWO6gfnhXZaDAn3x/W8AHXFB8cFIfz2Ii34f1KPtHF7YImQAwHdZ1o9HDy/gPYA8koemEZ3q4b1
+	IAzIhQDUCvZuSOLfAa3xnQQ+KYtgVsaZ1xnJcyKk5fPqb58Su2F3+VfomydtGTXXPbhBigV92BL
+	S4xRjnJxFQxRC4hu6nrOTcb+w/Rpb5SSIVBAZi4/Z+2LSoZC147G8/UYtoNAcfa0d6V9DSK8/YM
+	ZNvvQwRQT78YiDMRXu2wmtr694wVJtNkUu2fF4SrxDgXNASTg9OjqLC7gRrYTXNRQC4AgcRHEFK
+	hXuzn3SYbBNAjzkSsDdaF06qojdz7ymRodkDSmftD/eEIWC2nC1+7VQXVwLfv0JHoPw+3nww6o7
+	Zrfl+XWITr/fwKkJPy+0vx+2m8d1Gvg0CmYKF4XTfqhVau7e/9UO4HQoUTuqPI+CbBQ+OWVIWSM
+	GX/BLjRvVGIgBoR9MoW6elTA/QCo2HNIMhiW9rfFOx1teGSTXxGHYONlQJWY0YZ7QItQhU6/UjU
+	oOzcqRgqpvhpzp6VckNaFnKTXfnGYsEw0IZFfIqAFgIA6zwHX0WP4yU4ec7trE610Y4gHSroq5L
+	OOwfHpJPn55gS19kBjknzazJ4yRW+ZmBs88/Tg7VNbCLZhjmxXwPE981ExyNuDME8Ea4P6auRm1
+	PNITsC
+X-Received: by 2002:a05:7300:8b86:b0:386:bc19:6a30 with SMTP id 5a478bee46e88-38a5769f9b5mr3490038eec.20.1797433664714;
+        Wed, 16 Dec 2026 07:07:44 -0800 (PST)
 Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:07:43 -0800 (PST)
+        Wed, 16 Dec 2026 07:07:44 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
 To: jlayton@kernel.org
 Cc: cel@kernel.org,
@@ -108,9 +109,9 @@ Cc: cel@kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dennylin0707@gmail.com
-Subject: [PATCH v6 02/10] filelock: age delegation bloom filters by elapsed time
-Date: Wed, 16 Dec 2026 15:07:22 +0000
-Message-ID: <20261216150730.96063-3-dennylin0707@gmail.com>
+Subject: [PATCH v6 03/10] filelock: block new delegations after a recalled one is removed
+Date: Wed, 16 Dec 2026 15:07:23 +0000
+Message-ID: <20261216150730.96063-4-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216150730.96063-1-dennylin0707@gmail.com>
 References: <20261216150730.96063-1-dennylin0707@gmail.com>
@@ -125,74 +126,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The filters inherited from nfsd are swapped only once on the next
-lookup after a quiet period, and swap_time is reset to the current
-time. If more than two 30-second periods have passed, entries can
-remain set longer than intended.
+A VFS operation waiting for a delegation can see it returned and
+restart, while the owner obtains a new F_SETDELEG delegation on the same
+inode. The new delegation was not recalled, so the operation can keep
+waiting for it.
 
-Age the filters on both lookup and insertion. Swap the filters after
-more than 30 seconds; after more than 60 seconds, clear both. Advance
-swap_time by one period when swapping, so a delayed lookup does not
-restart the interval.
+When a breaking delegation is removed, record its key in the shared
+bloom filters before clearing the pending break. Check the filters
+before adding a new delegation, nfsd's included, so a recall on either
+side blocks the other. Both operations hold the inode's flc_lock, so the
+new grant cannot slip between removal and lookup.
 
+Computing the key may sleep, so generic_add_lease() computes it before
+taking flc_lock and keeps it in a new file_lease field, fl_deleg_hash,
+for when the delegation is removed.
+
+After a recall, F_SETDELEG on the file now fails with -EAGAIN for 30 to
+60 seconds, also for a holder that returned its delegation at once. As
+in nfsd, an unrelated file can share a key, and a user who causes many
+recalls can fill the filters, so that F_SETDELEG fails with -EAGAIN on
+other files too until the entries age out. With leases disabled it
+still fails with -EINVAL.
+
+Fixes: 1602bad16d7d ("vfs: expose delegation support to userland")
 Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
- fs/locks.c | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ fs/locks.c               | 10 ++++++++++
+ include/linux/filelock.h |  1 +
+ 2 files changed, 11 insertions(+)
 
 diff --git a/fs/locks.c b/fs/locks.c
-index 98bbe5a99d4b..61f33e70c873 100644
+index 61f33e70c873..1ea8a3809004 100644
 --- a/fs/locks.c
 +++ b/fs/locks.c
-@@ -1515,6 +1515,24 @@ static struct bloom_pair {
- 	DECLARE_BITMAP(set[2], 256);
- } blocked_delegations;
+@@ -1640,6 +1640,9 @@ int lease_modify(struct file_lease *fl, int arg, struct list_head *dispose)
  
-+static void age_blocked_delegations(struct bloom_pair *bd)
-+{
-+	time64_t age = ktime_get_seconds() - bd->swap_time;
-+
-+	if (age > 60) {
-+		bd->entries = 0;
-+		bd->old_entries = 0;
-+		memset(bd->set, 0, sizeof(bd->set));
-+	} else if (age > 30) {
-+		bd->entries -= bd->old_entries;
-+		bd->old_entries = bd->entries;
-+		bd->new = 1 - bd->new;
-+		memset(bd->set[bd->new], 0,
-+		       sizeof(bd->set[0]));
-+		bd->swap_time += 30;
-+	}
-+}
-+
- /**
-  * delegation_hash - return the key of an inode in the delegation filters
-  * @inode: inode to get the key of
-@@ -1564,14 +1582,7 @@ bool delegation_blocked(u32 hash)
- 		return false;
- 	if (ktime_get_seconds() - bd->swap_time > 30) {
- 		spin_lock(&blocked_delegations_lock);
--		if (ktime_get_seconds() - bd->swap_time > 30) {
--			bd->entries -= bd->old_entries;
--			bd->old_entries = bd->entries;
--			bd->new = 1-bd->new;
--			memset(bd->set[bd->new], 0,
--			       sizeof(bd->set[0]));
--			bd->swap_time = ktime_get_seconds();
--		}
-+		age_blocked_delegations(bd);
- 		spin_unlock(&blocked_delegations_lock);
- 	}
- 	if (test_bit(hash&255, bd->set[0]) &&
-@@ -1600,6 +1611,7 @@ void block_delegations(u32 hash)
- 	struct bloom_pair *bd = &blocked_delegations;
+ 	if (error)
+ 		return error;
++	if (arg == F_UNLCK && (fl->c.flc_flags & FL_DELEG) &&
++	    lease_breaking(fl))
++		block_delegations(fl->fl_deleg_hash);
+ 	lease_clear_pending(fl, arg);
+ 	locks_wake_up_blocks(&fl->c);
+ 	if (arg == F_UNLCK) {
+@@ -2055,6 +2058,9 @@ generic_add_lease(struct file *filp, int arg, struct file_lease **flp, void **pr
+ 	if (is_deleg && !inode_trylock(inode))
+ 		return -EAGAIN;
  
- 	spin_lock(&blocked_delegations_lock);
-+	age_blocked_delegations(bd);
- 	__set_bit(hash&255, bd->set[bd->new]);
- 	__set_bit((hash>>8)&255, bd->set[bd->new]);
- 	__set_bit((hash>>16)&255, bd->set[bd->new]);
++	if (is_deleg)
++		lease->fl_deleg_hash = delegation_hash(inode);
++
+ 	percpu_down_read(&file_rwsem);
+ 	spin_lock(&ctx->flc_lock);
+ 	time_out_leases(inode, &dispose);
+@@ -2104,6 +2110,10 @@ generic_add_lease(struct file *filp, int arg, struct file_lease **flp, void **pr
+ 	if (!leases_enable)
+ 		goto out;
+ 
++	error = -EAGAIN;
++	if (is_deleg && delegation_blocked(lease->fl_deleg_hash))
++		goto out;
++
+ 	locks_insert_lock_ctx(&lease->c, &ctx->flc_lease);
+ 	/*
+ 	 * The check in break_lease() is lockless. It's possible for another
+diff --git a/include/linux/filelock.h b/include/linux/filelock.h
+index 4131599a14cb..ed07ede323df 100644
+--- a/include/linux/filelock.h
++++ b/include/linux/filelock.h
+@@ -150,6 +150,7 @@ struct file_lease {
+ 	/* for lease breaks: */
+ 	unsigned long fl_break_time;
+ 	unsigned long fl_downgrade_time;
++	u32 fl_deleg_hash;
+ 	const struct lease_manager_operations *fl_lmops; /* Callbacks for lease managers */
+ } __randomize_layout;
+ 
 -- 
 2.43.0
 
