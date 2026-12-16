@@ -1,45 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395281;
-	b=To2MQg0h6LXIGDKT6tJ1grq1Z+/O+Mf1uoDBMDzpFpZJS5VTRqUop6oPTRa6ajv2KDCZ
-	 USaWEiwgvLRd0yIeJtVmEZCJA2opF1rkYC4nUAm7jJixIGlGB+dOHnkOArPlNcAp3em36
-	 wSSy4aSyhkWQbawPbBQFT5VMpHYK5J5nGgz/zr/iVO03ArGsGoYeRkOZBmAbJV0tc+ePV
-	 Mjs8mZWw0Qoo3bjSFa3CS/HAD7HJrg7RAy8moRoybiVePbkxEblRGHfuUPON8SIrJGYn4
-	 tOf1s0y8iNO3y7M6bd8nqy9JhuClO5e2Xh3R9UiGNsU7LH79db9vv9zH01+pLq9np9A==
+	t=1797399153;
+	b=MHSRqF4GP2w2RZ2tvTGQbGsMRHFtNYmDHfBCB5l5fUspbmNWPUcIF5vupzwuzROwUc8H
+	 IkGdjLf/L2Kvdd6ECp7I5FhMj/OHq8N2LwovrdqYJ1dm76sy3AB2HdNgwDeq9cAoiLF/d
+	 kZav55LSGW5mZXSTSoPpFBSO8OdyFaFg1zTwyTyMp5/YqmTI+HQzoAz5fzsyyzTqiTzSf
+	 0C8xWOSCqpkMufshEfDuOHKpSfnP6trk5Oy9ImbsfMDb1B4KtiNGeXpFUvYHtrGaN2px1
+	 ztmKMRlmtHbWchE+ggt5Kwv8ZdVOf9qbSHtH14qDX+O7tItrzClpUoerMPI8spdYxrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395281;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
-	b=yWINeiJySxwK+vdk7MnpMc4LRhFbXjwWO+Cl7iid48DK17W7v2YK6lpTcvYZNcy395js
-	 vgYhh/RXhfAToc6ygaHm+nKkCy5hjindnzc0sOhifI8WUrvl01yEwWucfADDrpBn6l02Z
-	 tLHOdwAa8K+9J7oonYIqrZVNsftYnIwcj2dmjNBxiPgrZZqRm/kXEsgaDD/8jK8DseXt0
-	 ZtNqXRpEKJi5Bu+6OdBVmDoxbIKPmNmsZBUEuQ8nSQ7MduKcQgNmYWAyeUaUVReJvm1Ck
-	 DIpnvuTu/RRB5I+OojtqVOf6NfOetFw+yKsiB0wjbsDWeNy50UQu2fS3XBzTjRw8evA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399153;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FqHZpFlF2h6ZVJhAVH+ETb8buTL924ywNTeMJQgE5dM=;
+	b=0qPm8srT0WdG2Jvgkd2i79mfxNicWxh7ywVJFwIizBUr1VeKf5FxQogfxte2nu8tTJG1
+	 KBziMGheJZD9EYMU96PNQCEsexgIIhY3KRqOAx3vtEiqFx6DMeFLuoKFcwmtOtOzP4dke
+	 hjmGtnzIvxGzzT0nHMCltha2Y7oOw8KTUaZoXB2mJdSn/3+bvdZMbm0YKvE+XfCNda7+8
+	 FO9FkaW/GnclySZAqrTV3SxTk9xJoSriz9YB7Y3OEt2KPYlsxUIwdgDBQDKma2EHhwwfU
+	 aF818k/r9yuEkHudulDmfcrj5f06K9GDDFQjtA7K/EF2/N+JKx0Cg55S0is/vBcstkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FRUsp9l+;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF38606A31D;
-	Wed, 16 Dec 2026 04:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F63606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BBB1F00936;
-	Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395281;
-	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Fi3rr0ndFXatbpvVGgLcbinZM7kIulet+coMDYdWqSXf6ijx9GJAuKy0SI+BHgII+
-	 Z7XuQXMdzqvbbvHxpFWSfCJp9PaniSqJOFi84uoXe6vFuqh0znGDlwEG4f/YoQ228V
-	 jSvZUF6FkdIkPQUBi7vFrCi5VB4qlaF7XFLGkSqkjC1XtWZhSe4Uv1kRnPud2cRuKk
-	 BAW88kUWfXkfolh1w1RJbaMPorN5JaJ5JBhB8IjN6EgyA10/H9pOB2s1MPwYtaDuhL
-	 73ojSmIopja1cwMS4XD3oOoAULrbOoDYL2T6aG8lH7+ac/F1UGwOXc1hP8yj+3iaND
-	 4Z6/UHjzeXrCQ==
-Content-Type: multipart/mixed; boundary="===============5806181763994620647=="
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FRUsp9l+
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5fdc87a66so3918290c88.1
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:32:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797399151; x=1798003951; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FqHZpFlF2h6ZVJhAVH+ETb8buTL924ywNTeMJQgE5dM=;
+        b=FRUsp9l+1ATvjId1vhk9I4585CkXP5nFKJ6CBrUxLeDtfIXoNTZ5erogVpAHZ2huwT
+         Po13iW+a8MUPXSfBctUqd8zioqw3+GPPyERwUn2CNvZpFkBkewnJkaKpxUF27M4x5aV9
+         rJL9Z1GE1XGOPWMzxaPSgwAfcJNmy182LlOTru/CbLOT0Ra4cTgku8IHdKYteSM8Ko25
+         e4LLnZs2oDsJ4GM5tl/XQ8GDvXPAvJYvn1Ltg/adhXF+EJV0FxKVPQyyzKpzpOoi8Mdu
+         WmLB+6LIfhguO8m8/8S8B+FmnOdWzHvmKyzzNosNcAX4LW63XP/x0xv0P69+0EmW976c
+         0mdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797399151; x=1798003951;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FqHZpFlF2h6ZVJhAVH+ETb8buTL924ywNTeMJQgE5dM=;
+        b=ALFZNlN4bqEyAS1252W5nyEQ5n7gJjVlM3fLSY6vd/rf+BCqVyvtUJqigd/6qjvZyt
+         1rScMJuFFNDrxwikV6gJY4ZATsaLhhUG4zdxHApHRQYhsP/bwIvR6l3wmzg8anbMwUtd
+         gCIFGVj61PalCGuQKV/7wFzkS/b+Fu7hYvXrW6o4FUw4teYGBE/nUfltiGCvD7HY61f0
+         f3gYWzCak7ITCeCFKzspG0wg2Rm1WB6ZgSkCXrlTivG7tr6QXyUNLQse6MKDCv1efho7
+         PW5dFVLnuqAYBBHMAm1+NXTDKf7raMVVRv8D76LxdTZ0pSujOpfpc/8MnI4pUj6hGeaq
+         FbZA==
+X-Forwarded-Encrypted: i=1; AL+hErG5xdCCbFfmmFCuNi3sNWoUofa22hKWja34m6tXKNVQW3/sDDuFIc8d1/K9BNGHnagoAWFnvNn9KwUl9pAuH4aR92Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGd8SEXyO3G4ixfmm3iJYmtzEDBhHX5R/Hr2lferLfqMTJA58Rq
+	FuMZlcUtMMaZefYv8iznfMoqJQVcwQCW/lTykj6CPdP9iZmAqMV0wnX9+1/ceDUDVyb1j5oipp2
+	gYLikTXA8HQ==
+X-Received: from dyev9.prod.google.com ([2002:a05:7300:4309:b0:387:3061:2f14])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8ca9:b0:387:7d6:a91e
+ with SMTP id 5a478bee46e88-38a575fa8c1mr1292930eec.6.1797399150643; Tue, 15
+ Dec 2026 21:32:30 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:32:12 -0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -48,108 +75,367 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
-In-Reply-To: <20261216034126.786115-5-jp.kobryn@linux.dev>
-References: <20261216034126.786115-5-jp.kobryn@linux.dev>
-Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork() with busy mmap_lock
-From: bot+bpf-ci@kernel.org
-To: jp.kobryn@linux.dev,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,oleg@redhat.com,peterz@infradead.org,ljs@kernel.org,jannh@google.com
-Cc: alexei.starovoitov@gmail.com,eddyz87@gmail.com,memxor@gmail.com,mhiramat@kernel.org,jolsa@kernel.org,akpm@linux-foundation.org,liam@infradead.org,surenb@google.com,david@kernel.org,vbabka@kernel.org,hughd@google.com,kees@kernel.org,mingo@redhat.com,tglx@kernel.org,x86@kernel.org,gourry@gourry.net,martin.kelly@crowdstrike.com,andrey.grodzovsky@crowdstrike.com,linux-open-source@crowdstrike.com,linux-trace-kernel@vger.kernel.org,linux-mm@kvack.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216053228.145757-1-irogers@google.com>
+Subject: [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI user-space unwinding
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
+	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
+	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
+	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com, 
+	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org, arnd@arndb.de, 
+	linux-arch@vger.kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org, 
+	acme@kernel.org, namhyung@kernel.org, linux-perf-users@vger.kernel.org, 
+	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
---===============5806181763994620647==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Overview
+========
 
-> selftests/bpf: Test uprobes and fork() with busy mmap_lock
+This RFC v5 series introduces Minimal DWARF Call Frame Information (CFI)
+user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel for
+deferred user callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED)
+across x86 (64-bit and 32-bit IA-32 compat), ARM64 (AArch64 and AArch32
+compat), RISC-V (RV64 and RV32 compat), and s390 (64-bit s390x).
 
-TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
-system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
-ones, instead of failing cleanly.
+It enables reliable user-space stack unwinding across unmodified binaries
+and shared libraries compiled with or without frame pointers
+(-fomit-frame-pointer), using existing PT_GNU_EH_FRAME (.eh_frame_hdr /
+.eh_frame) tables without introducing duplicate .sframe sections or
+requiring new compiler, assembler, or dynamic-loader support. On s390,
+where neither frame-pointer nor back-chain user unwinding is reliable or
+widely shipped by distributions, Minimal DWARF CFI is the only reliable
+way to unwind user space from the kernel.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
-> new file mode 100644
-> index 000000000000..b82f80d17e99
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+v4 [3] integrated Jens Remus's s390 RFC v1 series [1] directly with our
+RFC v3 series [2] (keeping Jens's commits cleanly attributed and placing
+our follow-up s390 lazy FPU save and PLT stub support in separate patches),
+added an architecture-overridable PLT stub recovery hook
+(unwind_user_cfi_plt_frame()) requested on v3 for linkers such as ld.lld
+that omit .eh_frame FDEs for .plt/.plt.got/.plt.sec stubs, and fixed
+load_bias calculation for ld.lld / 64 KiB MAXPAGESIZE ELFs where RO and RX
+PT_LOAD segments share vm_pgoff == 0. v5 addresses the review of v4.
 
-[ ... ]
-
-> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
-> +{
-
-[ ... ]
-
-> +	detacher = fork();
-> +	if (detacher == 0) {
-> +		struct uffd_msg msg;
-> +
-> +		struct pollfd pfd = {
-> +			.fd = uffd,
-> +			.events = POLLIN
-> +		};
-> +
-> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
-> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
-> +		bpf_link__destroy(link);
-> +		/* Resume fork(). */
-> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
-> +	}
-
-[ ... ]
-
-> +	child = fork();
-> +	if (child == 0) {
-> +		uprobe_busy_mm_func();
-> +		_exit(0);
-> +	}
-
-On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
-dup_mmap_sem with per-file synchronization"), for example an older kernel
-or one with that commit reverted, can this subtest deadlock instead of
-failing?
-
-The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
-via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
-uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
-sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
-message is read.
-
-Only the detacher reads it, and it first calls bpf_link__destroy(link):
-
-bpf_link__destroy()
-  bpf_uprobe_multi_link_release()
-    uprobe_unregister_nosync()
-      register_for_each_vma()
-        percpu_down_write(&dup_mmap_sem)
-
-That waits uninterruptibly for the parent's read hold, so the
-read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
-
-The pending writer also blocks every later fork() on the machine in
-percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
-thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
-TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
-The run hangs until something sends SIGKILL to test_progs.
-
-The same structure can also hang on a fixed kernel in an unlikely case.
-If the detacher's poll() times out before the fork event is queued, its
-read() returns EAGAIN and it exits.  The parent's uffd keeps the context
-alive, so the later fork() waits forever.
-
-The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
-behaviour is wrong.  Should fork_inherit also resume fork() regardless of
-what the detach does?  For example, the detacher could run
-bpf_link__destroy() in a thread and read the uffd message after a bounded
-wait, so that an unfixed kernel gives a failed assertion rather than a
-system-wide fork() freeze.
+The companion standalone host verifier (tools/unwind/verify_unwind,
+extended with cross-endian decoding and SystemZ/s390x support by Jens
+Remus) is posted separately as [RFC PATCH v3 00/11].
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Changes since RFC v4
+====================
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49714871859
---===============5806181763994620647==--
+Addresses the sashiko-bot review of v4 [4] and Jens Remus's review.
+Patch numbers below are v5 numbers (a new Patch 9 shifts later v4 patches
+up by one).
+
+1. unwind: Add Minimal DWARF CFI bytecode interpreter (Patch 1):
+   - dwarf_cfi_unwind_user_table() now evaluates an FDE starting exactly
+     at the return address first and accepts it only if its CIE carries
+     the 'S' signal-frame augmentation, falling back to the FDE covering
+     the return address minus one. Previously a function contiguous with
+     a signal trampoline lacking a leading NOP (or a preceding FDE that
+     failed validation) could shadow the trampoline.
+   - For 4-byte targets, cfi_read_encoded_ptr() rejects encoded values
+     outside the 32-bit range (including high DW_EH_PE_udata8 values above
+     U32_MAX) with -EOVERFLOW instead of truncating them, and the
+     .eh_frame_hdr fde_count must use an absolute encoding.
+   - Added bounded support for an optional trailing DW_OP_plus_uconst
+     post-dereference addend (cfa_deref_off) on indirect CFA expressions
+     (*(SP/FP + cfa_off) + cfa_deref_off), as emitted by OpenSSL/BoringSSL
+     x86-64 perlasm stack-realigned crypto routines. On Debian's
+     libcrypto.so.3 this raises Minimal DWARF FDE coverage from
+     13,327/13,364 (99.72%) to 13,360/13,364 (99.97%) with 0 LLVM vs.
+     kernel mismatches across 157,026 transition PCs.
+   - Explicitly documented the Minimal DWARF CFI expression security
+     boundary in the header, interpreter comments, and commit log: a fixed,
+     non-looping affine grammar with no DWARF expression stack and at most
+     one memory dereference (*(FP|SP + off1) [+ off2] for CFA, FP|SP + off1
+     for register save locations).
+   - The interpreter loop is emitted once per stream mode (noinstr kernel
+     memory and faultable user memory) instead of being force-inlined into
+     both the CIE and FDE callers, roughly halving its code size.
+   - cfi_skip_bytes() no longer copies skipped bytes from user memory; it
+     moves the stream window past them.
+   - Added KUnit tests (Patch 2) covering DW_OP_plus_uconst addends,
+     remember/restore_state preservation, reset on DW_CFA_def_cfa,
+     malformed/overflow rejections, and DW_EH_PE_udata8 overflow on ws==4.
+
+2. unwind_user: Support Minimal DWARF CFI user-space unwinding (Patch 3):
+   - Propagated and applied cfa_deref_off in unwind_user_next_cfi() and
+     unwind_user_next_common() (via add_user_off()) for indirect CFA rules.
+   - lookup_vma_elf_base() skips anonymous PROT_NONE reservation gaps
+     between the ELF header mapping and the executable VMA (as left by
+     Android's Bionic on 64 KiB MAXPAGESIZE binaries).
+   - The per-task VMA -> .eh_frame_hdr cache uses second-chance (clock)
+     replacement, so frequently hit mappings (main binary, libc, [vdso])
+     survive tasks unwinding through more than 16 executable VMAs.
+   - Documented why the cache is validated against mm->mm_lock_seq as a
+     whole (no extra mm_struct state, no stale same-address remaps) and
+     the cost of that choice.
+   - add_user_off() / get_user_word() handle 4-byte tasks whenever
+     CONFIG_64BIT instead of only with CONFIG_COMPAT: an x86-64 task can
+     switch to the 32-bit user code segment with CONFIG_COMPAT=n.
+   - When a return address starts a page, return address - 1 can lie in a
+     different VMA whose table cannot contain the signal trampoline, so
+     unwind_user_next_cfi() first tries a signal-frame FDE at the return
+     address in its own VMA.
+
+3. x86: unwind_user (Patch 6):
+   - Implemented ARCH_UNWIND_USER_REGS (retaining a pointer to pt_regs
+     without copying all GPRs into unwind_user_state),
+     unwind_user_init_regs() (masking sp/fp to u32 when ws == 4), and
+     unwind_user_get_reg() for x86-64 (DWARF regs 0..15) and IA-32 compat
+     (DWARF regs 0..7, handling swapped ecx/edx numbering) so scratch-
+     register CFA definitions and DW_CFA_register rules (such as OpenSSL/
+     BoringSSL perlasm leaf prologues/epilogues and DRAP setup) resolve on
+     the topmost frame.
+   - unwind_user_cfi_plt_frame() recognizes the 0xf2 (BND) prefixed jumps
+     GNU ld emits in x86-64 IBT .plt0/.plt/.plt.sec/.plt.got and
+     -z bndplt PLTs.
+   - The 8-byte .plt.got matcher validates both padding bytes, so the
+     start of an arbitrary instruction (e.g. a 0x66 prefix) after an
+     aligned indirect jump is no longer mistaken for padding.
+   - Removed the trailing blank line at the end of stacktrace.c (Jens).
+
+4. scripts/sbom: Treat objcopy -g and --strip-debug as flags (new Patch 9):
+   - Patch 10 switches the s390 vDSO strip rule from objcopy -S to -g,
+     which the SBOM savedcmd parser mis-tokenized (taking vdso.so.dbg as
+     the value of -g and dropping the vDSO sources from the SBOM). The
+     same already affects arch/arc's libgcc.a --strip-debug rule.
+
+5. s390: unwind_user (Patch 12):
+   - Hardened unwind_user_get_reg() GPR indexing with
+     array_index_nospec(regnum, ARRAY_SIZE(state->gprs)) against Spectre v1
+     speculative out-of-bounds reads on untrusted u8 DWARF register numbers
+     from user .eh_frame bytecode (FPR indices are already bitmask-bounded
+     to 0..15).
+
+6. selftests/perf_events (Patches 13 and 15):
+   - Added a self-contained x86-64 and i386 third subtest (no libcrypto
+     dependency) exercising leaf assembly routines modeled on OpenSSL/
+     BoringSSL perlasm: dynamically realigned stack frames using
+     DW_CFA_def_cfa_expression with trailing DW_OP_plus_uconst
+     (*(SP + 24) + ws) and scratch-register CFA frames
+     (DW_CFA_def_cfa_register %r9 / %edx) resolved via
+     unwind_user_get_reg().
+   - The top-level asm() PLT and leaf test symbols are now global, hidden,
+     typed functions and plt_test_got is marked used / externally_visible,
+     so the test links with gcc and clang -flto.
+   - The RISC-V stub disables linker relaxation so auipc + ld + jalr is
+     not rewritten into a gp-relative load in non-PIE / static builds.
+   - Setup failures are no longer misreported: failing perf ioctls fail
+     the test, PLT setup errors are reported as errors rather than skips,
+     a missing JIT stub is noted, and kselftest.h is included without a
+     relative path.
+
+Not changed: sashiko-bot also suggested matching the s390 vDSO sigreturn
+symbols before reading the instruction at the IP in
+unwind_user_sigreturn() (Patch 11). Detecting "svc __NR_(rt_)sigreturn"
+deliberately also covers SA_RESTORER trampolines outside the vDSO, so this
+is left for discussion with Jens.
+
+
+Changes since RFC v3 (v4 patch numbering)
+=========================================
+
+1. Integrated Jens Remus's generic unwind_user extensions and s390 port:
+   - Folded Jens's unwind_user_next_common() cleanups (drop old_sp,
+     rename new_sp to sp, check state->ra_valid inside RA's REG_SAME
+     case, allow unchanged SP whenever state->ra_valid is set without
+     unsigned underflow) into Patch 3.
+   - Added Jens's generic register-rule support (UNWIND_USER_REG_REGISTER,
+     ARCH_UNWIND_USER_REGS, unwind_user_init_regs(), unwind_user_get_reg())
+     and arbitrary CFA base register support (UNWIND_USER_CFA_REGISTER,
+     checked with add_user_off()) in Patches 4-5, guarding
+     unwind_user_init_regs() with CONFIG_UNWIND_USER so architectures
+     without user_stack_pointer() (such as m68k) continue to build, and
+     degrading unresolvable FP register rules to fp = 0 so walks on
+     architectures without unwind_user_get_reg() are not truncated.
+   - Added Jens's s390 vDSO symbol retention (Patch 9), s390 unwind_user
+     support (Patch 10, hardened with explicit SP overflow checking before
+     sigframe offset arithmetic since s390's
+     CONFIG_ALTERNATE_USER_ADDRESS_SPACE makes access_ok() a no-op,
+     state->done termination on corrupted sigframes to avoid falling
+     through to the empty vDSO sigreturn FDE, and dropping the
+     on_sig_stack() monotonic SP check so SS_AUTODISARM altstacks unwind),
+     and s390 selftest enablement (Patch 13).
+   - Added separate follow-up patches on top of Jens's s390 port to save
+     user FPU registers lazily via fprs_valid and add s390x PLT stub
+     recovery (Patch 11), plus enabling the FDE-less PLT stub selftest on
+     s390x (Patch 14).
+   - Guarded cfi_get_u16/u32/u64 with #ifndef in kernel/unwind/dwarf_cfi.c
+     and routed .eh_frame_hdr table s32 offsets through cfi_get_u32() so
+     cross-endian host verification works transparently (zero overhead in
+     kernel builds).
+
+2. Added unwind_user_cfi_plt_frame() hook for FDE-less PLT stubs (ld.lld):
+   - Per Jens's feedback on v3, when .eh_frame_hdr lookup returns -ENOENT
+     inside a mapped ELF VMA at a topmost or signal-interrupted frame,
+     user_cfi.c invokes unwind_user_cfi_plt_frame().
+   - Implemented canonical PLT stub matchers across all four architectures:
+     x86 (64-bit & IA-32 .plt0, lazy .plt, CET/IBT .plt/.plt.sec,
+     .plt.got),
+     arm64 (AArch64 .plt0/.plt including BTI/PAC-PLT, AArch32 ARM PLT),
+     riscv (RV64 & RV32 .plt/.plt0), and s390 (s390x .plt/.plt0).
+   - Fixed ELF load_bias calculation in kernel/unwind/user_cfi.c for
+     ld.lld and 64 KiB MAXPAGESIZE ELFs where both the RO and RX PT_LOAD
+     segments map with vm_pgoff == 0 by matching the executable (PF_X)
+     PT_LOAD with non-zero p_filesz covering vma_off.
+   - Extended tools/testing/selftests/perf_events/unwind_user_cfi.c with a
+     deterministic second subtest (signal-interrupted FDE-less PLT stub
+     with CET-IBT/BTI landing pads, unwinding signal handler -> sigreturn
+     -> PLT stub -> FP-clobbered caller -> main).
+
+3. Code simplification and hardening:
+   - Replaced duplicated parse_user_elf64_eh_hdr() /
+     parse_user_elf32_eh_hdr()
+     with DEFINE_PARSE_USER_ELF_EH_HDR(bits), factored shared register
+     memory reads in user.c, and moved dwarf_cfi_unwind_user_eh_frame_hdr()
+     inline into include/linux/unwind_dwarf_cfi.h.
+   - Added kmsan_unpoison_memory() to dwarf_cfi_parse_user_eh_frame_hdr(),
+     validated arm64/riscv/s390 sigframe pointers before offset arithmetic,
+     and guarded all four arch unwind_user_cfi_plt_frame() definitions with
+     #if defined(CONFIG_UNWIND_USER) &&
+         defined(CONFIG_HAVE_UNWIND_USER_CFI)
+     so CONFIG_UNWIND_USER=n builds cleanly on every architecture.
+
+
+Verification & Testing (v5, Linux 7.4-rc7)
+==========================================
+
+1. Real-hardware Fedora 45 s390x profiling (Jens Remus [1], on v1):
+   - System-wide `perf record -F 99 -a --call-graph fp,defer` while
+     building Binutils with GCC and Clang: 99.4% of user/mixed callchains
+     complete (31,279 / 31,456), 0% missing FDE; of the 111 incomplete
+     callchains, 38 were in ld.lld FDE-less PLT stubs (now handled by
+     s390's unwind_user_cfi_plt_frame() in Patch 12).
+
+2. Live QEMU kernel boots running unwind_user_cfi:
+   - x86-64 (vng): 3/3 PASSED for GCC, GCC -flto, Clang -flto + ld.lld,
+     -m32 (IA-32 compat), and two variants whose PLT stub uses the BND
+     prefix (IBT .plt.sec "endbr64; bnd jmp *got" and 8-byte .plt.got
+     "bnd jmp *got; nop"), including both the DW_OP_plus_uconst indirect
+     CFA and scratch-register (%r9 / %edx) leaf subtests. Both BND
+     variants fail subtest 2 on a kernel with the v4 x86 PLT matcher.
+   - ARM64 (qemu-system-aarch64 -cpu max, PAC/BTI): static GCC and
+     GCC -flto builds 2/2 PASSED (1 skip for x86-only leaf subtest).
+   - RISC-V 64 (qemu-system-riscv64): static GCC and GCC -flto builds
+     2/2 PASSED (1 skip for x86-only leaf subtest).
+   - s390x (qemu-system-s390x, big-endian): standalone nolibc live test
+     5/5 PASSED (SP/r11-clobber/VLA/64B-align/shrink-wrap chain,
+     signal-interrupted FDE-less PLT stub, topmost and signal-interrupted
+     leaf DW_CFA_register RA in FPRs, CFA = %r6 + 160).
+
+3. KUnit *dwarf_cfi* 9/9 PASSED (ARCH=um); scripts/sbom unit tests 75/75.
+
+4. Builds and static checks:
+   - x86-64 (GCC), arm64, riscv and s390 (LLVM=1) build with no warnings;
+     CONFIG_UNWIND_USER=n (i386) builds arch/x86/kernel/stacktrace.o clean.
+   - checkpatch: no new warnings in kernel code; scripts/kernel-doc
+     -none -Werror clean on all touched files.
+   - verify_unwind (Series 2, rebuilt against the v5 interpreter) clean
+     on x86-64 libcrypto.so.3 (13,360/13,364 FDEs, 99.97%, 0 Oracle 1
+     mismatches across 157,026 PCs), x86-64 glibc, the x86-64/arm64/
+     riscv64 test binaries (26/26 x86-64 selftest functions 100%
+     instruction-clean under --strict), and the s390x vDSO.
+
+
+References
+==========
+
+[1] [RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space
+    unwinding,
+    https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
+[2] [RFC PATCH v3 0/8] unwind_user: Minimal DWARF CFI user-space unwinding,
+    https://lore.kernel.org/all/20261207212625.1532012-1-irogers@google.com/
+[3] [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space
+    unwinding,
+    https://lore.kernel.org/all/20261214233628.2800829-1-irogers@google.com/
+[4] sashiko-bot review of v4,
+    https://lore.kernel.org/all/sashiko-outbox-269655@kernel.org/
+
+Ian Rogers (11):
+  unwind: Add Minimal DWARF CFI bytecode interpreter
+  unwind: Add KUnit tests for Minimal DWARF CFI interpreter
+  unwind_user: Support Minimal DWARF CFI user-space unwinding
+  x86: unwind_user: Support Minimal DWARF CFI user unwinding
+  arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  scripts/sbom: Treat objcopy -g and --strip-debug as flags
+  s390: unwind_user: Add lazy FPU save, Spectre v1 guard, and PLT
+    fallback
+  selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
+  selftests/perf_events: Enable FDE-less PLT stub test on s390
+  MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
+
+Jens Remus (5):
+  unwind_user: Support register rule for SP, FP and RA
+  unwind_user: Support CFA based on any register
+  s390/vdso: Keep function symbols in vDSO
+  s390: unwind_user: Support Minimal DWARF CFI user unwinding
+  selftests/perf_events: Support s390 in unwind_user_cfi test
+
+ MAINTAINERS                                   |   12 +
+ arch/Kconfig                                  |   20 +
+ arch/arm64/Kconfig                            |    2 +
+ arch/arm64/include/asm/unwind_user.h          |  155 ++
+ arch/arm64/kernel/signal.c                    |   62 +
+ arch/arm64/kernel/stacktrace.c                |  193 ++
+ arch/arm64/kernel/vdso.c                      |    2 +-
+ arch/riscv/Kconfig                            |    2 +
+ arch/riscv/include/asm/signal32.h             |    9 +
+ arch/riscv/include/asm/unwind_user.h          |   92 +
+ arch/riscv/kernel/compat_signal.c             |   59 +
+ arch/riscv/kernel/signal.c                    |   71 +
+ arch/riscv/kernel/stacktrace.c                |   88 +
+ arch/riscv/kernel/vdso.c                      |    2 +-
+ arch/s390/Kconfig                             |    1 +
+ arch/s390/include/asm/unwind_user.h           |  149 ++
+ arch/s390/include/asm/unwind_user_types.h     |   32 +
+ arch/s390/kernel/signal.c                     |   89 +
+ arch/s390/kernel/stacktrace.c                 |   98 +
+ arch/s390/kernel/vdso/Makefile                |    2 +-
+ arch/x86/Kconfig                              |    1 +
+ arch/x86/include/asm/unwind_user.h            |   86 +-
+ arch/x86/include/asm/unwind_user_types.h      |   19 +
+ arch/x86/kernel/stacktrace.c                  |  305 +++
+ include/asm-generic/Kbuild                    |    1 +
+ include/asm-generic/unwind_user_types.h       |    5 +
+ include/linux/unwind_deferred_types.h         |    4 +
+ include/linux/unwind_dwarf_cfi.h              |  231 ++
+ include/linux/unwind_user.h                   |  183 ++
+ include/linux/unwind_user_types.h             |  204 +-
+ kernel/unwind/Makefile                        |   14 +-
+ kernel/unwind/dwarf_cfi.c                     | 2323 +++++++++++++++++
+ kernel/unwind/dwarf_cfi_kunit.c               | 1016 +++++++
+ kernel/unwind/user.c                          |  323 ++-
+ kernel/unwind/user_cfi.c                      |  647 +++++
+ .../command_parser_registry.py                |    5 +-
+ .../tests/cmd_graph/test_savedcmd_parser.py   |   10 +
+ .../testing/selftests/perf_events/.gitignore  |    1 +
+ tools/testing/selftests/perf_events/Makefile  |    4 +-
+ .../selftests/perf_events/unwind_user_cfi.c   | 1045 ++++++++
+ 40 files changed, 7516 insertions(+), 51 deletions(-)
+ create mode 100644 arch/arm64/include/asm/unwind_user.h
+ create mode 100644 arch/riscv/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user_types.h
+ create mode 100644 arch/x86/include/asm/unwind_user_types.h
+ create mode 100644 include/asm-generic/unwind_user_types.h
+ create mode 100644 include/linux/unwind_dwarf_cfi.h
+ create mode 100644 kernel/unwind/dwarf_cfi.c
+ create mode 100644 kernel/unwind/dwarf_cfi_kunit.c
+ create mode 100644 kernel/unwind/user_cfi.c
+ create mode 100644 tools/testing/selftests/perf_events/unwind_user_cfi.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
