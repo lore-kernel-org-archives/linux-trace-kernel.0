@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797537355;
-	b=GLU7MqPmntzXy9auedwGGz+r4dYAX/D1eIRltXJxZwR4v2Df4hZRRDquR8emCbYHMFes
-	 fRRVjbrX+Ty3PlY605YVmpGoq+WiKNaVlRvQM18pt9hGl7GGI3jyWPl3+FSVx1PeBjCbE
-	 biTBQV9ClBb1e/NmdhLOt8f4mpjhw2S9qIYbj8D+cozCpSBcP612G/gkHRuXGlScbn4E1
-	 mI9Su4W5IzOSgc/DWtSWhTnSZvdKYI76skzj11yqmCamZjrp++iH0HELxD7hD59gLK0Jh
-	 rsYmTX/4wj73oxjSwbFuJekAKZZC2VEUtUvtGrlCAwkVEXczHkA4kwd9bQQ9w5oGINw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537355;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-	b=VmJ8Snf2cbKmjtr/yiY1T7EPprGxSymwZ5yBn5vshjD8TrTpxCBuPx+FJuHXzTep58PW
-	 amOLbHCOwJwiViqpuYXK69np24mgKu2BgWjUnkFLDYN3wVcntZqe/AdYdzOPmiSZa5iPP
-	 wNRZwn6RJ2i9VR4T5FqdQlCnDVcfnW0A5QG+80oOxteVGbXLwI2N70IGEl1mYXirm+zXc
-	 bPwdMIuUshK2Fu4ANyvBhz5vddwsB/45dP0nFrj3Vy3rm7Jqz+fCfHMg+uH4oqqgUzL9M
-	 ZJJ+yv5ykZmQZPVokUkKPpqv0BF+ZBrt4JL7SluKTgvcHSHaUyaT7sBZzgtp0upfVyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t8lQ/wOa";
-	arc=fail smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797537451;
+	b=Zk5osVxRFPwCNbfsG+/JL+6ZZ4EWnN4N9crRT9qx2jZ4JWJae0wCIiBCBwRytf4pz74M
+	 jIil3+t0a0v91WB0bfy49evltamYW0W9A9L6SEuGV293RQIvBbjUsRaygP6TqGMcgUasP
+	 U2EvhGEomEO0g4sgoDEqwiUeiZJUSlRDQQiZSwf5/mYLMWt1knjZQ50JxzDlLXlDKRHHh
+	 zY3MvF4Xf3HcWQ6wDZDIxoV+NR2czXX6TJllHP6vvXIS0Lq6lzZhop2fDt5tRXbmCao9m
+	 sriwX8e44LutTWsl8Fi2PKrwa/kP2oRGUmcrEDnm6o0ujjSkL6pDCBUIwWPJA4pm0uw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537451;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Uqq1S08/cWvSxuwKoxMD732ytlCMv25alAaRaUr8kNk=;
+	b=MWUdK5ejKydNEjSDadKOWqTwX07gd9N0wBg5rAWdZzMUsnLs8plvHnS+nnkfW9BOdtsC
+	 naAPF0E0z5bAwimWcO0tdM+tN02txKmbEm+wmGD+LR8W94yiYnZA/bGb7gyFzbTk3oPrd
+	 k621n5Ts9WMe03ht02WXCJDNXk5p4/g8EE5k/uemPfpExjkLzz1q9aAlEg5LT0fOk8y1O
+	 oc7C+ga7wXKPXE8PEmVM3h6PC5L0KxU713qzxXGG1CgSD7cXcjuWGDjxCoOT2+GuYfEuA
+	 YXmUTBPGj2pQCVG+JMEqcRUVdZB5psknNAYP1dVXy2dDPAZddDpHTF1OreMDY8K+JjQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wi3NcFuz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D36F606A323
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D36F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A98D606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8lQ/wOa
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso8061235e9.2
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:55:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797537354; cv=none;
-        d=google.com; s=arc-20260327;
-        b=T7ienTmDb5dDZC7uGEbLgbw6GtEg902k2TFbVwiBRY1V5+RO7yPDfWv3poiNzClIz7
-         08JJTeSYnFWA8+5EFOpdF2BuPJe9qBw+/qu75hDTWzWJ8qHZkLdrlxvVPny+/VrhISwK
-         StYDiCEwVjMtXvS0Lp9NkayaYAbWLzu1wxmG277wXPihaFQR5VZlosQWySELoulWLctQ
-         bGoRJLhb9B4LmE47maVmiHXhHZVWM7Yh4sQRUsSwXteFWRkeidvwxo074GBAroSF3dl/
-         Be9DtFLr0JqPwHqpm8bLGK5kt9JRpNo9r7FLV4Gk2td8Y61D+W+H6EudNyxX+bfRgYKx
-         QbaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-        fh=m2OQ+HbQ+SPIUFM7Mzeqk0UqOLpDWTkL8WBHXpBDe6E=;
-        b=iBXpbiPoYtZL5w+5yKD1jbvfRJEvfwILPP3EKvmUMwV+cwasvxO7puc5GkopKa14Mm
-         P2r6rBIBothLsV9D0ytXLFtJa1DpOWwclNNKMkj/MjB0STqSW876yAQruL4rzFFkfHJO
-         3GdoZ7cIw8V4t/0k/wbt4dZB4g8H3dK660+SJAYcFJqUccgXhbVQ619WowWRhd8Izye1
-         f0n18hlebiHOEc/yoqqNpvHvbI7W91KMPU9McdqL61x2m7dPuB1+2DSd3Pv6nTPHss3Z
-         +jYZv7wx8ozCs+R9BOixSbuhgKeV0s7rWgwePqba+AjBiiey5d7AXAxowO1UH6lo7RWw
-         YNbg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797537354; x=1798142154; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-        b=t8lQ/wOa6A3uRD1Uq1ef/PDm/e0rLK9TOGmt99DhNLK7EwOZqdfeyesNHi4+P0nKe8
-         1+Bg/zxavthEcg8JT3FpFGXScJCU16I6da44ZX3/uvRq3t/uEX446r3iza1LoPydEfV6
-         gPUuchSRLo7xUbbtH8bv4SpA0h/rGRAKXDme3qBV7Y+XWSZu4EyV6aDeBS3YTl4jBXBY
-         7c7wJPiQWfSxb2yoERbno50VE7Wlbwu2fksEeXEOkn9YJw1x8x7o9q82w4ooaX7gD9j7
-         IFtYih8lxdwmDERYCmE1QzOsmJOBkW/thzc8joIyvRdAAUba5gFaMprAXLDWu4znNbhK
-         I0vQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797537354; x=1798142154;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-        b=ZRWUx9THC4UZntCML2ErVo71j5YuNAL6OGjI2pX739CPwBMnCogaalEJkRmph68F1h
-         f8nEk/9XxiKD/JB3JbcGVxKYScnKtoI3clTiMEd1SsFH8eXXwkRh3ua6KuIMnKtVcE/R
-         dq4sn/qlesLk7HoaqHOVxljHUU9TiUQ7AZ8jcCDxBe74QhXi6mqjdGIU0aEFfVmfXR10
-         GRLNWXMusDxmY20DRjMbpqrmgLUIp4//xVQF2j+mXViz0zlPcz8UbV7H401/AxpHj3zR
-         vFsAHCr3vUvkJxkJ26nlQvFSQsyTvqVhgMDMkNn3GPNNve/y+qsAuK+rJJxMM8jYoQFr
-         VzUw==
-X-Forwarded-Encrypted: i=1; AL+hErG8no08Og2ifMGp2BmW3E43dhYWdP5OZxjGEj7ZyYrfE40ZH6CYBXoAyJfPbaz8Pt8Af3tiJdeTfmzqqYFTVfQAQGk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHirqcAtIfWy1sr0H5FEQnPBDzp37Q4jUzxpX04IzH1YbaREmx/
-	tnVJbBZRBim0a1ZjRS6bwFRqZujFEgfMVjr5L8PtVDCStBHFn/JMEOpzuMKFAvGg7WG1ODDT45Y
-	fF9qUCysYfUhHLWZu2KaUjTEJ3Mw0AUk=
-X-Gm-Gg: AZFdTZfymnSxPIp/DVaxi5NpBCEJl7Sq56ePFyEnTJ7zw6lqE4fV1P//IuLPwGCi/To
-	HSlvnOcdb61sOOCZiM7SYNNJi/EWLHiQiGKy2M9ayzKfls81EaeBY/k4e0UnpC1yul3m7IPr2/M
-	O97AtoR9uFCC3Gdh90VeQ2fHDtr4IzSp4WuhUb3k/I2U013SudE8fp6dwMp0XXJ67WgNSAtWi5X
-	R18JXaI4jAXu9XkwDp7cC2FLMJ2qq0kJPlK4jet2OtHSYxVgu5OkxNl0BNZQhgaOPGaCdV9EwP0
-	Xe9dYJ6JKFtOcWQE+lbXfjbE8WNCfc4+Wu/I2ZS0wFzZKqZ1mTooX720OvHZSaxtJmoS2DGIGfo
-	DwP7XYm9ldjKe6CvGAFssvd5CJ+E3GxzspLr+PqEgPw6pPyhcDPNeuSDV/BCbI9Bj8T8bm//Rne
-	ekxWO6oePyhZhdkdvngPVL/KggNiN0K3B3+Q8hqlQ=
-X-Received: by 2002:a05:600c:384f:b0:4bb:6814:7391 with SMTP id
- 5b1f17b1804b1-4bd9e116e16mr54811875e9.25.1797537353657; Thu, 17 Dec 2026
- 11:55:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wi3NcFuz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2BF1F000DB;
+	Thu, 17 Dec 2026 19:57:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797537450;
+	bh=Uqq1S08/cWvSxuwKoxMD732ytlCMv25alAaRaUr8kNk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Wi3NcFuzDPmj5/LbSb8IVamg1DttXVXcwc6T/xLStVC7PXQPXD4vmANjqRPnzfKxJ
+	 NU2xi/o/dR2gvdS9lAfgfaRR4vjnJhJS4ONjIzD8kvk7NT5nNbQSGe60dhMraAe8ZR
+	 moSzrUDrC1lNG3W3BjNElHiPFMTc3sxfSdxAXNBfOVzAQDRPQ5ZJaxLU04S4XWgZvJ
+	 3yvoOsj1bw4i85xS7Vx12SNUJ6umYLfro3VglR4HnHgNhWP96tpfWfhiFsl/z4ac1S
+	 lX+xq29fXYezuftCcRS0Q2Oaf72CyKs1lIeBBHHjqQ3bjPLD/pzxQzEKdTxlBV1OSp
+	 4uCRVPscvywRA==
+Message-ID: <sashiko-outbox-276098@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tracing: Disable named histogram triggers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Steven Rostedt" <rostedt@goodmis.org>, "Linux Trace Kernel" <linux-trace-kernel@vger.kernel.org>
+In-Reply-To: <20261217145040.3dcae96a@gandalf.local.home>
+References: <20261217145040.3dcae96a@gandalf.local.home>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -105,86 +58,92 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215221644.79-1-ndokutovich@gmail.com>
-In-Reply-To: <20261215221644.79-1-ndokutovich@gmail.com>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Thu, 17 Dec 2026 11:55:42 -0800
-X-Gm-Features: Aa3M54r5yBS3X85RRJkf6I-0-2Zw0IwQIYHxfaIed3v0QX8A-VIEb789nvpN9ks
-Message-ID: <CAEf4BzZ+Nf-p_5rJnU0zTFh6WwpWao-yG9pghiHE5yVX=2NfHw@mail.gmail.com>
-Subject: Re: [PATCH] uprobes: Fix 32-bit offset truncation in find_active_uprobe_speculative()
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 19:57:30 +0000
 
-On Tue, Dec 15, 2026 at 2:16=E2=80=AFPM Nikolai Dokutovich
-<ndokutovich@gmail.com> wrote:
->
-> find_active_uprobe_speculative() computes the probed file offset as:
->
->     offset =3D (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
->              (bp_vaddr - vma->vm_start);
->
-> The shift is performed in unsigned long before the cast to loff_t.  On
-> 32-bit kernels pgoff_t is 32 bits, so mapping offsets at or above 4 GiB
-> lose their upper bits.  The speculative lookup then searches for a uprobe
-> at the truncated offset: if a uprobe exists there in the same inode,
-> handle_swbp() treats the trap as a hit for that uprobe, runs the wrong
-> consumer, and emulates or single-steps the wrong saved instruction from
-> uprobe->arch instead of delivering SIGTRAP (or handling a real high-offse=
-t
-> uprobe).  If no uprobe exists at the truncated offset, a real high-offset
-> uprobe misses the speculative path and falls back to mmap_read_lock().
->
-> Use vaddr_to_offset(), which casts the page offset to loff_t before
-> shifting and matches find_active_uprobe_rcu().
->
-> Reproduced on a 32-bit i386 kernel with CONFIG_UPROBE_EVENTS=3Dy: a uprob=
-e
-> is registered at file offset 0 (on a nop instruction), the file is mapped
-> at offset 0 and at 4 GiB, and an int3 is executed in the 4 GiB mapping.
-> Before the fix the offset-0 trace event fires and the int3 is skipped
-> (child exits 42); after the fix no event fires and the child is killed by
-> SIGTRAP.
->
-> Fixes: e0925f2dc4de ("uprobes: add speculative lockless VMA-to-inode-to-u=
-probe resolution")
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> Cc: stable@vger.kernel.org
-> ---
->  kernel/events/uprobes.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tracing: bootconfig silently drops hist.name instead of
+  failing
+- [Low] tracing: unratelimited pr_warn() in parse_assignment() for name=3D
+--
 
-LGTM, I assume it will go through Ingo's tree?
+commit c4f8dd9a0583eb3238540402be3d312d1b0950ec
+Author: Steven Rostedt <rostedt@goodmis.org>
 
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
+tracing: Disable named histogram triggers
 
+This commit disables named histogram triggers by returning -EOPNOTSUPP with=
+ a
+warning in parse_assignment(), and removes their documentation, bootconfig
+support, and selftest cases.
 
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 747c680b1f6e..5c089c3fc660 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -2484,8 +2484,7 @@ static struct uprobe *find_active_uprobe_speculativ=
-e(unsigned long bp_vaddr)
->         if (!vm_file)
->                 return NULL;
->
-> -       offset =3D (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> -               (bp_vaddr - vma->vm_start);
-> +       offset =3D vaddr_to_offset(vma, bp_vaddr);
->         uprobe =3D find_uprobe_rcu(vm_file->f_inode, offset);
->         if (!uprobe)
->                 return NULL;
-> --
-> 2.43.0
->
->
+> diff --git a/kernel/trace/trace_boot.c b/kernel/trace/trace_boot.c
+> index 6ba70dac1f063..2517759e79f20 100644
+> --- a/kernel/trace/trace_boot.c
+> +++ b/kernel/trace/trace_boot.c
+
+[ ... ]
+
+> @@ -459,10 +458,6 @@ trace_boot_compose_hist_cmd(struct xbc_node *hnode, =
+char *buf, size_t size)
+>  	if (p)
+>  		append_printf(&buf, end, ":size=3D%s", p);
+> =20
+> -	p =3D xbc_node_find_value(hnode, "name", NULL);
+> -	if (p)
+> -		append_printf(&buf, end, ":name=3D%s", p);
+> -
+>  	node =3D xbc_node_find_subkey(hnode, "var");
+>  	if (node) {
+>  		xbc_node_for_each_key_value(node, knode, p) {
+
+[Severity: Medium]
+Does removing this lookup cause bootconfig files with hist.name to silently
+install unnamed histograms instead of failing with -EOPNOTSUPP?
+
+trace_boot_init_histograms() ignores unknown non-digit subkeys, so
+trace_boot_compose_hist_cmd() succeeds without ":name=3D" and never hits
+parse_assignment().  Events meant to share a named histogram silently insta=
+ll
+separate unshared histograms with no deprecation warning.
+
+Removing the "${1}.name" check in print_one_histogram() in
+tools/bootconfig/scripts/bconf2ftrace.sh has the same effect when converting
+bootconfig files.  Forwarding ":name=3D" during the deprecation period, or
+explicitly rejecting the name key, would preserve the warning and error.
+
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events=
+_hist.c
+> index 7f5ec9ff19e56..f2c5c2b06d4a2 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
+> @@ -1514,11 +1514,11 @@ static int parse_assignment(struct trace_array *t=
+r,
+>  			goto out;
+>  		}
+>  	} else if (str_has_prefix(str, "name=3D")) {
+> -		attrs->name =3D kstrdup(str, GFP_KERNEL);
+> -		if (!attrs->name) {
+> -			ret =3D -ENOMEM;
+> -			goto out;
+> -		}
+> +		pr_warn("Named histogram triggers are no longer supported\n");
+> +		pr_warn("  If you actually use them for real work,\n");
+> +		pr_warn("  report it to linux-trace-kernel@vger.kernel.org\n");
+> +		ret =3D -EOPNOTSUPP;
+> +		goto out;
+>  	} else if ((len =3D str_has_prefix(str, "clock=3D"))) {
+>  		str +=3D len;
+
+[Severity: Low]
+Can repeated writes of a "name=3D" trigger flood the kernel log here?
+
+Every write emits three unratelimited pr_warn() lines, so a retrying script=
+ or
+daemon can spam dmesg.  Using pr_warn_once() (as in ftrace_enable_sysctl())=
+ or
+pr_warn_ratelimited() would avoid log flooding.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217145040.3dca=
+e96a@gandalf.local.home?part=3D1
