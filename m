@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541122;
-	b=OU0/dpKpZ39Ck9r4SDxcMFStrTrls6v2O57+zmM+yCU3InL9agqhRqbgIMSssuSzCMym
-	 JSo3951SAxeGCDo6eL/19PrhOkx1d5xLJGS0HVhNjX0eV6oIEOgbvv5zWLTbzVvwGdoHq
-	 dv1OxLM661Z4PH2WJD31LfaSjPjHlTMQHxuWWRjE0i+QgTMTK8e2lefMH18hWRrSMKUu4
-	 xs/MK49fchvCq0vBu4o6cAR3k6aZvgBHQE3XaRHeQu3tnc31sNksQIM29leblAig/QDVE
-	 A0hpK4rpC6oK15TffEBTE5cycff/3r7Zxqb9sZmdbH5EeNwwyY/ZG6WsGWWmms004kQ==
+	t=1797541435;
+	b=olCFN0QGzylAKHRJF51jnb1GSoSx4bSeXqG8gEPYncl25sFkD8MXbgGLhDY3c8B25xpl
+	 BWUo+PAVkYhQ2iJq1k2E6bQbPfRO/K9uVC/vySp590PlVP8aPCLJjRgjaSJGUgS8Z2ppj
+	 /6DeC1590QeYQTm9ofpDJAw3A6uSuVfEbNaRnYGzHf/e3pRCQtfjg6fSkVhf9n/4fUtFO
+	 P8x048fQ1r3qT/29p/1gPz7vKoO5m+z0Hw4L96XAwSm9lVBvjfczifZ7dbl3NIMSoZZnG
+	 u2vcYT15Ld/Jnx8GZxdxldKZ/yWpXWEK0VMLoaJYO+KHjSgDXvCk/19PEpZKGjR/2Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NhQAg2KFCDbAfoglzOrzTIOZRHKk7iIC2hQR9TDyImU=;
-	b=ie6JeD5VsOuK3o4ENWFe3GYJEJWqA2MhZPTfblvDr3aYEPyfoEHzOFVpYrEWnzECU3ZO
-	 iC0bF9CZjeSxDCI6LL6tjVMw83zSgVxj4ICVkzJds8Xdt765rrJYLaixjlvA1bmAeQWFV
-	 5jvA6v8q4EvaGODH6ir30YIUekm3woqH/WaY5KLiMCld7Ql1Q9G+DJALZH1yfmyBIUwwn
-	 JLq8iKFyhr1owmEIZ2hDMeu5xX9E8TV2h6d2M12AwTXnGPpDaa4HT5bKwGc9azDRqSubJ
-	 5og1G9HbHN0yv3eiYNcZg6LMJuGECF3sRwYAlXDlSHrtPnNikh28NAwOt5nsKQS6B1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541435;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=z9bFnyteJmJ8CeikCcn9OCIkjvTAYWtwE9wlOqt44sI=;
+	b=wEgDTL6WBRS0s4oB8yvKRfDpF/4qOX+kFdH0QVxdzSF25GgM0VDl3Q3ky0VdVaooDOEm
+	 ls2IcJwn92quNJdabtDtlk02/SzPWo26OCFkqrPv2WSid1GiXEsDf+SSmdW10JRSAYEPt
+	 sEs9G1uu+NVAzlYRBh7nHdW/ilM+jTmFKxfWHmP1oG4jVvnf6CN937XKJu8mQh2zHeU/i
+	 N4fW+SU/HbI+WPZXfeqwZqF2uxKA0XjiGXNWyDiDFBCTIDB0z6yddIGSB64FSUDIpA+Q/
+	 vwREQErv0rI7Q984sNH7M7HZvP3Vh8ROixinLpuCfQkIJMMnjG9sqQrElybYHWhDVsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UDWoF0m/";
-	arc=none smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Ryd7lFhk;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7FA606A323
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:58:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7FA606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBE8606A323
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:03:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBE8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDWoF0m/
-Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b50788d48eso1274937b3.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:58:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541121; x=1798145921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NhQAg2KFCDbAfoglzOrzTIOZRHKk7iIC2hQR9TDyImU=;
-        b=UDWoF0m/JBUIz90iyBht2rbjnDVJ4zq1hJT6d6yAVPPlMLBFvMtfMFgwdI/C4IKNOF
-         /EfVKfIeqEs+hL0MpRZaAvpfhACTt2DYY8Mn/D8ghDyiHUXBq/HvLVruocgnpgFW3gxS
-         YD98hI+VlCg6a6Rp8X9kzXFXEZ92Ci1e3MKf2CEbqijxjOXirqQPpdSnMX3h+RhHqZkt
-         GUFghHxC47SDJEgs2d7AvSKweefLIaVlc1E+YNUu2OzsR0+LzVGHrGtBValV2IIpj46s
-         zkFfPgOnKZPj/nPWS/5Mcb0gNMbZQnb+EH/NSgBzYzH0S2xJ3x8QnzzhrjyitsFYqExP
-         bPBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541121; x=1798145921;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NhQAg2KFCDbAfoglzOrzTIOZRHKk7iIC2hQR9TDyImU=;
-        b=tbEsr7af5yklm/xrFsP5rkhrR6JRNPnzUPTAC7AfQ/VdySBmfKKWsCeT2wOEQ3Nukq
-         b2iqLY03cZT2Fz0WuJmVoOM4qi4kWH+biP2Uc2DqbybIYIH1J19z+yjvG99lxBPXauEA
-         Htv0Rpc7K++7haK5mavFvmBnP/uCjyE/IOzFWH9WT1/1c7xcc89yVAnPQRpSMaWJeuru
-         YHKrjFQTYZcavU79Kc4YPY8ISQn1cQg+xYhZNIWyRUWMrFqhkBmT22nKGEv/9o39w7l7
-         rYtLQnJWbClByMR6NJQmCH7uvB1UkeMv/rsiUlao4yBPECUeWmVBS/J17/9cnjdT5cBD
-         V2RA==
-X-Forwarded-Encrypted: i=1; AL+hErGXvHN9LKde1kdcRd99x9iIYdtCqWqUk8R0B3/r6Rf3k0r0nC8FVlzkLcTRIvaDl34sHabwSPlpIomsAff7C1z/Y+8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZhLogtbHx/sEEWeGAakVMu7eUPOYdF6S9rEaIurouwyrVCwdT
-	+ttvN6x6fJtMfo7IQySaLgtYQ1uHsK14pWKnbcVA2mvyH2TxC9vRqbY=
-X-Gm-Gg: AZFdTZcoiszHlH6tqLysRAjtKR1Xyb15msSg7CadDzWey9cnVy3/jXQ9xunrrlPpng8
-	r0krO943ryi5fqGjhksczE8FknLB4aSuASD7MNZt/wZIGy6OlyEoe2pUpG7VhKoB34Tl+Hl+YsE
-	qYypYsVdJVOsgHJ5woNTPThMIWGFSZAEn7StNZWjSpmbWmBix2mJsdH51t2XK3vijF5mmTxb0WT
-	28Cqu/8JfMmV4uJS2dIs6oNm08+JlD+NgjUs2rutTjR0UyWKaKnLtiAK0NhFJfGTvBJEzMW3zvg
-	On4T9PD9e29rWy6Em8VzRWpLXvvt/rwYcQ8GVs/X2ECAV0a29lLXvzdqFAF/92X0nlNBFPnr1JA
-	rX3dIbCpsWA7vi8qbjX0jBEeFKi5lQlSy1M0vwtjzQUXW0QcXSXmwa2rwhlTHnmDYX/i1LB466X
-	YhmvEnm6Ywd5tuG857VeyJVz7Oxrtzfeun/ODqHRVT2rDDE7/DyDmiJa8aUJd7okaUQexbXynbA
-	Icc2/ealZarXnQtZxjl1o8y4pvqkTGn4A7pVBBOT2YYIUnex+iF2IsaAkUPratcJrOZHK4XdG73
-	Y0YSvhD0WWtzJIkfOTPeGRO9LjG+hvD4N2VY/nGupSjpAg7pLbdT2CIN+Zln8fotm86Z3ceprU0
-	CkWgPa8GgTvck4B2SOOKQnjRHE1eQUnW/EEKhB8Q=
-X-Received: by 2002:a05:690c:5303:b0:8b4:f2bc:7c39 with SMTP id 00721157ae682-8b7d89a8245mr7910737b3.15.1797541121539;
-        Thu, 17 Dec 2026 12:58:41 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a843394asm44601627b3.13.2026.12.17.12.58.39
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 12:58:40 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: sj@kernel.org,
-	akpm@linux-foundation.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	rostedt@goodmis.org,
-	kunwu.chan@gmail.com,
-	linux-trace-kernel@vger.kernel.org,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
-Date: Thu, 17 Dec 2026 12:58:38 -0800
-Message-ID: <20261217205838.42752-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Ryd7lFhk
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 248B8C04B8;
+	Thu, 17 Dec 2026 21:03:47 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 0998E20010;
+	Thu, 17 Dec 2026 21:03:44 +0000 (UTC)
+Date: Thu, 17 Dec 2026 16:03:43 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev,
+ linux-mm@kvack.org, kunwu.chan@gmail.com,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
+Message-ID: <20261217160343.4e3ffc35@gandalf.local.home>
+In-Reply-To: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+References: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -100,154 +60,90 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 0998E20010
+X-Stat-Signature: f58zz4ye35gjjfuehndgm9tbjqr6efek
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/VTW7T66CPq+EibCzkC4buLY2aHGRJlxE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=z9bFnyteJmJ8CeikCcn9OCIkjvTAYWtwE9wlOqt44sI=; b=Ryd7lFhkXc9Acnb1/2PIrOuyuFfbfDUBDPCxVEfr0wCGDY/7PWGaotwLFVR41JZwU3TsuEp6cHeBkmKj7AbFnagyXCATSzzipzBRQIVIf8VlTF2jczan86R2Xh7+yeveQV1L+11khajJ7Loa+p0Pys1HSb0KBMzFD3oU7SXZjtI=
+X-HE-Tag: 1797541424-488352
+X-HE-Meta: U2FsdGVkX1/tKj2TxGtgJelXilsdUULVuM2GMmJ+hBEqpgI2FXwnjDWJxw9ZNjKIE79V2lpMEpOQWGgWOJoUOyCn0fX+abpKDrP44v0iMtmiIxoSr0ejtLvbRkLudcb+J9hnXNo24QpdIAiB5od8ydPD+NiMrdMteX5GBTRfSbSKRv+G58R/WYRVCM321ntlSn43JRFPtxtL/7PPXl7QuHuaJn6ej9lmWAlM1mITvmga/RFqXwRd9nRkHiuLY+C8c5oWTzpWXGQqXME1hRF4W7tc8sTk5Q3QaRhbKeJYWlWvonEQMuJmocfyllPwWi+25KgaFfBrtLfyuzJ/2Qlm4J02G843uE7R
 
-With the temporal goal tuner, the effective size quota only tells
-whether a quota goal is met.  It does not tell how close the goal's
-current value is to its target value.  User-space tools that adjust
-goals at runtime need that to know whether a change has settled, and the
-current value of a DAMON-measured metric such as node_eligible_mem_bp is
-not exposed by any other interface.
+On Thu, 17 Dec 2026 12:58:38 -0800
+Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-Add a tracepoint emitted for each quota-goal evaluation, carrying
-context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), the goal's
-metric, target_value and current_value, the node id for node metrics,
-and the memcg id for memcg metrics.  The current value is the one used
-for the score, after complement handling.  The node id is NUMA_NO_NODE
-and the memcg id is zero for metrics that do not use them.  context_idx
-is zero, as for the other DAMOS tracepoints.
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index 9995df4d9a61..c0fe26e18af8 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+> @@ -3424,18 +3424,54 @@ static void damos_set_quota_goal_current_value(struct damon_ctx *c,
+>  		goal->current_value = 0;
+>  }
+>  
+> +static void damos_trace_quota_goal(struct damon_ctx *c, struct damos *s,
+> +				   unsigned int goal_idx,
+> +				   struct damos_quota_goal *goal)
+> +{
+> +	unsigned int cidx = 0, sidx = 0;
+> +	struct damos *siter;
+> +	int nid = NUMA_NO_NODE;
+> +	u64 memcg_id = 0;
+> +
+> +	damon_for_each_scheme(siter, c) {
+> +		if (siter == s)
+> +			break;
+> +		sidx++;
+> +	}
+> +	switch (goal->metric) {
+> +	case DAMOS_QUOTA_NODE_MEMCG_USED_BP:
+> +	case DAMOS_QUOTA_NODE_MEMCG_FREE_BP:
+> +		memcg_id = goal->memcg_id;
+> +		fallthrough;
+> +	case DAMOS_QUOTA_NODE_MEM_USED_BP:
+> +	case DAMOS_QUOTA_NODE_MEM_FREE_BP:
+> +	case DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:
+> +		nid = goal->nid;
+> +		break;
+> +	default:
+> +		break;
+> +	}
+> +	trace_damos_quota_goal(cidx, sidx, goal_idx, goal->metric, nid,
+> +			       memcg_id, goal->target_value,
+> +			       goal->current_value);
 
-Suggested-by: SeongJae Park <sj@kernel.org>
-Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
----
-Changes from v1:
-v1: https://lore.kernel.org/damon/20261003202727.3673-1-ravis.opensrc@gmail.com/
-- Generalized from damos_node_eligible_mem_bp to damos_quota_goal
-  covering all quota goal metrics (SeongJae Park).
-- Ordered 8-byte fields (target_value, current_value, memcg_id) ahead
-  of 4-byte fields in TP_STRUCT__entry to avoid internal padding holes
-  and guarded emission with trace_damos_quota_goal_enabled() first
-  (Steven Rostedt).
-- Updated the tracepoint comment to "Per quota-goal evaluation." and
-  kept context_idx consistent with other DAMOS tracepoints (Kunwu Chan).
-- Added goal_idx (matching sysfs goals/<G>) so multiple goals in the
-  same scheme with identical metric, target, and IDs can be
-  distinguished in trace output.
+As this tracepoint only gets called within a branch of
 
- include/trace/events/damon.h | 37 ++++++++++++++++++++++++++++++++++++
- include/trace/events/damon.h | 37 ++++++++++++++++++++++++++++++++++++
- mm/damon/core.c              | 36 +++++++++++++++++++++++++++++++++++
- 2 files changed, 73 insertions(+)
+   if (trace_damos_quota_goal_enabled()
 
-diff --git a/include/trace/events/damon.h b/include/trace/events/damon.h
-index 8851727ae162..19c4b1529ae1 100644
---- a/include/trace/events/damon.h
-+++ b/include/trace/events/damon.h
-@@ -74,6 +74,43 @@ TRACE_EVENT(damos_esz,
- 			__entry->esz)
- );
- 
-+/* Per quota-goal evaluation. */
-+TRACE_EVENT(damos_quota_goal,
-+	    TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-+		     unsigned int goal_idx, unsigned int metric, int nid,
-+		     u64 memcg_id, unsigned long target_value,
-+		     unsigned long current_value),
-+
-+	    TP_ARGS(context_idx, scheme_idx, goal_idx, metric, nid, memcg_id,
-+		    target_value, current_value),
-+
-+	    TP_STRUCT__entry(__field(unsigned long, target_value)
-+			     __field(unsigned long, current_value)
-+			     __field(u64, memcg_id)
-+			     __field(unsigned int, context_idx)
-+			     __field(unsigned int, scheme_idx)
-+			     __field(unsigned int, goal_idx)
-+			     __field(unsigned int, metric)
-+			     __field(int, nid)
-+	    ),
-+
-+	    TP_fast_assign(__entry->target_value = target_value;
-+			   __entry->current_value = current_value;
-+			   __entry->memcg_id = memcg_id;
-+			   __entry->context_idx = context_idx;
-+			   __entry->scheme_idx = scheme_idx;
-+			   __entry->goal_idx = goal_idx;
-+			   __entry->metric = metric;
-+			   __entry->nid = nid;
-+	    ),
-+
-+	    TP_printk("ctx_idx=%u scheme_idx=%u goal_idx=%u metric=%u nid=%d memcg_id=%llu target_value=%lu current_value=%lu",
-+		      __entry->context_idx, __entry->scheme_idx,
-+		      __entry->goal_idx, __entry->metric, __entry->nid,
-+		      __entry->memcg_id, __entry->target_value,
-+		      __entry->current_value)
-+);
-+
- TRACE_EVENT_CONDITION(damos_before_apply,
- 
- 	TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 9995df4d9a61..c0fe26e18af8 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3424,18 +3424,54 @@ static void damos_set_quota_goal_current_value(struct damon_ctx *c,
- 		goal->current_value = 0;
- }
- 
-+static void damos_trace_quota_goal(struct damon_ctx *c, struct damos *s,
-+				   unsigned int goal_idx,
-+				   struct damos_quota_goal *goal)
-+{
-+	unsigned int cidx = 0, sidx = 0;
-+	struct damos *siter;
-+	int nid = NUMA_NO_NODE;
-+	u64 memcg_id = 0;
-+
-+	damon_for_each_scheme(siter, c) {
-+		if (siter == s)
-+			break;
-+		sidx++;
-+	}
-+	switch (goal->metric) {
-+	case DAMOS_QUOTA_NODE_MEMCG_USED_BP:
-+	case DAMOS_QUOTA_NODE_MEMCG_FREE_BP:
-+		memcg_id = goal->memcg_id;
-+		fallthrough;
-+	case DAMOS_QUOTA_NODE_MEM_USED_BP:
-+	case DAMOS_QUOTA_NODE_MEM_FREE_BP:
-+	case DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:
-+		nid = goal->nid;
-+		break;
-+	default:
-+		break;
-+	}
-+	trace_damos_quota_goal(cidx, sidx, goal_idx, goal->metric, nid,
-+			       memcg_id, goal->target_value,
-+			       goal->current_value);
-+}
-+
- /* Return the highest score since it makes schemes least aggressive */
- static unsigned long damos_quota_score(struct damon_ctx *c, struct damos *s)
- {
- 	struct damos_quota_goal *goal;
- 	struct damos_quota *quota = &s->quota;
- 	unsigned long highest_score = 0;
-+	unsigned int goal_idx = 0;
- 
- 	damos_for_each_quota_goal(goal, quota) {
- 		damos_set_quota_goal_current_value(c, s, goal);
-+		if (trace_damos_quota_goal_enabled())
-+			damos_trace_quota_goal(c, s, goal_idx, goal);
- 		highest_score = max(highest_score,
- 				mult_frac(goal->current_value, 10000,
- 					goal->target_value));
-+		goal_idx++;
- 	}
- 
- 	return highest_score;
+It should use trace_call__damos_quota_goal() instead as there's no need to
+have two static_branches for that tracepoint, when one will do.
 
-base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
--- 
-2.54.0 (Apple Git-157)
+-- Steve
+
+
+> +}
+> +
+>  /* Return the highest score since it makes schemes least aggressive */
+>  static unsigned long damos_quota_score(struct damon_ctx *c, struct damos *s)
+>  {
+>  	struct damos_quota_goal *goal;
+>  	struct damos_quota *quota = &s->quota;
+>  	unsigned long highest_score = 0;
+> +	unsigned int goal_idx = 0;
+>  
+>  	damos_for_each_quota_goal(goal, quota) {
+>  		damos_set_quota_goal_current_value(c, s, goal);
+> +		if (trace_damos_quota_goal_enabled())
+> +			damos_trace_quota_goal(c, s, goal_idx, goal);
+>  		highest_score = max(highest_score,
+>  				mult_frac(goal->current_value, 10000,
+>  					goal->target_value));
+> +		goal_idx++;
+>  	}
+>  
+>  	return highest_score;
+> 
+> base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
 
