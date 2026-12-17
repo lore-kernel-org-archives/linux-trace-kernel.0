@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499824;
-	b=PhDv0eoG8y3UPv2klXrGJu5JEaoOKpABAMdjmdcrZe2+yfy8oyXAULOQ7A7A4+s6jcj3
-	 vJ9S7u0lFllGL4rtwZkS2ug28zrMDG2QiKN6FfQMWSJrm/7ERiZZiJa+qoVzqKzNcVKMK
-	 Uv20eR0eseyjrCtsqkX/1mu3P7TJNtl5GPMiV9hTB/Z+0B1b24KDAUGP5QkKf+r4faDDD
-	 9aA9Xy++MsZovZA8pu8d/ZbwoKsbyHRQ6ZHRtgl3GWXm+glk+qKbPl6V7a/mVRzSdjFGG
-	 TY/olQhXic+Kmtc5MHPSlDvoNQtaYx5Vzirg/V7bTfqz6AiV3AeGXsl4Jet8ESL5v3g==
+	t=1797505161;
+	b=qY7cfRdpSgfpz8GC6oYh/m3FUsk/M6kxD3B3ml3iWKxMHsmu03NbY1Z265tq5nsn1qT3
+	 UgWP+JokYA+GArdRhuduaLiX6AE3pE+sszu8Tfvo8Icmf3/p5zeTmgRZ13p+X6k7GFJI2
+	 6HFmZOo5e2Pt5yTuyiokT40RBoGZ5wXDW2NMKhM/h+dkiB5HKV+6UwzzkzyCFGw+r4U91
+	 AmQMpyIj21PZSYwurNYsSFRxCpxBiRHpzhodjeGihHRTdwCQ7732EfslFhhgu8/xpcZEM
+	 qcPXu3T0tRlO9CIE6asLn4pcVC9fOMMzYIHLnSmIYbIjD7ZY3C/VROx+Qx/W6aUxmCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499824;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uKLD9iUkycY9gIAijR0gUyFlPvsHuu3cBp/80xcJIpU=;
-	b=U4oJpyWn0V+oX5fcycUacuzpMqWBQG8/YSUH7A4+UPPllQ08AxXQ3g53TYWnfIqWTV/X
-	 kXQxMygXEl84Nf88h1ezyAt/mY5IvwAsSdUau0oaRHd1ab/yX7HKZHWv7k65o5OJWtxFE
-	 GTDRMrO2QYtP1pShK1c/UhGTcv3XWLbBcz4sRxmjUmIHCT+0rnsNpnjSfGd9/7LpGrJvg
-	 m08X6Bmo25FInP+fKWs/qxoWBhFLBzaqBuD92+gAW2o/K5Ck+ZoxgfgyMUjBSsdcjIqTf
-	 Qhm++nynKC2fnbQWaOo5Qmg42SwZICmm7OpS3vrLrgW7Lhiqw6loM6Pe99X2VZMJrgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EMswvhGaEAhDAFbLf7FWJCKCSaOlDd6iNB0qGPIOzdU=;
+	b=UYMXTywtxU80W8km1LQeNIjpHtDxcNa1BQF9ntOnnvwzZOw7hi5sdxSODruQfryhUI7V
+	 fQz6LlLMd02eztWRz8IAH8oV13Y11zytdZJ/iGxGj7UBSxXk9Qoe2ysPbKPuYHZlz25t6
+	 8srX1AMF4LIE4uUMN+D7QXE2AlgNSuTdWtG6f9WNKlBZbzmi3oHinBGnCOe+VsORvmdaS
+	 VCzCf16X2TAhw8zQxUJhKEOqkSuTdw/Z6WhV6j/uWP8ezuQWlw2QEoiAhVAUmJt7zMmN6
+	 qvQuifCaX7chfoJJIBHigYELoMz+397UJV9LEvP1kl2J+a2OaR8tj/2fO4o1csY4GZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYTcbSNI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rd95EchK;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640F2606A688
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B96606A329
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:59:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B96606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYTcbSNI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041471F01564
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:30:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499824;
-	bh=uKLD9iUkycY9gIAijR0gUyFlPvsHuu3cBp/80xcJIpU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=EYTcbSNIZdxSg/kqGAJT2vtKVBDpWVaoFVvnU70XjhXrpG+EFkSaU7CFHXJVNylnf
-	 ERvnGLskAHXbnQzbmB68Y7mFgUvcxtXcTHp278c89xlU1Ctn7xS9mjxt688gcs22F0
-	 DBJaNDAiuy1ffQQsjW1Tubpq5L7eq2JpSiY5PM0Re85iBHZ/eH2psM7QnbKPw46OFe
-	 1P7uGpN8cWoI40MQTh2pWDUfKdS7gVxDx2XpHdRBA5pKkXzkt582q6wZpYZSPUgAgH
-	 TYV1JQP/KRYujb/jrNTzVTf0P6hkE187vtOpT2P25wV5JBwaiaCADlNMuzcnTy6bOz
-	 xsKOZ6yvghZRw==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4d28f75d62so91174466b.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:30:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHluB7OL6G7cuxowARGTbRJN+Ud21BDH8wW0J06IdUF9GCJ5sJs5Zt0N2gLAmCMbfQ1hpbL1cPMX1G3N34oOhetQz4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEg5pznRZpoH9ry2ykmDqLbVrzT1FIHOJY9UpP8wB+1YvOvDHbD
-	wNmueW4Enqxalae4rPYr4xVwcxMFNlK8OOyL+kSAon0iV1sKHneT3SOpeSe/6/nEQiHArNKQcWu
-	rOPxj6cHxW9jjzgZjGqU9fXNklqQdN9E=
-X-Received: by 2002:a17:907:9344:b0:c55:8b4f:6245 with SMTP id
- a640c23a62f3a-c56a3789da0mr79148466b.49.1797499822705; Thu, 17 Dec 2026
- 01:30:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rd95EchK
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so434945f8f.0
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:59:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797505159; x=1798109959; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EMswvhGaEAhDAFbLf7FWJCKCSaOlDd6iNB0qGPIOzdU=;
+        b=Rd95EchKSxNVY6QBTAJHLa51VUPh2v6lRDDQOYuUGuG54DHpIfdJZqy1xeY+DV/QpI
+         JuSLL/LIFQxS5WX+PMXTqMYp58upgCl8ZgMlopfpSsVr3hgBcIfOuNS3LaYYqtcUTsbm
+         qCHkSddzKXXYWfvE2kOYWE/dkAXxfTKvv/RIrmM6so1p4lbI6rieA9KsDurGmpSYrbEO
+         VYV9FhpfKYgtZ4jgqKtZV1FgKMrBFr/d6StDlkPibvjV7Aq0L1wsR2tm9cY484+cGUiD
+         s4MEec4Ws0ilmjoeX4wCpjN07pBa8W3mP7vyqVhNO2Jaxi12oEc3O+oS7/jBcm5Sh15E
+         9nDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797505159; x=1798109959;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EMswvhGaEAhDAFbLf7FWJCKCSaOlDd6iNB0qGPIOzdU=;
+        b=kld/wnX+TDVayt2cHMBAum/Vc7A5MtrGXMOqENi6YdU6DPGTrlab05p6gJiMXzEsID
+         MUiSsH/iQiDEulbDBvuRjH2MneqEaiXJJ11y7uDaRtr4afls3Ood3jZ0ad92fA1uc849
+         XDBuNCJy63bLMv6bfcq73GLv/o8lHOgJtGEJrzA5Ws4PxxWJZsiiBZYKzek1SS8LME0o
+         pdam6+YyeXNdqSixodUuGNBjoqybdkrWtY3SsGSFdkkvhIJGOtzQFAbwVk18x6TnGyYS
+         LNPGRcRilOyrRwXQMeD65t8sBxaail84eLyTqE4WpSoQiS2mcdGCTJZQg9zs3p+wGBmz
+         gEdg==
+X-Forwarded-Encrypted: i=1; AL+hErF9aeiENo1CefXd4ultHhN/dTpBjTV0K36cYCSSIzfptfkOAZ7m3pHEEcT0+kAs3JQ9Fjqgxz1ZwJSNExU0fEQ4gFs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuJzbqopC+dRxbAMUIGciyZlcq4J+16ZbVjf72q50/gxwUFshX
+	YCE0FEiYzd1UodJ3JWEaT0XcnqivW9wo4/8VNCs35RtXGy+DvkL1doh4
+X-Gm-Gg: AZFdTZeJH8FMCfoWov0PROcz/l7tCGWwIsMziEKJ6HsDv+/SH0z5NcZlT1wCa1f4i43
+	2kCNE5zqoZ+y30lnNQ6v+5GreBoKy8V/cm1Sup5zmH2uBypRYm3ew/29HMLVIO4JAr8tMKxatIT
+	GY2iNBMVGPKdBJvMBJ1OfvogZfFj74i/hd7w6udMtdt3nv+o9USkshzfUCjMS450XKi3liADta/
+	GSYeab3T6VhZmqtMH5Wv8k/F/rikQO9E3rqSCKptIIaQmGLS2bsSELPYsug9+EyjCDlEZGVwUhM
+	et/QIe7JQ9jj5ng6KH/I5mUccflmPtgabnM8hiwqkuYa0pMJOalLxHY5uU6OIYTd/pw8j9RHhF6
+	reYGpIpsDWKoY7v0/l54jUAGyDcn5dbDMvUD8MJKnwJYJb2JKUl+Fk/VrgqVYJBOuasFbvMCrRX
+	hLlRlFLGNx8JaWzf2jJVbzFCnG+iEjcnPsBLlvKwm1KxYfgvXcfKo1bngVAN8t1xXbF0hCbEfM+
+	RHdpw8x+lBSx9orW3FM77iWfHvVCDJ58W+Z//EqVZttoxkLXNtmJc5R7iPLyDd+qYI0fEGxqdzH
+	jFb5bJaBwap4NzGk2zNwGRE5QEXWJTAL8bAOvRDzYkc751fHbfuErNHQXhdUUXnGK6+b1pmRwde
+	aw4ly2lb4yc9KBsXvSaZo/kYL0wIsV5VN
+X-Received: by 2002:a05:6000:22c6:b0:4a8:663b:63e3 with SMTP id ffacd0b85a97d-4ec1b12515bmr2384400f8f.4.1797505159387;
+        Thu, 17 Dec 2026 02:59:19 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm11962233f8f.9.2026.12.17.02.59.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:59:19 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:59:18 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Liu Zhenlong <dragonliu2018@gmail.com>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+ mathieu.desnoyers@efficios.com, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing/filter: avoid redundant strlen() in pointer
+ string filters
+Message-ID: <20261217105918.08bd82eb@pumpkin>
+In-Reply-To: <20261216073122.72937-1-dragonliu2018@gmail.com>
+References: <20261216073122.72937-1-dragonliu2018@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,90 +101,20 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206053133.302153-1-cui.tao@linux.dev>
-In-Reply-To: <20261206053133.302153-1-cui.tao@linux.dev>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 17 Dec 2026 17:30:10 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H6tfDxLz1As+9VMq+Yg2RhhL8q43vzTSb=C1yBGYMfCjA@mail.gmail.com>
-X-Gm-Features: Aa3M54pB6FNCPzJoS4LPMlq-UleRBADUVTBRCNuFw2Ohlbro84O4qBlsTA7H2Lw
-Message-ID: <CAAhV-H6tfDxLz1As+9VMq+Yg2RhhL8q43vzTSb=C1yBGYMfCjA@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: ftrace: Fix return address offset in graph tracing
-To: Tao Cui <cui.tao@linux.dev>
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, 
-	kernel@xen0n.name, hejinyang@loongson.cn, zhangqing@loongson.cn, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	loongarch@lists.linux.dev, stable@vger.kernel.org, 
-	Tao Cui <cuitao@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Applied, thanks.
+On Wed, 16 Dec 2026 15:31:22 +0800
+Liu Zhenlong <dragonliu2018@gmail.com> wrote:
 
-Huacai
+> Pointer string filters (char * fields and .ustring) copy the string into
+> a per-CPU buffer with strncpy_from_kernel_nofault() or
+> strncpy_from_user_nofault(), and then call strlen() on the copy to get
+> the length for the regex matcher.
 
-On Sun, Dec 6, 2026 at 1:31=E2=80=AFPM Tao Cui <cui.tao@linux.dev> wrote:
->
-> From: Tao Cui <cuitao@kylinos.cn>
->
-> Enabling the function graph tracer on LoongArch breaks tracing: the
-> recorded call tree does not match what the traced function actually
-> calls, and set_graph_function cannot scope the trace to the requested
-> function.  With set_graph_function set to vfs_write, the tracer
-> records a bogus vfs_write frame whose children are unrelated IRQ
-> handlers:
->
->   0)               |  vfs_write() {
->   0)               |    irq_enter_rcu() {
->   0) ! 130.380 us  |      irqtime_account_irq();
->   0)               |    handle_cpu_irq() {
->   0)               |          hrtimer_interrupt() { ...
->
-> Worse, for shallow frames the tracer writes 8 bytes below the thread
-> stack, and LoongArch has no VMAP_STACK, so neighbouring kernel
-> allocations get corrupted.
->
-> The offset of the saved return address is computed by
-> ftrace_get_parent_ra_addr(), which scans the function prologue for the
-> "st.d ra, sp, imm" instruction.  is_ra_save_ins() only accepts a
-> non-negative imm, so the slot is sp + imm, but the offset is evaluated
-> as -((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent
-> address from, and stores its return hook 4096 bytes below, the real
-> slot.
->
-> Compute the offset directly from the encoded immediate.  The graph
-> tracer then records the scoped subtree:
->
->   1)               |  vfs_write() {
->   1)               |    rw_verify_area() {
->   1) ! 125.050 us  |      security_file_permission();
->   1)              |    }
->
-> This path is reached only through the function graph tracer; plain
-> function tracing passes the parent address in registers.
->
-> Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
->  arch/loongarch/kernel/ftrace.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrac=
-e.c
-> index 8c3ec1bc7aad..acdd5f1f8426 100644
-> --- a/arch/loongarch/kernel/ftrace.c
-> +++ b/arch/loongarch/kernel/ftrace.c
-> @@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(unsigned long insn=
-_addr, int *ra_off)
->                 limit--;
->
->                 if (is_ra_save_ins(insn))
-> -                       *ra_off =3D -((1 << 12) - insn->reg2i12_format.im=
-mediate);
-> +                       *ra_off =3D insn->reg2i12_format.immediate;
->
->         } while (!is_stack_alloc_ins(insn) && limit);
->
-> --
-> 2.43.0
->
+The comment above the call to filter_pred_fn_call() says the code is
+protected by either SRCU() or preempt_disable.
+
+I don't think the former isn't enough to let you use a per-cpu buffer.
+
+David
