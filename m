@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499323;
-	b=hv5Sp0AUSy8CjK+4r+iQelAvPiGHvoRRSOfL0B3drXUw/wloR5r1M401iwsOi3PSLSYs
-	 UKZ5NpifeMP5gGbirKUNv/FUmgDsg0+eJ79m6X92j0XW7PRIaFVDY7UHDcdlWb3pq6li3
-	 Z/8MpsHluJtMaSwKATtd7k0k4VeU0Gv1Qo+JBFqgp4kW4JEG3P1pj2jlLDk0egsk/oP+j
-	 EbuVOP2RwFQiS9ZLxoD2HTzhI5eBi4A67QDwS/K68uS8wDQVQ1zr6LMEzDZeAS6QOvyC8
-	 a+xCaXp/piNcxzna44ckFKCdGLnu0aXPsbB7Xd7TzYqK07TdvzbtX2EzgEMXv9bbd5A==
+	t=1797499824;
+	b=PhDv0eoG8y3UPv2klXrGJu5JEaoOKpABAMdjmdcrZe2+yfy8oyXAULOQ7A7A4+s6jcj3
+	 vJ9S7u0lFllGL4rtwZkS2ug28zrMDG2QiKN6FfQMWSJrm/7ERiZZiJa+qoVzqKzNcVKMK
+	 Uv20eR0eseyjrCtsqkX/1mu3P7TJNtl5GPMiV9hTB/Z+0B1b24KDAUGP5QkKf+r4faDDD
+	 9aA9Xy++MsZovZA8pu8d/ZbwoKsbyHRQ6ZHRtgl3GWXm+glk+qKbPl6V7a/mVRzSdjFGG
+	 TY/olQhXic+Kmtc5MHPSlDvoNQtaYx5Vzirg/V7bTfqz6AiV3AeGXsl4Jet8ESL5v3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499323;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=NqXsQn/s3xJaF+8/Moy0kR/X4J4kNToUycF1dUlWBdM=;
-	b=OJS7Fr2BgAuD0QaP97zeYe275LjdGK/2ohIhI/+Ruq9foTMcMmSC1qSW++MOARvin3we
-	 IR4MRGTtiNOKCqG/aFciufMd1U7bkHZzmOlnMRNXd9CJctLWWAn1jMlEtYli/dejmlM5w
-	 7aYJ+JYqv0RBG2ZK19WQSeKYWXM934hWCqsdA7CET0SNmjQPAVcMyvELf1NSZpUr7OMYB
-	 Ul7ejUOQgdwV0qHnXKIs9XtCfuZFkivttL2vGfOrwHPPMnZlqbF7BWUUazrtzzKVz2GnX
-	 R5cydGucBGXOWx0wR86ZgXp0K/lIuOrRMA4rp3KGxfAs0Q2FLSMS1Hf6zfcb4qUxiWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499824;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uKLD9iUkycY9gIAijR0gUyFlPvsHuu3cBp/80xcJIpU=;
+	b=U4oJpyWn0V+oX5fcycUacuzpMqWBQG8/YSUH7A4+UPPllQ08AxXQ3g53TYWnfIqWTV/X
+	 kXQxMygXEl84Nf88h1ezyAt/mY5IvwAsSdUau0oaRHd1ab/yX7HKZHWv7k65o5OJWtxFE
+	 GTDRMrO2QYtP1pShK1c/UhGTcv3XWLbBcz4sRxmjUmIHCT+0rnsNpnjSfGd9/7LpGrJvg
+	 m08X6Bmo25FInP+fKWs/qxoWBhFLBzaqBuD92+gAW2o/K5Ck+ZoxgfgyMUjBSsdcjIqTf
+	 Qhm++nynKC2fnbQWaOo5Qmg42SwZICmm7OpS3vrLrgW7Lhiqw6loM6Pe99X2VZMJrgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kOuZ+cZV;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A590606A31D;
-	Thu, 17 Dec 2026 09:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A590606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYTcbSNI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640F2606A688
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kOuZ+cZV
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 74B141476;
-	Thu, 17 Dec 2026 01:21:59 -0800 (PST)
-Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BA16E3F86F;
-	Thu, 17 Dec 2026 01:21:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797499322; bh=5kQgXnV12jayKpaKjdItCvJTCLJkdEVTKyl2g/HFouw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=kOuZ+cZVVDXdlq99WtC6VU4Lp8MHLRiTK6Z3lT2lDXnt6Kf0JtyYsUfqif4QmFs7s
-	 uVYz2DKO8KtR4k4yJ+TXKGP0Bz/ye3tafdoD00ikkAyJ4mUqKoFJ9xxlmBDQ+lMj0V
-	 OPmft+G78R2K9zyFjqrF4mlmp2hiVcjsuo5RBxFA=
-Date: Thu, 17 Dec 2026 09:21:51 +0000
-From: Mark Rutland <mark.rutland@arm.com>
-To: Ian Rogers <irogers@google.com>
-Cc: Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, jremus@linux.ibm.com,
-	rostedt@goodmis.org, jpoimboe@kernel.org, peterz@infradead.org,
-	mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com,
-	will@kernel.org, linux-arm-kernel@lists.infradead.org,
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
-	alex@ghiti.fr, linux-riscv@lists.infradead.org, hca@linux.ibm.com,
-	gor@linux.ibm.com, agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com, svens@linux.ibm.com,
-	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
-	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
-	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-References: <20261217054630.1711222-1-irogers@google.com>
- <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
- <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYTcbSNI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041471F01564
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:30:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797499824;
+	bh=uKLD9iUkycY9gIAijR0gUyFlPvsHuu3cBp/80xcJIpU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=EYTcbSNIZdxSg/kqGAJT2vtKVBDpWVaoFVvnU70XjhXrpG+EFkSaU7CFHXJVNylnf
+	 ERvnGLskAHXbnQzbmB68Y7mFgUvcxtXcTHp278c89xlU1Ctn7xS9mjxt688gcs22F0
+	 DBJaNDAiuy1ffQQsjW1Tubpq5L7eq2JpSiY5PM0Re85iBHZ/eH2psM7QnbKPw46OFe
+	 1P7uGpN8cWoI40MQTh2pWDUfKdS7gVxDx2XpHdRBA5pKkXzkt582q6wZpYZSPUgAgH
+	 TYV1JQP/KRYujb/jrNTzVTf0P6hkE187vtOpT2P25wV5JBwaiaCADlNMuzcnTy6bOz
+	 xsKOZ6yvghZRw==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4d28f75d62so91174466b.0
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:30:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHluB7OL6G7cuxowARGTbRJN+Ud21BDH8wW0J06IdUF9GCJ5sJs5Zt0N2gLAmCMbfQ1hpbL1cPMX1G3N34oOhetQz4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEg5pznRZpoH9ry2ykmDqLbVrzT1FIHOJY9UpP8wB+1YvOvDHbD
+	wNmueW4Enqxalae4rPYr4xVwcxMFNlK8OOyL+kSAon0iV1sKHneT3SOpeSe/6/nEQiHArNKQcWu
+	rOPxj6cHxW9jjzgZjGqU9fXNklqQdN9E=
+X-Received: by 2002:a17:907:9344:b0:c55:8b4f:6245 with SMTP id
+ a640c23a62f3a-c56a3789da0mr79148466b.49.1797499822705; Thu, 17 Dec 2026
+ 01:30:22 -0800 (PST)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -76,78 +59,90 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+References: <20261206053133.302153-1-cui.tao@linux.dev>
+In-Reply-To: <20261206053133.302153-1-cui.tao@linux.dev>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 17 Dec 2026 17:30:10 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6tfDxLz1As+9VMq+Yg2RhhL8q43vzTSb=C1yBGYMfCjA@mail.gmail.com>
+X-Gm-Features: Aa3M54pB6FNCPzJoS4LPMlq-UleRBADUVTBRCNuFw2Ohlbro84O4qBlsTA7H2Lw
+Message-ID: <CAAhV-H6tfDxLz1As+9VMq+Yg2RhhL8q43vzTSb=C1yBGYMfCjA@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: ftrace: Fix return address offset in graph tracing
+To: Tao Cui <cui.tao@linux.dev>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, 
+	kernel@xen0n.name, hejinyang@loongson.cn, zhangqing@loongson.cn, 
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	loongarch@lists.linux.dev, stable@vger.kernel.org, 
+	Tao Cui <cuitao@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 09:59:52PM -0800, Ian Rogers wrote:
-> On Wed, Dec 16, 2026 at 9:52 PM Borislav Petkov <bp@alien8.de> wrote:
-> >
-> > On Wed, Dec 16, 2026 at 09:46:15PM -0800, Ian Rogers wrote:
-> > > Overview
-> > > ========
-> >
-> > C Dec 14 Ian Rogers [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
-> > C Dec 15 Ian Rogers [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI user-space unwinding
-> > C Dec 16 Ian Rogers [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
-> >
-> > Stop spamming!
-> >
-> > You're sending a new version every day!
-> 
-> This follows up on today's SFrame meeting and was requested by those
-> attending. I'm happy to drop you from future emails.
+Applied, thanks.
 
-Ian, that wasn't a universal sentiment from the people present in that
-meeting.
+Huacai
 
-Steven had said that since you planned to delete stuff, it was worth
-sending a new version with that deleted before he would review. That
-didn't need to be *today*.
-
-I requested that you wait until January, given that people needed time
-to ingest the series, and it would trivially take days to go over one
-version of the series.
-
-Going forwards, please wait. This is on my queue to look at in January.
-
-Mark.
-
-> 
-> > From: Documentation/process/submitting-patches.rst
-> 
-> You are quoting guidance on resubmitting the same series or pinging
-> reviewers about the same series. This isn't the same series as made
-> clear in the cover letter. Indeed, your quote above shows a differing
-> number of patches. Anyway, don't let the content of a series of
-> changes get in the way of wanting to shout at somebody on LKML. You
-> may want to watch the youtube talks from LPC on AI code review where
-> the expectation of slower feedback was called out as being
-> unreasonable.
-> 
-> Thanks,
-> Ian
-> 
-> > Don't get discouraged - or impatient
-> > ------------------------------------
-> >
-> > After you have submitted your change, be patient and wait.  Reviewers are
-> > busy people and may not get to your patch right away.
-> >
-> > Once upon a time, patches used to disappear into the void without comment,
-> > but the development process works more smoothly than that now.  You should
-> > receive comments within a week or so; if that does not happen, make sure
-> > that you have sent your patches to the right place.  Wait for a minimum of
-> >                                                      ^^^^^^^^^^^^^^^^^^^^^
-> >
-> > one week before resubmitting or pinging reviewers - possibly longer during
-> > ^^^^^^^^
-> >
-> > busy times like merge windows.
-> >
-> > --
-> > Regards/Gruss,
-> >     Boris.
-> >
-> > https://people.kernel.org/tglx/notes-about-netiquette
+On Sun, Dec 6, 2026 at 1:31=E2=80=AFPM Tao Cui <cui.tao@linux.dev> wrote:
+>
+> From: Tao Cui <cuitao@kylinos.cn>
+>
+> Enabling the function graph tracer on LoongArch breaks tracing: the
+> recorded call tree does not match what the traced function actually
+> calls, and set_graph_function cannot scope the trace to the requested
+> function.  With set_graph_function set to vfs_write, the tracer
+> records a bogus vfs_write frame whose children are unrelated IRQ
+> handlers:
+>
+>   0)               |  vfs_write() {
+>   0)               |    irq_enter_rcu() {
+>   0) ! 130.380 us  |      irqtime_account_irq();
+>   0)               |    handle_cpu_irq() {
+>   0)               |          hrtimer_interrupt() { ...
+>
+> Worse, for shallow frames the tracer writes 8 bytes below the thread
+> stack, and LoongArch has no VMAP_STACK, so neighbouring kernel
+> allocations get corrupted.
+>
+> The offset of the saved return address is computed by
+> ftrace_get_parent_ra_addr(), which scans the function prologue for the
+> "st.d ra, sp, imm" instruction.  is_ra_save_ins() only accepts a
+> non-negative imm, so the slot is sp + imm, but the offset is evaluated
+> as -((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent
+> address from, and stores its return hook 4096 bytes below, the real
+> slot.
+>
+> Compute the offset directly from the encoded immediate.  The graph
+> tracer then records the scoped subtree:
+>
+>   1)               |  vfs_write() {
+>   1)               |    rw_verify_area() {
+>   1) ! 125.050 us  |      security_file_permission();
+>   1)              |    }
+>
+> This path is reached only through the function graph tracer; plain
+> function tracing passes the parent address in registers.
+>
+> Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+> ---
+>  arch/loongarch/kernel/ftrace.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/arch/loongarch/kernel/ftrace.c b/arch/loongarch/kernel/ftrac=
+e.c
+> index 8c3ec1bc7aad..acdd5f1f8426 100644
+> --- a/arch/loongarch/kernel/ftrace.c
+> +++ b/arch/loongarch/kernel/ftrace.c
+> @@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(unsigned long insn=
+_addr, int *ra_off)
+>                 limit--;
+>
+>                 if (is_ra_save_ins(insn))
+> -                       *ra_off =3D -((1 << 12) - insn->reg2i12_format.im=
+mediate);
+> +                       *ra_off =3D insn->reg2i12_format.immediate;
+>
+>         } while (!is_stack_alloc_ins(insn) && limit);
+>
+> --
+> 2.43.0
+>
