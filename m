@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473360;
-	b=SWxWI03gHcQGO5885JpgBO6vRBTb4/VQj0/9nY99YmG4LGSCw34gprt4XI+GSGzaZlLc
-	 Bl1nFkGwFqgbWeA0EKellPVKRs1eXjW5wZtKdCQzfBfgwbRNiWGnHXMckAXefBKH55k55
-	 9Tdf8StsnhkBSa6yhz0lxzLdD4CqPzzVPvG176hOJE+nFHbYjaUYHxcBtCT7X9+6jE49K
-	 uwSN4e5J0MALzCBCiRsoYiH8FItrq/YuLcuzPPgqhvqUlRQ5MIPcUWXL0WHsOff4/1IM2
-	 +cQ2HkJRh7v1DYAkXW56QQQ0Cwy+4RhppR6aSl70f82S4Ms7y/5WUtwvZXJYfpaew8Q==
+	t=1797478808;
+	b=pCkk1YVnWilAKPuy4u1kFyxf8qzHxcvtCFjlXQVMLHMrxSCSFSjaGLs1A3HZN3XlRNLa
+	 RYJ4BRcw6fC1Aaz4g764NsYqlZK0BPGidKuYDbgbKU/H/Vma/fBhSkCn59CjWZMeJbufs
+	 vHcAwRM9BLh1FM5h3QAjrO0Be8Z9N1HB5KkLwVLWLMxCMAqrDU0yOZeBRSS7NLdOOCjit
+	 hLwlSHmWFVJ2IZB2Vc47DBEd8H955NWAlRr/fSwe3K/kaq+qrpDPsQdoMAzYgl0iiL0k0
+	 1YIxJd+JfdBjg82SEE6kT/8JpNmN7WWMJ26u/s0q1JR3drZBoCEp7QVcnskJFUCFeoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473360;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=myIP1nWLoj1HVP8FbUHAXyxWza6CGXMUVeyFS3fA8qA=;
-	b=UY1vSUi4Bs7zy6ARTuW3Hg+LcmVKHoafmF79fvciXBIvxLIX5/qVXWH9k8HAWhBW483i
-	 x66pnInORFj2tlpbowTNK8G7XlOe7UGQJnNUqwoI6+pkE96drUrtjUl+8ziPez3+/kpy0
-	 JNrPORCOPaXiVw5T7Up1g7YHrV85qy78uG6aAOEFexUt8cTUQKIH45TpD+h/uac81dvu0
-	 hKz+4O4wL/a5FYACUo0/R9QBOCR+s8N6vJfKfMx5lJERyO2DEjvIfC3hQrMQhl2blW4LK
-	 Ipx/bVKBEstmLxaPdF951JEllHHurP/EGy3eeKflzPC2F3JqTF4d6my8XbKWxxs1Jjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478808;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Nn2libGjEEjyHVDf8f1CW9nZ+ENVur2UIjAxV+BrkWE=;
+	b=oGHJvFVYJDO/bNOaFo5FtV7OxxnLX9a+SFd1aA6OejG8CX3KqWxbxJCUOQD7CDyrVmQW
+	 hbdkHeR1UI+l7UDgryKwEahPrR+3hQSU1a6cQV2y1WTQd9XZixh7CaRW8XMy3dYmalTOE
+	 i5xALytX17HloeQAV3huKM4919MnpyoZ3y9UHkfaY8WcgAQ2udTunDT6Va8QnHx/Dq4et
+	 hwckMDXqzYCalCh3n2OL9UhG0hHqTRhqnxDcDM/NmK7OowJs0ye6jNtqK7Fiy3XPIkKoe
+	 J6IQxNs2QQa5IjXJ2230xCJ3bkEJtbc+GwIp3LxBzhgKc7g8i8OHap0pQEarRPvexQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esMDiuac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhzP7HF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC54606A321;
-	Thu, 17 Dec 2026 02:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FF8606A31D;
+	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esMDiuac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247901F01565;
-	Thu, 17 Dec 2026 02:09:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhzP7HF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64C931F00936;
+	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797473360;
-	bh=myIP1nWLoj1HVP8FbUHAXyxWza6CGXMUVeyFS3fA8qA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=esMDiuac3PGFbyXPWU38GlBlFkIkh5/SOTHiSuacm2clZJQhfjPQQe7wwW0cp+m0a
-	 ayNIoOsrGkBngHsuJ81ZZpLKiLxbwpkCmwL9KjeM+DAhDROduW3qW+j5OZjZaTeVQQ
-	 LP+fYJmTE4pby34ztdEfckq6236a/PaF+avGU5cw9POUHHY3H9nwO8ym9xpbFJk2qr
-	 olc1GVdQaKj8TTxZuvuHxDYayF6t1M1fZpwnvGE8hzpDtlIuucDXMvlygAoYBOY1cB
-	 NroYEkKh3k1iR+Eq/gro1h6AWUdARvflcYPaRnLT96x+sVj4GmNMLPFoINypRQU4+Q
-	 TD9ricAnqv1jA==
-Message-ID: <sashiko-outbox-274351@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 1/4] bpf: Fix uprobe_multi pid filter once
- the thread group leader exits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Odin Bjerke" <od.bjerke@gmail.com>
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261217015555.30191-2-od.bjerke@gmail.com>
-References: <20261217015555.30191-1-od.bjerke@gmail.com>
- <20261217015555.30191-2-od.bjerke@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797478807;
+	bh=Nn2libGjEEjyHVDf8f1CW9nZ+ENVur2UIjAxV+BrkWE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=dIhzP7HFL23A6YOUmFo9DRNhzv2kuJAv2WQEnhV0YnZwjTV3VVBYOKAyOa7f3ouZG
+	 1+ZCECKwmOtISS0qad0pZucTFmQX6Q/bkzgkg2MLy+G8IfNonAZIPtffZlPel3JJ4B
+	 PZEovx9RHUO1IzvCf/IOZViCWl8kAzGgNyLIUqb48i6codsoOHbV9jkKPXQ/SfxU6M
+	 eGSUy8S/B+Zs9aHDRaezMR+X7c84mCd9mRb3Rn4zLVLD0gWZrpn3VJhKNVniRLUKeR
+	 GiK1jSBcX7hWNAR4Kjew3FXcO/10lOS2Xl5UMbXCMWhBimyk2YHLaNFXWMhb7Zj2/R
+	 5k7O/K7noVwnw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A173808236;
+	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,74 +53,56 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 02:09:19 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v2 0/4] bpf: Add log support for perf link_create
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179747880615.2097651.11653216828302414064.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 03:40:06 +0000
+References: <20261207143634.40150-1-leon.hwang@linux.dev>
+In-Reply-To: <20261207143634.40150-1-leon.hwang@linux.dev>
+To: Leon Hwang <leon.hwang@linux.dev>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ john.fastabend@gmail.com, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, kpsingh@kernel.org, matt@bobrowski.net,
+ rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ shuah@kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: O(N) thread scan in uprobe_multi_link_filter() under
-  global locks
---
+Hello:
 
-commit 313c47c319c37cdfebdf1cbbc86e86b630c85c3e
-Author: Odin Bjerke <od.bjerke@gmail.com>
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-bpf: Fix uprobe_multi pid filter once the thread group leader exits
+On Mon,  7 Dec 2026 22:36:30 +0800 you wrote:
+> I'm planning to add syscall common attrs support for BPF_LINK_CREATE cmd.
+> 
+> This is the third series for the plan, that adds syscall common attrs
+> support for BPF_LINK_CREATE of perf_event, tracepoint, and kprobe progs.
+> 
+> Changes:
+> v1 -> v2:
+> * Update the selftest of perf_event link_create in patch 4.
+> * Drop the change in kernel/events/core.c in patch 1. (Alexei)
+> * v1: https://lore.kernel.org/bpf/20261202153739.57959-1-leon.hwang@linux.dev/
+> 
+> [...]
 
-This commit changes uprobe_multi_link_filter() to walk the target's thread
-list under rcu_read_lock() and compare mm against the first thread with a
-non-NULL mm, instead of checking only uprobe->link->task->mm.
+Here is the summary with links:
+  - [bpf-next,v2,1/4] bpf: Log invalid flags and target fds for perf link_create
+    https://git.kernel.org/bpf/bpf-next/c/63ce7689df07
+  - [bpf-next,v2,2/4] bpf: Add log support for kprobe_multi link_create
+    https://git.kernel.org/bpf/bpf-next/c/9913acf9b188
+  - [bpf-next,v2,3/4] bpf: Add log support for uprobe_multi link_create
+    https://git.kernel.org/bpf/bpf-next/c/1b61ad7cbfba
+  - [bpf-next,v2,4/4] selftests/bpf: Test perf event and multi-probe link creation logs
+    https://git.kernel.org/bpf/bpf-next/c/dcce5f4c89bb
 
-Link: https://lore.kernel.org/all/20240827104052.GD30765@redhat.com/ # [1]
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-> index 4d59b1b1c6d26..f20f5f7c30ba4 100644
-> --- a/kernel/trace/bpf_trace.c
-> +++ b/kernel/trace/bpf_trace.c
-> @@ -3200,9 +3200,27 @@ static bool
->  uprobe_multi_link_filter(struct uprobe_consumer *con, struct mm_struct *=
-mm)
->  {
->  	struct bpf_uprobe *uprobe;
-> +	struct task_struct *t;
-> +	bool ret =3D false;
-> =20
->  	uprobe =3D container_of(con, struct bpf_uprobe, consumer);
-> -	return uprobe->link->task->mm =3D=3D mm;
-> +
-> +	/*
-> +	 * The leader's ->mm is NULL once it has exited, so compare with
-> +	 * the first thread that still has one.
-> +	 */
-> +	rcu_read_lock();
-> +	for_each_thread(uprobe->link->task, t) {
-> +		struct mm_struct *t_mm =3D READ_ONCE(t->mm);
-> +
-> +		if (t_mm) {
-> +			ret =3D t_mm =3D=3D mm;
-> +			break;
-> +		}
-> +	}
-> +	rcu_read_unlock();
 
-[Severity: Medium]
-Can this for_each_thread() scan turn uprobe_multi_link_filter() into an O(N)
-walk under global uprobe locks?
-
-Ptraced sub-threads do not autoreap in exit_notify(), so they stay on
-signal->thread_head as zombies with a NULL mm ahead of newer live threads
-appended by copy_process().  Once the leader exits, every call to
-uprobe_multi_link_filter() traverses all of those leading zombie threads.
-
-If a privileged tracer attaches a large pid-filtered uprobe_multi link to an
-unprivileged process on a shared library, that user can ptrace their own
-process, accumulate unreaped zombie threads up to RLIMIT_NPROC, and
-repeatedly mmap() the library.
-
-uprobe_mmap() calls filter_chain() for every uprobe on the inode under the
-global uprobes_mmap_hash(inode) mutex without calling cond_resched().  This
-turns each mmap() into an O(K * N) pointer chase that stalls mmap() and
-execve() on that library or hash-colliding inodes system-wide.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217015555.3019=
-1-1-od.bjerke@gmail.com?part=3D1
