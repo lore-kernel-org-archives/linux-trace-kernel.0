@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542534;
-	b=lraB0nxi/x++1XIesopWtAvt0LHMeuOokW9dYzBCzlo/INbkb2An1KnhrxE2hwQ01wzC
-	 PGjfpoP/1h+JLoNmogpNgxjB9YUCVXCEO//TC0ctwgnyxgi3oFZBiuw5SPc08LMfarTYc
-	 o0Ge+Fbur03E0dq8vmUSytpJnJk9YzyHxAam6W6ZjMbs7WfieZ4leq7oQmoZ+02fwRsmv
-	 hoDGXcAvzmdDtMBTRwyDNGkJs76D5tETAnjw8KR6LrDlkvPqylTFWdysntUsB8lgSlgwJ
-	 C3bL1JnascLmBQZTNEsVB7flLpBZ5tKTwY4hZDZAsmv1ydNjve6rKhsJFpXXJADiObQ==
+	t=1797542535;
+	b=AVa7DRZfiuPW6ef/ZmtbCZMSYMFg8UgnoE7RPdELbDTjguzVOEfadCJ15qE7avONFLm1
+	 iRvsmImKuBWtgI9GOK0BiSP5uOt5FLR1sTKeoSgKttbkE2OAqIY3FnOZ3lac41FCLhiJ8
+	 G8RSHWG4K9e20GQQhMAYbCE6jk0BpNNQWQIN66jcEdzMPvZX6MN30wbCdltpGoffZ8cmi
+	 9qDJ72Emc6eLubPenpk2NKcsjjlx8Oc/G4kgBWBBtTfB2maBs8aWCkPGG+aOzglzrSRDH
+	 vunXS9BN1/M/tYKy9OB8yjrFY/msbCV/Yr5JaWNgHKA+ED0k+uguSFgTzEDKuoXjlUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542535;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Tt30XK8AjRTvQeONRIEJjN+1B2Xqoo+woHQk+Ea9HIY=;
-	b=mFJ68gAB7F7A6AWODw/UYDAiAZq3ocdyCpmbS2m+MaA67NfdM4z0KEvCKhkRZ5nhqvON
-	 re5QAzJEUkrcJrKAgxGdXAOHx8TeJrGcufX2joakwKr1dRJOCjs6Oinya9Fwl+lyqIkc9
-	 GIROf7O1JLQ32G9qIDyCumH85lrgoVDoQ7NW2fBSWBQwvPLMKKf3gYQTr1zUoXgrKRAdw
-	 LjX3nexmFVJebsfCJMhlvT2fVcMQrWR8+y9UaehJ9tlgs5Bpmy7uLxsqUHZJaBfVNrcT6
-	 r58S0x4Da7qxNhtZ6KitAUXPgKO8ELwIxnqjtle0RRgUXMrieJPsSw9noPqskwWkCLw==
+	bh=r7RupVjknlhsjTuMzV3+DuLn1D929a8pQm0ii/b2NPE=;
+	b=QxxXMHXBbeMda5Hn5fqj5eSXmBNd+MOLo0qKVHGI2/GrlZ3aUH50x87UIJx8WAKgVl3E
+	 3xj12Lfu8HzeQ27AV3IV/JcGnaCugqMEpnEGztmMaL2EZ2RrhbrA4g0hN51h6AzhfzTfN
+	 9HetMQWfLBgMZ3SVi537dD/fgEqQ6PTqqexxPlXae4f2GRSNKy1J+oioNL0DIOyT62gS9
+	 4iLB2x2CcdfcRvh0IPxBiWZNgaQhevD20SkY73tAKCXyV6fUYsdWS3Sys2SCXEvqPa4Bc
+	 NSe/p45YSFc1ZVIV7Zc66Z2NLaKEw6PudCdQirk4gPx5UM1m0gP7OUGdoOp22sFIiyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEa6S6dB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NurSdTEK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464E1606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D443606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEa6S6dB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A251F000D9;
-	Thu, 17 Dec 2026 21:22:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NurSdTEK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68BFF1F000D9;
+	Thu, 17 Dec 2026 21:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542534;
-	bh=Tt30XK8AjRTvQeONRIEJjN+1B2Xqoo+woHQk+Ea9HIY=;
+	s=k20260515; t=1797542535;
+	bh=r7RupVjknlhsjTuMzV3+DuLn1D929a8pQm0ii/b2NPE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MEa6S6dBxTJVk+E76xoBHSq4L6rdBIlfXcLPKzVE27OH+RB11Li5treWs4lgfVpHH
-	 gxnL1tavXIIBf2VuD7i0HNBuPD/KR1uyOM3KwmHk9MV/ZKShvSi5oAuqbVDPESid87
-	 32qHtt3YnJSLj0UMLr54mTtJWowSMZFUeMmWTRVWKnZ8oGdv6X7ro357QCIUDKOAmF
-	 cdSh5WeKnqZRF9r45L+GJA6R3teBZzWiCDUUvhnI9bs2zIlamCzP8zDOy8dbylY0Nd
-	 Ajb/eWPTQrmgBZ8IzQW11yI7XotIChrqld2EZnewP/5AEbCJW2sgyRO9ClnOxqMZuQ
-	 tkUYu72bh9GLA==
-Message-ID: <sashiko-outbox-276233@kernel.org>
+	b=NurSdTEKCALJT42MhsB5SZ2lKXiaXu1SK1bY7BU3uKmR2CHy70r9bc6cotJpd9OR6
+	 a0kWPhA0aPJ5W0Luw2yrwEKvKnQ8YkLZ85EJFvfJF1RhdUGoFGShfj4/JQmOblZuUA
+	 On7Slel4FIlRfeWjcP4sV5R4jkT+6Rsdh7agAcWw91ymMT6lAvNOgQxoz5Rj+jCvv9
+	 LdxVdLbYX+lMplY8hX6Y3g2F5fADGEjCVFHg7QLJ5ZPu6t6ct7FE18nH4N0ARf1AJy
+	 aLIr42h9iDGyTO10A7ZvtdYnzNWui5s4VNmo/nY8+Z0bIAPwfBBhIP0R5QvO+S2qgs
+	 sGMtULKumyDLw==
+Message-ID: <sashiko-outbox-276234@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 3/9] treewide: Prepare for expanding comm length
+Subject: Re: [PATCH v10 4/9] lib/string_kunit: Add test for copy_task_comm()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
@@ -52,9 +52,9 @@ To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
  Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
  Mladek" <pmladek@suse.com>
 Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216-tonyk-long_name-v10-3-84c6c6e7172c@igalia.com>
+In-Reply-To: <20261216-tonyk-long_name-v10-4-84c6c6e7172c@igalia.com>
 References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
- <20261216-tonyk-long_name-v10-3-84c6c6e7172c@igalia.com>
+ <20261216-tonyk-long_name-v10-4-84c6c6e7172c@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -66,120 +66,51 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:22:12 +0000
+Date: Thu, 17 Dec 2026 21:22:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ALSA: oss: off-by-one comm length limit in snd_task_name()
-- [Low] treewide: commit message states TASK_COMM_LEN instead of
-  TASK_COMM_LEN - 1
-- [Low] blktrace: uninitialized stack leak in trace_note_tsk() via
-  strscpy_pad()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] lib/string_kunit: static task_struct in
+  string_test_copy_task_comm()
 --
 
-commit 7b11ee9a4fffac86ecad44c5e6704de56513a218
+commit ddbb13bfaeea27931c56d7e1a50e784632d86b4b
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-treewide: Prepare for expanding comm length
+lib/string_kunit: Add test for copy_task_comm()
 
-This commit prepares various subsystems for expanding task_struct::comm
-beyond TASK_COMM_LEN by capping comm formatting, copies, and comparisons
-to the existing TASK_COMM_LEN subset.
+This commit adds a KUnit test for copy_task_comm() covering equal,
+smaller, and larger destination buffer sizes.
 
-> Use `%.*s` with TASK_COMM_LEN to specify how many characters should be
-> printed, to match the current buffer length.
-
-[Severity: Low]
-Should this say TASK_COMM_LEN - 1 instead of TASK_COMM_LEN?  All six
-%.*s format sites in the diff pass TASK_COMM_LEN - 1, which is the right
-precision since TASK_COMM_LEN includes the NUL terminator.
-
-[ ... ]
-
-> diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
-> index 8cd2520b4c99e..1bf122e7bf893 100644
-> --- a/kernel/trace/blktrace.c
-> +++ b/kernel/trace/blktrace.c
-> @@ -214,12 +214,14 @@ static void trace_note_tsk(struct task_struct *tsk)
->  {
->  	unsigned long flags;
->  	struct blk_trace *bt;
-> +	char comm[TASK_COMM_LEN];
-> =20
->  	tsk->btrace_seq =3D blktrace_seq;
-> +	strscpy_pad(comm, tsk->comm);
->  	raw_spin_lock_irqsave(&running_trace_lock, flags);
->  	list_for_each_entry(bt, &running_trace_list, running_list) {
-> -		trace_note(bt, tsk->pid, BLK_TN_PROCESS, tsk->comm,
-> -			   sizeof(tsk->comm), 0);
-> +		trace_note(bt, tsk->pid, BLK_TN_PROCESS, comm,
-> +			   sizeof(comm), 0);
->  	}
->  	raw_spin_unlock_irqrestore(&running_trace_lock, flags);
+> diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
+> index 0819ace5b0275..caa407b360736 100644
+> --- a/lib/tests/string_kunit.c
+> +++ b/lib/tests/string_kunit.c
+> @@ -881,6 +881,51 @@ static void string_bench_strrchr(struct kunit *test)
+>  	STRING_BENCH_BUF(test, buf, len, strrchr, buf, '\0');
 >  }
+> =20
+> +#define TASK_NAME "task_name"
+> +#define TASK_NAME_LEN 9
+> +#define TASK_MAX_LEN TASK_COMM_LEN
+> +#define SMALLER_LEN (TASK_NAME_LEN - 3)
+> +#define BIGGER_LEN (TASK_MAX_LEN + 3)
+> +
+> +static void string_test_copy_task_comm(struct kunit *test)
+> +{
+> +	char str[TASK_MAX_LEN] =3D TASK_NAME, copy[TASK_MAX_LEN],
+> +	     smaller_buf[SMALLER_LEN], bigger_buf[BIGGER_LEN];
+> +	static struct task_struct task, *tsk =3D &task;
 
 [Severity: Low]
-Can this leak uninitialized stack bytes from comm[] into blktrace
-events?
+Should tsk be allocated with kunit_kzalloc() instead of declaring a
+static struct task_struct?
 
-With CONFIG_FORTIFY_SOURCE=3Dy, sized_strscpy() computes len with
-strnlen(tsk->comm, 16) and then passes len to __real_strscpy().  Because
-__set_task_comm() updates tsk->comm locklessly, a sibling thread writing
-a longer name can race in between:
-
-CPU0                              CPU1
-trace_note_tsk()
-  strscpy_pad(comm, tsk->comm)
-    sized_strscpy()
-      len =3D strnlen(tsk->comm, 16)
-                                  __set_task_comm()
-                                    writes longer name into tsk->comm
-      __real_strscpy(..., len)
-        returns -E2BIG
-    sized_strscpy_pad()
-      skips trailing memset()
-  trace_note(..., comm, 16, 0)  <-- copies uninit tail bytes
-
-When sized_strscpy() returns -E2BIG, sized_strscpy_pad() skips the
-trailing memset() and leaves comm[len..15] uninitialized.  trace_note()
-then copies all sizeof(comm) bytes verbatim into the blktrace buffer,
-exposing up to 15 stack bytes to privileged trace readers.
-
-Zero-initializing comm (char comm[TASK_COMM_LEN] =3D {};) and using
-strscpy() would avoid this.
-
-[ ... ]
-
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 35a5fa67d6f9b..a85729ee62546 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
-> @@ -2486,7 +2486,7 @@ static int snd_task_name(struct task_struct *task, =
-char *name, size_t size)
-> =20
->  	if (snd_BUG_ON(!task || !name || size < 2))
->  		return -EINVAL;
-> -	for (idx =3D 0; idx < sizeof(task->comm) && idx + 1 < size; idx++)
-> +	for (idx =3D 0; idx < TASK_COMM_LEN && idx + 1 < size; idx++)
->  		name[idx] =3D task->comm[idx];
->  	name[idx] =3D '\0';
->  	return 0;
-
-[Severity: Medium]
-Should this bound be TASK_COMM_LEN - 1 instead of TASK_COMM_LEN?
-
-snd_pcm_oss_open() passes a 32-byte task_name buffer to snd_task_name(),
-so idx + 1 < size stays true at idx =3D=3D 15.  Once task->comm expands
-beyond 16 bytes, a process with a 16+ character name has a non-NUL byte
-at task->comm[15], causing this loop to copy 16 characters before
-terminating at name[16].
-
-snd_pcm_oss_look_for_setup() then compares task_name with strcmp(), so
-existing 15-character procfs OSS setup entries will fail to match.
-Bounding the loop at TASK_COMM_LEN - 1 (or using strscpy() with
-min_t(size_t, size, TASK_COMM_LEN)) would preserve the 15-character
-limit.
+Declaring task and tsk as static keeps a full struct task_struct
+(several kilobytes) in .bss and a pointer in .data for the lifetime of
+the kernel when CONFIG_STRING_KUNIT_TEST=3Dy.  Allocating it with
+kunit_kzalloc() lets KUnit free the memory when the test finishes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-tonyk-long=
-_name-v10-0-84c6c6e7172c@igalia.com?part=3D3
+_name-v10-0-84c6c6e7172c@igalia.com?part=3D4
