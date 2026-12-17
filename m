@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472370;
-	b=ME6ukD48A3B9UA4w4wUkRd6WYphEQv3j4r1j66XeO/Kdpyoq8TrA48WdcfDprhLJhHOs
-	 elSHV9O54NHI/dyLjnD2QzFJlILmGH+0Q9FNgz9Ex+/VqH+MOEumjlf3+KimJTOEpyzFz
-	 77eOcseFH+qpCy2iX6/AJFANmCVMlpLrLWhmFoCP8T1IbzYEIZ6v5RxVDLFUjusk6x0cY
-	 A9DvU52xD6Bss91hizH5rsqijjEPO6Mbs6nuAF6L60gOXI24jN5GpK6unDTWqCFaZwxIt
-	 65JAhaoDp+IGYHsEFWvae4EuTj+OJAZ04A66OvFNGPyzUHSuk0mo3QFT9w2sgfqkdBA==
+	t=1797472511;
+	b=40ddIpxpidhEPrDo+NwA1kQXpb3qpYTJt3Cn7fhimkEmPR6oKkauNXOb4+pIrL7kZdVI
+	 q1g92U4La3JhvMXjQuIu6mdL/sCDAl2vjqcKn0gKmd0/lQrBHGq9K0MhANq6ZTLNWP9Qv
+	 hBSzTOf7xZtWsGYVk+KeTNmIPcfgYS6vA7O8oc2ZWHbPrc4LJKhMJuYNs3XFPEkT4FyN7
+	 12BXnEhnIR9IxCfnXlAuJmDnUsNGWAVBXUzH5LlVyGg33v8jkkauWCAgHMpp8kx/ERR9Q
+	 I23O6YPJK/zHuKksJvX4BDG+6IsRtBeYj0wN5/JErl1nSI+R6D80tJuOWIO3gCZqouw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Mus+dI3FwJCJiFst6KP4Q529VUn/jtBkSGCS4siUj9g=;
-	b=yp/yE51FHvQatd9/m0VdxZQ0+zdAzfo0StWkL+HgcRFxjRZpmK32Z69ERD3O7ojFuNV/
-	 SXqPVRJJI6iI78GGb3Wkwue5FQxUCHsP9OoyZRkLd7M8effReYhu02SyjMeZVrCgkgMI6
-	 m/9BJUgAyvfeLlqTLBB/CXM+WHte2L9eySp2cp30Ku3xp48DdNCXFBvh5TSR/2e3sQEiT
-	 ByTTbx1Rig1y3uE9KzF+57/fC4pzdt9QrcuTPX93s23rx2ryBH2BeHWFPdRQGEjLk26+h
-	 HQM4GXBUCmLbtLcP5FsEV7dwdRzBkGxPOBnJi2cPVYT+6/TGLL6RpY4TADITx4kaxuw==
+	bh=gEyU7NQXoj7lyNwgntu9srPYTrZ+bq77tuNTqQnu9qo=;
+	b=zaQCqjIskAQ4rLPDnvfj8cmin9U06eCsLsgl+fLbJqfc63fj0E/yFrOx8PTHlkRiNjxJ
+	 Bpml8T3u9TmQEe4lmHfTS3xDvzn+ilncGPzli2Nkkcc+GTeHz/zIS+VXHf/uHcV9hmB4d
+	 sykFx8Zd7DXe+2PEaNIrtos6L09v/J/yAQsenyovpB5Dj5CtyQWlmKaDeJzanyzxXnQc2
+	 ytBzYBs8YwH8fs7V1k1kCIr8FN4RMEdPBG9MBkc2JIKv3zhCHEuJ8cLzsPDOMtiw5U/ax
+	 s/tLHxC1nlKXSh7QHcULylSOJlt9FBUb113WNYiaYtBFGtED/YJaxiopCp7b77O03XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fB/FlZ2a";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWN3Ud7h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D76606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:52:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A45606A33A
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB/FlZ2a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A51111F00936;
-	Thu, 17 Dec 2026 01:52:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWN3Ud7h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD78B1F00936;
+	Thu, 17 Dec 2026 01:55:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797472370;
-	bh=Mus+dI3FwJCJiFst6KP4Q529VUn/jtBkSGCS4siUj9g=;
+	s=k20260515; t=1797472511;
+	bh=gEyU7NQXoj7lyNwgntu9srPYTrZ+bq77tuNTqQnu9qo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fB/FlZ2ak/1q4gfo6tLTgSOvQGZRQVujCFd+PMo1hV8/0BcmFzw049ET3kdGyYC0W
-	 jN6CVb//zdB0PTUFnKD+C4EI3rlvs4jOcTtpKZPq2SsBla+mf/ECnmSfLXxk5Y6vqg
-	 XRNiIsX3vpNRUUxzmgVT+VTZhRAHBuWwTULa0GLD00ZZOMXmnO8Zota3QyIjeeHlYG
-	 5MRQM9TvQrpgeu9uHQqAPVOPeTQKo1dnsOhp7At8YwvrvVDvi2a909dTBk3BgHW4D+
-	 rjTrjIylKTy5IYSy01/T7yP2PopITG98KU7/yYIh2X09xJer0zo/MjdLPIjBrWg9j0
-	 9e21IowhlKKiA==
+	b=UWN3Ud7hXr7XU+X00cbMi2LQxbESjs/pSUbsVWLRmLSJag7nDYQMPMPpLjbo7kcnF
+	 MGEfsYu1ihSCqiPmSviucodf3BfLbKSujyLi2lUJIpWc9sROqVdORwqwWmR3oAA9DC
+	 U97tqr2e+ZYgudnfUg1KfuWwqT6AqYaB4xc5wcWQ2Fkiye67INxyBzdnXSJiSIqfyw
+	 QpcdiB4g7Sy6Y0wThZPWnAhv/QBNFjC/TU0qIwYeXA+BxdWiwhex5iK6htherqNubz
+	 RE1MahvvKUwql4pzJfck62ngFzYPFPf2FdCydCp/kEoQAbTLM87afKFuGwxxGFoEJH
+	 3HQZ+FNqxtLYA==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: sashiko-bot@kernel.org
 Cc: linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 4/6] tracing/trigger: Roll back trigger-mode refs on register failure
-Date: Thu, 17 Dec 2026 10:52:47 +0900
-Message-ID: <undine-1797472367745183280-84cfbc0e8905e0d5@undined.local>
+Subject: Re: [PATCH v4 5/6] tracing/hist: Do not call event_trigger_unregister() on hist_trigger_enable() failure
+Date: Thu, 17 Dec 2026 10:55:09 +0900
+Message-ID: <undine-1797472509152447193-f629ae8b3cbb0e30@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <sashiko-outbox-273510@kernel.org>
-References: <20261216144524.46878-1-mhiramat@kernel.org> <20261216144524.46878-5-mhiramat@kernel.org> <sashiko-outbox-273510@kernel.org>
+In-Reply-To: <sashiko-outbox-273538@kernel.org>
+References: <20261216144524.46878-1-mhiramat@kernel.org> <20261216144524.46878-6-mhiramat@kernel.org> <sashiko-outbox-273538@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,28 +63,39 @@ Content-Transfer-Encoding: 8bit
 
 Hi,
 
-> This is fixed later in the series by commit "tracing/hist: Do not call
-> event_trigger_unregister() on hist_trigger_enable() failure", which carries
-> a different Fixes: tag.  Combining the hist rollback update with this patch
-> would avoid breaking git bisect and standalone stable backports.
+> [Severity: Low]
+> Is the Fixes tag accurate here?
 >
-> [...]
+> Commit 92383cef6679 ("tracing: Undo the registration when enabling the
+> histogram trigger fails") did not introduce the refcount underflow; it
+> called event_trigger_unregister() to pair leaks that existed before the
+> earlier rollback patches in this series.
 >
-> This is fixed later in the series by commit "tracing/eprobe: Handle
-> trace_event_trigger_enable_disable() failure in enable_eprobe()", which also
-> uses a different Fixes: tag.  Ordering that fix ahead of this rollback patch
-> would avoid the bisection and stable-backport window.
+> The -1 (-EPERM) error masking in hist_trigger_enable() came from
+> 067fe038e70f ("tracing: Add variable reference handling to hist
+> triggers").  For the error-code propagation fix, should this cite:
+>
+>   Fixes: 067fe038e70f ("tracing: Add variable reference handling to hist triggers")
 
-Keeping trace_events.c, trace_events_trigger.c, trace_events_hist.c, and
-trace_eprobe.c as separate patches is intentional as requested by Steven
-during v3 review for readability, with the rollback and caller fixes
-intended to be backported together to stable.
+Keeping Fixes: 92383cef6679 is intentional for accurate stable branch
+targeting:
+- 92383cef6679 was backported to 6.1.y (41f41ee7e2bf), 6.6.y
+  (880712b6f481), 6.12.y (c7ee2d573357), and 6.18.y (51b07104d563), and
+  is in mainline 7.3.y. All of those branches need this patch alongside
+  [3/6] and [4/6].
+- 5.10.y and 5.15.y do NOT have 92383cef6679: their hist_trigger_enable()
+  still unlinks the trigger on failure, so [3/6]-[4/6] do not cause a
+  refcount underflow there and this patch would not apply. Changing
+  Fixes: to 067fe038e70f (v4.17) would incorrectly pull this patch into
+  5.10.y and 5.15.y.
 
-Across active stable branches, commit 92383cef6679 is backported to
-6.1.y, 6.6.y, 6.12.y, and 6.18.y (and in 7.3.y), so [3/6]-[6/6] match
-all 6.1.y+ stable branches. Older 5.10.y and 5.15.y do not have
-92383cef6679 (hist_trigger_enable() still unlinks on failure there), and
-5.10.y does not have trace_eprobe.c, while 5.15.y matches [6/6].
+So I will not change this Fixes tag.
+
+> [Severity: Medium]
+> Does splitting this out_unreg change out of the earlier rollback commits
+> break bisectability and stable backports?
+
+As I replied to 4/6, this is intentional.
 
 Thank you,
 
