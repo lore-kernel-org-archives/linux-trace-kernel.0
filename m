@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542546;
-	b=wazevyrShMSib+9dJ69onGAWgegfkR97zWqoM+oqw31tAYtsJUWUTfWBU5sfiRTL19I6
-	 manYCMMi4KE18zLP/+xJLyFBukqANBpTZgCQFXymIdvWYEuq5JbtYuW4p5jkYXziLI7hQ
-	 ZLCWlpFMPsLwJzCQHLPYUzCBJld+0qpyDWNtkvDSzLm4/d1LYlwup8MwH1VQ+xsTnubyT
-	 9Y1/MScOw7E2uZ3mPZ+TYfxU+CCed8316Kcg4gIcolqIkv8yP3v5n4RSjoXdz5yFEOghB
-	 9LiY88RcxOSH1OHdl6xuGtxhTtBxBbHXazf8xWKmjg/lTBpkqiywn/Xg1y9BTPvfhsA==
+	t=1797546096;
+	b=EGAyktogY9PMw1T9+O9ZfPbhlWQJpxQN9dkqgQkIGFgyQ6oZbV0zJXkZEOC9CjqFcZry
+	 DI94oPt62mYnTywRWAEipY8mXUxpyOinYyW91GENbTvRzT9NYgh26uXSf4vDYAEajq8FT
+	 bq6jKlVN9E85tVeaomUAKUnyFigRo7e6eb98Wpz0eYs9XyND/hRS61pw9wHVjXLLLXqXu
+	 n7nSnZ8gEw+3PnEWQwlVbkcbGC7WTohcvvEzqUmrFYR5NCVg6pbndCAl1b7KLB3FBK2xx
+	 Is+1QLAm3LETS1EwDSdkyrPjn+MVVDqiLVvj1lVmQvMvwfLVHfEdFJkjTV5wadvnMig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542546;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Y/VI6cAt84CSSk/gmerNonddnIdvRWXN9B2Vr/k0WPg=;
-	b=DVvkmt4d6AQyF9ecKDTBJb1oXT4BxMWREOCrg1EdhzE35/ccu0Y/ioPTQyBQSyyfrEBg
-	 cWtzEkVFKSxPorcY8JzAwiElnRdfWPshZR7ZzIZI2D8LsyQ+PAC3XZ1rZo+GTjifEXLo0
-	 PrAJe9xT2woYCe7/v5tldp/DYyie9YusCYQ75MDBYhX0GuGwidJpxbA+LEr98tNcuY6m5
-	 /7t7Vrmtky0Hsha6UruS2yfc40xmkimh+k6VnjeJZGmz8IgyY/ch+/biK+Re7nYAQDOHD
-	 IK/OWBN/TMCOibjbirA1MvjbJgdXOIZ2S5JKzTArsJ3UboSxiMJnV51mrTb4HN0EF0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546096;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1CiTrSikXMoKa25EsDMSm3XA7R9Vh44R8Dsj+9eJaZk=;
+	b=v42bsVkvOTi7mb5KX1em1s5rAw6E+VNYnFD2JjxSet7FycqygUmrnzvQhKc9AsAylBLN
+	 9CjStNtTLqmNgkaGops9yWzJDWSDHaCqEcJHfWk8iNfdXHwEE3xDwJ/05i71CbZsbPo6S
+	 lp/Lm/Bud35hItJisflqGWe6DS7ocNEl6OrvjOGoFhVspMuuMv5t0wylJ4e8IZdAyti2F
+	 dFD+v9V5j2gNiqeF11kfQnwdAysxCmyPlTz1Tl3lAYnGJEs5CWA4L0PNBf+iBRpj3Jjld
+	 T6ET5lMuoj5HYHtBVj7fXsKCvO+fEhdCP5Bae9VrQmVggOE4Dhwj9OwoTTBAXj6OyMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJdADsQy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XceHo+Kw;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3F1606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382C9606A323
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382C9606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJdADsQy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5802E1F000D9;
-	Thu, 17 Dec 2026 21:22:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542546;
-	bh=Y/VI6cAt84CSSk/gmerNonddnIdvRWXN9B2Vr/k0WPg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dJdADsQy8miwj8mbN/nf/4ogiH1tSpV4xclRTTXPWEpfUKJdq+lq4GBcj2G3NcvY9
-	 S17t8Z0lGdKvmqP1gqlDXpiO6Gk6d8yhr4OrM2QyY+nWIOcFAqQANNuoPm6QlHiD9I
-	 9Sl9JZMH16O66Q/oBi5sSdJ64KiR5h9vA5hH/rgJxm5hZ+E7skZzyEZFk5+ZJQQDWZ
-	 iF/PbqZnzk12A/afL2LfNx8XcN5d8VETb08oLM5OLcOquREGbbSSfN1mro5FF+34OW
-	 yfolCv8Tvv6v/20w34yXCUfCxxe2DbUcNNtD7Z8RDtSgynW9v39jzAKDhWIZv9Wgxx
-	 tra6ixW3l+soA==
-Message-ID: <sashiko-outbox-276239@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 9/9] selftests: bpf: Adapt test for new command name
- length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
- Guittot" <vincent.guittot@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Christian
- Brauner" <brauner@kernel.org>, "Kees Cook" <kees@kernel.org>, "Shuah Khan" <shuah@kernel.org>, willy@infradead.org, mathieu.desnoyers@efficios.com, "David
- Laight" <david.laight.linux@gmail.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, akpm@linux-foundation.org, "Yafang
- Shao" <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com, "Petr
- Mladek" <pmladek@suse.com>
-Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261216-tonyk-long_name-v10-9-84c6c6e7172c@igalia.com>
-References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
- <20261216-tonyk-long_name-v10-9-84c6c6e7172c@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XceHo+Kw
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1016297f8f.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:21:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797546094; x=1798150894; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1CiTrSikXMoKa25EsDMSm3XA7R9Vh44R8Dsj+9eJaZk=;
+        b=XceHo+KwKup06NRx2S177PwNnn+13lbwtlCsASDPEA0jdD/9M+mElwcl2ALONoiehL
+         bDL9AafEGD0Mlba0nuWKc7kpJB0SImdhr6UTZcbNlMKs7z0IQ5OxjGlWTxdilo1wcB+J
+         ouCaEXpMVxt5Ju04moy+soFw2xJQ8HWEigFJ9WAOtL9qEV2sFkhYFDvT0cBTvspREaBg
+         Xe8/cZhpa+oFeT7sdX7ojwndFsZfFa9YxRgxIYHlS8whYoa3atKqUEV+34TlCGqru4mY
+         rzyFZ23/b9Fi59flUIxfSo04ejX/Tsg/4IEO3qyRpCN362GEZndprBTBr7nFTZNxt3sQ
+         ZwLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797546094; x=1798150894;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1CiTrSikXMoKa25EsDMSm3XA7R9Vh44R8Dsj+9eJaZk=;
+        b=NTz6NE57SOd38DpPc8QetPEnWED50UIgn1+sGxJc/rcQ/lGkrlrjSLWJn8p5VIOpCY
+         D/9B5Hn7+XSQHaRAizhBBTLK3bHezi5bg5qCEb1yoRjszpu05I1ACH24WLN7mlmKpx4e
+         i6RuFMw+6vWJuXtj1+70d0zWenmSEoDc4yPEg86oz7hJJ1r8fRRYhdQ2opBNeEDZhx05
+         8MBDSD7e2fLN2w1prSqDcqPwLWMh+UxaAlY4QlyCrB/hoZcF9rdLhp2xoQWViViPH/Rx
+         CmYiBT7DCvq/1D9t6V0iHgePzBHEx2MQb/iTzAC8miUihJrJDUuxn48uh9zZGEWiyvlk
+         AunA==
+X-Forwarded-Encrypted: i=1; AL+hErGAJz9/XeKdg/Jzujzpx8MIYkqza6a9CCzIxas2euzJciRp+Vh5ETS3JulWAX6hFKBN4COoMANwFNeUAacfGjpHres=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfD/iXSeGAEyR+yMVEPNBIzAIlAozRrzNDjMAytbtdM1drGtNi
+	VUGYPQygbAUPLN+fbfRnEi4SPiyPj7M1u08uFNtE7xpo6Mxq8JOdGsxd
+X-Gm-Gg: AZFdTZcM/u+oIBE22GrpsBwRpVkjWO55cIH10ClKJhp5laOzuJmzMXYsLDRIBGjFOmT
+	LxPaPdvOjR0/y29SU5oCUPtOYZ5g07A7y4Z0hc+OjfzHraOpQCDv2/o9HUpOqbXlADI7LY+Nozl
+	7vTrK4EbuFMtW2QcRmvTd+4Xlm8EXan1cmFVH0XNxvQ0+vw7MEXw6I1kVjIwfBWk/m0Leema4Nu
+	yuH1GhZIclmPzl9TaiQwWeOnLTL8+dpdBgUHkyUHcJMK2CiL7twc8zl7NU3iKUBP/aGDqM4Ubih
+	Mv8DEVlnURZnCnzKooLR4vgZ8rAMRcgu1FeQs/pXyMcQ4I0FZ8EjJyfEhC4fbdFvf0RHqQhceUy
+	uiiy7fT5+dTXU0oFMF++/PClmWMzBCKDmkzwYA9rOjSMvPVTNd/7Y0q3kBz77FhMoYUCkkUa/pF
+	rW2SEzpMbT3O28mVz7K+MHABbZI/99r8knihXPhV9OEfIDGqf6hY/dSXYno9AgUkVdx0epFIC0U
+	JgEJP4IWSPqvQOPHUS8QQPNmyrOdaEiaLuN6gssd2t0lla+cwNvTP3g9YEROEVbuMFqYIkNX1r8
+	ojsz7fimSItqSsHhOcbwGZigkFVOKTaM+s7LjtZAqLm8Ufs+oCwIaleUBTo5xWEbcx3xJuHkFQx
+	CuAQA7bncgug=
+X-Received: by 2002:a05:6000:3109:b0:4e4:64f9:46d6 with SMTP id ffacd0b85a97d-4ec205e7a68mr5731643f8f.49.1797546094411;
+        Thu, 17 Dec 2026 14:21:34 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb38a70583sm11274434f8f.15.2026.12.17.14.21.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 14:21:34 -0800 (PST)
+Date: Thu, 17 Dec 2026 22:21:33 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Liu Zhenlong <dragonliu2018@gmail.com>, mhiramat@kernel.org,
+ mathieu.desnoyers@efficios.com, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing/filter: avoid redundant strlen() in pointer
+ string filters
+Message-ID: <20261217222133.1dcd5a32@pumpkin>
+In-Reply-To: <20261217091947.7e5aa026@gandalf.local.home>
+References: <20261216073122.72937-1-dragonliu2018@gmail.com>
+	<20261217105918.08bd82eb@pumpkin>
+	<20261217091947.7e5aa026@gandalf.local.home>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -67,63 +103,44 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:22:22 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/bpf: kernel_btf_array_out_of_bounds() misses comm
-  array check
---
+On Thu, 17 Dec 2026 09:19:47 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-commit af8eaa5d4234ab05a1415225f46aedd85c7ce874
-Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
+> On Thu, 17 Dec 2026 10:59:18 +0000
+> David Laight <david.laight.linux@gmail.com> wrote:
+> 
+> > On Wed, 16 Dec 2026 15:31:22 +0800
+> > Liu Zhenlong <dragonliu2018@gmail.com> wrote:
+> >   
+> > > Pointer string filters (char * fields and .ustring) copy the string into
+> > > a per-CPU buffer with strncpy_from_kernel_nofault() or
+> > > strncpy_from_user_nofault(), and then call strlen() on the copy to get
+> > > the length for the regex matcher.    
+> > 
+> > The comment above the call to filter_pred_fn_call() says the code is
+> > protected by either SRCU() or preempt_disable.
+> > 
+> > I don't think the former isn't enough to let you use a per-cpu buffer.  
+> 
+> Thanks for spotting this. I believe the comment is wrong. Trace event
+> callbacks are now called with preemption enabled, but the code that does
+> filtering requires preemption disabled as the event it is working on is a
+> per-cpu event, and needs to stay in on the CPU while the filter logic is
+> happening.
+> 
+> I'll go fix that comment.
 
-selftests: bpf: Adapt test for new command name length
+It is likely that is the problem...
 
-This commit updates BPF selftests that test out-of-bounds accesses to
-task_struct::comm to account for comm growing to TASK_COMM_EXT_LEN (64
-bytes).
+If the code reading the list has preemption disabled then I think the
+list update only needs normal rcu.
+But I'm not expert on the rcu calls.
 
-> diff --git a/tools/testing/selftests/bpf/progs/verifier_btf_array_access.=
-c b/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
-> index 9dc2c9a5f8b79..af7b08dec824d 100644
-> --- a/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
-> +++ b/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
-> @@ -348,7 +348,7 @@ int kernel_btf_array_in_bounds(void *ctx)
->  	return val;
->  }
-> =20
-> -/* task->comm[i], i in [0, 31]: max offset runs past comm. */
-> +/* task->comm[i], i in [64, 127]: min offset runs past comm. */
->  SEC("syscall")
->  __failure
->  __msg("invalid variable offset access into struct task_struct")
-> @@ -363,7 +363,8 @@ int kernel_btf_array_out_of_bounds(void *ctx)
->  	r1 =3D %[task];						\
->  	r1 +=3D %[off];						\
->  	r2 =3D %[i];						\
-> -	r2 &=3D 31;						\
-> +	r2 &=3D 63;						\
-> +	r2 +=3D 64;						\
->  	r1 +=3D r2;						\
->  	%[val] =3D *(u8 *)(r1 + 0);				\
->  "	: [val] "=3Dr"(val)
+David
 
-[Severity: Medium]
-Does adding 64 to r2 cause kernel_btf_array_out_of_bounds() to bypass the
-comm array bounds check and fail its __msg expectation?
+> 
+> -- Steve
 
-With r2 in [64, 127], min_off lands at offsetof(struct task_struct, comm) +
-64, past comm[64] and onto struct nameidata *nameidata.
-
-btf_struct_access() calls btf_struct_walk() at min_off before reaching
-check_variable_offset, so the 1-byte load fails on the pointer member with
--EACCES instead of logging "invalid variable offset access into struct
-task_struct".
-
-Using r2 &=3D 127 keeps min_off inside comm while pushing max_off past the
-end of the 64-byte array.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-tonyk-long=
-_name-v10-0-84c6c6e7172c@igalia.com?part=3D9
