@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487097;
-	b=IX8VLkXGFW5OOnlQCt7gzWw9BdCYrNc1OqoYnwznsM2SmB3kY9WcKV76OEswfoGZOX/B
-	 kUsIyYzjsJqUTPEsi6ThqZXGTw3b1OdsYcUmKq1jDTVGjC6dNwFC+vFfumqmXT9FYtfZl
-	 +Pj6BEgZX1dkvTuSgCj1Ow1w3bX4bRKVpOhkmdHQU+fJ059u1OrPLAgFuGKveKZ4ptx/d
-	 m1QXiPH7Dr0UnuD4Ctid9UrNNaksIV865EJobR4E1rtneCvffOE+MfglqCEgW7JmTZnoL
-	 +3KnoJiKIL2Ndc3eBP+mkpjNGvSmnkqFd17zaifAyh3TT/5gtUKh/mt1+TdTTeGJSUg==
+	t=1797487179;
+	b=nHGY+Bm8n+20+M5r+0pKCu4RaPGWXpFtiED7qeSc3rqtHvZZFntKq9njwdlxkKVcjHbu
+	 Ru1oPyiUcN35BakW22qsn5npnbI2qBAqtq+yAKkyA9uvy0n13D8D63rvKQM86sqJ+bUJo
+	 gt2qIFFV35OAgK/Zl3mSOfq9V08UgG6txpyeO7VELEUtuWq73bZyyIo+WCDPSeiO0Jb6p
+	 QCCVKlSI++sKOk5uk7oqEIa0eNc+LAIdfOLAI9dem6MtPP0s+b/E3wmLS6TezMdQGvHux
+	 QFrSDw1WbTD9L9a9QMq8oxqIDkBRclnRXGpZnVovoAeWX+7AL4S8Wo+Dm/Lw7gWmYlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487097;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GVDaoK6ABRJSeI+qq0mH+u5eFqxUV4U9NC8hVA8Df4g=;
-	b=1Ni/dgsnqc6ELqcySx9xXNAODgGhxiSMV1QP0+3a88yNy8H6BukVpgEJ4xW3osp06anP
-	 zKbrQcGMGGjrKOJMkbNlS4ZqngSIAyOLqJk9ZFt2aQL3evXlbj2cRScZoCu63m+aKDe0o
-	 2q7nAy0N9965FBT0EIm1RE7+TNmBL+WQmCBWPe7o/n2ylDaNxvVTWB6xgVN+J544NfmHw
-	 UzMaijH15WCQuTQlladKe4t1Urn6ky+kdTszWmuLzpDRpr5PcAouZjvEEbAICBQ09KG/0
-	 NoItIaJzUHaDsx4hh4TruIty5arLD5vHxqkWm2WeHtCtOSb57X311pLyIEEUdg5MWjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487179;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dpVepoWKQRN5yOflS/ThWMVDiQULtuyKKpnQEYMvdnI=;
+	b=Ow/p/D6n15IZXASni7Mb9OKebHClAS24qKFMxUjQr1YWH5jVjxN4lU50/n3TL3DjVknu
+	 +nMWIpsko5uhJo1AXOkxExmIfLw4fpk5wfy1U4Y/YkztanSYBavHiT5k48/Gd+ZIIoww/
+	 U9Uk3cYNQeQdeCvdx2JdVHrhIG7yblrx+0e6hEFoM+6JtFiWo5ciaM0PwD8IL5OvF98W0
+	 9AQzxJciu7g3gcubTpykUyS5qjp7D/RMrG/17RNTZnx3m+S3S2+5rZVfjk9jYddsRTUcC
+	 EFHyo3UBBnuAVq1cqJ0nq0NZcd2CQJHdeSeQ8UnSc4xqkfaJx76fa2/P0U89oE6xFPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljW4H8us;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UmwZKu2u;
+	arc=none smtp.remote-ip=95.215.58.224
+Received: from mta1.migadu.com (out-224.mta1.migadu.com [95.215.58.224])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7912606A31D;
-	Thu, 17 Dec 2026 05:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C300606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C300606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljW4H8us
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9FB1F00936;
-	Thu, 17 Dec 2026 05:58:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797487097;
-	bh=GVDaoK6ABRJSeI+qq0mH+u5eFqxUV4U9NC8hVA8Df4g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ljW4H8uskqXgAtEE6tPkEmaPisaFvtyP8S2yULk/UcmYWUVhynxv82MaZUeuIDpph
-	 E3HiR2eOA6P/cR8cnNccGSE0ZdcJ/eilQKSoIcrI1y8GGiv+APIQHV3uqEHfoJw6+d
-	 PF7aXTHivPL4SAxhTlWrQUlQvt8iSYDcrUtsNRt9e1tQgmoibmjm1IqXZO7Ya2it9T
-	 UBJkwuJBciGbvF6hYonaI2/gwny8HvC3YuKJd2uZVwLEKWf0NqySOzPzMHze7J30Eg
-	 648LXa/BcLHd6ozjxVW/CdSl2mxtpifgLbgDbDUsQq+s91/P1oNfQfTpFqQaxTQO3W
-	 GKzNyIZzhFlag==
-Message-ID: <sashiko-outbox-274573@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v6 04/15] unwind_user: Support register rule for SP,
- FP and RA
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261217054630.1711222-5-irogers@google.com>
-References: <20261217054630.1711222-1-irogers@google.com>
- <20261217054630.1711222-5-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UmwZKu2u
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dpVepoWKQRN5yOflS/ThWMVDiQULtuyKKpnQEYMvdnI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797487176; v=1; x=1798091976;
+ b=UmwZKu2uldUiZpawFavcVRrm31i+6X1o47lUtzJ+wmpIel05k3dl2cMb1YLJlWVPbbfw+aoP
+ nO0YJEYQv3NznHyZxjoc7dzDXjzrcYDfXAkzPZTHFQbWRD8eqvNkdCggmetBu1IJ/ZnuSGTo2qu
+ pb/mOujIOP601A3+Hth0lxK4=
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bbcfe6a6e2689cd9;
+	Thu, 17 Dec 2026 05:59:36 +0000
+X-Mizu-Trace-ID: bbcfe6a6e2689cd9
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 05:58:28 GMT
+Message-ID: <179748683266.1226721.93140235968984963@linux.dev>
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: Jan Kara <jack@suse.cz>
+Cc: Theodore Ts'o <tytso@mit.edu>,
+ Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Zhang Yi <yi.zhang@huawei.com>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
+ Lingxing Guo <lingxing.guo@linux.dev>,
+ linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+In-Reply-To: <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,64 +78,54 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:58:16 +0000
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] unwind_user: unwind_user_next_common() rejects unchanged SP
-  when !ra_valid
---
+Hi Jan,
 
-commit 27479fa26f05b7f71ce16671821627fc16e36dba
-Author: Jens Remus <jremus@linux.ibm.com>
+Thanks for the review.
 
-unwind_user: Support register rule for SP, FP and RA
+I agree that ext4_fc_replay_add_range() should check EXT4_INODE_EXTENTS
+and return an error if the inode doesn't use extents. I'll add that
+check and explain the restriction in the commit message. I'll also
+look at ext4_fc_replay_del_range(), which calls ext4_ext_remove_space().
 
-This commit adds architecture hooks and generic support in
-unwind_user_next_common() for resolving UNWIND_USER_REG_REGISTER rules on
-SP, FP, and RA when state->regs_valid is set.
+For the helper, how about ext4_fc_inode_format_supported()? We also
+use it for inode and create tracking.
 
-> diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
-> index b77ba40589c46..096e7935291a3 100644
-> --- a/kernel/unwind/user.c
-> +++ b/kernel/unwind/user.c
-> @@ -187,6 +187,11 @@ static int unwind_user_next_common(struct unwind_use=
-r_state *state,
->  		if (!add_user_off(cfa, frame->sp_off, state->ws, &sp))
->  			return -EINVAL;
->  		break;
-> +	case UNWIND_USER_REG_REGISTER:
-> +		if (!state->regs_valid ||
-> +		    unwind_user_get_reg(state, &sp, frame->sp_reg))
-> +			return -EINVAL;
-> +		break;
->  	default:
->  		if (unwind_user_read_reg(state, frame->sp_rule, cfa,
->  					 frame->sp_off, &sp))
+> Why is indirect block based inode making fs fastcommit ineligible here?
 
-[Severity: Medium]
-Should the SP monotonicity check below also allow sp =3D=3D state->sp when
-state->regs_valid is set?
+Even if the block mappings haven't changed, replaying an INODE record
+can reach ext4_find_extent() without an ADD_RANGE record.
 
-kernel/unwind/user.c:unwind_user_next_common() {
-    ...
-	if (!signal && (state->ra_valid ? sp < state->sp : sp <=3D state->sp))
-		return -EINVAL;
-    ...
-}
+If ext4_iget() finds the existing inode, ext4_fc_replay_inode() calls
+ext4_ext_clear_bb(). Later it calls ext4_ext_replay_set_iblocks() for
+non-inline inodes. Both paths skip inline data but assume the remaining
+inodes use extents.
 
-On a non-link-register architecture such as x86, unwind_user_init_regs()
-leaves state->ra_valid false while setting state->regs_valid true.
+That's why I'd keep the check in ext4_fc_track_inode() for indirect
+files. I'll make this explicit in the commit message.
 
-If the topmost frame has an unchanged SP and recovers RA from a register
-(for example, an epilogue that pops the return address into a scratch
-register with CFA =3D SP + 0), this check rejects the step with -EINVAL and
-falls back to FP unwinding or truncates the stack trace.
+> Why indirect block based directories make fs ineligible as well?
 
-Because unwind_user_next_common() clears state->regs_valid alongside
-state->ra_valid after one step, permitting sp =3D=3D state->sp when
-state->regs_valid is set cannot cause an unwind loop.
+You're right that we don't track directory block allocations directly.
+The case I had in mind is a newly created inline directory on a
+filesystem without extents. It can be queued for CREAT while still
+inline, then switch to indirect blocks before we take the snapshot.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217054630.1711=
-222-1-irogers@google.com?part=3D4
+ext4_fc_commit_dentry_updates() writes an INODE record before the CREAT
+record, even if the directory isn't on the regular inode queue. So the
+format check at create time alone doesn't cover that conversion.
+
+I agree that forcing a full commit for every indirect directory update
+seems too broad. One option is to keep the directory early returns in
+ext4_fc_track_inode() and ext4_fc_track_range() and check the directory
+format in ext4_fc_snapshot_inode(). That also covers create-only inodes
+while journal updates are locked. We could then fall back to a full
+commit if the directory being snapshotted has switched to indirect
+blocks.
+
+Would that be a reasonable place to handle the conversion?
+
+Thanks,
+Lingxing
