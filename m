@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486438;
-	b=5Gr+2TxFJK2BOcIk5ISGHo+5e896d3BS5avGvlHYgW+yfiMFWhJFanvUWLMvsEPGmo3R
-	 R9N0zeK58G7B6cv08zilcjvk8Sy0i3rNQOWylF5+QJAhmBuhv/rTHmOInW/xVDtqutc7J
-	 uqr2e9bizD6AWKjH0bYq4StPlrV01/EEuwinRYsLSPcXVTNDgbbSXn5f73xLXnS51Q+DD
-	 aIX10n/YuA1iao+8+/mufeZujoVpAVPUA+rlXIWEsLsG3i5VCUp+RyndPnz0HGXTxLs0R
-	 qBUbHXDL1DFmjb6BqtCmrBhbG7jSvvhjfYS03MeMl6KPuSA+VNk4XzUIiRnLnJzD2sA==
+	t=1797486444;
+	b=g/5qGFc7XEiXBhlm/PodTfz0SfMjeTEiNkFP1zXSMgW2jrF7exPvWsCs11LJVdyBr+Io
+	 mudYkHvdqEd7tOJAQBfPQwCopMVtVfpE/ao6ScNddE6p1U1eALD/7qW3z2SwdOBNXEa5E
+	 c46rF2JtYvWx5pZl+Hy3y0wh/L0vJAWNOvgpT8M9j5RPWIv0n1kankkGgJznkUApeTn0a
+	 2A9KAPTJv1DVjLWM79urIY4/ak/BsDBZqQ37XFMJJaveVYK323ZqyiInPvQZLtmU1sNds
+	 M8Q5EQwn5HDKySnHXMtSGso11xAtLF88QjOMasKyNOfx4NyF2/UYOsPMnkv7jpfgVWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=RylcMsiXqfxmT4IyxT2FQqOWoas0sprVCmgHfuGIF1I=;
-	b=hvz2Az8e81iYSyao5Wm+L96ycaFrIPUvF3/9Omxxg691YN2pJrxQn7//TzGvOgXJnzkP
-	 9ZQmjtoWwz2Wy/pBTV+3brl9ecuxB1lpe2NQtbvHy2gAsLckwU5CvrR5zTEklTUIlWTlj
-	 mC7ei192v2v93SDAMy4KXwfki8NB7ikR0q2GbEMW+mnysGB5C2xinWGGFGcSBKm0NdL7x
-	 1dnOYeppX1B2kFGrpbqRsRhCOZZNocUhcJd5rc+1utw3S1XKFBhePXW/v/1rVav6T78Cy
-	 9tbjllv3/nXEddYH6YH3fAf7XQRC6wV4Z0IP1WbflJ4T1shcniTCASNIQPTgUzHI2bQ==
+	bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
+	b=U7OYSUDKbZ1Cs8U2da2MU83WE0JnWXoRigKA0Vu4l54lvu6mcrvUowhUUysMvPJPOLBc
+	 dG9ipLWarYKAgVBAgh24+5lsEqKvIwG9Z2I1Zwe/nF79PK6cJwwfA22AaD7XB3L3ARoih
+	 79FMdkACIBdMhiKLQwNvub3fKkV8yvVnzB+ufjKzrgwzTKeobo5Q1zLPBxWz69HZSqEin
+	 G0AWXH2l8AHNqnmyN0vY60gvsQwvW6cdi87xHuU92mIQNQVcCqGG7nGYB3DniI03MNrQ5
+	 5hB4DMt4S4aCDKAGXiCp36Td32pN9Ewlrv83MKXKaMqHK/vZNcAoLkMtyY7Q4nxG8pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=msRBwlI7;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1l6KkpL;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFD7606A321
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFD7606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1BA606A322
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F1BA606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=msRBwlI7
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b6202bd000so463329c88.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:47:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1l6KkpL
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a486ff73aso1197446eec.0
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:47:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797486437; x=1798091237; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797486442; x=1798091242; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RylcMsiXqfxmT4IyxT2FQqOWoas0sprVCmgHfuGIF1I=;
-        b=msRBwlI7L52Z1gtMGyHr2/ibnpotmmjPZMf1efO2uweupibB0qa+AZd0u7DBMRq718
-         v/5BYawPvTqD7JJmAHea5Peb/ybhUce6V2R8qwbsGTAtGDU3raz/PkIY6oq3GUyLJGPw
-         E7nEhvVRJjNKdl6xLAhBMsMWjKgRZgnvGXL+6PJVRbOHmVQbiS5hpe8tZWgQqTzwCYlI
-         qrJaC8iMPJbaYqkyoJtQmYxJDXFV5CkMFWyCJE33mnYu582gynUEBVvBCfqVPnsi33Er
-         8jZugAjs+jRce4e6UMjI1tbJhBb6Vc+btoScAv6pUEZpZtk8tF0dvpkFlHypy87GAedI
-         7IgQ==
+        bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
+        b=d1l6KkpLTgBMPd2Z4FU5gaSWc8rV043qcybkohjsgJNtlCxwPmwjPOx8jvpD6xJ7LH
+         ebbuRE9fmSoNeAWKh/gUwfy7Klw8bibZmRgp2+32+gvBvX4TOTCz1sdG1reKGG8YKOX5
+         4/GZ/CX+OR9OZCMZ5rY7S/UoJldYcfzhUu50C1ApiklEonjYBIGKszVXTht6Cu+y7UCW
+         ODB4ty/AYwq3RYYlaORzPMBKw3/h66ucQXbdjIKp2KXyU5uI0Gvkz4/g2I6takbKkERq
+         6ZoHJUpU3y6TBglFL7xhrSkaFZbz0CpNfEYuyujOwCULP5ACE1MFeLCxAnyjv83VLic0
+         r3tA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486437; x=1798091237;
+        d=1e100.net; s=20260707; t=1797486442; x=1798091242;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RylcMsiXqfxmT4IyxT2FQqOWoas0sprVCmgHfuGIF1I=;
-        b=DXlhn2Ne/rrgNV1nFfjkBDV6axWJrxytxPfsqfNemxh1yAfJvfwVISY7f4TI/W7svW
-         kaqT/QFnW2XKs4xZ7k2Mn5RH3QjoUF5/QH97ZgjyXmHF17xie0/tFaXVtb3C35tFZJyT
-         zQsnm8ipHM16uJzmQJCn4Yxof61ZOZIMxFAsQz9aX9RGnN3XxTSXMTc+vQXRNEps8o37
-         lCzMZ5GnANPzgwXJwR44sJ5ELXKYeN0kOZ82jmMGICL9vQTbU8tdg5YDgYfRZFNkEe3h
-         jEI7049ira2GYWqDcNt+IjJHMVxhxhFTmzyBEDxEJzkJ61PTp6xIP+TlyMLlQ61FnjNw
-         GwRA==
-X-Forwarded-Encrypted: i=1; AL+hErFF7ZfTApu+CsjWPDtGMYSBW2vzq99kvZ4ZzC3wddRTwfD0cJgP/eMF1GOx5QMJc7lJ3+A9jhEuYWx4XfFxGrjIbPY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHos3++dKKmmRs8zgg6RXp05ICYlOFTUCIdjXyayHVeESe066D4
-	jypMHxML8wPGtBbe/ONuXudBUAyjY2cJZ+gerI6/p7tV5MJLCWvdcSir9tnX2PyRtSKX2n9WcTj
-	g/PTpPuI5mQ==
-X-Received: from dli21-n1.prod.google.com ([2002:a05:7022:295:10b0:1a0:a0b4:204c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:695f:20b0:1b7:8522:1de9
- with SMTP id a92af1059eb24-1bc0a40d5efmr702498c88.7.1797486436401; Wed, 16
- Dec 2026 21:47:16 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:46:23 -0800
+        bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
+        b=S04ic0nMfaOX8qDSDltBrheENZDfZOuduEANWgVi3ZjuerYVYRddgWF7lR/vxYo7yE
+         fvipcDfk1pvrCdIAnPPjuwUT/m8kNdUuxZqN588ImIUqG7aAPCAqJ3Y9WFaGlSyIous6
+         sR1NBXOqlZWl7/trJGPBafF6hVu9oYnWpPgs5P3zj8mrbviloMFF0Ik2wJEy5r6QW1X3
+         m4aDWwpaMK4H+0OJgMd7i+fgFUWs7Rr9KAo8SWmIWgSi+C3yF68fH1uKvZ2Q+/kGNbUy
+         SI68Qyaw3flgmwPfkE0wj2e0mgRL01o21v94gDjCa94TBFwWDWkINvU28VGXy82/+Rvq
+         TDgg==
+X-Forwarded-Encrypted: i=1; AL+hErF4PDiR2Hu7S9hda5WKi9t8Y85RRbBP6rXzS0GwWbBtfCiZeti3ofmIxyPVhLc7Mx3Zg5up1Y44NPhNg6+Zx3RtLVU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEi1aJlw/4opTHsxHggDXYavhOxEjY+gmDR5DCMHs1iNOynYIaR
+	Z4MSuC42sL4Oo+OOozKlV2f2c7d8CZyoJqhseWSpMd3pvym6pv/rX0Bk3KgIYSwilNw5fU1md83
+	7qldczBwglg==
+X-Received: from dydn4.prod.google.com ([2002:a05:7300:7304:b0:386:2134:b328])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a2c5:b0:38a:45de:f6d6
+ with SMTP id 5a478bee46e88-38a725f2b25mr916684eec.19.1797486441743; Wed, 16
+ Dec 2026 21:47:21 -0800 (PST)
+Date: Wed, 16 Dec 2026 21:46:24 -0800
 In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217054630.1711222-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217054630.1711222-9-irogers@google.com>
-Subject: [RFC PATCH v6 08/15] riscv: unwind_user: Support Minimal DWARF CFI
- and FP user unwinding
+Message-ID: <20261217054630.1711222-10-irogers@google.com>
+Subject: [RFC PATCH v6 09/15] scripts/sbom: Treat objcopy -g and --strip-debug
+ as flags
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, rostedt@goodmis.org
@@ -101,344 +101,67 @@ Cc: jpoimboe@kernel.org, peterz@infradead.org, mingo@redhat.com,
 	dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Wire up CONFIG_HAVE_UNWIND_USER_CFI and CONFIG_HAVE_UNWIND_USER_FP on
-MMU-enabled RISC-V kernels by adding arch/riscv/include/asm/unwind_user.h
-and unwind_user_sigreturn():
+_parse_objcopy_command() lists the value-less objcopy options so the
+tokenizer does not consume the following positional argument as their
+value. -g (--strip-debug) is missing, so for
 
- - Define DWARF CFI register mappings for RV64 and RV32/compat user
-   tasks (sp=2, fp/s0=8, ra=1).
- - Provide unwind_user_link_register() reading regs->ra for leaf-frame
-   unwinding and ARCH_INIT_USER_FP_FRAME matching the RISC-V psABI
-   frame layout (CFA = s0, RA at s0 - ws, saved s0 at s0 - 2*ws).
- - Implement unwind_user_sigreturn() (and compat_unwind_user_sigreturn())
-   to validate the user rt_sigframe via access_ok() and recover pc, ra,
-   sp, and s0 from rt_sigframe.uc.uc_mcontext.sc_regs across
-   __vdso_rt_sigreturn (whose vDSO FDE omits register rules so libgcc
-   takes its instruction-matching sigcontext fallback), handling
-   sigret + 4 on topmost and nested signal frames, reading
-   mm->context.vdso once via READ_ONCE() paired with WRITE_ONCE() in
-   vdso_mremap(), and setting state->done on sigframe recovery failure
-   so unwinding terminates cleanly instead of self-stepping through the
-   empty vDSO FDE.
+  objcopy -g vdso.so.dbg vdso.so
 
+vdso.so.dbg is taken as the value of -g and vdso.so is reported as the
+input. CmdFile.get_dependencies() then drops vdso.so as a self-cycle,
+silently omitting vdso.so.dbg and the vDSO sources from the SBOM.
+
+The same already happens for arch/arc/lib/Makefile, which strips
+libgcc.a with --strip-debug.
+
+Add -g and --strip-debug to the flag options and cover both spellings in
+the savedcmd parser tests. The s390 vDSO strip rule switches from -S to
+-g in a following patch so that function symbols are kept in vdso.so.
+
+Fixes: a1a248adf1b0 ("scripts/sbom: add command parsers")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/riscv/Kconfig                   |  2 +
- arch/riscv/include/asm/signal32.h    |  9 +++
- arch/riscv/include/asm/unwind_user.h | 85 ++++++++++++++++++++++++++++
- arch/riscv/kernel/compat_signal.c    | 59 +++++++++++++++++++
- arch/riscv/kernel/signal.c           | 71 +++++++++++++++++++++++
- arch/riscv/kernel/vdso.c             |  2 +-
- 6 files changed, 227 insertions(+), 1 deletion(-)
- create mode 100644 arch/riscv/include/asm/unwind_user.h
+ .../savedcmd_parser/command_parser_registry.py         |  5 ++++-
+ scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py   | 10 ++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index d2db8f40c616..8f3149b2b1d7 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -202,6 +202,8 @@ config RISCV
- 	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI
- 	select HAVE_STACKPROTECTOR
- 	select HAVE_SYSCALL_TRACEPOINTS
-+	select HAVE_UNWIND_USER_CFI if MMU
-+	select HAVE_UNWIND_USER_FP if MMU
- 	select HOTPLUG_PARALLEL if HOTPLUG_CPU
- 	select IRQ_DOMAIN
- 	select IRQ_FORCED_THREADING
-diff --git a/arch/riscv/include/asm/signal32.h b/arch/riscv/include/asm/signal32.h
-index 96dc56932e76..c1cbcb681aa7 100644
---- a/arch/riscv/include/asm/signal32.h
-+++ b/arch/riscv/include/asm/signal32.h
-@@ -3,9 +3,12 @@
- #ifndef __ASM_SIGNAL32_H
- #define __ASM_SIGNAL32_H
+diff --git a/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py b/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
+index a48040b2c13c..82ca0f6d91f7 100644
+--- a/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
++++ b/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
+@@ -82,7 +82,10 @@ def _parse_compound_command(command: str) -> list[PathStr]:
  
-+struct unwind_user_state;
-+
- #if IS_ENABLED(CONFIG_COMPAT)
- int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
- 			  struct pt_regs *regs);
-+bool compat_unwind_user_sigreturn(struct unwind_user_state *state);
- #else
- static inline
- int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
-@@ -13,6 +16,12 @@ int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
- {
- 	return -1;
- }
-+
-+static inline
-+bool compat_unwind_user_sigreturn(struct unwind_user_state *state)
-+{
-+	return false;
-+}
- #endif
  
- #endif
-diff --git a/arch/riscv/include/asm/unwind_user.h b/arch/riscv/include/asm/unwind_user.h
-new file mode 100644
-index 000000000000..660021ae3aad
---- /dev/null
-+++ b/arch/riscv/include/asm/unwind_user.h
-@@ -0,0 +1,85 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef _ASM_RISCV_UNWIND_USER_H
-+#define _ASM_RISCV_UNWIND_USER_H
-+
-+#ifdef CONFIG_UNWIND_USER
-+
-+#include <linux/compat.h>
-+#include <linux/unwind_dwarf_cfi.h>
-+#include <linux/unwind_user_types.h>
-+#include <asm/ptrace.h>
-+
-+/**
-+ * unwind_user_word_size() - Return the user-space word size in bytes on RISC-V
-+ * @regs: User-mode register state.
-+ *
-+ * Return: 4 for RV32 compat user tasks, or sizeof(unsigned long) otherwise.
-+ */
-+static inline int unwind_user_word_size(struct pt_regs *regs)
-+{
-+	if (IS_ENABLED(CONFIG_COMPAT) && is_compat_task())
-+		return 4;
-+	return sizeof(unsigned long);
-+}
-+
-+/**
-+ * unwind_user_link_register() - Fetch the user link register (ra/x1) from @regs
-+ * @regs: User-mode register state.
-+ * @ra: Output link register value.
-+ *
-+ * Return: Always true on RISC-V.
-+ */
-+static inline bool unwind_user_link_register(struct pt_regs *regs,
-+					     unsigned long *ra)
-+{
-+	*ra = regs->ra;
-+	return true;
-+}
-+
-+#define unwind_user_link_register unwind_user_link_register
-+
-+/**
-+ * unwind_user_cfi_arch() - Populate RISC-V DWARF register numbers
-+ * @ws: User word size in bytes (4 for RV32, 8 for RV64).
-+ * @arch: Output DWARF CFI architecture descriptor.
-+ *
-+ * Return: true if @ws is 4 or 8, false otherwise.
-+ */
-+static inline bool unwind_user_cfi_arch(unsigned int ws,
-+					struct dwarf_cfi_arch *arch)
-+{
-+	if (ws == 8 || ws == 4) {
-+		*arch = (struct dwarf_cfi_arch){
-+			.ws	= (u8)ws,
-+			.sp_reg	= 2,	/* sp (x2) */
-+			.fp_reg	= 8,	/* s0/fp (x8) */
-+			.ra_reg	= 1,	/* ra (x1) */
-+		};
-+		return true;
-+	}
-+	return false;
-+}
-+
-+bool unwind_user_sigreturn(struct unwind_user_state *state);
-+#define unwind_user_sigreturn unwind_user_sigreturn
-+
-+#endif /* CONFIG_UNWIND_USER */
-+
-+#ifdef CONFIG_HAVE_UNWIND_USER_FP
-+
-+/*
-+ * Standard RISC-V psABI frame record stores {saved_s0, saved_ra} at
-+ * [s0 - 2 * ws, s0), with s0 pointing to the caller's stack pointer (CFA).
-+ */
-+#define ARCH_INIT_USER_FP_FRAME(ws)			\
-+	.cfa_rule	= UNWIND_USER_CFA_FP,		\
-+	.cfa_off	=  0,				\
-+	.sp_rule	= UNWIND_USER_REG_SAME,		\
-+	.ra_rule	= UNWIND_USER_REG_OFFSET,	\
-+	.ra_off		= -1 * (ws),			\
-+	.fp_rule	= UNWIND_USER_REG_OFFSET,	\
-+	.fp_off		= -2 * (ws),
-+
-+#endif /* CONFIG_HAVE_UNWIND_USER_FP */
-+
-+#endif /* _ASM_RISCV_UNWIND_USER_H */
-diff --git a/arch/riscv/kernel/compat_signal.c b/arch/riscv/kernel/compat_signal.c
-index cf3eb33a11e4..e8518582a994 100644
---- a/arch/riscv/kernel/compat_signal.c
-+++ b/arch/riscv/kernel/compat_signal.c
-@@ -5,6 +5,7 @@
- #include <linux/uaccess.h>
- #include <linux/syscalls.h>
- #include <linux/linkage.h>
-+#include <linux/unwind_user.h>
+ def _parse_objcopy_command(command: str) -> list[PathStr]:
+-    command_parts = tokenize_single_command(command, flag_options=["-S", "-w"])
++    # Value-less options must be listed, otherwise the tokenizer consumes the
++    # following positional (the input file) as their value. -g/--strip-debug
++    # are used by e.g. the s390 vDSO strip rule.
++    command_parts = tokenize_single_command(command, flag_options=["-S", "-w", "-g", "--strip-debug"])
+     positionals = [part.value for part in command_parts if isinstance(part, Positional)]
+     # expect positionals to be ['objcopy', input_file] or ['objcopy', input_file, output_file]
+     return [positionals[1]]
+diff --git a/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py b/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
+index 93787a1cd156..1b0b4371209c 100644
+--- a/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
++++ b/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
+@@ -234,6 +234,16 @@ class TestSavedCmdParser(unittest.TestCase):
+         expected = "vmlinux.unstripped"
+         self._assert_parsing(cmd, expected)
  
- #include <asm/csr.h>
- #include <asm/signal32.h>
-@@ -243,3 +244,61 @@ int compat_setup_rt_frame(struct ksignal *ksig, sigset_t *set,
- 
- 	return 0;
- }
++    def test_objcopy_strip_debug(self):
++        cmd = "objcopy -g arch/s390/kernel/vdso/vdso.so.dbg arch/s390/kernel/vdso/vdso.so"
++        expected = "arch/s390/kernel/vdso/vdso.so.dbg"
++        self._assert_parsing(cmd, expected)
 +
-+#ifdef CONFIG_UNWIND_USER
-+/**
-+ * compat_unwind_user_sigreturn() - Unwind an RV32 compat vDSO rt_sigreturn frame
-+ * @state: Current user unwind state.
-+ *
-+ * Return: true if @state was at the compat vDSO __vdso_rt_sigreturn trampoline
-+ * and advanced to the interrupted 32-bit user context, false otherwise.
-+ */
-+bool compat_unwind_user_sigreturn(struct unwind_user_state *state)
-+{
-+	struct mm_struct *mm = current->mm;
-+	struct compat_rt_sigframe __user *frame;
-+	struct compat_user_regs_struct cregs;
-+	unsigned long sigret;
-+	void *vdso;
++    def test_objcopy_strip_debug_long(self):
++        cmd = "objcopy --strip-debug arch/s390/kernel/vdso/vdso.so.dbg arch/s390/kernel/vdso/vdso.so"
++        expected = "arch/s390/kernel/vdso/vdso.so.dbg"
++        self._assert_parsing(cmd, expected)
 +
-+	if (!mm)
-+		return false;
-+
-+	vdso = READ_ONCE(mm->context.vdso);
-+	if (!vdso)
-+		return false;
-+
-+	sigret = (unsigned long)COMPAT_VDSO_SYMBOL(vdso, rt_sigreturn);
-+	if (state->ip != sigret &&
-+	    !((state->topmost || state->signal) && state->ip == sigret + 4))
-+		return false;
-+
-+	if (!state->sp_valid || (state->sp & 3UL)) {
-+		state->done = true;
-+		return false;
-+	}
-+
-+	frame = (struct compat_rt_sigframe __user *)state->sp;
-+	if (!access_ok(frame, sizeof(*frame)) ||
-+	    copy_from_user(&cregs, &frame->uc.uc_mcontext.sc_regs,
-+			   offsetofend(struct compat_user_regs_struct, s0))) {
-+		state->done = true;
-+		return false;
-+	}
-+
-+	if ((cregs.sp & 3U) || !cregs.pc) {
-+		state->done = true;
-+		return false;
-+	}
-+
-+	state->ip = cregs.pc;
-+	state->ra = cregs.ra;
-+	state->sp = cregs.sp;
-+	state->fp = cregs.s0;
-+	state->ra_valid = true;
-+	state->sp_valid = true;
-+	state->signal = true;
-+	state->topmost = false;
-+	return true;
-+}
-+#endif
-diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
-index 6f6f3315bc09..1daf9824e3e8 100644
---- a/arch/riscv/kernel/signal.c
-+++ b/arch/riscv/kernel/signal.c
-@@ -13,6 +13,7 @@
- #include <linux/resume_user_mode.h>
- #include <linux/linkage.h>
- #include <linux/entry-common.h>
-+#include <linux/unwind_user.h>
- 
- #include <asm/ucontext.h>
- #include <asm/vdso.h>
-@@ -589,3 +590,73 @@ bool sigaltstack_size_valid(size_t ss_size)
- 	return ss_size > get_rt_frame_size(false);
- }
- #endif /* CONFIG_DYNAMIC_SIGFRAME */
-+
-+#ifdef CONFIG_UNWIND_USER
-+/**
-+ * unwind_user_sigreturn() - Unwind a RISC-V rt_sigreturn user signal frame
-+ * @state: Current user unwind state.
-+ *
-+ * __vdso_rt_sigreturn carries an empty .cfi_signal_frame FDE without register
-+ * rules so user-space unwinders such as libgcc take their instruction-matching
-+ * sigcontext fallback. Recover pc, ra, sp, and s0 directly from
-+ * &rt_sigframe.uc.uc_mcontext.sc_regs so interrupted leaf functions,
-+ * -fomit-frame-pointer code, and alternate signal stacks unwind cleanly.
-+ *
-+ * Return: true if @state was at the rt_sigreturn trampoline and advanced to
-+ * the interrupted user context, false otherwise.
-+ */
-+bool unwind_user_sigreturn(struct unwind_user_state *state)
-+{
-+	struct mm_struct *mm = current->mm;
-+	struct rt_sigframe __user *frame;
-+	struct user_regs_struct sc_regs;
-+	unsigned long sigret;
-+	void *vdso;
-+
-+	if (!mm)
-+		return false;
-+
-+	if (IS_ENABLED(CONFIG_COMPAT) && state->ws == 4)
-+		return compat_unwind_user_sigreturn(state);
-+
-+	if (state->ws != sizeof(unsigned long))
-+		return false;
-+
-+	vdso = READ_ONCE(mm->context.vdso);
-+	if (!vdso)
-+		return false;
-+
-+	sigret = (unsigned long)VDSO_SYMBOL(vdso, rt_sigreturn);
-+	if (state->ip != sigret &&
-+	    !((state->topmost || state->signal) && state->ip == sigret + 4))
-+		return false;
-+
-+	if (!state->sp_valid || (state->sp & (sizeof(unsigned long) - 1))) {
-+		state->done = true;
-+		return false;
-+	}
-+
-+	frame = (struct rt_sigframe __user *)state->sp;
-+	if (!access_ok(frame, sizeof(*frame)) ||
-+	    copy_from_user(&sc_regs, &frame->uc.uc_mcontext.sc_regs,
-+			   offsetofend(struct user_regs_struct, s0))) {
-+		state->done = true;
-+		return false;
-+	}
-+
-+	if ((sc_regs.sp & (sizeof(unsigned long) - 1)) || !sc_regs.pc) {
-+		state->done = true;
-+		return false;
-+	}
-+
-+	state->ip = sc_regs.pc;
-+	state->ra = sc_regs.ra;
-+	state->sp = sc_regs.sp;
-+	state->fp = sc_regs.s0;
-+	state->ra_valid = true;
-+	state->sp_valid = true;
-+	state->signal = true;
-+	state->topmost = false;
-+	return true;
-+}
-+#endif
-diff --git a/arch/riscv/kernel/vdso.c b/arch/riscv/kernel/vdso.c
-index 5666cec180ac..fc942d87934f 100644
---- a/arch/riscv/kernel/vdso.c
-+++ b/arch/riscv/kernel/vdso.c
-@@ -35,7 +35,7 @@ static struct __vdso_info compat_vdso_info;
- static int vdso_mremap(const struct vm_special_mapping *sm,
- 		       struct vm_area_struct *new_vma)
- {
--	current->mm->context.vdso = (void *)new_vma->vm_start;
-+	WRITE_ONCE(current->mm->context.vdso, (void *)new_vma->vm_start);
- 
- 	return 0;
- }
+     # strip command tests
+     def test_strip(self):
+         cmd = "strip --strip-debug -o drivers/firmware/efi/libstub/mem.stub.o drivers/firmware/efi/libstub/mem.o"
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
