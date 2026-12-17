@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473166;
-	b=iYlmO3uphhAHhbL7ijygBWvd4mVUmq2PpDKVBKzLtUjByqQApVz0xzxSQHBH/wXLSQeM
-	 w5GLDANIBJtEI55jjDSDWBHJKHM1nlxjCpzCfUmsf4yo+maQOMzUIdTty7OIrvetvHJMc
-	 ul6CgVeiD5xO01GjsHSJmdX2EFQkhVniWpaJDv6SgIhRtk5ziWODMFJDlNae4wVyTXYrb
-	 c+3cE4eLJ62cpwSFPvO6Y5a06dZCKKqV9a7vNF2xnROOVE+FpM5Hmk5RsZqcpmdXBzhVX
-	 duMObM/qqsoa5V5XqFFeqmZ0fEC8KZ6MFFIvEBTef2BfTl5IO6Qnux8MJtjnU7uDvEg==
+	t=1797473232;
+	b=4co3zZSPE7Zvy5cfRC70x9I4pgNG/YqNsmU2Uta3xctmWFBj9PN93KgKGbDlDUGHBXuc
+	 UYI08M5FUo5yjNrnoP5BsSdScCiuzW/zGvjgQlwy5eKmmGMEMiWI252qjJSESwnxY4ho1
+	 h1johg37VX4jnnry8iGIPJdSCDIRzTs5RQTxi0DQXO70fiFg2YAx2Di3P62Sh4WDszwqK
+	 3qQpjmxlhbByKDam79Myrwy8L6FtZ33wstdvxJVPpCLOqy80yjCEDS1jiZSfXAW36JVms
+	 1LnNhLjuyC5ZeO/kXVZ0C6MFOnEL1T5BszAIfIvnZqYQ7MEPODdnYHNJk2H3y5Fh7Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797473232;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tczaWDLnsEwgUvq7R0iWYJg/6RjM5tSaX2ds0c/kQ7Q=;
-	b=GKQaiTgJmbM86iOVV7L3PY7u+9dQnhpoMf3NYjY+etoHSYxb+O0XwIIBgBGJO7i4Yvm2
-	 XhAMf2G82fQeftOX2MVUuzRUx63Qse5k5NYXOBPgXNgS5esQ6EdXUyFp6V1emkv8rk7pU
-	 C2SNMOfXutV/RZ1RpK3wAsJlCfXRpXLbTa5DKQWSHPO/3UfgyFW6ql1YMBXC5cuK+LPgs
-	 cnPMtlns1vzNUO/cBFmii86QqcW3oEP5CYf53Pyh4oaVAe4O10z+NfYlIbDgRQO1uKnR3
-	 1DWj0jWczeTL45MSbWu7HI4B9ep7fMnJd/dEp61B3bUpiEmibq38+9VZaAfjrBW8UAw==
+	bh=pvKoDEb3AROql/d3StqNi9DBim4sPu/0/Ge3kYwVU5I=;
+	b=Z7DW4HxEAoO92dnFxKtFnL5HR/pqpTwLrG8oarW9Hl1dbp5DcAVi+aEYMVqR2VwE2jzT
+	 fJf2EZPZ1DiN0+no3SSctUMHSPzZntudyyvhj+EWGwaVySgB+yi5isjFrhoEf7qvni4My
+	 p2VmlD5zf30hoFfY7JF3z/yay/a+PuxU7tPDAROjCgqbmscKjZtZYfXuQcvRFNecpVDA+
+	 HyPKEcF1junFJNU5JmQ/qoN1HL1w167G0MYnAeJ/DTWhHpdiwciR9y4oXl7cVxRCUwuPH
+	 LEB6nd0H59BBD7TDpWjX8rpfwXOvv1lRTkKSjZbDwRIM5qFE5mPQ07KhFGR/j+KJ94Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewIFZcaD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kabFJWJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AC0606A31D;
-	Thu, 17 Dec 2026 02:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234BE606A31D;
+	Thu, 17 Dec 2026 02:07:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewIFZcaD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEAC1F00936;
-	Thu, 17 Dec 2026 02:06:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kabFJWJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 980021F01565;
+	Thu, 17 Dec 2026 02:07:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797473166;
-	bh=tczaWDLnsEwgUvq7R0iWYJg/6RjM5tSaX2ds0c/kQ7Q=;
+	s=k20260515; t=1797473231;
+	bh=pvKoDEb3AROql/d3StqNi9DBim4sPu/0/Ge3kYwVU5I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ewIFZcaDC9UE7p1Tm+qdcN05Xpfrsp4Pu0A8ulsiC9z0LU3HTacz0cSHLD5LE5BFh
-	 09et7lNhcazdxEl7jxMOHKo+66Y0dr4UKoynEJcpqKcxIyS5i1Ryc4ORGKqwvLO6+z
-	 j01/05OMv+bf738cP54+4p+eh30yG7OIuS7K12bLLTZp7OHoY1skiGyPiSjKwN7oGZ
-	 u7TMGKRhGsBl467jCudyM5PzwUDE0G0bPuO7Do2be+PIkWnuJxkXBOdmRWiv7CGk98
-	 134gvgty9hbAWIHXAMmeU0HytcaipPzC3YgUPaiwgChjPAPUabwx2Di3KcDQEA2i9S
-	 nmMjJetTWlLlA==
-Message-ID: <sashiko-outbox-274342@kernel.org>
+	b=kabFJWJahuIgAbzsldL9vQdgInDz5XRF+x8n0zXfkDvHFBvRw0uMIdKSoB+llNfhg
+	 WbhgXpZF4JOmTPLzupezMFgQyY1klezgHkSo/XLJUmV54iO48crzDGetWJoPRNMbBi
+	 eWAONTwq1/gBEPu3EJrmtqsML4FM2jBpr2SHUHKMR7OHBqmlcQ8goXlcBN3EwZGrt0
+	 ptLtWCml1TlmQOEpVh7/tCSRJTjLakiBahMR/5alsUgfWd5OrW6ELUhYAFHORbBBQQ
+	 iV2ixFPcAjndEIwyeXlSUiSqF4CLIcOc8LOmTT7iGyz3P9S1+zxYEv8pPGG56+5ssH
+	 dYfv8hRK/5g2g==
+Message-ID: <sashiko-outbox-274345@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 2/4] selftests/bpf: Add uprobe_multi leader
- exit test
+Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Add uprobe_multi fork
+ removal test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Odin Bjerke" <od.bjerke@gmail.com>
 Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261217015555.30191-3-od.bjerke@gmail.com>
+In-Reply-To: <20261217015555.30191-5-od.bjerke@gmail.com>
 References: <20261217015555.30191-1-od.bjerke@gmail.com>
- <20261217015555.30191-3-od.bjerke@gmail.com>
+ <20261217015555.30191-5-od.bjerke@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,84 +61,74 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 02:06:05 +0000
+Date: Thu, 17 Dec 2026 02:07:11 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] selftests/bpf: double release_child() in
-  test_pid_filter_leader_exit()
-- [Low] selftests/bpf: non-async-signal-safe calls after fork() in
-  spawn_leader_exit()
+- [Medium] selftests/bpf: fork_remove_thread() calls
+  uprobe_filter_fork() after vfork()
+- [Low] selftests/bpf: fork_remove_thread() ignores vfork() child
+  waitpid() status
 --
 
-commit 41264ab5977de4751f02f2e087af9f77fab5c019
+commit 21d2db38c523badbd930cfd9590afa8ac22f4e5d
 Author: Odin Bjerke <od.bjerke@gmail.com>
 
-selftests/bpf: Add uprobe_multi leader exit test
+selftests/bpf: Add uprobe_multi fork removal test
 
-This commit adds the filter_leader_exit subtest to uprobe_multi_test to
-verify that attaching uprobe_multi to a process whose thread group leader
-has already exited still triggers the BPF program when another thread hits
-the probe.
+This commit adds the filter_fork_remove subtest to uprobe_multi_test.c to
+verify that a forked child removes an inherited pid-filtered uprobe
+breakpoint on its first hit while a vfork() child leaves the shared
+breakpoint armed for the target process.
 
 > diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c b=
 /tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-> index 7fbcfddc3cc36..bd826f36d5bac 100644
+> index bd826f36d5bac..49f3a7228b197 100644
 > --- a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
 > +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-> @@ -1212,6 +1212,133 @@ static void test_pid_filter_process(bool clone_vm)
+> @@ -1339,6 +1339,168 @@ static void test_pid_filter_leader_exit(void)
 
 [ ... ]
 
-> +	child->pid =3D fork();
-> +	if (child->pid < 0) {
-> +		release_child(child);
-> +		return -1;
-> +	}
-> +
-> +	if (child->pid =3D=3D 0) {
-> +		close(child->go[1]);
-> +		close(child->c2p[0]);
-> +		if (pthread_create(&thread, NULL, leader_exit_thread, child))
-> +			_exit(1);
-> +		pthread_exit(NULL);
-> +	}
-
-[Severity: Low]
-Can this deadlock in the forked child?
-
-test_progs sets up a SIGEV_THREAD watchdog timer in watchdog_init(), so the
-process is multithreaded at fork().  Calling pthread_create() and
-pthread_exit() here (and stdio calls in leader_is_zombie()) without exec()
-can hang on a locked libc mutex, blocking the parent in read().
-
-Using open()/read()/close() in leader_is_zombie() and exec() (or raw
-clone() with SYS_exit) would avoid post-fork libc lock hazards.
+> +static void *fork_remove_thread(void *arg)
+> +{
 
 [ ... ]
 
-> +	kick_child(&child);
-> +
-> +	ASSERT_EQ(skel->bss->test[0][0], 1, "pid");
-> +	ASSERT_EQ(skel->bss->test[0][1], 0, "unknown");
-> +
-> +cleanup:
-> +	bpf_link__destroy(link);
-> +	release_child(&child);
-> +	uprobe_multi_pid_filter__destroy(skel);
-> +}
+> +	/* a vfork() child's hit must leave the shared breakpoint in place */
+> +	pid =3D vfork();
+> +	if (pid < 0)
+> +		_exit(1);
+> +	if (pid =3D=3D 0) {
+> +		uprobe_filter_fork();
+> +		_exit(0);
+> +	}
+
+[Severity: Medium]
+Is calling uprobe_filter_fork() inside the vfork() child safe?
+
+A vfork() child runs on the suspended parent thread's stack, where calling
+any function other than _exit() or exec() is undefined behavior.  Under
+supported selftest builds such as ASAN=3D1 or RELEASE=3D1 (-O2), executing =
+an
+instrumented C function on the shared stack can corrupt the parent's stack
+frame or sanitizer state.
+
+Using clone() with CLONE_VM | SIGCHLD and a separate stack (such as
+child->stack, as spawn_child_flag() already does) would test the same
+shared-mm behavior without sharing the stack.
+
+> +	waitpid(pid, NULL, 0);
 
 [Severity: Low]
-Does this call release_child(&child) twice on the normal path?
+Should this check the waitpid() return value and the vfork() child's exit
+status, like the fork() waitpid() just above it?
 
-kick_child() already invokes release_child(), which closes the pipe fds and
-calls waitpid() without resetting child->go[], child->c2p[], or child->pid.
-Falling through to cleanup double-closes those fds and repeats waitpid() on
-the reaped PID, which can hit a reused fd or PID.
-
-Resetting closed fds to -1 and child->pid to 0 in release_child() would make
-cleanup idempotent.
+If a kernel uprobe regression kills the vfork() child with a signal
+without removing the breakpoint, discarding the status lets the parent
+continue and report success.  Checking waitpid(pid, &status, 0) !=3D pid ||
+status !=3D 0 and calling _exit(1) on mismatch would catch that.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217015555.3019=
-1-1-od.bjerke@gmail.com?part=3D2
+1-1-od.bjerke@gmail.com?part=3D4
