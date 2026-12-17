@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527895;
-	b=P6mOl7prK8Lpc8vm4udkDzBUWe4a6wywJERXRvWXA0EQlJ2a35YFrsLY8QK+jY0j8h4X
-	 GYUtyJb15LbqgaxmnD0uoN0Bb1rAcrwGAWgMtXBYUDV1/jGiRpo4idzlEKoBAvHT/gloj
-	 YgCcCV1Xs8MQxGD5QW2XU5YBqwoCaakWQaMZ15qyLPx2JfkB7ZCMVNRqU2oMdOKEe1Jqi
-	 Hkax9epvjc0+b6UdGGaLqiaI8rrT7eyUCs/spUiNS2I9i3hwrU9yYjIW71lZ6ZPIcNU2G
-	 BPK8IHiQ1ZJnazatt9dXEsG68YnX8qzBvfde8LXQ/uOaR8BYXLyyYnKYPHkq9T68EKA==
+	t=1797528294;
+	b=NZEtFfPAcN+nlUJSTuK1HfoE8iZUGHydRYroUKI10LMIkm1VmhoG88nYYtTtqzSjQl/1
+	 u+UjADlYmnTjuF1kn8dC8u0cfPzR7L+hkYyR5JvLPzrZMdYGMOSVoHENF69a03SH8qVF+
+	 dmWUAv7Zp+5yenWntLNqJO/A4zZA4dKTcTbWQwU+mob8Ady6aOyBE5Pxgg5mU+QpIV7xB
+	 mwMCkm9hbb8P8HLZW+P3lsd4IxCs+3yxr7y+7PZXAl11AqzQmk7e0Peo26hJAiKQ0fslo
+	 cl1qnxnEWL1m6URigT8qe/qbD0UQG30Y2Uq5gpEbGzohbTtTMQQa/zaX9Ua8hTiGoyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527895;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
-	b=MQiydnT9027ZRp8t9HrU5OIkXjbfjNDlkTnEo3bJydu+n/obW8lGjbFAISTqDzK597t8
-	 YBIpV08wAWGhX0Q1tbLfsqXrPCuCzJuizbUkX7NsHrQokMWWI03BRtY/ueApq4OZju+hg
-	 m8YfQNF5xBQxkHqDf5zlYHd8VHi1cK3qT/9s/RGFWT53Id7J7wjKjBN4+h4VageBmJKK6
-	 OP8W1wI+tFMDkY1/h7JeqlxAoJhnxrxbG691Gzd49wc71CEsBXbudk3LrHUDuakya6dSd
-	 5OXK46E9aJL7Xjj1Wm6HKOsM211fZUtBXdmk+RIpGlO0Z+UCzeaSXCY5Jg4Jz0/jMZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528294;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+wrIMcGayhcHLi4UK4nQFQqLBHZ6FfAOPrc2PEmUKj8=;
+	b=SFHkkNqVxHR35mB0YyeRWWWdOorT8iEtcF7XC/F6ftpSRVhw8rJOGS91H1VzR1XUD7bE
+	 ltSFr9m+qk2/wP5K9RvnHAQc/8M+uCqQXs5gYgUEvzcaqJNrn7hkCD5vc9gR6bayf50qS
+	 d/maPf+6Ua0ELVCHn2OXgCPc/PzcidWWy85f2d8OkpkFS9V9GiA7Dvt5n2F1yEO54Bq6v
+	 Eyxhb11/MvFrrTfLoLMUgYuKrhOsfkUUBegQM5RAHNDgDQSHefteffEq0Z2jGnjefZs3z
+	 gIT7f2EcWjWYSJmc4xvSUPgvkzM/nwOP2s+rtx1tRwspcdiF0+wDk9Y6XcyJvgmoPPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=NkUmbSSk;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA6F606A31D;
-	Thu, 17 Dec 2026 17:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA6F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A45606A33D;
+	Thu, 17 Dec 2026 17:24:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A45606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5A2AA1A1B03;
-	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 176E860439;
-	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 71883103C11C7;
-	Thu, 17 Dec 2026 18:17:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797527886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
-	b=tI57PyrrDeYpkhO+JsvD19plbiIJSjSygiSHwv+Yu/JF6iyZpEzCT8KMPa0H3TyFF4hqto
-	fo0ocbHjoBr7TbSsHSEi3JG19vx7IT0EZFYmYGito1eB/wfI/KkvXgLH5osuEJPSTw2tZH
-	yO8ia3JjO02gpPZXODcsXZzYed2NTD9k3sJgl7ZnIJ76tSgVfY8R0FdVmsfWNYfV+w4nb4
-	h2l5RMwMzuh8Rp0EcyKdq13Lchy1YAiJEH5FLp/sDN0G2CMWB7Kgl9dURgPYLO5fn3/TBE
-	wpzyJUJtRBcM7cNajco5q4uM0x4fQDqOV4FvpaLtHgnCpnVsN+ngD0Kbf0f2oQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk> (Mark
-	Brown's message of "Fri, 27 Nov 2026 15:03:39 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 18:17:48 +0100
-Message-ID: <878q1nddxf.fsf@bootlin.com>
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=NkUmbSSk
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id B3B8340E021D;
+	Thu, 17 Dec 2026 17:24:49 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id mq1BbO3t10Fi; Thu, 17 Dec 2026 17:24:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797528286; bh=+wrIMcGayhcHLi4UK4nQFQqLBHZ6FfAOPrc2PEmUKj8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NkUmbSSkaIT7zZwRt51KJj/W9SZKKEfZzd7S/xU+98ho+ztNrTHgC4TQRdpWYs/bf
+	 gjUnb8qsBWqDTv1xqgs4/KU5RShAIp6/yHADNkw8oinEAuwHgZHjGkYoU0I0UCIxhW
+	 vRTDGWo4TaX3MC5Ejpihz9iLbNVouT/c2zCoLZnGPAnHQvRTwkDJ7f82Ct5yBcvR6E
+	 Y2Kr2PqU1tiZIRTvUPGOigKxR6fqZpAlxxCLqvOKfFUO+OydbQ4Hk3s25TUYoIjRjV
+	 2MgJsqXW+8tBS2vDhAxPTAP41v6Ei6jHYJkySkTZyPEfEPSqDGdZzM3hsCAAGVbygO
+	 DZuqbGZ/LJ4c8ZmpLA4x70BmXviqWoR12SJKf0I3bTg2Wu0I0eOTv218j2Ks86437G
+	 sbxXN70A+NhgeFpxvseWHeATczDWfI8pvPRmBQI6ZVE2pxaOQPPb3OaAl1QMvNZl3y
+	 QRkX30OfEeqPn8T6XWfSxWY/Rc4atNJC2UQOdUgcggPN1wb7VfGSAK6fCd+Xx0D9XA
+	 W7nT9lOvMI+1WxFmA0U2z0XOwkalgC/Ph8RR3gmQ0xyR8xdWxfx9DR/eXLGBY87sBI
+	 BCs8U1WC3ogq9wCf7ExSD/Stk6EPy8nFZVdxdHHfvOA1Qi0qXLQIthjg3bgVEQuzir
+	 CLQUcVnE9w9ZmrsDk3cjRcpU=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 1265640E0149;
+	Thu, 17 Dec 2026 17:24:06 +0000 (UTC)
+Date: Thu, 17 Dec 2026 09:24:03 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Ian Rogers <irogers@google.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
+	mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com,
+	will@kernel.org, linux-arm-kernel@lists.infradead.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, linux-riscv@lists.infradead.org, hca@linux.ibm.com,
+	gor@linux.ibm.com, agordeev@linux.ibm.com,
+	borntraeger@linux.ibm.com, svens@linux.ibm.com,
+	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
+	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
+	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
+	linux-kselftest@vger.kernel.org, acme@kernel.org,
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
+	wnliu@google.com, dylanbhatch@google.com
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
+ unwinding
+Message-ID: <20261217172403.GAayQas_WzDvCvkfjs@fat_crate.local>
+References: <20261217054630.1711222-1-irogers@google.com>
+ <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+ <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+ <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
+ <20261217085607.24ae69f8@gandalf.local.home>
+ <20261217105937.13df4392@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -102,42 +100,43 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Disposition: inline
+In-Reply-To: <20261217105937.13df4392@gandalf.local.home>
 
-Hi Mark,
+On Thu, Dec 17, 2026 at 10:59:37AM -0500, Steven Rostedt wrote:
+> If you want, just send them to LKML and linux-trace-kernel@vger.kernel.org
+> and leave off everyone else to not bother them. That way they will still get
+> reviewed by sashiko and I'll have easy access to them via patchwork.
 
-> Please do not stack serieses on top of of each other like this,
-> especially not enormous ones like this.  It makes it far too difficult
-> to track what is going on.
+I wonder if we should do something like that more: CC only a mailing list and
+people can b4 it from lore at their convenience. I actually do that when
+reviewing stuff - I b4 into a separate mbox which doesn't move all the
+time due to new crap arriving constantly.
+ 
+> I'm surprised that the x86 mailing list doesn't have a patchwork component.
+> Well, I'm not really surprised, as I know the x86 maintainers hate web
+> interfaces ;-)
 
-These were marked RFC, I didn't thought you would try to apply them, I
-instead wanted to show off what was going on since it is a pretty
-impacting series.
+You can sell that new contraption to me next time we meet over beers. :-P
+ 
+> But what is really nice about patchwork, is that it only displays the last
+> version, so if someone does send 10 versions in one day, only the last one
+> is displayed. Hence, I'm more immune to the multi-sends than others are. :-)
 
-The series is now independent and has no more dependencies.
+Yes, my little special snowflake. :-) :-) :-)
 
-Based on the feedback I received, I decided to go a little bit further
-and I would like to completely get rid of the notion of 'dummy byte'
-which is a real pain and is mostly incorrect due to the concepts of
-buswidth and DTR which are imprecise during those dummy cycles. Instead
-of doing a partial transition like in the v2 of the RFC, I am now
-preparing a complete transition. This means, each and every controller
-driver that implements spi-mem operations is impacted.
+  [ I'm appending three smiles so that this does not get misunderstood by CoC
+    watchdogs. ]
 
-At this stage the series is like this:
-- 6 spi-mem changes to adapt the core to the concept of dummy cycle
-- 66 convertion patches to use dummy cycles in all relevant spi-mem
-  controller drivers
-- 3 patches to convert SPI NOR and SPI NAND to producing dummy cycles
-- 1 last patch entirely dropping support for dummy bytes
+But yeah, I can paste our ML rules a gazillion times to people but it doesn't
+really work. No one reads or cares about our documentation. It is time for
+me to start enabling mailbox rules and filter out crap... no matter how much
+I hate the idea.
 
-The series is big, but except the core changes (about 10 patches) which
-are a bit thicker, the others are not so complex. I kind of dislike
-partial transitions that last indefinitely, so I am more in favor of
-keeping these patches grouped, but I know the feeling when receiving
-'patch bombs' like that. So let me know how you think this should be
-handled.
+Thx.
 
-Thanks,
-Miqu=C3=A8l
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
