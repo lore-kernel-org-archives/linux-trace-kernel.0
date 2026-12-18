@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797617067;
-	b=nv4in/eAV+/GUAb7Np/HiJ/wt+dbfTtd7zwfoEYoWRoDh6mEomOzymYFoLLni1lFKkrN
-	 D4IDfXjRyuO2g7pPZEjbVRT/KPRvbG/GVCw8eMbvIclOPYVCIiMaQOIQ/qT2LQClXbopt
-	 W/xY8Ap6Auw+2PK+KCQ3isRWt+TXo9YrFUUQEcgnq8Vvgu3yadGYm8AkkqHKG9CM+j1U3
-	 i65lzGSysZVW7WqdgZP9wDBK1/wQUd2ryBZ7D0HHFI2i1z6zmyls5BXJy6eU6Vd6XGAQO
-	 IboXyzEiz5sBUeV7LWigwozCTZd8EjtW9bnMO3JKEP/drZqSLfibnEPZLk9pjPb688A==
+	b=vFm4USPTO8IosZ95ZcNrkqQqshCu/YdggzOgUgJhSh9wDjlq1w/LkAyoeCkryTapbR9i
+	 H3ZdDJHzUgrKRQ3fIAZG1UQKnQU1CuvybLi4GIEG3gm1fsUKpcs3MasNYWMTLAEknAP8G
+	 fuFqmRtE00HUSvzjZhX2tgAVXJ2CcjtPetWVViFawAc0mek168pET85NkMGU+XhUxxCL+
+	 exj61oAGuNS+Z0JP93h3EXV1WANn+Gw20DncS/j1LXmvw4DSZ8eOdaFn3vKT4M6+JYLsA
+	 P16DUmuJU43HR4RY+cGiaIrKPoqJb3RLi824NfAQNhI+9a78b2T4AM66n/awVLtYwIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797617067;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+x4C+XF3px21DOCtwZO9MMYfyzbJ5IfaJh/8k4vXyIw=;
-	b=J87nlBCzVX8lVTp/AP9U8QT0yXzGi1FyJAC+LFh0jZIEFaJFQpFvkpSqifgwfvtYIsh9
-	 RaoGXHljp5Qv54qGmk97XBW8huh0IL54YbuWYqEZ5lm98k8sZDipVqXOnCXQTqHlFd10r
-	 f4UQts4Bs7VU5uID+9UaOJ2pKldUDxhAYxdySfIqX1abDXk8BW7jMcNNPeGM9cpLJRrYU
-	 IfSBYCV8a34mjAYniwutqqy8j5XaUkvy+z4B4GMDsocxF6wIbvp4b1pqKRp/mOoodqXv5
-	 slvsmiYWCo9sA58NbUFne1YenBdzQXv3joOamgDOET78GI12/heLQyPEdvGHpXfQ2Xg==
+	bh=vEV4D25Fhgpamh0TEtdFCQ0DYhMSM/brWERtwZMU4HM=;
+	b=OqTAqtgnwsz/EobLKHS1pdHmGiOlc4GwV8jWkYL7Pl5w47r4ftFjx5iYomg+BAYTTRov
+	 BKVrg5dV9pof9M6sLkD0rfTpbrMcGnMkLucHT/05YKQjoYj6EnHTRlPZDHGfj525Dfrjf
+	 gsNNLCksesnWsrB2dpaL2mVzQXRN1+d5EPAI1FTH3/tRaCkPUpmIHwCbllP39O+yBE7Mr
+	 JTkkwaxmeHvjMkRSHC+Z9F/i2v/76GsFvthz6bE3WNNSI8CfbkmZ2L2bfZDLsnFgk1or/
+	 9hPGDMbSnXhvluaVliQWPw/Ufl8Rza/4OUuX8Nfvc7YokyO5CX86y8leeBvrTRRLcLQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRYiMnox;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO79CB0N;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55699606A33D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C70606A336;
 	Fri, 18 Dec 2026 18:04:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRYiMnox
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO79CB0N
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797617066;
-	b=aH3o+EaPMTUxsxakR/0CgqhQpgEuN6PcVAiOQ2+pDWJHD8v5t2Irz1R+dLoJ+770uJm7
-	 mDB9h3UV/u+QZn2GQoYNlEhsc3sHI5fghyqC7ZIwiOXkn0sUDKv/axbC6TDNpiuMlNKjc
-	 2fRb6IHW4wt8XN//fDcYDT1IepDQJTfm4J8rVjHiF+aLkzrlDEaS+u8cVvOfVW55Fee+a
-	 iJxsYUXls3FnOMCd0FeJYTuObNAOHygMcHcNuVrO4EZZ9Mp02VCW4ptujb2UhDjXyTJt3
-	 R0+4kxZf5lFprUJFGXbOcRJ4THEfCP/A4wg1MeKblL9jmdiMVobt8jKfwS6Z3yI3Mbw==
+	t=1797617067;
+	b=jQFvqqsjkL7FGaiy1yRo7sixkeNfLgiUZzk/bsP10XU7TO63Eqojj/NmCBZ+ltgm4grY
+	 EYMc3KRoBgZ73+BOKLMuPQcNtPr0aE17X8QY5LxzjcrXHicQYXlcjbaKa1+We+IRbrR8O
+	 2/1G7qpNerVZWJtgUHX8jrODdhOyT8r1Hev0Xyh/+4ygHB5CiuBJX+0sHZNnuD/4xY690
+	 +vQpPe7waFf0TxiSckyWZghdbR5JIupszg/5XyC8GMw2XAD03876uG6rpEdTKBxdVmt4K
+	 LidY8Umc4w/InD/QlGFHrpM8s84/L3XzQceFvbW42+ZjLa/kt+ItUiK3fsOJ6iBbMcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617066;
+	c=relaxed/relaxed; t=1797617067;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+x4C+XF3px21DOCtwZO9MMYfyzbJ5IfaJh/8k4vXyIw=;
-	b=yOFzKm6traYAc2PshGWIIKBhBbm59Rd3VCtbRprsaw+9qXBF1j4liowo30661I2ybNoV
-	 6ML4JRtG4Mx2LMHrijrKZNjXOn0nvqfbTjRu9wlj93Yx1NnXlUcGQexLJ2Lw4UxsIyxud
-	 X3F53l8X/MAHuLtybJxzOYslYBcVoHS4Ru+7Q3YBVlmevP5O2uNk8nLb9X+dz9ucaFecl
-	 TJqKwinMa5wkGj3usE6cD0aRUnLTx2IDL0wCsXA26+t9Vg82UN+0Yd4+i+5uc3AATJcQ9
-	 55VsO/bP4I9Szb9JOb2K7SlpxcBy7CfXW+V4KZB3axu3J7SIhdhmx5KuL+cDMTfafaQ==
+	bh=vEV4D25Fhgpamh0TEtdFCQ0DYhMSM/brWERtwZMU4HM=;
+	b=Iv9eN510eS37faxDlgC5P35T1WrWr8b21DhWV/PMUM1A32EnYkQ5sdWDj8c/3qgTz4V7
+	 ahttoe2oXgxsmObZ9fQMMiYl6VP2rpuvsqoBivaAI9G635zL2qSBlr54WcCmqPX/VqbLD
+	 jktaWBH2gJPctSwxH+UepPO97rftWu088kqcR35uthayMUkt8U/lYHzqNjVY6wnJaEcXf
+	 eX6EHUsETSki8Ji5mh1nPYI5cjZ5jANwMcdjt6u5gkBW7jjq3D32CHBEbGlldKh3QLbb6
+	 NNa1MHHhcMr4SNug4m5P+hlYXSL1/X6DcQlSV5JU9lXkpyz0P86jogOsNq9YCJ7+b4g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 31F961F000DC;
-	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 413EA1F000D9;
+	Fri, 18 Dec 2026 18:04:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617066;
-	bh=+x4C+XF3px21DOCtwZO9MMYfyzbJ5IfaJh/8k4vXyIw=;
+	s=k20260515; t=1797617067;
+	bh=vEV4D25Fhgpamh0TEtdFCQ0DYhMSM/brWERtwZMU4HM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FRYiMnox6qKI3oOzvGthNFagqAt1t216kwbAsq7xbRpzAP5Xxc4GUovGLNUyNYJWl
-	 J1pZPPAzdhjS7uZn3PaQvDp96BY8l2LvVGD5as9wqem8ooU6zGjOuFV6Jt2pte7Kc7
-	 mmqTWrcM3YWdNaXB5qF/AZkJj72ACmcSsGGDVw8Y6wCl/mrzst4uyH/+JnCoXJWctg
-	 GwyET/12yZGMOfr0ZpAcYTdex8kIw9Vi1N5AXrEKNA48dPQS0bZ+QqOXVyhTS7PzIa
-	 SUcgJ/LmPLKBPwgK360FeYUdTIvj8kTasc7507V7nnObngLwc2Gdcl6gw6uPhkbbt+
-	 Zy+x0nhU/t03w==
+	b=lO79CB0NKyyXLgoivh56YPjxnc9EH3uo739G8RMSQNAVLRxASrkUK/wzT4us7vGNY
+	 s0ipJRz9Pk1/HZmR2LlDqkdTjgOO9KRckxeLdoyq9vWwixG/5pi+7//dpu7tXrUAa/
+	 v8Yn3LMBV9GvUXN5SA4tNuM6sFRk4mFcPmDAPVZy3UxvKFLUm/FSSegCZWnkMT71Og
+	 q9rYpNRa+njJjUQVRYcdzKlMT0BKMXh6LEJkI3hbTlh4eS1Gf2WEXPTlYQnclYI1Tt
+	 lich1p84gKidK0ixsDdr4FfTB7jd7+iKTZ5T6oIZ7wlkGjPzzreTjx+uQLhszl2AaP
+	 kxLbGLxF/IRNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B379A55442;
-	Fri, 18 Dec 2026 18:04:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B503F55452;
+	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:04:24 -0700
-Subject: [PATCH v4 3/7] static_call: Add static_call_batch API
+Date: Fri, 18 Dec 2026 11:04:28 -0700
+Subject: [PATCH v4 7/7] selftests/ftrace: Add concurrent static_call and
+ jump_label batch test
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-tracepoint-batch-v4-3-332f72c47853@gmail.com>
+Message-Id: <20261218-tracepoint-batch-v4-7-332f72c47853@gmail.com>
 References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
 In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -101,11 +102,11 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
  linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org, 
  Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=14564;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=4147;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=ZjBjFAxlJEq8SWS1O3eagL9m0jOOTDoSoNODQYv9Nvs=;
- b=gWDjvdfDLAvw5XesfENDo+7Oy9QG86/DiXKda8mQjtKB4d9UC+b3KZ1hIH0v5vf7xlQ/H6w6S
- 0SGXH3mIDXcBHZP9T0fCKzFE7gkQGXbFBCgdYs9++08GUu1TBjHpZNA
+ bh=gOO+sGoqA2K0b6JkwMwBNBSxkhHLjJybZURrLgKqqRk=;
+ b=p2hTG70FEkJONPsUWFM24evDINM/VZaLOR9xC8n7DUv01tVsBb2/87cLZx2EIyPatIl2882mZ
+ OJ2gBYWo2PyA7g6xIGncaieKGkJvdLeEngdFaa7iRtGt4cKKzaKKdlY
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -116,473 +117,152 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-Updating inline static calls currently flushes each trampoline and
-callsite separately, and callers updating many static calls in a loop
-(such as mass tracepoint registration) pay cross-CPU text-poke IPIs
-on every callsite.
-
-Add static_call_batch_begin/end() and DEFINE_LOCK_GUARD_0(
-static_call_batch, ...) mirroring static_key_batch:
-
-1. Track batch_owner under cpus_read_lock(), static_call_mutex, and
-   text_mutex (when HAVE_STATIC_CALL_BATCH is enabled; batches do not
-   nest), and add internal static_call_batch_lock() / unlock() helpers
-   so __static_call_update() reuses the held batch lock and defers
-   arch_static_call_transform_apply() until static_call_batch_end().
-
-2. Track queued keys in static_call_queue[] after all
-   static_call_transform_queue() calls (including !static_call_initialized)
-   so mid-key overflows do not evict the key, and flush via
-   static_call_flush_key() when revisiting an already-queued key in the
-   same batch.
-
-3. Convert static_call_init() and static_call_module_notify() to
-   static_call_batch, skipping IPIs when no pokes were
-   queued, skipping built-in __exit sites (!kernel_text_address(),
-   with WARN_ONCE() on non-init sites) during post-boot
-   static_call_force_reinit(), and adding test_static_call_batch_late()
-   under CONFIG_STATIC_CALL_SELFTEST to exercise live batching and
-   mid-key overflow+revert.
+Add an ftrace selftest that concurrently toggles mass set_event
+enable/clear (static_call_batch via tracepoint_batch) and
+function_graph tracing (static_call_update) against dynamic_debug
+pr_debug enabling/disabling (static_key_batch under jump_label_mutex),
+then verifies set_event enable/clear counts, to catch cross-subsystem
+races on x86 text patching.  Enable CONFIG_DYNAMIC_DEBUG=y in
+tools/testing/selftests/ftrace/config so kselftest-merge kernels run
+the test.
 
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- include/linux/static_call.h |  11 ++
- kernel/static_call_inline.c | 303 ++++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 290 insertions(+), 24 deletions(-)
+ tools/testing/selftests/ftrace/config              |   1 +
+ .../ftrace/test.d/event/event-batch-race.tc        | 113 +++++++++++++++++++++
+ 2 files changed, 114 insertions(+)
 
-diff --git a/include/linux/static_call.h b/include/linux/static_call.h
-index 2f8a83825e62..d0a1cbe8c4d4 100644
---- a/include/linux/static_call.h
-+++ b/include/linux/static_call.h
-@@ -133,6 +133,7 @@
- 
- #include <linux/types.h>
- #include <linux/cpu.h>
-+#include <linux/cleanup.h>
- #include <linux/static_call_types.h>
- 
- #ifdef CONFIG_HAVE_STATIC_CALL
-@@ -183,6 +184,8 @@ extern void __static_call_update(struct static_call_key *key, void *tramp, void
- bool arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail);
- void arch_static_call_transform_apply(void);
- #endif
-+void static_call_batch_begin(void);
-+void static_call_batch_end(void);
- extern int static_call_mod_init(struct module *mod);
- extern int static_call_text_reserved(void *start, void *end);
- 
-@@ -267,6 +270,9 @@ void __static_call_update(struct static_call_key *key, void *tramp, void *func)
- 	cpus_read_unlock();
- }
- 
-+static inline void static_call_batch_begin(void) { }
-+static inline void static_call_batch_end(void) { }
+diff --git a/tools/testing/selftests/ftrace/config b/tools/testing/selftests/ftrace/config
+index 29f05f7c6e2c..a6f42664aba9 100644
+--- a/tools/testing/selftests/ftrace/config
++++ b/tools/testing/selftests/ftrace/config
+@@ -3,6 +3,7 @@ CONFIG_BOOTTIME_TRACING=y
+ CONFIG_BPF_SYSCALL=y
+ CONFIG_DEBUG_INFO_BTF=y
+ CONFIG_DEBUG_INFO_DWARF4=y
++CONFIG_DYNAMIC_DEBUG=y
+ CONFIG_EPROBE_EVENTS=y
+ CONFIG_FPROBE=y
+ CONFIG_FPROBE_EVENTS=y
+diff --git a/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
+new file mode 100644
+index 000000000000..7d5a315b3928
+--- /dev/null
++++ b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
+@@ -0,0 +1,113 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# description: event tracing - concurrent static_call and jump_label batching
++# requires: set_event function_graph:tracer
 +
- static inline int static_call_text_reserved(void *start, void *end)
- {
- 	return 0;
-@@ -343,6 +349,9 @@ void __static_call_update(struct static_call_key *key, void *tramp, void *func)
- 	WRITE_ONCE(key->func, func);
- }
- 
-+static inline void static_call_batch_begin(void) { }
-+static inline void static_call_batch_end(void) { }
-+
- static inline int static_call_text_reserved(void *start, void *end)
- {
- 	return 0;
-@@ -353,4 +362,6 @@ static inline int static_call_text_reserved(void *start, void *end)
- 
- #endif /* CONFIG_HAVE_STATIC_CALL */
- 
-+DEFINE_LOCK_GUARD_0(static_call_batch, static_call_batch_begin(), static_call_batch_end())
-+
- #endif /* _LINUX_STATIC_CALL_H */
-diff --git a/kernel/static_call_inline.c b/kernel/static_call_inline.c
-index 2b6a0d99cdbe..bf8dc80dfc83 100644
---- a/kernel/static_call_inline.c
-+++ b/kernel/static_call_inline.c
-@@ -8,6 +8,8 @@
- #include <linux/module.h>
- #include <linux/cpu.h>
- #include <linux/processor.h>
-+#include <linux/sched.h>
-+#include <linux/memory.h>
- #include <asm/sections.h>
- 
- extern struct static_call_site __start_static_call_sites[],
-@@ -41,6 +43,160 @@ static void static_call_unlock(void)
- 	mutex_unlock(&static_call_mutex);
- }
- 
-+#ifndef HAVE_STATIC_CALL_BATCH
-+static void __static_call_finish(void) { }
-+static void static_call_flush_key(struct static_call_key *key) { }
-+static void static_call_queue_key(struct static_call_key *key) { }
-+
-+static void static_call_text_lock(void) { }
-+static void static_call_text_unlock(void) { }
-+static void static_call_text_assert_held(void) { }
-+
-+static void static_call_transform_queue(void *site, void *tramp, void *func, bool tail)
-+{
-+	arch_static_call_transform(site, tramp, func, tail);
-+}
-+#else
-+
-+static void static_call_text_lock(void)
-+{
-+	mutex_lock(&text_mutex);
++do_reset() {
++	reset_tracer || :
++	echo > set_event || :
++	clear_trace || :
 +}
 +
-+static void static_call_text_unlock(void)
-+{
-+	mutex_unlock(&text_mutex);
++fail() { #msg
++	echo "$1"
++	exit_fail
 +}
 +
-+static void static_call_text_assert_held(void)
-+{
-+	lockdep_assert_held(&text_mutex);
++DD_CTL="/proc/dynamic_debug/control"
++if [ ! -w "$DD_CTL" ]; then
++	echo "$DD_CTL not writable"
++	exit_unsupported
++fi
++
++dd_prefix=
++for p in drivers/base/ drivers/acpi/ kernel/ fs/ net/; do
++	if awk -v pfx="$p" '!/^#/ && index($1, pfx) == 1 && $NF !~ /^class:/ { found=1; exit } END { exit !found }' "$DD_CTL"; then
++		dd_prefix=$p
++		break
++	fi
++done
++if [ -z "$dd_prefix" ]; then
++	dd_prefix=$(awk '!/^#/ && $NF !~ /^class:/ {
++		sub(/:.*/, "", $1); sub(/[^\/]+$/, "", $1); print $1; exit
++	}' "$DD_CTL")
++fi
++if [ -z "$dd_prefix" ]; then
++	echo "no dynamic_debug callsites"
++	exit_unsupported
++fi
++
++saved_dd=$(awk -v pfx="$dd_prefix" '
++	!/^#/ && index($1, pfx) == 1 && $3 ~ /p/ && $NF !~ /^class:/ {
++		print "file " $1 " +p"
++	}' "$DD_CTL")
++
++# Stress concurrent static_call_batch() (via set_event) and
++# static_call_update() (via function_graph) against jump_label
++# static_key_batch() (via dynamic_debug).
++cleanup() {
++	if [ -n "${pid_sc:-}" ]; then
++		kill "$pid_sc" 2>/dev/null || :
++		wait "$pid_sc" 2>/dev/null || :
++		pid_sc=
++	fi
++	if [ -n "${pid_dd:-}" ]; then
++		kill "$pid_dd" 2>/dev/null || :
++		wait "$pid_dd" 2>/dev/null || :
++		pid_dd=
++	fi
++	echo "file ${dd_prefix}* -p" > "$DD_CTL" 2>/dev/null || :
++	if [ -n "$saved_dd" ]; then
++		printf '%s\n' "$saved_dd" | while IFS= read -r q; do
++			echo "$q" > "$DD_CTL" 2>/dev/null || :
++		done
++	fi
++	do_reset
 +}
++trap cleanup EXIT
++trap 'exit 1' INT TERM HUP
 +
-+#ifndef STATIC_CALL_BATCH_SIZE
-+#define STATIC_CALL_BATCH_SIZE 256
-+#endif
++(
++	i=0
++	while [ "$i" -lt 6 ]; do
++		echo '*:*' > set_event
++		echo > set_event
++		echo function_graph > current_tracer
++		echo nop > current_tracer
++		i=$((i + 1))
++	done
++) &
++pid_sc=$!
 +
-+static struct static_call_key *static_call_queue[STATIC_CALL_BATCH_SIZE];
-+static unsigned int static_call_nr_queued;
-+static bool static_call_pokes_queued;
++(
++	i=0
++	while [ "$i" -lt 6 ]; do
++		echo "file ${dd_prefix}* +p" > "$DD_CTL"
++		echo "file ${dd_prefix}* -p" > "$DD_CTL"
++		i=$((i + 1))
++	done
++) &
++pid_dd=$!
 +
-+static void __static_call_finish(void)
-+{
-+	if (static_call_pokes_queued) {
-+		arch_static_call_transform_apply();
-+		static_call_pokes_queued = false;
-+	}
-+	static_call_nr_queued = 0;
-+}
++rc=0
++wait "$pid_sc" || rc=$?
++pid_sc=
++wait "$pid_dd" || rc=$?
++pid_dd=
++if [ "$rc" -ne 0 ]; then
++	fail "background worker failed ($rc)"
++fi
 +
-+static void static_call_flush_key(struct static_call_key *key)
-+{
-+	for (unsigned int i = 0; i < static_call_nr_queued; i++) {
-+		if (static_call_queue[i] == key) {
-+			__static_call_finish();
-+			return;
-+		}
-+	}
-+}
++# Verify mass event enable armed events and clear_events disarms them.
++echo '*:*' > set_event
++count=$(wc -l < set_event)
++if [ "$count" -eq 0 ]; then
++	fail "set_event empty after enable"
++fi
++echo > set_event
++count=$(wc -l < set_event)
++if [ "$count" -ne 0 ]; then
++	fail "set_event not empty after clear"
++fi
 +
-+static void static_call_queue_key(struct static_call_key *key)
-+{
-+	if (!static_call_pokes_queued)
-+		return;
-+	static_call_queue[static_call_nr_queued++] = key;
-+	if (static_call_nr_queued >= STATIC_CALL_BATCH_SIZE)
-+		__static_call_finish();
-+}
-+
-+static void static_call_transform_queue(void *site, void *tramp, void *func, bool tail)
-+{
-+	if (!arch_static_call_transform_queue(site, tramp, func, tail)) {
-+		/*
-+		 * Queue is full: Apply the current queue and try again.
-+		 */
-+		static_call_pokes_queued = true;
-+		__static_call_finish();
-+		WARN_ON_ONCE(!arch_static_call_transform_queue(site, tramp, func, tail));
-+	}
-+	static_call_pokes_queued = true;
-+}
-+#endif
-+
-+static struct task_struct *batch_owner;
-+
-+/**
-+ * static_call_batch_begin() - begin a static_call text-patching batch
-+ *
-+ * Acquires cpus_read_lock(), static_call_mutex, and text_mutex (when
-+ * HAVE_STATIC_CALL_BATCH is enabled) so subsequent static_call_update()
-+ * calls update key->func immediately while deferring callsite text-patching
-+ * until static_call_batch_end() or a queue flush. Must be called from
-+ * sleepable context without already holding cpus_read_lock(). Batches do
-+ * not nest.
-+ */
-+void static_call_batch_begin(void)
-+{
-+	cpus_read_lock();
-+	static_call_lock();
-+	static_call_text_lock();
-+	WRITE_ONCE(batch_owner, current);
-+}
-+
-+/**
-+ * static_call_batch_end() - flush queued static_call patches and end batch
-+ *
-+ * Flushes all deferred callsite patches via __static_call_finish() and
-+ * releases text_mutex, static_call_mutex, and cpus_read_unlock().
-+ */
-+void static_call_batch_end(void)
-+{
-+	lockdep_assert_cpus_held();
-+	lockdep_assert_held(&static_call_mutex);
-+	static_call_text_assert_held();
-+	if (WARN_ON_ONCE(READ_ONCE(batch_owner) != current))
-+		return;
-+
-+	__static_call_finish();
-+	WRITE_ONCE(batch_owner, NULL);
-+	static_call_text_unlock();
-+	static_call_unlock();
-+	cpus_read_unlock();
-+}
-+
-+static void static_call_batch_lock(void)
-+{
-+	if (READ_ONCE(batch_owner) == current) {
-+		lockdep_assert_cpus_held();
-+		lockdep_assert_held(&static_call_mutex);
-+		static_call_text_assert_held();
-+		return;
-+	}
-+
-+	cpus_read_lock();
-+	static_call_lock();
-+	static_call_text_lock();
-+}
-+
-+static void static_call_batch_unlock(void)
-+{
-+	if (READ_ONCE(batch_owner) == current) {
-+		lockdep_assert_cpus_held();
-+		lockdep_assert_held(&static_call_mutex);
-+		static_call_text_assert_held();
-+		return;
-+	}
-+
-+	__static_call_finish();
-+	static_call_text_unlock();
-+	static_call_unlock();
-+	cpus_read_unlock();
-+}
-+
-+DEFINE_LOCK_GUARD_0(static_call_batch_lock,
-+		    static_call_batch_lock(),
-+		    static_call_batch_unlock())
-+
- static inline void *static_call_addr(struct static_call_site *site)
- {
- 	return (void *)((long)site->addr + (long)&site->addr);
-@@ -136,22 +292,23 @@ void __static_call_update(struct static_call_key *key, void *tramp, void *func)
- 	struct static_call_site *site, *stop;
- 	struct static_call_mod *site_mod, first;
- 
--	cpus_read_lock();
--	static_call_lock();
-+	guard(static_call_batch_lock)();
- 
- 	if (key->func == func)
--		goto done;
-+		return;
-+
-+	static_call_flush_key(key);
- 
- 	key->func = func;
- 
--	arch_static_call_transform(NULL, tramp, func, false);
-+	static_call_transform_queue(NULL, tramp, func, false);
- 
- 	/*
- 	 * If uninitialized, we'll not update the callsites, but they still
- 	 * point to the trampoline and we just patched that.
- 	 */
- 	if (WARN_ON_ONCE(!static_call_initialized))
--		goto done;
-+		goto queue_key;
- 
- 	first = (struct static_call_mod){
- 		.next = static_call_key_next(key),
-@@ -206,14 +363,13 @@ void __static_call_update(struct static_call_key *key, void *tramp, void *func)
- 				continue;
- 			}
- 
--			arch_static_call_transform(site_addr, tramp, func,
--						   static_call_is_tail(site));
-+			static_call_transform_queue(site_addr, tramp, func,
-+						    static_call_is_tail(site));
- 		}
- 	}
- 
--done:
--	static_call_unlock();
--	cpus_read_unlock();
-+queue_key:
-+	static_call_queue_key(key);
- }
- EXPORT_SYMBOL_GPL(__static_call_update);
- 
-@@ -283,8 +439,22 @@ static int __static_call_init(struct module *mod,
- 		}
- 
- do_transform:
--		arch_static_call_transform(site_addr, NULL, key->func,
--				static_call_is_tail(site));
-+		if (!mod && system_state > SYSTEM_BOOTING &&
-+		    !kernel_text_address((unsigned long)site_addr)) {
-+			/*
-+			 * static_call_force_reinit() re-runs this after
-+			 * SYSTEM_BOOTING. Skip built-in __exit sites (not
-+			 * kernel_text_address(), never executed); see
-+			 * __static_call_update().
-+			 */
-+			WARN_ONCE(!static_call_is_init(site),
-+				  "can't patch static call site at %pS",
-+				  site_addr);
-+			continue;
-+		}
-+
-+		static_call_transform_queue(site_addr, NULL, key->func,
-+					    static_call_is_tail(site));
- 	}
- 
- 	return 0;
-@@ -445,8 +615,7 @@ static int static_call_module_notify(struct notifier_block *nb,
- 	struct module *mod = data;
- 	int ret = 0;
- 
--	cpus_read_lock();
--	static_call_lock();
-+	guard(static_call_batch)();
- 
- 	switch (val) {
- 	case MODULE_STATE_COMING:
-@@ -461,9 +630,6 @@ static int static_call_module_notify(struct notifier_block *nb,
- 		break;
- 	}
- 
--	static_call_unlock();
--	cpus_read_unlock();
--
- 	return notifier_from_errno(ret);
- }
- 
-@@ -500,12 +666,10 @@ int __init static_call_init(void)
- 	if (static_call_initialized == 1)
- 		return 0;
- 
--	cpus_read_lock();
--	static_call_lock();
--	ret = __static_call_init(NULL, __start_static_call_sites,
--				 __stop_static_call_sites);
--	static_call_unlock();
--	cpus_read_unlock();
-+	scoped_guard(static_call_batch) {
-+		ret = __static_call_init(NULL, __start_static_call_sites,
-+					 __stop_static_call_sites);
-+	}
- 
- 	if (ret) {
- 		pr_err("Failed to allocate memory for static_call!\n");
-@@ -559,8 +723,99 @@ static int __init test_static_call_init(void)
-               WARN_ON(static_call(sc_selftest)(scd->val) != scd->expect);
-       }
- 
--      return 0;
-+	scoped_guard(static_call_batch) {
-+		static_call_update(sc_selftest, func_b);
-+		static_call_update(sc_selftest, func_a);
-+		WARN_ON(static_call_query(sc_selftest) != func_a);
-+	}
-+	WARN_ON(static_call(sc_selftest)(2) != 3);
-+
-+	scoped_guard(static_call_batch)
-+		static_call_update(sc_selftest, func_b);
-+	WARN_ON(static_call(sc_selftest)(2) != 4);
-+
-+	scoped_guard(static_call_batch)
-+		static_call_update(sc_selftest, func_a);
-+	WARN_ON(static_call(sc_selftest)(2) != 3);
-+
-+	return 0;
- }
- early_initcall(test_static_call_init);
- 
-+DEFINE_STATIC_CALL(sc_selftest_fill, func_a);
-+DEFINE_STATIC_CALL(sc_selftest_overflow, func_a);
-+
-+#define SC_CALL_1(key, sum)	((sum) += static_call(key)(2))
-+#define SC_CALL_4(key, sum)	\
-+	do { SC_CALL_1(key, sum); SC_CALL_1(key, sum); \
-+	     SC_CALL_1(key, sum); SC_CALL_1(key, sum); } while (0)
-+#define SC_CALL_16(key, sum)	\
-+	do { SC_CALL_4(key, sum); SC_CALL_4(key, sum); \
-+	     SC_CALL_4(key, sum); SC_CALL_4(key, sum); } while (0)
-+#define SC_CALL_64(key, sum)	\
-+	do { SC_CALL_16(key, sum); SC_CALL_16(key, sum); \
-+	     SC_CALL_16(key, sum); SC_CALL_16(key, sum); } while (0)
-+
-+static noinline int test_sc_fill_sum(void)
-+{
-+	int sum = 0;
-+
-+	/* 232 sites to pre-fill text_poke_array near TEXT_POKE_ARRAY_MAX (256) */
-+	SC_CALL_64(sc_selftest_fill, sum);
-+	SC_CALL_64(sc_selftest_fill, sum);
-+	SC_CALL_64(sc_selftest_fill, sum);
-+	SC_CALL_16(sc_selftest_fill, sum);
-+	SC_CALL_16(sc_selftest_fill, sum);
-+	SC_CALL_4(sc_selftest_fill, sum);
-+	SC_CALL_4(sc_selftest_fill, sum);
-+	return sum;
-+}
-+
-+static noinline int test_sc_overflow_sum(void)
-+{
-+	int sum = 0;
-+
-+	/*
-+	 * 40 sites straddling the TEXT_POKE_ARRAY_MAX (256) flush boundary
-+	 * without re-overflowing on revert.
-+	 */
-+	SC_CALL_16(sc_selftest_overflow, sum);
-+	SC_CALL_16(sc_selftest_overflow, sum);
-+	SC_CALL_4(sc_selftest_overflow, sum);
-+	SC_CALL_4(sc_selftest_overflow, sum);
-+	return sum;
-+}
-+
-+static int __init test_static_call_batch_late(void)
-+{
-+	/*
-+	 * Run at late_initcall when secondary CPUs are online so batching
-+	 * exercises live smp_text_poke_batch_try_add() rather than
-+	 * text_poke_early().
-+	 */
-+	scoped_guard(static_call_batch) {
-+		static_call_update(sc_selftest, func_b);
-+		static_call_update(sc_selftest, func_a);
-+		WARN_ON(static_call_query(sc_selftest) != func_a);
-+	}
-+	WARN_ON(static_call(sc_selftest)(2) != 3);
-+
-+	/*
-+	 * Pre-fill text_poke_array with 232 sites, then overflow mid-key on a
-+	 * 40-site key and revert it in the same batch to catch key eviction.
-+	 */
-+	WARN_ON(test_sc_fill_sum() != 232 * 3);
-+	WARN_ON(test_sc_overflow_sum() != 40 * 3);
-+	scoped_guard(static_call_batch) {
-+		static_call_update(sc_selftest_fill, func_b);
-+		static_call_update(sc_selftest_overflow, func_b);
-+		static_call_update(sc_selftest_overflow, func_a);
-+	}
-+	WARN_ON(test_sc_fill_sum() != 232 * 4);
-+	WARN_ON(test_sc_overflow_sum() != 40 * 3);
-+
-+	return 0;
-+}
-+late_initcall(test_static_call_batch_late);
-+
- #endif /* CONFIG_STATIC_CALL_SELFTEST */
++exit 0
 
 -- 
 2.56.1
