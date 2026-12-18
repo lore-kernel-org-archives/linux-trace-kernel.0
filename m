@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797617068;
-	b=asqrRwOIlMChISu1DlbBDc1PttUzVf/tXIpRnnvtzK8j1JSsFy281Njm6Tu8aMTuGm76
-	 6DdfjvA57xhgtcfo2kqHUT5qrifZzcXMkXLLBfJkN1woj66FZtK3eTnFI9nKSrekjo90p
-	 2ALJTBt7jQOC5N9Cpx57wiUK3bszx+nCh47JVPEsCDvNx1pTKpoJnJuWzX4RvrzSJc3Xy
-	 qZW33SFzPCrkCY8X2UvSXDNQn/R62bueqRyibxcWjrU0l2ReUcooWvlJi9ojUCL9ZWGp+
-	 +TWg7QxFk5Zzbmod1gWeaETn+GT+JDkuVcVMjodT3n8Uiq7OPCA+C5r7bNzC79Lzaag==
+	t=1797617066;
+	b=pZIDh39WHExvxLSkeVRPK9wu4su+mvb1sPAdJ17urlOzZz8OBEfMuFsLQK5BbiUoyHtL
+	 ulND+5BQxMF5VjzieyoiLK2Ve1eTv3X79Wf7ZjuF3C9WWdPbbmGrtTmftHU0qR2yZ8byT
+	 ByXhxvSBYlLsppI7w5wm4i6KMXcMlF/NIwESQKXV5Yor1n5y+HHtBhuO702nSwHGJifQ9
+	 0L8r5jWS2YU+zQPwduHWG3Fnx//CUxrvP50ZlPLvlhUtxCdxjOCHIDrQ2A6flkiTTAfCN
+	 38tvN1Ec/Wrz8B7GgxNMp40gAeS268W+ZAgdNu1mUWr2RPfXTLpDa25K7u48VLt8oFA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617066;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
-	b=vOj55uczE+3TN/VSh9QaUn4lgMd0ITGCmZ995ulpEs9q6sAMnlcmlO50KwU+JDG6rIsn
-	 JnB5+VcZfTkpyMzSFpPTLKGTkQp3saYFOtEQsVGcIUIB2jcxlwylBiFq2RjoSnCZ+75LA
-	 O9oCRuUkhDP/p8Pv3XqLsh/TSJ12URS9FjCXje/vkq2pNXmhzS38r0BXFRAzKLAT4lqkU
-	 pCmEKW2Gv3MUzB8oV41YcrVEnjZiP1GrXKjsZpLt/Lc1J3Hhav+mAE4w3hpDPdAWqXixV
-	 bcX56Eo5PmxBshfM3vsaK/iobAr4zxb7fNuULd5ZG1S2bcw6Aft++MQqJHmjeMv0rpg==
+	bh=GdQi1w+VCZuSau6gAF8coTk89JmwPcXeC+qrb0wcAqs=;
+	b=q0zRp8CTuQkG1wcGKKGOqmvoMjIMnqLAJndGrODY6PWQIGol9UZsAOd/3Ykon56vTaDe
+	 B09VY+d/3Klj7GL+TXqmaSpWuJj04YKq3wU93/SJeg9zl8Flhl0EHk7wzpWDYWjKAdzgS
+	 g53pKuA9s+iHfuSKitjPcOT11PuMBvBVdCIgXF3SRLzcg7SaFzXOGTTUXQJxYUDV7BNOS
+	 DsovCbyJSgm64Yn2Zr1wDDUtW8WFI98MMuR8kjlZCSF/zGYea+JAfIHByEfm0m0L3LD5O
+	 78yYCD/kS9QQbiRDYhN19avXWC38QVXwYoChPG7VRAd4qMnL0P95oa3O6Jo8DG02ETQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRr1Uq1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXw1pojH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822DB606A33F;
-	Fri, 18 Dec 2026 18:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E413D606A32E;
+	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRr1Uq1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXw1pojH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797617068;
-	b=WZlC7VH9rlRm120OuB1ifYvlCXU8lVIn55nJfUHzNLSkZUOFUUUV7UJBo1h3eQzi9D4v
-	 cqQPt838odFLEb/dr8gmsRWuZM3wSc5t0Ol1RwdnfxF6+jEMl+cwwnn7P5wEsvZqduXt2
-	 uqHj0i/EPXaZduWHNL3k54Rgm3c7HqcLaqhdyS1E4WbG8EVht5vO3dvlPD+OMVXUgPjjH
-	 AyYmUipyi+FXQbvNGtEsOlmU9JpMNlDRBReBOnsujZan+gWq0M1IMQ9NjJ0yo4fhnLkQc
-	 kSs4ae65r9iLBrYvr/qJlUMxrOez9WIdP+lTib1a29t5gL5u+3d/Z4fXlZhM0rEHZRg==
+	t=1797617065;
+	b=WU3s3PLfwdXK1q6NYpbc4vX0JTsQxFBILJvafLphl4pQpZSqhoOQR6iKffyBfuPIJ/q4
+	 hqwppvKiUFLKeok53EkicQ6PiMAf3QHBSP1fN6e9KFtubyPJD6A5FItrfOB7Z2bppjZWj
+	 M/2PBh3h0E3E8EclwpHaBaxvcaTptKq/PKoZSRGZh+jEkYe3aPYBpvB2x7roOtCxpxvRy
+	 k45MZoYxbGfegUlfoet9SDC7wUX+D+mossnfPj9ejtI2bOBaHNa0AuXHAFaPFA6oBjw24
+	 t33hjLkbbrJ1rRa3Y2Bpr+wWaUSMBTS7M2PTPqLcDKL+KyAes1DVlCHRYuyDP2j+WuA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617068;
+	c=relaxed/relaxed; t=1797617065;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
-	b=JVPaBxymD+h9KwvvNh49ZmGihFau+cR3PxbiN378k2cKI2eO0y2yuAsEPv0EkVI6HLPu
-	 76uuoK/aGx8aXr5ACr3l3dGvlyPFL1GLsfpNJC+N463LPFwCI7CNDUxrK2e64/wOcIvUl
-	 iGfB1Rt7kSWiFhpKLC81qRVL5qH0bz7ofDvJAzkqAeGW49Nvus0i5iUbaNfKK3KsMNkad
-	 QeQHvm/X2zyNNY2ocnFfShlxgxapGxISIiswkUL5JJPc6MsrKskt6GdTwcpYph/ONu20M
-	 dnlgXimv+4ncCjbkh3T9JBeA5XUcsnVimjo2D7QDEJk4lEZKSN2rNtUE2gxITy81X3g==
+	bh=GdQi1w+VCZuSau6gAF8coTk89JmwPcXeC+qrb0wcAqs=;
+	b=BW8yYVLN7I29Ge8EDyfb3lafyW7Ks21xMMl5qvRcCedn4odf62xraX+8AIPlZTDT/ptl
+	 /KwhYxSdrFo9ar+U+uV9ove25P/Ue86zWGPnqgKmW2c8i00FA11H/ZB1Ksuiby7N0QtTX
+	 zHYugZaVVXJQet0dROFP0XN6aZ/nwJU5yp4zF7by7uieIHyF6HyZu7lwsGN9DJZSXioZ5
+	 Bf00OI36+vmmipLy7oN2TIMyN1H9qJPM1azpO3Xwks7bNE0cQf6fG2xeeKBfmO3UM/wHP
+	 AtAy3/WphLpAtQCF16Alvk6DKeLXbV6oSFyS4FgNapKIgX/88iD5ZOFbd+Cb7MM30XQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 052F61F000E4;
-	Fri, 18 Dec 2026 18:04:26 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B88FB1F000DA;
+	Fri, 18 Dec 2026 18:04:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617068;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
+	s=k20260515; t=1797617065;
+	bh=GdQi1w+VCZuSau6gAF8coTk89JmwPcXeC+qrb0wcAqs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ExRr1Uq1Mt8oCCo+0m0dDiKlzy803PqEWRUb/tE/4VNf2jUNSAu/Ij5kNTotMJxtN
-	 VAOeiHt5C5OgiZTS3GsftzlWCvQIaj8KntRFofAum5XYvZV0xP9Pmob336dVgnxoV9
-	 FVvNdi513GPyzGnTCI9bdDYnTUS4LJ0T7Q5TXbrCfc0k6ykZLMl+ISRElHSD5RYIVp
-	 kLz8pXDb1FJX0hzdskzpONGv8GUBRP23UNxOynJR63UWgvNMooj9WN026PA1Dprt1G
-	 ZLmXsrnpZgjg19dGWTlMRDBOw2ILK6HUSw7qDTc41EdoMVzI0KFWoWGTscq3Hu9M/Q
-	 Kh+FIHXd31jDA==
+	b=WXw1pojHm1JJ5H6w6Xg0OKerzdxrhJsX4IVqnbNi4LmGyeI8idOb7dlNIyhE6teRS
+	 hYrR6mxhAcDK4SV1jX6/jpnGqy86Fpq9sV9bEwy6SJJVjQ3y+p8vaIFpDOz7P4jU0G
+	 Vxq9UU0BTRcYcXWAco0CWr98PGLHSnhb6OubRMK3vmupW5iEQ3XqUnehzknM6rI9as
+	 Xb6DkP+20rbCTtBOBMnXR9321fpsWpTP8ktQA92CTrwe0aIEG3TQv8ilkx076pQYSm
+	 RpKTW0gdVWTNf8qWH8+uOGWta7HaCLXAtfqlxpzXS6FoXEp5OEGmZ+efEQ82yEzATW
+	 JDXu5GIDHzQTg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 752705544E;
-	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 448C155430;
+	Fri, 18 Dec 2026 18:04:24 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:04:27 -0700
-Subject: [PATCH v4 6/7] tracing: Batch tracepoint updates in
- ftrace_clear_events()
+Date: Fri, 18 Dec 2026 11:04:22 -0700
+Subject: [PATCH v4 1/7] jump_label: Hold text_mutex across static_key_batch
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-tracepoint-batch-v4-6-332f72c47853@gmail.com>
+Message-Id: <20261218-tracepoint-batch-v4-1-332f72c47853@gmail.com>
 References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
 In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -102,11 +101,11 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
  linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org, 
  Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=4622;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=5595;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=OVLaXHrkGJ0PJu4jNSAhetCkbU3dLhW0QYuLmFd6hz8=;
- b=026wuvG3VdAh5JDSLYREKRyfsMjzlPu5oIQiyvdMYYxhZqKv9ZuEop0+EgmSrvemOMxY/3ymG
- 1QnTfaBnM0EBxv/qWXY24IH10Mk02MkwxVWDKPSWfBzmdgTV34qGSA5
+ bh=o+ncVVffqG5ojIWhvgKnVxl4lOl+kEsKZIdOxHF07nQ=;
+ b=uERMLk+SEglpdN5/l9mFYe22W9WWZKZ3ARIpc0VUFTQt3jHNixYy5tqMe0si2pJmMQuTLuZLh
+ NkO5imdFaoWB9p1aoVm27cPdIb0OjjUaeINMGAyYjjh34740OpHA0zj
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -117,137 +116,173 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-Truncating set_event (such as "echo > set_event") invokes
-ftrace_clear_events() on open, which walks the trace array's event list
-and disables every event one at a time. When many events are armed,
-this triggers per-event static_call and jump_label text-poke IPIs
-even though mass enable/disable via events/enable is already batched.
+arch_jump_label_transform_queue() on x86 and riscv currently acquires
+and releases text_mutex per callsite while jump_label_mutex stays held
+across static_key_batch. That leaves x86's shared text_poke_array
+unprotected between queue() and apply() against concurrent text_poke
+batch users (such as static_call_batch).
 
-On a 4-CPU virtme-ng VM with 1,533 events enabled, truncating set_event
-drops from 14,638 CAL IPIs (29,539 on master) to 413 CAL IPIs, and
-ftracetest's toplevel-enable.tc drops from 63,477 to 6,553 CAL IPIs.
+Acquire text_mutex under jump_label_mutex across static_key_batch and
+jump_label_batch_lock() when HAVE_JUMP_LABEL_BATCH is defined, and
+assert text_mutex held in x86 arch_jump_label_transform_queue()/apply()
+and riscv arch_jump_label_transform_queue() so text_poke_array remains
+exclusively owned for the duration of a batch.
 
-Move the 256-entry queue/flush/fallback logic out of
-__ftrace_set_clr_event_nolock() into a shared ftrace_event_batch_add()
-helper that filters no-ops and updates soft-disabled state before
-queueing, and use it in ftrace_clear_events() with the batch array
-allocated before taking event_mutex.
-
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- kernel/trace/trace_events.c | 68 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 48 insertions(+), 20 deletions(-)
+ arch/riscv/kernel/jump_label.c |  3 +--
+ arch/x86/kernel/jump_label.c   | 19 ++++++++-----------
+ kernel/jump_label.c            | 38 +++++++++++++++++++++++++++++++++-----
+ 3 files changed, 42 insertions(+), 18 deletions(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index dc43a482dff7..7f35e8d9bd2d 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -1069,6 +1069,42 @@ static int ftrace_event_enable_disable_batch(struct trace_array *tr,
- 	return ret;
+diff --git a/arch/riscv/kernel/jump_label.c b/arch/riscv/kernel/jump_label.c
+index b4c1a6a3fbd2..e985d55f9258 100644
+--- a/arch/riscv/kernel/jump_label.c
++++ b/arch/riscv/kernel/jump_label.c
+@@ -41,9 +41,8 @@ bool arch_jump_label_transform_queue(struct jump_entry *entry,
+ 		patch_insn_write(addr, &insn, sizeof(insn));
+ 		riscv_patch_in_stop_machine = 0;
+ 	} else {
+-		mutex_lock(&text_mutex);
++		lockdep_assert_held(&text_mutex);
+ 		patch_insn_write(addr, &insn, sizeof(insn));
+-		mutex_unlock(&text_mutex);
+ 	}
+ 
+ 	return true;
+diff --git a/arch/x86/kernel/jump_label.c b/arch/x86/kernel/jump_label.c
+index 4a7daea5ce6e..89068499e292 100644
+--- a/arch/x86/kernel/jump_label.c
++++ b/arch/x86/kernel/jump_label.c
+@@ -120,31 +120,28 @@ void arch_jump_label_transform(struct jump_entry *entry,
+ 	jump_label_transform(entry, type, 0);
  }
  
-+static int ftrace_event_batch_add(struct trace_array *tr,
-+				  struct trace_event_file **batch,
-+				  unsigned int *nr_batch,
-+				  struct trace_event_file *file, int set)
+-bool arch_jump_label_transform_queue(struct jump_entry *entry,
+-				     enum jump_label_type type)
++bool __ref arch_jump_label_transform_queue(struct jump_entry *entry,
++					   enum jump_label_type type)
+ {
+ 	struct jump_label_patch jlp;
+-	bool queued;
++
++	lockdep_assert_held(&text_mutex);
+ 
+ 	if (system_state == SYSTEM_BOOTING) {
+ 		/*
+ 		 * Fallback to the non-batching mode.
+ 		 */
+-		arch_jump_label_transform(entry, type);
++		__jump_label_transform(entry, type, 0);
+ 		return true;
+ 	}
+ 
+-	mutex_lock(&text_mutex);
+ 	jlp = __jump_label_patch(entry, type);
+-	queued = smp_text_poke_batch_try_add((void *)jump_entry_code(entry),
+-					     jlp.code, jlp.size, NULL);
+-	mutex_unlock(&text_mutex);
+-	return queued;
++	return smp_text_poke_batch_try_add((void *)jump_entry_code(entry),
++					    jlp.code, jlp.size, NULL);
+ }
+ 
+ void arch_jump_label_transform_apply(void)
+ {
+-	mutex_lock(&text_mutex);
++	lockdep_assert_held(&text_mutex);
+ 	smp_text_poke_batch_finish();
+-	mutex_unlock(&text_mutex);
+ }
+diff --git a/kernel/jump_label.c b/kernel/jump_label.c
+index 68f2002b810e..6cc63fa71c49 100644
+--- a/kernel/jump_label.c
++++ b/kernel/jump_label.c
+@@ -119,18 +119,40 @@ static void jump_label_queue_key(struct static_key *key, bool pokes_queued);
+ 
+ static struct task_struct *batch_owner;
+ 
++#ifdef HAVE_JUMP_LABEL_BATCH
++static inline void jump_label_text_lock(void)
 +{
-+	struct trace_event_call *call = file->event_call;
-+
-+	if (!batch || !call->class || call->class->reg != trace_event_reg)
-+		return ftrace_event_enable_disable(file, set);
-+
-+	if (!set) {
-+		bool soft_mode = atomic_read(&file->sm_ref) != 0;
-+
-+		if (soft_mode) {
-+			set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+			return 0;
-+		}
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (!test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags))
-+			return 0;
-+	} else {
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags))
-+			return 0;
-+	}
-+
-+	batch[(*nr_batch)++] = file;
-+	if (*nr_batch == EVENT_TP_BATCH_SIZE) {
-+		int ret = ftrace_event_enable_disable_batch(tr, batch,
-+							    *nr_batch, set);
-+		*nr_batch = 0;
-+		return ret;
-+	}
-+	return 0;
++	mutex_lock(&text_mutex);
 +}
 +
- #ifdef CONFIG_MODULES
- struct event_mod_load {
- 	struct list_head	list;
-@@ -1193,12 +1229,16 @@ static int cache_mod(struct trace_array *tr, const char *mod, int set,
- 
- static void ftrace_clear_events(struct trace_array *tr)
++static inline void jump_label_text_unlock(void)
++{
++	mutex_unlock(&text_mutex);
++}
++
++static inline void jump_label_text_assert_held(void)
++{
++	lockdep_assert_held(&text_mutex);
++}
++#else
++static inline void jump_label_text_lock(void) { }
++static inline void jump_label_text_unlock(void) { }
++static inline void jump_label_text_assert_held(void) { }
++#endif
++
+ /*
+- * static_key_batch_begin{,_cpuslocked}() hold jump_label_mutex (and
+- * cpus_read_lock() for the non-_cpuslocked variant) until the matching
+- * _end(), and record the owning task so static_key_{enable,disable,
+- * slow_inc,slow_dec}{,_cpuslocked}() calls from that task queue their
+- * text pokes instead of applying them. Pokes are applied, and newly
++ * static_key_batch_begin{,_cpuslocked}() hold jump_label_mutex and
++ * text_mutex (and cpus_read_lock() for the non-_cpuslocked variant) until
++ * the matching _end(), and record the owning task so static_key_{enable,
++ * disable,slow_inc,slow_dec}{,_cpuslocked}() calls from that task queue
++ * their text pokes instead of applying them. Pokes are applied, and newly
+  * enabled keys publish 1, when _end() runs __jump_label_finish().
+  */
+ void static_key_batch_begin_cpuslocked(void)
  {
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_file *file;
-+	unsigned int nr_batch = 0;
- 
- 	mutex_lock(&event_mutex);
--	list_for_each_entry(file, &tr->events, list) {
--		ftrace_event_enable_disable(file, 0);
--	}
-+	list_for_each_entry(file, &tr->events, list)
-+		ftrace_event_batch_add(tr, batch, &nr_batch, file, 0);
-+	if (nr_batch)
-+		ftrace_event_enable_disable_batch(tr, batch, nr_batch, 0);
- 	clear_mod_events(tr);
- 	mutex_unlock(&event_mutex);
+ 	lockdep_assert_cpus_held();
+ 	jump_label_lock();
++	jump_label_text_lock();
+ 	WRITE_ONCE(batch_owner, current);
  }
-@@ -1497,7 +1537,8 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 			      const char *mod, char *filter)
+ 
+@@ -144,10 +166,12 @@ void static_key_batch_end_cpuslocked(void)
  {
- 	struct trace_event_file *file;
--	struct trace_event_file **batch __free(kfree) = NULL;
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_call *call;
- 	char *module __free(kfree) = NULL;
- 	const char *name;
-@@ -1505,8 +1546,6 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 	int ret = -EINVAL;
- 	int eret = 0;
+ 	lockdep_assert_cpus_held();
+ 	lockdep_assert_held(&jump_label_mutex);
++	jump_label_text_assert_held();
+ 	WARN_ON_ONCE(READ_ONCE(batch_owner) != current);
  
--	batch = kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
--
- 	if (mod) {
- 		char *p;
+ 	__jump_label_finish();
+ 	WRITE_ONCE(batch_owner, NULL);
++	jump_label_text_unlock();
+ 	jump_label_unlock();
+ }
  
-@@ -1551,20 +1590,9 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 		if (filter)
- 			ret = apply_event_filter(file, filter);
+@@ -161,20 +185,24 @@ static void jump_label_batch_lock(void)
+ {
+ 	if (READ_ONCE(batch_owner) == current) {
+ 		lockdep_assert_held(&jump_label_mutex);
++		jump_label_text_assert_held();
+ 		return;
+ 	}
  
--		if (!filter || !ret) {
--			if (batch && call->class->reg == trace_event_reg) {
--				batch[nr_batch++] = file;
--				if (nr_batch == EVENT_TP_BATCH_SIZE) {
--					ret = ftrace_event_enable_disable_batch(tr, batch,
--										nr_batch, set);
--					nr_batch = 0;
--				} else {
--					ret = 0;
--				}
--			} else {
--				ret = ftrace_event_enable_disable(file, set);
--			}
--		}
-+		if (!filter || !ret)
-+			ret = ftrace_event_batch_add(tr, batch, &nr_batch,
-+						     file, set);
+ 	jump_label_lock();
++	jump_label_text_lock();
+ }
  
- 		/*
- 		 * Save the first error and return that. Some events
+ static void jump_label_batch_unlock(void)
+ {
+ 	if (READ_ONCE(batch_owner) == current) {
+ 		lockdep_assert_held(&jump_label_mutex);
++		jump_label_text_assert_held();
+ 		return;
+ 	}
+ 
+ 	__jump_label_finish();
++	jump_label_text_unlock();
+ 	jump_label_unlock();
+ }
+ 
 
 -- 
 2.56.1
