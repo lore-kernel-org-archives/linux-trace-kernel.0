@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552110;
-	b=lRNXlxEp3lzfIbRzMfWx8kZnDuyLGhX05Fy0DYZB9WbZqcfuCenQMDD+ZjY/bfXsfQzl
-	 YSXRTa8Faz/8hwOJBqNHVfGQMSyF5QEyAeH7Yx2qxlay+MP4/dy5h3ZMwaUvjmXzRxq5o
-	 L9Shs4a9JcUfh28t2Hdj3slNkcGFKsJ1QEwqIJDZ6Hf/VqQVyO46i30mmKMxnGgMlrcsx
-	 mtDyTdh9d96njQm8RrUxM6qK/1T06GBiU9aaJEWjHzSJ2dnHX3g4Nv9MowTUIsvztMral
-	 YEndb9Kgb6XtBvaeYlM5Kkr70Vb8Dhth9kKr4TsjImlzp+IYLFjuZKcGll6AQU4NW3g==
+	t=1797555949;
+	b=XvlmdQspZYtNfHlDUoMQ58G1lzt4R1xrij8lxMQikkaSwYau++XvqWFyvDbfwqvwLH+b
+	 dvy+hEisGWF+zg9UOxQS0J2zYhlzzpAR8KyFXXJS6+EDj1nLkb8IwaKSKEtgfM6xoX6d9
+	 RAM/jBcHdrQSdTxh1uXqqwDbdLGyPPwsBXd2j9VV7NCvkkwKqgGx8eOuRs2cJ/Ghsu6VX
+	 LXxm3F4pn3OOvj2vjvGd6vWYx1g2cXnCDLfj5HkSeqQhpSEdJsJwvNlc+2upN2wEedNo/
+	 0kdX0OAX62Z4SsqJWj3+t0f0Or4/Ro3GCqQmH5+4zZNAvooSMFh+YX1r5XKdOzaMLyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552110;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CmP1ieq8TrykK6JSPXoNrCqpDjXhzZ5fuwq2A72x/sk=;
-	b=4hWpv36jb2MZ3MxOKSNJiE7a16riXcWGjryZ4mNdWIgahvW2XSMDw5OmzjfuUjB9eSf1
-	 LBbsR8s6bzRV2qr50BbKgDLykWQlptAQkGFk3UJT96wVQXN2f7kyOvhGcbpID/7rSaJb5
-	 wgYXJvkYd1PNl2AZefZxYZbVgfqOMYCbdRAAvzhLW7iaHyolVSiaOjZ8DWMluAMgOU6WJ
-	 WXPA2qfQxLVhJJoI9Zzg94th9f1yHKsVjrhxufQTYZFirJ/cGU4TX0A3JUNGD8LFf9Izv
-	 vVaiLAHor9WrAV2Mobbwa8XthH0zCQxsYcSwUCQBkSk7b/YItkdWPLAoENcmnNocnZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eG6Ffb9U+cEVB1Zp1VfBQu8OfKM3xXYA/S4yK+iRIyw=;
+	b=lz55KsY5u0cVSNtWXtq9KlbHQ2sNHULA64HylXuWPoMP+yc4EwnrVJ88GO93ak6Z+Re8
+	 copOlOfnHe+GHV6vcQTlM72wnpHox8AOw3tM7fDFPmpQzJXsiOcU5dHeg33YzOGHuYT7k
+	 M07MoocryqT8xobdE6aXTn5SK4wpXRudS+qI1mFA8av+ociz12+CQ7F6L4UFc8/Li6NOH
+	 dj16xEV2YyAdgVcoag9iJnyemXvit7gfHbhfQHIZJmcXhrwpttQ+eBh5inlf4cLFYcMhR
+	 X1/MW8Zra6WEnYpuitf3rgYhf+dnz/0X21RSW6s1YxmrQlO74o6FnjJzyk/WBDu/ZSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKezfgUl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="hAGsB8/8";
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EEC606A323;
-	Fri, 18 Dec 2026 00:01:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD9B0606A31D;
+	Fri, 18 Dec 2026 01:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD9B0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKezfgUl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A0D1F000DA;
-	Fri, 18 Dec 2026 00:01:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552109;
-	bh=CmP1ieq8TrykK6JSPXoNrCqpDjXhzZ5fuwq2A72x/sk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DKezfgUlpDPSK0whtGi8ejcZVDDJ0uLrb0+cviPbSRyVnvj1zMgtyaFGWvby4xoad
-	 u7frYSCr8W4bx9x8E2hZiJPFbmPH1WJowhmYkGN481smTOgz3UsMbLG3gBlEU5RWQl
-	 eofMZzita3d9zSOIrg0kMIesWTsOhRRlnowNMlW5SSgjJ52UdLNyE44wni3C8B+A1F
-	 GHeaYxFzVzSwRdRVKEeofOVDzKx9HITozMSVOkJHHj9njOEVj7RIVmvGHSolWDkk2Q
-	 NXLtzQPxmUymiAZXAOdFeD9qD5X+DBl38TYyVyNbq5WVRLM7Tic+mI99rV2zKndTTk
-	 noTBFRDJ8s4sA==
-Message-ID: <sashiko-outbox-276448@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] block: mtip32xx: add blkpg.h header
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Randy Dunlap" <rdunlap@infradead.org>
-Cc: linux-scsi@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261217235100.1583480-2-rdunlap@infradead.org>
-References: <20261217235100.1583480-1-rdunlap@infradead.org>
- <20261217235100.1583480-2-rdunlap@infradead.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=hAGsB8/8
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jr8bV45jzz1XMG49;
+	Fri, 18 Dec 2026 01:05:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797555937; x=1800147938; bh=eG6Ffb9U+cEVB1Zp1VfBQu8O
+	fKM3xXYA/S4yK+iRIyw=; b=hAGsB8/8ktC8PWSV8nVYqEbgj/YVlzbJFERC/sT6
+	yEI49I8Lw+BVidrv9ghlha24HcdK8Rmt/WmETuFhdC7O7MmGWldBNakp2c/163Pb
+	QefrxxnvOSihd253R6phaKrlGBRMpwz69T18/LT8jaiM7Q0xMhIywWZCm/mC9v4r
+	iaMGle2jQwr6Sxcu9Gr3EefVgAkSE2fAZERQxo6hzLKRac2/0u+yMeBW5hoyBiBo
+	f+3IZTzdxeysvMIkN1yUHiF3mL2YqhTMB97epYWP2vzFoM9tktGtUxH4s4FVGJCM
+	OK5ttSe+BbqyZYgyuHG7PLg8bc97pN6c/5nEGjl3+l2+mQ==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id MFp5jAaUiBdl; Fri, 18 Dec 2026 01:05:37 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jr8bN6ly8z1XLwXT;
+	Fri, 18 Dec 2026 01:05:36 +0000 (UTC)
+Message-ID: <fac7abf2-9509-4138-b934-1ab7af4cea5b@acm.org>
+Date: Thu, 17 Dec 2026 17:05:34 -0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,46 +70,56 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 00:01:48 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] block: move block IO controls from fs.h to blkpg.h
+To: Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
+Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
+ Doug Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, David Howells <dhowells@redhat.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+References: <20261217235100.1583480-1-rdunlap@infradead.org>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261217235100.1583480-1-rdunlap@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] block: mtip32xx: unnecessary blkpg.h include for unreachable
-  BLKFLSBUF cases
---
+On 12/17/26 3:50 PM, Randy Dunlap wrote:
+ > David Howells write in 2012 in fs.h:
+ >   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
+ >
+ > Do that and add the blkpg.h header to the (3) files that need it.
+ > Update ioctl-number.rst to match the new location.
 
-commit 7726ed31670fc3ae526dabe29853a6937db7d7d2
-Author: Randy Dunlap <rdunlap@infradead.org>
+Hi Randy,
 
-block: mtip32xx: add blkpg.h header
+I don't think blkpg.h is the right header file for these ioctls.
 
-This commit adds #include <linux/blkpg.h> to
-drivers/block/mtip32xx/mtip32xx.c in preparation for moving block ioctl
-definitions out of fs.h.
+That comment actually predates git history (it was already in
+include/linux/fs.h in 2002; commit 607ca46e97a1 only moved the existing
+lines during the scripted UAPI split), back when blkpg.h was the only
+block UAPI header. Today blkpg.h is specifically for BLKPG partition
+table manipulation, while newer 0x12 ioctls live in dedicated headers
+(blkzoned.h, blk-crypto.h, blkdev.h) and blktrace structs live in
+blktrace_api.h. Moving generic block ioctls (BLKFLSBUF, BLKGETSIZE64,
+BLKDISCARD, BLKGETDISKSEQ, etc.) and blktrace ioctls (BLKTRACESETUP*)
+into blkpg.h means non-partition code like mtip32xx.c, blktrace.c, and
+sg.c has to include <linux/blkpg.h>, and userspace <linux/fs.h> still
+has to include the new location anyway.
 
-> diff --git a/drivers/block/mtip32xx/mtip32xx.c b/drivers/block/mtip32xx/m=
-tip32xx.c
-> index 2b8a60e35d569..c78e6ffecf3d5 100644
-> --- a/drivers/block/mtip32xx/mtip32xx.c
-> +++ b/drivers/block/mtip32xx/mtip32xx.c
-> @@ -21,6 +21,7 @@
->  #include <linux/module.h>
->  #include <linux/blkdev.h>
->  #include <linux/blk-mq.h>
-> +#include <linux/blkpg.h>
+If these are moved out of uapi/linux/fs.h at all, moving them into a
+dedicated header (as was done for fscrypt.h and mount.h) avoids pulling
+unrelated BLKPG definitions into <linux/fs.h> and avoids adding new
+<sys/mount.h> macro collisions to <linux/blkpg.h>.
 
-[Severity: Low]
-Is this include needed, or can the unreachable BLKFLSBUF cases in
-mtip_block_ioctl() and mtip_block_compat_ioctl() be removed instead?
+Also, please Cc linux-api@vger.kernel.org on changes to
+include/uapi/linux/fs.h as requested at the top of that file.
 
-Those two cases are the only references in mtip32xx to ioctls moving out of
-fs.h.  blkdev_ioctl() and compat_blkdev_ioctl() both call
-blkdev_common_ioctl() first, which handles BLKFLSBUF via blkdev_flushbuf()
-and never returns -ENOIOCTLCMD, so neither callback can see BLKFLSBUF.
+Thanks,
 
-Removing the dead BLKFLSBUF cases avoids adding the linux/blkpg.h dependency
-and simplifies mtip_block_ioctl() to call mtip_hw_ioctl() directly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217235100.1583=
-480-1-rdunlap@infradead.org?part=3D1
+Bart.
