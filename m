@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617859;
-	b=jHNKhl7g+o0DpSpYcDN6Yr9Uu9mSgK9oYd9d3PdADEr8PWlugRA6l7PbZ5kbSGBB2GWh
-	 Eiwvp53Q9BrtrlqKN/0GfpddV7ElH7JEoN+pMg0uCbG1EpjMHR30H351PKE8Z3KXPOWv2
-	 Oxco79K6YEaXWBAT68YRsdd496bn3a0eiSfjbJRAk+ill+xj8df4/nHZEMQJ9H98xN8g0
-	 6bm9tmqiUeBe6Te5iLvFFCvwCj8Aw4xhrfneY06tOQ4ve3gMrsOBLKTEFuQYYyFuGLWQL
-	 4+/lsaZOv2trciSjEBGhy6kK5K9tLib8uuWJQqlqLA8z7VYSTN1sA15sF0PMZoQ/q1w==
+	t=1797618152;
+	b=n5Y/A2CxKVMY4VkdStd0Eh76xoESbvEmxXegt8Gen+nxVIUe4SFKTK1MclhKvOV0ahcD
+	 UvX78g46r4tds8VkE2J6h4xNoCsESP+SPguzHAV/3uI8g0UrWvo/GRPDxCMkPvKjaaCFy
+	 5/SKK5y5ZJa0mz3sYEA4MIjuUInGjF0NT1SXvhENCgZSPGyZrFE39ERSpaa4JEoug+nHM
+	 TiYqk+TzIfGn7/ZmpJvSMge2KAyyuIwQQ/xXtrj6kLhzjt1qBBPcT69SDpm7qiK5orqPo
+	 bSbLxzOwRsJ+8GrrbTedabWJh7rsDDsAJZHUTHb5E4VRrB7joYfRP/gnkJVGAj9f+Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618152;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6HKyBnelQBAmOHsFfA3YhEq7iGJMRayKgpxKgPCfRE4=;
-	b=mf0FDUuqC0xiY0E24MNqL+Z9JLAUNm8q1HO2TTwuRWxbhWcKJ0fb/tb49mDuoBm1OpHY
-	 oer3AJpzkiEJNKCmm7M+I7UoiBqlKefqVwKuJ0moX7O4S0EPQIJ54igD2B1VNQEfZ+c/O
-	 hjJlUj4e0Brn0+TSZX4HalWwViuw9HhMbKOaFrJ60gh3A4e2rqnHORXNXDbgdOLoNIbHE
-	 SiReOXC/4q5XQ4bRluKmfLfZjoA1pEPO7d3SfQSDtdZ7r5/aHKJYMdDvfNVbIvnENb3yV
-	 wjvHpiTysM9WyJbg2sJj39Lx8o3JeMWFmtl73kIOnfBobb/b1eSfvMMJ51L1UmxJvPw==
+	bh=AARS/lkTUETtWL3WF35rpN5FnB/aCXuNwyDNT4NY0MQ=;
+	b=ro7AxeLZyZUmDzDDMdwWQbJnnMptW7MLYmOuKVwDmqCML6p1Ds1ja8+DGnAXisebravh
+	 ZQ6+nndF2e3eD8mDCvqGLNZdRhCRCSrMitAiJrtNgdOvSj4qq4txGMObuwX36MK7g8MOg
+	 rL4rQBBunf0MLTdSC1qcFFn83NzY06hfsbeAfxjusfjE59UTAu3GR+vuj7SmoLUdL+HeV
+	 y6G+s2kG/sOPROUqUShRruXXNTbyUntgWYahiT7iv7PIBt6AQ7GOze8B76nwYfyGbSnxl
+	 MvDISTDk1L8QbWTE3Y7eCfLXGcUnSJkhctXv9TDeUt7oAS9s5DTVhLHYvUBpioZDwDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClaHfUg5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbbKubc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C0F606A337
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:17:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BEC606A32D
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClaHfUg5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB6C1F000DA;
-	Fri, 18 Dec 2026 18:17:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbbKubc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FDFE1F000D9;
+	Fri, 18 Dec 2026 18:22:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617859;
-	bh=6HKyBnelQBAmOHsFfA3YhEq7iGJMRayKgpxKgPCfRE4=;
+	s=k20260515; t=1797618152;
+	bh=AARS/lkTUETtWL3WF35rpN5FnB/aCXuNwyDNT4NY0MQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ClaHfUg5vOuS0ZWdlh1G7O7ZAgHkmLP7zlon1hAe/ywMPrsIXwtzCMFEY9/py/dyC
-	 TOdv7UQM+zb1Meo3SpvtJOJolpJ2vg+lmbBc07nE5P6JYAtEfgCe5lLvVflIwGnOjJ
-	 JIDKzY8gYRJrj1fdj+dZDPfaEg83lM3efsRQvCPLpBOW+jcpaGqkayZSO4FEVigckL
-	 Tty9Fn6OHmeZm1kKAM1ziHf2aEUCva93m/tVDvWyvCnzAMZMHtEf6XRh7vSbL5I4IA
-	 d34rH9aRFMbvUWd2akC7JJJq3qRjEQhby28h+jexGcyQPU1oMaGeMAVgheA0kxd4di
-	 cF1yj4tyClwMQ==
-Message-ID: <sashiko-outbox-278370@kernel.org>
+	b=ISbbKubc3C58BH2fe6PMY27dCrrw4rNeOsZVDW6/bPk6b3dE4kX6xc6vtc13C3T8d
+	 ufScc7dhjoYqqczWfJWA4c8vGPmQQdIN5opBa9IvXr5AJm5dTEVL3lBRO55nUpRueh
+	 YbpmKhYIDxSwaSHRbmRkoqod8TdIa7AjdtDMPF8oEhxIzgOJScqKTixiiX9ejjCSXv
+	 3cL+L9n6+sYk51Qw4GmeE+5EkZF3niSPWItUTFTjvVwCnKWZXJxg7r+lHx5+YLzoVr
+	 RGRhUN8nuyuq7OpyzukYtbUzUeLL/PmFijCIsxuKex27AKTJvUkkacioPqziFjsZCh
+	 qp7AkLhyA7oAQ==
+Message-ID: <sashiko-outbox-278378@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/7] jump_label: Hold text_mutex across
- static_key_batch
+Subject: Re: [PATCH v4 7/7] selftests/ftrace: Add concurrent static_call and
+ jump_label batch test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jim Cromie" <jim.cromie@gmail.com>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261218-tracepoint-batch-v4-1-332f72c47853@gmail.com>
+In-Reply-To: <20261218-tracepoint-batch-v4-7-332f72c47853@gmail.com>
 References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
- <20261218-tracepoint-batch-v4-1-332f72c47853@gmail.com>
+ <20261218-tracepoint-batch-v4-7-332f72c47853@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,133 +61,137 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:17:38 +0000
+Date: Fri, 18 Dec 2026 18:22:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] jump_label: unnecessary text_mutex lock on non-x86/riscv
-  batch arches
-- [Medium] jump_label: text_mutex held across non-patching work and
-  zero-poke paths
-- [Low] jump_label: missing Fixes trailer for x86 text_poke_array race
+- [Medium] selftests/ftrace: asymmetric 6-iteration loops fail to
+  overlap batch workers
+- [Low] selftests/ftrace: awk $NF class filter mismatches
+  ddebug_proc_show() output
+- [Low] selftests/ftrace: fallback dd_prefix awk scan exits early on
+  slashless paths
 --
 
-commit dd38d6411136ea2db3be4c8232b09e1b910d9d34
+commit a55b1b91d94f42200e56553492cb661f19383b59
 Author: Jim Cromie <jim.cromie@gmail.com>
 
-> jump_label: Hold text_mutex across static_key_batch
->
-> arch_jump_label_transform_queue() on x86 and riscv currently acquires
-> and releases text_mutex per callsite while jump_label_mutex stays held
-> across static_key_batch. That leaves x86's shared text_poke_array
-> unprotected between queue() and apply() against concurrent text_poke
-> batch users (such as static_call_batch).
->
-> Acquire text_mutex under jump_label_mutex across static_key_batch and
-> jump_label_batch_lock() when HAVE_JUMP_LABEL_BATCH is defined, and
-> assert text_mutex held in x86 arch_jump_label_transform_queue()/apply()
-> and riscv arch_jump_label_transform_queue() so text_poke_array remains
-> exclusively owned for the duration of a batch.
->
-> Suggested-by: Peter Zijlstra <peterz@infradead.org>
-> Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+selftests/ftrace: Add concurrent static_call and jump_label batch test
+
+This commit adds an ftrace selftest that runs mass set_event and
+function_graph updates concurrently with dynamic_debug toggling, and enables
+CONFIG_DYNAMIC_DEBUG in the ftrace selftest config.
+
+> diff --git a/tools/testing/selftests/ftrace/test.d/event/event-batch-race=
+.tc b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
+> new file mode 100644
+> index 0000000000000..7d5a315b3928e
+> --- /dev/null
+> +++ b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
+> @@ -0,0 +1,113 @@
+
+[ ... ]
+
+> +if [ -z "$dd_prefix" ]; then
+> +	dd_prefix=3D$(awk '!/^#/ && $NF !~ /^class:/ {
+> +		sub(/:.*/, "", $1); sub(/[^\/]+$/, "", $1); print $1; exit
+> +	}' "$DD_CTL")
+> +fi
+> +if [ -z "$dd_prefix" ]; then
+> +	echo "no dynamic_debug callsites"
+> +	exit_unsupported
+> +fi
 
 [Severity: Low]
-This fixes a concurrency bug where x86's shared text_poke_array was left
-unprotected between arch_jump_label_transform_queue() and
-arch_jump_label_transform_apply().  Should this include:
+Can this fallback skip the test prematurely if the first matching entry in
+/proc/dynamic_debug/control has no directory separator?
 
-  Fixes: 18cbc8bed0c7 ("x86/alternatives, jump_label: Provide better text_p=
-oke() batching interface")
+When a filename has no slash, sub(/[^\/]+$/, "", $1) reduces $1 to an empty
+string, and awk prints it and exits without scanning later entries.  The
+empty dd_prefix then triggers exit_unsupported even when subsequent
+callsites have a valid directory prefix.  Guarding the print and exit with
+if ($1 !=3D "") would let the scan continue.
+
+> +
+> +saved_dd=3D$(awk -v pfx=3D"$dd_prefix" '
+> +	!/^#/ && index($1, pfx) =3D=3D 1 && $3 ~ /p/ && $NF !~ /^class:/ {
+> +		print "file " $1 " +p"
+> +	}' "$DD_CTL")
+
+[Severity: Low]
+Does filtering default-class callsites with $NF !~ /^class:/ (here and in
+the dd_prefix scans above) mismatch ddebug_proc_show()?
+
+lib/dynamic_debug.c:ddebug_proc_show() {
+	...
+	seq_escape_str(m, dp->format, ESCAPE_SPACE, "\t\r\n\"");
+	seq_putc(m, '"');
+
+	if (dp->class_id !=3D _DPRINTK_CLASS_DFLT) {
+		class =3D ddebug_class_name(iter, dp);
+		if (class)
+			seq_printf(m, " class:%s", class);
+		else
+			seq_printf(m, " class unknown, _id:%d", dp->class_id);
+	}
+	seq_putc(m, '\n');
+}
+
+Because ESCAPE_SPACE leaves literal spaces unescaped, a default-class
+format string ending in a space-separated class:... token is omitted from
+saved_dd and left disabled after cleanup.
+
+Conversely, an unknown-class entry ends in _id:<id> and is falsely treated
+as a default-class site.  Matching lines that end with a closing quote
+(/"$/) would identify default-class callsites accurately.
 
 [ ... ]
 
-> diff --git a/kernel/jump_label.c b/kernel/jump_label.c
-> index 68f2002b810ef..6cc63fa71c495 100644
-> --- a/kernel/jump_label.c
-> +++ b/kernel/jump_label.c
-> @@ -119,18 +119,40 @@ static void jump_label_queue_key(struct static_key =
-*key, bool pokes_queued);
-> =20
->  static struct task_struct *batch_owner;
-> =20
-> +#ifdef HAVE_JUMP_LABEL_BATCH
-> +static inline void jump_label_text_lock(void)
-> +{
-> +	mutex_lock(&text_mutex);
-> +}
+> +(
+> +	i=3D0
+> +	while [ "$i" -lt 6 ]; do
+> +		echo '*:*' > set_event
+> +		echo > set_event
+> +		echo function_graph > current_tracer
+> +		echo nop > current_tracer
+> +		i=3D$((i + 1))
+> +	done
+> +) &
+> +pid_sc=3D$!
 > +
-> +static inline void jump_label_text_unlock(void)
-> +{
-> +	mutex_unlock(&text_mutex);
-> +}
-> +
-> +static inline void jump_label_text_assert_held(void)
-> +{
-> +	lockdep_assert_held(&text_mutex);
-> +}
-> +#else
-> +static inline void jump_label_text_lock(void) { }
-> +static inline void jump_label_text_unlock(void) { }
-> +static inline void jump_label_text_assert_held(void) { }
-> +#endif
+> +(
+> +	i=3D0
+> +	while [ "$i" -lt 6 ]; do
+> +		echo "file ${dd_prefix}* +p" > "$DD_CTL"
+> +		echo "file ${dd_prefix}* -p" > "$DD_CTL"
+> +		i=3D$((i + 1))
+> +	done
+> +) &
+> +pid_dd=3D$!
 
 [Severity: Medium]
-Should text_mutex acquisition be gated on something narrower than
-HAVE_JUMP_LABEL_BATCH?
+Can the fixed 6-iteration loops in pid_sc and pid_dd fail to overlap
+because of the runtime asymmetry between the two workers?
 
-arm64, loongarch, openrisc, and s390 all define HAVE_JUMP_LABEL_BATCH,
-but their jump_label backends use their own patching locks and never
-touch text_mutex.  Acquiring text_mutex here serializes all static_key
-updates and batches (including cross-CPU sync IPIs) on those
-architectures against unrelated text_mutex users such as
-bpf_arch_text_poke() and kprobes.
+Each pid_dd iteration makes two writes for a single directory prefix, each
+handled in one static_key_batch in ddebug_exec_queries(), so all 6
+iterations finish quickly.
 
-Only architectures whose jump_label batching uses text_mutex (x86 and
-riscv) need to opt into locking it across batches.
+Each pid_sc iteration enables and clears all events (multiple
+tracepoint_batch flushes with RCU waits plus unbatched events) and then
+toggles function_graph, which patches traceable functions and calls
+static_call_update() in ftrace_graph_enable_direct().
 
-[ ... ]
+As a result, pid_dd can exit while pid_sc is still in its first set_event
+pass, leaving function_graph and the remaining set_event iterations to run
+without concurrent static_key_batch() activity and letting the test pass
+without exercising the intended race.
 
->  void static_key_batch_begin_cpuslocked(void)
->  {
->  	lockdep_assert_cpus_held();
->  	jump_label_lock();
-> +	jump_label_text_lock();
->  	WRITE_ONCE(batch_owner, current);
->  }
-
-[ ... ]
-
->  static void jump_label_batch_lock(void)
->  {
->  	if (READ_ONCE(batch_owner) =3D=3D current) {
->  		lockdep_assert_held(&jump_label_mutex);
-> +		jump_label_text_assert_held();
->  		return;
->  	}
-> =20
->  	jump_label_lock();
-> +	jump_label_text_lock();
->  }
-
-[Severity: Medium]
-Can acquiring text_mutex eagerly here hold it across sleeping
-allocations and non-patching work?
-
-jump_label_module_notify() wraps MODULE_STATE_COMING in
-guard(static_key_batch)(), so text_mutex is now held across
-jump_label_sort_entries() and GFP_KERNEL kzalloc_obj() calls in
-jump_label_add_module(), which can sleep in direct reclaim.
-
-It is also held across zero-poke paths like MODULE_STATE_GOING,
-ddebug_exec_queries() table scans and printk() calls, and 0-site keys,
-stalling concurrent ftrace, kprobes, static_call, and BPF text patching.
-
-Since jump_label_mutex is already held outside text_mutex, acquiring
-text_mutex lazily on the first queued poke in __jump_label_update() and
-releasing it in __jump_label_finish() would keep text_poke_array
-protected without extending the lock hold time.
+Running set_event and function_graph sequentially in pid_sc also prevents
+static_call_batch() and static_call_update() from overlapping with each
+other.  Looping pid_dd until pid_sc finishes, and running function_graph
+in a separate worker, would keep the paths overlapping throughout the test.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-tracepoint=
--batch-v4-0-332f72c47853@gmail.com?part=3D1
+-batch-v4-0-332f72c47853@gmail.com?part=3D7
