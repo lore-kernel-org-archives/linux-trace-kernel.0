@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563225;
-	b=ic8g4xHLk2PDa8u+/y7kFGP6n+m1bjnlvA3WxfX7NHx+f7n6BRtipwBbpLHWPmd70XLy
-	 oCTHJ39Sx24MDe7IPRDwoc2gpWAT1gSwIX8yODbjGeVN0peKKfBHj98pYD7wVQTTiSGNg
-	 EUA8PVYk0+PWXuZ9eN/K8ybKP+I4eq1Yy+7fyomC5bzhRaOHhW+IM7fUvXEPnlBWeHfUE
-	 vjDF72IVue5jsxtFwr7CvmlSzVAWPc05VPXIIEggWvXnnWFVOuYGW1SsNqOm4YD9UPKrM
-	 De8y67WDbL5oYtvS0Rp1DDRgAnI/In/T8XaPJZF16p6mp9BP95Q29RTOZ0/S9qYmmxA==
+	t=1797571592;
+	b=KYYGcBtxxCYDNPNLzPHTI2vQ/w3FlB8mLP/2vVph3NFV1Mgv4z1ji6iNijw1r+mKTKPi
+	 i6kj9YccQ0sQj6yQI5SKbhYXKtgKrw0q8irFUMgyQ+R1q4G6NTDW7V0G+dWcpmicwNfJk
+	 KvUWos8r0ufaeR3qxmQKslF38k+PfxnPUTUMrHVGO6r4KAL+hom5eI9UDISAL9lczu5M5
+	 c/R1zdDNm9Fl1WhrdHCx/CHhf6kfgr0CYK6mkwHUpgc41fchKkRrCeQng/w0j4gUNV4AA
+	 0HfZmP7Apg/Q5oXF9oYp12f4gxaDLVL1MT7tswN/LGs5jVF8xeMR609nDAX8VDZ2oWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GklGbxRyUa/lw4S35/+zmY2nc2GQtysBenruLyBExOA=;
-	b=pnw4yBUDJUm3G0uRw/BJIQzjK+5A6o+dcNF9nM4rCWqfP7JcI3ShYP+7Zgbd+fshxHcJ
-	 A7xmvCs/CXzq9uWG6XToXZQRdHVIISOpGbr/KJFgJG+CCEAfSAv81r6e+y+y1IvSqbluW
-	 zAbBc0uILRCe1VqmSPvZ5/2XDNtX9/h+f7MMcyTzc4971OblSmbfjlRBFS2Pr6PKtGMbD
-	 5ufDUP5TmYhxiXqYKjf01Jq4fpqS/ikg7x8/5Es99dcWK4UnGSP04OGYE+dKkniy0RW5T
-	 DN8iuCo4Qscxk0zEDboXpJxuqa19BgcnfmFhyTVmqdF+tJl5CxrnRUXARH8pgCkQpsw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lUgJRAYVRFzz89FKjFQ224JtRYdwERg6Oc2k6XoJbKo=;
+	b=VyvfkX1eFnaA8LoAUXnHNIzmez6s7UCefynn+8eO31sefSnHt17INSFnNFIOuDa/m9AE
+	 g/xJKbF8QpWUdEiTV6e19BcSsquQN1ALvSw2SQprPTe9ANA8wiWGCcnG0ZraCCLdfY1AR
+	 CoZ5nvXJBFO7rT2ZoxFB6kL6KbkSCzOVypqq/ytH6cg4SL/CmsZK2plgS4GSzR6R7KyxN
+	 28yzdZwRIy/W68YYO0c68qO2KSgwDDrjmxiwX1TLAGXTPCAXsoKGXJ11S4JG7VcB3l8JI
+	 BMBhJUR2grolhCAFivYGKxuuPs8NA0+++VrlbVWTZ8ZC+rVdflEwcShEYMv514bmpiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw2SqQFB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXwFCXsG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46B3606A681;
-	Fri, 18 Dec 2026 03:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C37F606A31D;
+	Fri, 18 Dec 2026 05:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw2SqQFB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203FB1F000D9;
-	Fri, 18 Dec 2026 03:07:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXwFCXsG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928751F000DA;
+	Fri, 18 Dec 2026 05:26:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797563225;
-	bh=GklGbxRyUa/lw4S35/+zmY2nc2GQtysBenruLyBExOA=;
+	s=k20260515; t=1797571591;
+	bh=lUgJRAYVRFzz89FKjFQ224JtRYdwERg6Oc2k6XoJbKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Uw2SqQFB0dfE6FJrdKlLsbq4Z7UHHsUKLORiY9lcUt8tt64h75WT2EF/Nvf42Tqri
-	 9dbDZeSm2O6T8VN3DbrsKQRkQy2e85r54CogoaDzh3pLmi8wHYywXJAoQ2XEplDCp4
-	 AW4eDc+y8JgxqCdDzza9I4OwVkQlNVbkmP68dRAG9e6DLlwOexUdQsvutlZcHPHVSf
-	 0cNCKIoKiN8YyXco62uLdSvBSZYMGsyMfDvV3qqsyDHBOZrs1Rqve1IoRh1oNUYywy
-	 nl7g6pe856m7IVkb4ZDna1UZOvb2WH9q1mtzTKSixhAqs0Z86Huw/BNI3ZyCkpssDm
-	 8QY9O3JeXO9Zw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Jinwoo Park <jinwoopark2202@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing/syscalls: Zero the padding of perf syscall event records
-Date: Fri, 18 Dec 2026 12:07:02 +0900
-Message-ID: <undine-1797563222458515422-9a64cbcf4973c2a7@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261216033348.1971-1-jinwoopark2202@gmail.com>
-References: <20261216033348.1971-1-jinwoopark2202@gmail.com>
+	b=bXwFCXsGMEVEMW1qLO+cAjnyumI5eFbintg1vqEmueZknIh9zLsnRImY0rF73jWkt
+	 haN2cBhtKOvDerOmrITsUNzaOSK20Np8UCcOc9Tn7SvjTk1xUDke18+RYqkitSWfMx
+	 ynzfOdICpnNR4oT77OlHbVs0pHz0P+vUtJFFBcpBIUF+E9drLrmaFFXcsMgdf0k9xX
+	 lJbKiNMpWiIogoKYujYDjY8rrm0VMen7l0DYFvD5l9Np/RSyecqvaNdw9jFASo2sZs
+	 fj3QMykQGSMirKrCsNH/yWboaRqpIkcUnE4dR0SpV32LnmOaT0gI4Wz79I3Eb8hbFy
+	 wHh1R+WLZO1Eg==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	rostedt@goodmis.org,
+	kunwu.chan@gmail.com,
+	linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
+Date: Thu, 17 Dec 2026 21:26:24 -0800
+Message-ID: <20261218052624.184380-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+References: 
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,102 +63,77 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 12:33:48 +0900, Jinwoo Park <jinwoopark2202@gmail.com> wrote:
-> perf_syscall_enter() and perf_syscall_exit() build their record in the
-> per-CPU buffer returned by perf_trace_buf_alloc(). That buffer is shared
-> by the perf handlers of all tracepoints and is not cleared between uses:
-> perf_trace_buf_alloc() only zeroes the trailing u64.
-> 
-> On 64-bit, struct syscall_trace_enter and struct syscall_trace_exit have
-> a 4 byte hole between 'nr' and the first 8 byte member. Neither handler
-> writes it, so the record keeps whatever an earlier tracepoint record left
-> at that offset, for example the upper half of a kernel pointer.
-> 
-> Syscall events are TRACE_EVENT_FL_CAP_ANY, which lets an unprivileged,
-> task bound event use PERF_SAMPLE_RAW on them, and the raw record is
-> copied to the ring buffer as is. The stale bytes therefore reach user
-> space.
+Hello Ravi,
 
-Thanks for reporting! I confirmed this can be reproduced on the latest
-x86 kernel.
+On Thu, 17 Dec 2026 12:58:38 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+
+> With the temporal goal tuner, the effective size quota only tells
+> whether a quota goal is met.  It does not tell how close the goal's
+> current value is to its target value.  User-space tools that adjust
+> goals at runtime need that to know whether a change has settled, and the
+> current value of a DAMON-measured metric such as node_eligible_mem_bp is
+> not exposed by any other interface.
+
+The problem description makes sense to me.
 
 > 
-> Clear the fixed part of the record before filling it in.
+> Add a tracepoint emitted for each quota-goal evaluation, carrying
+> context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), the goal's
+> metric, target_value and current_value, the node id for node metrics,
+> and the memcg id for memcg metrics.
 
-OK, this can introduce a bit overhead but more robust and safer.
+But, do we really need to provide metric, target value, node id, and memcg id?
+The user already knows those except memcg id since they set those values on
+their own.  They can know those for the given trace, based on the traced
+context/scheme/goal indices.
 
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+They ain't know memcg id, but they know for what memcg the goal is, since they
+set it via the memcg path.  So, I think that is also not really needed to be
+traced.
 
-( from the performance optimization view, we can introduce an explicit
-padding field in the struct syscall_trace_enter/exit only for 64bit but
-that is not good for stable backporting nor robust for future compiler
-behavior.)
+So, can we drop the unnecessary trace values?  I guess that will make the
+tracing slightly lighter, and more stable.  I believe it makes it more stable
+because we don't need to worry about future extension of goal structure for
+additional fields.
 
+> The current value is the one used
+> for the score, after complement handling.  The node id is NUMA_NO_NODE
+> and the memcg id is zero for metrics that do not use them.  context_idx
+> is zero, as for the other DAMOS tracepoints.
 > 
-> The problem was found with the help of an AI coding assistant during a
-> review of the perf tracepoint code and confirmed with a reproducer.
-> 
-> Fixes: 53cf810b1934 ("tracing: Allow syscall trace events for non privileged users")
-> Cc: stable@vger.kernel.org
-> Assisted-by: ClaudeCode:claude-mythos-5-2
+> Suggested-by: SeongJae Park <sj@kernel.org>
 
-nit: Assisted-by tag is obsoleted.
+The name should be updated.
+
+[...]
+> --- a/include/trace/events/damon.h
+> +++ b/include/trace/events/damon.h
+> @@ -74,6 +74,43 @@ TRACE_EVENT(damos_esz,
+>  			__entry->esz)
+>  );
+>  
+> +/* Per quota-goal evaluation. */
+
+Do we really need the above comment?  If not, let's drop.
+
+[...]
+> +	    TP_printk("ctx_idx=%u scheme_idx=%u goal_idx=%u metric=%u nid=%d memcg_id=%llu target_value=%lu current_value=%lu",
+
+Please wrap the string for 80 characters limit.  I know it is fine to exceed
+80 characters for strings.  But because we already did such wrapping for
+damos_stat_after_apply_interval, let's make it consistent.
+
+[...]
+> +	trace_damos_quota_goal(cidx, sidx, goal_idx, goal->metric, nid,
+> +			       memcg_id, goal->target_value,
+> +			       goal->current_value);
+
+As Steven suggested, let's use trace_call__damos_quota_goal().
+
 
 Thanks,
+SJ
 
-> Signed-off-by: Jinwoo Park <jinwoopark2202@gmail.com>
-> ---
-> Notes (not part of the commit message):
-> 
-> Tested on x86-64 with a mainline build from 2026-12-09 (7.4.0-rc6, KASAN):
-> without the patch a PERF_SAMPLE_RAW sample of syscalls:sys_exit_munmap
-> taken by an ordinary user (perf_event_paranoid=2) carries non-zero bytes
-> at offset 12..15 of the record; with the patch they stay zero. The build
-> is warning-free. kernel/trace/trace_syscalls.c is unchanged up to
-> 741be8d29b7e (2026-12-14). The same behaviour is seen on v6.12.121
-> (e.g. 0xffff8d67 and 0xffffe01d there), where the fix was not built.
-> 
-> A reproducer exists. It is not posted here; I will send it to the
-> maintainers separately.
-> 
-> An alternative would be to clear the whole record in
-> perf_trace_buf_alloc(). I kept the change local to the two events whose
-> raw data an unprivileged user can read.
-> 
->  kernel/trace/trace_syscalls.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/kernel/trace/trace_syscalls.c b/kernel/trace/trace_syscalls.c
-> index d9190fdc030d92..f1adcde8235bc8 100644
-> --- a/kernel/trace/trace_syscalls.c
-> +++ b/kernel/trace/trace_syscalls.c
-> @@ -1485,6 +1485,13 @@ static void perf_syscall_enter(void *ignore, struct pt_regs *regs, long id)
->  	if (!rec)
->  		return;
->  
-> +	/*
-> +	 * The per-CPU buffer is shared with every other perf tracepoint
-> +	 * handler and is not cleared between uses. Clear the fixed part of
-> +	 * the record so that the padding between ->nr and ->args does not
-> +	 * hand stale data from an unrelated event to user space.
-> +	 */
-> +	memset(rec, 0, sizeof(*rec));
->  	rec->nr = syscall_nr;
->  	memcpy(&rec->args, args, sizeof(unsigned long) * sys_data->nb_args);
->  
-> @@ -1608,6 +1615,8 @@ static void perf_syscall_exit(void *ignore, struct pt_regs *regs, long ret)
->  	if (!rec)
->  		return;
->  
-> +	/* See perf_syscall_enter(): do not leak the padding after ->nr */
-> +	memset(rec, 0, sizeof(*rec));
->  	rec->nr = syscall_nr;
->  	rec->ret = syscall_get_return_value(current, regs);
->  
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[...]
