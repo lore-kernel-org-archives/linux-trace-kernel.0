@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.238
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572463;
-	b=G5E2mD0BA5l7ZqAIEq2XILsEOlSxTVSS0FYab9H2XVGf1zheGmpLe+PLTIQO+6gFMp2f
-	 aagwEwgcwfz2ZJZEbPfH5aGYP9/sQ97aXsmji7ma8/ZaBFOkAAeozRTKQMvwq5/x9ki8g
-	 AvE4k3I2jNM7LUH9Zsc0NbmgLOI613PvmJRH5IHbKndnBqicbtOPmZMNswI0eI7k5nhsj
-	 Ss3bnpu7j3xqtrZSMrcjmVmIek6mm/GhADVff/GVGCi3iYvr2mk5O87V9koEZK3Hm6pNm
-	 bJycAjyXV8NbYm/mkKdQjLupessb7HrptfMVwXRD0mp1e9C48kFVSC5Bf9FbgNI5+tw==
+	t=1797572757;
+	b=ucMfySJFzZsWztNd0S7gjSoq0YzimMqAFcREFINZX0Z6bdWpPjeuMgwDoLshToxtIcEu
+	 TQ8p4wIaqIAMf6zikQFnUzNd4T5//oL7W+7wUskQKZ0KfYG0GN4BUovDtspoRhlanT7Sk
+	 AoKMwdEE0NfnNoZTDFnO5mIhgiBkkOb1IuQ5E77MFDnz3ONW7UFL93y73yFSapWhsJQfI
+	 bSb11z88QqQl/38cZ3cLB96WJIiy4kq7cmWqqkeR+KLCgm8WPfmd8IRVm7dmF7eTww+Sk
+	 l8eOEVd6hBXcuG6pC088NUKfQ/Iu+6DU0VmfF8GueX9hmKKssA1WLTT6+GgZqdvZeHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572757;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cIfiF4peGvq86sPO9AKA/izlIyGGZa5CDBYtADeWy9I=;
-	b=ZWpbClWxQdgTNCKeOkOjv/TTkeUJKmCxSIXeBlQ6Rjvsbahe+mYOD9qc5Msb8imbZJQv
-	 /weGmbHILzHEpMcML8og3Iig5bFu8mpOXJ9kUCKVedMd80u6xWi5FhbRNf6UfizeSuA1s
-	 QEmrik+FknvZb6mO/W+/b1Atl7VpzFN95aoK0E/19VcfcC6hdy0v2xGmT14c8viEIOdni
-	 oqtPRt3egFuoN7Fba2Y9asM26Ww74cdCeCFB6bGkzz1xd0rzr/ZLSTVexBEMynbYCmk8N
-	 Z+F17F49qNuj91iGa7ucPj+dLvhHgPdhWVnjw+aRmWksXoMysS/8Jhc18ypTOrqHNDw==
+	bh=PNImcvWz1Pf/nMrovGAHqhiRFKKTtVrOcaa3VDWD3W8=;
+	b=5VNazWifFTL2T/Vdan9n2Yix62J4uQKhlxb05ghgOCiRdVFkSHT5Zpyx3vvtBwvdhDfC
+	 DhY3OV+yb1KTWazSTjOxQa+lbpAOHT7b5U9TiX8hcZBQtO43M0BPLmIAE1/Fwoyjr3Ma0
+	 MhMab7cepsdt1hZNomBuFFq3ZhSd5cZXBDxFwgt2WT9xmzNpOxzxzNYXuOcjQ35OurZiR
+	 sY5G9/cD947yW8rlBkzsfDsHJkw0OZeuM3nKSZkV7op0VjVuBIRuOjo8YObVESf+ExqW7
+	 sNAkDFp/QdG7nuEn8tGpUvxgb5zUw79d7TJVKNuMLOx+O+K4jMTE1sv9WH3NbV0h+vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6mqhAoZ;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GcgXlzy7;
+	arc=none smtp.remote-ip=95.215.58.238
+Received: from mta1.migadu.com (out-238.mta1.migadu.com [95.215.58.238])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66527606A31D
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66527606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCAD606A32C
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:45:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BCAD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6mqhAoZ
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso743299f8f.2
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:41:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797572462; x=1798177262; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cIfiF4peGvq86sPO9AKA/izlIyGGZa5CDBYtADeWy9I=;
-        b=n6mqhAoZvSQw1esnWsVjNcpHspN2CpIX+/DH53KKm9g9TF0H/fhSd6XEKti8xxw0J3
-         VoYrflOIfTXvDgbmYhLOvvMJzs/n0mwxroC02kFiDo9X+AiBASHVP06xKICh1+XlUh29
-         Yi0xAmZ19EEEknpHmy68Lo1WTND4uZ5NHetWYtsvSHRLgnCFd2lnj9XC/xhU0/kN7G8+
-         isa3qyVdRWr4gdB9E8TOkErbIqA5iCSuDxc1knpjKW3tXfnMISrWymi190pvkSwLDNYt
-         7yR/4vduK9Oz57TWQMpBb2tsznCQ7Zt7aROdsTFmwraUC1al3wU4bu2caIWwpWNNy1Lp
-         ThnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797572462; x=1798177262;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cIfiF4peGvq86sPO9AKA/izlIyGGZa5CDBYtADeWy9I=;
-        b=l1MW14NnLv6MY3nKjNgZdWxsmPFWz9D1SgI27Xd/wzU4+qitV0UBd0wWeAupJT957n
-         9C+pnAmz2OiaYbRYIOxgBsavm6MzCSW69ytzzf9WSHeYw/sX4mxwbLc5NBRSrqkq3AZv
-         zRlADb/ShXa9i6fXSVhJzQxuRyNMdwfKwP0djCBuJ2CChoFSpzI8NWOnIjeqUJTiQKS3
-         CFMLyn89WSCc5JIZ8pkbH6CjTERRVa2jSMncNWV12vqbOF7XCie5JabXtjhNvrzD9WI2
-         BNzGf+Njq6Innk33IGQNpIhFG444SdOhLYGXzvhHiQo6Rc/pW+ol/z4p8UG5+K2ZJB/e
-         02dg==
-X-Forwarded-Encrypted: i=1; AL+hErEvHwch36xST1sOhVaRpR+pF7883C0xlJ5judM5eBYOClq7uvGbhw8tnv88xK/3gahAjvM+QRdAW7+zAukwgeioE34=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFr/3lq2qCA9Wg0UWXaxop3MpZ0di/npczSStJnamERO9uKTsdQ
-	Mf119jDjJ91aAnrVwEvMDUXdZnAYh23P8rn2+8l6vHBgxM8WERzDeTDt
-X-Gm-Gg: AZFdTZdmkNu/nEnrfBGYjg/otmpj/a2eEWRlCiICDWNL0rZ+aAnjngFYY2o+X3YLkaQ
-	qXwT8JEejJrZIoJOMa4vsS1acWeBICXIvP/xoF6NRvvlpuZ6d4ab7NZY9iFPZ5lobxFEdxxfCHH
-	3zwfyhjBa7Cil5khC6kklNIqZ3wEq6EQT9tTnXqn9KG5LNr5FEFO5cqEG1BLZQAFjYHDWycnNR9
-	8w3qIsE6GzG3cb+z/Cl3cWayO+JGeVxHjyyAiPDXjlrFWFy7M8oGpFmyyiL/fkKGAEal7uZjpyx
-	WeWQWbAzqcB1BR0PCU2/ynNk0B+6m2dMcHyNz6SFdMzG/GLnft/Y0prfw8RkQn9UxfpHxdfbuv2
-	Mmt/eUnHdZML0AG57DJuX4pPJJWl3o7vkvnQqa8qm5HMm0ZcslXY2A8rhQzq2PI73c+a7owCl0M
-	hKoWv0QkJNh7zkng9fsokznpL8gJQsd+IvJqePBQlKIKEr8FsBdJ5+M31QPsXs0QRsqvIJamrZk
-	ZQJ03//P8xIuBsJZ963jTGcpHuwZ1osXuweZX6PQDBvX46kpSYqwyYovKyDQlJywoLybUDimHXB
-	j9BNsIvJIiLjM+H20DMTamVyNe48S+k/2G0/NNvJ5O8t3giOWLz1Gk/usH/blE9oDICiHm6JB0o
-	i67EmWrleNcHhKwCVeHR0hsMjpwrPjIVST3BBbbdcxUFrMNY2QVF3zXhc
-X-Received: by 2002:a05:600c:3e19:b0:4bc:2553:87af with SMTP id 5b1f17b1804b1-4bd9e0f7d1dmr60629845e9.33.1797572461590;
-        Thu, 17 Dec 2026 21:41:01 -0800 (PST)
-Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm264898845e9.13.2026.12.17.21.41.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:41:01 -0800 (PST)
-From: David Carlier <devnexen@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Carlier <devnexen@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] tracing: kdb: Do not truncate trace_flags in ftrace_dump_buf()
-Date: Fri, 18 Dec 2026 05:40:58 +0000
-Message-ID: <20261218054058.11514-1-devnexen@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GcgXlzy7
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PNImcvWz1Pf/nMrovGAHqhiRFKKTtVrOcaa3VDWD3W8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797572754; v=1; x=1798177554;
+ b=GcgXlzy78Oe3qPCAy5j1dKYtiV+Xsna+s5TRp4YOCPXRHVRxasC18r8Kqnf2bNapgKaTRQxs
+ JvQ/1ehyL8EHDZORM+AL9F+b6xW/uYOrEC17mt4WtSPjd4k39YXeDeXH6NviUrDbOoEx6Dt3Eay
+ s5mqw+JkM/iVlzOjuXLfIEtQ=
+X-Envelope-To: linux-trace-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 65014b16d9323ac6;
+	Fri, 18 Dec 2026 05:45:54 +0000
+X-Mizu-Trace-ID: 65014b16d9323ac6
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 05:44:52 GMT
+Message-ID: <179757269269.2850267.8075639672539812010@linux.dev>
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: Jan Kara <jack@suse.cz>
+Cc: Theodore Ts'o <tytso@mit.edu>,
+    Andreas Dilger <adilger.kernel@dilger.ca>,
+    Baokun Li <libaokun@linux.alibaba.com>,
+    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+    Zhang Yi <yi.zhang@huawei.com>,
+    Steven Rostedt <rostedt@goodmis.org>,
+    Masami Hiramatsu <mhiramat@kernel.org>,
+    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+    Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
+    linux-ext4@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    linux-trace-kernel@vger.kernel.org,
+    stable@vger.kernel.org,
+    Lingxing Guo <lingxing.guo@linux.dev>
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+In-Reply-To: <giai3gde5sovtjwhc3dmf7ywxyfhpus54b63zdz42inyqlalqb@m3f4fo4s5tye>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+ <179748683266.1226721.93140235968984963@linux.dev>
+ <giai3gde5sovtjwhc3dmf7ywxyfhpus54b63zdz42inyqlalqb@m3f4fo4s5tye>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -99,49 +82,54 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-ftrace_dump_buf() saves tr->trace_flags in an unsigned int and writes
-it back after the dump, clearing every option above bit 31 now that
-trace_flags is 64 bits wide.
+Hi Jan,
 
-Save and restore only SYM_USEROBJ, as ftrace_dump_one() does.
+> So I don't think this is really about the directory is it? Why does
+> directory format matter at all? All the directory updates happen
+> through fs/ext4/namei.c so they correctly handle both formats.
 
-Fixes: bbec8e28cac5 ("tracing: Allow tracer to add more than 32 options")
-Cc: stable@vger.kernel.org # 6.19+
-Signed-off-by: David Carlier <devnexen@gmail.com>
----
- kernel/trace/trace_kdb.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I agree that the parent directory's format shouldn't matter for
+directory entry updates. The directory checks in
+ext4_fc_track_inode() and ext4_fc_track_range() in v5 are too
+broad, and I'll drop them.
 
-diff --git a/kernel/trace/trace_kdb.c b/kernel/trace/trace_kdb.c
-index b30795f34079..0795e6da7c81 100644
---- a/kernel/trace/trace_kdb.c
-+++ b/kernel/trace/trace_kdb.c
-@@ -23,12 +23,12 @@ static struct ring_buffer_iter *buffer_iter[CONFIG_NR_CPUS];
- static void ftrace_dump_buf(int skip_entries, long cpu_file)
- {
- 	struct trace_array *tr;
--	unsigned int old_userobj;
-+	u64 old_userobj;
- 	int cnt = 0, cpu;
- 
- 	tr = iter.tr;
- 
--	old_userobj = tr->trace_flags;
-+	old_userobj = tr->trace_flags & TRACE_ITER(SYM_USEROBJ);
- 
- 	/* don't look at user memory in panic mode */
- 	tr->trace_flags &= ~TRACE_ITER(SYM_USEROBJ);
-@@ -77,7 +77,7 @@ static void ftrace_dump_buf(int skip_entries, long cpu_file)
- 		kdb_printf("---------------------------------\n");
- 
- out:
--	tr->trace_flags = old_userobj;
-+	tr->trace_flags |= old_userobj;
- 
- 	for_each_tracing_cpu(cpu) {
- 		if (iter.buffer_iter[cpu]) {
--- 
-2.55.0
+> EXT4_FC_TAG_CREAT records the *created* inode and then directory
+> entry update (but that doesn't contain the directory inode AFAICS).
 
+Yes, the created inode is exactly what I was concerned about.
+For example, in mkdir("P/D"), D itself is the created inode and
+is also a directory.
+
+ext4_mkdir() calls ext4_fc_track_create() for D, and
+ext4_fc_commit_dentry_updates() writes an INODE record for D
+before the CREAT record.
+
+On replay, ext4_fc_replay_inode() calls
+ext4_ext_replay_set_iblocks() for non-inline inodes, including
+directories, before ext4_fc_replay_create() calls
+ext4_init_new_dir().
+
+Also, ext4_fc_set_bitmaps_and_counters() walks the modified
+inodes at the end of replay and calls ext4_find_extent() for
+mapped blocks. It skips inline inodes but doesn't check
+EXT4_INODE_EXTENTS.
+
+> Also some testing AI did for me seems to confirm things work OK
+> (at least in this respect) with fastcommit and directories.
+
+The particular case I had in mind is a filesystem with inline_data
+enabled but without extents. D is initially inline when its CREAT
+is queued. Adding entries to D then converts it to indirect blocks
+before the fast commit snapshot is taken.
+
+In that case, checking the inode format at create time alone
+wouldn't catch the conversion.
+
+Am I missing something that already prevents D from being
+replayed as an indirect block based inode in this case?
+
+Thanks,
+Lingxing
