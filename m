@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618152;
-	b=n5Y/A2CxKVMY4VkdStd0Eh76xoESbvEmxXegt8Gen+nxVIUe4SFKTK1MclhKvOV0ahcD
-	 UvX78g46r4tds8VkE2J6h4xNoCsESP+SPguzHAV/3uI8g0UrWvo/GRPDxCMkPvKjaaCFy
-	 5/SKK5y5ZJa0mz3sYEA4MIjuUInGjF0NT1SXvhENCgZSPGyZrFE39ERSpaa4JEoug+nHM
-	 TiYqk+TzIfGn7/ZmpJvSMge2KAyyuIwQQ/xXtrj6kLhzjt1qBBPcT69SDpm7qiK5orqPo
-	 bSbLxzOwRsJ+8GrrbTedabWJh7rsDDsAJZHUTHb5E4VRrB7joYfRP/gnkJVGAj9f+Qg==
+	t=1797618949;
+	b=0iui+euIoNHAYWzDLM0kt1nc2RFXt0oaH6tuhVCYfzeMfxHU7YdtgTrWGxYJpuwQh7m8
+	 +5pRMVhDSITLuTdEEifjICFlnhKuM/idXv+786gZRrQyxK6UpQU1TncGp3wiowGrPtjgr
+	 gblWbYi1uGnmRXnHUqQ2sccrn3vlu1WjXnyuqfdqUJ4/QYEFn0TRO5uNoxDRG8yfYQ0vI
+	 rNanWMOt2fbqfosTQ8TMcKIjtEZwwv6ouK943P+QPDu7RV4dZDP8AgJx0H9CyaZEfdc2I
+	 OlequHY/ZliGgXBwraZ+9+EkVdkrLEZxAoLepqUKb2xJPmsvaCZo9gywEQjoxuig72g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618152;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AARS/lkTUETtWL3WF35rpN5FnB/aCXuNwyDNT4NY0MQ=;
-	b=ro7AxeLZyZUmDzDDMdwWQbJnnMptW7MLYmOuKVwDmqCML6p1Ds1ja8+DGnAXisebravh
-	 ZQ6+nndF2e3eD8mDCvqGLNZdRhCRCSrMitAiJrtNgdOvSj4qq4txGMObuwX36MK7g8MOg
-	 rL4rQBBunf0MLTdSC1qcFFn83NzY06hfsbeAfxjusfjE59UTAu3GR+vuj7SmoLUdL+HeV
-	 y6G+s2kG/sOPROUqUShRruXXNTbyUntgWYahiT7iv7PIBt6AQ7GOze8B76nwYfyGbSnxl
-	 MvDISTDk1L8QbWTE3Y7eCfLXGcUnSJkhctXv9TDeUt7oAS9s5DTVhLHYvUBpioZDwDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618949;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Zudqtq1XZlsFR9LSrrMnUX68YjhWPAAJ67KMjZ3WDlA=;
+	b=o2tZOeAGRdzUSe7SPfD5iMxfLaU2mSgJUvJXFdKFjzKGByEBKNrO7UVcDsmVX+ZylxTI
+	 b7ldT1HbxWZAJMNqTFPzMdbjYXvWnWpjUlhkgWt52+FtmH9U1kJS4f0WLwIAt+CBpHFMC
+	 251TxNXh3gftLPndZIpmimlsmwk+aeFTXGZZ4DnloLMG9JE+DSuWGDJNTvRidFLqixSuy
+	 iKzLsnx7hx8SlSmYnN2OH+fymOIJXrt5qAR1zfdrphU2jqLGureZZC27Z2kSsHRhrODhs
+	 hEAtNT/ctmQlkX/iXoyr5cdS8bA7DvXORKQ/X3v86ZHA3AyO62PQQrvWx1JLrmMFASA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbbKubc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=DnECAkAN;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BEC606A32D
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BB9606A32F;
+	Fri, 18 Dec 2026 18:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BB9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbbKubc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FDFE1F000D9;
-	Fri, 18 Dec 2026 18:22:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618152;
-	bh=AARS/lkTUETtWL3WF35rpN5FnB/aCXuNwyDNT4NY0MQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ISbbKubc3C58BH2fe6PMY27dCrrw4rNeOsZVDW6/bPk6b3dE4kX6xc6vtc13C3T8d
-	 ufScc7dhjoYqqczWfJWA4c8vGPmQQdIN5opBa9IvXr5AJm5dTEVL3lBRO55nUpRueh
-	 YbpmKhYIDxSwaSHRbmRkoqod8TdIa7AjdtDMPF8oEhxIzgOJScqKTixiiX9ejjCSXv
-	 3cL+L9n6+sYk51Qw4GmeE+5EkZF3niSPWItUTFTjvVwCnKWZXJxg7r+lHx5+YLzoVr
-	 RGRhUN8nuyuq7OpyzukYtbUzUeLL/PmFijCIsxuKex27AKTJvUkkacioPqziFjsZCh
-	 qp7AkLhyA7oAQ==
-Message-ID: <sashiko-outbox-278378@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/7] selftests/ftrace: Add concurrent static_call and
- jump_label batch test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jim Cromie" <jim.cromie@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261218-tracepoint-batch-v4-7-332f72c47853@gmail.com>
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=DnECAkAN
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2EC3340E0217;
+	Fri, 18 Dec 2026 18:35:39 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id rFlbzzx8u5xO; Fri, 18 Dec 2026 18:35:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797618934; bh=Zudqtq1XZlsFR9LSrrMnUX68YjhWPAAJ67KMjZ3WDlA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=DnECAkANRU00iZQHfGNIhVE/pBH7nsXpL7oUf6egfJ8TqJk5zLdvo1739AIdDJ2Cz
+	 c+yqwTSJDgS18YtmTDp6roPLjdtIMNCmtsDymMNIXz3zMkDy+FKFd/BKCb7/DZ9KZG
+	 M+GvvGEU/aK1aP37fRsFl4Bp8RumecdTvAqzRpqDhnol5MLZtdKUROpFpcd0qVZCHM
+	 6GumlnI8xZ0AtPXiglpsFfHkBm7Uz+OiOqYAqZ1GZKxJzr0EqKjR3TNdje77vrPnGo
+	 WXWR//YdJyOoI91sER9jkhfv7P7IcN9tjcbAU9We5NJkHlO67+YUopNAJL+S29B3gG
+	 VETZYs8uLFZX78q9RL8Uw0a6Fu2e8dj2NeQpUv7W2qaoBIU3DfHWc361ixvhshWzDb
+	 tPSO+N5VKUb3Hfu3nR330vm5f4+FGjJJwYGtn9T2qKiusiwl3gyBBqUS3S03iQVhQT
+	 IzYPg5JN8LqyV9JMIc55vhXkvmudMdF6FKBkDcuU+RvJV63auvvoNCdNjdpVn467Bi
+	 df3du0EnYJA4ZZlCfIpudFPlgLUXBj7Bf82ttJ8izqtQ8WFPWpVh4aaL+irgRKN/DI
+	 9H/HQBzr4OIzMjbGZ8lkO885uWzkbvP7KSoNenj+r/9+w6rCA0sEuUj37gO5tutqsK
+	 vYiFViTf4Sisq6hz/BTpsSx0=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 114E140E01B4;
+	Fri, 18 Dec 2026 18:35:09 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:35:06 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Jim Cromie <jim.cromie@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Jim Cromie <jim.cromie@gmail.com>
+Subject: Re: [PATCH v4 0/7] static_call, tracepoint, tracing: Batch
+ multi-event tracepoint updates
+Message-ID: <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
 References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
- <20261218-tracepoint-batch-v4-7-332f72c47853@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,137 +92,248 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:22:32 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] selftests/ftrace: asymmetric 6-iteration loops fail to
-  overlap batch workers
-- [Low] selftests/ftrace: awk $NF class filter mismatches
-  ddebug_proc_show() output
-- [Low] selftests/ftrace: fallback dd_prefix awk scan exits early on
-  slashless paths
---
+Hey,
 
-commit a55b1b91d94f42200e56553492cb661f19383b59
-Author: Jim Cromie <jim.cromie@gmail.com>
+which part of: "Wait for a minimum of one week before resubmitting or pinging
+reviewers" don't you understand?
 
-selftests/ftrace: Add concurrent static_call and jump_label batch test
+Is your set that important that you need to send it every other day?
 
-This commit adds an ftrace selftest that runs mass set_event and
-function_graph updates concurrently with dynamic_debug toggling, and enables
-CONFIG_DYNAMIC_DEBUG in the ftrace selftest config.
+Dec 15   Jim Cromie via B4 Relay [PATCH RFC 0/5] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
+Dec 15   Jim Cromie via B4 Relay [PATCH RFC v2 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
+Dec 16   Jim Cromie via B4 Relay [PATCH RFC v3 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
+Dec 18   Jim Cromie via B4 Relay [PATCH v4 0/7] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
 
-> diff --git a/tools/testing/selftests/ftrace/test.d/event/event-batch-race=
-.tc b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
-> new file mode 100644
-> index 0000000000000..7d5a315b3928e
-> --- /dev/null
-> +++ b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
-> @@ -0,0 +1,113 @@
+We have a merge window coming up so no one will look at your patches now.
 
-[ ... ]
+Or did you have some offlist agreement with someone and you're dumping the set
+again?
 
-> +if [ -z "$dd_prefix" ]; then
-> +	dd_prefix=3D$(awk '!/^#/ && $NF !~ /^class:/ {
-> +		sub(/:.*/, "", $1); sub(/[^\/]+$/, "", $1); print $1; exit
-> +	}' "$DD_CTL")
-> +fi
-> +if [ -z "$dd_prefix" ]; then
-> +	echo "no dynamic_debug callsites"
-> +	exit_unsupported
-> +fi
+In any case, I would suggest you stop spamming because what usually happens is
+the opposite of what you're trying to achieve, if you keep sending
+uncontrollably.
 
-[Severity: Low]
-Can this fallback skip the test prematurely if the first matching entry in
-/proc/dynamic_debug/control has no directory separator?
+From: Documentation/process/submitting-patches.rst
 
-When a filename has no slash, sub(/[^\/]+$/, "", $1) reduces $1 to an empty
-string, and awk prints it and exits without scanning later entries.  The
-empty dd_prefix then triggers exit_unsupported even when subsequent
-callsites have a valid directory prefix.  Guarding the print and exit with
-if ($1 !=3D "") would let the scan continue.
+Don't get discouraged - or impatient
+------------------------------------
 
-> +
-> +saved_dd=3D$(awk -v pfx=3D"$dd_prefix" '
-> +	!/^#/ && index($1, pfx) =3D=3D 1 && $3 ~ /p/ && $NF !~ /^class:/ {
-> +		print "file " $1 " +p"
-> +	}' "$DD_CTL")
+After you have submitted your change, be patient and wait.  Reviewers are
+busy people and may not get to your patch right away.
 
-[Severity: Low]
-Does filtering default-class callsites with $NF !~ /^class:/ (here and in
-the dd_prefix scans above) mismatch ddebug_proc_show()?
+Once upon a time, patches used to disappear into the void without comment,
+but the development process works more smoothly than that now.  You should
+receive comments within a week or so; if that does not happen, make sure
+that you have sent your patches to the right place.  Wait for a minimum of
+						     ^^^^^^^^^^^^^^^^^^^^^
 
-lib/dynamic_debug.c:ddebug_proc_show() {
-	...
-	seq_escape_str(m, dp->format, ESCAPE_SPACE, "\t\r\n\"");
-	seq_putc(m, '"');
+one week before resubmitting or pinging reviewers - possibly longer during
+^^^^^^^^
 
-	if (dp->class_id !=3D _DPRINTK_CLASS_DFLT) {
-		class =3D ddebug_class_name(iter, dp);
-		if (class)
-			seq_printf(m, " class:%s", class);
-		else
-			seq_printf(m, " class unknown, _id:%d", dp->class_id);
-	}
-	seq_putc(m, '\n');
-}
+busy times like merge windows.
 
-Because ESCAPE_SPACE leaves literal spaces unescaped, a default-class
-format string ending in a space-separated class:... token is omitted from
-saved_dd and left disabled after cleanup.
+On Fri, Dec 18, 2026 at 11:04:21AM -0700, Jim Cromie via B4 Relay wrote:
+> Enabling or disabling many tracepoints at once -- via events/enable,
+> set_event, or tracefs instance teardown -- currently sends separate
+> static_call and static_key text-poke IPIs for every tracepoint.
+> 
+> On a bare-metal 24-CPU Ryzen 9 3900X (vs v7.4-rc6 master, LOCKDEP=n,
+> 5-iter medians, idle), batching cuts mass-event text-poke IPIs by ~142x
+> and wallclock by 2.6-6.1x:
+> 
+>   Workload              master              tp-batch            Gain
+>   ------------------------------------------------------------------
+>   events/enable=1    447,456 / 158.75 ms   3,155 / 56.75 ms   141.8x CAL, 2.80x ms
+>   events/enable=0    447,435 / 114.17 ms   3,141 / 18.95 ms   142.4x CAL, 6.02x ms
+>   set_event=*:*      447,459 / 164.15 ms   3,157 / 60.53 ms   141.7x CAL, 2.71x ms
+>   set_event=trunc    447,453 / 114.24 ms   3,144 / 18.84 ms   142.3x CAL, 6.06x ms
+>   inst events=1      447,454 / 246.57 ms   3,148 / 62.72 ms   142.1x CAL, 3.93x ms
+>   inst rmdir         447,505 / 154.17 ms   3,169 / 58.85 ms   141.2x CAL, 2.62x ms
+>   events/sched=1       6,938 /  48.46 ms     172 / 28.57 ms    40.3x CAL, 1.70x ms
+>   events/sched=0       6,914 /   2.39 ms     154 /  1.28 ms    44.9x CAL, 1.87x ms
+>   events/kmem=1        5,690 /  42.77 ms     170 / 35.50 ms    33.5x CAL, 1.20x ms
+>   events/kmem=0        5,671 /   2.24 ms     154 /  1.29 ms    36.8x CAL, 1.74x ms
+>   record-cmd=1           771 /   1.22 ms     152 /  1.06 ms     5.1x CAL, 1.15x ms
+>   record-cmd=0           773 /   1.22 ms     153 /  1.02 ms     5.1x CAL, 1.20x ms
+> 
+> Also verified on a 16-CPU Ryzen 9 6900HX (2,698 events, CONFIG_LOCKDEP=y)
+> with similar ~141-143x CAL reductions, 3.1-5.6x mass-event speedups, and
+> zero lockdep splats across idle and loaded runs.
+> 
+> In 4-vCPU virtme-ng ftracetests (1,533 events):
+> - toplevel-enable.tc: 239,592 -> 6,556 CAL (36.5x), 1,654.6 -> 1,309.5 ms
+> - event-mod.tc:       133,173 -> 9,779 CAL (13.6x), 2,268.4 -> 2,112.2 ms
+> - event-no-pid.tc:     43,499 -> 8,490 CAL ( 5.1x), 1,679.6 -> 1,654.0 ms
+> 
+> Based on tip/locking/core (98b4d9a1ea9e, which carries the v6 jump_label
+> batching series [1]), reusing x86's sorted smp_text_poke_batch_finish()
+> and static_key_batch, this series adds batching across all three layers
+> of the tracepoint stack:
+> 
+> 1. jump_label (1/7): Hold text_mutex under jump_label_mutex across
+>    static_key_batch and jump_label_batch_lock() when
+>    HAVE_JUMP_LABEL_BATCH is enabled, and assert text_mutex held in x86
+>    and riscv arch_jump_label_transform_queue() (and x86 apply()) so the shared
+>    text_poke_array remains exclusively owned across a batch.
+> 
+> 2. x86/static_call (2/7): Define HAVE_STATIC_CALL_BATCH and add
+>    arch_static_call_transform_queue() / _apply() on the shared
+>    text_poke_array, adding smp_text_poke_batch_queued() and asserting
+>    text_mutex held across queue and apply calls.
+> 
+> 3. static_call (3/7): Add non-nesting static_call_batch_begin/end(),
+>    DEFINE_LOCK_GUARD_0(static_call_batch, ...), and internal
+>    static_call_batch_lock/unlock() under cpus_read_lock(),
+>    static_call_mutex, and text_mutex (when HAVE_STATIC_CALL_BATCH is
+>    enabled). Flush early on same-key revisits (A -> B -> A) and convert
+>    __static_call_update(), static_call_init(), and
+>    static_call_module_notify() to batching.
+> 
+> 4. tracepoint (4/7): Add non-nesting tracepoint_batch_begin/end() and
+>    DEFINE_LOCK_GUARD_0(tracepoint_batch, ...) under tracepoints_mutex.
+>    Stage up to 256 TP_FUNC_{0,1,2} transitions, flushing early on
+>    direction change, duplicate tracepoint revisit, or queue full, and
+>    run one tp_rcu_cond_sync() plus ordered static_call_batch and
+>    static_key_batch phases per flush.
+> 
+> 5. tracing (5/7): Batch tracing_sched_{register,unregister}() with
+>    tracepoint_batch and collect matching trace_event_reg() files in
+>    256-entry chunks inside __ftrace_set_clr_event_nolock(), keeping
+>    cmdline/tgid refcounts and non-tracepoint callbacks outside
+>    tracepoints_mutex to preserve existing lock ordering.
+> 
+> 6. tracing (6/7): Extract ftrace_event_batch_add() (filtering no-ops
+>    and soft_mode entries before queueing) and batch
+>    ftrace_clear_events() (triggered on O_TRUNC of set_event, e.g.
+>    "echo > set_event").
+> 
+> 7. selftests/ftrace (7/7): Add event-batch-race.tc stressing concurrent
+>    static_call (set_event + function_graph) and jump_label
+>    (dynamic_debug) batching.
+> 
+> Verification & Tooling Disclosure:
+> 
+> 1. Tested bare-metal on 24-CPU Ryzen 9 3900X (LOCKDEP=n) and 16-CPU
+>    Ryzen 9 6900HX (CONFIG_LOCKDEP=y) on v3; on v4 (4-vCPU
+>    virtme-ng), verified lockdep (PROVE_LOCKING=y + CALL_THUNKS=y +
+>    STATIC_CALL_SELFTEST=y, full ftracetest 89/89 PASS, 0 lockdep/WARN/
+>    BUG splats) and b0-ftrace (full ftracetest ~180 PASS, 0 FAIL,
+>    2 expected XFAILs, 0 warnings).
+> 
+> 2. AI coding assistants (Gemini CLI / Antigravity) assisted with
+>    implementing the static_call_batch and tracepoint_batch plumbing,
+>    commit splitting, and verification; all code and commit messages
+>    were reviewed and tested by the author.
+> 
+> [1] https://lore.kernel.org/r/20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com
+> 
+> Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+> ---
+> Changes in v4:
+> - Drop RFC prefix now that jump-batch is in tip/locking/core and
+>   single text_poke_array alignment is resolved.
+> - Implement Peter Zijlstra's single text_poke_array preference:
+>   drop sc_poke_array and smp_text_poke_array_*() duplication in
+>   jump_label, x86/static_call, and static_call, serializing the shared
+>   text_poke_array by holding text_mutex across both static_key_batch
+>   and static_call_batch.
+> - x86/static_call: guard arch_static_call_transform_{queue,apply}()
+>   under #ifdef HAVE_STATIC_CALL_BATCH for CONFIG_X86_32 builds.
+> - static_call: document static_call_batch_begin/end() locking rules;
+>   add WARN_ONCE() on non-init !kernel_text_address() sites in
+>   __static_call_init(); check test_sc_fill_sum() after overflow batch
+>   and fix stale selftest comments.
+> - tracing: capture tr->trace_flags booleans before enabling in
+>   ftrace_event_enable_disable_batch() to avoid stale RECORDED_CMD/TGID
+>   rollback underflows; use explicit tracepoint_batch_begin/end() around
+>   goto error paths in tracing_sched_register().
+> - selftests/ftrace: trap INT/TERM/HUP to exit 1 instead of returning
+>   from cleanup(); select dynamic_debug prefix dynamically and preserve
+>   file:lineno excluding class: entries; race set_event (*:*) alongside
+>   function_graph and verify set_event non-empty before clear; enable
+>   CONFIG_DYNAMIC_DEBUG=y in tools/testing/selftests/ftrace/config.
+> - Link to v3: https://lore.kernel.org/r/20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com
+> 
+> Changes in v3:
+> - x86/static_call: keep text_mutex held across
+>   arch_static_call_transform_queue() (fixes callthunks_translate_call_dest()
+>   and text_gen_insn() static-buffer race); parameterize active_poke_array
+>   in smp_text_poke_array_finish() so sc_poke_array flushes without
+>   touching text_poke_array; elide memcmp() no-ops unless already queued
+>   in sc_poke_array; guard HAVE_STATIC_CALL_BATCH on
+>   CONFIG_HAVE_STATIC_CALL_INLINE and add API locking kernel-docs.
+> - static_call: move static_call_pokes_queued check into
+>   static_call_queue_key() (fixes !HAVE_STATIC_CALL_BATCH builds such as
+>   PPC32) and append key before checking batch limit; skip
+>   !kernel_text_address() sites in __static_call_init() post-boot.
+> - tracing: use test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags) in
+>   ftrace_event_batch_add() to avoid KCSAN unmarked read.
+> - selftests/ftrace: hardened event-batch-race.tc against CONFIG_ACPI=n
+>   false passes, host +p state clobbering, and signal/cleanup leaks.
+> - Link to v2: https://lore.kernel.org/r/20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com
+> 
+> Changes in v2:
+> - x86/static_call: skip live-text memcmp() in batch mode and isolate
+>   static_call into its own sc_poke_array via
+>   smp_text_poke_array_{try_add,finish}() to avoid text_poke_array races
+>   with jump_label and kgdb.
+> - static_call: move static_call_queue_key() after all
+>   static_call_transform_queue() calls to prevent mid-key overflow from
+>   evicting key; drop batch_depth in favor of non-nesting
+>   static_call_batch_begin/end() and static_call_batch_lock/unlock();
+>   add test_static_call_batch_late() under CONFIG_STATIC_CALL_SELFTEST
+>   (reproduced the v1 mid-key overflow+revert bug: 138 vs 120; passes
+>   since v2).
+> - tracepoint: drop tp_batch_depth for non-nesting semantics matching
+>   static_key_batch, and add kernel-doc to tracepoint_batch_begin/end().
+> - tracing: filter no-ops/soft_mode in ftrace_event_batch_add() before
+>   queueing, and initialize __free(kfree) batch at declaration.
+> - selftests/ftrace: added event-batch-race.tc to catch the
+>   text_poke_array race flagged by sashiko on v1.
+> - Link to v1: https://lore.kernel.org/r/20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com
+> 
+> ---
+> Jim Cromie (7):
+>       jump_label: Hold text_mutex across static_key_batch
+>       x86/static_call: Add arch_static_call_transform_queue() and apply()
+>       static_call: Add static_call_batch API
+>       tracepoint: Add tracepoint_batch API
+>       tracing: Batch tracepoint updates across mass event enable/disable
+>       tracing: Batch tracepoint updates in ftrace_clear_events()
+>       selftests/ftrace: Add concurrent static_call and jump_label batch test
+> 
+>  arch/riscv/kernel/jump_label.c                     |   3 +-
+>  arch/x86/include/asm/static_call.h                 |   4 +
+>  arch/x86/include/asm/text-patching.h               |   1 +
+>  arch/x86/kernel/alternative.c                      |  16 ++
+>  arch/x86/kernel/jump_label.c                       |  19 +-
+>  arch/x86/kernel/static_call.c                      |  74 ++++-
+>  include/linux/static_call.h                        |  15 +
+>  include/linux/tracepoint.h                         |   8 +
+>  kernel/jump_label.c                                |  38 ++-
+>  kernel/static_call_inline.c                        | 303 +++++++++++++++++++--
+>  kernel/trace/trace_events.c                        | 185 ++++++++++++-
+>  kernel/trace/trace_sched_switch.c                  |  10 +-
+>  kernel/tracepoint.c                                | 267 ++++++++++++++++--
+>  tools/testing/selftests/ftrace/config              |   1 +
+>  .../ftrace/test.d/event/event-batch-race.tc        | 113 ++++++++
+>  15 files changed, 983 insertions(+), 74 deletions(-)
+> ---
+> base-commit: 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
+> change-id: 20261204-tracepoint-batch-04354e079fc8
+> 
+> Best regards,
+> -- 
+> Jim Cromie <jim.cromie@gmail.com>
+> 
+> 
 
-Conversely, an unknown-class entry ends in _id:<id> and is falsely treated
-as a default-class site.  Matching lines that end with a closing quote
-(/"$/) would identify default-class callsites accurately.
+-- 
+Regards/Gruss,
+    Boris.
 
-[ ... ]
-
-> +(
-> +	i=3D0
-> +	while [ "$i" -lt 6 ]; do
-> +		echo '*:*' > set_event
-> +		echo > set_event
-> +		echo function_graph > current_tracer
-> +		echo nop > current_tracer
-> +		i=3D$((i + 1))
-> +	done
-> +) &
-> +pid_sc=3D$!
-> +
-> +(
-> +	i=3D0
-> +	while [ "$i" -lt 6 ]; do
-> +		echo "file ${dd_prefix}* +p" > "$DD_CTL"
-> +		echo "file ${dd_prefix}* -p" > "$DD_CTL"
-> +		i=3D$((i + 1))
-> +	done
-> +) &
-> +pid_dd=3D$!
-
-[Severity: Medium]
-Can the fixed 6-iteration loops in pid_sc and pid_dd fail to overlap
-because of the runtime asymmetry between the two workers?
-
-Each pid_dd iteration makes two writes for a single directory prefix, each
-handled in one static_key_batch in ddebug_exec_queries(), so all 6
-iterations finish quickly.
-
-Each pid_sc iteration enables and clears all events (multiple
-tracepoint_batch flushes with RCU waits plus unbatched events) and then
-toggles function_graph, which patches traceable functions and calls
-static_call_update() in ftrace_graph_enable_direct().
-
-As a result, pid_dd can exit while pid_sc is still in its first set_event
-pass, leaving function_graph and the remaining set_event iterations to run
-without concurrent static_key_batch() activity and letting the test pass
-without exercising the intended race.
-
-Running set_event and function_graph sequentially in pid_sc also prevents
-static_call_batch() and static_call_update() from overlapping with each
-other.  Looping pid_dd until pid_sc finishes, and running function_graph
-in a separate worker, would keep the paths overlapping throughout the test.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-tracepoint=
--batch-v4-0-332f72c47853@gmail.com?part=3D7
+https://people.kernel.org/tglx/notes-about-netiquette
