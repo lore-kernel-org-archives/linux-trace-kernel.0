@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617155;
-	b=TghOfnzGTv6ZwPf7EsQS2UgD968O2AgAEgxPlBonewuz7YxdQWoJ2eqgNtCDZL116c5D
-	 R5Af0XuJmLELGSITk8z7Lib1KIyyr5gDwOtChktXlPFYwyhz1nsHyXo3TXWLtIWqmaePU
-	 WWuBBTztfZLRfEh5wkJCRzTxJk6ACEiPVyk1GZk5ybggyYvESTM8auRCfWpv1r17abEnY
-	 2uavmj9ui7BO88HLE+fyC80cX1wd4jVe/c4MIgE0GmmEvQlYaPs1ysOPcIX2kIc0ydS3T
-	 MLYaLJQwjP3nd35JWid1bSXr5YKN/JKqR69NQg+73v7cIejoMqmlRATWNP0nXRI+FVw==
+	t=1797617249;
+	b=XG4mCHABhMaOZ8fzb8bsEHKOfX4vQC1oOWqmVJync1QQPtyYF9cH8RH+lB4fdKqsgFoS
+	 2daZoQib3ov5LO+AHTjr60JEGcsFtQbf+M0AZRWRdlDlCH9yMngQCLNAULvdy8s6Zeqin
+	 aSHbto5fi9fyk3ce278FpQ8xsCCeGQ3xNSuaXbjIGDBHezCp6WHIdxdE2Xcwb5IjSXUPp
+	 YNdk8m2x9AtOQKsYG0LXNxvHEl+lgvjPEK/34teI5IkjjbrtHFRQzia3Car2KxMbuTnIr
+	 s9k5ugeZ5HnsNW33LohZzDl+mAM77+6dHnhrJ/nJmolucskNeP0NT9+ayjwsdzvdepw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617155;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JRRmA+qayS72PYuOy5lJBXUD54c7IxZJhwRpQKRqL9E=;
-	b=WvsLfzLXB47CfOnq5ecYoZcy+dZtsGsz5k0ZVGIPnk+S7CqYhlZuNkIESr02ysqmtqRg
-	 RhbGmtOG5v+KUGZnlsGSuEHdyIR6dZX3ASjASt1PioZ2pd2VX3i3BK1QOFR2SxgALEGiT
-	 AtrBlUr4KAz+VLlLqtEwV3cSlPNmXUo2+KFb4hM81dkD02GjQ2FGrQ4lfOKXzk5sdG/Uc
-	 d6rrFP8oZmSpX1yeB1qHLiGWKC7caQABnNabY9RETFyDhpS6cipZMNyzOb1P1g0q3CjmS
-	 Cqdbsjcsm0EsiEAq/tzyjSO1J23yGt9GUM5X/i7Y5Xcr3zlTt0VbLrA1dZGhEc/80WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617249;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=ul5pF8mTjAY9xAgnhnOb12ttrdWH/lLS+XC1I9Ph9CY=;
+	b=iL7R4/eqFWlbe5D3A8tv+QprTgbN7Zl9YsQ2CviCiqiFUaYd6IBbpsF2yUdf9NuSwk/m
+	 mcV5tvfu2dLN3W4Ml8vLCL87tWwERjKkT1mAC1LjiKwI1Amp1Qm2TwKntGSP9O5drJHih
+	 PEZzTSwwLS+by9oI2e9AgI7OyXzr/iqY6Km9CKB+FCX0vPKDi7c1MW30zQIsNtNsxh20D
+	 VTKwgLiWy6UemQqJprC/FRKLfMlVJLrpKVNEItg4IRw00b2vGG5fDFFcCxo0x6QsubtYW
+	 5pRP4HwZcURko3IWaRZcDelQEj4D+TK7oR7p14r18Pr4z0dJXgxwRnxhH0Tvpaj2oZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kASHfA57;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nV99MxXD;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181D7606A32D;
-	Fri, 18 Dec 2026 18:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80344606A32D;
+	Fri, 18 Dec 2026 18:07:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80344606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kASHfA57
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27C251F000D9;
-	Fri, 18 Dec 2026 18:05:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617154;
-	bh=JRRmA+qayS72PYuOy5lJBXUD54c7IxZJhwRpQKRqL9E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kASHfA57fnaTB7iU04kG9SCBSOcG/t1QBVXVCL+7GTa+T8VQjdewV53R2h4zY8HSn
-	 NAT8iDzJQwtQ+597csFazboG/Su6z8xOceQ82G5u9DuiNqO54xYVY/TZjEHxdvPn6c
-	 jpzU+3SzgrgR8g06MakZ+MGSAbg/gWnSHXkzCJ3rKadV7Y7TYUXmZcv1jZD3858sJA
-	 S7vWBplg/CXPpjH8IoNKVGvEebOAIhp7qCcB7ivjsOsE6R2s8LN1d5cWfVZ5lOFczB
-	 OWpyYBHpCVws8QFNPT8Si0uA9Du3/8mHL5NVZ5neZgRysxlfNBTEu4vugCGaaAq1eV
-	 +iik9Y1okKxCg==
-Date: Fri, 18 Dec 2026 18:05:44 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, 
-	jannh@google.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, 
-	jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, 
-	david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, 
-	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, 
-	martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, 
-	linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-Message-ID: <ayV13vZnYfP-M4NO@gremlin>
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
- <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
- <ayVQdeotgdsx7ZI9@gremlin>
- <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
- <ayV0ZGOfSrMpPRdE@gremlin>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nV99MxXD
+Received: from omf01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B3C5980908;
+	Fri, 18 Dec 2026 18:07:20 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf01.hostedemail.com (Postfix) with ESMTPA id E46166000F;
+	Fri, 18 Dec 2026 18:07:18 +0000 (UTC)
+Date: Fri, 18 Dec 2026 13:07:17 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Carlier <devnexen@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] tracing: kdb: Do not truncate trace_flags in
+ ftrace_dump_buf()
+Message-ID: <20261218130717.20893014@gandalf.local.home>
+In-Reply-To: <20261218054058.11514-1-devnexen@gmail.com>
+References: <20261218054058.11514-1-devnexen@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -69,51 +61,69 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayV0ZGOfSrMpPRdE@gremlin>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: E46166000F
+X-Stat-Signature: cykzp51air8eb9xc1fa9pka5krmin6uk
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19wwcAgDGiSHdjn3a9Xc0A8BQVex8EmRcQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ul5pF8mTjAY9xAgnhnOb12ttrdWH/lLS+XC1I9Ph9CY=; b=nV99MxXDbtVGKuLMNNvqHkLAafE4oo+Ecfp99W+G59eYV/NZMAyZgKHf+pWnJCNzxoouebDzproABDeZk7J59FRUypZSi9zZ35Uj0FNaTrZDi1UxCuqyelTbBn3jr2sfFQZA9SeTcSx6Ny4fsLbbkT1tFKEXM6ulGYzXcNBXIro=
+X-HE-Tag: 1797617238-120703
+X-HE-Meta: U2FsdGVkX1+haBdG0gbpUSOo3u5zqQPDVg/VA+0iAsQCYzbdAS6E+TYfeKmn1V1O4mqNghFgrx7QHPKU4YKzJhjUrP1+S30QJgU26NmAJ3GzXEhqc1Aq/Hi6S1bcF35rAX9SGW3ME8k6htWGm7oeEFggEhyMPzZzh0vlPmZYXQkKsianhlUuHr8RFfjoMTSoiLS4uhUg97ObmEg61N0lKKQu5/pVC3a2UnwBn3SbINrIeWswAvMLB/tbu/MflqtgqlpbNRxK2j/d+3uKM+p09yAS0MgV8b1jkdVmQzjJWbA8zCp7RWGFnC27CkzFUtzEQ3VppYqO2X1vefADiYf2SJYwrYu5z2nd9TWTAS06r/gIext7QBR5JQ==
 
-On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Dec 18, 2026 at 09:54:06AM -0800, JP Kobryn (CrowdStrike) wrote:
-> > On 12/18/26 7:26 AM, Lorenzo Stoakes (ARM) wrote:
-> > > On Wed, Dec 16, 2026 at 05:25:05PM -0800, JP Kobryn (CrowdStrike) wrote:
-> > >> On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
-> > >>> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
-> > >>>> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
-> > >>>> I can rebase onto another tree if preferred.
-> > >>>
-> > >>> Once you respin the patches 1-3 should probably go via tip tree.
-> > >>> Later selftest/bpf can be applied via bpf-next.
-> > >>
-> > >> Ack. Will do.
-> > >
-> > > Is this targeting 7.5 or 7.6? I'd like to have a glance over before it goes
-> > > forwards.
-> >
-> > I would say 7.5 as long as timing permits. Also, once we agree on a solution
-> > and it eventually lands I think it could be a backport candidate. Thoughts?
-> > I realize I should've probably added a fixes tag.
-> >
-> > Take a look at the overall approach though and let me know if it's going
-> > in the right direction. Aside from fixing the bot comments, the main change
-> > is that fork() will no longer allocate fixups. I'm going to try and use
-> > SRCU to keep unregistered uprobes needing fixup around until they get
-> > resolved.
->
-> Hmm but we're talking about quite a big redesign in v3? It's last working day of
-> -rc7 and you're talking about a respin right?
->
-> You're also putting a bunch of work in the fork path too potentially here in
-> dup_mmap().
->
-> I don't want any of that merged until VMA maintainers have had a chance to
-> review it, and Linus said to send early and not later.
->
-> So can this wait until 7.6?
->
-> I am also on holiday from, well now at least in theory :)
+On Fri, 18 Dec 2026 05:40:58 +0000
+David Carlier <devnexen@gmail.com> wrote:
 
-I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
+> ftrace_dump_buf() saves tr->trace_flags in an unsigned int and writes
+> it back after the dump, clearing every option above bit 31 now that
+> trace_flags is 64 bits wide.
+> 
+> Save and restore only SYM_USEROBJ, as ftrace_dump_one() does.
 
---
-Cheers, Lorenzo
+The way kdb does it is fine. There's no reason to update it, especially for
+a stable backport.
+
+
+> 
+> Fixes: bbec8e28cac5 ("tracing: Allow tracer to add more than 32 options")
+> Cc: stable@vger.kernel.org # 6.19+
+> Signed-off-by: David Carlier <devnexen@gmail.com>
+> ---
+>  kernel/trace/trace_kdb.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_kdb.c b/kernel/trace/trace_kdb.c
+> index b30795f34079..0795e6da7c81 100644
+> --- a/kernel/trace/trace_kdb.c
+> +++ b/kernel/trace/trace_kdb.c
+> @@ -23,12 +23,12 @@ static struct ring_buffer_iter *buffer_iter[CONFIG_NR_CPUS];
+>  static void ftrace_dump_buf(int skip_entries, long cpu_file)
+>  {
+>  	struct trace_array *tr;
+> -	unsigned int old_userobj;
+> +	u64 old_userobj;
+
+This is the only change needed.
+
+-- Steve
+
+>  	int cnt = 0, cpu;
+>  
+>  	tr = iter.tr;
+>  
+> -	old_userobj = tr->trace_flags;
+> +	old_userobj = tr->trace_flags & TRACE_ITER(SYM_USEROBJ);
+>  
+>  	/* don't look at user memory in panic mode */
+>  	tr->trace_flags &= ~TRACE_ITER(SYM_USEROBJ);
+> @@ -77,7 +77,7 @@ static void ftrace_dump_buf(int skip_entries, long cpu_file)
+>  		kdb_printf("---------------------------------\n");
+>  
+>  out:
+> -	tr->trace_flags = old_userobj;
+> +	tr->trace_flags |= old_userobj;
+>  
+>  	for_each_tracing_cpu(cpu) {
+>  		if (iter.buffer_iter[cpu]) {
+
