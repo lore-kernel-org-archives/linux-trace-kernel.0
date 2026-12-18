@@ -1,59 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591590;
-	b=fJLHiVv80vLv4utxE0mI8K92NWt0zNkWgbtlpG59Xlmpl6HUdbldx/uwnyrSrr89QMqb
-	 ayaGEhBEWpHWSBdkJi2OGHS4BcNmWS2E7ZNKQkl98RWThqq9/Z05HnDYKNR1Z7UYKCpAf
-	 hd/+Thlmh2prXnb+8s7QiZaY224UzyJPm+LP1EoZZ/aO+jDb5Dtj4OKliGhB+K4vMC0nm
-	 5tGac1eC6RPn29aBFMEyF1C2Uk1oUODZNYTKdCN7ngShjBhoavOcs/MX5ytKKSJohgP2w
-	 PdPTFXtN47mEkyxjn6bkFpj/SmIAWUjKAWaaSJYo6+mJi6XcOAwKdc2lDfuFMJyT5fA==
+	t=1797592057;
+	b=ij1YJxu/5SVecK5hE1MRHCEbrwZB9Vr9PvD03Mwxr6CvNkkYEa7qhmpquHZdkCuIlMeV
+	 uAJTrmTsl6jczLY30n6nnqB1KfMvAiAmbVO9pz6thbpBBlagCLmzHpwYoYydYx+SBpXFs
+	 8sms/NdyEtWUhBG3hTz5P3Sv4cstg59MRvUwnLGJI/PzulFL5XvwlhmTmiCFxpREriqe0
+	 mu3zmkyUg7T5hoM6kFY8GY8SzgNKtg/uywZbFkHKqO59Fg9yCHsJMGSe1P4N0gH8y5vwH
+	 6DNNS4SPlIp4sCJXH8FalN+wVMyWW3stzPL2V8/xs74VIXlwsSBP1RUADyLjxcaZnzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591590;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ww6/d7LDXgw6nCiuT+4vW2F3yn820Dr5o2WtZQyv/1Y=;
-	b=ZDphg23y8vRoogtTObkTh7SnhTGeCWTabf7IHr7uoePWBUSlItkhWmCvBNHlMWysyFEJ
-	 UcKb2borwRMy9rYD6UA8/mq/JgU6PeGeEW0jbwjBcHYdKgjzINls7YwA+UOn/WYKctzv0
-	 PoJxfQrsM8fkvUnYMKQzOmMEyzkg9zPFI2INUa4PwG02ZYVXslQm8MvqG28UoL+sfMEl0
-	 7qSzxNGytxg95wf+UWFVZ49YCYYyD+KKfZuDh/taodUZCkKfkasuWbtXnY/onRBLZmKvf
-	 zJuS2Sivx4F8Adf+8J2yY12UnMYbU6XY9wMf+h5vvRUqEd/dTvJWi3u9ac2+CDmlMeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592057;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=lrnssAomyZkbHDS7Idmg1IMLxWUzVUbcmNHQVTpQJ2/zsddl1qBQPA4ypaliHaBkK//U
+	 rPYJj8uf5Bv4oqPw5lxD+JXIizeE/SGZkRO4tF/5+2ookH4nE7zCxGq9mgj35QUZ55vg+
+	 kl1HDyJUOYAQcky1Ur8dmzVM7+iZ/P5/Md+3+BrQ89yy4d3kFH7wUQGanxHyp4kDSQmv7
+	 Tari8hbR950MsDI4hoMC0GyBbs/hQhUZlXygGYSW4HrDJOnJaY+ImC7jtB06o+/Z+DkIf
+	 ieaI6/xVflUooVY0Gc2fUAvb0/KiXspeikIkXbOTxhYrmfevTl0TN3k8LG2tdDfVSjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRkRDYAU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="0f6LGM/g";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="0f6LGM/g";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79556606A32D;
-	Fri, 18 Dec 2026 10:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA49606A32D;
+	Fri, 18 Dec 2026 11:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BA49606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRkRDYAU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CBD11F000DA;
-	Fri, 18 Dec 2026 10:59:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591590;
-	bh=Ww6/d7LDXgw6nCiuT+4vW2F3yn820Dr5o2WtZQyv/1Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PRkRDYAU7GPAhMP0ma69YYkJfy9eq08WGhRwi14TaZXwNEszTCDywGy3R3Ht4vPQm
-	 tXjOGomiEPxcbq+uFz/0r1D65V0xXiR4OCwLusJhVosq86rlAKvo956BFvo+GztAEM
-	 xhniybabGpsIjsx/z89SnEL8+JllgjGqQ69Wk08dUq2Y7fmbgYj+sHAcCyHKbLWMau
-	 1DMqtQxfEFk3Pycc0XDGK6giC/9sjPeSUy1TDE+EQpZXgRibVEAlZMbRSx0YuaxrD4
-	 aJ5KcBTbb/VxSI0i6enKaRViKGX5BFSYRqW7VhimFj8v6a8g5k8vGbtYiYEKlE5Koh
-	 /s0IrX3UcPisA==
-Message-ID: <sashiko-outbox-277386@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/10] ext2: use inode_set_generation() for
- EXT2_IOC_SETVERSION
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hungyu Lin" <dennylin0707@gmail.com>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>
-In-Reply-To: <20261218104355.47010-8-dennylin0707@gmail.com>
-References: <20261218104355.47010-1-dennylin0707@gmail.com>
- <20261218104355.47010-8-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0f6LGM/g;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0f6LGM/g
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 85EB82237F;
+	Fri, 18 Dec 2026 11:07:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592053; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=qRf1vcZt1b4mc2MQj0Sbsc11I9ldsFYcqzAPAnF2+L6qrygcd8tEbe9FwtFNQYFrCR2iYk
+	kVnDpOYoPgKmPM+jfo5o5purL0Szg1abnjZ1Kij3jJzlI1W/R4HulwA9x+NDbw3oa3bCR/
+	Ok+QZvh35Ur0X63VVYVxhlO0EDmF7Fg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592053;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=0f6LGM/gO1kf/z3VDmlFAezcPfgY7lTM/Q5WeVQ3rHMLzEiSIOCTuPMZvlsGtfKy90Q+bD
+	3MtLMFQ6G6uaFhBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="0f6LGM/g"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592053; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=qRf1vcZt1b4mc2MQj0Sbsc11I9ldsFYcqzAPAnF2+L6qrygcd8tEbe9FwtFNQYFrCR2iYk
+	kVnDpOYoPgKmPM+jfo5o5purL0Szg1abnjZ1Kij3jJzlI1W/R4HulwA9x+NDbw3oa3bCR/
+	Ok+QZvh35Ur0X63VVYVxhlO0EDmF7Fg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592053;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=0f6LGM/gO1kf/z3VDmlFAezcPfgY7lTM/Q5WeVQ3rHMLzEiSIOCTuPMZvlsGtfKy90Q+bD
+	3MtLMFQ6G6uaFhBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4C4B6134F4;
+	Fri, 18 Dec 2026 11:07:33 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id e0BnDvUTJWtrMwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 11:07:33 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id D180C192233; Fri, 18 Dec 2026 12:07:24 +0100 (CET)
+Date: Fri, 18 Dec 2026 12:07:24 +0100
+From: Jan Kara <jack@suse.cz>
+To: Lingxing Guo <lingxing.guo@linux.dev>
+Cc: Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+Message-ID: <fifhfmligomy5aaqb7bh26jmxma2v5wfnqx4pbygzzis5c3gtj@5eoqyfkvziiq>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+ <179748683266.1226721.93140235968984963@linux.dev>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,99 +119,97 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:59:49 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179748683266.1226721.93140235968984963@linux.dev>
+X-Rspamd-Queue-Id: 85EB82237F
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,mit.edu,dilger.ca,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ext2: EXT2_IOC_SETVERSION allows single-inode delegation
-  bloom-filter DoS
-- [Medium] ext2: EXT2_IOC_SETVERSION leaves dir delegations unblocked on
-  direct recall
-- [Low] filelock: plain store/load data race on inode->i_generation
---
+On Thu 17-12-26 05:58:28, Lingxing Guo wrote:
+> Hi Jan,
+> 
+> Thanks for the review.
+> 
+> I agree that ext4_fc_replay_add_range() should check EXT4_INODE_EXTENTS
+> and return an error if the inode doesn't use extents. I'll add that
+> check and explain the restriction in the commit message. I'll also
+> look at ext4_fc_replay_del_range(), which calls ext4_ext_remove_space().
+> 
+> For the helper, how about ext4_fc_inode_format_supported()? We also
+> use it for inode and create tracking.
+> 
+> > Why is indirect block based inode making fs fastcommit ineligible here?
+> 
+> Even if the block mappings haven't changed, replaying an INODE record
+> can reach ext4_find_extent() without an ADD_RANGE record.
+> 
+> If ext4_iget() finds the existing inode, ext4_fc_replay_inode() calls
+> ext4_ext_clear_bb(). Later it calls ext4_ext_replay_set_iblocks() for
+> non-inline inodes. Both paths skip inline data but assume the remaining
+> inodes use extents.
+> 
+> That's why I'd keep the check in ext4_fc_track_inode() for indirect
+> files. I'll make this explicit in the commit message.
+> 
+> > Why indirect block based directories make fs ineligible as well?
+> 
+> You're right that we don't track directory block allocations directly.
+> The case I had in mind is a newly created inline directory on a
+> filesystem without extents. It can be queued for CREAT while still
+> inline, then switch to indirect blocks before we take the snapshot.
+> 
+> ext4_fc_commit_dentry_updates() writes an INODE record before the CREAT
+> record, even if the directory isn't on the regular inode queue. So the
+> format check at create time alone doesn't cover that conversion.
+> 
+> I agree that forcing a full commit for every indirect directory update
+> seems too broad. One option is to keep the directory early returns in
+> ext4_fc_track_inode() and ext4_fc_track_range() and check the directory
+> format in ext4_fc_snapshot_inode(). That also covers create-only inodes
+> while journal updates are locked. We could then fall back to a full
+> commit if the directory being snapshotted has switched to indirect
+> blocks.
+> 
+> Would that be a reasonable place to handle the conversion?
 
-commit ee4a97dd6ccbed3d42d4865ba2537a88d0ba1f16
-Author: Hungyu Lin <dennylin0707@gmail.com>
+After some more thought, the places where you decided to mark fs as
+ineligible are ok. Thanks for explanation! Please just rename the
+ext4_fc_is_non_extent_inode() function and I think the patch is good.
 
-ext2: use inode_set_generation() for EXT2_IOC_SETVERSION
+								Honza
 
-This commit changes EXT2_IOC_SETVERSION in ext2_ioctl() to update
-inode->i_generation via inode_set_generation() instead of assigning it
-directly, so that delegation bloom-filter tracking follows generation
-changes.
-
-> diff --git a/fs/ext2/ioctl.c b/fs/ext2/ioctl.c
-> index f2218455fa477..13011533399e6 100644
-> --- a/fs/ext2/ioctl.c
-> +++ b/fs/ext2/ioctl.c
-
-[ ... ]
-
-> @@ -78,7 +79,7 @@ long ext2_ioctl(struct file *filp, unsigned int cmd, un=
-signed long arg)
-> =20
->  		inode_lock(inode);
->  		inode_set_ctime_current(inode);
-> -		inode->i_generation =3D generation;
-> +		inode_set_generation(inode, generation);
->  		inode_unlock(inode);
-> =20
->  		mark_inode_dirty(inode);
-
-[Severity: Medium]
-Can an unprivileged file owner use EXT2_IOC_SETVERSION to saturate the
-delegation bloom filter from a single inode?
-
-After seeding the filter with one recalled F_SETDELEG delegation, each
-EXT2_IOC_SETVERSION with a fresh generation produces a new key via
-generic_encode_ino32_fh().  inode_set_generation() then sees the old hash
-is blocked and unconditionally calls block_delegations(new_hash).
-
-Repeated ioctls set three bits per call and refill the filter across each
-30-second rotation, so generic_add_lease() and __alloc_init_deleg() fail
-delegation grants with -EAGAIN.
-
-At this commit that disables delegations host-wide.  Later commits
-"filelock: enlarge the shared delegation bloom filters" and "filelock:
-keep the delegation bloom filters per superblock" scope the filter to the
-ext2 superblock, but the single-inode amplification loop remains.
-
-[Severity: Medium]
-Does changing a directory's i_generation via EXT2_IOC_SETVERSION before
-recall leave direct NFSD directory-delegation recalls unblocked?
-
-ext2_dir_operations exposes both ext2_ioctl() and generic_setlease(), and
-EXT2_IOC_SETVERSION does not break active delegations.  When NFSD grants a
-directory delegation at generation G1, nfsd4_file_set_deleg_key() caches
-fp->fi_deleg_hash once and never refreshes it.
-
-If EXT2_IOC_SETVERSION sets i_generation to G2 before recall,
-inode_set_generation() updates fl->fl_deleg_hash without blocking G2 since
-G1 is not blocked yet.  Direct recalls like nfsd_handle_dir_event() bypass
-__break_lease(), so FL_UNLOCK_PENDING and FL_DOWNGRADE_PENDING stay clear.
-
-nfsd4_cb_recall_prepare() then blocks only the stale fp->fi_deleg_hash
-(G1), and lease_modify() skips block_delegations(fl->fl_deleg_hash) on
-unlock.  New F_SETDELEG and NFSv4 GET_DIR_DELEGATION requests on G2
-succeed immediately instead of observing the cooldown.
-
-[Severity: Low]
-Is there a data race on inode->i_generation between inode_set_generation()
-and lockless readers such as nfsd4_file_set_deleg_key()?
-
-CPU0                                  CPU1
-ext2_ioctl(EXT2_IOC_SETVERSION)       __alloc_init_deleg()
-  inode_lock(inode)                     nfsd4_file_set_deleg_key()
-  inode_set_generation()                  delegation_hash()
-    inode->i_generation =3D gen;              generic_encode_ino32_fh()
-                                              ... =3D inode->i_generation;
-                                                <-- data race
-
-inode_set_generation() writes inode->i_generation under inode->i_rwsem,
-while delegation_hash() reads it without that lock.  This triggers KCSAN
-data-race reports and could produce a corrupted delegation hash; using
-WRITE_ONCE() and READ_ONCE() on inode->i_generation would avoid it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218104355.4701=
-0-1-dennylin0707@gmail.com?part=3D7
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
