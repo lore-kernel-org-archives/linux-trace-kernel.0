@@ -1,45 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585638;
-	b=SZ1hZ9NL/OXTlgnUx41NtaO/YgzhldE09IjEZmgoWihgrsEln2fQhroXZVrASwaKX/F4
-	 8k2f88kZMxn8rWpHCNjEB5k3gPi/5J23Yj95Kp6PDyOa/gf/A7CATvdxJFPeT6IY5Rsff
-	 6EKs2Zu536el4r7lmGrixKQizygu6Lmovju2TQILjB4bsY5cgazp8d8U9k386z/c0odZd
-	 nOO9Id3ghiKR+HFVrjLcm+Mn3bNeP0s3S2y+87ua8n0oYdzQMlrWGrAM19xBM3bu7akIs
-	 XXQ4f6+e+TDK7LUk1vee0YzTWdnGoOOviS6TIavgzybIH8o9E4tLqI88s9evbJcIegg==
+	t=1797586001;
+	b=wBga9PGayMYqiK8BI2yz1E4Ex78MOO8KIb0KXwoQyf7UZ3Ci+CikNfM9PppkmBhkT4oh
+	 vNbUnu0FkOSLEjjGlm6h89tixkxtUAayyb82+GjHerqEL3f6L7LxALry7jFeLB8Llt9Rv
+	 fjUou7z6KwMgmGHtMTGDwT11spoB4pE5nNJOY/b1hxaL/7Kc831CSWP6YPaLhlb2bwa4n
+	 enqBBBejet6hBTqleJiA73XkyAZw2NnMqc2Ca1f4HK07QJsFDlYNBEh/FIA1qmj7a50mS
+	 b/v3LFHfgMuqmgEmS2O7I4tyTufEWcD7zxlu1WD510aC064wdjGzhG1paj8lnaPfUYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585638;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 Subject:Cc:From:To:Content-Transfer-Encoding:X-Mailer:References:
-	 In-Reply-To;
-	bh=J8UnPP3YjI78b2uxN/2WDu75KD8FmEiZwKu8eKW10KA=;
-	b=limdA9umm+EyIH7MP0NA9G5dmKCKy/i0Tm52sqwwL63LwqB2r+if8WdaJe7smJAdQWKT
-	 5hdw1YyAYrLFa4PGKpl8apG2jXugg9SEKUItBudzBziytq7fSzOjrPRg7Fj0qg/a0eJ2c
-	 0Aanhl/rRTGcRPB473mUABboopeN3bXTVNKxfEz9tGEUXOQHp6psZhsKea9fGTHC5q6eT
-	 TMJllY8KHnIULYOWpCDHtfcyUHF5ZbIvqM/Lw6WfUzo/zGPOXKbY2q2a/WYImc/TSuvBv
-	 IlYKjMFWlXNa4D/zB4EnVlXthDhLVxnWfGzCO8U6Pc0YwP5kZg1frCmSYeNNvDzdFpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586001;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=;
+	b=wTeTMLc9eQUaAq3ozAOAwK+rv/hHpibZMdMmqXFZ8Y46rW2apykYyX62vwzqT8dJSMhM
+	 zkJf4N+Hx9XQfTuvexClDxTFgHmoa81k70tej2l+heLW4Of0SDg7vozb0BgYt76/u2vxL
+	 LSdgGKbpl3K5hYobHw6pvhe+Y1A4+j5F+oqYRmoNAz6NFylXZOrmlL2vB21pqtHyG7FOy
+	 fbJgCLMV2zNBQXpz0FSAtxMPqtBqQNk+VQK4Yv3T3BjwZ27RxGlJeoYSn7s71zHCuzAFe
+	 R2GKOzgy+7deqyMtGuDYdst3KBmCy5HNk59Q4oNsBToTraZQdvJLd7UnHcC/NJMG1nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cis/LtXg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g35JONmm;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3EA55606A32D;
-	Fri, 18 Dec 2026 09:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA33606A32D
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA33606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cis/LtXg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F9451F000D9;
-	Fri, 18 Dec 2026 09:20:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585637;
-	bh=J8UnPP3YjI78b2uxN/2WDu75KD8FmEiZwKu8eKW10KA=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=cis/LtXgpzUT54t5poyft1mtLDkDFEOY+BInHEVwlt3P0S+RZSHubRTEEb/NPs54Q
-	 yBxZpOggvPTI6C60IPO2hTrX7z9e6s60QFgUHRO7PCYUeY2qTP9akh9RFa+LnkS9aN
-	 tL+Y1/dADOnajr0g9dWmWQXcayWVEDTlth8rTlCPXGYoiBIPWIl+IgMJ8MaophhSSa
-	 iyfDxuLZbyC27J+S0ZBrosgjJbT2TjNvKcFNLGteqzmEv4czdW28fEonapSiG0dZRC
-	 Jq1A3e4NTQAZgLR4qNj+b7dELkH1sTkaiHgzugvRpLYT3UGeD1YXfSiWMs435ZsiDR
-	 gvKgDV5D+5gEg==
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g35JONmm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 48B2DC072B7;
+	Fri, 18 Dec 2026 09:26:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 51B2D6054E;
+	Fri, 18 Dec 2026 09:26:38 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D761B103C11C5;
+	Fri, 18 Dec 2026 10:26:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797585995; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=;
+	b=g35JONmmLGyVRNFG7gzcyzeNyJ3+VaCfSEXxk7YnlXM6krIUh3Fo0XvohKqS0lH05smTbM
+	GBzzLITEpQSqiKMZC7BO85w+6qt2GVlHRD4mYitJBJCEIAozjS/XWlaPxmW4PzGszB6n0X
+	mzLY/qBHzNLBbp7JRP3cAog29GnmVjNNCe8EK3xUWyGgUXC88rVvpu0Tw/o3nh4qLflYo0
+	e6u2qCfi1Fg4W1HftdKHA7Cg42t1qBfz/omxYMrUbC9ieQDVh2KUbRlkbaTCTs7XGfCk/s
+	pEheyKnckxIOjEqH/yQFqhWRvuDEWlkZ581/wBcKcyv1MfnC05AQcKxjaaviIA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 10:16:36 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 10:26:18 +0100
+Message-ID: <87qzffaqit.fsf@bootlin.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -48,82 +100,64 @@ List-Subscribe: <mailto:linux-trace-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Fri, 18 Dec 2026 10:20:34 +0100
-Message-Id: <DNNQXC1E6BKJ.AR4MJBJ74KZX@kernel.org>
-Subject: Re: [PATCH RFC v2 04/35] spi: spi-mem: Sanitize mixed DTR modes
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>, "Bough Chen"
- <haibo.chen@oss.nxp.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <20261127-macronix-upstreaming-spi-mem-cycles-v2-4-5c93f5e5d630@bootlin.com> <20261130103040.4yj5iue7j4hkmxnm@shlinux89> <875wxe37ue.fsf@bootlin.com>
-In-Reply-To: <875wxe37ue.fsf@bootlin.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
---7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Hi Michael,
 
-On Mon Nov 30, 2026 at 11:57 AM CET, Miquel Raynal wrote:
->
->>> +	/* xD-xS-xS is not allowed */
+On 18/12/2026 at 10:16:36 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+
+> On Fri Nov 27, 2026 at 3:22 PM CET, Miquel Raynal wrote:
+>> SPI NOR SFDP data gives dummy cycles. SPI NAND devices express the dummy
+>> phase using cycles as well. Those numbers are converted to bytes, then
+>> passed to the spi and spi-mem controller drivers. A non-negligible
+>> amount of those controller drivers convert bytes into cycles before
+>> programming the registers.
 >>
->> better change the comment to xD-xS-xS-xS, add dummy inside.
+>> When the conversions are lossless, it is not a big deal, just time
+>> spent. However these silent conversions sometimes hide bugs and
+>> sometimes also prevent using certain chips/configurations, as recently
+>> reported on Macronix 1-1-8 chips requiring 20 cycles. Not all
+>> controllers can do that, but the ones that can, would anyway reject
+>> those chips.
 >
-> I have mixed feelings about this, I think SPI NOR maintainers prefer the
-> more common triptych.
+> Did you read the past discussion [1] about this? I'd like to re-ask
+> the question if we need the dummy bus width and dtr properties at
+> all. I'm still convinced you only need the number of (full!) clock
+> cycles between the address and data phase. The standard says that
+> the controller shall tristate it's outputs during these cycles. If
+> I'm understanding your last reply here correct, you're about to go
+> into that direction, right?
 
-Yeah, esp. because the jedec standard also uses that format. That
-being said, I had to look twice if that is not a typo. Maybe replace
-the four-tuple with a "only dummy cycles in DTR aren't allowed"
-or similar. But as I said in my previous reply, this field should be
-ignored anyway - or be checked that it is always false.
+Yes that's exactly what I'm doing. Getting rid of dummy.nbytes,
+dummy.buswidth and dummy.dtr. They will all be replaced by
+dummy.ncycles. And that's why it's becoming such a big series: all
+controller drivers are impacted. But I must say, I truly like the way it
+looks, because it removes a lot of useless churns in most drivers.
 
--michael
+> That being said, there is another angle to this: mode bits. At the
+> moment, spi-nor just conflate both phases into the dummy phase,
+> assuming they are only used for xip, which we don't support or ever
+> intent to support. *But* the jedec standard says the controller
+> shall tristate their output during dummy cycles, so they are not
+> just wait states but also a turnaround time for bidirectional signal
+> lines (so you don't have two drivers on one signal line). So if a
+> controller will tristate it's output the (conflated) mode bits might
+> sample as random values. Thus I think we must not conflate the mode
+> cycles and the dummy cycles. During mode cycles the controller has
+> to drive a known value on the bus; that is also what the standard
+> says. If you prepare such a large series, I think it makes sense to
+> then have both a ncycles for dummy and ncycles for the mode. For
+> both, buswidth and dtr should be ignored. If I read the standard
+> correct, it assumes the mode bit width follows the bit width of the
+> address phase.
 
---7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db
-Content-Type: application/pgp-signature; name="signature.asc"
+There are no users of those mode bits, so I didn't plan to describe use
+them. But if we ever have such a need, the conversion will be much
+easier than today. I am also not aware of any mode bits in SPI NAND at
+this stage.
 
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayT64hIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/iZiAF9Hh8VsesNqtT0s3/7RxbEN0x77/a9ZSH4
-hTqT2B8IfYjKTq0OmSzGoIsqLXKz+nqyAYCz4269sZiVjS+mqFsyKAVSsBYSQ4uK
-3yzbkH0fpl204Nrl1kjq1KEYObR2o0N1kCE=
-=yno+
------END PGP SIGNATURE-----
-
---7de829e1dd61b5c69c0037086787564d557fbc0d841a981df4fabbc171db--
+Cheers,
+Miqu=C3=A8l
