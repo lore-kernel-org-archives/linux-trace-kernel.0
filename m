@@ -1,59 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571592;
-	b=KYYGcBtxxCYDNPNLzPHTI2vQ/w3FlB8mLP/2vVph3NFV1Mgv4z1ji6iNijw1r+mKTKPi
-	 i6kj9YccQ0sQj6yQI5SKbhYXKtgKrw0q8irFUMgyQ+R1q4G6NTDW7V0G+dWcpmicwNfJk
-	 KvUWos8r0ufaeR3qxmQKslF38k+PfxnPUTUMrHVGO6r4KAL+hom5eI9UDISAL9lczu5M5
-	 c/R1zdDNm9Fl1WhrdHCx/CHhf6kfgr0CYK6mkwHUpgc41fchKkRrCeQng/w0j4gUNV4AA
-	 0HfZmP7Apg/Q5oXF9oYp12f4gxaDLVL1MT7tswN/LGs5jVF8xeMR609nDAX8VDZ2oWQ==
+	t=1797572463;
+	b=G5E2mD0BA5l7ZqAIEq2XILsEOlSxTVSS0FYab9H2XVGf1zheGmpLe+PLTIQO+6gFMp2f
+	 aagwEwgcwfz2ZJZEbPfH5aGYP9/sQ97aXsmji7ma8/ZaBFOkAAeozRTKQMvwq5/x9ki8g
+	 AvE4k3I2jNM7LUH9Zsc0NbmgLOI613PvmJRH5IHbKndnBqicbtOPmZMNswI0eI7k5nhsj
+	 Ss3bnpu7j3xqtrZSMrcjmVmIek6mm/GhADVff/GVGCi3iYvr2mk5O87V9koEZK3Hm6pNm
+	 bJycAjyXV8NbYm/mkKdQjLupessb7HrptfMVwXRD0mp1e9C48kFVSC5Bf9FbgNI5+tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571592;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lUgJRAYVRFzz89FKjFQ224JtRYdwERg6Oc2k6XoJbKo=;
-	b=VyvfkX1eFnaA8LoAUXnHNIzmez6s7UCefynn+8eO31sefSnHt17INSFnNFIOuDa/m9AE
-	 g/xJKbF8QpWUdEiTV6e19BcSsquQN1ALvSw2SQprPTe9ANA8wiWGCcnG0ZraCCLdfY1AR
-	 CoZ5nvXJBFO7rT2ZoxFB6kL6KbkSCzOVypqq/ytH6cg4SL/CmsZK2plgS4GSzR6R7KyxN
-	 28yzdZwRIy/W68YYO0c68qO2KSgwDDrjmxiwX1TLAGXTPCAXsoKGXJ11S4JG7VcB3l8JI
-	 BMBhJUR2grolhCAFivYGKxuuPs8NA0+++VrlbVWTZ8ZC+rVdflEwcShEYMv514bmpiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572463;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cIfiF4peGvq86sPO9AKA/izlIyGGZa5CDBYtADeWy9I=;
+	b=ZWpbClWxQdgTNCKeOkOjv/TTkeUJKmCxSIXeBlQ6Rjvsbahe+mYOD9qc5Msb8imbZJQv
+	 /weGmbHILzHEpMcML8og3Iig5bFu8mpOXJ9kUCKVedMd80u6xWi5FhbRNf6UfizeSuA1s
+	 QEmrik+FknvZb6mO/W+/b1Atl7VpzFN95aoK0E/19VcfcC6hdy0v2xGmT14c8viEIOdni
+	 oqtPRt3egFuoN7Fba2Y9asM26Ww74cdCeCFB6bGkzz1xd0rzr/ZLSTVexBEMynbYCmk8N
+	 Z+F17F49qNuj91iGa7ucPj+dLvhHgPdhWVnjw+aRmWksXoMysS/8Jhc18ypTOrqHNDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXwFCXsG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6mqhAoZ;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C37F606A31D;
-	Fri, 18 Dec 2026 05:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66527606A31D
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:41:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66527606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXwFCXsG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928751F000DA;
-	Fri, 18 Dec 2026 05:26:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797571591;
-	bh=lUgJRAYVRFzz89FKjFQ224JtRYdwERg6Oc2k6XoJbKo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bXwFCXsGMEVEMW1qLO+cAjnyumI5eFbintg1vqEmueZknIh9zLsnRImY0rF73jWkt
-	 haN2cBhtKOvDerOmrITsUNzaOSK20Np8UCcOc9Tn7SvjTk1xUDke18+RYqkitSWfMx
-	 ynzfOdICpnNR4oT77OlHbVs0pHz0P+vUtJFFBcpBIUF+E9drLrmaFFXcsMgdf0k9xX
-	 lJbKiNMpWiIogoKYujYDjY8rrm0VMen7l0DYFvD5l9Np/RSyecqvaNdw9jFASo2sZs
-	 fj3QMykQGSMirKrCsNH/yWboaRqpIkcUnE4dR0SpV32LnmOaT0gI4Wz79I3Eb8hbFy
-	 wHh1R+WLZO1Eg==
-From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	rostedt@goodmis.org,
-	kunwu.chan@gmail.com,
-	linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
-Date: Thu, 17 Dec 2026 21:26:24 -0800
-Message-ID: <20261218052624.184380-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217205838.42752-1-ravis.opensrc@gmail.com>
-References: 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6mqhAoZ
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso743299f8f.2
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:41:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797572462; x=1798177262; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cIfiF4peGvq86sPO9AKA/izlIyGGZa5CDBYtADeWy9I=;
+        b=n6mqhAoZvSQw1esnWsVjNcpHspN2CpIX+/DH53KKm9g9TF0H/fhSd6XEKti8xxw0J3
+         VoYrflOIfTXvDgbmYhLOvvMJzs/n0mwxroC02kFiDo9X+AiBASHVP06xKICh1+XlUh29
+         Yi0xAmZ19EEEknpHmy68Lo1WTND4uZ5NHetWYtsvSHRLgnCFd2lnj9XC/xhU0/kN7G8+
+         isa3qyVdRWr4gdB9E8TOkErbIqA5iCSuDxc1knpjKW3tXfnMISrWymi190pvkSwLDNYt
+         7yR/4vduK9Oz57TWQMpBb2tsznCQ7Zt7aROdsTFmwraUC1al3wU4bu2caIWwpWNNy1Lp
+         ThnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797572462; x=1798177262;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cIfiF4peGvq86sPO9AKA/izlIyGGZa5CDBYtADeWy9I=;
+        b=l1MW14NnLv6MY3nKjNgZdWxsmPFWz9D1SgI27Xd/wzU4+qitV0UBd0wWeAupJT957n
+         9C+pnAmz2OiaYbRYIOxgBsavm6MzCSW69ytzzf9WSHeYw/sX4mxwbLc5NBRSrqkq3AZv
+         zRlADb/ShXa9i6fXSVhJzQxuRyNMdwfKwP0djCBuJ2CChoFSpzI8NWOnIjeqUJTiQKS3
+         CFMLyn89WSCc5JIZ8pkbH6CjTERRVa2jSMncNWV12vqbOF7XCie5JabXtjhNvrzD9WI2
+         BNzGf+Njq6Innk33IGQNpIhFG444SdOhLYGXzvhHiQo6Rc/pW+ol/z4p8UG5+K2ZJB/e
+         02dg==
+X-Forwarded-Encrypted: i=1; AL+hErEvHwch36xST1sOhVaRpR+pF7883C0xlJ5judM5eBYOClq7uvGbhw8tnv88xK/3gahAjvM+QRdAW7+zAukwgeioE34=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFr/3lq2qCA9Wg0UWXaxop3MpZ0di/npczSStJnamERO9uKTsdQ
+	Mf119jDjJ91aAnrVwEvMDUXdZnAYh23P8rn2+8l6vHBgxM8WERzDeTDt
+X-Gm-Gg: AZFdTZdmkNu/nEnrfBGYjg/otmpj/a2eEWRlCiICDWNL0rZ+aAnjngFYY2o+X3YLkaQ
+	qXwT8JEejJrZIoJOMa4vsS1acWeBICXIvP/xoF6NRvvlpuZ6d4ab7NZY9iFPZ5lobxFEdxxfCHH
+	3zwfyhjBa7Cil5khC6kklNIqZ3wEq6EQT9tTnXqn9KG5LNr5FEFO5cqEG1BLZQAFjYHDWycnNR9
+	8w3qIsE6GzG3cb+z/Cl3cWayO+JGeVxHjyyAiPDXjlrFWFy7M8oGpFmyyiL/fkKGAEal7uZjpyx
+	WeWQWbAzqcB1BR0PCU2/ynNk0B+6m2dMcHyNz6SFdMzG/GLnft/Y0prfw8RkQn9UxfpHxdfbuv2
+	Mmt/eUnHdZML0AG57DJuX4pPJJWl3o7vkvnQqa8qm5HMm0ZcslXY2A8rhQzq2PI73c+a7owCl0M
+	hKoWv0QkJNh7zkng9fsokznpL8gJQsd+IvJqePBQlKIKEr8FsBdJ5+M31QPsXs0QRsqvIJamrZk
+	ZQJ03//P8xIuBsJZ963jTGcpHuwZ1osXuweZX6PQDBvX46kpSYqwyYovKyDQlJywoLybUDimHXB
+	j9BNsIvJIiLjM+H20DMTamVyNe48S+k/2G0/NNvJ5O8t3giOWLz1Gk/usH/blE9oDICiHm6JB0o
+	i67EmWrleNcHhKwCVeHR0hsMjpwrPjIVST3BBbbdcxUFrMNY2QVF3zXhc
+X-Received: by 2002:a05:600c:3e19:b0:4bc:2553:87af with SMTP id 5b1f17b1804b1-4bd9e0f7d1dmr60629845e9.33.1797572461590;
+        Thu, 17 Dec 2026 21:41:01 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm264898845e9.13.2026.12.17.21.41.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 21:41:01 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Carlier <devnexen@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] tracing: kdb: Do not truncate trace_flags in ftrace_dump_buf()
+Date: Fri, 18 Dec 2026 05:40:58 +0000
+Message-ID: <20261218054058.11514-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -65,75 +101,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello Ravi,
+ftrace_dump_buf() saves tr->trace_flags in an unsigned int and writes
+it back after the dump, clearing every option above bit 31 now that
+trace_flags is 64 bits wide.
 
-On Thu, 17 Dec 2026 12:58:38 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+Save and restore only SYM_USEROBJ, as ftrace_dump_one() does.
 
-> With the temporal goal tuner, the effective size quota only tells
-> whether a quota goal is met.  It does not tell how close the goal's
-> current value is to its target value.  User-space tools that adjust
-> goals at runtime need that to know whether a change has settled, and the
-> current value of a DAMON-measured metric such as node_eligible_mem_bp is
-> not exposed by any other interface.
+Fixes: bbec8e28cac5 ("tracing: Allow tracer to add more than 32 options")
+Cc: stable@vger.kernel.org # 6.19+
+Signed-off-by: David Carlier <devnexen@gmail.com>
+---
+ kernel/trace/trace_kdb.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The problem description makes sense to me.
+diff --git a/kernel/trace/trace_kdb.c b/kernel/trace/trace_kdb.c
+index b30795f34079..0795e6da7c81 100644
+--- a/kernel/trace/trace_kdb.c
++++ b/kernel/trace/trace_kdb.c
+@@ -23,12 +23,12 @@ static struct ring_buffer_iter *buffer_iter[CONFIG_NR_CPUS];
+ static void ftrace_dump_buf(int skip_entries, long cpu_file)
+ {
+ 	struct trace_array *tr;
+-	unsigned int old_userobj;
++	u64 old_userobj;
+ 	int cnt = 0, cpu;
+ 
+ 	tr = iter.tr;
+ 
+-	old_userobj = tr->trace_flags;
++	old_userobj = tr->trace_flags & TRACE_ITER(SYM_USEROBJ);
+ 
+ 	/* don't look at user memory in panic mode */
+ 	tr->trace_flags &= ~TRACE_ITER(SYM_USEROBJ);
+@@ -77,7 +77,7 @@ static void ftrace_dump_buf(int skip_entries, long cpu_file)
+ 		kdb_printf("---------------------------------\n");
+ 
+ out:
+-	tr->trace_flags = old_userobj;
++	tr->trace_flags |= old_userobj;
+ 
+ 	for_each_tracing_cpu(cpu) {
+ 		if (iter.buffer_iter[cpu]) {
+-- 
+2.55.0
 
-> 
-> Add a tracepoint emitted for each quota-goal evaluation, carrying
-> context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), the goal's
-> metric, target_value and current_value, the node id for node metrics,
-> and the memcg id for memcg metrics.
-
-But, do we really need to provide metric, target value, node id, and memcg id?
-The user already knows those except memcg id since they set those values on
-their own.  They can know those for the given trace, based on the traced
-context/scheme/goal indices.
-
-They ain't know memcg id, but they know for what memcg the goal is, since they
-set it via the memcg path.  So, I think that is also not really needed to be
-traced.
-
-So, can we drop the unnecessary trace values?  I guess that will make the
-tracing slightly lighter, and more stable.  I believe it makes it more stable
-because we don't need to worry about future extension of goal structure for
-additional fields.
-
-> The current value is the one used
-> for the score, after complement handling.  The node id is NUMA_NO_NODE
-> and the memcg id is zero for metrics that do not use them.  context_idx
-> is zero, as for the other DAMOS tracepoints.
-> 
-> Suggested-by: SeongJae Park <sj@kernel.org>
-
-The name should be updated.
-
-[...]
-> --- a/include/trace/events/damon.h
-> +++ b/include/trace/events/damon.h
-> @@ -74,6 +74,43 @@ TRACE_EVENT(damos_esz,
->  			__entry->esz)
->  );
->  
-> +/* Per quota-goal evaluation. */
-
-Do we really need the above comment?  If not, let's drop.
-
-[...]
-> +	    TP_printk("ctx_idx=%u scheme_idx=%u goal_idx=%u metric=%u nid=%d memcg_id=%llu target_value=%lu current_value=%lu",
-
-Please wrap the string for 80 characters limit.  I know it is fine to exceed
-80 characters for strings.  But because we already did such wrapping for
-damos_stat_after_apply_interval, let's make it consistent.
-
-[...]
-> +	trace_damos_quota_goal(cidx, sidx, goal_idx, goal->metric, nid,
-> +			       memcg_id, goal->target_value,
-> +			       goal->current_value);
-
-As Steven suggested, let's use trace_call__damos_quota_goal().
-
-
-Thanks,
-SJ
-
-[...]
