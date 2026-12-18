@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576570;
-	b=l1V13M5td0y129ZNuwupL+UFmz2vUORxIWh+nq3lQU8l97cpTsRCmIBG+GeO0rEwbivH
-	 XAZwy5+C50FCtYhjGnc76r6riFem16hMyKKD4yDEqrueqM8N6DYdJZ5X3k1R6rHxqEvPn
-	 6abMsqM3SmwarMrtTnmiEGBt7sNrFuLBo1BriKuzPUkCFchRn1I6c33nSGTjcNiCvjz3J
-	 ojHJOvPr4en0NLc/SN/yDG6TuU++S+k/4q66SocmzDZOT4O8G4Q5BTlkYMPE1Xu2eCF9/
-	 ho6LrUij1uaAK1LWaBMOEfKcHNfT2C/+YLh8maM0cXNm0rubP2ZSpON5NgSYEd0rWpA==
+	t=1797576744;
+	b=nYXwXzvxXtdOYY/1ll63SwObVPnSVccbbHaC2yf02R+EwDRO61k0yN1isdW/vjOwZSxr
+	 RrEug13AdSKA/NuWKiYa8IDrUc/D5F1FThj8odKezCKCsGIFvRiLNjhST9Mhs6pSbTsE4
+	 SSUAuUK9QGQQYlO1XtNaWBjwNzSkFGAH7l6FBNAtui5EvwKfHt5R3UrwqYF2Zax4PWm5s
+	 zS3Ad3AAgjDUIaMyn/lsl/iOTF1R38Mwhwe2lRFENes1DSeFkCHxCSafoFhmdjOpiew4J
+	 mgEZwnMLtfJc+lFLs+zOFsc58lbLMxDjMgUwk1EWpLqW/U+5jf3b3xF+YO65UyvzQcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576744;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1EVGL5iY9GhVYiJUmkVvaCo534z8BLYnH2XpKmo4R+0=;
-	b=0Gf9zgASuT0fEnRndjpH6FppPwljs+4A4FUJMoeosUKuCpdXRliXsxc8DloeSX3C8yQz
-	 8FwFXuuXaKUZtDCQcKjubOLEC1nxmezis1FvGTDub4/SMNcXswJvcBfrrouEksPCTfjpA
-	 FpiCYlyBpU6usr2/58D3VHXVcsPUHXLIlqK17Gu0ZLfDIgpeh6/wAUpmDWSxO6wPNx36v
-	 6fZCsIlJtasz99q2RD3lMuiJkxBPOCgcjbml0mAlT+lqjeDoAXh6E0bbpo7bJj1X98MxU
-	 /iaA4GCDylPC2Ydx2NLjwGCA6ytcKFGw2LyuwLtcptUgqsmSvv8gVGfmb68/dJNIwSA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
+	b=J8mtePWuiadmqG9MFdWcVQavyudbLAEFRewdjxeVUs77x/7Q6SBujb5QIIAevV1WQqxe
+	 9x/pauKMVsu6n1KHp/dH0sJbhuAPvojanPL0kY7HM7bQhyKs3lvEYCKcgmM4RfHLhc4em
+	 lUiVWoQ1NPlOKnqEyOmQsTYRkEwyzYjrqq8r5Msh4AA0fRKE+V2g3aUlJKNSfJB38x6F7
+	 Bs/dwHqMwpLZGjY6Nv6IoDbnVoB9NzdVJ0u0tqGX10up6RjOz7lDIxpgsoVH7nXMP+iAa
+	 B49+ZYPCYlPeZnDmtb6xEysR9g90gnyP0xQDdM9NY/WgzwsLMyUEZMYkeREsdAjbByg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDeX0ji7;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxmOC8LU;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DCD606A32E
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14DCD606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2ACE606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2ACE606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDeX0ji7
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b877050391so187719a91.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:49:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxmOC8LU
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1144268b3a.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:52:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576569; x=1798181369; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797576743; x=1798181543; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1EVGL5iY9GhVYiJUmkVvaCo534z8BLYnH2XpKmo4R+0=;
-        b=LDeX0ji76wzUxWpP11I/xU/gJIGHb0sSjbjsceFByJuUhdVxdrRDJaWET/xzY2m1xz
-         wDq+wIGRTgqaL0GxJCVZ9aTGqPPpDbWXjAMBlrjOdItnaznTLjTYZrEh8TV8yS3wxtOe
-         cAG1p8YuUUp107pu0MeYIoqiM80zjjj3Qn5sxeVVCxOkFufphtuUQKsv4kYqiKYUYdut
-         xxiJW9u4o70tmR28gUrDCt/T0GHOy9sVYmKRAW2mXWKe+92+wwxBem46DmCklmy5kNm3
-         cxl4ltpiTTsKfJJdMNipcuLntz6SV16Yt4IJ+EtgEIL0sXqLLXFS8i/LnN4alptf6Odt
-         KfAg==
+        bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
+        b=MxmOC8LUMy7ILWHS/TMzDK+TzV7YpTjHAKC4gIj4LtcZJkClysz9rWu3k6aXUIToMh
+         /keDLMeZZRAoxIDKpb5t4xeKGK2OLQxGz/s6hq5B0bbmLtPm5UmOYCKKKLsE2xaQm4Ez
+         QOA+6E5hnuJlcDNBNbABMzYG4D1V27/rEv/uW79HkU7NX6yqwCziW+dDex77yh4cWgQ+
+         NLLMlg/iLYZwpd/3kBcqPjhqX7zvPBGMxDKZd1ronHgqTv43jaUHhYK0+8F6eXOzebTM
+         jovX9DOX0dc4kyI2Rbzy/v/wr3JmfCQSEXaxu1677xx/mgNBpE+mimXhfsHM8K7Vn2Fg
+         NXCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576569; x=1798181369;
+        d=1e100.net; s=20260707; t=1797576743; x=1798181543;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1EVGL5iY9GhVYiJUmkVvaCo534z8BLYnH2XpKmo4R+0=;
-        b=VORF6fs1YN+vvPe5AlILeBZ7x/Lg/ftEcigBuFcmHEtbUZ2ZjFjowxJnPEHChILsqA
-         mXsatOhrVG1tQrEsoKhxFHuMLan+v10n/y8c5gzQmcpS+njSs2zzrvU8RiSFNzta0ivj
-         rKsXIfnhKdLVSEnU694TLhCx/ysRhDymcFmUPBdx8e+yhMRS+SJkAcousB9RBtUTBc58
-         dX0vV4NLrOUYaHOvUMlfObuTDrfSkMxCN5OwxCiK45Oav7jujiIZKYlikEGTpl6lL+7w
-         J/FooXOdinZdO1IkM2zahJfLnHcJzG+V+cN1ejet64HDAPfPPVD9qbgFMoy/RWOCdS5N
-         m/Hw==
-X-Gm-Message-State: AB4q+uEX63uKcVyv3BpTInuo9+XTy+Hh6rZsy5riBUQfuUlHiMzYVPfl
-	HBvk/xG1O7h1EEeOpPymOwdmXeo75u9CwEtUgtb4TcrXreDBT3JF6umNAlGg3Pgv
-X-Gm-Gg: AZFdTZcurUdvQD/W5WF58UjCbVkL0O3ywUxdE4a0Tc/sEp0nby6Q0WNk7Wye9hr201p
-	ZMpoWQ5KJ2MlUbCsKqOGbECB5mhtKqOWNNd1TsU39no/KXYjxOtpSnZ82WidrqaSMbHaQtGuJ+g
-	3okAXe2NX9BfWMYuiqjeY1uyYnHRudzjbhVdrbVwbgn6KMJKRpbXt76WkuUYVj8qbpatzsvHYzJ
-	FqS5k9xUbhrcfiTut6Ia8foX+yuevDCycTQBZwhA1kgSSyfwTQ+BKWTP7lulr14Ztp7wE8SOiGk
-	8Sbn/pLfI0o5qPAIN+JzsHD8Ntb4VvitGAidEsk81sxS0r7qOLxtU94Y2Kjd6etjN1mi0f4PvdW
-	YBKsRGzz8iAWIqy3G2+C49PvMmGmriymyMFeRfG5fAiY9lFD5RkeR9LqnO6fG7lC9oyRopIOaz1
-	92apDgde891r7q27ZLcsrEeNPvXgwyWRNNHX6U2k/6hxiAYWLi/3boHO4Bt1ggQT4MFCCIFg7p0
-	db8N/dwxt1b3hKclqjVcU22uexaOGgWRCVKfmwEtpjM5we2NtJwtveHrfrzNNO643or1vTadls1
-	X14G+ZIJv24Fix0ccw7z4PseLBoq9nkUnTpLAmk8huomEN43YiCM/29sm7GsDIlUywwSfecLX/V
-	cTw1A8NphDGZOmd9Fer0ppq9/Lxo/KHtdy2IDv3lf473whO0zv7M+Sk3LjJZN0xz/FHPKco8z
-X-Received: by 2002:a17:90a:fc4c:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b96fac1b69mr2444078a91.2.1797576569167;
-        Thu, 17 Dec 2026 22:49:29 -0800 (PST)
+        bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
+        b=Var7MAANX44FtjtWHLUcGqTIKGEgMTDyPgISzjrPNKGBXBMZoZ2rKMqUF90GD4kGlP
+         EzpbfQCwr4xllz+nJIuTxoe039sF57wIGIYx10sunNbH5uDqYjE7DEwYpzhoLT4cQCie
+         dVSS9gLcqEqEOWW/1Er1C/abKiv4+HeaBgI4UvlEv0W+54AxYwOoamh7UraJ/GNv5GcG
+         If/xZwyGgkeokzNvvSXIySZrKYJz0VA+QmhXENGz+MBR9CG9KljZ5U2uv541FzC3chDX
+         60SJV4xVFGpt3j+IVgQLfo2hNEQDIc4ctcHWjkOzo2kSHZwbcJ+tddVi9pGyEvLbQzxB
+         6Lzw==
+X-Forwarded-Encrypted: i=1; AL+hErEpYgxdd1eFFF2hyIeVuMhAlP2xABNvdkFZA8Aab0/YCquyvseVdQyfgysW2+MW5UqKXT5HtgPuLbfJxMOzs7TK0C0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSUKQWtTxg76yqW9PlWLqCQR7vPC2U3q0KQnhl816dkDa12ksr
+	k7ynqIiMBfq278Lbr82+pqD/F4xCLxabRQv9L+4CNWJHvUndC27hDFf7
+X-Gm-Gg: AZFdTZdUMePZHFr7v9zpYvxVmeHeBzRXpn2mY7s9dG4941Qr8x+QfM7jtmfCUAXaS5n
+	id0bpkjcr9rk+luvUqxd2lL43ah7kyuI4+31Iv4nWuSu011idYTmARTkFfKwQXOdD4jkpPEMgf+
+	OOZ3uFz3XvqPZv+/qyW4RxPRDP0NrSIdlf8VfkGsLz7zywsfF9EuuQR/8uqXuWPlV0QbEInKlN4
+	N0wJEMLekr7tVJeU9e9Or/nMqdrfJWPRFcfjR4rXOP74r3zOZUcoFJaDpGnT89tMZGcnEkK7PRa
+	i83yoIBpMYuOmr/MXA+XIGr3yaTZV9j7sp0cFajFqs7A99mEQ0GkVMgk0e1H21PCinIl+YBUFbl
+	7+VQnv/Afs7lLVr2pJDFGjhyJEYPH6kYAruYKQtqzKlzeCW32F/6l5NpjuBqMnGMxyvJnu9Qu1i
+	u3Mt+fGa17Psln96lVlGubx9tFW6rwvSrxDwaLvIKmqYJqTYBm8vLCeZ6gAEzXbNKFjMwkDJyom
+	NoHFq9NrJf3Bz6EFFR3FuzZw+aUy16QJdMeFsRM0m+Mm3AR/AD2BsKEHu9xQI3/A+aTQhP/OA25
+	hhIX8Iqp63GpBW0iYJ5ijehfMFb0/5dfdBIClCsywr+t/i/naJKk29XAMinqmN0ngFyMQ9G5mBU
+	0q4yUxKYQoBlMVuf5G+/usGP02vKgp9334cOTyjdbunnAMUkVgY0=
+X-Received: by 2002:a17:90b:4a49:b0:3b8:90a5:9005 with SMTP id 98e67ed59e1d1-3b9701cd626mr3793998a91.15.1797576743026;
+        Thu, 17 Dec 2026 22:52:23 -0800 (PST)
 Received: from localhost.localdomain ([2409:40f0:102e:8543:af9b:e65e:5f52:824c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351edd5csm20382040a91.8.2026.12.17.22.49.25
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c514764sm1275137a91.3.2026.12.17.22.52.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:49:28 -0800 (PST)
+        Thu, 17 Dec 2026 22:52:22 -0800 (PST)
 From: Torra Sowmya <sowmyatorra@gmail.com>
-To: dennis.dalessandro@cornelisnetworks.com,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	linux-rdma@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] IB/hfi1: Guard SDMA sequence trace events
-Date: Fri, 18 Dec 2026 12:19:08 +0530
-Message-ID: <20261218064908.5448-1-sowmyatorra@gmail.com>
+To: kuba@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Cc: kvalo@kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] wifi: mt7601u: remove unused trace events
+Date: Fri, 18 Dec 2026 12:21:56 +0530
+Message-ID: <20261218065156.5637-1-sowmyatorra@gmail.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
@@ -97,43 +103,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 7724105686e7 ("IB/hfi1: add driver files") added the SDMA
-sequence trace events without the CONFIG_HFI1_DEBUG_SDMA_ORDER guard
-used by their callers. This leaves the events defined when the option
-is disabled.
+Commit c869f77d6abb ("add mt7601u driver") introduced the ee_read
+and mt_tx_status trace events, but no callers were added for them.
+Remove both events.
 
-Guard the event class and its two instances with the same option.
+With the tested x86-64 configuration and CONFIG_MT7601U=m, size
+reports a reduction of 3588 bytes in trace.o: 2228 bytes in text
+and 1360 bytes in data.
 
-With the tested x86-64 configuration and
-CONFIG_HFI1_DEBUG_SDMA_ORDER disabled, size reports a reduction of
-2425 bytes in trace.o: 1449 bytes in text and 976 bytes in data.
-
-Fixes: 7724105686e7 ("IB/hfi1: add driver files")
+Fixes: c869f77d6abb ("add mt7601u driver")
 Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
 ---
- drivers/infiniband/hw/hfi1/trace_tx.h | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/mediatek/mt7601u/trace.h | 29 -------------------
+ 1 file changed, 29 deletions(-)
 
-diff --git a/drivers/infiniband/hw/hfi1/trace_tx.h b/drivers/infiniband/hw/hfi1/trace_tx.h
-index d88a65d143bf..8e3b6d7059a7 100644
---- a/drivers/infiniband/hw/hfi1/trace_tx.h
-+++ b/drivers/infiniband/hw/hfi1/trace_tx.h
-@@ -428,6 +428,7 @@ TRACE_EVENT(hfi1_sdma_progress,
+diff --git a/drivers/net/wireless/mediatek/mt7601u/trace.h b/drivers/net/wireless/mediatek/mt7601u/trace.h
+index 07696b672161..615f300efc1f 100644
+--- a/drivers/net/wireless/mediatek/mt7601u/trace.h
++++ b/drivers/net/wireless/mediatek/mt7601u/trace.h
+@@ -123,20 +123,6 @@ TRACE_EVENT(mt_vend_req,
+ 		  !!__entry->buf, __entry->buflen)
  );
- #endif
  
-+#ifdef CONFIG_HFI1_DEBUG_SDMA_ORDER
- DECLARE_EVENT_CLASS(hfi1_sdma_sn,
- 		    TP_PROTO(struct sdma_engine *sde, u64 sn),
- 		    TP_ARGS(sde, sn),
-@@ -458,6 +459,7 @@ DEFINE_EVENT(hfi1_sdma_sn, hfi1_sdma_in_sn,
- 	     TP_PROTO(struct sdma_engine *sde, u64 sn),
- 	     TP_ARGS(sde, sn)
+-TRACE_EVENT(ee_read,
+-	TP_PROTO(struct mt7601u_dev *dev, int offset, u16 val),
+-	TP_ARGS(dev, offset, val),
+-	TP_STRUCT__entry(
+-		DEV_ENTRY
+-		__field(int, o) __field(u16, v)
+-	),
+-	TP_fast_assign(
+-		DEV_ASSIGN;
+-		__entry->o = offset;
+-		__entry->v = val;
+-	),
+-	TP_printk(DEV_PR_FMT "%04x=%04x", DEV_PR_ARG, __entry->o, __entry->v)
+-);
+ 
+ DECLARE_EVENT_CLASS(dev_rf_reg_evt,
+ 	TP_PROTO(struct mt7601u_dev *dev, u8 bank, u8 reg, u8 val),
+@@ -327,21 +313,6 @@ TRACE_EVENT(mt_tx_status_cleaned,
+ 	TP_printk(DEV_PR_FMT "%d", DEV_PR_ARG, __entry->cleaned)
  );
-+#endif /* CONFIG_HFI1_DEBUG_SDMA_ORDER */
  
- #define USDMA_HDR_FORMAT \
- 	"[%s:%u:%u:%u] PBC=(0x%x 0x%x) LRH=(0x%x 0x%x) BTH=(0x%x 0x%x 0x%x) KDETH=(0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x) TIDVal=0x%x"
+-TRACE_EVENT(mt_tx_status,
+-	TP_PROTO(struct mt7601u_dev *dev, u32 stat1, u32 stat2),
+-	TP_ARGS(dev, stat1, stat2),
+-	TP_STRUCT__entry(
+-		DEV_ENTRY
+-		__field(u32, stat1)	__field(u32, stat2)
+-	),
+-	TP_fast_assign(
+-		DEV_ASSIGN;
+-		__entry->stat1 = stat1;
+-		__entry->stat2 = stat2;
+-	),
+-	TP_printk(DEV_PR_FMT "%08x %08x",
+-		  DEV_PR_ARG, __entry->stat1, __entry->stat2)
+-);
+ 
+ TRACE_EVENT(mt_rx_dma_aggr,
+ 	TP_PROTO(struct mt7601u_dev *dev, int cnt, bool paged),
 -- 
 2.47.3
 
