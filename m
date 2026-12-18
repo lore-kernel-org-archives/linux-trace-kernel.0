@@ -1,99 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576096;
-	b=Vpm64gXbGDwXPMOlnvtgIKjmk03dSOUFc+nyXqNjTyqO02mAyQm2nqyCey9EwJ43UjJR
-	 bFPpkXVs7CnvMGtWddYvwN2KOVsoKobM1VVd7uM5A13J76yqq2yiriaNbr7xDSiebhQmU
-	 AlKNaJSW5xetYGjdWH6UEldPXJUu3OG8RCGjE+Qko67JNmO4iS+eWZIWMRg8ukwrOiFnd
-	 x2EfOjnu7UYNj7g4osQc/Lh1DmAjFAyW2krhJtqNlz9F+P76n2k+17SAsqbZIXMOquAqz
-	 8P0oPco8mWN/S2Ww4jXl7d4Es2v4QUgaN5lilufh7HQxH8jWU9IrUuf0FHvcDpXqM6w==
+	t=1797576570;
+	b=l1V13M5td0y129ZNuwupL+UFmz2vUORxIWh+nq3lQU8l97cpTsRCmIBG+GeO0rEwbivH
+	 XAZwy5+C50FCtYhjGnc76r6riFem16hMyKKD4yDEqrueqM8N6DYdJZ5X3k1R6rHxqEvPn
+	 6abMsqM3SmwarMrtTnmiEGBt7sNrFuLBo1BriKuzPUkCFchRn1I6c33nSGTjcNiCvjz3J
+	 ojHJOvPr4en0NLc/SN/yDG6TuU++S+k/4q66SocmzDZOT4O8G4Q5BTlkYMPE1Xu2eCF9/
+	 ho6LrUij1uaAK1LWaBMOEfKcHNfT2C/+YLh8maM0cXNm0rubP2ZSpON5NgSYEd0rWpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576570;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4mqf4IAP9H3o3iksBukLHCOaGJy5b3Q156xVUNseO+8=;
-	b=B69MqX+Zy2eb4eq0oTG+oT3gEhO/SaNyiXMAov1uDwpk52CxIiW+ZYf46W9mJe3HptWl
-	 aTTxoqRbtEz469yO1w1brcSsj4aVseQEuTjsdHepqGrKvLOGlAUHe7X/5ddUteWJIQe4y
-	 Iv1qgf8J3Qk0Qi6MoHmJgvoHiowRLEooCtIfP2MGk+/pJdBATRSaOAZ3N2LGU+m6Zju85
-	 z8I84vFOVt9dufmcddM/YLGu0ZqhyedbO8Yt12EgjR29vgCf4pDumoJaY08EKqPQT+B4t
-	 yzbMEacfhOMgH4xwoMEHLuyP1hWE85ibIk5uQv8MPpbLmhQXyYMXzgojhP5Z3o9shxg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1EVGL5iY9GhVYiJUmkVvaCo534z8BLYnH2XpKmo4R+0=;
+	b=0Gf9zgASuT0fEnRndjpH6FppPwljs+4A4FUJMoeosUKuCpdXRliXsxc8DloeSX3C8yQz
+	 8FwFXuuXaKUZtDCQcKjubOLEC1nxmezis1FvGTDub4/SMNcXswJvcBfrrouEksPCTfjpA
+	 FpiCYlyBpU6usr2/58D3VHXVcsPUHXLIlqK17Gu0ZLfDIgpeh6/wAUpmDWSxO6wPNx36v
+	 6fZCsIlJtasz99q2RD3lMuiJkxBPOCgcjbml0mAlT+lqjeDoAXh6E0bbpo7bJj1X98MxU
+	 /iaA4GCDylPC2Ydx2NLjwGCA6ytcKFGw2LyuwLtcptUgqsmSvv8gVGfmb68/dJNIwSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mp9snQw5;
-	arc=none smtp.remote-ip=74.125.224.132
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDeX0ji7;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8389606A33B
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:41:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8389606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DCD606A32E
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14DCD606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mp9snQw5
-Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b7aeda37d0so6468347b3.0
-        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:41:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDeX0ji7
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b877050391so187719a91.0
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:49:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576095; x=1798180895; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4mqf4IAP9H3o3iksBukLHCOaGJy5b3Q156xVUNseO+8=;
-        b=mp9snQw5bKU3XsAWwZcgrMByb8dFgazVKWzO3cONNPUQAkdi2c07aXys2hTQ/9pxER
-         JEYQQCP/qEYXyVsuyNdO7yUxczPUedn/wJJLtb0bFog6UJnbrK8ErCzuv4wTS0IMl8Rn
-         r3BqMJFV7L849h5IO1vbJg9eDWajfCDkh43rKUteM+qR9ewj4SG57CDG/jO55xON7raH
-         MquvJaov/GnwqDEI+u3HBHlvNXjuW9xKVxaIjcaGkiqilZ675CMCBSEvJunlSdYy2oiq
-         8LE+vVh/Vp/h0u5ojHDYixSN3gPegQLYvRoGCe3cf3HwSSrYfPvQzodb08aEQ83zmN9V
-         nP6A==
+        d=gmail.com; s=20260707; t=1797576569; x=1798181369; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1EVGL5iY9GhVYiJUmkVvaCo534z8BLYnH2XpKmo4R+0=;
+        b=LDeX0ji76wzUxWpP11I/xU/gJIGHb0sSjbjsceFByJuUhdVxdrRDJaWET/xzY2m1xz
+         wDq+wIGRTgqaL0GxJCVZ9aTGqPPpDbWXjAMBlrjOdItnaznTLjTYZrEh8TV8yS3wxtOe
+         cAG1p8YuUUp107pu0MeYIoqiM80zjjj3Qn5sxeVVCxOkFufphtuUQKsv4kYqiKYUYdut
+         xxiJW9u4o70tmR28gUrDCt/T0GHOy9sVYmKRAW2mXWKe+92+wwxBem46DmCklmy5kNm3
+         cxl4ltpiTTsKfJJdMNipcuLntz6SV16Yt4IJ+EtgEIL0sXqLLXFS8i/LnN4alptf6Odt
+         KfAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576095; x=1798180895;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4mqf4IAP9H3o3iksBukLHCOaGJy5b3Q156xVUNseO+8=;
-        b=D1fWHWMM0MyEvThTj7CTBIqpMDh5w4MOpxJ3VGVug/DyH/laxtBbV1dueJUTQpLWAO
-         oZ5TCix45uX2FxfE7lH4v2KETlQU31V35Q65k6Gmh0AA/vlwTunT0LYolVgtWvM01oKP
-         9c1ndB7bF1sTiaCn+E8syyKkE23pvGvE3uEDx8JDBiLgfHBEldn4vocBr/LGNVpifU/W
-         8iFrd0u7quLaailJGI9UJK9ZTsCFyrYE9MXy2jfMde+9T6SPEoyj03xncqqzgJleb9Uu
-         IX/D0VeHFuocr4qR+ekaNN03OX2s7/YGxUWEMIaukRWORtTD9vckwQjlGv1seko/QD22
-         vCAg==
-X-Forwarded-Encrypted: i=1; AL+hErFoLC5pTML8a+mRx0ywwhlZBAB/h0ZpPJE4r4FU5Rc9LGRDAfQdLsSxTGA9bAznnSbH5oiVIEgsR223RlrleccPVCk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7TyyoZ49BS6ANz45ftpFm3OwT2XBfI0AMZDlsGBeicoKSdgmw
-	aomZg+UsoFfUMBzUZwQPAkXAulVtpLUtF97B0x2LLTjUF3ZJzdnIoRY=
-X-Gm-Gg: AZFdTZcM4IVgRKAoI3nsOlTdY4XUzQf/5D1UUpcdZGJ00aUVZMnmhzW0dYlYQU6rvVT
-	uDZOa+S6cyuUDifYnbfW8HFq8LcQk+83WpdIhthf3AGadEF82DFQ+cbwNen7gAaQkCgMToZhwZ9
-	lamHXZJKFSUgsFNmobQLuSnwlk7xJsuB3OiqGkwVWU3ShlFPZO2Tdon1io3xT/m8ck2KjbcjKcQ
-	wsZTQNzAI2DjF740fK/B2CLoDMzczN0Vc2DvvHn6HoFR84I2GFP8SvoLdXjdxSdqzBZVMI/ZOPf
-	x6zS2uQwcwpUPuAJc8p6XwAWB+xahQ+4vNR1FsEFIi9vsX2lwEuuKzRnQL9ix1napFOXDbSl0Tk
-	g5Yg3u3rJUbGJD5AB06NFKvelr8h3EPCsRrtRrdJ45XbY40dYLRDZxaHGANN0MBxYnPIvY4ygu3
-	NDCJF2pmexe0rBYfrG638Pwqf/oSSm834T9kzP1zlNR15fskZWRMjE1X9je0XYIQUohw6tDHPLY
-	Sn6e6oPbARusOK7Gwn5yOwnr/qTup4hJxWkkqdRlsA97wWVRaz0H65n8TRM4Po+cFPvl8t9mOQb
-	Edhxsl93icbFF+4i/FcqCPErZQZb/wsps0KuLoMmMv5P0Iz5LySJDY41twy3xiV0z1lAaNzXD7/
-	pDvj0dHC+6ekDtTrQN+o=
-X-Received: by 2002:a05:690c:c3a6:b0:8b0:f0cb:80d9 with SMTP id 00721157ae682-8b7d89dc641mr13264037b3.29.1797576094912;
-        Thu, 17 Dec 2026 22:41:34 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:3035:1ebf:d76a:711f])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7cc5acdf2sm28142697b3.32.2026.12.17.22.41.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 22:41:34 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
-	sj@kernel.org,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	kunwu.chan@gmail.com,
-	linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
-Date: Thu, 17 Dec 2026 22:41:32 -0800
-Message-ID: <20261218064132.52633-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217160343.4e3ffc35@gandalf.local.home>
-References: <20261217205838.42752-1-ravis.opensrc@gmail.com> <20261217160343.4e3ffc35@gandalf.local.home>
+        d=1e100.net; s=20260707; t=1797576569; x=1798181369;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1EVGL5iY9GhVYiJUmkVvaCo534z8BLYnH2XpKmo4R+0=;
+        b=VORF6fs1YN+vvPe5AlILeBZ7x/Lg/ftEcigBuFcmHEtbUZ2ZjFjowxJnPEHChILsqA
+         mXsatOhrVG1tQrEsoKhxFHuMLan+v10n/y8c5gzQmcpS+njSs2zzrvU8RiSFNzta0ivj
+         rKsXIfnhKdLVSEnU694TLhCx/ysRhDymcFmUPBdx8e+yhMRS+SJkAcousB9RBtUTBc58
+         dX0vV4NLrOUYaHOvUMlfObuTDrfSkMxCN5OwxCiK45Oav7jujiIZKYlikEGTpl6lL+7w
+         J/FooXOdinZdO1IkM2zahJfLnHcJzG+V+cN1ejet64HDAPfPPVD9qbgFMoy/RWOCdS5N
+         m/Hw==
+X-Gm-Message-State: AB4q+uEX63uKcVyv3BpTInuo9+XTy+Hh6rZsy5riBUQfuUlHiMzYVPfl
+	HBvk/xG1O7h1EEeOpPymOwdmXeo75u9CwEtUgtb4TcrXreDBT3JF6umNAlGg3Pgv
+X-Gm-Gg: AZFdTZcurUdvQD/W5WF58UjCbVkL0O3ywUxdE4a0Tc/sEp0nby6Q0WNk7Wye9hr201p
+	ZMpoWQ5KJ2MlUbCsKqOGbECB5mhtKqOWNNd1TsU39no/KXYjxOtpSnZ82WidrqaSMbHaQtGuJ+g
+	3okAXe2NX9BfWMYuiqjeY1uyYnHRudzjbhVdrbVwbgn6KMJKRpbXt76WkuUYVj8qbpatzsvHYzJ
+	FqS5k9xUbhrcfiTut6Ia8foX+yuevDCycTQBZwhA1kgSSyfwTQ+BKWTP7lulr14Ztp7wE8SOiGk
+	8Sbn/pLfI0o5qPAIN+JzsHD8Ntb4VvitGAidEsk81sxS0r7qOLxtU94Y2Kjd6etjN1mi0f4PvdW
+	YBKsRGzz8iAWIqy3G2+C49PvMmGmriymyMFeRfG5fAiY9lFD5RkeR9LqnO6fG7lC9oyRopIOaz1
+	92apDgde891r7q27ZLcsrEeNPvXgwyWRNNHX6U2k/6hxiAYWLi/3boHO4Bt1ggQT4MFCCIFg7p0
+	db8N/dwxt1b3hKclqjVcU22uexaOGgWRCVKfmwEtpjM5we2NtJwtveHrfrzNNO643or1vTadls1
+	X14G+ZIJv24Fix0ccw7z4PseLBoq9nkUnTpLAmk8huomEN43YiCM/29sm7GsDIlUywwSfecLX/V
+	cTw1A8NphDGZOmd9Fer0ppq9/Lxo/KHtdy2IDv3lf473whO0zv7M+Sk3LjJZN0xz/FHPKco8z
+X-Received: by 2002:a17:90a:fc4c:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b96fac1b69mr2444078a91.2.1797576569167;
+        Thu, 17 Dec 2026 22:49:29 -0800 (PST)
+Received: from localhost.localdomain ([2409:40f0:102e:8543:af9b:e65e:5f52:824c])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351edd5csm20382040a91.8.2026.12.17.22.49.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:49:28 -0800 (PST)
+From: Torra Sowmya <sowmyatorra@gmail.com>
+To: dennis.dalessandro@cornelisnetworks.com,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] IB/hfi1: Guard SDMA sequence trace events
+Date: Fri, 18 Dec 2026 12:19:08 +0530
+Message-ID: <20261218064908.5448-1-sowmyatorra@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -105,9 +97,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-I will use trace_call__damos_quota_goal() in v3 to avoid the second
-static_branch, and also format metric symbolically with
-TRACE_DEFINE_ENUM() and __print_symbolic() as suggested by sashiko.
+Commit 7724105686e7 ("IB/hfi1: add driver files") added the SDMA
+sequence trace events without the CONFIG_HFI1_DEBUG_SDMA_ORDER guard
+used by their callers. This leaves the events defined when the option
+is disabled.
 
-Thanks,
-Ravi
+Guard the event class and its two instances with the same option.
+
+With the tested x86-64 configuration and
+CONFIG_HFI1_DEBUG_SDMA_ORDER disabled, size reports a reduction of
+2425 bytes in trace.o: 1449 bytes in text and 976 bytes in data.
+
+Fixes: 7724105686e7 ("IB/hfi1: add driver files")
+Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
+---
+ drivers/infiniband/hw/hfi1/trace_tx.h | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/infiniband/hw/hfi1/trace_tx.h b/drivers/infiniband/hw/hfi1/trace_tx.h
+index d88a65d143bf..8e3b6d7059a7 100644
+--- a/drivers/infiniband/hw/hfi1/trace_tx.h
++++ b/drivers/infiniband/hw/hfi1/trace_tx.h
+@@ -428,6 +428,7 @@ TRACE_EVENT(hfi1_sdma_progress,
+ );
+ #endif
+ 
++#ifdef CONFIG_HFI1_DEBUG_SDMA_ORDER
+ DECLARE_EVENT_CLASS(hfi1_sdma_sn,
+ 		    TP_PROTO(struct sdma_engine *sde, u64 sn),
+ 		    TP_ARGS(sde, sn),
+@@ -458,6 +459,7 @@ DEFINE_EVENT(hfi1_sdma_sn, hfi1_sdma_in_sn,
+ 	     TP_PROTO(struct sdma_engine *sde, u64 sn),
+ 	     TP_ARGS(sde, sn)
+ );
++#endif /* CONFIG_HFI1_DEBUG_SDMA_ORDER */
+ 
+ #define USDMA_HDR_FORMAT \
+ 	"[%s:%u:%u:%u] PBC=(0x%x 0x%x) LRH=(0x%x 0x%x) BTH=(0x%x 0x%x 0x%x) KDETH=(0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x) TIDVal=0x%x"
+-- 
+2.47.3
+
