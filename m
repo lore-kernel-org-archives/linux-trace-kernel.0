@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797669034;
-	b=0MZlfvT8wYXn50OABM4uocbiqmnEBurIgmq62htXSh3I04w2DhEP5+Ulu7AACXu8doqr
-	 C1Ju6qfq07n9i8k0KnxfKfT7ZQJUkVoVwLKacnCwohbGFboe84arpPIpIDCME63hwniHy
-	 bIVHsm3eBf8R47HnJEYb3js4Znkn2h8x+x3o+lCI9CmNofd9tA/BWXl/qs5zeo6eC98L/
-	 HX1FCotaa58faN5NBdK21IOchdVPJgryHcCOorLcwxeDpzELjiC4XngSrAaFE7Jh1ONRh
-	 2SkT/pfsjCKuKm9nKBnffVGac+Jo3dABjKMRS7+A/TUixg4lIF3uTq/w7KaEa0i2MeQ==
+	t=1797669568;
+	b=ooMgkRsj/2lw0H9xh7XNToNmtItUGs5atZb9EE8lxCVVdpdy4L1HAVsc/CPgXK7chVFK
+	 v9+HhWyEEJZC4Z/vm8fHvH8zI6kt1GdDthI2692jbxWJrMFvMRxdQjkgqVzZklQXjODQg
+	 Bdp8xz6zDsenlAhkUVpNFPnX0zAJF24RpPoi7jZJoZYAbks0sDdZVTbjvc2Zl2DCtT8td
+	 3XerKRswhd9TyRaLDYZHJNKc+xgo6NqWDzP7NOBEc3WPcsEVvuUc6OeZp8zlcr+1tL/84
+	 KeaFXDYk4WJ5k/gaYG/lJjn87n73vb79hNciyq3Qo+qntRT+ohirdZjHL5WV7zMtACw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797669034;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iV9rTnvoqHWB0FnBISgDZuWw03W1f9kUNK6NP0i4QFI=;
-	b=j+APcyIHCmNK9haOHf25P2GsMb8VJtDsaHuUC5ERye9i87pQop7fHbY27g5YaiiuQEUT
-	 OLMMGFcEyj9STS0NSb3NChvHzJSvCPAb5wX5kU0YmXD537M3L8Yp82sjB4UdiQBkbZI4h
-	 lniLU2T51r1jld+ikKH0uKQwLwM06WDzrLcK5f+6nz3Tmj+AAP3kkCgAo/T6/kqVNIv5u
-	 27ra9IEvJD78ov0xvlIFMj2D9pWnTz4M/Ei+1N0J8R3lmJambt34adxCl7r6h+fzHPqOA
-	 W3m4B3BuOsI3/uQQYLHJ+7QH/eGXukqeNsjAP/yL+iRznqhUduzMacpmU23BDCChIgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797669568;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yHZFsdOZrRdP8YMPGujftrBZAAG9flKH8N9fUnA46os=;
+	b=C62VCYf6npvfJzN7lw+6orC73DpgusI/V5OkI922P4elDNlI54sESyTmAdq8a0W9ejx0
+	 rj/uUM+702zrjmDAj/0V6wIQBqc5E7o9f8lPllWpcwlwfpGDTbiLR58amlEFYRN78UqIT
+	 qLjsy0DChu+tH6DA4oKNxvfO/ZN+NoBY7P2buDd1gwgGagE6U7m0fnwtqMa2rKEwM9HXA
+	 yPTjvjNMGAuG7P7IWqVlU55g/xTeESKUoaZwo6S3dJjQRCDBzNy1jWWGOBQldkmv1Kl4m
+	 OZiVIyknBZr7aJCAyXzRAdSZzRXf3PkgdIP8fvo/qCJqG4ZXtriB0PBPZQcGxBunneA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PFtTX/be";
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/uQfy1p";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72F0606A331
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:30:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72F0606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9E1606A32F
+	for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PFtTX/be
-Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3b094d5f1b4so606196a91.0
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:30:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797669033; x=1798273833; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iV9rTnvoqHWB0FnBISgDZuWw03W1f9kUNK6NP0i4QFI=;
-        b=PFtTX/beKd05f9+7QJHyqWoPm1LWf5CF1AU8exaRIMvXusESrRG3xUh3/pf0Sj1SOm
-         +7sPA+JDcuXmlp9LRpc01Q5Y5Jt4WfdYJsdrMNy/dyvkem8OwNrvmnDw2zuldW0mNbvA
-         fu0Px5uB8MdS0CKQEpasymudqjJnxKtPXP0EtS1yTzpnF5pcxlw4ArnB83nOfMz01+9x
-         djwI4WJaaBGjAmsdfrjNhI48lHnJ1VEd/PEXwALcIsEg4kb1nHoe8kE1+3hQ69SfTrFs
-         qnv1+6hm8HIeCYDt1bEDtPyDoHR/zITejtizlvtiZ8QPxfYv+la509uoe1weZE5htVQI
-         ljaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797669033; x=1798273833;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iV9rTnvoqHWB0FnBISgDZuWw03W1f9kUNK6NP0i4QFI=;
-        b=cvTZufkMBXBqdvrDFyTiTFPKHZ4q7oRrfw5GokA1nu+JWBfJB/OfaHSYrcho9U1Co7
-         tfzOrZnsg5mI3S8v4TfBotuMLN2P0LOdakJi+9LdBO7W6hHD0A0ohzvSYk3WnH2had9Z
-         WnJR+ZBERQ+NXQl9dUirY6K8TiQgxJhcGVtK15OCzeZ+pdptrjt28kSQpIrC5Rk7AxsT
-         JWfxPM7w7wLP/0fZjSmItlAGPEHYmNnz4/JZENNsPg4sfS0X2TCFwfV0HT/E/wYdvril
-         ca1NzPeAdLXsh9t0Ucn6ADzHF8c17RobkQlN+u9dsz0my259UMy4iDKOHpLspOPGH10u
-         M4lQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSINdRMUdpnDxIwANOmCEPdLXbxa2c+wI2eH0irPDoCx8Vp2Njqz5D1znKI1BHNdVh+j/KXZCjQuYKgY6BCis/W5I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQokEY35kVYLd78WxghDW/OSjPEzzURTseyqL5kdnF5EkkL1OC
-	tb3APnnEEvGBCuVzhlEg+Y0ScFKjSynuZrlkfZn4MyQQ4TvrkSxNvwLn
-X-Gm-Gg: AZFdTZcAqNcOxeWKGJFI1hETTGpgEKM9N1JiZfvh1hlIpkvMDRbF86zZbk4q8RBVhpc
-	Elm3i07EZGSgYbnIUBljEsMY/HHbyw41iVLLVdA9Fe2Bfxma+VSStN+8+7w7kUzxueSrdmOs39F
-	2nBTP7KfZlutHhI79teqBs71PBnNUzF2286OGe5c8+bI7J5636Na1y2rQf+yluwvHRoYWWiKrJJ
-	Qq2sa6poqY3vpGKTnbYiJaTuTxN7EgEjIm68i75LF950X6L+6wfyRdOZSP2+dkroainCQXjk8hs
-	tY5sa4QqNsRCPGr+VuuYRKxFPGkMmkau1/7INgdWb+mjqoGoKWq+hv2crcPYOAQ548PHh1bebIp
-	2vF2YaBDOA35eD0oGfN+Rf35S66XWB8StpDP4KEZcReicnmm6kXUYcGtO0ptfagSxFRjhTZdbai
-	gNisqEf6tu/S7nL1TvC1NhmdGNCm1t0xWSbQtmV19WQB6Ps/YwnUQnR3u648bkNU0Yl076i+NQv
-	ioe4RNSOGVQOkn3VpVFRUhGyM0qEifP+pCvtEiY0HYlBYuhQIFXEe/cL7wGI96bEuDGJqEypaTg
-	+3r9Pa0SS9gUT+GyzJTPACOQUEVnTzuaMcNB7bWALgP5RagPhlVRLSxx5QZZP0JsyM8B1vuAjxH
-	XVJrM
-X-Received: by 2002:a17:90b:5407:b0:3b9:5ed3:f549 with SMTP id 98e67ed59e1d1-3b9b654d4c8mr820114a91.5.1797669033177;
-        Sat, 19 Dec 2026 00:30:33 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b087404asm1870128a91.9.2026.12.19.00.30.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 00:30:32 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: rostedt@goodmis.org
-Cc: mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com,
-	sh_def@163.com,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] tracing: reject cross-instance named histograms with variables
-Date: Sat, 19 Dec 2026 16:30:21 +0800
-Message-Id: <20261219083021.772558-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/uQfy1p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B23F1F000DD;
+	Sat, 19 Dec 2026 08:39:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797669568;
+	bh=yHZFsdOZrRdP8YMPGujftrBZAAG9flKH8N9fUnA46os=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c/uQfy1poByJ++kPVXJkmVgTNU2O0jI2MQZn+5MUYP5USfLhSbpNUN1bvrkMols52
+	 iKxpPe3STuMt9TGxptWZAHlwi65uJ0b7/TR7/18xvauLrhhPbwydrxMMvKmifDwk2H
+	 AT9KGL5riFhtUSffpPrkW7p/KsRIzPsU/e7LY48S7H8a+GM0sT3VmVJ9f2LhVcrpKU
+	 3POOwd+G0ECW0/sbMW2BpU7qRHT8c1KOTJYuKvZvCHLt1xiymWGL6o35K3q6idC8iZ
+	 XH7/vUeKFEQnHvmPe1NIh4xl0nJGB7i17mziAsYu2ASF/dSYzXoEOoy1OTOe8kaNb8
+	 Tme4HqoY6mtCg==
+Message-ID: <sashiko-outbox-279238@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tracing: reject cross-instance named histograms with
+ variables
+Reply-To: sashiko-reviews@lists.linux.dev
+To: l1za0.sec@gmail.com
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261219083021.772558-1-l1za0.sec@gmail.com>
+References: <20261219083021.772558-1-l1za0.sec@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -101,42 +60,89 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 08:39:28 +0000
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] tracing: cross-instance check placed in wrong function breaks
+  build
+- [High] tracing: variable-gated cross-instance check leaves named hist
+  UAF
+- [Low] tracing: Fixes trailer cites wrong commit a7318172aa33
+--
 
-Named histogram data with variables holds a reference to its trace
-array. Sharing it across instances can make instance removal release
-the final histogram under trace_types_lock and recursively acquire that
-lock in trace_array_put(). Reject cross-instance reuse when the shared
-histogram has variables or variable references.
+commit 1ccfe09adddc1cbfa14edd564c543814fe765a34
+Author: Haocheng Yu <l1za0.sec@gmail.com>
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: a7318172aa33 ("tracing: Fix use-after-free with same-name named triggers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
- kernel/trace/trace_events_hist.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+> tracing: reject cross-instance named histograms with variables
+>
+> Named histogram data with variables holds a reference to its trace
+> array. Sharing it across instances can make instance removal release
+> the final histogram under trace_types_lock and recursively acquire that
+> lock in trace_array_put(). Reject cross-instance reuse when the shared
+> histogram has variables or variable references.
+>
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: a7318172aa33 ("tracing: Fix use-after-free with same-name named tr=
+iggers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6563,6 +6563,13 @@
- 	if (hist_data->attrs->name) {
- 		named_data = find_named_trigger(hist_data->attrs->name);
- 		if (named_data) {
-+			struct hist_trigger_data *named_hist = named_data->private_data;
-+
-+			if (named_hist->event_file->tr != tr &&
-+			    (named_hist->n_vars || named_hist->n_var_refs)) {
-+				ret = -EINVAL;
-+				goto out;
-+			}
- 			if (!hist_trigger_match(data, named_data, named_data,
- 						true))
- 				goto out;
+[Severity: Low]
+Does the Fixes tag cite the right commit?  Commit a7318172aa33 ("tracing:
+Fix use-after-free with same-name named triggers") only fixed a refcount
+leak in the named_data branch of hist_register_trigger().
 
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.43.0
+The recursive trace_types_lock deadlock through save_hist_vars() and
+remove_hist_vars() was introduced earlier, so this should likely be:
+
+  Fixes: 067fe038e70f ("tracing: Add variable reference handling to hist tr=
+iggers")
+
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events=
+_hist.c
+> index 7f5ec9ff19e56..671cdea487431 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
+> @@ -6563,6 +6563,13 @@ static bool existing_hist_update_only(char *glob,
+>  	if (hist_data->attrs->name) {
+>  		named_data =3D find_named_trigger(hist_data->attrs->name);
+>  		if (named_data) {
+> +			struct hist_trigger_data *named_hist =3D named_data->private_data;
+> +
+> +			if (named_hist->event_file->tr !=3D tr &&
+> +			    (named_hist->n_vars || named_hist->n_var_refs)) {
+> +				ret =3D -EINVAL;
+> +				goto out;
+> +			}
+
+[Severity: High]
+Was this check placed in existing_hist_update_only() by mistake instead of
+hist_register_trigger()?  existing_hist_update_only() returns bool and does
+not declare tr or ret, so this breaks the build when CONFIG_HIST_TRIGGERS
+is enabled.
+
+It also returns early unless pause, cont, or clear is set, and returning
+false from it falls through to event_trigger_register() ->
+hist_register_trigger(), leaving the recursive trace_types_lock deadlock on
+instance removal unfixed.
+
+[Severity: High]
+Even once moved to hist_register_trigger(), can gating this check on
+(named_hist->n_vars || named_hist->n_var_refs) still leave a use-after-free
+on named_hist->event_file?
+
+A variable-less named histogram in instance A does not call
+save_hist_vars(), leaving tr->ref at 1 and hist_data->event_file unpinned.
+If instance B shares that name and instance A is removed, __remove_instance=
+()
+frees instance A's trace_event_file and trace_array while named_data lives.
+
+Subsequent lookups then dereference freed named_hist->event_file->tr in
+this check itself, and removing instance B's trigger hits the same
+use-after-free in remove_hist_vars().  Rejecting cross-instance reuse
+whenever named_hist->event_file->tr !=3D tr would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219083021.7725=
+58-1-l1za0.sec@gmail.com?part=3D1
