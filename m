@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637554;
-	b=rI947E4aCmOkfk8AbKa5KsJdqjJLZ6CjcmrgNg878zCzXOq0IF0eRQPqYZS/u/VJySZ7
-	 7CkAI3Iu+U1a/XEY2lDgmQfEBNswBjc015j+maxYshkf60IxE9uSGkIVlahstIXMwqIv+
-	 VIdSWgdh1cIrhYfuJojSVNlBtYUP11UGA6x/QKSH+b2W3gi7TZBTlh3I7+CuWD883sg7m
-	 ArzxJxBQL6AwfmONQmAgE7KFuhhOCAyERZP9oG6hEOgVdgh8aJZmpoZI8eBlgliBK401b
-	 CXruX3d67QdJeh5PNnJFAt3vPxJOMq+r8T/3iwEEtmulUiJq7uNHTxRkEf2uzTEC9Fw==
+	t=1797641268;
+	b=Vh2IFskzQy5ZFoQnKKNTdmIZk3GVXfXFy2ke3zVty0CIfxiJXkQir5tQfzIuwQMlBFTn
+	 2Q9IbQMeXPE9jfjNzGlx0auWfY5wAd3OPQRI9nbQc+PXDSS/q8BEKf8KsJ/k+JooRkLGh
+	 TfcvdhpxHM0WC7pP1aoK2jdRzMskOkRJTA4nEJ+e6XpB2w7VAUI/RmdgzZr6+7ML678Yh
+	 DkrCcxvY5bUbm7tp72YmRuT+JHH0hvxsAsz2Oj1/xj7kq6vKXnLXvtzEnUVMuje5kdeDw
+	 N+KR6qXNhhP83uLGU18cREsrRatqRDudibBkb0ytkwEFfTCyEaSpzzJ2H9GTRn95xmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637554;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EP+4jU9t9ULpcgCzjfbmGJ6oxzwZ2HCvTWGv0HOd9ZM=;
-	b=v43U5kprUHXKhLK7jG22vFsVW7MXAAYkmXJ/IT3UB6UXmBSs2CJiGr5CLARFHktrSjY9
-	 CtSfVxgZDkww9de+JRkpNLFFDVslt04EqbQGqxOuxhwmFmO8FOgAQwE1AO/wYQMcRkwyW
-	 +qb3Tal5oA1mNTUsSANXaoGiWEZFwLLNhkiVsQAaHHbj/Y2WVDaRiRwGOVck73VueJffO
-	 mDxPiDTx4CMWESe59J03RKTfs76dFnO4t3BhJwnIMpchal164wrz1GiSlzoKil7lWT2eW
-	 GaEaN1+yrZ49oTSrngjdRPU4gto0h3IxJwxEPZS1CnEBSjl6/Lail1JtkrKAakdC1/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797641268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2evDbrNCxc5EddjvS6c0I8oZEShc3V+bGo5EtliarhI=;
+	b=DYzJHw3q0mub0fBwrwrJbdbygNmYaftexiZR+pl2UFQxLgHeH8sw7qEnuFQet+E339lG
+	 puB6eGBCD7WwteWisGmnGT1zuswQGoSatLLMHwQRZjwi9mfmm7q/4p3z3H2xGFpisj9ic
+	 IvPEOjBERCQvXJ+Qw4iwE2OlV7nUYvVFiXsEMCm8iVoSGTC4vTxmIAs14EXsvQRljp9ss
+	 9iqLwOPUc8EEHWdQbdOK6AjRdN1PAFO0JLx55dk83jI3tByFKx5XgmsEr1OGHau/YTFcH
+	 yhM0rkYU8tCXVEpJD5mQNeebBH8iEWgiu0Ly5y3+N2W5EpJDy1ziYhtKn+G2DBjAaTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUdbZPSG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cScxn6YE;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE84F606A32D;
-	Fri, 18 Dec 2026 23:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E20E606A32E
+	for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E20E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUdbZPSG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353A31F000DB;
-	Fri, 18 Dec 2026 23:45:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637554;
-	bh=EP+4jU9t9ULpcgCzjfbmGJ6oxzwZ2HCvTWGv0HOd9ZM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cUdbZPSGqHp1eFSV+c5Nu18BNCO77iYl58Gw+kkUml+kejehV0tXZLchfEuSDVb/4
-	 ZiV4LQmJPsPMVMN1TYMPCVdnhevqj3dgdBqHZTKwlgihmRXnKKXbWN8+pmjjYeUC7k
-	 cRh/cYCNfk5aX2vHWXAqmPvFvLgW24QoalHdmjA0mfphkB9mnxHWg/brtGJjz8FJRO
-	 vkMDvtYfH3ZlPW/zlcjtNCeXIWrMyy4l/Jo+iTaqOPtEBmSZRTcDUeCefkmK460ViY
-	 EqEf+Qmx2LV/Q1tzWT4MeqhN0ZuKtsBjHqYr5Xkc/0RZu+xWrzFBCZLdaIvoTjX4H0
-	 t672ZG3H9PASA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: kees@kernel.org
-Cc: Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Heiko Carstens <hca@linux.ibm.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: fprobe: stop when the address array is full
-Date: Sat, 19 Dec 2026 08:45:51 +0900
-Message-ID: <undine-1797637551224298551-2bffe9b18e75d972@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <1797516113.9737ff66ad5e012c@kernel.org>
-References: <179362071771.29269.16527354623976202893@stu.pku.edu.cn> <undine-1793843821596761836-0942d0cbf5c03fd9@undined.local> <1797516113.9737ff66ad5e012c@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cScxn6YE
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so875767f8f.3
+        for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:47:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797641267; x=1798246067; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2evDbrNCxc5EddjvS6c0I8oZEShc3V+bGo5EtliarhI=;
+        b=cScxn6YEjiUn48xeMaGmQ9wbxBf3MASHP3CI8XslmzTjyOnuwHrAOeSGSqh1ltZX3l
+         B/z3skqupsWyn7LpVRwg/cXI+pfC2zcSv4LwwH8Wy/NZEQoKLL28H+i/kemU7E8WS3L5
+         rb/+8snRWO5ZyQ09DSGxx173bD34WGxIpKyC5pgkyr9ge6VHgB6vD+IfR3RrS91GgmJF
+         N79b93geAKMyuZked5Tizoc2dBK2F94i0J7Nmk/PWeqOUhvDSKe4chcKUGgZUHlt5zA0
+         Jt0Etmq8oPdrCmD2H3xx8jb6KCPN9zMjcQVh0lT3XxALwFzgvRh3JtvdVWGGto1z3ldu
+         IDGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797641267; x=1798246067;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2evDbrNCxc5EddjvS6c0I8oZEShc3V+bGo5EtliarhI=;
+        b=lh27ISCC9Bs50SzzmRhiwEpNoqVHGkSluDx/U550Eev8tvT14Z+/rlJAq4G2wyfZzC
+         L9KVQXTTBiS5/5sDLeXz7NsI2d4ovjJHwjU0nUE9EM34CVDcnhRjj+9U2WHVor3E6/8Q
+         boQcbM8mfiV+unzIL66+PkLX3fFTCEo+FAJh0TBOHScgNzhes7moAFSeZC7DBjmv0PBe
+         CCSitWHAQ1gdeKYTZ6cE4zvffe66wwNtUvDIBJcHqg4LDr0wMK5gShqt9yZx2CEFAZBl
+         7wRateoO1ftNn1vA2b8TT3uRgwKDPqcy5OdUUYImpo29MNM+esufTP7eHbfkf0Cw4cou
+         chsA==
+X-Forwarded-Encrypted: i=1; AL+hErGzvktPSqZJhTea4Xv3tc6k7rXQGtMRw99JB/Ltp/SCYXiqGBdOKNrzNM+878ZTwoogSE3tbeWxZ/KkajGApKvhUjM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhlHXxOEO2W6gBXepKp76uw9Uf2qy2ok8lqC7ThntYprbZkwkd
+	ev+2j6A0ceq3PCL/kOWWileaXDwNDiSLWf3g+irbjyl4/cK04UBC45/7
+X-Gm-Gg: AZFdTZd3J7/IqUFOkgdr6G+QdHSM4QkzS6+QtHE1APavtPHFYjxPvnINnS1x7NbILai
+	6L6tmm2JUKx6MrfMYOYID2J4lsn5GVJP9f2v86ijmUAHNLAordX+/WABLQwa49D+zxT7jENGpwC
+	nC/qY2lZ2wzhyeOXMpl68+1PcbJMudFKE3PLcCpnTrlTGZUvENguEvYtINAS05bI86mSOau8AsR
+	uwNmXXH7j8IFihPKtxhrnWC8EE/UqhN/gEPJ/SslRNKn4YpG91Zb9gjR8r3cy8OJLVfw7KHVhGW
+	X5F5k3HqY8PziZUc4InPD/fR6tlXHHlTMlOShjL8rtyHJjLE1ZFafeUfMnQBgCiBB+gZT0sd7u9
+	KEnaOMLpUcWlBWPDcScJA9JjxVYp15kUTLWVs7wvXhWEacR3NjOVH1gYexd/X3c0zh4qp6JGRKc
+	sYrGp3l7dSm1UdUZqfJ0g8ihvsIxkEezmCQ14SObXOvWhwsJTuj7yzk3h1nVKRVC1iybGebI4au
+	xGCNkEpqEYQSWDs674RGFav95CSutgGYH14lP9YzLSY4HS6JVbhKgjvoTbUF+DV0XBka20j7Ti2
+	nQHyT46j9n/9o43uiCe1Qcp9LseqR6/khoA8WEoEV8lwXacmcvROBCEcutfMaQpv/9DttbO2Vjh
+	OszU5k7TGidZKte7Vqg82LA4KdZuR8XUPWq4bKT9FdOjYjf8vnsn5qhw09+gQFmi/ZkeicIsBO9
+	q04P3wwiwBku+DbESsKfNuWyBFhCff6So/3geM55jA9N226i6/y1kw
+X-Received: by 2002:a05:6000:2dc7:b0:4eb:b329:ea73 with SMTP id ffacd0b85a97d-4eee26707dcmr151747f8f.19.1797641266633;
+        Fri, 18 Dec 2026 16:47:46 -0800 (PST)
+Received: from MacBook-Pro-von-Karl (dynamic-2a02-3100-b03a-9601-5141-2186-82cc-84e3.310.pool.telefonica.de. [2a02:3100:b03a:9601:5141:2186:82cc:84e3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedaad6e5asm409701f8f.0.2026.12.18.16.47.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 16:47:45 -0800 (PST)
+Date: Sat, 19 Dec 2026 01:47:43 +0100
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Nam Cao <namcao@linutronix.de>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rv: opid: Allow self-wakeups with interrupts enabled
+Message-ID: <ayXSX2_rWiK_St1p@gmail.com>
+References: <20261202021108.32564-1-kmehltretter@gmail.com>
+ <c44a417bf01b89ad13819d2b4d5cd08c43f03a41.camel@redhat.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,60 +103,71 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c44a417bf01b89ad13819d2b4d5cd08c43f03a41.camel@redhat.com>
 
-Hi Kees,
+Hi Gabriele,
 
-On Fri, 18 Dec 2026 12:13:34 -0800
-Kees Cook <kees@kernel.org> wrote:
+On Mon, Dec 14, 2026 at 10:35:28AM +0100, Gabriele Monaco wrote:
+> > +	if (p == current)
+> > +		da_handle_start_run_event(sched_waking_current_opid);
+> > +	else
+> > +		da_handle_start_run_event(sched_waking_opid);
+> 
+> Mmh, so essentially with threaded irqs, your new sched_waking_current event is
+> the same as a regular sched_waking, but you're allowing a new state that
+> shouldn't be expected (irq_off=0,preempt_off=1), right?
 
-> On Thu, Nov 05, 2026 at 10:57:01AM +0900, Masami Hiramatsu wrote:
-> > Thanks for finding! Hmm, but we should return an error so that caller can
-> > rerun it. Can you make this return -EAGAIN?
->
-> It can't be returned right there, though: kallsyms_on_each_symbol() also
-> returns 1 when the functions of vmlinux fill the arrays exactly, and if no
-> module has a match, that's every time. I had an LLM try it, and no fprobe
-> event on a function of vmlinux can be enabled any more:
->
->   # echo 'f:xt/dup cmdline_proc_show' > dynamic_events
->   # echo 1 > events/xt/dup/enable
->   bash: echo: write error: Resource temporarily unavailable
+Right for the timer case. With threadirqs the timeout in my reproducer
+runs in ktimers/0, so p != current and both checks still apply.
 
-Oops...
+The state can still occur with threadirqs though, because
+__local_bh_enable_ip() runs pending softirqs inline in the calling task
+with IRQs enabled.
 
-> How about returning -EAGAIN from filter_match_callback() instead, when
-> there's a match but no room left for it, and letting the walks go on until
-> then? While a module with a function of that name was loaded and unloaded
-> in a loop, 3 of 406 tries failed with -EAGAIN that way, the others worked,
-> and KASAN had nothing to say. Without it, KASAN reported the overrun on the
-> 34th try.
+> 	if (p == current && !IS_ENABLED(CONFIG_PREEMPT_RT))
+> 		da_handle_start_run_event(sched_waking_current_opid);
+> 
+> Or even, since that happens in softirq context, couldn't you check the softirq
+> status instead? (only on that event, softirq on PREEMPT_RT is pretty much thread
+> context). Something like:
+> 
 
-That sounds good to me. And as you tested, that happens only very rarely.
-So `echo 1 > events/*/*/enable` returns -EAGAIN is acceptable. (or just
-retry several times in register_fprobe())
+I tried p == current && in_serving_softirq(). It works on non-RT, but
+not on PREEMPT_RT. There a task also wakes itself from plain task
+context with IRQs enabled, because spinlock_t does not disable them.
 
-> Yifan, can you send a v2 with that? (And are there any fprobe selftests
-> we could add the reproducer to?)
+A blocking SCTP connect() over loopback does it reliably:
 
-For selftests, fprobe event tests live under
-tools/testing/selftests/ftrace/test.d/dynevent/ (see e.g.
-add_remove_fprobe_module.tc for module-related testing), though racing
-module load/unload against a wildcard fprobe event may be easiest to add
-as a new testcase there (you can use trace-events-sample.ko, see
-add_remove_fprobe_module.tc ).
+  try_to_wake_up
+  autoremove_wake_function
+  __wake_up
+  sctp_do_sm
+  sctp_assoc_bh_rcv
+  sctp_backlog_rcv
+  __release_sock
+  release_sock
+  sctp_wait_for_connect
 
-However, if race conditions occur only rarely, it might be best to avoid
-testing for them using kselftests. Since it is impossible to perform a
-deterministic test to verify the occurrence of a race condition, it is
-unclear how long such a test should be run to be considered sufficient.
-This type of testing should fall under stress testing rather than
-functional testing, and my understanding is that Kselftest is a framework
-designed for functional testing.
+release_sock() processes the COOKIE-ACK from the backlog and wakes
+current, which sctp_wait_for_connect() has queued on asoc->wait. With
+16 connects on PREEMPT_RT, the softirq check reported all 16, and so
+did the unpatched monitor. v1 reported none.
 
-Thank you,
+So I would keep the v1 condition. The p == current path in
+try_to_wake_up() skips pi_lock on purpose since aacedf26fb76
+("sched/core: Optimize try_to_wake_up() for local wakeups") and only
+needs preemption disabled.
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+If you prefer to keep the stricter check on non-RT, p == current &&
+(in_serving_softirq() || IS_ENABLED(CONFIG_PREEMPT_RT)) also works. It
+passes KUnit on non-RT, threadirqs and PREEMPT_RT, the SCTP test and the
+timer reproducer. It describes where such wakeups happen today rather
+than what try_to_wake_up() requires, though.
+
+Would you prefer that?
+
+Thanks,
+Karl
 
