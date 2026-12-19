@@ -1,101 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698424;
-	b=WHxVGT04pgJWzPlfKyeg08Qz+zemIBosb7CSwaRAoFKAaK809F18y5UzJc0jtHC+fkM9
-	 uKtiuQqeDNEe1PKOvT/Uybe5qFRj1GOi7enCdwrT4TbpXvU3L5oPUxsqQi6YIoryAA4Kf
-	 WddrRNUt3OGGdVRVXs6qvyZvXvgEclCVri/wJO96LyuLeTsQsnEiC4flbVu1uMhKNK0th
-	 LP4tazCeZMBSpczaHX7CarL89TSku6Np9CdN+AQeZJN10by8oD6SGHpornauWaEAbENVL
-	 TGQYxJ6XKiDPzuNiznl+ITBx6BlbKVMlFRyRiGYX+WfS59MozFBt2yVifQs3FyT/Ysw==
+	t=1797716324;
+	b=opTgXNq2szNXae5N230eZ7E23BgKr1N/Vs0rMr90w1DSEtGw5z8RWoPalhHTyjCHkvxd
+	 YNki/7QcwpBTqkLMs7k05bXw1T4vOPv8t+qB9kzvL+PbGJVq5Ga3EiApP0WauLf/EKSWW
+	 uCAnOTP/ZJK6jtzVJD1zNbTczG4VgS4J1lrdTusgLVgvGrHSzDVAP8reVBocMvvlwHVDo
+	 sTLJ6yFXTA5oza2aumOxqME0iDryjPrxqQ2AV3nK66lGNsJVXN5396SgoTkfe/rLEGvgu
+	 KmgYnZyyEY+ZPlqBou7l+8hY3j/vNXID/d16DZc1pn6hDHLLXK20L+NOBZ+NQKzcv4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hI6zR279gv03ss+I5IVfSJ5hQ6UfE4rFm8iVxyKh0f0=;
-	b=xD3EH90o7U33xb3t9mL4CfaWf1FLLf2zyqMC1cAKU7ppAAwPHiqCgTpdY0LoBSVxT+cM
-	 +3Ela12iAO3wpK02pmwk1wgHn9ERBn9OH666CO9hasSRJgG2Hqr+qIXrxmV8nfeJUwi5/
-	 Vrh0oHrqOOWp25Q01UaZJ065e0lHodLfy0x+5XnFefPdpaNSKgwbP/QPK3xPlJcfAUA8T
-	 NwRKpFGXtNRZNXYOvejYwDDilWFG28pjiZH/go6BW2V4nbAyucws2L0c0b08pYd2dlvWw
-	 X03FZ3C8Nwb1yPceg88JM3Vd5jOxTyreoRv7asUWaGeO4ft/kXTcdtXIIWGOqZqYkVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797716324;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IWZeA6vhVQMuFGSfrgMTGc9/EGCLwO6Mc9JKsihx+zg=;
+	b=3B1suUKeo+z5hvr4Nquj4ogu3sgKFVXZUiTuldWFQNlY0nJQGGSshy7n+WDa2Iscqar1
+	 C2bK5G5WkUP5QG8AEfOr735ZlFDOlMd3Eon1GCabzgF+erhLOCX7D0M6WmgmtHY2MH+tz
+	 CwY87j7d9YUEiEBje6k/C/YH9bL3EyqkQaImLA9p0LS4uvGVTkhO05enB4waY06Ir3WcZ
+	 So8rGq+YjhjUy3oO0etO4xw+NM3JJLkyEP6lQvVD4uA/avT4m3sEJanj5rAuo5iw7n0w5
+	 fTfxOTSzczSDeQU37xFglAscpUqlRe5pNUkR80hbB/Go1cQ4+qHLHHtS1skX6eXqB0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTQorBlQ;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LfRExaB0;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEE1606A69A
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BEE1606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A423606A332;
+	Sat, 19 Dec 2026 21:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A423606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTQorBlQ
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1315656a12.3
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:40:23 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LfRExaB0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698423; x=1798303223; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hI6zR279gv03ss+I5IVfSJ5hQ6UfE4rFm8iVxyKh0f0=;
-        b=vTQorBlQIYsauo9UJCMX8Xyh2oxgGB7kAOoaw6Jrx54u0oH1sCcvqqc8A55nL4P9N0
-         XTX9/FIj8sPYCYm/vzrmuK/kZzMCWePgJKkNVJRKI01zZqkikU0Qg2YNaQ3Xr3tdeuYm
-         /d9V+WEkPTUnGfkjlwDRfJi4QY2c7qZwJvZZ6OTx8ZMcIXwrjO4pSmhvf3Zf151bIGxY
-         cv2Wmj8xZZfpm7e2CLFrGTM30ODcihUZ6AZIFB9j//U5H7eCA44NEANbpbFgtSxsc6sH
-         er7jRzEmIbwNIqwOomnAItVpTp34sVU76qZA+JpVObs8lVYIJhrlOE+EntG0uSoeTJAw
-         95OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698423; x=1798303223;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hI6zR279gv03ss+I5IVfSJ5hQ6UfE4rFm8iVxyKh0f0=;
-        b=W+28euX8OomEmtWRw8wRwAMGgHaDsssZ7AaCJTpBkqZP4LM/7mmjbxLdycS8O6TW6y
-         G4Cuhy0hnlWwwWnp22mUUkiB5lWENGzB+nJZVh2SPMB9Vi6qnPrImtiPVdWEQsTEOUxg
-         uNFWXs/sSSNWlI0GCIPRZ93lOPXeIRx0AAjoJdOMBGybiAnCWVhmj+tRQc2lfSn9itPO
-         rG25vSW6WYepjPuM9I/c7RjEmSzaBmkDxXb5sXY/2D6Zmav8x+hssgwtn309t0KmveE6
-         xnbUgFhf66ypL7rkR0lNxzLuc/eb92TGjcBxlg0VuB29IWdlU+diZRmyIluaFe7b4xuX
-         Hrig==
-X-Forwarded-Encrypted: i=1; AL+hErGyoW42VWXnfSpm6im0X+infbFs/01qQGoMBZyx2tH7xgUr0hu6h1IxmViLlIPXwmUC4TTYgGv2UyHovsRm+UOE0xw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgDb1ZMwRjLKYNVdaAb8rTMBvmEsu2aQ3MJiQHt2s+USXkedo9
-	48gqvFmpI0PFVIg77b5VuZfpERvz8JowbHHu/E7vFYpIW5LZk6viyyo/
-X-Gm-Gg: AZFdTZce36bltSqDvgNckj8EPqPyUVSrlCsPZDcFwVCEloFjPxTUf6VHmn5LPe98IUW
-	kuoN2hjoy/zp/f0dijQipWcpjtPYUTv4LAeGj5zXnIPR8KsCtlZI7ALCodvRnuSlj4LK4VBpjjS
-	sQJ/HaE4++zvDHcCpmqEKAoHqWBbUY2CEybYFx2Ehr7w+zza9rPunG5Sob4LpHuLKVPMs8ctGTr
-	LdlZHHjWQev6W6OzA95quy/g3Cvo0Sj7eNl+0ScleVa/M0WSHSkoNOWI6RuyCZ3tGqwZSOpNOit
-	FRVC7YrMeHgRN3Tj+S4SPO3BXoU1soUEuhrbGR7SoK3OqSeNvtDNTHBOKjYV/wk10dUEQPVCd09
-	4NdUcQw1vpMSUptsgpFNFK/ftty83Sdrs3lnmz/rERzBOHe/5O+UcK326jKVQK+uCBLtXew4Gjs
-	yqxZxdBjfVz1LE9H4jWu+MGElQkWu7veYuDTnKb/g7vPaudi0q338WG0BXnMwO6IdDnEtl8zylT
-	Kz3BAqpne0DlnW2v+nyaFLqXv3xzfu3dprFq9nJIGSgYueO56adZGehe42SFR7CYcZeSdYM/rpz
-	DQ/TQ/tllKdJr1UJQ4hrdrLsWv+97QPv1uMekYsth8adQg5UC4MvI4iaWFAyPFcH9WPZCJExc0Y
-	=
-X-Received: by 2002:a05:6372:45b3:b0:425:18ab:c430 with SMTP id adf61e73a8af0-42cb3a8eea0mr1895371637.10.1797698422899;
-        Sat, 19 Dec 2026 08:40:22 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm1918204a12.0.2026.12.19.08.40.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:40:22 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-afs@lists.infradead.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 2/2] afs: check afs_sleep_and_retry() return value in afs_select_fileserver()
-Date: Sun, 20 Dec 2026 00:40:12 +0800
-Message-ID: <2f43cad2a65d89993ec77a85c8a221fb4476735f.1797697006.git.zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <cover.1797697006.git.zong.carry@gmail.com>
-References: <cover.1797697006.git.zong.carry@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797716324; x=1829252324;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IWZeA6vhVQMuFGSfrgMTGc9/EGCLwO6Mc9JKsihx+zg=;
+  b=LfRExaB0ByY7Fl7C14uOKl7BYtK792r8I4m685pH4ZWkKXORgbLQTe0y
+   8pz373y7bnE7y0HDj90iF3HG1sjCUAFsmA3KwemaqrpbS1SNhPWSFQjNP
+   IDg6puD+L2/Y3cLrbIRmcPfPfKhxMgQQNtSrsv8aNGsu287MCO7M8PRSI
+   N1NZypwSr1p/xA+E6vDVDjLX2F/DTO42O42aRwF1zMtTkJfG7tjjtqQyM
+   P+kjIDMF2OgowWYIeJrxX3snIeW62j3foZYyRSA/XPRNFapf7aV7AAJI9
+   TTldOntaUNbH5Erfyq6IkUvgDKyT/bKw+5T9IyFRUeqwyTWxjxmCSQ6VA
+   Q==;
+X-CSE-ConnectionGUID: OGzh8sqvTfmt0YM8DATRGw==
+X-CSE-MsgGUID: a3gjiGTuSdOkBkauoOLGbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6872965"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6872965"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 13:38:43 -0800
+X-CSE-ConnectionGUID: iIa9gLoxQNa4kYqYNEBy9w==
+X-CSE-MsgGUID: GeW5B3eLQ16tWtVZsCWnXw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18420958"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 19 Dec 2026 13:38:40 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xf28T-0000000054r-2N04;
+	Sat, 19 Dec 2026 21:38:37 +0000
+Date: Sat, 19 Dec 2026 22:37:57 +0100
+From: kernel test robot <lkp@intel.com>
+To: l1za0.sec@gmail.com, rostedt@goodmis.org
+Cc: oe-kbuild-all@lists.linux.dev, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, sh_def@163.com,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>, Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] tracing: reject cross-instance named histograms with
+ variables
+Message-ID: <20261219223242.hZHSGtA2-lkp@intel.com>
+References: <20261219083021.772558-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -105,61 +86,96 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219083021.772558-1-l1za0.sec@gmail.com>
 
-afs_sleep_and_retry() records -ERESTARTSYS and returns false when an
-interruptible retry sleep is cut short by a signal.  One caller in
-afs_select_fileserver() checks the return value and jumps to failed:,
-but the other two callers (the RO-volume update retry after
-afs_update_volume_state() returns 1, and the no_more_servers
-AFS_OPERATION_VBUSY retry) discard the return value and jump straight
-to restart_from_beginning:.
+Hi,
 
-Although rxrpc normally rejects the subsequent call with -ERESTARTSYS
-once a signal is pending, discarding the return value causes the
-rotation loop to tear down server state, start another iteration, and
-occasionally emit an extra RPC on the wire before aborting.
+kernel test robot noticed the following build errors:
 
-Check the return value of afs_sleep_and_retry() at both sites and jump
-to failed: when it returns false, matching the existing third call
-site.
+[auto build test ERROR on 9e74372f2d5d53703018ea93805f0f3315399193]
 
-Verified on v7.4-rc5+ (d14d00a5fea1, with CONFIG_AF_RXRPC_IPV6=y) by
-sending SIGKILL during a VBUSY retry sleep; compile-tested on afs-fixes
-(d748d741920f) with KASAN and -Werror.
+url:    https://github.com/intel-lab-lkp/linux/commits/l1za0-sec-gmail-com/tracing-reject-cross-instance-named-histograms-with-variables/20261219-163021
+base:   9e74372f2d5d53703018ea93805f0f3315399193
+patch link:    https://lore.kernel.org/r/20261219083021.772558-1-l1za0.sec%40gmail.com
+patch subject: [PATCH] tracing: reject cross-instance named histograms with variables
+config: s390-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261219/20261219223242.hZHSGtA2-lkp@intel.com/config)
+compiler: s390x-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219223242.hZHSGtA2-lkp@intel.com/reproduce)
 
-Fixes: 495f2ae9e355 ("afs: Fix fileserver rotation")
-Fixes: 453924de6212 ("afs: Overhaul invalidation handling to better support RO volumes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- fs/afs/rotate.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219223242.hZHSGtA2-lkp@intel.com/
 
-diff --git a/fs/afs/rotate.c b/fs/afs/rotate.c
-index 32c8fd1568c5..012ab5fdf81b 100644
---- a/fs/afs/rotate.c
-+++ b/fs/afs/rotate.c
-@@ -197,7 +197,8 @@ bool afs_select_fileserver(struct afs_operation *op)
- 		error = afs_update_volume_state(op);
- 		if (error != 0) {
- 			if (error == 1) {
--				afs_sleep_and_retry(op);
-+				if (!afs_sleep_and_retry(op))
-+					goto failed;
- 				goto restart_from_beginning;
- 			}
- 			afs_op_set_error(op, error);
-@@ -685,7 +686,8 @@ bool afs_select_fileserver(struct afs_operation *op)
- 	 */
- 	trace_afs_rotate(op, afs_rotate_trace_no_more_servers, 0);
- 	if (op->flags & AFS_OPERATION_VBUSY) {
--		afs_sleep_and_retry(op);
-+		if (!afs_sleep_and_retry(op))
-+			goto failed;
- 		op->flags &= ~AFS_OPERATION_VBUSY;
- 		goto restart_from_beginning;
- 	}
+All errors (new ones prefixed by >>):
+
+   kernel/trace/trace_events_hist.c: In function 'existing_hist_update_only':
+>> kernel/trace/trace_events_hist.c:6568:59: error: 'tr' undeclared (first use in this function); did you mean 'tm'?
+    6568 |                         if (named_hist->event_file->tr != tr &&
+         |                                                           ^~
+         |                                                           tm
+   kernel/trace/trace_events_hist.c:6568:59: note: each undeclared identifier is reported only once for each function it appears in
+>> kernel/trace/trace_events_hist.c:6570:33: error: 'ret' undeclared (first use in this function); did you mean 'net'?
+    6570 |                                 ret = -EINVAL;
+         |                                 ^~~
+         |                                 net
+
+
+vim +6568 kernel/trace/trace_events_hist.c
+
+  6550	
+  6551	static bool existing_hist_update_only(char *glob,
+  6552					      struct event_trigger_data *data,
+  6553					      struct trace_event_file *file)
+  6554	{
+  6555		struct hist_trigger_data *hist_data = data->private_data;
+  6556		struct event_trigger_data *test, *named_data = NULL;
+  6557		bool updated = false;
+  6558	
+  6559		if (!hist_data->attrs->pause && !hist_data->attrs->cont &&
+  6560		    !hist_data->attrs->clear)
+  6561			goto out;
+  6562	
+  6563		if (hist_data->attrs->name) {
+  6564			named_data = find_named_trigger(hist_data->attrs->name);
+  6565			if (named_data) {
+  6566				struct hist_trigger_data *named_hist = named_data->private_data;
+  6567	
+> 6568				if (named_hist->event_file->tr != tr &&
+  6569				    (named_hist->n_vars || named_hist->n_var_refs)) {
+> 6570					ret = -EINVAL;
+  6571					goto out;
+  6572				}
+  6573				if (!hist_trigger_match(data, named_data, named_data,
+  6574							true))
+  6575					goto out;
+  6576			}
+  6577		}
+  6578	
+  6579		if (hist_data->attrs->name && !named_data)
+  6580			goto out;
+  6581	
+  6582		list_for_each_entry(test, &file->triggers, list) {
+  6583			if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
+  6584				if (!hist_trigger_match(data, test, named_data, false))
+  6585					continue;
+  6586				if (hist_data->attrs->pause)
+  6587					test->paused = true;
+  6588				else if (hist_data->attrs->cont)
+  6589					test->paused = false;
+  6590				else if (hist_data->attrs->clear)
+  6591					hist_clear(test);
+  6592				updated = true;
+  6593				goto out;
+  6594			}
+  6595		}
+  6596	 out:
+  6597		return updated;
+  6598	}
+  6599	
+
 -- 
-2.49.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
