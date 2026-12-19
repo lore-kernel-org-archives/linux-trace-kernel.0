@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698418;
-	b=CHdbBpqi8ggql2/rZ/1M5urQemqizorIgahiz4CMvLAbEx/m0GyodrVs+QXfJdFrwCGn
-	 Bl9oYXO7s3Glx3yC1ny1iafsCzDEnyGI7bvS9QMJr0mlasSL+EQYIsPckX8wFSZ3T6wXN
-	 IZTLQUlOf/InyRvH+3H3cGCe3ILnt4J6UOnydIW9bTZPfGDjZDvkHmJ52yF/MOaqjSrAA
-	 bEs+8Iek5QMcKGu4Fo3ywLRcmCqYPbHwW/zFJlVOv+GEcN9Y++PA3V5MvD/aznLRZOfmx
-	 IXH24X+JIX/4XPpcOUyoYvBOh/0r4BIW/NhvpBlNTfMetNhrlw6Aujf9xGxOxlVjzyg==
+	t=1797698421;
+	b=Q0itnvH7Fe59XSfdaFLLg6HsNwi7nrmZlLzKRKUwO5AHiGIRhqb1ehPsHVMxDABnoEXX
+	 ZsKXBbGQKPMKbwRuWvJXf8tyAWJxTmp1wBeT+pugF4e2svO8WVSToUX6T1lygx+aq0aye
+	 +UA27Sp0UYSVGMX3kTLkwxuMdvPRde01xgu2Fbac9FlJCIEdAb3WGcpUkLAxYY0/HpGeM
+	 gOJEvlBdk+f51svq6fy3Vu+ivtDo9m0M3yCj/S2adFEbKCWjMZ+TmVh9BHPxbJCzWgGeR
+	 e3L6m2L56CZ5WM4jEU+OSlRyaPGX91EpLnKwjvdj+8itxTJcesoLqBiaFgxfQeh46KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Yx+bzNqru5FcsjCup60mTT/hIMJ37AJzF9kHDqiqegw=;
-	b=PrYt6Tg0fQ3l6sqgq90MaAb3+fNxYzJEahGR4ZQdfMpUpu4pHrTxgmUG7V5ascru2VUP
-	 4yhIAPwl6i1XhvfOEw1e/PVkEvcbC+d2jkKdwoMNonynS7v9ykBewxUhA7CYtlBXfqhOi
-	 N4Mu5MYE+axQ8oOk2HIycK8Yx8cksN9qWZBnJk1yPv4KlqoL+l7lt4oQg1ufe8IypTAjk
-	 PJ+d0V97x8lkuH5VYEThqWJSPFtyoXHuRvKmKOEXhEWfk5TJ5tBpJMQ3nLuNuvnbAF3WZ
-	 OemXt/ja/TSgnCjkVcfOT1bMALBUmBNmUucmyiV3vzP+IZ0ZoWnElAHNLjx/fXZBKqQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uCRsxLFuotuYd8ZiNOPlvMafJ7ZJseywAeNr01CGkZg=;
+	b=G4PxEW2vcPNpPyokOopECgz4s4UN1GEqwvp2g0Mapqzmi8wpfaidhgA2mAeEGkwE0gmP
+	 DrbUxi38MN1gGZSv383vnJnzABNop3IbwjK1Kycrnt7pi9VRXM5xYmDw7QpK9LCeMHFua
+	 1vRKmUDDq+XyXAmdFgvPWyp2GgXPwQ3acssCGb2Wq19cH4Rj7r0wnke6jn5sTw8hsVTXq
+	 g9v1MVQaNFGxkwgixpw1uZMKxf01pjsciKINQKLr0TIxnVnFz9avPLQuoKrxNoA751Eco
+	 yUt0BkO4jlXQ94BJEdCCLjFwODv5c7k654TInJS/DZvFguEdT9RCgi/maFi9tzOFhvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z11yvTdZ;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HenkkhvR;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AD4606A333
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:40:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76AD4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27FA606A68A
+	for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27FA606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z11yvTdZ
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1859324a91.0
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:40:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HenkkhvR
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1ded16011so1707244a12.1
+        for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:40:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698418; x=1798303218; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yx+bzNqru5FcsjCup60mTT/hIMJ37AJzF9kHDqiqegw=;
-        b=Z11yvTdZWSZH7y/ZeW8ZFyXrybSeVwcaYatfJ2WwA2AwKTlnbZaJSBdMRjRK7ZF6Xi
-         pPQXLHKNL2owNuE/E7HohsYsLCOfxyFnn2c/dlqq8Ms9ePatK4gjs0dGuaN136u38LQe
-         /GVEDHL756QUpEP6qvtdDwOoznS2Hj5wqdut0BfO+8WOVJHT8fvKp/+Rko47yz+XVblz
-         el9fQh4NQfk2zwGeQ9IhwlIpX5HU0/j73DEZUifuZP9xRiS7gULvzn9Xqmk2rMIaOeu+
-         gs3XX0EHZdFk8RP0HNoPZ8x6/4fPjIMEtCUzCwJswO0NonAFVc6W9wOu7z7kiu44FggY
-         qymw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698418; x=1798303218;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797698420; x=1798303220; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Yx+bzNqru5FcsjCup60mTT/hIMJ37AJzF9kHDqiqegw=;
-        b=Hkl7aMV8ZTe6yqY2QTR2Ucf2+wMPcdyvlBJ4ITstGCSSUq+PDnYOwB5qqloCVStata
-         G6JujOPscVsgOMP14sCibkhIM627qGFGVLNM0+D+05Sx1seGvy+IDDt6PpDRJ7enWxsf
-         LR+vunoLK+LFNOwk64CQgZqOyF4ag098v2WZuZDAe7euiT6p3xG2YtpnleUXL7aObsE+
-         /h0kSRz6zBf/nF6ACId0Nj9LlrfuajFxa23K2S6aWVN+RxIhZzWoIlzaoqOAmV2E9tz7
-         /MFoKg8tDTG5IR8JCq/8b+5SbbQ5zverb/6Vc6SHPr1G3wPRPWfj8HrICz9OFJS5l5ht
-         /FAA==
-X-Forwarded-Encrypted: i=1; AL+hErEfqVkpKWc+ymp9pG9KirZoWvmp/pjdB/jPse7iGkO51BJvAtbLc2xiuYbtXQYL/69I8f4qEBhbUHluGg5gW260U7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjTL7qZZHwQ7m+ysN1ujrrvbPb8bEJblFpLQH0IIxUgLViJej8
-	W+ysSYn3n0L0xH2DnOwl2FGrDiTZkq0EF1GlfTMojQdPzGtEiO70Merr
-X-Gm-Gg: AZFdTZdFrx3jrm+xTwyZYS86xMK5oHaiRF4+YKLrqdmnDbPoEmUSHi5u8FlU6P7wDsT
-	hA70Y2iU6hthrJ+VQa89fJhPD0qwXEhQRCqgRCdUwOoTPYvqntpsRMKu2rvZeGSc5fp8oqiVmS5
-	xbTMn/unO2BSJyCKDYYDLTy8Ps6rZmxTsQZUaQMV4e4cI8Wn8eEMszUBexppu5btBcd5mAjJK4A
-	o6zGuSB9eKNZ8ulYYpkySmYUJHuOAaGpWsVIpSKKcPP61O4oOSENjTwNF2V5duQtJw06Eq8onIM
-	XyNxRo0mMaM+JLP5ftwXZVJEVgrgnTMjo8Mu5qK5z37lYZfnaIYhpF2+z6d0L2OwaMJiNroz6Qx
-	Sgl5TpQD8tcLlgfkcHERDY4010VjnsYIF0vZVktjE2OWr8kA7GsWfm3frDtKqzu0Rh7ZwIB8Dyj
-	A6ohUgSQFO0qlXVk/6iJT4PwOGZd6632ypiPhp1SD/eoZo81NTkoXvdN7lJ20TTriplpTMjFi7B
-	uyCvoY55ogjZNK2VqpAFZA/2TH9C9nsz9bRykOaITZ35UNjZJwn0yP2Gzcvj4GBJSf3Mj6tMPT6
-	czreQa+dhxxPRti9c4KLu1yl6hh0Z5ueO6S7b0VumUwiXTU+gLTl21UhUB92K4XLEgwXfzMEPqo
+        bh=uCRsxLFuotuYd8ZiNOPlvMafJ7ZJseywAeNr01CGkZg=;
+        b=HenkkhvRAWb6S/GsogKRHnPsxCrkWNGTb1KyfG1Yxxp6Gmhh6D8rHL8+iAY20i/41P
+         1gZrJ4xeFo+hQE1AkLTE96jIvHHXhcVo02wkEMHpYR+sUSRKf+wc+kBHsyrvZgBFrKb9
+         3SOsmyFQJAtrzvYzqe6sfmrslBZ1EnxaLTZazsh/kAFIQzPf8WjXXh7W+yoiGOgkVKAe
+         7kOLA+SWzPFFM8uZztkUr8cAPJUE3R0IQ9fdqfAuOmdNcH0VshLMAo1yrDlAiv8zqDUq
+         nKXGnkUGX5GBVnqKZRTeCn7OQfFwNssR8VJlDN74unhox6ppqhwt6hLCCn2je2xarDB4
+         Xpww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797698420; x=1798303220;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uCRsxLFuotuYd8ZiNOPlvMafJ7ZJseywAeNr01CGkZg=;
+        b=2UFzxz/9oUy3u/kK1ldAggoWCwsfj9VJBkfJ2xr3R62PXhwzsUZCLCZHk3J287btib
+         fyVLTRLKCrqmfcviDsYtNJr5GuesEHo0pvWWPe3pEuqDy+qfjC5j7vcwFroAnwkYs/5a
+         dRFqCmKYWZ59YPR0oiYsNTAlBa+wwsOlecMoyqMjx5NYmDbADfwdJgLIZzigRxlDLoRO
+         5yBfSS39eABAG1yV9g1My1N/p6F1iNWJ3THscAG50Z0U/fCKqdextwnaayedv17qPhoc
+         peMNbCLmVz8O/5MAqc/hRzQ1dolf7KzkUagkfjzL2Bf7zczSG/Uyb3ciICPzPK08xXJp
+         kAcw==
+X-Forwarded-Encrypted: i=1; AL+hErFj9EpeyeP9F+VDwMm6oZ14KYz+9ODwfze/XSCDLERWALdT4ebQTJa4caV2q4/+9veeD/1/oo7zL+QHzmsg67uaUuE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGOUh0P9Vdc9nWRVDLsHMbKjJXF6M1zdL56iPdFClTIHzkoZxI
+	TcMexn9cSyI4shqPLOhESrxSprqpG/yq23y9r+8HbRb3bowDoE1lWWvg
+X-Gm-Gg: AZFdTZcPLc9ulvZfCuHztgiZJTyYPcyLFnmC96L4mAksA3yR2s8lZQVUrgDR4KIjcme
+	OpTMucC7ew6LCnlSLr181PXTguhcePHFl6vMkrYi8P9XrJfkvVxsFiaE8575b1mUgG0WoDfwrHy
+	sSF2+bon8Zn3Mpt9SBbgPcy0wRdxa9DZ7upfhf1vgiQCfKvtP0JSb4+6z9hWS8lovDwEdGb0+Jt
+	2gY0Xok/93iRjv8AG4UT5TRl78aktp9GlToNKk81IoPyxu/7IjNQo3BwyeUEGpSATnVgHu0JKRX
+	Bgrpa4YZefCCDPIazz81G+V3X1gjD3CmpK5LzeDpy0sfjIx/GW4IvEHQklQiQ6VtUb67C0R/I39
+	MB4jWv32Ci/JH9vU6hvWE8nbZ5Ql7zY00NrkQKpCOqkOVaghjvPgxt5gdnm3sLrMkzou21ZgpuD
+	IONo+cfFnI3rhhmhyMfLWvtHMD1TKh8/QYdehOaYDRXaVJ5l2NYt3TWHE4aVHtdwN+cYarNRbVY
+	b2OJaFgCIaJ3xAtdZrKCndExxzZJ/CaASrAx5u4hn9eCZHiPkZJp7BqwfhkUnybGhaz24fgFidX
+	DvqSSd03NqlxEpMYJcCsO1Ws+5E8/GYGr6ZNnutEma5gjp6f+EnhX97y1xj+ywkePwV7qdLK1KU
 	=
-X-Received: by 2002:a17:90b:55cf:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b9b4247180mr1655473a91.40.1797698417642;
-        Sat, 19 Dec 2026 08:40:17 -0800 (PST)
+X-Received: by 2002:a05:6a21:ed01:b0:3fa:5900:6e46 with SMTP id adf61e73a8af0-42cd04d597emr2126040637.42.1797698420259;
+        Sat, 19 Dec 2026 08:40:20 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm1918204a12.0.2026.12.19.08.40.15
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm1918204a12.0.2026.12.19.08.40.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:40:17 -0800 (PST)
+        Sat, 19 Dec 2026 08:40:19 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: David Howells <dhowells@redhat.com>,
 	Marc Dionne <marc.dionne@auristor.com>
@@ -89,10 +90,12 @@ Cc: Steven Rostedt <rostedt@goodmis.org>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 0/2] afs: fix rotation counter wrap and unchecked retry sleep
-Date: Sun, 20 Dec 2026 00:40:10 +0800
-Message-ID: <cover.1797697006.git.zong.carry@gmail.com>
+Subject: [PATCH 1/2] afs: avoid 16-bit wrap of op->nr_iterations in afs_select_fileserver()
+Date: Sun, 20 Dec 2026 00:40:11 +0800
+Message-ID: <b68ab7c556d29bab74086082ff6cd034ac007a8a.1797697006.git.zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
+In-Reply-To: <cover.1797697006.git.zong.carry@gmail.com>
+References: <cover.1797697006.git.zong.carry@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -104,35 +107,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes two bugs in fs/afs/rotate.c, based on afs-fixes
-(d748d741920f):
+struct afs_operation stores nr_iterations as a 16-bit short initialized
+to -1 and incremented on every call to afs_select_fileserver().  The
+function tests (op->nr_iterations == 0) to detect the initial call and
+jump directly to start:, which asserts ASSERTCMP(op->estate, ==, NULL).
 
-  1. Avoid a 16-bit wrap of op->nr_iterations back to 0 after 65,536
-     retries (which skips restart_from_beginning: and hits BUG() at
-     start:) by testing !op->server_list for the initial call and
-     widening nr_iterations to unsigned int.
-  2. Check the return value of afs_sleep_and_retry() at the two
-     remaining call sites in afs_select_fileserver() so an interrupted
-     retry sleep exits via failed: instead of starting another
-     iteration.
+When fileservers continuously reply VBUSY / VOFFLINE / VRESTARTING /
+VSALVAGE, afs_select_fileserver() retries without an upper iteration
+limit.  After 65,536 attempts op->nr_iterations wraps back to 0 while
+op->estate is still non-NULL, skipping restart_from_beginning: and
+hitting BUG() at start:.
 
-Both issues were reproduced on v7.4-rc5+ (d14d00a5fea1, with
-CONFIG_AF_RXRPC_IPV6=y); patch 2 was runtime-tested against the
-reproducer and both patches were compile-tested on afs-fixes
-(d748d741920f) with KASAN and -Werror.
+Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, with
+CONFIG_AF_RXRPC_IPV6=y) against a 13-server volume returning VBUSY:
 
-Zong Cao (2):
-  afs: avoid 16-bit wrap of op->nr_iterations in afs_select_fileserver()
-  afs: check afs_sleep_and_retry() return value in
-    afs_select_fileserver()
+  AFS: Assertion failed
+  0xff11000105cb0a80 == 0x0 is false
+  kernel BUG at fs/afs/rotate.c:491!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:afs_select_fileserver+0x2eba/0x7050
+  Call Trace:
+   afs_wait_for_operation+0x131/0xbd0
+   afs_fetch_status+0x18a/0x3e0
+   afs_validate+0x411/0xff0
+   afs_d_revalidate+0x21c/0xea0
 
+Detect the initial call by checking !op->server_list instead of
+op->nr_iterations == 0, and widen op->nr_iterations (along with the
+afs_rotate tracepoint field) to unsigned int.
+
+Compile-tested on afs-fixes (d748d741920f) with KASAN and -Werror; the
+fix itself was not runtime-tested.
+
+Fixes: 075171fd22be ("afs: Use op->nr_iterations=-1 to indicate to begin fileserver iteration")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
  fs/afs/internal.h          | 2 +-
- fs/afs/rotate.c            | 8 +++++---
+ fs/afs/rotate.c            | 2 +-
  include/trace/events/afs.h | 2 +-
- 3 files changed, 7 insertions(+), 5 deletions(-)
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-
-base-commit: d748d741920fe3c6946aab70277cdab78736cf70
+diff --git a/fs/afs/internal.h b/fs/afs/internal.h
+index 330654ed16ec..e73607418fcd 100644
+--- a/fs/afs/internal.h
++++ b/fs/afs/internal.h
+@@ -942,7 +942,7 @@ struct afs_operation {
+ 	s32			call_abort_code; /* Abort code from single call */
+ 	short			call_error;	/* Error from single call */
+ 	short			server_index;	/* Current server */
+-	short			nr_iterations;	/* Number of server iterations */
++	unsigned int		nr_iterations;	/* Number of server iterations */
+ 	signed char		addr_index;	/* Current address */
+ 	bool			call_responded;	/* T if the current address responded */
+ 
+diff --git a/fs/afs/rotate.c b/fs/afs/rotate.c
+index 490b433e4395..32c8fd1568c5 100644
+--- a/fs/afs/rotate.c
++++ b/fs/afs/rotate.c
+@@ -173,7 +173,7 @@ bool afs_select_fileserver(struct afs_operation *op)
+ 		return false;
+ 	}
+ 
+-	if (op->nr_iterations == 0)
++	if (!op->server_list)
+ 		goto start;
+ 
+ 	WRITE_ONCE(op->estate->addresses->addrs[op->addr_index].last_error, error);
+diff --git a/include/trace/events/afs.h b/include/trace/events/afs.h
+index 1b3c48b5591d..d01245729612 100644
+--- a/include/trace/events/afs.h
++++ b/include/trace/events/afs.h
+@@ -1743,7 +1743,7 @@ TRACE_EVENT(afs_rotate,
+ 		    __field(unsigned int,		op)
+ 		    __field(unsigned int,		flags)
+ 		    __field(unsigned int,		extra)
+-		    __field(unsigned short,		iteration)
++		    __field(unsigned int,		iteration)
+ 		    __field(short,			server_index)
+ 		    __field(short,			addr_index)
+ 		    __field(enum afs_rotate_trace,	reason)
 -- 
 2.49.0
 
