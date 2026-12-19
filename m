@@ -1,107 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797641907;
-	b=0SHzxccgk1vc6rIWRQP/a20UGOv/SvlEsT6ev4DeOKd/oI0r4zQYGjIReYOqSpsw2YZO
-	 TaPFd1xOWZaJ+KD6UD0aPA4QYC3LVNVb+cWKwkNKAD/J03xb75oRt+79vpa/xTAExklgJ
-	 ATqIoQant4kcufFqnlkRzBG8+YMM7tiUO2DXejjxNFHD8m8KGSjR2DgyJ6R0xb0RIN2I1
-	 M6jF6EyrBF8VkAeGaRmqxTJDxCGycE5cKxKD3zN3T7M6BebolfY2x1BD1MNXnjr/iIIQs
-	 CVG9Q5rNVlGmWw4EHqBujhhU05ZieAcQApE6tOv4uravIPthyHe2gP3VNq+O5f17kyg==
+	t=1797644033;
+	b=X7xEJokXql+jU+ibCSM+FMUmNUxcV/ehJ28cyGAgQYhbgz/VvyZI1El9U9M2QLOJ3D0j
+	 k8hXX0FACzcTHJskjIuhRpsqPi5CteuTDwges2Uu07UyBL7JnrGmDZ2TN7ZDDKSIsQevE
+	 JNV8UPPcVRBdYdiIjHXeEmyp3JVCeMLPYPjiPyXjvhCAyE5E/Kz8OPo1nMwJturRH8oxz
+	 LFuGecP8bcBHXjtcypkG83hRVWMm9OAeV9mK5DnX5uTfnd+2RGiKs8ytEIpR0Jje0HB93
+	 6RwPQu2UjeWamM/G+1xlaagxVQQG5aos8x/Clj/o9q+W8HycIzniVlxkP9Y+bXkxHDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797641907;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1grDxSAXZTa+8jWlArbdLkRyNdLajkzB+pw2iuGVrPI=;
-	b=0+RrC7U1WxV6NiymEdVal1dq5fsW9UGyRxA0jor8HvQPaBqHpoZDCt3W47rXCGYWInXy
-	 QzqBzvE+WHSsyDFDASCX/mLXtH8J/tfNjCDCcH5S2Nj9Tmeov33H4YWkR8J2Vdl2ZClGS
-	 KyqLbEq4qkd8S3ciRVQ9tKzsmIgj6Xt6gNe6i+1Rh+bx5BVwesvLlOp7GCxtAsgq0eejU
-	 Exx2ifrCAeHG2pUDjhVUkj6cvRPxvaYabxhbYT3YVdM6BChgY7hDaOZfaNt+Dcj3E99qH
-	 W0jJYYwCv39TXea4F/u1QZ3Fwa2fB6dyZzZMlMhikV71UJmHZo1QQEB6teP3j1049Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797644033;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=+m176GANoq7AFRFZF3UNz6R0RfKw524nx8qHKQf9550=;
+	b=wkQSVFDflJQgR0eVFJOXJD0EiYYx4eCmvSPngXrVf5sPl6PPbQJdCocb7tagPJSReW7J
+	 +k46xBnAFfUnBa5pM16RoLNFYwHY4K/kqAxUG8zqPXen8NBRGztVRD8xs0lI9Ud8/IRct
+	 4Q+xXp/RZmM85AIz+J8sJJzWPzGXX0UHPasATvZQ2FqFTnK2PZM9DA822BGQVnhU3musy
+	 y7NI3+Do7+5abU3AH/tyZJOlCieNC5CbMyJE7YvV20/EWvVezLMI1/JkvnrHCBkqyih5y
+	 2AP4Wy5UEH2iFZldOkipLDugzT581vCkWNIuGe8t9iGy1QmKsQTxtQgIiZsJdfrNGgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lnEBM52/";
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+Q1xQ03;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11A0606A32E
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11A0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C0E606A32D;
+	Sat, 19 Dec 2026 01:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lnEBM52/
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5365f9a04c5so30034421cf.1
-        for <linux-trace-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:58:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797641906; x=1798246706; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1grDxSAXZTa+8jWlArbdLkRyNdLajkzB+pw2iuGVrPI=;
-        b=lnEBM52/gBcJLbFxQrzqpvTRewzt5ak8W+P/nT0Mf45V9IoGbPwSGPSfi0jcyav2xY
-         kOG2VS8bu5RBUQ5nnJkai4e84BNTL0cwsUnph/nGrlIbBuHNIb2raRXIKEvZSlJoAN0H
-         wbkLEo9iR1zwi/FzpgUmN8ZlIsnINm/RA+rX5x8GSZy1tzRN2za6PLyEzIpgx2Vgn5ZZ
-         fovCZwQU8egqlk4/NWV7CV7VoGvWkgom2J5hGcHLeIhKtN+kshOqrTDYrNtFwEgq/I+D
-         g3OPG95t4gHLh2kMUj8BJg4ZHBy2kT+GvEypYvZVKDWi1jhGpRFT0xeZaPwXftX4RSaK
-         BIdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797641906; x=1798246706;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1grDxSAXZTa+8jWlArbdLkRyNdLajkzB+pw2iuGVrPI=;
-        b=rV99XXwtQ/qZUS4fADn8SxdDuAh2HqkcmP9z5SrzVc26Uc0lnc5VZ7Vz7DpN/lEm9i
-         W9Ty0rkmI8itDNKAf80MM+KrEnej+GbZTY1O+92qqc6I+YfJndIS3mLepyAkgUVwIxJc
-         2emRcEj1Vdd/Rz7mGqXlJ6LcT1/15TRcSXEDgPQAeF0PNaA3evGNWDb9t1P/rgGRlK/W
-         R21jXFEQgeyQryGryLuIBGJaRmUAYjazPRG5dDRD3kJb0vg00nfmFb4a5H9mIyGrZ97A
-         ToAWLZcpuBrDQnxeWvrnW0Q/KE5+qHya2ksT9NFlCVj2whmIZqOeFlaq71+jA2lMLApb
-         1sqw==
-X-Forwarded-Encrypted: i=1; AL+hErEVr+plDPKQdcFFjtqJbOYVq3gI39XZ/KFYTSsrtQGtycIrAX+m4FqfGx52Ap1Sv8EEXr0UBnQwfv5U4E7Z7qePc2I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcTRkXRnr6D8Od6t4nqTwYC0ndbEyE5W9nUAhBJVFdkpPrZfBy
-	7DLfgmeKdo5x5V66Q/b2EAlxTzLcRAF6siB8ELMZwXHEAIKe0PYdgb5H
-X-Gm-Gg: AZFdTZfQvLZP0jjrQn89xJnwA620od+ZsF2oSPYy6NMEA934q7EkdEV86gKVnT/wiRe
-	mWkGIWnMxCZQDebtIKJQ47pWMRrGeAn5MkkhKk3OXsdN5lkPpexvCVH1xtrU5OugHNuKKh/zJFy
-	s67h8k2glXM039lSrtjW0Uc9H5xHEXL3v+D8dGGqMueBEZBy49tsH+zFY+ut/0r5DEcCpSix+F8
-	fbY4ebtGCNYOV+ep+yxhPbeNhfgmTbeGHuErAxRmboTI6lhrqlju9lq29fp5iMO/hes1YpcQ0vY
-	MxaNI/EVgWhH1IazEBrytdFJyjx6+X+UUhzm36sIILX6hvRwWgopv3woafWfjBDr0DVTpEmaZg+
-	oWVuMo2qHU1+x4RlsXaeMIUWOID9UIRFiHjJkTgIIwvGryk9WCSQpxsNsXtX/Y5cMPDhHtLY1N/
-	pSAoB4zUVFwjmFmvOp7rNgxMcW7CX9h0gY2z8UZakghK9NyQoH8liQJ3lgzVOxrSz4NuGV33+vX
-	TcrFVxaZPzibCYRl1CkUyySSaaLmRWHYjkFT4Ytl1tHPvP3myGFEhwrTMpED7lnoyLq2fdDOn4V
-	e9w+bUuJgm3vNCCjJcHn0Mx3eLkjaESvbnfFrmkXQaYmAZqpVz65NncAgHSVme9DZFq7oO9Ebdz
-	hb19SEdJdj6vhRCfoMwjoZS+CQ/+7NU0DbqH7QF74DYijpTM7JHhSlfEnSuQK/F9A/ayf3wyerz
-	mEEA==
-X-Received: by 2002:a05:622a:1a8b:b0:536:e29:e774 with SMTP id d75a77b69052e-5606a6e39cfmr4712031cf.77.1797641905652;
-        Fri, 18 Dec 2026 16:58:25 -0800 (PST)
-Received: from localhost.localdomain ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm2372961cf.7.2026.12.18.16.58.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 16:58:25 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	Jiri Olsa <jolsa@kernel.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/fgraph: Fix the unwind hint at the end of return_to_handler()
-Date: Fri, 18 Dec 2026 16:58:19 -0800
-Message-Id: <20261219005819.91310-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261119125309.75c417b7@gandalf.local.home>
-References: <20261118235023.14978-1-evanfengff@gmail.com> <20261119125309.75c417b7@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+Q1xQ03
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763E51F000D9;
+	Sat, 19 Dec 2026 01:33:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797644033;
+	bh=+m176GANoq7AFRFZF3UNz6R0RfKw524nx8qHKQf9550=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=N+Q1xQ03pvAxMHxbdzPTpruI7scoA2c9BJLCjz/RRbeMHCXRdYR+h0dsLf6g5lw9k
+	 2l8HVBdg3fa4nuN4e3HntbujpBhMLhzXjyjo77c0EAeDGwtNQUF/qlZ+f0HlOTRDv+
+	 +q7vzs+y9Mdn8rNaMCWG+uopXgSn9vUPIuOdmLyM12DaYTq/i+MJI7S/U3hIvR8YbL
+	 LiZlH+njBTm4zxqYvFIfrDiqUTwSqzxEp6NuFZ8FBUPyAA4s25xxc9d8+gdtUjpVKV
+	 xhjbbvrrelafLEuNnBi/pGq8wTi00uA/Ma/GDP68GxSGTjMun/mM28YWPH2PUUkK8c
+	 QB8xFHSiU/Taw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 3A9EECE0503; Fri, 18 Dec 2026 17:33:53 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:33:53 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Zhouyi Zhou <zhouzhouyi@gmail.com>
+Cc: rostedt@goodmis.org, Masami Hiramatsu <mhiramat@kernel.org>,
+	lance@osuosl.org, rcu@vger.kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing: Prevent Tasks RCU stalls during trace event
+ updates
+Message-ID: <d6e78fe8-d12c-4223-b272-de7dbd262504@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261218021005.3859623-1-zhouzhouyi@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -111,16 +63,58 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218021005.3859623-1-zhouzhouyi@gmail.com>
 
-On Thu, 19 Nov 2026 12:53:09 -0500 Steven Rostedt <rostedt@goodmis.org> wrote:
+On Fri, Dec 18, 2026 at 02:10:05AM +0000, Zhouyi Zhou wrote:
+> While running RCU torture.sh (QEMU without -enable-kvm) on PowerPC VM
+> at Oregon State University's Open Source Lab, I observed a Tasks RCU
+> stall. The kernel under test had KASAN and full preemption enabled.
+> 
+>   tools/testing/selftests/rcutorture/res/2026.11.25-01.47.53-torture/results-rcutorture-kasan/TREE01/console.log:
+>   [   33.880621][   T85] INFO: rcu_tasks detected stalls on tasks:
+>   [   33.884442][   T85] 000000000305f20d: .. nvcsw: 2/2 holdout: 1 idle_cpu: -1/0
+>   [   33.888292][   T85] task:kworker/u34:1   state:R  running task     stack:26784 pid:91    tgid:91    ppid:2      task_flags:0x4208060 flags:0x00000000
+>   [   33.898029][   T85] Workqueue: trace_init_wq eval_map_work_func
+>   [   33.903505][   T85] Call Trace:
+>   [   33.905300][   T85] [c000000007ca75c0] [c00000000031c7ac] nohz_balance_exit_idle+0x58/0x1e0 (unreliable)
+>   [   33.908446][   T85] [c000000007ca7610] [c0000000002aea3c] wq_worker_tick+0xac/0x418
+>   [   33.913225][   T85] [c000000007ca7690] [0000000000000000] 0x0
+> 
+> The eval map worker can spend several minutes walking the event list
+> in trace_event_update_all(). With CONFIG_PREEMPTION=y, cond_resched()
+> does not schedule. Preempting the worker does not count as a Tasks
+> RCU quiescent state, so a grace period can wait for the worker to
+> finish the entire list.
+> 
+> Use cond_resched_tasks_rcu_qs() after processing each event to report
+> a Tasks RCU quiescent state even when the worker does not voluntarily
+> switch out. 
+> 
+> Tested on PPC VM of the Open Source Lab
+> of Oregon State University.
+> 
+> Signed-off-by: Zhouyi Zhou <zhouzhouyi@gmail.com>
 
-> Peter, can you take this?
+Acked-by: Paul E. McKenney <paulmck@kernel.org>
 
-Hi Peter,
-
-A gentle ping on this one.  It still applies to tip/master
-(bd13f4a87917).
-
-Thanks,
-Yifan
+> ---
+>  kernel/trace/trace_events.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+> index 49d135bc2fbf..876d40f86064 100644
+> --- a/kernel/trace/trace_events.c
+> +++ b/kernel/trace/trace_events.c
+> @@ -3770,7 +3770,7 @@ void trace_event_update_all(struct trace_eval_map **map, int len, struct module
+>  		/* If not updated yet, update field for sanitizing. */
+>  		if (!updated)
+>  			update_event_fields(call, NULL);
+> -		cond_resched();
+> +		cond_resched_tasks_rcu_qs();
+>  	}
+>  	up_write(&trace_event_sem);
+>  	mutex_unlock(&event_mutex);
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
