@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782792;
-	b=yGWniidKdP70vRGyH5JKhTenMFbHhMV+1nM35FOjaRZMaJSRwTWbeh95gH7yW+JzabHx
-	 qtIa3wnMHXP+0YyDAsgNKGpiqjIdvJZ06JllOs3qt0mljxrm4qqBpS0KaY2QgkHXcOlH5
-	 ZuEe5wfdAp2W2c2w65SGFQF5idZu0CZQ88SbOOsN4z1GXnLwQTE+IgBtXTS0BO3ahLE76
-	 uFl9Q+o5Sj6HKYefcd9a6Tc6ZvQqJhd/86OdcuqWIQQ/BTWxSsWbaARuyuyMAZoQJnbCI
-	 6aDNyStCjeIeqRkHr2yPTRs9xkkaNQIK+sym9GwRYgsYOG8HhzTmP/rwCciRpx5zlZQ==
+	t=1797787643;
+	b=VFcSRlHcfKejO2lvl5emisBfX7X8JsbCA4zZvWPLKJoiSgPvEYA3DT1813XC1H5zGaxJ
+	 VciGWLwTWeGNl/hF3Z9qIU3AaS27f8t5Cn/P329lhRW/Exy+GC/b3avnBCVmT87g0Yyi+
+	 HU4ygqp6FE9p+QIBrN3dqbXrFNlJOMf7cvQO5iA3fEYnkNL94gpjEx1n1MnDanDhtUKkZ
+	 zhMj5Uk9IEb+dBiru09G3ul2vZy1kWZ9J5iErxxKyIejkeVJu32O8VnWmVcEmmPGidGMN
+	 AzD2i2ZuD+mnZIPsMY8n4eLRYlMIxLMMVHzwDmggTIkVKF3cB4Zfwrp5zUVvMfVG0Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787643;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=MQ4qPm6QKP96+ivZm6BY6c6NEnFJ1Ac/l+N+FDkwCkY=;
-	b=J2HY+Lt5FroFJVTFDCgiGgVcJ3nP50e4XO8FnItwjWwFOlr4F+JYLAi+6TKG/LRAakNC
-	 Jz0f7/UAZbAbxZOwu6VOkeGK2zzTVtpLGxvGmXqGDUh8KbFEqIjMdAvZlGWS9ghBIOGhg
-	 cNCq07mfxrpl9PDxBlMRT93odDDiqpnyeM4XJlEqByvyuo0dfZK0rLykLJv8mBonzeEZG
-	 c6Lk3Hw9rzw2hpuLAmAJdbe9YLgcFfGb2t1qTC2KhMcS4n9YMfCMrYmhcqCe4aR7lewTc
-	 oT13rannMgwqRssXS49+vLsH5UqXL3tr4Q0J55pfiX9ap8qteJHsxURihmDdMQMUIRw==
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+	b=zFGVpOJod59zSPu7Ya2ZxDzn4IGpxk0s0n2exgSThgWhocN68ntmT2Mf1GsetMJ2uAbl
+	 w2/6oKbVF9JgX9tBify0fOkQft+JtJRWoKUShvTo9bpjECsNuVM0tGwowqjzgc7uChMuD
+	 GUre7m/vieqcKiaM7xG6C2ixOvsT43P6dpK6NjBKglq7FRWI0nRWHD5xDH3iJuLbNTj8S
+	 rEP462KYLsifc+hGcYulMp0fBomMFbVmNAPniAD52BFkMk3Y3YMvuugOmNCpg1+rlE5bT
+	 WQtwa8Rw1KUrjSGFWPKVVLrOxXhaGv5cM5oEKYspbt3bxoS1vwFRCQjxREyLtinxjqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eZEhvzse;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C4GWYFX0;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E36606A337
-	for <linux-trace-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E36606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1258606A336
+	for <linux-trace-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1258606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eZEhvzse
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so20753445e9.3
-        for <linux-trace-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:06:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C4GWYFX0
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso2109178f8f.1
+        for <linux-trace-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:27:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797782791; x=1798387591; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=MQ4qPm6QKP96+ivZm6BY6c6NEnFJ1Ac/l+N+FDkwCkY=;
-        b=eZEhvzse4VfPQlqaHq32tWFgdE3d9dRoXPibTPzt9qPhTmbOtSAVRwC2BNJDQZ65ge
-         32shf8kHVZg+wck+UKqvXP34NBqlPiAfxch6S1CnfFiaNdQHcFIqT3t6vgiwWrbX4EtO
-         dRFn7UTixRJd4B1x9BUX6uJxN469xbxHZ8mzU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797782791; x=1798387591;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=chrisdown.name; s=google; t=1797787640; x=1798392440; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MQ4qPm6QKP96+ivZm6BY6c6NEnFJ1Ac/l+N+FDkwCkY=;
-        b=Gc1WQSl9f8airFfEKio5MXlK0MLavOq1Z2T7whH6C4veGUIczPu17WJctlBQBjoG5J
-         wYLaBt4hHFaL0prjiAyrnat2+48q4WWHaEk6aOhDzrCvaqI+GFKBvYHvGBeivuvs2tKG
-         QRWtEXKacqimoMABd8iMXkVRvcLWwA6Mvq5k71Cki7DMSMRlTUSLnXD/EVF+j1lVlZCS
-         5pmhzyG7l1lUtm4zbMObvk3wP08EcJJejGFOWVf5uOIGsSEjHVMUtHeL3KMQrT7Wlq+z
-         41SolpPMQAwO3LQfn5oQvEkq7/L7Tcu3QC/4wDlxz32q+D6wE/2An9+BurrGK3sZCm9p
-         Pz9A==
-X-Forwarded-Encrypted: i=1; AL+hErF+fYKMnHCPHJyCj6XSwGavZZvyD6iu/ARqJDTP0HWuwbu0HYOdjy3KYmasLpxgI2Y/kFc1ez14QjGlVRZHiXRPCCU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7pwYa4cHB36DgK5uWxh/3TlxofwgSxk2zDnjw+hvM7zsllWtD
-	vg4x2h+6frdGZLbSUP3KnZK89W/umIXqt0Rhrb8TOidVFq0jvFh6kTJr9a/AvkDOEaE=
-X-Gm-Gg: AZFdTZfTk4ri30ZyE7r06s00NzeynB2GojBocDH9WFsaKc2PiORhfiVxKd3sxv1H08V
-	/s6YLRRuun7CWEV+/8yI+KGHfde1jlmdfdL9xGly9Pme5FHhIyjM++7+7uPOAkYdBLKNnm5ePuX
-	nX3E0pe35hHIRVGTujBwNl8gqOVzHBCfl5w7vlm0wNSlYevqZvbEyrx/rXSP9UCBmN+8ktER2Pp
-	gk+RAHuxsmm1AStQXpr9B6DP9ByBxoE9CNXHvyahVuDGljPMtn07qYvEErS8KB20qdNysbqxJ1m
-	xVf0mfuWiPXwpdp1RMM15/1Qb4Cr+xXBflmD+DmQJapc64Beip4Djh27HyTYqUDiZrqwaOkyf7e
-	fSGtJ/MtmvipzP0Ob8xgWPMf0IEdCts0GIFeyr1qiqo5vVwIVWdoP7ghE6Y3cXTKRsKmgSmKIf8
-	QVFNp5NoyjvimEeUCeLkhdu6j4Bv4uzaUPmL1qrTwb5uk/efYedJ0kzkVVMTjpMS2pEM3A2xAzr
-	Q84/T7lngR/HBsSZfo3r2L+dCU0GwKvducLXXMS+DLN1+GliA6l4+GvpqVzHSxkbzrY2CZD//x4
-	6hxuNLVqoKDbEhXAAmqtpT+bjtxr0O6InEABcggg8OCNuejOHStRFgosaAIBCTi4oIOYkBW7zR9
-	qrZBeA0fS/sPSRGcmyrGEdWor3/cJcciM/oo88yXVF6QCll4Y9s2Bzim7sv4Kr8mneEKWU/qSXu
-	wo6fYQY4CXtZgYSXDBQmmpZ1OmWsJWlzf/iYm++33DQEQULyB//Ir918X43/fZj422oYamkXyxX
-	RRMF6LXUPraNCB+4h5JcW5cxM+60r4hsL0/FuykX7s=
-X-Received: by 2002:a05:600c:6290:b0:4bd:8917:2e1f with SMTP id 5b1f17b1804b1-4bdb28c28e4mr82823415e9.22.1797782790704;
-        Sun, 20 Dec 2026 08:06:30 -0800 (PST)
+        bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+        b=C4GWYFX098bMixDfScFk1O5CTwQmV1YA6w0FW4bwMy0aeM9f+WMU594gHiN/rbEOQE
+         OAaGVFl9fbYaLhhUlD00u0Ye6HzhBCxY5gOAQQMXwkkPLWausgM7NqauVpTd+/Yc+kc8
+         DlNQwneQj06KMi9Vr9BaO0Rh1tCPFtobtLePc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797787640; x=1798392440;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+        b=OyyizucjhSQKjnE7Z4rrxofkLbICcThzDQvlRTxJZg15syxpi7WMHxdhE+TGVnZ0lb
+         /mFq7xo7H3bklSW4W/3eZAATHClDXTnIKzlkOATot3UGskcoBIaPxFBqPTq1hgJmutJC
+         +pI4D3YdBj4ngJd206ef5YnqOEWPwafb+ENzSHVKRivEa3+QFrKSsrKDkceW8r31n2+i
+         onI6JUVtp//DVI6P9idyCo2OLO3wsppC/FNVGINsGxwUUY1MQRVLBlxQqagqbdGSQEMJ
+         r645qZDPwldPVKs95Xj3KC9KV0gqo+b+Xwk+AYiwT9QhOnvLo3UA6TqWzp+nIM/X40P6
+         PeQw==
+X-Forwarded-Encrypted: i=1; AL+hErEC6Wh8+7SQGWAzdblpEZteKxeSPi92+kRBjaXdRaWl1vSPQPGqWUjxUNkrGqTBqh2MFqEnu0BHlSnbZDQzBCZsq8A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+/r+WCAjQAtuwBGQro/YsAWS3UZ6BjYrXslLbGzLLgBRfruOD
+	O2NsDzWqj4d9OiChqlqEGoL2jZdBiWyr74LxMn9JVBg6xkWkn66mFTLdhYQ8YfwCiP8=
+X-Gm-Gg: AZFdTZcRmEYPSdzekUw2jjPMPGLTUcFljHDA31dMq18vw0y228uoocrI0Rjya5vGKeU
+	uUycMSscMowT364NrAdRri2pOTnu7UJUzxSESnv+ZE5+KUEwD4/xldFd89y5YySpyvTkhS1RulI
+	/lEjpb8hzdwewa0Pj1B257S6gGTivlg4sqBnFvT45f8bS3pxJ1quOKTW6t6BOE/3B7fp91kdeR7
+	7z7yXIwnrx9oWdV3iMrokknV2QExX9zLPGsVClOrr3w3oGtQJ8Cf3Z0G8soWY6NhtR9LTy9YcTC
+	Lon6Z5CRmyfUMxzGK0VGWQUi0zqaScclVL6hD4/InIshntSD2LKDsLj2e6DWgJaqAhrkHH/EUw0
+	tx1MG4+0hkW+NSLDuemkmxMj/ys9pNUGD7iHNPExN7XLIG+h8H+odBqplwKBqQxCKSil2OonnoZ
+	yXKhWLP5MpTisdEFQH1VZiT0UZs0hHjtSgmk38ac0oLVnlQ6wXlY6BajLsdkomRCFdue7a9sJUo
+	m/aO5g4C88tDpE9dhk6JazqqsA3remmUQz9v8t6IZr7Zh2kZBPG/aaA6vIlQTrP43qnaaCG6tiz
+	vmMTVy70/5LwBYxKxyIaeJjj0ToZqU1H7U3+X13j4lzKt8KJ83pQNN+uwZWcRmMDT3NFqENT7xi
+	LDMhlUDNf/S8AOviCQHPasvHwlnnFeiB0ju3bgbfANWH3NegFGOaJ20Sk7iwR17AG3BJBWPmskR
+	HaTPep7baodzRuwYViHDFC6V+135663l30cuhboaOp8GFPmNvZ3aB2Gbb6GGR3P+su3FwTxpBDO
+	BV9yM3eYShlmTI9VlvbU9Lhuc4C1XkeGqS6BoNipuw=
+X-Received: by 2002:a5d:5d11:0:b0:4b7:6dcb:e90c with SMTP id ffacd0b85a97d-4eee13230f4mr8126712f8f.17.1797787640282;
+        Sun, 20 Dec 2026 09:27:20 -0800 (PST)
 Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419c5dsm11897858f8f.26.2026.12.20.08.06.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm12109754f8f.9.2026.12.20.09.27.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 08:06:30 -0800 (PST)
-Date: Sun, 20 Dec 2026 08:06:27 -0800
+        Sun, 20 Dec 2026 09:27:19 -0800 (PST)
+Date: Sun, 20 Dec 2026 09:27:16 -0800
 From: Chris Down <chris@chrisdown.name>
-To: Andrei Vagin <avagin@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
+To: Andrew Morton <akpm@linux-foundation.org>,
 	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>
+Cc: Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
 	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
 	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
 	Suren Baghdasaryan <surenb@google.com>,
 	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
 	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
 	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
@@ -120,12 +119,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-Message-ID: <ayf9A_FuQW7nn3Lc@chrisdown.name>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
- <CANaxB-wLb6LLNz6rhTRVdr6bSVCNX6uxfyzsydOqyQ_MA-jLMA@mail.gmail.com>
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at boot
+Message-ID: <cover.1797787473.git.chris@chrisdown.name>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -137,43 +135,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CANaxB-wLb6LLNz6rhTRVdr6bSVCNX6uxfyzsydOqyQ_MA-jLMA@mail.gmail.com>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Hi Andrei,
+System mapping sealing is currently a build time choice. Hosts which
+want it and hosts which need to move or unmap these mappings therefore
+need separate kernels, which is not ideal. Let's allow the administrator
+to choose at boot time.
 
-Andrei Vagin writes:
->If CONFIG_MSEAL_SYSTEM_MAPPINGS=y defaults to enabled at boot (with only
->an opt-out via no_mseal_sys_mappings), major distributions will not be
->able to enable it in their kernels, because they can't break existing
->userspace tools (CRIU, gVisor, UML, rr, etc.).
+v5:
 
-The last paragraph of that commit message (dropping !CHECKPOINT_RESTORE)
-will be gone in v5 per Lorenzo's mail [0].
+- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig as part of this series... again
+  :-) (Lorenzo)
+- Keep the !CHECKPOINT_RESTORE dependency, since without it a failed
+  ARCH_MAP_VDSO_* on x86 could leave sealed mappings behind (Lorenzo)
+- Stop listing CRIU in the documentation of the parameter, since a kernel
+  with CHECKPOINT_RESTORE still can't have sealing built in
+- Make MSEAL_SYSTEM_MAPPINGS depend on !COMPILE_TEST (Lorenzo)
+- Leave uprobe trampolines unsealed with a new no_seal in struct
+  vm_special_mapping, since the kernel unmaps them itself if it fails to
+  optimise the probe, and drop the uprobes patch as a result (Lorenzo,
+  Jiri)
 
->I think you need to add another config option to specify whether sysmap
->sealing is enabled or disabled by default. The default value of this
->option should be 'n'. In that case, we could even change the default for
->CONFIG_MSEAL_SYSTEM_MAPPINGS to y or remove it completely.
->
->no_mseal_sys_mapping should be converted to a boolean option
->mseal_sys_mapping=[yn].
+v4:
 
-That's more or less what v1 had, with mseal_system_mappings= and
-MSEAL_SYSTEM_MAPPINGS_DEFAULT_ON [1]. Lorenzo found the second option too
-complex [2] and asked for the parameter to be negated [3]. An opt-out is
-enough for what we need, so the series has had that since v2.
+- Drop the warning on unmapping the uprobe trampoline instead of checking
+  whether it's sealed (Oleg, Jiri)
 
-I agree that the series doesn't get a distro kernel any closer to turning
-sealing on. But for that, sealing has to be allowed with
-CHECKPOINT_RESTORE=y first, which means fixing the map_vdso() unwind, so I
-let's please look at that separately instead of as part of this series.
+v3:
 
-Thanks!
+- Trim the series to the boot parameter (and mandatory infrastructure for
+  that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
+  selftest changes to follow separately in order to make it easier to
+  review (Andrew)
+- Split the removal of VM_SEALED_SYSMAP into its own patch
 
-Chris
+v2:
 
-[0]: https://lore.kernel.org/r/axrjE_5ZiEKI-twA@gremlin
-[1]: https://lore.kernel.org/r/7ff59c2ab6c234ca4d799f862eb7c3f22d671f99.1793094611.git.chris@chrisdown.name
-[2]: https://lore.kernel.org/r/auC7SFhV_qj-agQp@gremlin
-[3]: https://lore.kernel.org/r/auCxjbvY3qPv1sV6@gremlin
+- Skip destructive vDSO tests on unsealed 32-bit x86 mappings
+- Move the sysmap tests into selftests/mm (Lorenzo)
+- Use shared vm_util helpers in the sysmap tests (Lorenzo)
+- Use PROCMAP_QUERY for the vDSO lookup (Lorenzo)
+- Keep test changes in separate patches (Lorenzo)
+- Put the enforcement tests before the kernel changes (Lorenzo)
+- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig (Lorenzo)
+- Remove VM_SEALED_SYSMAP (Lorenzo)
+- Seal mappings in __install_special_mapping() (Lorenzo)
+- Leave a sealed uprobe trampoline mapped if optimisation fails
+- Replace the boolean parameter with no_mseal_sys_mappings (Lorenzo)
+- Drop MSEAL_SYSTEM_MAPPINGS_DEFAULT_ON (Lorenzo)
+- Drop the CHECKPOINT_RESTORE dependency (Lorenzo)
+- Document the software which sealing breaks (Lorenzo)
+- Keep Kconfig default-n regardless of CHECKPOINT_RESTORE (Andrei)
+- Retain sealing by default when built in, with no_mseal_sys_mappings as
+  the boot-time opt-out (Lorenzo)
+- Explain the security rationale (Lorenzo)
+- Describe the Meta/Reverie use case (Lorenzo)
+- Skip general checks on unsealed kernels (Lorenzo)
+- Add expect_sealed for strict CI checks (Jeff)
+- Use the existing -T filter to exclude strict checks when needed (Jeff)
+- Test that no_mseal_sys_mappings leaves mappings unsealed (Jeff)
+- Add the vDSO mprotect() enforcement test (Jeff)
+
+v4: https://lore.kernel.org/r/cover.1796862702.git.chris@chrisdown.name
+v3: https://lore.kernel.org/r/cover.1796692823.git.chris@chrisdown.name
+v2: https://lore.kernel.org/r/cover.1793718940.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1793094611.git.chris@chrisdown.name
+
+Chris Down (5):
+  mm/mseal: move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig
+  mm/mseal: make MSEAL_SYSTEM_MAPPINGS depend on !COMPILE_TEST
+  mm/mseal: seal system mappings in __install_special_mapping()
+  mm/mseal: remove VM_SEALED_SYSMAP
+  mm/mseal: add no_mseal_sys_mappings boot parameter
+
+ .../admin-guide/kernel-parameters.txt         |  7 +++++
+ Documentation/userspace-api/mseal.rst         |  3 ++-
+ arch/arm64/kernel/vdso.c                      |  9 +++----
+ arch/loongarch/kernel/vdso.c                  |  3 +--
+ arch/riscv/kernel/vdso.c                      |  2 +-
+ arch/s390/kernel/vdso.c                       |  2 +-
+ arch/x86/entry/vdso/vma.c                     |  5 ++--
+ arch/x86/kernel/uprobes.c                     |  1 +
+ include/linux/mm.h                            |  6 -----
+ include/linux/mm_types.h                      |  2 ++
+ init/Kconfig                                  |  6 +++--
+ kernel/events/uprobes.c                       |  2 +-
+ lib/vdso/datastore.c                          |  2 +-
+ mm/Kconfig                                    | 27 +++++++++++++++++++
+ mm/mmap.c                                     |  2 +-
+ mm/mseal.c                                    | 12 +++++++++
+ mm/vma.c                                      |  4 ++-
+ mm/vma.h                                      | 10 ++++++-
+ security/Kconfig                              | 21 ---------------
+ 19 files changed, 78 insertions(+), 48 deletions(-)
+
+
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+-- 
+2.56.1
+
