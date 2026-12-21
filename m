@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797820525;
-	b=pgpq0cyWJeYdysIjQ+6K4YFAM8KNlW4cUeDbmkEwVd3BEeppfX4NqCJlLiFBaUjvRcEC
-	 jV6lg+B12AeRWPaqh2Tu56gHFLkRoMbk90pKPGfKYD8SAQpUzoUn1Bdh/dkMl/NuipNLE
-	 tYWXJ6GvsU07AN1u/s9VfjoquoX8Zyx4gWtXGVmgR0EwabjQKLhm5bf/+kXOHAOR8Hc+W
-	 3MHBLgxBUtFij2S5y/B+vZv90ddbjt4r5A9BYGA2AzIeQnrErP1FknUYhd2C7+Fdy5tqj
-	 f3p0DEr5KjKLbM59SusfU9gKvXD0jgoKkDcxkFHp4y2JxVHajosPEgZwcZlpCgt12Tw==
+	t=1797821392;
+	b=idKiQVRoP1gmY9zxC+Kiue59Bjm1E/bsDQWppsPHrUUAVsMgSCh0RkTmOJw/Zk1FoYLw
+	 YipYZXuBoP8usM1DWmLq9nzvKhdMlaakE4Q6psENehtgo2WelVr7Ju6ScWeRac7LYCFiu
+	 njRlKKRxlizpfSBHRr0QdH0n+pJRf23NCxdY3t8vz6ppNa78meXjojJEGUqTA8onfTfQF
+	 gPgiMnUNlYGNo890ZPP2CxZrzTIt/PwWr3gJYrYNSYVo4xTwYqPtD+g4jOdx9bzStqtYh
+	 tWHuW8gC+nwYuDCs3gAJB2DlYuoA7ECaJOzVXe7EUU7s1LDZhRGPcVVqyGOkK6diMEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797820525;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=oO8InRZ4ubLnTUCpgpqwJSTG7T855Dn/y6Rtkpc5btk=;
-	b=352VWQeSMv+bhE8mzWCsXbaWVuOUjQWLdLe9EhcIA8BMCVn+7ORWEjKQtLOff3b1rkGI
-	 fJY+dNgOcDNgMssRUBypUgyhOn3ajtJBA2xOQDExUZ/rtsUhSOZJ67CXGiInxKhiSL98x
-	 d7OuzagcIP/Z8iRFUBWjvxyEyuQru9VsIUjUWHIb3UZmhyCJelTGpHZhyQNkfm0xfX+v3
-	 AknhSp3OCZ842Gjsr1aClbuj6k2hpg0q91b78czr+sbGNO46F8NfwnOVyKoxHoW60+KIx
-	 x/IDbNFEwKBugnN3u19QWBhiSDfoKT1j/6yjUm6JjFV8s5qqA5BGbNjrGJLQZxIsQ9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821392;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KSrslI2eOhigCE8TvC8HKgiuLtlE4Qo7eZzN9nqUAlY=;
+	b=dq7lGoo8hTmLlIGaRSJ5jooMD/Hs80hSEjcXm2YT2z1BdUGXHCTo2U+1tkqFCeLAFq6+
+	 bG28M0Myvl6VxLO2SlYpOIMQh4nnx/JVTiF0bn8H2KaG+3UfzWmO4pJ6T/lMMFkBje6X3
+	 bWeVNEVhf+fuEP8aAEcotW9a5Ke48nKlSurLusKvPmS7X7f9HZwbkna5qWDPx0+KtL0VK
+	 BQ30Da/0Pb2+R+FlwMx2ppe69YsvLV4x0xLMRJ6zxTuQHMRSuUnWY/8sgTXpa1ouGzZaK
+	 XYYgPMSxp1cZMYtJg1suf3iROFn4XD+FZMuDDmy6Td1ZcTi5iOdQNvXm3gUJ4gPA6IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sggmaiFk;
-	arc=none smtp.remote-ip=95.215.58.228
-Received: from mta1.migadu.com (out-228.mta1.migadu.com [95.215.58.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3cM93SC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F30606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1933C606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:49:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sggmaiFk
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IVinZR3gAdWr9wk3TzFq2OKc/wj6KEa326fTbxvyP8Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797820521; v=1; x=1798425321;
- b=sggmaiFkAJ4l1xvWJekBbxhwP3wb6x4W9u1/hKr1d/L9K4VzK5hhxIzklqs/i2vMejKKjUB0
- irYYmX4hJ3I8hwk4aY+qw3M1xRmoJYV6aYrLOw0MDkgtO4WZ8grXLZja2MjeB+rJCsnuVfsipGi
- FK78Vwn0Gfk4Va++HH6dFix8=
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d56f10cb67c8bac4;
-	Mon, 21 Dec 2026 02:35:20 +0000
-X-Mizu-Trace-ID: d56f10cb67c8bac4
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sun, 20 Dec 2026 21:35:15 -0500
-Subject: [PATCH] tracing: Drop the grace period before resetting a ring
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3cM93SC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDC351F000D9;
+	Mon, 21 Dec 2026 02:49:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797821391;
+	bh=KSrslI2eOhigCE8TvC8HKgiuLtlE4Qo7eZzN9nqUAlY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J3cM93SCL6VSMddmYEoxBHqi3rxIpXJUk31Aj1SU6/6WdEjWCxOl/Az3uNjMqJoud
+	 4r2/KWY0WQoDbFLGQ5z20fIyoJesr04z+wpxs8J9h0vpneFakiBYCiDb5yAxAIb2jm
+	 15ni4a8QIkVI2ot+hSSbX7wPSqE8b/FDf++g1NLhp3/nnHtfNMnOIoLJCULyqu1b9Q
+	 bYKT91qdqr+r2GZdDwZpI+gKuPpvHd2cSKTdd7AJfq1fkl0V/QDlb9y52VOBeCkon8
+	 3H0E5pGY0Am/ogB3Ikye6X0i2DpaIX03EJgCdjuky1ZkbDoqgqCA7GMnEl79i2Werb
+	 t0kP3qUwdKDPA==
+Message-ID: <sashiko-outbox-280877@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tracing: Drop the grace period before resetting a ring
  buffer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
+References: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,94 +60,88 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAGKQKGsC/x3MQQqDMBBG4avIrB2IsU3Rq4iLGP+ks1GZhFIQ7
- 25w+S3eOylDBZnG5iTFT7LsW0XXNhS+fktgWavJGus6aw1H+MJFfQArMgqng4cY8Oo/b7O4lWp
- 5KKL8n+s0X9cN1/KZHGUAAAA=
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Date: Mon, 21 Dec 2026 02:49:51 +0000
 
-tracing_reset_cpu(), tracing_reset_online_cpus() and
-tracing_reset_all_cpus() disable recording on the buffer and call
-synchronize_rcu() before handing it to the ring buffer reset helpers.
-Those helpers disable recording on each per-CPU buffer they reset and
-call synchronize_rcu() themselves, so that in-flight commits finish
-before the pages are reset.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tracing: buf->time_start sampled before synchronize_rcu() on
+  reset
+--
 
-Every reset therefore waits for two grace periods back to back. An
-off-CPU profile of tracefs operations showed the time in both of
-them, and clearing the trace file, switching trace_clock, changing
-the tracer or removing a dynamic event that has been enabled all go
-through these resets, some of them once for the main buffer and once
-for the snapshot buffer.
+commit da3852ee4e0c0025dcdf8a2ff75315f5f21a14be
+Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Drop the outer synchronize_rcu(). The grace period in the ring buffer
-helper comes after recording is disabled on every per-CPU buffer
-being reset, so it already covers the writers the outer one waited
-for.
+tracing: Drop the grace period before resetting a ring buffer
 
-On a 32-vCPU guest, tracefs writes take (median of three boots of
-twenty runs each, range of the boot medians in parentheses; trace_clock
-x2 switches the clock twice, the kprobe event cycle adds, enables,
-disables and removes one event):
+This commit removes the synchronize_rcu() calls from tracing_reset_cpu(),
+tracing_reset_online_cpus(), and tracing_reset_all_cpus(), relying on the
+synchronize_rcu() inside the ring buffer reset helpers.
 
-  operation                     before (ms)           after (ms)  change
-  clear trace           16.92 (16.82-17.91)    9.93 (9.15-10.25)  -41.3%
-  clear instance trace  16.94 (16.48-19.57)    9.98 (8.79-10.23)  -41.1%
-  trace_clock x2        47.35 (47.02-47.62)  31.21 (30.47-31.37)  -34.1%
-  kprobe event cycle    58.65 (53.78-60.76)  49.16 (48.94-50.14)  -16.2%
+> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+> index f3d603b80a6e2..c7906943d382d 100644
+> --- a/kernel/trace/trace.c
+> +++ b/kernel/trace/trace.c
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- kernel/trace/trace.c | 9 ---------
- 1 file changed, 9 deletions(-)
+[ ... ]
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index f3d603b80a6e2..c7906943d382d 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
- 		return;
- 
- 	ring_buffer_record_disable(buffer);
--
--	/* Make sure all commits have finished */
--	synchronize_rcu();
- 	ring_buffer_reset_cpu(buffer, cpu);
- 
- 	ring_buffer_record_enable(buffer);
-@@ -1570,9 +1567,6 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
--
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
- 	ring_buffer_reset_online_cpus(buffer);
-@@ -1589,9 +1583,6 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
--
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
- 	ring_buffer_reset(buffer);
+> @@ -1570,9 +1567,6 @@ void tracing_reset_online_cpus(struct array_buffer =
+*buf)
+> =20
+>  	ring_buffer_record_disable(buffer);
+> =20
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+> -
+>  	buf->time_start =3D buffer_ftrace_now(buf, buf->cpu);
+> =20
+>  	ring_buffer_reset_online_cpus(buffer);
+> @@ -1589,9 +1583,6 @@ static void tracing_reset_all_cpus(struct array_buf=
+fer *buf)
+> =20
+>  	ring_buffer_record_disable(buffer);
+> =20
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+> -
+>  	buf->time_start =3D buffer_ftrace_now(buf, buf->cpu);
+> =20
+>  	ring_buffer_reset(buffer);
 
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
+[Severity: Medium]
+Can sampling buf->time_start before the helper's synchronize_rcu() let
+pre-reset events survive a reset and bypass tracing_iter_reset() filtering?
 
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+Previously, the outer synchronize_rcu() ensured in-flight writers finished
+before buf->time_start was recorded.  Without it, an in-flight writer can
+stamp an event with ts >=3D buf->time_start, and if that CPU goes offline
+before ring_buffer_reset_online_cpus() scans online CPUs, it is not reset:
 
+CPU0                              CPU1
+                                  ring_buffer_lock_reserve()
+                                    /* record_disabled is 0 */
+tracing_reset_online_cpus()
+  ring_buffer_record_disable()
+  buf->time_start =3D
+    buffer_ftrace_now(...)
+                                  __rb_reserve_next()
+                                    info->ts =3D rb_time_stamp(...)
+                                      <-- ts >=3D buf->time_start
+                                  /* CPU1 goes offline */
+  ring_buffer_reset_online_cpus()
+    mutex_lock(&buffer->mutex)
+    for_each_online_buffer_cpu()
+      /* skips offline CPU1 */
+
+Neither caller holds cpus_read_lock(), and trace readers still scan offline
+CPUs via for_each_tracing_cpu().  Because tracing_iter_reset() stops skippi=
+ng
+entries once ts >=3D time_start, stale pre-reset events on that CPU can leak
+into post-reset trace output.
+
+Moving the buf->time_start assignment after ring_buffer_reset_online_cpus()
+and ring_buffer_reset(), while recording is still disabled, restores the
+original ordering without adding a second grace period.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-feat-trace=
+-reset-gp-v1-1-5b784e7137c2@linux.dev?part=3D1
