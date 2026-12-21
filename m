@@ -1,132 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882936;
-	b=sLthURy7FOLR9IrYQ1VAXeFbBmPEdon8pFGZ4lJKoWY3HVN3XLPv06tuvf+QcAsv9/C7
-	 YkpciDOM6/k14XUOdq2H1LJubZxtdwnzVit1kbJ66elLeB0Hzqw4JNRf7EDNcKGa7GWqh
-	 W0SL9DwP8d9r4fG9jnteCHJMuBgTMomMgji1XvLRbxnUQ0FJX4hS0DZsX3YiOQ+2DWfvz
-	 sHNLkwaPGO+kcopwTB7Pm6zEXHsVl1cz0uYykIY6Rh9QHoerWtPuuAkCgvqceVeMOuMKR
-	 lROofADt2vAxPF1+YnFNUcgp5FzE/tTjFgbfuJ4BiIuKculTRiSRY4bB1DuchYu3lpA==
+	t=1797884355;
+	b=M9/vKdznsa5652fY3LtoF4twDkjbVJsVD3hq8OpOIZp5MhMCRWpl7UFdC1iYVlpJAccl
+	 qX/PnvJxDNHJFjKWI9P9uvhhonR/blASZcKN5MhOGuZq5wOooqm/c8OLeZbG2j/8VshF7
+	 C+H7t6WoF+aF66L7IAcEAZma+OHQdihpPYrMpp1u/RmCy0HT22aGKBYF7U9jdMA45l+j7
+	 X9IXvzpGIH0AQcUp/rHIFOgMDi8a8V33fk6tnX2Kyzj49ys68aQPPQ1Mpd3oiTv0F6v9f
+	 4C5VChc/9MWa3T7D1FwUblKWIKUNPYyHIN253IwyGiwppOlixIZlw8oBsRBWe7jM2FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882936;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=v5X8PK0ZiWZEw/h+6rAApMP/YjG9+lB1TFhrGrg9LmI=;
-	b=JgInesGvboVd2J3R0lStZ7zi0uyADWFgsnS+OBuAEt+IxyXX2i5QH9mA14L3RBsyju+p
-	 R526XxqGMnBam5LocUviJ3Yzsf/hMdERJXfBLbm3M+WHmaoTL1Ykf6h0hfrCaaTKYS6AK
-	 fUoA/Jd5iUItFLMYQ1JUBuke/eicKDAbVOocuZk2RRMau/KAht4tFkMc/CBkP/BEha3UL
-	 k5S5UGjskAi9Vfl03cuMkdXWLahL+TTz7jZbks600ds2Eptv/pU0Mpir1qPCnVEHhhEXY
-	 PrDKvWTb5VHTyCMq/kHoNjysnz3X0i4dbiOIvDjNUTCh34M1gXYw/ZWkHNbqzJhg6hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ze6xSeMlNhyukRnEYlzyANCZMALTYK2Jtr88BUkDaWU=;
+	b=j73G7nHDK5Q2e8dxlK0kDKG5bz6EQ7rod04MfDF74GudbWVtk+IHli0Jr59XKda4DbwY
+	 sjeYrZa/XkoNgNmPE7vEwiffo5AcDU5fZwYBmlJaLDQo5INrd/17x2jHU2aTrf0fGC1Tg
+	 YjSnMTysRppk+XjdUHozGkoQ34uKf9RlqT5KvQ4zBysLjoCQnDh59ptviv3JImlRkHNBv
+	 aW71/qzoWXJ4HQugXCFFVLLCjben1T1Poglk2ctkdfF6/tUKx8IxHz98hYM08aR3Q1AxO
+	 aaiJj3JqdUA7C5+uNwqPsOMhD/7q6RZ4cqpRme963NgM0xuHk+orLzlRldDdjqiiJNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WpCz5QBo;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmzBtm+k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CDE606A336
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3CDE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55476606A33B
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WpCz5QBo
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so1121085e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:55:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797882934; x=1798487734; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=v5X8PK0ZiWZEw/h+6rAApMP/YjG9+lB1TFhrGrg9LmI=;
-        b=WpCz5QBoS2f9X7Q+JoUwNXjJvXkrXDE9BmuKn9VppbXOGy9oyIleEI64dOspFOxNP8
-         vbGJgJc4AGA/Dqd3y+wp602pE8XHHlZVeQC/cBDggAYbIiWO0finpNaj51ce4sdp9exl
-         VLtv1sAZvDx02fikWzfcKiv5QfLQ7AkTTMa8o=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882934; x=1798487734;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v5X8PK0ZiWZEw/h+6rAApMP/YjG9+lB1TFhrGrg9LmI=;
-        b=sk8tZkqsiUiiqFHMpfvUZ/CbwPTgi4Usg3JO5wRuAZHxmbFHnNX6FKhIHZmAodXfCB
-         JPuP08DFkpnCCgovXkGIVZG4cyktkwHpyTjkij3U99fUAAYzYfhMXGvEj9oC+XQVYi5l
-         kNQwYQKOro9MBDA13Y4WLUecSGsB01RV4ax/oMFv3RojAyJ6lBKUFqnlnT2U7JlqXIp9
-         1EBHU1/NEuZIQf0WhKDlbJhUpcodeBMWlm2qOwNYvJmBc39PJlxd086ip+BpruVe2PMq
-         GOwXv/XWaDi283qxsQCZMoiJMDWQOEFGqRFDWXGGnhyvVP0JfY0AvMNhJC2D6aheKf5h
-         5IVg==
-X-Forwarded-Encrypted: i=1; AL+hErFAvLYJ4i8Xxo6pQ38oQpmvbaP4kkSWMWgy/kEkyJeKWU0Jql+7UCp0JgYzDJh/fapNEuaSmAR9+5162ZNEtHHtdJ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdI4VwnTT7aoqCmCWPcNJHdZGPxJXresLnvLGSzeYij8MQq8d9
-	ynTtYDyh8QA8t414wdQ8HSFiRqCYO8DX6orEkPPl95xKwz7hBXEdZAXWFRoaSa21rBA=
-X-Gm-Gg: AZFdTZfVuYJ7mXfxuoFZs+ubcFe8192g9C01lvvkiT2bV27RvXZ3q5ECv6/sSqw3bd1
-	hzjnPTlZ0sN+ciSImkI8bIxfwX5GZcYN4wtRldqY9EQe+C62ULXFaR/tuHMZlA/0ADnJUOV4dqn
-	UufI5F/ctGojVIZUqhulzjOF11HoSjT6pshO6PCt6AKQK1NbC18NLu55CtEX0T2RZlSxRlAG/hE
-	3Bxg2h0gRh6dwf6IAcW6oqR0EEBdXBfNye4fOFP4zyhxlYoR+5C7PLu3fN4SAjIJ58SRlWj3qJO
-	y9hq6gaUX3zIag9nEI8h9XUJCCV2R7Xl1vrIhgUCaDsppW1zAr85iuEbb8B2Hm8Pk1juH3rrKiy
-	6JpvSy0qZR+7z3H+xghQDXE+chW40itqQwC2Cx0WOKtZwptKnCaSPNkXgYGUToxJpC5EqPImTP1
-	bwzVvgjf0OevyWRyKx4V8jBxfIM1xQc2dgDrVzyltGl65Vcnccp7vMok4fUHNCD9dgreH9acHkO
-	ZtSULpbzEPmPij4M/dX+yx9dE5QuIPFVmvXOzHZw/My6KxrVRsWyIUQ0pqA0JvTSElJo5SvW1+x
-	8N5CrFzuCbS1PCWujdQTVw6DXABIXvoC9Vq1KM0LSF5S3m1N8yNtxUoXn3TyiSrOls4X6VTVZIm
-	retqYC6j0napp0FkAA5tWghU2WNOF5FoBBY3dv8VmylqF3otPQz8e65Eo9a2rCNMZW9NWjH5Y8B
-	XaNA+8x7YwOZ/usfRUOmq/6LwWAjXuozBNPCn4alw3RuUvTPomnt5BO4uQr9owD4ngaPzQc+fcX
-	Gx0wy3OGQ==
-X-Received: by 2002:a05:600d:f:b0:4bd:b317:22e5 with SMTP id 5b1f17b1804b1-4bdb31724cdmr107000935e9.3.1797882933769;
-        Mon, 21 Dec 2026 11:55:33 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a00::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm219896215e9.15.2026.12.21.11.55.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:55:33 -0800 (PST)
-Date: Mon, 21 Dec 2026 19:55:28 +0000
-From: Chris Down <chris@chrisdown.name>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-s390@vger.kernel.org, kernel-team@meta.com,
-	Jiri Olsa <olsajiri@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH v5 3/5] mm/mseal: seal system mappings in
- __install_special_mapping()
-Message-ID: <aymEMILQVNwoKht0@chrisdown.name>
-References: <cover.1797787473.git.chris@chrisdown.name>
- <212de1ec48fba19e9e4ecad374fd2fdbe263ec7d.1797787473.git.chris@chrisdown.name>
- <sashiko-outbox-282073@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmzBtm+k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F30221F000E7;
+	Mon, 21 Dec 2026 20:19:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797884355;
+	bh=Ze6xSeMlNhyukRnEYlzyANCZMALTYK2Jtr88BUkDaWU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FmzBtm+kH2rG5yskuoko+u6nDMVKu+G+o8erdfOm4gfd1PSOdi+o7G5f9L4teXy3K
+	 slO9rfh/94vtQHD90xY7K0I0yhjZkvMT9aM5/sgP75GHgNyaBJQ2rD2TfYsmNW3y7e
+	 SwmiZsp3ECLPRZ5HKKqh5a0pAu4yPuG8vysXHDkLdiM/YVU0vBoAF1oV6pM35Ap1je
+	 9dhKetHCRKlS9HU3cDSlRXPIZgWQtWV3ZLNQmSjcKucxipg08LUIg+1aSjsCaXxVTM
+	 /mmQOZbrbOFF5jGmNuA0nQ6eAMf3ygAhudslPPZTvClyHSgbnk+lGCOtRTy/pjghdQ
+	 BVOW3M3kNSvTw==
+Message-ID: <sashiko-outbox-283221@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] kprobes: Preserve active probe state during task
+ cleanup
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wentao Guan" <guanwentao@uniontech.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
+References: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -136,17 +60,156 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-282073@kernel.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Date: Mon, 21 Dec 2026 20:19:14 +0000
 
-sashiko-bot@kernel.org writes:
->Although CONFIG_MSEAL_SYSTEM_MAPPINGS depends on 64BIT so the branch is
->dead at runtime, this violates the mk_vma_flags() bounds contract and can
->trigger -Warray-bounds warnings or static-analysis failures on 32-bit.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] kprobes: IRQ/PREEMPT_RT races and zero status reset in
+  kprobe_flush_task()
+- [Low] kprobes: broken kprobe_busy pairing and state overwrite in
+  kprobe_flush_task()
+- [Low] kprobes: arm64 commit-message BH-enable scenario is illegal in
+  el1_brk64()
+--
 
-Right, it's dead code on 32-bit, and neither GCC nor clang warns about it
-on i386 even with -Warray-bounds forced on. Still, mm.h is clear that a
-bit the bitmap can't hold shouldn't go to mk_vma_flags() at all, so when I
-resend I'll add a VMA_SEALED mask next to VM_SEALED and use that instead.
+commit 17356bd17720c0683cd2667c3697340133d60fc9
+Author: Wentao Guan <guanwentao@uniontech.com>
+
+kprobes: Preserve active probe state during task cleanup
+
+This commit saves current_kprobe and kcb->kprobe_status before calling
+kprobe_busy_begin() in kprobe_flush_task(), and restores them before
+preempt_enable() instead of calling kprobe_busy_end().
+
+> With CONFIG_KRETPROBE_ON_RETHOOK disabled, kprobe_flush_task() can run
+> from delayed_put_task_struct() in an RCU callback.  A probe handler which
+> enables bottom halves can thus let task cleanup interrupt an active probe.
+
+[ ... ]
+
+> The relevant call chain is:
+>
+>   _raw_spin_unlock_bh
+>     do_softirq
+>       rcu_core_si
+>         delayed_put_task_struct
+>           kprobe_flush_task
+>             kprobe_busy_begin
+
+[Severity: Low]
+Is the arm64 bottom-half scenario in the commit message valid?
+
+On arm64, both kprobe and kretprobe handlers run inside el1_brk64() ->
+arm64_enter_el1_dbg(), where hardirqs are masked and ct_nmi_enter() is
+active.  Calling _raw_spin_unlock_bh() there violates
+lockdep_assert_irqs_enabled() in __local_bh_enable_ip(), and do_softirq()
+-> handle_softirqs() unconditionally calls local_irq_enable(), unmasking
+hardirqs inside arm64's debug exception context.  That handler remains
+illegal even with this patch.
+
+The legitimate case where kprobe_flush_task() interrupts an active probe
+with CONFIG_KRETPROBE_ON_RETHOOK disabled is on architectures that run
+probe handlers with hardirqs enabled, such as csky or parisc
+kprobe_ftrace_handler(), or arm32 __kretprobe_trampoline.
+
+> diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+> index 0b59334ec908a..9a9cda611e3ad 100644
+> --- a/kernel/kprobes.c
+> +++ b/kernel/kprobes.c
+> @@ -2419,13 +2419,21 @@ NOKPROBE_SYMBOL(recycle_rp_inst);
+>   */
+>  void kprobe_flush_task(struct task_struct *tk)
+>  {
+> +	struct kprobe_ctlblk *kcb;
+>  	struct kretprobe_instance *ri;
+> +	struct kprobe *saved_kp;
+>  	struct llist_node *node;
+> +	unsigned int saved_status;
+> =20
+>  	/* Early boot, not yet initialized. */
+>  	if (unlikely(!kprobes_initialized))
+>  		return;
+> =20
+> +	/* RCU callbacks can interrupt an active probe. */
+> +	saved_kp =3D kprobe_running();
+> +	kcb =3D get_kprobe_ctlblk();
+> +	saved_status =3D kcb->kprobe_status;
+> +
+>  	kprobe_busy_begin();
+> =20
+>  	node =3D __llist_del_all(&tk->kretprobe_instances);
+> @@ -2436,7 +2444,9 @@ void kprobe_flush_task(struct task_struct *tk)
+>  		recycle_rp_inst(ri);
+>  	}
+> =20
+> -	kprobe_busy_end();
+> +	__this_cpu_write(current_kprobe, saved_kp);
+> +	kcb->kprobe_status =3D saved_status;
+> +	preempt_enable();
+>  }
+>  NOKPROBE_SYMBOL(kprobe_flush_task);
+
+[Severity: Medium]
+Can unconditionally saving and restoring kcb->kprobe_status with IRQs
+enabled panic when an IRQ or NMI kprobe hits?
+
+Per-CPU kprobe_ctlblk is zero-initialized, so kcb->kprobe_status starts at
+0 until a real kprobe runs on that CPU.  Previously kprobe_busy_end()
+cleared current_kprobe while leaving kcb->kprobe_status at
+KPROBE_HIT_ACTIVE.  Now kprobe_flush_task() writes saved_status back even
+when saved_kp is NULL and saved_status is 0.
+
+On arm64, arm, mips, sparc, csky and parisc, __this_cpu_write() uses a
+plain non-volatile store in raw_cpu_generic_to_op(), so with no compiler
+barrier the store to kcb->kprobe_status can be reordered ahead of
+current_kprobe:
+
+kprobe_flush_task()
+  saved_status =3D kcb->kprobe_status  /* 0 before any kprobe ran */
+  ...
+  kcb->kprobe_status =3D 0             /* reordered ahead of current_kprobe=
+ */
+  <hardirq>
+    kprobe_brk_handler()
+      reenter_kprobe()               <-- current_kprobe !=3D NULL, status =
+=3D=3D 0
+  __this_cpu_write(current_kprobe, NULL)
+
+When an IRQ or NMI kprobe observes current_kprobe !=3D NULL with
+kcb->kprobe_status =3D=3D 0, arm64's reenter_kprobe() hits WARN_ON(1) and
+returns 0, causing kprobe_brk_handler() to return DBG_HOOK_ERROR and
+panic; arm32 hits BUG() directly in kprobe_handler().  Even without
+reordering, resetting kcb->kprobe_status to 0 repeatedly re-arms the
+IRQ-enabled window inside kprobe_busy_begin(), which sets current_kprobe
+before kcb->kprobe_status.
+
+Reading per-CPU kprobe state before preempt_disable() also races with
+preemption under local_bh_disable() on CONFIG_PREEMPT_RT.  In addition,
+when interrupting an active probe whose saved_status is KPROBE_HIT_SSDONE,
+writing current_kprobe before kcb->kprobe_status with IRQs enabled exposes
+a torn (saved_kp, KPROBE_HIT_ACTIVE) state.
+
+Disabling preemption before checking kprobe_running(), skipping
+kprobe_busy_begin()/kprobe_busy_end() when a probe is already active, and
+ensuring kprobe_busy_begin() never exposes a non-NULL current_kprobe with
+kprobe_status =3D=3D 0 would close these windows.
+
+[Severity: Low]
+Why does kprobe_flush_task() call kprobe_busy_begin() unconditionally and
+open-code its teardown instead of keeping kprobe_busy_begin() and
+kprobe_busy_end() paired?
+
+When kprobe_running() is already non-NULL, recursion protection is already
+active, so overwriting current_kprobe and kcb->kprobe_status during the
+flush loop is unnecessary.  Reaching into kprobe_busy_begin()'s internals
+to restore per-CPU state and call preempt_enable() means any future state
+or invariant added to kprobe_busy_begin()/kprobe_busy_end() will silently
+become unbalanced here.
+
+Disabling preemption first and calling kprobe_busy_begin() and
+kprobe_busy_end() only when !kprobe_running(), as in
+__fprobe_kprobe_handler(), keeps the API paired.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/19C8AD8157E02B57+20=
+261221181648.12454-2-guanwentao@uniontech.com?part=3D1
