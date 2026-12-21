@@ -1,122 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864639;
-	b=Bvt9F2RsbxVUZXwIF+n1Uq1qUldgVAfxx6bIYAtUB6wpVFck8i1ywKJR1rIx+tWVolB3
-	 Y+TsP4K/Q3S6Z8zcSNgbmdK1UENbT8Kqi8skCLNuv2D4PEKpO9H8xhamp6KKs/nLczTEP
-	 E90c6vDNyH8iVZ7IqMtqpivr91m7kyCB1ZOiVbg+rzAQtc/8HYgl7Us0NhDeptAJshVTq
-	 /4r08oZGNZocK70XSr80AnKFB0NhmuvT+N/M5Bjb9ZoCfqc3D46TkGjMa8JU5P0apnbem
-	 TElj+DldRhPsh2AwC85KMi0yE0nriPqG2eNP4+ecbJFtEvLRiArdjnasPZ+Xhabz/mA==
+	t=1797865249;
+	b=DPpLJ3HxBFlSj2pj79nI3by2AeuYFNESmzuTe9SkNkWgm5iHUIBVlSaScX0K2QNazMqi
+	 JEt/BRS3JN5s6jptQ9VKlNp671qghh75PRThIRzEnJAaQqZ+fj4hJnTyv1Mc+a2TCWYun
+	 k3cYXf3a7ZgIYscETUEO9Z5DQAF1jUZdEVdBvxGD3hG67NF6g1tSZZKQ8xBR+dAdEozuf
+	 rkuIpyVRuui3Br0Q6vsfcITxKdvli0Odc+NUfjq+wHmelXzJWwELnL2KXuQvy6eMYqrLV
+	 dMlH5PW91K8w2L3dpztEk5Wh83+ToKyrSl4hkeSUtCutBcA3D2jMMCb9uSThnkkwZVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864639;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v0viH3QuGpkCN+cxhqEtTj9qicq0OlQZKiVtmr7FL5k=;
-	b=rxz9hu6S7ZwDFmhOURr7NKr5Q7T0i3Ktq4TvhSrOzGxJzX5Wl7IJo701d/MzwjCzLIIx
-	 z76f3zGvHPV68vvMaTjteYQep6B4UwEEifi/zjSPokkXsc62cPUv4mQIqnUYNH3lVe1rn
-	 7pAMjhJlwOdrYssS/jiVpWjnAfuLaguv/9pzZtI53GR273C2x319RdV0dufNoVChEH8t4
-	 BJyxQEOfH0SUM/sd7SFgaNK2ikWP6WyauSme4YemYxm3WMC40nq5iOwsO7HBIG+Ra1VwA
-	 wyLkcQdR//zob9O6N1tMmlRVvM5oB2MfsbVLgCgMLm0BBGMmRwnWLOhi2KbJB4PULjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865249;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=NrPE/ZLAazwzgFiMcO9KuHB/pNgVI193bwRGlt6BGKQ=;
+	b=jQ9RvbTBrre8sr6A28mODG+qg3XfjuW+h5l1cjKGsoSksHiCdLhPMGyaIbV2GR3dbaM8
+	 dISy8dJ2JtuHtB0hV0EwH+Iht6qRYlXM1qjsEb6t53LXqNbvampTXjb1WemjeBqsXk8/M
+	 JEL8eHlcKxokuRqASRrOl5tchx1zoRUE+cdmNHDT1XhFznBdjaH+jd1YIjQvLk7VP47w+
+	 X3p0NUl170xH8SmJ9wvQKne/fzyDIbYuFyN8cr5StXqSWMcqcgGIHjwQS6484XIzUyGfd
+	 ZXwsCrXFuWGvh0smVjI5dCOV7Xh5Mbviq5h7w3WivufMg9n4Rxk/2dsvb6Er169Gx7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maowtm.org;
-	spf=pass smtp.mailfrom=maowtm.org;
-	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=TkhVlcv9;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="oJ5Z4Y5/";
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Yozdfsuq;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=L643HQ00;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hWbGaGeN;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wFZK5DmJ;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69724606A334
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69724606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=maowtm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maowtm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2270606A31A;
+	Mon, 21 Dec 2026 15:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2270606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=TkhVlcv9;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oJ5Z4Y5/
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.phl.internal (Postfix) with ESMTP id AC985EC022D
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:50:37 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Mon, 21 Dec 2026 09:50:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maowtm.org; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1797864637; x=1797951037; bh=v0viH3QuGpkCN+cxhqEtT
-	j9qicq0OlQZKiVtmr7FL5k=; b=TkhVlcv9VznYlQGzmkG6YszE4YaVQii564Ln4
-	CF6ru2lgZNFsty0Qrq2mRDpsAHLqMqpd8eyO0Ojn/52yT4uIrclxD/OFpoMrOt0X
-	to8Kn3BGlRsBWJaAa38BI/Qeu+c8W9rtT/GXBqgeeUshdsqvnlAGtCMtx5tbniW0
-	3G/RQ4pUJHtr+VX1HwBLDDf8PBODGUfNA/oadBUStplO+TMmiZgwx7uFnvlNsj7z
-	5313fC/brBpGBztKA33ZS9lmSEfLo9YzxLF77tuLbrQRkb9X2nyM3taizRPeg/Ub
-	dxV46JYIcjyaBmIRRTw2J4fooMqy8zU4nEMX7rh9yjDH/SUOw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797864637; x=1797951037; bh=v0viH3QuGpkCN+cxhqEtTj9qicq0OlQZKiV
-	tmr7FL5k=; b=oJ5Z4Y5/Z16lZSa4ZXQANV0HMnU6gdPV2ZaBfPo3LJOmu7WldfU
-	+xKwyg1xp0hHI/F5tyBdO1vDELT4/2R3yKa715SoLOxzGoHaT+LOSzLpb+6Qk1mN
-	JPBdMhSUdAxQjB/FpdFSHMSzFvONlgmRUdfLhTEa4Vb4nzXAyESI587/gDMW3nrv
-	ajRYQGxsvrsgnGOw/CKOy8n/vdtQed8HyW8pyGoVILorb30uV5Y3gz1p1AHJLD5q
-	51WIFmvJI1+nYue5Utk1QSUdlwR9UiXeLSoWmRNJgDhOUSGjAR6qlNg6ClJpnJry
-	H0bWM3uRjeOdxD4pmwU4QVCWfSecNbdKjeA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=maowtm.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797864637; d=maowtm.org;
-	mf=PG1AbWFvd3RtLm9yZz4=;
-	rt=PGxpbnV4LXRyYWNlLWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Vy7jVVnuvmmADH0aGDryBcJYVngbRtyiDkWoK2C9ZMxeWEy
-	SDJLG3PxuKWzTdukOpRYF+C9Xo/Di8CzIukGT5ig0y0+wk6xZmiTUz2aNPnWBCyT
-	klkdriDbi1tvNynjCc7D3lgNfijhVkvxa6M5m+tkuKdCuQcn3SrEAI0LaTADy5xK
-	y7KcFbpfb0yOV4eJH7M7v1584hiS01uVGorWSaBXmfqu2bIXLf7k/639R/4mB/BN
-	pRuEaolqDv4ba9T//BfDCUbj8R8ULCn6ejwyZApr1Fl5eG5MSnDXanBaMokC2wvb
-	qP/eUEHzoP4NUF9BWl1JRad2loxajLA/BeCbH3g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:vVG+IcLUq8NkKogQ+Wb5nrchREV+CYWs5OQLDdeEhbw=:wyKbY/BkxCAH03JCiRgWzO82CffLLiDtUTjyA7Oc0do=;
-X-ME-Sender: <xms:vTwpazjBLaGA2oFKnJgaIb4O5uSiFqpaKu_Ow0E89WYI0Ws1SVdh9Q>
-    <xme:vTwpa6CynOBOfrBdL-7uUV-WsQnI-PqL9lskSr51f1tD2STK_r9n1CRsajz4zAYjm
-    BSFzBHzvZ1latOtKwpPUXWqYzdouwx8bFXxME5C0uRg9g2VEo2_aC10>
-X-ME-Received: <xmr:vTwpa5tc8v5Hib1Hs0BimRB_G-qgMy3GuYADYu3e3iTWhucKiv41F8vVb6TY6SipXQd_1nV7f8Srw3B7cB8c42va>
-X-ME-Proxy-Cause: dmFkZTF94dGF6HjkoUD5lG0rhPKVbG+T9+dDW20GDDYeiM6tc7LXzMy7d7S0jgaMMX/neJ
-    Qkqah4xn5LJJA6ymlTmfxiEBND1oFxOnoSIikR89nAksJu9SECDk0Za9RjEYGk0zqkQnt4
-    InWP3FxRPXdT9WHIl23prEaZt6iVVI2NBYc9haNq6DNCOnAhmqmpOYUAj8ytVFf42c6Xia
-    LQENYAKubb8MyhzAWTklsck0uwbwSVvzCg/qATw86xpnXTpkpDmNbZv69U6u7bzzZodZ2j
-    P04GprnsRBdSkc5HOKy/Hc2WKPHk+a7lZuJprfDH9eb0Ygc39LdaKsAe6YKOR2Whgcwkdz
-    BJENgC8ZghUH1NcThgQICX5+VscK8WO9mn7J8IaJ7IgelIZhWB3IoQyTYJ2/beN4hwwCpd
-    t+ITOEq6tWhlzfqEtDT/QGJqzGpY8G5PCj3Ok0tSSgocGbEw15KPhThVnKH/N3wFuopqDQ
-    ALawXmLwBztGYBHOZ7cL+DLHp8HydVqbgu787mjW6QAu+fr6r3TBBUGiyW7UgHoSa4t53B
-    pqBJq2XRAT4HYUJJzBsEMcghpSQTNiiIYzS5qV+ScY5ZpGyVrNN0aChEE8Lq2bI/bl6Cqo
-    tThOoQLhGE+eBSTyfeHzlW9uTvdhV5GJTyNU1dPAQiWuBjsXD5NFmTF7aYYA
-X-ME-Proxy: <xmx:vTwpa-etAPYdhG9wyTWn38VXVx1MZoiIyA1aBj35WPu5EVHe6Pw_ow>
-    <xmx:vTwpa-_lPoBIvAx1_5O44GDJzqq_GbNjA3fuPAxnhyaKIn8II4fbBg>
-    <xmx:vTwpaxSBZIrpe9Xi6E7AzOKqoFlRmLFLBItzpFX0sgMV-uZ1aMezVA>
-    <xmx:vTwpa3rCUBbrZRXTuU_tsFKb34ATYCim8_dmkcVZwCwX6Twp30y7uw>
-    <xmx:vTwpa3b7GkT0LRTcpuj4RqtKPlO2MGdM5zEvDiWPoQrVfjB-FAdjjmWw>
-Feedback-ID: i580e4893:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 09:50:35 -0500 (EST)
-From: Tingmao Wang <m@maowtm.org>
-To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-Cc: Tingmao Wang <m@maowtm.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
-	linux-security-module@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v2] landlock: Add "flags" to landlock_add_rule_{path_beneath,net_port} trace entry
-Date: Mon, 21 Dec 2026 14:47:10 +0000
-Message-ID: <20261221144714.842853-1-m@maowtm.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Yozdfsuq;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=L643HQ00;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hWbGaGeN;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wFZK5DmJ
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id E636B21F7A;
+	Mon, 21 Dec 2026 15:00:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797865246; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NrPE/ZLAazwzgFiMcO9KuHB/pNgVI193bwRGlt6BGKQ=;
+	b=YozdfsuqddOdfqkuRjAUPFUDP2StQk8clfL3L8EA98k/WPXxONrDTTOuLmGK4cvyT15CVf
+	fALyp2YYAJaxZWLRLrPhprxTflZfRpC8d5yO+bzrxCpHLFHkIzJzGUzkhWIJHPceVUp5Yv
+	IGWVWNBezfwU0RL7AznZcktqA6cIf0M=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797865246;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NrPE/ZLAazwzgFiMcO9KuHB/pNgVI193bwRGlt6BGKQ=;
+	b=L643HQ00IErvxoD15uvBVAZtQ/OGrSWW4+FiY3br86wy72SqoGK8Efph40Oy02cV+QTIah
+	/vWs0xaIcqw8//AQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797865245; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NrPE/ZLAazwzgFiMcO9KuHB/pNgVI193bwRGlt6BGKQ=;
+	b=hWbGaGeNK9kgR13W3RwXJnngioBJ+hmU93hAaT1e+4rOqkOFp551hpornHSAvXS3vGuYXv
+	OXzyNMlC3VAKQKl1bcrIqhDUA5Lf/2pANbDhUGo8cq3wwR+bHeF4q9LqCpOaqaSb9/rV1d
+	gfwVmgQXfqGtBIWllfmgZj/07mD0754=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797865245;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NrPE/ZLAazwzgFiMcO9KuHB/pNgVI193bwRGlt6BGKQ=;
+	b=wFZK5DmJaIZU8KWHcM389+pBuiXrzxoZrysPFFTBtVc8G/WbsHQ2kuPyErVtXCoDbqGuIY
+	MA6nrPsFikonfcAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4E61A1339F;
+	Mon, 21 Dec 2026 15:00:45 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id BOdbEB0/KWuYMQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 15:00:45 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id DA46D192636; Mon, 21 Dec 2026 16:00:44 +0100 (CET)
+Date: Mon, 21 Dec 2026 16:00:44 +0100
+From: Jan Kara <jack@suse.cz>
+To: Lingxing Guo <lingxing.guo@linux.dev>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v6] ext4: reject fast commits for non-extent inodes
+Message-ID: <yafag4iktntrtgjz6emd3kjh66lwg3w2eexqjybjpnzzdlkldg@l7lzci4h5r4j>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261221090335.1467049-1-lingxing.guo@linux.dev>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -126,396 +115,620 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221090335.1467049-1-lingxing.guo@linux.dev>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	TAGGED_RCPT(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,linux.dev:email,suse.cz:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-Currently, when landlock_add_rule() is used to add quiet rules, we get a
-trace that has an access_rights field consisting of only unhandled
-accesses:
+On Mon 21-12-26 09:03:35, Lingxing Guo wrote:
+> On a filesystem with fast commits enabled but without extents, journal
+> recovery can fail after a successful fsync(). Fast commit replay can
+> interpret indirect block pointers in i_block as an extent tree.
+> 
+> Even a metadata-only update can trigger this. Replaying an INODE
+> record for a non-inline inode calls ext4_ext_replay_set_iblocks()
+> to recompute i_blocks by walking the extent tree. This happens even
+> when there is no ADD_RANGE record.
+> 
+> Require a full JBD2 commit for inodes that use neither extents nor
+> inline data. Check the format in the inode, range and create tracking
+> paths before testing global fast commit eligibility. This allows a
+> newer transaction to advance s_fc_ineligible_tid while an older one
+> is still ineligible.
+> 
+> Check directories before skipping inode and range tracking. A new
+> directory can be inline when queued for CREAT and switch to indirect
+> blocks before the snapshot. Fast commit writes an INODE record for
+> the new directory before CREAT even if it is off the inode queue.
+> 
+> Check the inode passed to __ext4_fc_track_create() directly. During
+> RENAME_WHITEOUT the old dentry still refers to the file being renamed,
+> while the inode passed to the helper is the whiteout.
+> 
+> For mapped overwrites, use the JBD2 commit sequence to decide whether
+> datasync is needed if the inode lacks extents or fast commit is
+> ineligible. An empty fast commit list cannot establish that the
+> metadata is durable in either case.
+> 
+> Reject ADD_RANGE and DEL_RANGE records with -EFSCORRUPTED if the
+> target inode lacks EXT4_INODE_EXTENTS. ext4_fc_replay_add_range()
+> updates the extent tree directly and ext4_fc_replay_del_range() calls
+> ext4_ext_remove_space(). Both require extent-based mappings even
+> though inline data is supported for INODE records.
+> 
+> Report the NON_EXTENT reason and the missing counters in the fast
+> commit statistics tracepoint. Add KUnit coverage for tracking, range
+> replay and iomap datasync decisions.
+> 
+> Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
 
-root@7-4-0-rc5 ~# echo 1 > /sys/kernel/tracing/events/landlock/enable
-root@7-4-0-rc5 ~# cat /sys/kernel/tracing/trace_pipe &
-root@7-4-0-rc5 ~# LL_FS_RO=/usr LL_FS_RW= LL_TCP_CONNECT= LL_QUIET_ACCESS=write:tcp_connect LL_FS_QUIET=/tmp LL_NET_QUIET=443 /sandboxer true
-.. : landlock_create_ruleset: ruleset=1cc2e2927.0 handled_fs=execute|write_file|read_file|read_dir|remove_dir|remove_file|make_char|make_dir|make_reg|make_sock|make_fifo|make_block|make_sym|refer|truncate|ioctl_dev|resolve_unix handled_net=connect_tcp scoped= handled_permissions=
-.. : landlock_add_rule_path_beneath: ruleset=1cc2e2927.1 access_rights=execute|read_file|read_dir dev=0:21 ino=843 path=/usr
-.. : landlock_add_rule_path_beneath: ruleset=1cc2e2927.2 access_rights= dev=0:24 ino=1 path=/tmp
-                                                         ^^^^^^^^^^^^^^
-.. : landlock_add_rule_net_port: ruleset=1cc2e2927.3 access_rights=bind_tcp|bind_udp|connect_send_udp port=443
-                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Looks good. Feel free to add:
 
-Note that these are not handled, so while this looks like it's trying to
-grant these access bits to port 443, it's actually not granting anything
-and just adding the quiet flag.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Currently, because the only way an effectively empty access_rights in an
-add_rule() call can happen is because of the use of the quiet flag, it can be
-inferred that this request is done with LANDLOCK_ADD_RULE_QUIET.  However,
-this is implicit and future flags could make this assumption no longer
-reliable.
+								Honza
 
-This patch adds a "flags" field to landlock_add_rule_path_beneath and
-..._net_port, so that it's like below:
-
-.. : landlock_create_ruleset: ruleset=159229136.0 handled_fs=execute|write_file|read_file|read_dir|remove_dir|remove_file|make_char|make_dir|make_reg|make_sock|make_fifo|make_block|make_sym|refer|truncate|ioctl_dev|resolve_unix handled_net=connect_tcp scoped= handled_permissions=
-.. : landlock_add_rule_path_beneath: ruleset=159229136.1 access_rights=execute|read_file|read_dir dev=0:21 ino=843 flags= path=/usr
-.. : landlock_add_rule_path_beneath: ruleset=159229136.2 access_rights= dev=0:24 ino=1 flags=quiet path=/tmp
-.. : landlock_add_rule_net_port: ruleset=159229136.3 access_rights=bind_tcp|bind_udp|connect_send_udp port=443 flags=quiet
-
-For landlock_add_rule_net_port, the flags field is added before the port
-field in TP_STRUCT__entry to avoid holes.
-
-For the selftests, add _VERSION variants of REGEX_ADD_RULE_PATH_BENEATH and
-..._NET_PORT that will assert the ruleset version being traced too, like
-the existing REGEX_ADD_RULE_{CAPABILITY,NAMESPACE}_VERSION.
-
-Signed-off-by: Tingmao Wang <m@maowtm.org>
----
-
-Actually, I'm not sure that having the access_rights in traces be the
-absolute rights (i.e. including unhandled accesses) is the best approach in
-the first place, would you consider changing this?
-
-In fact, I think given that we're initializing all the unhandled access
-bits to 0 in landlock_init_layer_masks(), it shouldn't matter even if the
-unhandled access bits are 0 in the rules, since they won't be clearing
-anything in the first place.
-
-This would be a useful change to simplify LANDLOCK_ADD_RULE_INTERSECT, let
-me know what you think.
-
- include/trace/events/landlock.h               | 16 +++-
- tools/testing/selftests/landlock/trace.h      | 34 ++++---
- .../selftests/landlock/trace_fs_test.c        | 91 ++++++++++++++++---
- tools/testing/selftests/landlock/trace_test.c | 35 +++++--
- 4 files changed, 139 insertions(+), 37 deletions(-)
-
-diff --git a/include/trace/events/landlock.h b/include/trace/events/landlock.h
-index 09e90e4a9cd7..5892fa384264 100644
---- a/include/trace/events/landlock.h
-+++ b/include/trace/events/landlock.h
-@@ -201,6 +201,9 @@ static inline const char *__trace_landlock_print_layers(
- #define _LANDLOCK_FS_BLOCKER_TYPE_NAMES \
- 	{ LANDLOCK_REQUEST_FS_CHANGE_TOPOLOGY, "change_topology" }
- 
-+#define _LANDLOCK_ADD_RULE_FLAG_NAMES \
-+	{ LANDLOCK_ADD_RULE_QUIET, "quiet" }
-+
- /**
-  * DOC: Landlock trace events
-  *
-@@ -438,6 +441,7 @@ TRACE_EVENT(landlock_add_rule_path_beneath,
- 		__field(	access_mask_t,	access_rights	)
- 		__field(	dev_t,		dev		)
- 		__field(	ino_t,		ino		)
-+		__field(	u32,		flags		)
- 		__string(	pathname,	pathname	)
- 	),
- 
-@@ -452,13 +456,15 @@ TRACE_EVENT(landlock_add_rule_path_beneath,
- 		 * but it will be the same used by audit.
- 		 */
- 		__entry->ino		= d_backing_inode(path->dentry)->i_ino;
-+		__entry->flags		= flags;
- 		__assign_str(pathname);
- 	),
- 
--	TP_printk("ruleset=%llx.%llu access_rights=%s dev=%u:%u ino=%lu path=%s",
-+	TP_printk("ruleset=%llx.%llu access_rights=%s dev=%u:%u ino=%lu flags=%s path=%s",
- 		__entry->ruleset_id, __entry->ruleset_version,
- 		__print_flags(__entry->access_rights, "|", _LANDLOCK_ACCESS_FS_NAMES),
- 		MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		__print_flags(__entry->flags, "|", _LANDLOCK_ADD_RULE_FLAG_NAMES),
- 		__trace_print_untrusted_str(p, __get_str(pathname),
- 					    __get_dynamic_array_len(pathname) - 1))
- );
-@@ -490,6 +496,7 @@ TRACE_EVENT(landlock_add_rule_net_port,
- 		__field(	u64,		ruleset_id	)
- 		__field(	u64,		ruleset_version	)
- 		__field(	access_mask_t,	access_rights	)
-+		__field(	u32,		flags		)
- 		__field(	u64,		port		)
- 	),
- 
-@@ -498,13 +505,15 @@ TRACE_EVENT(landlock_add_rule_net_port,
- 		__entry->ruleset_id	= ruleset->id;
- 		__entry->ruleset_version = ruleset->version;
- 		__entry->access_rights	= access_rights;
-+		__entry->flags		= flags;
- 		__entry->port		= port;
- 	),
- 
--	TP_printk("ruleset=%llx.%llu access_rights=%s port=%llu",
-+	TP_printk("ruleset=%llx.%llu access_rights=%s port=%llu flags=%s",
- 		__entry->ruleset_id, __entry->ruleset_version,
- 		__print_flags(__entry->access_rights, "|", _LANDLOCK_ACCESS_NET_NAMES),
--		__entry->port)
-+		__entry->port,
-+		__print_flags(__entry->flags, "|", _LANDLOCK_ADD_RULE_FLAG_NAMES))
- );
- 
- /**
-@@ -1268,6 +1277,7 @@ TRACE_EVENT(landlock_deny_scope_abstract_unix_socket,
- 					    __get_dynamic_array_len(sun_path) - 1))
- );
- 
-+#undef _LANDLOCK_ADD_RULE_FLAG_NAMES
- #undef _LANDLOCK_FS_BLOCKER_TYPE_NAMES
- #undef _LANDLOCK_NAME_ENTRY
- 
-diff --git a/tools/testing/selftests/landlock/trace.h b/tools/testing/selftests/landlock/trace.h
-index e67f239a8507..0e2ec2eb36d6 100644
---- a/tools/testing/selftests/landlock/trace.h
-+++ b/tools/testing/selftests/landlock/trace.h
-@@ -87,21 +87,29 @@
-  */
- #define KWORKER_TASK "kworker/[0-9]\\+:[0-9]\\+"
- 
--#define REGEX_ADD_RULE_PATH_BENEATH(task)  \
--	TRACE_PREFIX(task)                 \
--	"landlock_add_rule_path_beneath: " \
--	"ruleset=[0-9a-f]\\+\\.[0-9]\\+ "  \
--	"access_rights=[a-z_|]* "          \
--	"dev=[0-9]\\+:[0-9]\\+ "           \
--	"ino=[0-9]\\+ "                    \
-+#define REGEX_ADD_RULE_PATH_BENEATH_VERSION(task, version) \
-+	TRACE_PREFIX(task)                                 \
-+	"landlock_add_rule_path_beneath: "                 \
-+	"ruleset=[0-9a-f]\\+\\." version " "               \
-+	"access_rights=[a-z_|]* "                          \
-+	"dev=[0-9]\\+:[0-9]\\+ "                           \
-+	"ino=[0-9]\\+ "                                    \
-+	"flags=[a-z_|]* "                                  \
- 	"path=[^ ]\\+$"
- 
--#define REGEX_ADD_RULE_NET_PORT(task)     \
--	TRACE_PREFIX(task)                \
--	"landlock_add_rule_net_port: "    \
--	"ruleset=[0-9a-f]\\+\\.[0-9]\\+ " \
--	"access_rights=[a-z_|]* "         \
--	"port=[0-9]\\+$"
-+#define REGEX_ADD_RULE_PATH_BENEATH(task) \
-+	REGEX_ADD_RULE_PATH_BENEATH_VERSION(task, "[0-9]\\+")
-+
-+#define REGEX_ADD_RULE_NET_PORT_VERSION(task, version) \
-+	TRACE_PREFIX(task)                             \
-+	"landlock_add_rule_net_port: "                 \
-+	"ruleset=[0-9a-f]\\+\\." version " "           \
-+	"access_rights=[a-z_|]* "                      \
-+	"port=[0-9]\\+ "                               \
-+	"flags=[a-z_|]*$"
-+
-+#define REGEX_ADD_RULE_NET_PORT(task) \
-+	REGEX_ADD_RULE_NET_PORT_VERSION(task, "[0-9]\\+")
- 
- #define REGEX_ADD_RULE_NAMESPACE_VERSION(task, version) \
- 	TRACE_PREFIX(task)                              \
-diff --git a/tools/testing/selftests/landlock/trace_fs_test.c b/tools/testing/selftests/landlock/trace_fs_test.c
-index 64014ade3a0e..e4e9f76ef47b 100644
---- a/tools/testing/selftests/landlock/trace_fs_test.c
-+++ b/tools/testing/selftests/landlock/trace_fs_test.c
-@@ -198,8 +198,10 @@ TEST_F(trace_fs, add_rule_path_beneath)
- 	struct landlock_path_beneath_attr path_beneath = {
- 		.allowed_access = LANDLOCK_ACCESS_FS_READ_FILE,
- 	};
--	char *buf, field_buf[64];
-+	char *buf, field_buf[256];
- 	int ruleset_fd, count;
-+	const char *version_1 =
-+		REGEX_ADD_RULE_PATH_BENEATH_VERSION(TRACE_TASK, "1");
- 
- 	ruleset_fd =
- 		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
-@@ -216,8 +218,7 @@ TEST_F(trace_fs, add_rule_path_beneath)
- 	buf = tracefs_read_buf();
- 	ASSERT_NE(NULL, buf);
- 
--	count = tracefs_count_matches(buf,
--				      REGEX_ADD_RULE_PATH_BENEATH(TRACE_TASK));
-+	count = tracefs_count_matches(buf, version_1);
- 	EXPECT_EQ(1, count)
- 	{
- 		TH_LOG("Expected 1 add_rule_path_beneath event, got %d\n%s",
-@@ -225,21 +226,85 @@ TEST_F(trace_fs, add_rule_path_beneath)
- 	}
- 
- 	/* Ruleset ID should be non-zero. */
--	ASSERT_EQ(0, tracefs_extract_field(
--			     buf, REGEX_ADD_RULE_PATH_BENEATH(TRACE_TASK),
--			     "ruleset", field_buf, sizeof(field_buf)));
--	EXPECT_STRNE("0", field_buf);
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "ruleset", field_buf,
-+					   sizeof(field_buf)));
-+	EXPECT_STRNE("0.1", field_buf);
- 
- 	/* Access rights should be non-zero. */
--	ASSERT_EQ(0, tracefs_extract_field(
--			     buf, REGEX_ADD_RULE_PATH_BENEATH(TRACE_TASK),
--			     "access_rights", field_buf, sizeof(field_buf)));
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "access_rights",
-+					   field_buf, sizeof(field_buf)));
- 	EXPECT_STRNE("", field_buf);
- 
-+	/* No flags were passed. */
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "flags", field_buf,
-+					   sizeof(field_buf)));
-+	EXPECT_STREQ("", field_buf);
-+
- 	/* Path should be /usr. */
--	ASSERT_EQ(0, tracefs_extract_field(
--			     buf, REGEX_ADD_RULE_PATH_BENEATH(TRACE_TASK),
--			     "path", field_buf, sizeof(field_buf)));
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "path", field_buf,
-+					   sizeof(field_buf)));
-+	EXPECT_STREQ("/usr", field_buf);
-+
-+	free(buf);
-+}
-+
-+TEST_F(trace_fs, add_rule_path_beneath_flags)
-+{
-+	const struct landlock_ruleset_attr ruleset_attr = {
-+		.handled_access_fs = LANDLOCK_ACCESS_FS_READ_FILE |
-+				     LANDLOCK_ACCESS_FS_WRITE_FILE,
-+		.quiet_access_fs = LANDLOCK_ACCESS_FS_WRITE_FILE,
-+	};
-+	struct landlock_path_beneath_attr path_beneath = {
-+		.allowed_access = LANDLOCK_ACCESS_FS_READ_FILE,
-+	};
-+	char *buf, field_buf[256];
-+	int ruleset_fd, count;
-+	const char *version_1 =
-+		REGEX_ADD_RULE_PATH_BENEATH_VERSION(TRACE_TASK, "1");
-+
-+	ruleset_fd =
-+		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
-+	ASSERT_LE(0, ruleset_fd);
-+
-+	path_beneath.parent_fd = open("/usr", O_PATH | O_DIRECTORY | O_CLOEXEC);
-+	ASSERT_LE(0, path_beneath.parent_fd);
-+
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
-+				       &path_beneath, LANDLOCK_ADD_RULE_QUIET));
-+	ASSERT_EQ(0, close(path_beneath.parent_fd));
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	buf = tracefs_read_buf();
-+	ASSERT_NE(NULL, buf);
-+
-+	count = tracefs_count_matches(buf, version_1);
-+	ASSERT_EQ(1, count)
-+	{
-+		TH_LOG("Expected 1 add_rule_path_beneath event, got %d\n%s",
-+		       count, buf);
-+	}
-+
-+	/* Ruleset ID should be non-zero. */
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "ruleset", field_buf,
-+					   sizeof(field_buf)));
-+	EXPECT_STRNE("0.1", field_buf);
-+
-+	/* Access rights should contain READ_FILE. */
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "access_rights",
-+					   field_buf, sizeof(field_buf)));
-+	EXPECT_NE(NULL, strstr(field_buf, "read_file"));
-+	/* And it should not contain the quieted WRITE_FILE. */
-+	EXPECT_EQ(NULL, strstr(field_buf, "write_file"));
-+
-+	/* Flags should contain quiet. */
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "flags", field_buf,
-+					   sizeof(field_buf)));
-+	EXPECT_STREQ("quiet", field_buf);
-+
-+	/* Path should be /usr. */
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "path", field_buf,
-+					   sizeof(field_buf)));
- 	EXPECT_STREQ("/usr", field_buf);
- 
- 	free(buf);
-diff --git a/tools/testing/selftests/landlock/trace_test.c b/tools/testing/selftests/landlock/trace_test.c
-index 1795d41b779f..2ad4c457fca4 100644
---- a/tools/testing/selftests/landlock/trace_test.c
-+++ b/tools/testing/selftests/landlock/trace_test.c
-@@ -922,6 +922,7 @@ TEST_F(trace, add_rule_net_port_fields)
- {
- 	struct landlock_ruleset_attr ruleset_attr = {
- 		.handled_access_net = LANDLOCK_ACCESS_NET_BIND_TCP,
-+		.quiet_access_net = LANDLOCK_ACCESS_NET_BIND_TCP,
- 	};
- 	struct landlock_net_port_attr net_port = {
- 		.allowed_access = LANDLOCK_ACCESS_NET_BIND_TCP,
-@@ -930,6 +931,10 @@ TEST_F(trace, add_rule_net_port_fields)
- 	int ruleset_fd;
- 	char *buf;
- 	char field[64];
-+	const char *version_1 =
-+		REGEX_ADD_RULE_NET_PORT_VERSION(TRACE_TASK, "1");
-+	const char *version_2 =
-+		REGEX_ADD_RULE_NET_PORT_VERSION(TRACE_TASK, "2");
- 
- 	ruleset_fd =
- 		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
-@@ -937,17 +942,20 @@ TEST_F(trace, add_rule_net_port_fields)
- 
- 	ASSERT_EQ(0, tracefs_clear_buf());
- 
-+	/* Do one add without quiet, then one with quiet, to test both traces. */
- 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
- 				       &net_port, 0));
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
-+				       &net_port, LANDLOCK_ADD_RULE_QUIET));
- 	close(ruleset_fd);
- 
- 	buf = tracefs_read_buf();
- 	ASSERT_NE(NULL, buf);
- 
--	EXPECT_EQ(1, tracefs_count_matches(buf,
-+	EXPECT_EQ(2, tracefs_count_matches(buf,
- 					   REGEX_ADD_RULE_NET_PORT(TRACE_TASK)))
- 	{
--		TH_LOG("Expected 1 add_rule_net_port event\n%s", buf);
-+		TH_LOG("Expected 2 add_rule_net_port events\n%s", buf);
- 	}
- 
- 	/*
-@@ -955,9 +963,8 @@ TEST_F(trace, add_rule_net_port_fields)
- 	 * (landlock_net_port_attr.port).  On little-endian, htons(8080) is
- 	 * 36895, so this comparison catches byte-order bugs.
- 	 */
--	ASSERT_EQ(0, tracefs_extract_field(buf,
--					   REGEX_ADD_RULE_NET_PORT(TRACE_TASK),
--					   "port", field, sizeof(field)));
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "port", field,
-+					   sizeof(field)));
- 	EXPECT_STREQ("8080", field);
- 	/*
- 	 * The allowed mask is the absolute value after transformation: the
-@@ -965,11 +972,23 @@ TEST_F(trace, add_rule_net_port_fields)
- 	 * net access bits are unhandled because the ruleset only handles
- 	 * BIND_TCP).
- 	 */
--	ASSERT_EQ(0, tracefs_extract_field(
--			     buf, REGEX_ADD_RULE_NET_PORT(TRACE_TASK),
--			     "access_rights", field, sizeof(field)));
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "access_rights",
-+					   field, sizeof(field)));
-+	EXPECT_STREQ("bind_tcp|connect_tcp|bind_udp|connect_send_udp", field);
-+	/* No flags. */
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "flags", field,
-+					   sizeof(field)));
-+	EXPECT_STREQ("", field);
-+
-+	/* Second add has correct access rights and quiet flag. */
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_2, "access_rights",
-+					   field, sizeof(field)));
- 	EXPECT_STREQ("bind_tcp|connect_tcp|bind_udp|connect_send_udp", field);
- 
-+	ASSERT_EQ(0, tracefs_extract_field(buf, version_2, "flags", field,
-+					   sizeof(field)));
-+	EXPECT_STREQ("quiet", field);
-+
- 	free(buf);
- }
- 
-
-base-commit: 72f1b2f6248c1dad29624e0eee904310fce09adf
+> ---
+> Changes since v5:
+> - Rename ext4_fc_is_non_extent_inode() to
+>   ext4_fc_inode_format_supported().
+> - Check EXT4_INODE_EXTENTS when replaying ADD_RANGE and DEL_RANGE
+>   records and return -EFSCORRUPTED for non-extent inodes.
+> - Add a KUnit regression test for replaying range records on
+>   non-extent inodes.
+> - Explain why replaying an INODE record alone can require
+>   extent-based block mappings.
+> 
+> Testing:
+> - x86_64 QEMU KUnit: ext4_fast_commit_test (15/15) and
+>   ext4_inode_test (42/42).
+> - test_fc_replay_non_extent_ranges fails on v5 and passes on v6.
+> 
+>  fs/ext4/fast_commit-test.c  | 154 +++++++++++++++++++++++++++++++++++-
+>  fs/ext4/fast_commit.c       |  61 ++++++++++++--
+>  fs/ext4/fast_commit.h       |   1 +
+>  fs/ext4/inode-test.c        |  55 +++++++++++++
+>  fs/ext4/inode.c             |  13 ++-
+>  include/trace/events/ext4.h |  10 ++-
+>  6 files changed, 280 insertions(+), 14 deletions(-)
+> 
+> diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
+> index 07cb9c043cd2..7c79d7322757 100644
+> --- a/fs/ext4/fast_commit-test.c
+> +++ b/fs/ext4/fast_commit-test.c
+> @@ -44,6 +44,7 @@
+>  #define TEST_FILE1_INO		13
+>  #define TEST_FILE2_INO		14
+>  #define TEST_SUBDIR_INO		15
+> +#define TEST_WHITEOUT_INO	16
+>  #define TEST_CSUM_SEED		0x12345678U
+>  
+>  struct fc_mock_block {
+> @@ -302,7 +303,7 @@ static void init_mock_inode_slot(struct fc_test_ctx *ctx,
+>  	raw_inode->i_mode = cpu_to_le16(mode);
+>  	raw_inode->i_links_count = cpu_to_le16(inode->i_nlink);
+>  	raw_inode->i_extra_isize = cpu_to_le16(TEST_EXTRA_ISIZE);
+> -	if (S_ISREG(mode)) {
+> +	if (S_ISREG(mode) || S_ISDIR(mode)) {
+>  		ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
+>  		ext4_ext_tree_init(NULL, inode);
+>  		raw_inode->i_flags = cpu_to_le32(EXT4_EXTENTS_FL);
+> @@ -1096,6 +1097,8 @@ static int fast_commit_test_init(struct kunit *test)
+>  			     S_IFREG | 0644);
+>  	init_mock_inode_slot(ctx, &ctx->inodes[4], TEST_SUBDIR_INO,
+>  			     S_IFDIR | 0755);
+> +	init_mock_inode_slot(ctx, &ctx->inodes[5], TEST_WHITEOUT_INO,
+> +			     S_IFCHR | WHITEOUT_MODE);
+>  
+>  	return 0;
+>  }
+> @@ -1288,6 +1291,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
+>  	sbi->s_fc_ineligible_tid = 0;
+>  
+>  	/* 3) Inline data inode marks fs ineligible on track_range */
+> +	ext4_clear_inode_flag(file1, EXT4_INODE_EXTENTS);
+>  	ext4_set_inode_flag(file1, EXT4_INODE_INLINE_DATA);
+>  	ext4_set_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
+>  	ei1->i_inline_off = 164;
+> @@ -1300,6 +1304,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
+>  	ext4_clear_inode_flag(file1, EXT4_INODE_INLINE_DATA);
+>  	ext4_clear_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
+>  	ei1->i_inline_off = 0;
+> +	ext4_set_inode_flag(file1, EXT4_INODE_EXTENTS);
+>  	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
+>  	sbi->s_fc_ineligible_tid = 0;
+>  
+> @@ -1377,6 +1382,110 @@ static void test_fc_track_inode_and_range(struct kunit *test)
+>  	ctx->journal.j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
+>  }
+>  
+> +static void test_fc_non_extent_directory(struct kunit *test)
+> +{
+> +	struct fc_test_ctx *ctx = test->priv;
+> +	struct super_block *sb = ctx->sb;
+> +	struct ext4_sb_info *sbi = ctx->sbi;
+> +	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
+> +	struct ext4_inode_info *ei = EXT4_I(dir);
+> +
+> +	/* Extent directories remain eligible even in journal-data mode. */
+> +	ctx->running_txn.t_tid = 10;
+> +	ctx->journal_mode = EXT4_INODE_JOURNAL_DATA_MODE;
+> +	ext4_fc_track_inode(&ctx->handle, dir);
+> +	KUNIT_EXPECT_FALSE(test,
+> +			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+> +
+> +	/* Inline directories retain their existing tracking behavior. */
+> +	ext4_clear_inode_flag(dir, EXT4_INODE_EXTENTS);
+> +	ext4_set_inode_flag(dir, EXT4_INODE_INLINE_DATA);
+> +	ext4_set_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
+> +	ei->i_inline_off = 164;
+> +	ext4_fc_track_inode(&ctx->handle, dir);
+> +	ext4_fc_track_range(&ctx->handle, dir, 0, 1);
+> +	KUNIT_EXPECT_FALSE(test,
+> +			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+> +
+> +	/* After inline data is removed, an indirect directory is ineligible. */
+> +	ext4_clear_inode_flag(dir, EXT4_INODE_INLINE_DATA);
+> +	ext4_clear_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
+> +	ei->i_inline_off = 0;
+> +	ext4_fc_track_inode(&ctx->handle, dir);
+> +	KUNIT_EXPECT_TRUE(test,
+> +			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+> +	KUNIT_EXPECT_EQ(test,
+> +			sbi->s_fc_stats.fc_ineligible_reason_count
+> +				[EXT4_FC_REASON_NON_EXTENT],
+> +				1U);
+> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 10U);
+> +
+> +	/* A later range update must advance the recorded ineligible TID. */
+> +	ctx->running_txn.t_tid = 11;
+> +	ext4_fc_track_range(&ctx->handle, dir, 2, 3);
+> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
+> +
+> +	/* Cleanup of the older TID must preserve the newer ineligible state. */
+> +	ext4_fc_cleanup_test(&ctx->journal, 1, 10);
+> +	KUNIT_EXPECT_TRUE(test,
+> +			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
+> +
+> +	ext4_fc_cleanup_test(&ctx->journal, 1, 11);
+> +	KUNIT_EXPECT_FALSE(test,
+> +			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 0U);
+> +
+> +	ext4_set_inode_flag(dir, EXT4_INODE_EXTENTS);
+> +}
+> +
+> +static void test_fc_non_extent_create(struct kunit *test)
+> +{
+> +	struct fc_test_ctx *ctx = test->priv;
+> +	struct super_block *sb = ctx->sb;
+> +	struct ext4_sb_info *sbi = ctx->sbi;
+> +	struct inode *file = get_mock_inode(ctx, TEST_FILE2_INO);
+> +	struct dentry dentry;
+> +
+> +	ext4_clear_inode_flag(file, EXT4_INODE_EXTENTS);
+> +	init_mock_dentry(&dentry, NULL, "create-only", file, sb);
+> +
+> +	ext4_fc_track_create(&ctx->handle, &dentry);
+> +
+> +	KUNIT_EXPECT_TRUE(test,
+> +			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+> +	KUNIT_EXPECT_EQ(test,
+> +			sbi->s_fc_stats.fc_ineligible_reason_count
+> +				[EXT4_FC_REASON_NON_EXTENT],
+> +				1U);
+> +	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
+> +	KUNIT_EXPECT_TRUE(test,
+> +			  list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
+> +}
+> +
+> +static void test_fc_whiteout_create(struct kunit *test)
+> +{
+> +	struct fc_test_ctx *ctx = test->priv;
+> +	struct ext4_sb_info *sbi = ctx->sbi;
+> +	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
+> +	struct inode *file = get_mock_inode(ctx, TEST_FILE1_INO);
+> +	struct inode *whiteout = get_mock_inode(ctx, TEST_WHITEOUT_INO);
+> +	struct dentry parent, old;
+> +
+> +	/* The old dentry still names the regular file during a whiteout rename. */
+> +	init_mock_dentry(&parent, NULL, "dir", dir, ctx->sb);
+> +	init_mock_dentry(&old, &parent, "old", file, ctx->sb);
+> +	__ext4_fc_track_create(&ctx->handle, whiteout, &old);
+> +
+> +	KUNIT_EXPECT_TRUE(test,
+> +			  ext4_test_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE));
+> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, ctx->running_txn.t_tid);
+> +	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_ineligible_reason_count
+> +			[EXT4_FC_REASON_NON_EXTENT], 1U);
+> +	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
+> +	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
+> +}
+> +
+>  /* =========================================================================
+>   * 4. Dentry Update Tracking and Inode Deletion (ext4_fc_del)
+>   * =========================================================================
+> @@ -2458,6 +2567,45 @@ static void test_fc_replay_inode_and_dentries(struct kunit *test)
+>   * =========================================================================
+>   */
+>  
+> +static void test_fc_replay_non_extent_ranges(struct kunit *test)
+> +{
+> +	struct fc_test_ctx *ctx = test->priv;
+> +	struct ext4_sb_info *sbi = ctx->sbi;
+> +	struct ext4_fc_replay_state *state = &sbi->s_fc_replay_state;
+> +	struct inode *inode = get_mock_inode(ctx, TEST_FILE1_INO);
+> +	struct ext4_fc_add_range add = { .fc_ino = cpu_to_le32(TEST_FILE1_INO) };
+> +	struct ext4_fc_del_range del = {
+> +		.fc_ino = cpu_to_le32(TEST_FILE1_INO),
+> +		.fc_len = cpu_to_le32(1),
+> +	};
+> +	struct ext4_extent *ex = (struct ext4_extent *)add.fc_ex;
+> +	u32 crc = 0;
+> +
+> +	ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
+> +	sync_inode_to_raw(find_slot(ctx, inode));
+> +
+> +	/* Reject both tags before recording the inode or looking up blocks. */
+> +	ctx->fail_map_blocks = -EIO;
+> +	ex->ee_len = cpu_to_le16(1);
+> +	ext4_ext_store_pblock(ex, 300);
+> +	KUNIT_ASSERT_TRUE(test, ext4_fc_add_tlv_test(ctx->sb, EXT4_FC_TAG_ADD_RANGE,
+> +						    sizeof(add), (u8 *)&add, &crc));
+> +	state->fc_replay_num_tags = 1;
+> +	KUNIT_EXPECT_EQ(test, ext4_fc_replay_test(&ctx->journal, &ctx->fc_bhs[0],
+> +						  PASS_REPLAY, 0, 10),
+> +			-EFSCORRUPTED);
+> +	KUNIT_EXPECT_EQ(test, state->fc_modified_inodes_used, 0);
+> +
+> +	sbi->s_fc_bytes = 0;
+> +	KUNIT_ASSERT_TRUE(test, ext4_fc_add_tlv_test(ctx->sb, EXT4_FC_TAG_DEL_RANGE,
+> +						    sizeof(del), (u8 *)&del, &crc));
+> +	state->fc_replay_num_tags = 1;
+> +	KUNIT_EXPECT_EQ(test, ext4_fc_replay_test(&ctx->journal, &ctx->fc_bhs[0],
+> +						  PASS_REPLAY, 0, 10),
+> +			-EFSCORRUPTED);
+> +	KUNIT_EXPECT_EQ(test, state->fc_modified_inodes_used, 0);
+> +}
+> +
+>  static void test_fc_replay_ranges_and_end_to_end(struct kunit *test)
+>  {
+>  	struct fc_test_ctx *ctx = test->priv;
+> @@ -2692,6 +2840,9 @@ static struct kunit_case fast_commit_test_cases[] = {
+>  	KUNIT_CASE(test_fc_init_and_eligibility),
+>  	KUNIT_CASE(test_fc_mark_ineligible),
+>  	KUNIT_CASE(test_fc_track_inode_and_range),
+> +	KUNIT_CASE(test_fc_non_extent_directory),
+> +	KUNIT_CASE(test_fc_non_extent_create),
+> +	KUNIT_CASE(test_fc_whiteout_create),
+>  	KUNIT_CASE(test_fc_track_dentry_and_del),
+>  	KUNIT_CASE(test_fc_reserve_space_and_tlv_writing),
+>  	KUNIT_CASE(test_fc_snapshot_inode_and_ranges),
+> @@ -2699,6 +2850,7 @@ static struct kunit_case fast_commit_test_cases[] = {
+>  	KUNIT_CASE(test_fc_commit_paths),
+>  	KUNIT_CASE(test_fc_replay_regions_and_scan),
+>  	KUNIT_CASE(test_fc_replay_inode_and_dentries),
+> +	KUNIT_CASE(test_fc_replay_non_extent_ranges),
+>  	KUNIT_CASE(test_fc_replay_ranges_and_end_to_end),
+>  	{}
+>  };
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 9beb423b208f..e1152fc3c0e3 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+> @@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
+>  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+>  }
+>  
+> +/*
+> + * Fast commit replay requires extent-based block mappings, except for
+> + * inline-data inodes, which have dedicated replay handling.
+> + */
+> +static bool ext4_fc_inode_format_supported(struct inode *inode)
+> +{
+> +	return ext4_has_inline_data(inode) ||
+> +	       ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
+> +}
+> +
+>  /*
+>   * Wait for an inode fast-commit state bit to clear while dropping the
+>   * fast-commit lock around schedule().
+> @@ -544,6 +554,15 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
+>  	struct __track_dentry_update_args args;
+>  	int ret;
+>  
+> +	if (!ext4_fc_inode_format_supported(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+> +		return;
+> +	}
+> +
+> +	if (!ext4_fc_eligible(inode->i_sb))
+> +		return;
+> +
+>  	args.dentry = dentry;
+>  	args.op = EXT4_FC_TAG_CREAT;
+>  
+> @@ -554,10 +573,7 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
+>  
+>  void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
+>  {
+> -	struct inode *inode = d_inode(dentry);
+> -
+> -	if (ext4_fc_eligible(inode->i_sb))
+> -		__ext4_fc_track_create(handle, inode, dentry);
+> +	__ext4_fc_track_create(handle, d_inode(dentry), dentry);
+>  }
+>  
+>  /* __track_fn for inode tracking */
+> @@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
+>  {
+>  	int ret;
+>  
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (S_ISDIR(inode->i_mode)) {
+> +		if (!ext4_fc_inode_format_supported(inode))
+> +			ext4_fc_mark_ineligible(inode->i_sb,
+> +						EXT4_FC_REASON_NON_EXTENT,
+> +						handle);
+>  		return;
+> +	}
+>  
+>  	if (ext4_should_journal_data(inode)) {
+>  		ext4_fc_mark_ineligible(inode->i_sb,
+> -					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
+> +					EXT4_FC_REASON_INODE_JOURNAL_DATA,
+> +					handle);
+> +		return;
+> +	}
+> +
+> +	if (!ext4_fc_inode_format_supported(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+>  	}
+>  
+> @@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+>  	struct __track_range_args args;
+>  	int ret;
+>  
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (!ext4_fc_inode_format_supported(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+> +	}
+>  
+> -	if (!ext4_fc_eligible(inode->i_sb))
+> +	if (S_ISDIR(inode->i_mode))
+>  		return;
+>  
+>  	if (ext4_has_inline_data(inode)) {
+> @@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+>  		return;
+>  	}
+>  
+> +	if (!ext4_fc_eligible(inode->i_sb))
+> +		return;
+> +
+>  	args.start = start;
+>  	args.end = end;
+>  
+> @@ -2176,6 +2210,11 @@ static int ext4_fc_replay_add_range(struct super_block *sb, u8 *val)
+>  		return 0;
+>  	}
+>  
+> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
+> +		ret = -EFSCORRUPTED;
+> +		goto out;
+> +	}
+> +
+>  	ret = ext4_fc_record_modified_inode(sb, inode->i_ino);
+>  	if (ret)
+>  		goto out;
+> @@ -2299,6 +2338,11 @@ ext4_fc_replay_del_range(struct super_block *sb, u8 *val)
+>  		return 0;
+>  	}
+>  
+> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
+> +		ret = -EFSCORRUPTED;
+> +		goto out;
+> +	}
+> +
+>  	ret = ext4_fc_record_modified_inode(sb, inode->i_ino);
+>  	if (ret)
+>  		goto out;
+> @@ -2726,6 +2770,7 @@ static const char * const fc_ineligible_reasons[] = {
+>  	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
+>  	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
+>  	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
+> +	[EXT4_FC_REASON_NON_EXTENT] = "Unsupported non-extent inode format",
+>  };
+>  
+>  int ext4_fc_info_show(struct seq_file *seq, void *v)
+> diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
+> index 2f77a37fb101..2e13c17a4a59 100644
+> --- a/fs/ext4/fast_commit.h
+> +++ b/fs/ext4/fast_commit.h
+> @@ -100,6 +100,7 @@ enum {
+>  	EXT4_FC_REASON_MIGRATE,
+>  	EXT4_FC_REASON_VERITY,
+>  	EXT4_FC_REASON_MOVE_EXT,
+> +	EXT4_FC_REASON_NON_EXTENT,
+>  	EXT4_FC_REASON_MAX
+>  };
+>  
+> diff --git a/fs/ext4/inode-test.c b/fs/ext4/inode-test.c
+> index 529cab24db48..4fd214014a60 100644
+> --- a/fs/ext4/inode-test.c
+> +++ b/fs/ext4/inode-test.c
+> @@ -2899,6 +2899,60 @@ static void inode_test_get_block_bread_and_walk_buffers(struct kunit *test)
+>   * -------------------------------------------------------------------------
+>   */
+>  
+> +static void inode_test_fc_iomap_datasync(struct kunit *test)
+> +{
+> +	static const struct {
+> +		bool extents;
+> +		bool ineligible;
+> +		tid_t committed;
+> +		bool dirty;
+> +	} cases[] = {
+> +		/* i_datasync_tid is 11 and the inode is off the FC list. */
+> +		{ true,  false, 10, false },
+> +		{ true,  true,  10, true  },
+> +		{ false, true,  10, true  },
+> +		{ false, false, 10, true  },
+> +		{ false, true,  11, false },
+> +	};
+> +	struct inode_test_ctx *ctx = inode_test_setup(test);
+> +	struct inode *inode = &ctx->ei.vfs_inode;
+> +	struct iomap iomap = {}, srcmap = {};
+> +	unsigned int flags = IOMAP_WRITE | IOMAP_DIRECT;
+> +	journal_t *journal;
+> +	int i, err;
+> +
+> +	journal = kunit_kzalloc(test, sizeof(*journal), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, journal);
+> +	set_opt2(ctx->sb, JOURNAL_FAST_COMMIT);
+> +	i_size_write(inode, 4096);
+> +	ctx->ei.i_disksize = 4096;
+> +	down_write(&ctx->ei.i_data_sem);
+> +	ext4_es_insert_extent(inode, 0, 1, INODE_TEST_DATA_BLK0,
+> +			      EXTENT_STATUS_WRITTEN, 0);
+> +	up_write(&ctx->ei.i_data_sem);
+> +	ctx->sbi.s_journal = journal;
+> +	ctx->ei.i_datasync_tid = 11;
+> +	KUNIT_ASSERT_TRUE(test, list_empty(&ctx->ei.i_fc_list));
+> +	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+> +		if (cases[i].extents)
+> +			ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
+> +		else
+> +			ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
+> +		if (cases[i].ineligible)
+> +			ext4_set_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE);
+> +		else
+> +			ext4_clear_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE);
+> +		journal->j_commit_sequence = cases[i].committed;
+> +
+> +		err = ext4_iomap_begin(inode, 0, 4096, flags, &iomap, &srcmap);
+> +		KUNIT_ASSERT_EQ(test, err, 0);
+> +		KUNIT_EXPECT_EQ(test, iomap.type, (u16)IOMAP_MAPPED);
+> +		KUNIT_EXPECT_EQ_MSG(test, !!(iomap.flags & IOMAP_F_DIRTY),
+> +				    cases[i].dirty, "case %d", i);
+> +	}
+> +	ctx->sbi.s_journal = NULL;
+> +}
+> +
+>  static void inode_test_iomap_and_atomic_writes(struct kunit *test)
+>  {
+>  	struct inode_test_ctx *ctx = inode_test_setup(test);
+> @@ -3762,6 +3816,7 @@ static struct kunit_case ext4_inode_test_cases[] = {
+>  	KUNIT_CASE(inode_test_da_bigalloc_clusters),
+>  	KUNIT_CASE(inode_test_map_blocks_paths),
+>  	KUNIT_CASE(inode_test_get_block_bread_and_walk_buffers),
+> +	KUNIT_CASE(inode_test_fc_iomap_datasync),
+>  	KUNIT_CASE(inode_test_iomap_and_atomic_writes),
+>  	KUNIT_CASE(inode_test_trans_credits_and_disksize),
+>  	KUNIT_CASE(inode_test_zero_partial_and_eof),
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d3..6fe96724167d 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -3684,9 +3684,16 @@ static bool ext4_inode_datasync_dirty(struct inode *inode)
+>  		if (jbd2_transaction_committed(journal,
+>  			EXT4_I(inode)->i_datasync_tid))
+>  			return false;
+> -		if (test_opt2(inode->i_sb, JOURNAL_FAST_COMMIT))
+> -			return !list_empty(&EXT4_I(inode)->i_fc_list);
+> -		return true;
+> +		/*
+> +		 * Indirect mappings are never fast committed. Other inodes
+> +		 * can also skip FC tracking while the filesystem is ineligible.
+> +		 * Neither case can use an empty FC list as proof of durability.
+> +		 */
+> +		if (!test_opt2(inode->i_sb, JOURNAL_FAST_COMMIT) ||
+> +		    !ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) ||
+> +		    ext4_test_mount_flag(inode->i_sb, EXT4_MF_FC_INELIGIBLE))
+> +			return true;
+> +		return !list_empty(&EXT4_I(inode)->i_fc_list);
+>  	}
+>  
+>  	mmb = ext4_i_metadata_bhs(inode);
+> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+> index 92048da9dae4..0afa482580b7 100644
+> --- a/include/trace/events/ext4.h
+> +++ b/include/trace/events/ext4.h
+> @@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
+> +TRACE_DEFINE_ENUM(EXT4_FC_REASON_NON_EXTENT);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
+>  
+>  #undef EM
+> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+>  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+>  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+>  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
+> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
+> +		{ EXT4_FC_REASON_NON_EXTENT,		"NON_EXTENT"})
+>  
+>  TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
+>  TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
+> @@ -2911,7 +2913,7 @@ TRACE_EVENT(ext4_fc_stats,
+>  	),
+>  
+>  	TP_printk("dev %d,%d fc ineligible reasons:\n"
+> -		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u"
+> +		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, "
+>  		  "num_commits:%lu, ineligible: %lu, numblks: %lu",
+>  		  MAJOR(__entry->dev), MINOR(__entry->dev),
+>  		  FC_REASON_NAME_STAT(EXT4_FC_REASON_XATTR),
+> @@ -2924,6 +2926,10 @@ TRACE_EVENT(ext4_fc_stats,
+>  		  FC_REASON_NAME_STAT(EXT4_FC_REASON_FALLOC_RANGE),
+>  		  FC_REASON_NAME_STAT(EXT4_FC_REASON_INODE_JOURNAL_DATA),
+>  		  FC_REASON_NAME_STAT(EXT4_FC_REASON_ENCRYPTED_FILENAME),
+> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MIGRATE),
+> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_VERITY),
+> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MOVE_EXT),
+> +		  FC_REASON_NAME_STAT(EXT4_FC_REASON_NON_EXTENT),
+>  		  __entry->fc_commits, __entry->fc_ineligible_commits,
+>  		  __entry->fc_numblks)
+>  );
+> -- 
+> 2.34.1
+> 
 -- 
-2.56.1
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
