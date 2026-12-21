@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797866143;
-	b=zs5r5Z70aCK1uPCbqGQ4pzJmB1+Z/rKVOBkHiU387XuppSIWLoCnkOWHOpzgNOPgGfid
-	 wVN9mVma8Af40Wr6NU9MClQZJ235Jxa4JxTEeo7yOyuES75PoQoI96vWlkHtH+Z5mSF6a
-	 Ms2E71pJ8/X0JPqPtG2WaRrjIzZ8ItFIV3zCno63+8UMzCFD051LdFjORnGT0ku3tVCUJ
-	 1vvgsmsAZQ0Fj28dqK4E5zgMws/AcngXdZvjrkoMgkZyfZ+2olH9SNJsK429gPeaWgUZ9
-	 A1eGeCEZ754OjPRcPHjclvy82XFbcq/Y7SNGDTS1pl83pS98vejFsWbxbU70XXugNpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866143;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-	b=m2jSm+C1hfuBfmnyjX3JoOX1+qoBOJvp4IR25nhoIj1JjLqvYEk5naMIe9arxl4AgW51
-	 Fy77O892cxhkrfRx7pVIUpltS09p+6PdfmKpEgQ42ESGfIosYgisGRhHHUz59NDN7EVOE
-	 75TkrFkCPUdxdzuydFXHOv6o8vpM2UaVbU6EH6UBF4PKGm+gKhw3CqveGnymJ909oLl1N
-	 G76D9aY8cY7DjyoslhNEDSM1C2kBfvtriKIgPDYWWdgqCNU2AX/YNMcm93PYCQomA11eI
-	 x0SqOiYQOoXhjXYJjffrnsHSW6f8EZ/eYVVqfnzaxno1J+jbQFar10ejZX315Pq6rjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVRqfx8S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3259606A337
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3259606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797867806;
+	b=kqjDhGRnXard5WVV3TFlMsmu9HWyn2boPPsm7Er840H+XRaS3W+YwHfs28TV3Ju9/8iy
+	 SGOwsyvGMJib7kfHyJ3BIJGqhpErkBz1knKD7ECUsc0kpTwCG3GA+a6AAf+6R3gvhIDEc
+	 lEY4wTsopUIlqKFCBZ9os1IUOQvKd44TmFSI4T166kLc1E34wHNEY9ixBkSMM52DF4Aqw
+	 JOIFZe+ytGKyULbG9ZFkb9UiCUtqkE3z1cuDd1HQXlwc0j8PagTzYbzyWJG59PP1dGID6
+	 lkLnCgssZv5wTzgSGQUVj9w4IyE8tUXRIsES+Zez56HPnXEMZQJew8uwQ+sxEkx6XUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867806;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Kl6XUiRceZSLYEdYpKLK3qjQW/wkuVNwdZaefTgwYtk=;
+	b=IbCs5LqrwwhdOyasJIRjvzfvuPlbwEmHR7og1pgBK550SHtcMQIiZxyERyf+BExxDD5F
+	 BFs1oMo68hZULDo9/OjOPh5EK1azk/qWpmhCoBDaekvCWBPuof1LKqr17RHUPs/W1Ff4F
+	 Ixj48wePPRVRed51XdeN1yRmgUrrnNOWaSvd4Yh336GBfP24p0gDAsqFVkGd8OztENLNx
+	 wga7/7Wvyqinn/t4AWGZA1PkebuhqUg/elzAbR1KXGCApTbDP6bRF0QEAFFS8W2eN86Gp
+	 s4EpgALoigXfXbuPT5nH25LSAzM/2xxuV5J8BAqelf0lIt8gzVO0YbaplQPES6xQQ5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LtmzqUrQ;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8E24606A31A;
+	Mon, 21 Dec 2026 15:43:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E24606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVRqfx8S
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so2217315e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:15:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797866141; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K7A5WkO/Wm6h6Nc7R/hvb4uapR3vhGYkZFmTOSSXaWd+p0IKXogwjQFz62XtXI2sI2
-         o01KAVOAjKpN3YPFA8+gXhqMmc61Rp0RayJKqgTE67ECpT2PekUQGZaEFIu5A1TtEBQc
-         xn7ZqXL6/xFQedEGZhHx8NTLAlMa3Pwslay/tG8Wg0y8niwRKOwPijVbuEopgGKrF42Y
-         WYj6uz8lQoV7bw20kF8xAATCniMAx+e4LiRrsbFK4QG+yqlM9tyLq/pY+Peso0xqn4C3
-         gItOT6XeHuCZepNmGG8THwuiKzeuTO1Q07ZL4CLjuxBaCAPTSiGHXt6UFDgLS6vvcGRV
-         sc4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-        fh=W8c11IOB57hzLDCySPJaFMKCfZqfnMOYR6jl0ZrFjKE=;
-        b=K+pFxSVUhlP3mUQTIInKyUFvqeY1D19P88UX9v/ORRhCa86AD4rAf/PvQhjTWSgdu0
-         QOMgQ/zKOo+OGQWk4C1Ule1Y/9UQCXPl8WyQ+XS+vtyTLJdvjBj/WgdV2GlO0IWw78oP
-         hExFNrHUYVYkYngR/olYKR+rM17ZJMpo0aCATWYY+E/URfEetKn+Bxjk8CqjfPX4NYgT
-         g6LenL9mAaYOuGAEZCWy+GTYH0Crpv1CjjXUIYK+1oeFuiFWH61PtohErs7lYRTkiUeT
-         NgC0+/rSHinqrcjPpwqI6GaKqss1tEPJ/pDVXMLArkl9oUxSBBFL2F+Aa8Fh9T2tdUE5
-         zY8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LtmzqUrQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797866141; x=1798470941; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-        b=nVRqfx8S/xVzqKFFiVkNeOlwuDyudaiqTg66zkwS7bwDBfxKgwtk+99KWeRfyXLA/T
-         unt9xPMDzH+Jo0jus9oxO8JMLxmhRtHhCqfbelccgUIRee0bIq8/gN5dWphhOK7fBdUx
-         YX6jwhJwGfAN1zAyMmzcM/UUHprWnls3D79LS7Xv59OxUCG0L7TA0NdDEfkptzCw4O1t
-         fWl19GmS8aKIo307WWFXBqvmFGiqaSgk7pgULV1ZAkCrzXB3QubtT0bnerHjZ9J5MwsE
-         MFypRNZZ3Bq6tsmYRnQ6TCG7VQ7amoEJdbBC18Ve/GF0MQTAwMgc9PR2JY4fi9i8t9cz
-         5FkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797866141; x=1798470941;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FOuHU06YyLBAOHKP1GdR13vySGWkqYfK37zotJfXkCA=;
-        b=HOHPrLbNdTtowD9qr0+K4Q6tIuFjGydM4KmFNpW+EBr0g/91D47XBH+CE0Li0kvLm7
-         K0kmq1vg424lNnozUPkx5PHhtGniP1RQeUslQ3IjzkE/6YjDqmmDuWtxEw8ABWKCoSgG
-         1ftg6hljZCLpMWNBKL9eYNjyeY/paZfpswMiaxumYEKBArVyM6+moT/wjBZVnT1U+Ayf
-         h933SU91ccXM2HSnFyjcdD2lk/AA+VZ57m+C+BdhzND9yxmhcF8qWElS2UQpqweOpeTl
-         DT13G6DzmeO3HqEKWW0vwNQFU1Ww/mtbhV46AIvRGsdGmtrJamtjKOLbZEgMAsZX3jFu
-         PYEw==
-X-Forwarded-Encrypted: i=1; AL+hErGfl7LhjkRvgD5Rq2K6U9jpb8SqHdXdLhkDILALh15KKLMSricLLbtFZBpZ/qASC4BTD8eetN6gUMc8cu0WG4v5QTE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtzi7HbQg/0aNPj/8Y6QpjLbU3+2AKDo27sTOT+XzXo937PhZx
-	ckb1S4qELEwc6xenCh5lk3YCgiJPN+cGkez0nonR3l54tV3rt89DT95qg0t5fJUasQ59vqDSqUI
-	ZYSWY3BEHABF29x9+k+HWbfwwwJfiI3Y=
-X-Gm-Gg: AZFdTZf/SHJ9zP1JNgNXoqhkB56LYZ/xvJvSbyr9gjhfS34fF/4FHCu7NNz0chnxQi3
-	7bdjQVNdAHUEBRV+ruo8XiN44J4izcm6HyntfOIjpT3w4vzbo4d/6ZBsJBj1UrEFZ9X7lXiKM3H
-	zL689GobUDxAL1scRgon56hjsUxOYSHhb/fPcaCV4sf6/GRDOpDB5Wuqx9r8diCw4wF6/uNUa2t
-	T0/O5xqLAX9lAM8Ky5thT5e6ac5McpHf/AvfLYf3U532HvweLVlEftXThqjQcVN+qM1+lRA46Zd
-	jrA9jykOPYKMP25ZK+F7GE7BwOcGwjxApGnhswPppmYn6jK48IVXy/6QvbJGmuYVc+hzc3JF4co
-	ajj3RiE/LQo6Qisttc7LZyJ978eqgEuQdjMRTLGukbHQqw1pzbjXCD1oBxDNbozv/6Oe+5WeD9S
-	RTErN5YUZZ3VdWyFpY+gCr8nKCfxDi+m1gCrYov4M6rsaOu4CzLb5md9WHOEBN5dkjqphFND5Xf
-	t/nVdPbgFTmCCU0x8EJmOgVhw==
-X-Received: by 2002:a05:600c:4ed1:b0:4bd:c706:71c6 with SMTP id
- 5b1f17b1804b1-4bdcce28fa0mr5660985e9.7.1797866141067; Mon, 21 Dec 2026
- 07:15:41 -0800 (PST)
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=Kl6XUiRceZSLYEdYpKLK3qjQW/wkuVNwdZaefTgwYtk=;
+	b=LtmzqUrQQHTL+BYISdiqQQdphiHkIWqc7aMsK0hOhL6OglO7KZs5G3s3or5Ngu
+	JqfUbEoxs7Q1/TEQMAd5dyfDqb3eqLLMhEkoivOFIxJ3O9rQOYg6uzKCmoZWerby
+	MrCapIWSMIYWf4Z1xq3aSnK8DKPObTatkMOJwC+UKqn5Q=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgAH_BYZSSlrzXOLAA--.52730S2;
+	Mon, 21 Dec 2026 23:43:21 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wBH9FkWSSlrFwwyAQ--.47154S2;
+	Mon, 21 Dec 2026 23:43:20 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To:
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing/hwlat: fix lock order between cpus_read_lock and
+ hwlat_data.lock
+Date: Mon, 21 Dec 2026 23:43:18 +0800
+Message-ID: <179786779898.243262.12154394729774985341@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,216 +63,83 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217205838.42752-1-ravis.opensrc@gmail.com> <20261220193709.65224-1-ravis.opensrc@gmail.com>
-In-Reply-To: <20261220193709.65224-1-ravis.opensrc@gmail.com>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Mon, 21 Dec 2026 23:15:00 +0800
-X-Gm-Features: Aa3M54pVEVyjFWNPfjMtfIO9bD_ANQjzLd8AXGTk9DNQSh_B_VWtctjsfGPvn-E
-Message-ID: <CAN_Opa8Xy7GbqTttUfL70C2-gTRFAONNTP5ShFUx=+SHVj29pQ@mail.gmail.com>
-Subject: Re: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
-	linux-mm@kvack.org, rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:Bw4BCgAH_BYZSSlrzXOLAA--.52730S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrWxKF4UGF4xKFW3ZF1xGrg_yoW8ur45pr
+	ZxKr9xKrs8GF40va48uayxu348G3yUWayUGFWkX3Z3ZF1jqr42vFZ7tF98X3WYvFyfZrZx
+	WF45Z3sYv3yDXF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBIb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
+	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
+	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
+	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUjjNt3UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGsn9OU-2AABs9
 
-On Mon, Dec 21, 2026 at 3:37=E2=80=AFAM Ravi Jonnalagadda
-<ravis.opensrc@gmail.com> wrote:
->
-> With the temporal goal tuner, the effective size quota only tells
-> whether a quota goal is met.  It does not tell how close the goal's
-> current value is to its target value.  User-space tools that adjust
-> goals at runtime need that to know whether a change has settled, and
-> the live current value of a DAMON-measured metric such as
-> node_eligible_mem_bp is not read back through sysfs;
-> goals/<G>/current_value only stages user_input values.
->
+hwlat_hotplug_workfn() acquires hwlat_data.lock before cpus_read_lock().
+However, stop_single_kthread() and stop_per_cpu_kthreads() hold
+cpus_read_lock() while calling kthread_stop(), and hwlat_cpu_die() calls
+stop_cpu_kthread() -> kthread_stop() under the CPU hotplug write lock,
+waiting for kthread_fn() which acquires hwlat_data.lock.  This creates an
+AB-BA lock inversion between cpu_hotplug_lock and hwlat_data.lock.
 
-Hi Ravi,
+Acquire cpus_read_lock() before hwlat_data.lock in
+hwlat_hotplug_workfn() so the lock order matches CPU hotplug teardown
+and the stop_*_kthread() paths.
 
-> Add a tracepoint emitted for each quota-goal evaluation, carrying
-> context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), and the
-> goal's current_value.  The current value is the one used for the score,
-> after complement handling.  context_idx is zero, as for the other DAMOS
-> tracepoints.  The indices let user-space tools associate the value with
-> the goal configuration they supplied.
->
+Fixes: ba998f7d9531 ("trace/hwlat: Support hotplug operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-Keeping this consistent with damos_esz and damos_before_apply
-makes sense to me. Thanks for addressing my comments on v1.
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Thank you very much for your time and review.
 
-> Document the tracepoint in the usage guide,
-> including its fields and current_value units.
->
-> Suggested-by: SJ Park <sj@kernel.org>
-> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-> ---
-> Changes from v2:
-> - Drop metric, target_value, nid and memcg_id. Keep the
->   context, scheme and goal indices and current_value; users
->   know the dropped values from their settings.
-> - Use trace_call__damos_quota_goal() under the enabled check,
->   as Steven Rostedt suggested.
-> - Drop the redundant comment and wrap TP_printk.
->  Documentation/admin-guide/mm/damon/usage.rst | 37 +++++++++++++++++---
->  include/trace/events/damon.h                 | 26 ++++++++++++++
->  mm/damon/core.c                              | 19 ++++++++++
->  3 files changed, 77 insertions(+), 5 deletions(-)
->
-> diff --git a/Documentation/admin-guide/mm/damon/usage.rst b/Documentation=
-/admin-guide/mm/damon/usage.rst
-> index 3258139dc1a9..7a906c3d28b5 100644
-> --- a/Documentation/admin-guide/mm/damon/usage.rst
-> +++ b/Documentation/admin-guide/mm/damon/usage.rst
-> @@ -1077,8 +1077,9 @@ Tracepoints for Monitoring Results
->  Users can get the monitoring results via the :ref:`tried_regions
->  <sysfs_schemes_tried_regions>`.  The interface is useful for getting a
->  snapshot, but it could be inefficient for fully recording all the monito=
-ring
-> -results.  For the purpose, two trace points, namely ``damon:damon_aggreg=
-ated``
-> -and ``damon:damos_before_apply``, are provided.  ``damon:damon_aggregate=
-d``
-> +results.  For the purpose, trace points such as
-> +``damon:damon_aggregated`` and ``damon:damos_before_apply`` are
-> +provided.  ``damon:damon_aggregated``
->  provides the whole monitoring results, while ``damon:damos_before_apply`=
-`
->  provides the monitoring results for regions that each DAMON-based Operat=
-ion
->  Scheme (:ref:`DAMOS <damon_design_damos>`) is gonna be applied.  Hence,
-> @@ -1091,9 +1092,7 @@ While the monitoring is turned on, you could record=
- the tracepoint events and
->  show results using tracepoint supporting tools like ``perf``.  For examp=
-le::
->
->      # echo on > kdamonds/0/state
-> -    # perf record -e damon:damon_aggregated &
-> -    # sleep 5
-> -    # kill -9 $(pidof perf)
-> +    # perf record -a -e damon:damon_aggregated -- sleep 5
->      # echo off > kdamonds/0/state
->      # perf script
->      kdamond.0 46568 [027] 79357.842179: damon:damon_aggregated: target_i=
-d=3D0 nr_regions=3D11 122509119488-135708762112: 0 864
-> @@ -1123,3 +1122,31 @@ fields are as usual.  It shows the index of the DA=
-MON context (``ctx_idx=3DX``)
->  of the scheme in the list of the contexts of the context's kdamond, the =
-index
->  of the scheme (``scheme_idx=3DX``) in the list of the schemes of the con=
-text, in
->  addition to the output of ``damon_aggregated`` tracepoint.
-> +
-> +Another tracepoint, ``damon:damos_quota_goal``, reports quota
-> +goal evaluation for schemes with automatic quota tuning
-> +goals. It is emitted once per goal each time the scheme's
-> +quota score is evaluated, for example::
-> +
-> +    # perf record -a -e damon:damos_quota_goal -- sleep 5
-> +    # perf script
-> +    kdamond.0 46568 [027] 79357.842179: damon:damos_quota_goal: ctx_idx=
-=3D0 scheme_idx=3D0 goal_idx=3D0 current_value=3D5731
-> +    [...]
-> +
-> +``ctx_idx`` is the index of the DAMON context (currently
-> +always 0), ``scheme_idx`` is the index of the scheme in the
-> +context, and ``goal_idx`` is the index of the goal in the
-> +scheme, matching the ``goals/<G>`` sysfs directory the goal
-> +was configured through. ``current_value`` is the goal's
-> +current value as used for the score, after complement
-> +handling, in the units of the goal's metric: basis points
-> +for the ``*_bp`` metrics, microseconds for
-> +``some_mem_psi_us``, and the user-supplied unit for
-> +``user_input``. Comparing ``current_value`` with the
-> +goal's configured ``target_value`` over time shows how
-> +close the goal is to its target and whether a runtime
-> +change to the goal has settled, which the effective quota
-> +alone does not show. In particular, the live current value
-> +of a DAMON-measured metric such as ``node_eligible_mem_bp``
-> +is not read back through sysfs; ``goals/<G>/current_value``
-> +only stages ``user_input`` values.
-> diff --git a/include/trace/events/damon.h b/include/trace/events/damon.h
-> index 4dfc9467ea4b..adaea64f647c 100644
-> --- a/include/trace/events/damon.h
-> +++ b/include/trace/events/damon.h
-> @@ -74,6 +74,32 @@ TRACE_EVENT(damos_esz,
->                         __entry->esz)
->  );
->
-> +TRACE_EVENT(damos_quota_goal,
-> +
-> +       TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-> +               unsigned int goal_idx, unsigned long current_value),
-> +
-> +       TP_ARGS(context_idx, scheme_idx, goal_idx, current_value),
-> +
-> +       TP_STRUCT__entry(
-> +               __field(unsigned int, context_idx)
-> +               __field(unsigned int, scheme_idx)
-> +               __field(unsigned int, goal_idx)
-> +               __field(unsigned long, current_value)
-> +       ),
-> +
-> +       TP_fast_assign(
-> +               __entry->context_idx =3D context_idx;
-> +               __entry->scheme_idx =3D scheme_idx;
-> +               __entry->goal_idx =3D goal_idx;
-> +               __entry->current_value =3D current_value;
-> +       ),
-> +
-> +       TP_printk("ctx_idx=3D%u scheme_idx=3D%u goal_idx=3D%u current_val=
-ue=3D%lu",
-> +                       __entry->context_idx, __entry->scheme_idx,
-> +                       __entry->goal_idx, __entry->current_value)
-> +);
-> +
->  TRACE_EVENT_CONDITION(damos_before_apply,
->
->         TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-> diff --git a/mm/damon/core.c b/mm/damon/core.c
-> index 5077eaf32a34..120a91fda46f 100644
-> --- a/mm/damon/core.c
-> +++ b/mm/damon/core.c
-> @@ -3906,19 +3906,38 @@ static void damos_set_quota_goal_current_value(st=
-ruct damon_ctx *c,
->                 goal->current_value =3D 0;
->  }
->
-> +static void damos_trace_quota_goal(struct damon_ctx *c, struct damos *s,
-> +               unsigned int goal_idx, struct damos_quota_goal *goal)
-> +{
-> +       unsigned int cidx =3D 0, sidx =3D 0;
-> +       struct damos *siter;
-> +
-> +       damon_for_each_scheme(siter, c) {
-> +               if (siter =3D=3D s)
-> +                       break;
-> +               sidx++;
-> +       }
-> +       trace_call__damos_quota_goal(cidx, sidx, goal_idx,
-> +                       goal->current_value);
-> +}
-> +
->  /* Return the highest score since it makes schemes least aggressive */
->  static unsigned long damos_quota_score(struct damon_ctx *c, struct damos=
- *s)
->  {
->         struct damos_quota_goal *goal;
->         struct damos_quota *quota =3D &s->quota;
->         unsigned long highest_score =3D 0;
-> +       unsigned int goal_idx =3D 0;
->
->         damos_for_each_quota_goal(goal, quota) {
->                 damos_set_quota_goal_current_value(c, s, goal);
-> +               if (trace_damos_quota_goal_enabled())
-> +                       damos_trace_quota_goal(c, s, goal_idx, goal);
->                 highest_score =3D max(highest_score,
->                                 damos_ratio_bp_uncapped(
->                                         goal->current_value,
->                                         goal->target_value));
-> +               goal_idx++;
->         }
->
->         return highest_score;
+Best regards,
+Keqin Zhang
+
+ kernel/trace/trace_hwlat.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
+index 5be9031f1ffe..07b7c39d7a9f 100644
+--- a/kernel/trace/trace_hwlat.c
++++ b/kernel/trace/trace_hwlat.c
+@@ -508,8 +508,8 @@ static void hwlat_hotplug_workfn(struct work_struct *dummy)
+ 	unsigned int cpu = smp_processor_id();
+ 
+ 	mutex_lock(&trace_types_lock);
+-	mutex_lock(&hwlat_data.lock);
+ 	cpus_read_lock();
++	mutex_lock(&hwlat_data.lock);
+ 
+ 	if (!hwlat_busy || hwlat_data.thread_mode != MODE_PER_CPU)
+ 		goto out_unlock;
+@@ -522,8 +522,8 @@ static void hwlat_hotplug_workfn(struct work_struct *dummy)
+ 	start_cpu_kthread(cpu);
+ 
+ out_unlock:
+-	cpus_read_unlock();
+ 	mutex_unlock(&hwlat_data.lock);
++	cpus_read_unlock();
+ 	mutex_unlock(&trace_types_lock);
+ }
+ 
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
