@@ -1,56 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797821392;
-	b=idKiQVRoP1gmY9zxC+Kiue59Bjm1E/bsDQWppsPHrUUAVsMgSCh0RkTmOJw/Zk1FoYLw
-	 YipYZXuBoP8usM1DWmLq9nzvKhdMlaakE4Q6psENehtgo2WelVr7Ju6ScWeRac7LYCFiu
-	 njRlKKRxlizpfSBHRr0QdH0n+pJRf23NCxdY3t8vz6ppNa78meXjojJEGUqTA8onfTfQF
-	 gPgiMnUNlYGNo890ZPP2CxZrzTIt/PwWr3gJYrYNSYVo4xTwYqPtD+g4jOdx9bzStqtYh
-	 tWHuW8gC+nwYuDCs3gAJB2DlYuoA7ECaJOzVXe7EUU7s1LDZhRGPcVVqyGOkK6diMEA==
+	t=1797829966;
+	b=JsDo62pwtLiMHbTdpwM2BSOJ9WY52N02rdx7DvxkY1Zxk1BZ9fG5u2UMO32L9RpO+nEz
+	 a3wbrCIscZE8sxripB40ldJEuFo5Dhdro1hKKWe2lJenzifJQv5ETfZO5PBHvi6br0DeW
+	 6yioGJEfHM3gjvJ60XQfLiap4mNbsvQvZhApoIiKpc8EhGsLpbnzs+oKF+laCIkQcxfrO
+	 P0RkA5dO6WwnxXxvxArm24p17jF/9thDE1SZnmzdO2WmnyMRHJ6QGkfosB9HGPaCEn/Sr
+	 5nOT+zw6I4ivRZyGqKpm/nv8BgXNFb3IHLo/zg3Z5jd6FLAqyZxFNjiYAJFbTlEXh6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821392;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KSrslI2eOhigCE8TvC8HKgiuLtlE4Qo7eZzN9nqUAlY=;
-	b=dq7lGoo8hTmLlIGaRSJ5jooMD/Hs80hSEjcXm2YT2z1BdUGXHCTo2U+1tkqFCeLAFq6+
-	 bG28M0Myvl6VxLO2SlYpOIMQh4nnx/JVTiF0bn8H2KaG+3UfzWmO4pJ6T/lMMFkBje6X3
-	 bWeVNEVhf+fuEP8aAEcotW9a5Ke48nKlSurLusKvPmS7X7f9HZwbkna5qWDPx0+KtL0VK
-	 BQ30Da/0Pb2+R+FlwMx2ppe69YsvLV4x0xLMRJ6zxTuQHMRSuUnWY/8sgTXpa1ouGzZaK
-	 XYYgPMSxp1cZMYtJg1suf3iROFn4XD+FZMuDDmy6Td1ZcTi5iOdQNvXm3gUJ4gPA6IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829966;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=NlWJINlc9snEGc8roNsKt8L/ug2LywqxqGHol6i2l7U=;
+	b=PqC7J+xLds0n5shTSFbFaKOsFjwezpAZAMctP1U/VNZ3GzUjPoexRYimdBrTR7JvcU83
+	 JdmlMbsoZZRYHa8pW8Lfu7WS46Ln85xti3yUZReKavyJbCHghIDMkjFwoMX+vwqu4kmi8
+	 YnuySnfNRNTz8KaTREEus0sTlA/zBeosZcnYtaL9sP+13Xxpz8m1INYWy3SYyuPjiGR3S
+	 VC0IagSTXqH7LJ/CYywiuxKckQU8OkYdKim0YMIvzjqrifmL1Ohh0e93n+NhPaVr8xC94
+	 F76qkh5eqxpV4uQ2W78BhTVjc0wKUjhlio446AtmWWSJx4r8oiKDkn8xn5yFts7j2dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3cM93SC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1933C606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:49:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3cM93SC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDC351F000D9;
-	Mon, 21 Dec 2026 02:49:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797821391;
-	bh=KSrslI2eOhigCE8TvC8HKgiuLtlE4Qo7eZzN9nqUAlY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J3cM93SCL6VSMddmYEoxBHqi3rxIpXJUk31Aj1SU6/6WdEjWCxOl/Az3uNjMqJoud
-	 4r2/KWY0WQoDbFLGQ5z20fIyoJesr04z+wpxs8J9h0vpneFakiBYCiDb5yAxAIb2jm
-	 15ni4a8QIkVI2ot+hSSbX7wPSqE8b/FDf++g1NLhp3/nnHtfNMnOIoLJCULyqu1b9Q
-	 bYKT91qdqr+r2GZdDwZpI+gKuPpvHd2cSKTdd7AJfq1fkl0V/QDlb9y52VOBeCkon8
-	 3H0E5pGY0Am/ogB3Ikye6X0i2DpaIX03EJgCdjuky1ZkbDoqgqCA7GMnEl79i2Werb
-	 t0kP3qUwdKDPA==
-Message-ID: <sashiko-outbox-280877@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tracing: Drop the grace period before resetting a ring
- buffer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
-References: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDAA606A334;
+	Mon, 21 Dec 2026 05:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDAA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowAAHLUYmtShr6Z6BAA--.2313S15;
+	Mon, 21 Dec 2026 13:12:39 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To:
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing: replace smp_mb__after_atomic() with smp_rmb() after
+ atomic_read() in trace_recursion_record.c
+Date: Mon, 21 Dec 2026 05:12:06 -0000
+Message-ID: <179782992659.3852368.12015866900263678465@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,88 +52,84 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 02:49:51 +0000
+X-CM-TRANSID:zQCowAAHLUYmtShr6Z6BAA--.2313S15
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF13Aw48uF4DGr15WFW7Arb_yoW8ZF4fpr
+	s3GrnFkF4vqw4vyas5Cr4FvFyxurW0y34xWa1rJr1fX3s3trW0qryjqr1Yq3WrXFyYkF9Y
+	v3WUA3yFgr45ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52
+	x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWU
+	AwAv7VC2z280aVAFwI0_Cr0_Gr1UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
+	CY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2Iq
+	xVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r
+	126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY
+	6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
+	IE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU5-vKUUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] tracing: buf->time_start sampled before synchronize_rcu() on
-  reset
---
+Replace `smp_mb__after_atomic()` with `smp_mb()` after `atomic_set(&nr_records, -1)` and with `smp_rmb()` after `atomic_read(&nr_records)` in `kernel/trace/trace_recursion_record.c`.
 
-commit da3852ee4e0c0025dcdf8a2ff75315f5f21a14be
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `kernel/trace/trace_recursion_record.c:189`
 
-tracing: Drop the grace period before resetting a ring buffer
+```c
+	guard(mutex)(&recursed_function_lock);
 
-This commit removes the synchronize_rcu() calls from tracing_reset_cpu(),
-tracing_reset_online_cpus(), and tracing_reset_all_cpus(), relying on the
-synchronize_rcu() inside the ring buffer reset helpers.
+	/* If this file was opened for write, then erase contents */
+	if ((file->f_mode & FMODE_WRITE) && (file->f_flags & O_TRUNC)) {
+		/* disable updating records */
+		atomic_set(&nr_records, -1);
+		smp_mb__after_atomic();
+		memset(recursed_functions, 0, sizeof(recursed_functions));
+		smp_wmb();
+		/* enable them again */
+		atomic_set(&nr_records, 0);
+	}
+	if (file->f_mode & FMODE_READ)
+```
 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index f3d603b80a6e2..c7906943d382d 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
+Analysis:
+LKMM combinator misbinding across writer/reader paths in `kernel/trace/trace_recursion_record.c:38,110,189`.
 
-[ ... ]
+Verification:
+Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
 
-> @@ -1570,9 +1567,6 @@ void tracing_reset_online_cpus(struct array_buffer =
-*buf)
-> =20
->  	ring_buffer_record_disable(buffer);
-> =20
-> -	/* Make sure all commits have finished */
-> -	synchronize_rcu();
-> -
->  	buf->time_start =3D buffer_ftrace_now(buf, buf->cpu);
-> =20
->  	ring_buffer_reset_online_cpus(buffer);
-> @@ -1589,9 +1583,6 @@ static void tracing_reset_all_cpus(struct array_buf=
-fer *buf)
-> =20
->  	ring_buffer_record_disable(buffer);
-> =20
-> -	/* Make sure all commits have finished */
-> -	synchronize_rcu();
-> -
->  	buf->time_start =3D buffer_ftrace_now(buf, buf->cpu);
-> =20
->  	ring_buffer_reset(buffer);
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -35,7 +35,7 @@
+ 
+ 	i = atomic_read(&nr_records);
+ 	/* nr_records is -1 when clearing records */
+-	smp_mb__after_atomic();
++	smp_rmb();
+ 	if (i < 0)
+ 		return;
+ 
+@@ -107,7 +107,7 @@
+ 	 * be recorded again.
+ 	 */
+ 	i = atomic_read(&nr_records);
+-	smp_mb__after_atomic();
++	smp_rmb();
+ 	if (i < 0)
+ 		cmpxchg(&recursed_functions[index].ip, ip, 0);
+ 	else if (i <= index)
+@@ -186,7 +186,7 @@
+ 	if ((file->f_mode & FMODE_WRITE) && (file->f_flags & O_TRUNC)) {
+ 		/* disable updating records */
+ 		atomic_set(&nr_records, -1);
+-		smp_mb__after_atomic();
++		smp_mb();
+ 		memset(recursed_functions, 0, sizeof(recursed_functions));
+ 		smp_wmb();
+ 		/* enable them again */
 
-[Severity: Medium]
-Can sampling buf->time_start before the helper's synchronize_rcu() let
-pre-reset events survive a reset and bypass tracing_iter_reset() filtering?
-
-Previously, the outer synchronize_rcu() ensured in-flight writers finished
-before buf->time_start was recorded.  Without it, an in-flight writer can
-stamp an event with ts >=3D buf->time_start, and if that CPU goes offline
-before ring_buffer_reset_online_cpus() scans online CPUs, it is not reset:
-
-CPU0                              CPU1
-                                  ring_buffer_lock_reserve()
-                                    /* record_disabled is 0 */
-tracing_reset_online_cpus()
-  ring_buffer_record_disable()
-  buf->time_start =3D
-    buffer_ftrace_now(...)
-                                  __rb_reserve_next()
-                                    info->ts =3D rb_time_stamp(...)
-                                      <-- ts >=3D buf->time_start
-                                  /* CPU1 goes offline */
-  ring_buffer_reset_online_cpus()
-    mutex_lock(&buffer->mutex)
-    for_each_online_buffer_cpu()
-      /* skips offline CPU1 */
-
-Neither caller holds cpus_read_lock(), and trace readers still scan offline
-CPUs via for_each_tracing_cpu().  Because tracing_iter_reset() stops skippi=
-ng
-entries once ts >=3D time_start, stale pre-reset events on that CPU can leak
-into post-reset trace output.
-
-Moving the buf->time_start assignment after ring_buffer_reset_online_cpus()
-and ring_buffer_reset(), while recording is still disabled, restores the
-original ordering without adding a second grace period.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-feat-trace=
--reset-gp-v1-1-5b784e7137c2@linux.dev?part=3D1
