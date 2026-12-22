@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949231;
-	b=vZHfCnqyDKdgLvY6Hr7k/K1EG20uS+lun2/nyCQii5D/n9h9qtL33fkoOOVjQNKS1Zsp
-	 xbMES65lVgf/Xlsqkoo7nnLrrcMsKLCDIgvdBUy0Q8+Aoc+luWigkF6qcfws3cCo6ieo8
-	 J4NHqpPWnAV0V9N6ZNw59ym930cn0tcaf+gkWKP2g9RNwNVcdJXd5NHrG65PtAbmOCEKO
-	 IXBr2eL6Go+nhmsOmElBm45EayYdunig2oQv+CgiazI1oPqt717OE2UKcd9UmJg6m2VoD
-	 i/LihDZasdXKV1DSwQCa4tqBroYulHMXKm0n953cyKJlzCyZ9UkU0x+l2PAJmW7BG6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949231;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
-	 References:MIME-Version:Date:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yNdWn5Uzbq1Ooteq9jcSH60MG/GUqVp0KzOMTdLG3dI=;
-	b=trIjyA9jJzFc5kBHXxqe5WXdiAlkZgJF79SJq4SE6j1tsXX94hgEsHVPMf4zHqXq2wdt
-	 5xBVVEucjHVF+Y6dClqXKqtVjjd7fobVLO0J7w7OM+XJdC2rK9CX4uyxiZSdesxW844cG
-	 o8XYyW0UG5aq1EAAN++ZOSNPMoiKb/rtP+PcYNY1a2VHbbtyvX4FRW46Bq03fvsMTi3d0
-	 J8Ijyw2DTAO4LxkjRH6ztQWX2Am70tJyk/46Yh9NKbkcC3OFqPKcGSG1nsneojO2qifVP
-	 LM52ZZ8HokLYyMyjno/YilBhWNvcXXTaFqk3zcmUdBz2TdoXXNCkYfHaMAqE87LYbPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TLtCqLlR;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797951301;
+	b=iOwcJKhn0g2+Vp0RWvV6ig4hydn4VgiOQaMqypFk5qA1SPgTf3vdWE5+LYB1PFXs88Dz
+	 Vr9lVdJRmsNIhGb7EW8hDMMy2mabTKmVrWpD6tt6va2ShanJ3BtSfZcq4jRaClRpHGlZ6
+	 8An78iYXsVhbSJ/KVz5nbBq2+zRsfYMDgb82YSEGGrfLeTpSkAfeqrn8u9ZqmlQ19dT8u
+	 TdFJShQrvvSSVpQ8wohuCCkcaT74amRdG6r+GqpmrFwWK+pS1bunIMuV9uPKW2lLDIrmO
+	 5mBghwEKa6wuR87pqykpQoDrZKVGyGi6JrhwuZ/DjjABJv2HJlp1iNY9fCl/2SPlNug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951301;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UwXOQuXwPcAef4Vamqft9MjHuRVjESxlY/J3w1EBPJg=;
+	b=0pctFRVAD5t4J338ddLSK0V8Nea+CNxBrPnmWCd0NxJFD5dhw3/6FaeMGLCabSNwheat
+	 2K2q08Eba55AEujEiYoqDKj/HCYu1wlt5/yu4drwfs5loDwHK+Lhbrlu9rlWnZuxtjqie
+	 lzGwVpOvFFAtALumOaV6EvbzRIxZ9lGOBiY3ZFbTSCKapz1GlKLaWD4/jQgUzFSQM9q87
+	 MXInblsYYl6g0y5vjzrnOnV6Y6omYFOMcxyz+lXeIq6ychSqi+h3g8z4aKQmt/BQBlvCI
+	 KHd+Kl7yD8FHS0p5o4SBVXJbRq8JzzXf3sy7gg5A5c8Q4Czs+CsbArMX+fkqT4yW1bQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2tXMw4O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D09606A31A;
+	Tue, 22 Dec 2026 14:55:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2tXMw4O
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797951300;
+	b=VBJzJ9I9wZYYkENvHQVQ2Zd+20byn35rL0BdrURamxDXvPaAN24nDFoDS53yKWMw158a
+	 3X7R2S3p2+Yv/zUaifnUxaAGhCOyYqpdsJOXLb5ZtuV+VFDRYHrHhS/bvxnHlUvG9jlPf
+	 eQvxXBIr0RIuA3upbPfmIp/WIN6d8W0JT+gD7GD4wn6RY++LARjRlLwKHr/bRBIx8RSda
+	 HXPP35XeWV6YbSOwxfLv+5unMM3L/oItfz7dYgwudYiQ48uQpR+NuOfrPgQOqRaSxiY1H
+	 8QoWdE7eFyJKNuv7hNgUw1Ui67nAErVjyRwU6VjrxKz/FZUtzc/3y33hTysuv+a5Pqw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797951300;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UwXOQuXwPcAef4Vamqft9MjHuRVjESxlY/J3w1EBPJg=;
+	b=PYPAVGGJanuOPt7fiFbbHR9UhXL+L/OCALtdp+6uL29Bpj/4vDAb7vuVs4LdSyn5xDsl
+	 QJQ7b42ynkUBHeE+JqP/S9dRpkNyBPpBUM/flZO94+hU56kxpf3YUpJjhWQVutyVDE3Js
+	 mDAt9OFX/LYu789kP5lwwc1n3DByWemvDuV0w52LtOlWfOKghkKsrDJWkgPdlLBllnS4I
+	 +a/Ejxx2wrCxus1b6FLNY6s8WuijDxg0/uVqFgWBEVIqWcS+LlHW5DqwBQyabn3f0LEeF
+	 NRgTO56Wa/trbySZE6cGu560Ebjlz5TSp7jDcLpGLJBZIHlvrRZJMgCM5BU3Ui2uhtw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34909606A333
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 14:20:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34909606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TLtCqLlR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797949230;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yNdWn5Uzbq1Ooteq9jcSH60MG/GUqVp0KzOMTdLG3dI=;
-	b=TLtCqLlRzHyOEPu7jr7YQD4nS1YF6neInDua9AH3AUfQrKY/JQc2gnLZ4kSVsjQ+MrW98J
-	g/FDkVan/L1pcdI83r9aLmFjyjTiCwEZ32enryth8iGnGZS/VeL3TtthKeL9I0w9OsVVN8
-	p/qFRSwDCZc5vm+1f0wwOzpY7T8h3jA=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-164-ZjmndR83Mve5QyPcS4NjSA-1; Tue, 22 Dec 2026 14:20:27 +0000
-X-MC-Unique: ZjmndR83Mve5QyPcS4NjSA-1
-X-Mimecast-MFC-AGG-ID: ZjmndR83Mve5QyPcS4NjSA_1797949226
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bdca524a5fso10228995e9.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 06:20:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797949226; x=1798554026;
-        h=content-transfer-encoding:content-type:date:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yNdWn5Uzbq1Ooteq9jcSH60MG/GUqVp0KzOMTdLG3dI=;
-        b=yq8v54a/0hzQrnDnkMMKJRH2q6DCWwTJpytDsvQV+WbGJamzXoI88mF8gOfdjtbDaF
-         HlpiavggVCaEvS7yEDn8OgzPvKea/kC7ajlbVp8lU/O800t6xFSWrOEpyIhKH8+oBz7y
-         omsqLtvFDChmj0Lh6ym90hrRYQuzIo4nSecaBFDI1wL9qoQvRG5D1OC3oNDdoZzY5cM+
-         r0146EDeF5qsQLwKByqqHvbUkQqNmN/cTvE+IBnLAumiee5cwxXmjuZy/6khIpPSCRML
-         +4vbCo21Ml3GVQJckrSi9eSViDEOlVecLi/f5MQfIWzQtHFJeYyP/ajOq6rwvs17zE4T
-         GR8w==
-X-Forwarded-Encrypted: i=1; AL+hErF6rcxN4g4+v04eMf3UMN3U3LMz9+30r0wtBmsushlDDmaLTVEXRZfSEotXbhfs3kBpBBvYXrPLCPIJEWJOx26hdgo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELiN+BsN+4kfEzOqSBwMxZPv/h8rLM7Oh2O4WSjuN/ow3aQ+CJ
-	JWq5LdPfKMQMij6N1lPn0tvLU/VJE3Xvgebjk+gQBnUY73udpOnbAS0GRTFg23MK75iypCrRX2O
-	giON61EjVS519FEqRXqHeDFLwO6NrLzmSzKsT7+qg8mxRx4H8U1orZMyM3+QOjNX1QGnr/rz3mQ
-	==
-X-Gm-Gg: AZFdTZf/lxjJS74JgNqXpsTg3xqxhqCWynJi1d4PwqmSmqdfSVVI6xoHgUsCztBjtoE
-	qPeRywPzIwVg9CO/ttqjNZ3D0QozYXP7U1MFLp45TENBqJt7YTxtkleTTmSUUdNBC5QYDHw2Gf3
-	1oFmXijLNjw+XCEAJjNi2uNqtm4h5+CXCP77cmF4HJVrZbiyijSYh3VUMzc4sXla5QfHtH1FTPi
-	Rb/o06OpOAvXd8V+jAVp91J5fnrRnox2XrIUNn5r/gxB4cnmB4UgbDvofmQp88cvP5a5fpYipPR
-	7jQdZcff309AG1/apXi6BtBSfOgpdLAM5dygzEHDTTVUf7mEb69fTHvOp8vtxCDwRwly1zHFmVx
-	FlEgqIAYcc6TdRhxBIgXcyYwEuMl2Oe/WnpgjT+bwHzjqm2hVck51rPzpcw==
-X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr41296405e9.0.1797949226409;
-        Tue, 22 Dec 2026 06:20:26 -0800 (PST)
-X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr41295945e9.0.1797949225934;
-        Tue, 22 Dec 2026 06:20:25 -0800 (PST)
-Received: from [127.0.0.1] ([185.168.96.228])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm306261175e9.13.2026.12.22.06.20.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:20:25 -0800 (PST)
-From: "Gabriele Monaco" <gmonaco@redhat.com>
-To: xyangxi5@gmail.com
-Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Nam Cao" <namcao@linutronix.de>, "Wen
- Yang" <wen.yang@linux.dev>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rv: cancel HA timer after RCU grace period in
- da_destroy_storage()
-Message-ID: <hylki-4-6pAVnLt1mjzzctmv@redhat.com>
-In-Reply-To: <20261222120258.2507193-1-xyangxi5@gmail.com>
-References: <20261222102227.2480342-1-xyangxi5@gmail.com>
- <20261222120258.2507193-1-xyangxi5@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2478A1F000D9;
+	Tue, 22 Dec 2026 14:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797951300;
+	bh=UwXOQuXwPcAef4Vamqft9MjHuRVjESxlY/J3w1EBPJg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=i2tXMw4OYRi90WNwG2aK5NVC8N7rDk4KzKniEyq8CACVI7YZGOUJQCTR4/74qQ/7w
+	 gv6wZ5emX9TtY1+G6BmnMrqa7d9KDmc7r7ACkwwhOliCQ16jrdK+M2xWfxTZG+MdQ6
+	 IAkkOnpzRbIpCQz/ZJKmEXnWeZCXbQm/ADO/PkB2Oo9Xp1emK+fTPVNzPJuzOoLuwr
+	 TwqAo5fKUODNo47rgChUVLfkBXHuvWtVMTNHbFT/gg0X5ndyjZAEv85FDYNvE4odKY
+	 HWTFgsnLoYJ0Wx+ftHBHHJDaFU3LDW0j2bCI5E9GLsxQFDnG9hiICsoRahdxd50d1v
+	 iS6R1p7Ey75XQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 72C9556846;
+	Tue, 22 Dec 2026 14:54:59 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 22:54:57 +0800
+Subject: [PATCH] tracing: Fix trigger_data leak on enable_event trigger
+ failure
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -106,51 +83,122 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 14:20:24 +0000
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: KsEG81PONXpE3ZqikQJAi6YE6qN_LeRWPNEW3N-T0Xg_1797949226
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-fix-trace-enable-trigger-leak-v1-1-09060c5bc0a8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTtgxlDEq4iLafobR0uUpIpQe
+ ndHXX6L9xZqqIZGh26hipc1uxdH2HSULloy2EY3yVb6ICJ8tjfPVRMYRYcJDssZlSfojVMMonE
+ 3auz35I9HhQe///H0d3sOV6T5O6V1/QB0unrigQAAAA==
+X-Change-ID: 20261222-fix-trace-enable-trigger-leak-c412a43da468
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797951298; l=3919;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=xr41SjyP5UHkNl2bbIRfgEnYba058dryWB5Xa616BTo=;
+ b=yhjkcWQ00+tpFj196uqHLu/G/5GFWbOrmxFCxtN1Fn3Gpzc3yOr0cbGbaOsp2URkJXzOj7c/e
+ ZxR6ApM21v6Bx+vJqoqdQM1EQheQva5Ti3r2Radv87+WH4LM2GAl8eO
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Yangxi,
-On 22 Dec 2026 at 13:02, Yangxi Xiang wrote:
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-> Thanks for the pointer to [1]. Yes, this is the same issue; I missed
-> the in-flight v9 series when checking linux-next. Please drop my=20
-> patch.
+event_enable_trigger_parse() holds a reference on trigger_data across
+registration, and event_enable_register_trigger() takes another one via
+cmd_ops->init(). If enabling the triggering event then fails, the
+register function unlinks the trigger but keeps its reference, while
+the error path in event_enable_trigger_parse() drops only its own, so
+trigger_data is leaked. The disable_event, enable_hist and disable_hist
+triggers are affected in the same way.
 
-No worries, it didn't land there yet. It's just getting increasingly=20
-complicated to manage disjoint contribution fixing roughly the same=20
-things.
+For example, with an fprobe event whose target module is gone, each
+failing write leaks a trigger_data:
 
-> I chained call_rcu() into kfree_rcu() only to avoid calling
-> timer_delete_sync() from RCU callback context. FWIW, the comment in=20
-> [1]
-> also notes that timer_delete_sync() must not be called there, though
-> ha_monitor_free_env() still calls ha_cancel_timer_sync().
+  cd /sys/kernel/tracing
+  modprobe trace-events-sample
+  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
+  rmmod trace-events-sample
+  echo 'enable_event:sched:sched_switch' > events/fprobes/testfp/trigger
 
-Yeah that's fair, we need to find a better way. The destruction path is=20
-currently a bit sloppy also considering other monitor types.
+kmemleak reports:
 
-I now had a closer look at your solution and I understand what you're=20
-trying to do. Though it's fairly convoluted, assuming it works without=20
-opening new race windows.
-Also mind that hooks are not populated for deterministic automata (DA)=20
-which share the header, so it isn't ideal to add delays to these too.
+  unreferenced object 0xffff000003b9db00 (size 128):
+    backtrace (crc bd4ef4cc):
+      __kmalloc_cache_noprof+0x124/0x244
+      trigger_data_alloc+0x54/0x1bc
+      event_enable_trigger_parse+0x2ac/0x4d4
+      trigger_process_regex+0x18c/0x1dc
+      event_trigger_write+0x88/0xec
 
-The main issue here is how concurrent events can rearm a timer after we=20
-thought we cancelled it, so you're repeating the cancellation.
-The current reliance on the monitoring flag is also brittle in this=20
-context.
-There's already an attempt to make this more robust [1], which is=20
-adding other extra complexity though (new flags).
+On this error path the trigger is not on the trigger list, so nothing
+else references trigger_data. Free it unconditionally with
+trigger_data_free(), as event_trigger_parse() does.
 
-I'm pretty much still thinking about how this is going to look like on=20
-the long run, but I appreciate suggestions.
+Fixes: 15cc78644d00 ("tracing: Fix possible double free in event_enable_trigger_func()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+---
+The issue was found and the changelog edited with an AI coding
+assistant; the fix was made and verified manually.
 
-Thanks,
-Gabriele
+Based on trace/for-next, which includes commit df45ede8c0d6
+("tracing/trigger: Roll back trigger-mode refs on register failure").
+Without that commit, only the first failing write to a trigger file
+leaks, as later writes take the tm_ref fast path (by code inspection).
+This patch does not depend on it.
 
-[1] -=20
-https://lore.kernel.org/lkml/20261201073453.56226-2-gmonaco@redhat.com
+Tested on arm64 and x86_64 QEMU (gcc 12.2.0) with KASAN, PROVE_LOCKING
+and DEBUG_KMEMLEAK:
+- Repeated failing enable_event writes leaked trigger_data objects from
+  event_enable_trigger_parse() in kmemleak before the patch and 0 after
+  on both architectures.
+- On arm64, kmem:kmalloc/kmem:kfree tracing confirmed that 5 failing
+  writes each of enable_event, disable_event, enable_hist and
+  disable_hist freed 0/5 trigger_data objects before and 5/5 after.
+- Adding filtered/duplicate triggers and removing them still work with
+  no KASAN or lockdep reports. ftracetest test.d/trigger gave identical
+  per-test results before and after on both architectures (x86_64: 25
+  passed, 8 failed, 4 unresolved, 8 unsupported; the 8 inter-event hist
+  failures on the minimal busybox setup were pre-existing and not
+  investigated).
+- W=1 build of trace_events_trigger.o is clean (arm64).
+
+Stable kernels were not booted. The same error path exists on v7.4,
+v7.3 and active LTS trees (v6.18 through v6.1). This patch applies
+cleanly to v7.3/v7.4; on v6.18 and older trees, out_free still calls
+kfree(enable_data) (removed in v7.3 by commit a8aaf7445bfc), so
+backports will need that context preserved.
+---
+ kernel/trace/trace_events_trigger.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index af68ded77445..4adaefd11322 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -1859,7 +1859,7 @@ int event_enable_trigger_parse(struct event_command *cmd_ops,
+ 	trace_event_put_ref(event_enable_file->event_call);
+  out_free:
+ 	event_trigger_reset_filter(cmd_ops, trigger_data);
+-	event_trigger_free(trigger_data);
++	trigger_data_free(trigger_data);
+ 
+ 	return ret;
+ }
+
+---
+base-commit: 8adacc632295826572c52e8780d967ad38d6d93f
+change-id: 20261222-fix-trace-enable-trigger-leak-c412a43da468
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
+
+
