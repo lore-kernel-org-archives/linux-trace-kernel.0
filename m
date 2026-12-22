@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937223;
-	b=eXWKri6NBAYe67XY4uxNTZYQaCE/VR9qEr56ys+8p/+J1G+3fBLp5mRJjHnPwIRJrEx6
-	 rZoDDl+0q8Ul3v8Y9/2vCUM6uXl64Os1YIrNG8akb6cekPcdbfSU4P7pj0xYbEyvFeGBq
-	 P+/yu1NremUpp+Dyi1JOxS19FMOsoo1FzhKerv7qXMc9Yffl4B1ONH7Lh7RQq6Kh4SsAX
-	 BBU09hSDMY9eU8I95tjx7SG5UpnZxzRcJ2mqyjpFl3WK/33z/ym5+hW7cb0b2tbM/7S6O
-	 8XwHMTnMjYi4zh1rcnQbGf9rxHZr6IhMUhiL0IpahX8C24G2mQD9Y3pBVIfDNmO0/Zg==
+	t=1797939279;
+	b=ZQ4/9NlaCYAP5BOLIYY+AjlHbCzQDb+D3DX6ws/tMw2v+0ZJvw5+kHwJ8xwWMcHVcGLO
+	 qU1jET4+p8nE16SrcNAyfOyZmY2a5pUdLQo1DNdk7OI5W/6eKbQsFa+PwQDY9RW3Mb8kC
+	 lFVNVnc7t3EHiPsJHHFQVAbfxoCGR0s5oSkh0jWEdFSKbSJCmfW1AMwa8/8NSuDyK2kPt
+	 p583OnE0SpYmCrfdHYMAqGGIIXTfnK6698ynVIRoGF3CIrGAKeApaRj7i16ojfv+cxn8h
+	 IFt/Tr6Rjcx45V5nALm0mRzcmUO4Cg98WuH+LtuWFFK34WqK5pAvF7RxWi9N04Djlug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937223;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2g8MTpU8pdQfBFb/TRAcbOp3boptu/vK4ljSzvLthPc=;
-	b=WA4QV8VfN7JT7slvDNXQjF+BVbCMlHC9kFepiHfGft4LbYsczv8ZunNzDHcygWenAfWB
-	 IiPPcueMf6xQ7oe3yMQC3j0lNgdIA5efNNXYdjSOt7gjgN63UN9R7v4MckRgeSCj9A3iH
-	 6fJpd91veP+d3e6Mk6YDEEcbZDDJ7PcC2rBdRy1XhgLBHzgL0HVWlMWRm4rNztWP6tE4y
-	 EZMbGQP4AkVbuoUyTSS5FCMl9Wp36pAODZtlr8Sb2W6GoKr1yvBt13EmzEMzu9eP2A8ZQ
-	 +FZgxJK3ue6yi2usITJCvfJu3NBgIhR+jy4zzRhcSUuk0F131HbNyMUmQwOgnSm93dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939279;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
+	 References:MIME-Version:Date:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qaPi0KKrgolAQ8E8E7fQr8nBf1JsyVEvJBlEtPjCpzo=;
+	b=VUGLyvx918fsNG394Qz4/0xDtTaCIrdtnfFjlWvvzeyhjh5SKObZ9LW77skvxLbt2CqX
+	 eLUsEyfQTapkdO9f8gqr1c9nUORLlEN3Cl8DFeTCVYde/cNlwE3nGZmhO5l5jK8KHjQAZ
+	 z7sm9Lm0APs8HvvokD628hPrupThBDkM2mBrs4UvTvmrGueBFGTaSykQ7EqE3O0hjKjhU
+	 A9M7PCroe9r5teCmvXdOlOxSaXa+Byfnxu3NTwLkYGP0AydFei3EVxhEeRU7nqj/hSAkt
+	 vNk8lbrRnGgwa01ppuTsRzT7ypc6BzjSWrW4seFLdABfM2GasOPSynh799zJEqxsJcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQrKeoc0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cUgGIKF7;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D61606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3FD606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 11:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C3FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQrKeoc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 153301F000DA;
-	Tue, 22 Dec 2026 11:00:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797937223;
-	bh=2g8MTpU8pdQfBFb/TRAcbOp3boptu/vK4ljSzvLthPc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cQrKeoc0SHYZHHtavopLcmuPy0i14qpn5A9LjUc6nJ6Ao3GFLO/zQVbGJS7N17CPf
-	 MvRtDfCZpbY4nBTLrhYwwgyvI+N6iv9CujloMDnYxsc/WOeeOSyfTd5DX82UO9ISYz
-	 tTmnljyWjs04veQegiIS1OYf9/mf607Y+gzZM1XqKJ+25fwwSWIzcnSHtM7brvQG0I
-	 mhU6dIOErykPzyEDM/oRpG9rdfP4uSLBzzqMzIIwcjXNcZFoKLfFQWyxiJcKtQpowc
-	 PYx13YEHt5oJngQl4RU5ssMa9rKM7Sru5+u9LgbRc84wflfo5WgRw+8f0bPkBcNUR+
-	 nLMLdGMfuYmig==
-Message-ID: <sashiko-outbox-284173@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] driver core: add device_shutdown tracepoints
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sangmoon Kim" <sangmoon.kim@samsung.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261222105026.10340-1-sangmoon.kim@samsung.com>
-References: <CGME20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48@epcas1p2.samsung.com>
- <20261222105026.10340-1-sangmoon.kim@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cUgGIKF7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797939277;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qaPi0KKrgolAQ8E8E7fQr8nBf1JsyVEvJBlEtPjCpzo=;
+	b=cUgGIKF7NhTyy+B6Q7Wlr5nKhRrt7j40DncMSAoVhE53Ly++VMt61BNev+SlSG7v6N5Crx
+	DaazzfBejVms0qPdUVzLodXPSGyYbzfjP4ZbKPDPq9DH+8ERMFbpyoC77/xIjIszQVkqzC
+	J8DIla8/KWHFfKF4KlDRM5PFFwkGTk0=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-446-tPfB9wIvMS-DjRuZkCSqHg-1; Tue, 22 Dec 2026 11:34:35 +0000
+X-MC-Unique: tPfB9wIvMS-DjRuZkCSqHg-1
+X-Mimecast-MFC-AGG-ID: tPfB9wIvMS-DjRuZkCSqHg_1797939274
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso4080935e9.3
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 03:34:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797939274; x=1798544074;
+        h=content-transfer-encoding:content-type:date:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qaPi0KKrgolAQ8E8E7fQr8nBf1JsyVEvJBlEtPjCpzo=;
+        b=x1pEckihQMMgBZJC+ZSWjJ5O3aZUF/1B75gWlIFa9PeoZjOcOE1M+CtVcqWr9F2vUa
+         ShXyYXUMXGlp7uASy1FytOq4o8Me4LTfaRyX/+Cf/fQQhdFtRg3kjH+em8rrxz0NmmwH
+         NvmjzVk//Ja45Ahfu8J9+9b+rB9jId2q1LNRHkA/gAjgD4rGBOl57aGQNArUoUP/BhFh
+         mZBY/oDpJ7//BEm8IhQaTWLCmmIs5NBUJyhoy/xgA82umXwcFmagmJJ3QjzGW2IpjsNg
+         dRPjy3U/riPPWERSh9JkgD1mByJf96jxeu8J2OI5kXObiHzlML7AKigCqJupXxnGlAf8
+         EEpQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQ0rLu/w6WW06qhWD+bG70SNvj9NU9FkeAr080lYXnb7JMfL8Ec7/mIeVLz9hITC/O70K7cd4Xwc59hWZvNAfz3+M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiN3VGhmT9AblQVC4wv9BdubhaXhgy4aJMglCqqjTeB+PLBUIF
+	FMyltn57Pqf3WajG0xKu8Z0GlaNwuGfsuSc3KGpuExn3M8HWs53G/E0vZywA73V2RyGfvcAdk8z
+	21Ae/vPy3UCXDeHPKr/RIb202FWFGj2hOgQno9hlbJOmwxeBPbKC1/4PGGv1XXGL0RlynriHf4A
+	==
+X-Gm-Gg: AZFdTZduiM2hXjVlG2Xm7pcpu4Tl6Pj3fFNtZHj4/3Kzyskyevdlrdnbwk+NPCKXz7T
+	u6aCxP4eUQE5ug4eHRGbAkZ8llsoeRk6oYugnX6/ykSODVlrHHa4ZC/PeqEY8CESD0GHjDtTkFg
+	PyapPHQdWY4lc4GSegxQ5blhH0wvdQnISzInE8x3/y4px+MyxVOHwjGSqNzv1blZ2jm2QB5QJw3
+	hN5o1PyqdUw9MKlXhrMn34svzXkRZkRR4EyAaKVMcKQXcWl+aYCxTXb+vcUUw8/gbF3kb19wMXb
+	IUCs1TL8CPdP0rkPPClWlUPCCV9RIk9tsP3mxHj0Lj2+RdIwhb2XPzFR3A18dzHgwEcc/5riIly
+	qDzon42DqPPTfzY2BlifuosJ7UlPWNPHf4PPv5MCNFjdqu9Ru7D0UYci/5A==
+X-Received: by 2002:a05:600c:3b9e:b0:4bd:d203:9e33 with SMTP id 5b1f17b1804b1-4bdd2039fbcmr25258825e9.32.1797939274226;
+        Tue, 22 Dec 2026 03:34:34 -0800 (PST)
+X-Received: by 2002:a05:600c:3b9e:b0:4bd:d203:9e33 with SMTP id 5b1f17b1804b1-4bdd2039fbcmr25258295e9.32.1797939273871;
+        Tue, 22 Dec 2026 03:34:33 -0800 (PST)
+Received: from [127.0.0.1] ([185.168.96.228])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm286684825e9.11.2026.12.22.03.34.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 03:34:33 -0800 (PST)
+From: "Gabriele Monaco" <gmonaco@redhat.com>
+To: xyangxi5@gmail.com
+Cc: rostedt@goodmis.org, namcao@linutronix.de, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, "Wen
+ Yang" <wen.yang@linux.dev>
+Subject: Re: [PATCH] rv: cancel HA timer after RCU grace period in
+ da_destroy_storage()
+Message-ID: <hylki-bIJBkKiQ-iyJ06okn0@redhat.com>
+In-Reply-To: <20261222102227.2480342-1-xyangxi5@gmail.com>
+References: <20261222102227.2480342-1-xyangxi5@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,169 +105,131 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:00:22 +0000
+Date: Tue, 22 Dec 2026 11:34:32 +0000
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 2CtPiwLPVtxxz2QoNeqShhjAcFkw5a3IO4B21GNRmtU_1797939274
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] driver core: unlocked dev_driver_string() in
-  device_shutdown() tracepoints
-- [Medium] driver core: unpinned dev->parent reads in
-  device_shutdown_start tracepoint
-- [Medium] driver core: unlocked dev_name() in shutdown tracepoints
-  races with rename
---
+On 22 Dec 2026 at 11:22, Yangxi Xiang wrote:
 
-commit 2112fd9a3134811005e8d06678b8b998c2945a24
-Author: Sangmoon Kim <sangmoon.kim@samsung.com>
+> In per-object RV monitors, da_destroy_storage() cancels the=20
+> hybrid-automata
+> (HA) timer via da_monitor_reset_hook() before unlinking the entry with
+> hash_del_rcu() and freeing it with kfree_rcu(). Under=20
+> CONFIG_PREEMPT_RCU,
+> the exiting task can be preempted between da_monitor_reset_hook() and
+> hash_del_rcu(), and even if reordered, concurrent tracepoint readers=20
+> that
+> already looked up mon_storage under RCU before hash_del_rcu() can=20
+> still
+> re-arm the timer via mod_timer() or hrtimer_start() after
+> da_monitor_reset_hook(). As a result, kfree_rcu() can free mon_storage
+> while its timer is still armed, leading to timer list corruption and
+> use-after-free (reported under CONFIG_DEBUG_OBJECTS_TIMERS as):
+>
+>   [   10.928302] ODEBUG: free active (active state 0) object:=20
+> 0000000082af4b76 object type: timer_list hint:=20
+> ha_monitor_timer_callback+0x0/0x4e0
+>   [   10.928426] WARNING: lib/debugobjects.c:629 at=20
+> debug_print_object+0xd6/0x120
+>   [   10.961700] Call Trace:
+>   [   10.962269]  <IRQ>
+>   [   10.963898]  debug_check_no_obj_freed+0x38f/0x3f0
+>   [   10.969212]  __rcu_free_sheaf_prepare+0x160/0x250
+>   [   10.972055]  rcu_free_sheaf+0x1f/0x100
+>   [   10.973675]  rcu_core+0x4e7/0x1390
+>
 
-driver core: add device_shutdown tracepoints
+Thanks for the patch, I believe that's the same issue addressed by [1].
 
-This commit adds device_shutdown_start and device_shutdown_end tracepoints
-in device_shutdown() to record the device, driver, and parent around each
-device's shutdown callback.
+Also from a quick look, you seem to be doing something strange, why=20
+would you call
+kfree_rcu() from an rcu callback instead of serialising everything=20
+together?
 
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index cbe05197d4a0b..1efcfe8c09229 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
+What you do seems to be working by chance because rcu_barrier() waits=20
+for long,
+there's no need to delay the reset to an RCU callback unless you do a=20
+synchronous
+cancel, which is what [1] does.
 
-[ ... ]
+Or am I missing the point of your submission?
 
-> @@ -4907,6 +4909,8 @@ void device_shutdown(void)
->  		list_del_init(&dev->kobj.entry);
->  		spin_unlock(&devices_kset->list_lock);
-> =20
-> +		trace_device_shutdown_start(dev);
+Thanks,
+Gabriele
+
+[1] -=20
+https://lore.kernel.org/lkml/e55a9daee462611cc1261e067473edd0cfd175d3.17972=
+63673.git.wen.yang@linux.dev
+
+> Unlink mon_storage with hash_del_rcu() first, cancel any pending timer
+> with da_monitor_reset_hook() (leaving monitoring set so a subsequent
+> da_monitor_reset() will not skip cancelling a re-armed timer), and=20
+> defer
+> final teardown via call_rcu() to da_free_storage_rcu(). Once the RCU
+> grace period elapses, no reader can look up mon_storage or re-arm the
+> timer; da_free_storage_rcu() then calls da_monitor_reset() and frees
+> mon_storage with kfree_rcu() so any in-flight timer callback completes
+> before the memory is freed. In da_monitor_destroy(), call=20
+> rcu_barrier()
+> after tracepoint_synchronize_unregister() and before=20
+> da_monitor_sync_hook()
+> so pending da_free_storage_rcu() callbacks complete before waiting for
+> in-flight timer callbacks.
+>
+> Fixes: 4a24127bd6cb ("rv: Add support for per-object monitors in=20
+> DA/HA")
+> Fixes: 74e17bd6fc8e ("rv: Ensure synchronous cleanup for HA monitors")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+> ---
+>  include/rv/da_monitor.h | 14 ++++++++++++--
+>  1 file changed, 12 insertions(+), 2 deletions(-)
+>
+> diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
+> index 6fc5ef8..51241f3 100644
+> --- a/include/rv/da_monitor.h
+> +++ b/include/rv/da_monitor.h
+> @@ -543,6 +543,15 @@ static inline monitor_target=20
+> da_get_target_by_id(da_id_type id)
+>       return mon_storage->target;
+>  }
+>
+> +static void da_free_storage_rcu(struct rcu_head *rcu)
+> +{
+> +     struct da_monitor_storage *mon_storage;
 > +
->  		/* hold lock to avoid race with probe/release */
->  		if (parent)
->  			device_lock(parent);
-> @@ -4935,6 +4939,8 @@ void device_shutdown(void)
->  		if (parent)
->  			device_unlock(parent);
-> =20
-> +		trace_device_shutdown_end(dev);
+> +     mon_storage =3D container_of(rcu, struct da_monitor_storage, rcu);
+> +     da_monitor_reset(&mon_storage->rv.da_mon);
+> +     kfree_rcu(mon_storage, rcu);
+> +}
 > +
->  		put_device(dev);
->  		put_device(parent);
-
-[Severity: Medium]
-Can calling these tracepoints outside device_lock(dev) trigger a
-use-after-free on dev->driver?
-
-Both tracepoints evaluate dev_driver_string(dev), which reads dev->driver
-locklessly and returns drv->name.  Because device_shutdown() runs with
-userspace and unplug workqueues still active and device_block_probing()
-only blocks new probes, a concurrent driver_unregister() can unbind dev
-and free the driver or its name without waiting for RCU:
-
-CPU0                                CPU1
-device_shutdown()
-  trace_device_shutdown_start(dev)
-    dev_driver_string(dev)
-      drv =3D READ_ONCE(dev->driver)
-                                    auxiliary_driver_unregister()
-                                      driver_unregister(&auxdrv->driver)
-                                        device_lock(dev)
-                                        __device_release_driver(dev)
-                                        device_unlock(dev)
-                                      kfree(auxdrv->driver.name)
-    strlen(drv->name)               <-- use-after-free
-
-Because __string() evaluates dev_driver_string(dev) twice (once for
-strlen() and once for __assign_str()'s memcpy()), an unbind between the
-two evaluations can also switch to a shorter dev_bus_name(dev) and read
-out of bounds into the trace ring buffer.
-
-Moving the tracepoints inside the device_lock(dev) critical section
-serializes them against driver unbind and deregistration.
-
-> diff --git a/include/trace/events/power.h b/include/trace/events/power.h
-> index 4d17eb307b6ab..3e57989416651 100644
-> --- a/include/trace/events/power.h
-> +++ b/include/trace/events/power.h
-> @@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
->  );
->  #endif
-> =20
-> +TRACE_EVENT(device_shutdown_start,
-> +
-> +	TP_PROTO(struct device *dev),
-> +
-> +	TP_ARGS(dev),
-> +
-> +	TP_STRUCT__entry(
-> +		__string(device, dev_name(dev))
-> +		__string(driver, dev_driver_string(dev))
-> +		__string(parent, dev->parent ? dev_name(dev->parent) : "none")
-> +	),
-
-[Severity: Medium]
-Does reading dev->parent directly in device_shutdown_start race with
-concurrent device_move()?
-
-device_shutdown() pins a local parent via get_device(dev->parent), but
-does not pass it to trace_device_shutdown_start().  Meanwhile, callers
-such as hci_conn_del_sysfs() invoke device_move(), which updates
-dev->parent and calls put_device(old_parent) under device_pm_lock()
-without holding devices_kset->list_lock or device_lock(dev):
-
-CPU0                                CPU1
-device_shutdown()
-  parent =3D get_device(dev->parent)
-  trace_device_shutdown_start(dev)
-    if (dev->parent)
-                                    hci_conn_del_sysfs()
-                                      device_move(dev, NULL, ...)
-                                        dev->parent =3D NULL
-    dev_name(dev->parent)           <-- NULL pointer dereference
-
-If device_move() instead installs a new parent that is later freed without
-RCU, the tracepoint can also hit a use-after-free because only the
-original parent is pinned.  Because __string() evaluates its source
-expression twice, clearing dev->parent between strlen() and memcpy() can
-also read past the "none" literal into the trace ring buffer.
-
-Passing the already-pinned local parent pointer to
-trace_device_shutdown_start() avoids re-reading dev->parent.
-
-[ ... ]
-
-> +TRACE_EVENT(device_shutdown_end,
-> +
-> +	TP_PROTO(struct device *dev),
-> +
-> +	TP_ARGS(dev),
-> +
-> +	TP_STRUCT__entry(
-> +		__string(device, dev_name(dev))
-> +		__string(driver, dev_driver_string(dev))
-> +	),
-
-[Severity: Medium]
-Is dev_name(dev) safe to evaluate in device_shutdown_start and
-device_shutdown_end without synchronizing against device renames?
-
-device_shutdown() runs with userspace unfrozen and walks all registered
-devices, including net_device objects.  A concurrent network interface
-rename replaces kobj->name and frees the old string without holding
-device_lock(dev) or waiting for an RCU grace period:
-
-CPU0                                CPU1
-device_shutdown()
-  trace_device_shutdown_start(dev)
-    dev_name(dev) -> old_name
-                                    netif_change_name()
-                                      device_rename(&dev->dev, ...)
-                                        kobject_rename()
-                                          kobj->name =3D new_name
-                                          kfree_const(old_name)
-    strlen(old_name)                <-- use-after-free
-
-In addition, because __string() evaluates dev_name(dev) twice, renaming a
-device to a shorter name between strlen() and __assign_str()'s memcpy()
-causes an out-of-bounds slab read into the trace ring buffer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222105026.1034=
-0-1-sangmoon.kim@samsung.com?part=3D1
+>  /*
+>   * da_destroy_storage - destroy the per-object storage
+>   *
+> @@ -562,9 +571,9 @@ static inline void da_destroy_storage(da_id_type=20
+> id)
+>
+>       if (!mon_storage)
+>               return;
+> -     da_monitor_reset_hook(&mon_storage->rv.da_mon);
+>       hash_del_rcu(&mon_storage->node);
+> -     kfree_rcu(mon_storage, rcu);
+> +     da_monitor_reset_hook(&mon_storage->rv.da_mon);
+> +     call_rcu(&mon_storage->rcu, da_free_storage_rcu);
+>  }
+>
+>  static void __da_monitor_reset_all(void (*reset)(struct da_monitor=20
+> *))
+> @@ -600,6 +609,7 @@ static inline void da_monitor_destroy(void)
+>       int bkt;
+>
+>       tracepoint_synchronize_unregister();
+> +     rcu_barrier();
+>       da_monitor_reset_all();
+>       da_monitor_sync_hook();
+>       /*
+> --
+> 2.34.1
