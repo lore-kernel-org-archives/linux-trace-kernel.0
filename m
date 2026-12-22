@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907753;
-	b=acxYvY7kCkpnUMqliteWiyb9DNLl4WB+I6FRaTTwrIMQq/gld6Ex2jh607Tt7Mr2bkfU
-	 PHseieLfcFq9vWu4R17io94gP8COVkg8JZ3SjOblKVJp4KnYEEptbrWx11VwLb/p5t32A
-	 Frx+jtrFAcVxPre+H4qUSgvs4/E5SMlFQ7rJSiN5pFvLiEsTLo+1W8Or56LbjyoK32e+y
-	 mtui9KYdAwlWqEM6xtAMvBXraVNHuDv09CaOP4g/du2bRw+f5L6LPLveGiX+G6oJHbS3f
-	 bD71zSXjdqoorIfmZgRurt+UVg1xzllWbCWfjePAxUSPKzrX8v7cmnjiYu1Sy6x+D7A==
+	t=1797908134;
+	b=MKMjoVI6DAV9yYbMK3Hb8QBQvCI60zgzUUg1RkQa+HJgxxr6HZta4eD3RPtDDfFnhest
+	 CxORR4K7ERSkhCfYw5m21l9Zd39ewzOS6xzaBt2A4gA3LDWe3tTxGOGiyMPaFsdYo2Md1
+	 RFQfB1gWrTxyLyvH51tj1and3CTyWZTdH/pfxNoFS9UdMofJpK98ZJlSjF6A3qoAhHEUn
+	 fM8PdMBR3NMPSPYjKEqxzWldzbZHcXFan+XTACbPbMlRhCZlq6QIDFhm56xLeMqAEgrcq
+	 YMpBvMYK3wK6KTpl1LCHRhvm2W6S80Z975ykIdYHsSvyK5GFQdv4D1RrA/3gDnyupbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908134;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=o9/cAIc1zgHjPPshHULP+TU8KhrLUyJ/dfg0Im+znJ8=;
-	b=nxYQKAxvGfre82iYltCepFiG6tSIMaU5jx7HXjCEYh5EgqNHTVFl91HqkN5EN8DT5l1X
-	 pJL4R/RIE9YjtQIuxWvqPlP1cyG39M27XubTyoe8rXp9+qWFC6mt8AnvEKwb1uLeHMRkB
-	 yV34hJyVaYmUp166c8FPXsSoWvkEhHufHg2gDWK/lZTDqOXhPCVTVk0HPllCisVL1Bxol
-	 HwfohkYrQJhALrRJwVgafCnBJq9gRhDQlKM1AjvMHxr59tedV2HBsAATdYb1Ch13b+l1u
-	 HmKD9akjkIRqaCPWGAnIgcHuQW8vXwg5g23IslYhzjb3s2LYVvUZma+1QnxHA4A+bkQ==
+	bh=8cvb1q1p33V4qwIVmFMGjAkswZ7k0IMf7s+AszrDbC8=;
+	b=AanZR6NobMBZCwPUTx8OA8Bhug9fVErzz78mFCepnwVNZflbtiEJRP1TrynzeslfMqw1
+	 XpqEoiJMpr65ZfhwGk5OBYNhh88NGvI7PGuqoQGTzaz1YTbJ77bLY2Wv442SwN12F6U0h
+	 2b8N6S71fPtUIr2u9h1YxPntWiQRPwrgPdfrUXzleLPf4Xuepbkq8fOqWBGMoALCizn0a
+	 OYkdEVvz4ZjgE8a4DSNDl7mqS5Rjmg2jKhHK/TCHrdYM/5DNE5XY7idwFYMfq3rQwijCL
+	 iqK2AeVYjvFS32MkzXF5iKM98GvtPO5CTm6H7WYYQOZ+lmpTRWDpAN+RNms9nTY0etg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PH8XGdm+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0iBn5VO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F53606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E857F606A685
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PH8XGdm+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5643D1F000D9;
-	Tue, 22 Dec 2026 02:49:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0iBn5VO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33791F000DA;
+	Tue, 22 Dec 2026 02:55:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797907752;
-	bh=o9/cAIc1zgHjPPshHULP+TU8KhrLUyJ/dfg0Im+znJ8=;
+	s=k20260515; t=1797908133;
+	bh=8cvb1q1p33V4qwIVmFMGjAkswZ7k0IMf7s+AszrDbC8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PH8XGdm+Tos69gNgXEq7BBQVFY+EAMjT6jRwAr8aa89QkHyAOI//sgmPyhipJ3TQg
-	 SqgnB8QsTHxx/cH4k+CXkA0zhhgCnwG9S90BmDRpGToGxXGKZ2S7uJm1gQJBDyoQH1
-	 aQJHigVrPay67m3RQcct9G+JEFozsuwcAt9CRQAp7k0X9ellmywyfsPenDcHvhugRr
-	 /mvI/mQhzdifLuPtiLsixF1KWASNoEioWklKafK4iYYAh9SgDJLcIrcFki81BdHrv7
-	 UaqpNb9OyCTUeG4TOWg/ZJnZ2UOtKv52oofBsrEHYwxIgKdVAbKjEsQDMO9cXTgpAC
-	 7EfB79m0Lq3Xw==
-Message-ID: <sashiko-outbox-283645@kernel.org>
+	b=d0iBn5VOWJrYgizx5EnFHfzozSMr4ewll8brC+LTNmqblkhTUSvHrpZdtlDinQRT5
+	 G6p1EBwh9LqmITb3sfEb+R7K0cpklUkEG68c1DmLOtvY2pWSNPA7uvhaQ55GQqPotz
+	 Zdrx9KFPweeIyrbUhQBpML1sRtNx+ePPcaNCZCfXT/m9IMNHvITy6iTk07t3cffjSm
+	 0oyO80b645YGlHov9+5EgtNsNM2EYkkjgYl45CsTUO2gpfIC0y6nBuqo0mMIt29Bu5
+	 R8aNxiJrbsnmlgEHpVWEgatRpVCzQPyo3PW6BqGBfbPsWWIdprMVWd7OCdt8SdpgwQ
+	 70t9bDAIXk8DA==
+Message-ID: <sashiko-outbox-283650@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] tracing: Drop the grace period before resetting a
- ring buffer
+Subject: Re: [PATCH v2] kprobes: Preserve active probe state during task
+ cleanup
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
+To: "Wentao Guan" <guanwentao@uniontech.com>
 Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261221-feat-trace-reset-gp-v2-1-1ec5a783a1ab@linux.dev>
-References: <20261221-feat-trace-reset-gp-v2-1-1ec5a783a1ab@linux.dev>
+In-Reply-To: <81BA6D33A2450B58+20261222023839.105074-1-guanwentao@uniontech.com>
+References: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
+ <81BA6D33A2450B58+20261222023839.105074-1-guanwentao@uniontech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -60,122 +61,69 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 02:49:11 +0000
+Date: Tue, 22 Dec 2026 02:55:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] tracing: tracing_reset_online_cpus() races with
-  ring_buffer_swap_cpu()
-- [Medium] tracing: tracing_reset_cpu() races with
-  ring_buffer_swap_cpu() and resize
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] kprobes: commit message arm64 BH-enable scenario is illegal in
+  el1_brk64()
 --
 
-commit b20fd4e99fa4a492169603e64642674af3ea567f
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+commit fa69478283e31869850a63d56fd92c7c6d643d30
+Author: Wentao Guan <guanwentao@uniontech.com>
 
-tracing: Drop the grace period before resetting a ring buffer
+kprobes: Preserve active probe state during task cleanup
 
-This commit removes the outer synchronize_rcu() from tracing_reset_cpu(),
-tracing_reset_online_cpus(), and tracing_reset_all_cpus(), relying on the
-synchronize_rcu() inside the ring buffer reset helpers instead, and moves
-the time_start update after the reset.
+This commit skips kprobe_busy_begin() and kprobe_busy_end() in
+kprobe_flush_task() when kprobe_running() is already non-NULL, preserving
+the active probe state during task cleanup.
 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index f3d603b80a6e2..cb66edbe3d2f8 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, in=
-t cpu)
->  		return;
-> =20
->  	ring_buffer_record_disable(buffer);
-> -
-> -	/* Make sure all commits have finished */
-> -	synchronize_rcu();
->  	ring_buffer_reset_cpu(buffer, cpu);
-> =20
->  	ring_buffer_record_enable(buffer);
+> kprobe_busy_begin() replaces current_kprobe with kprobe_busy and changes
+> kprobe_status, and kprobe_busy_end() clears current_kprobe.  Destroying
+> the interrupted state can prevent the probe from finishing correctly.
+> On arm64, the single-step completion breakpoint loses its context and
+> falls into DBG_HOOK_ERROR, resulting in:
+>
+>   Unexpected kernel BRK exception at EL1
+>   Internal error: BRK handler: 00000000f2000006
+>
+> The relevant call chain is:
+>
+>   _raw_spin_unlock_bh
+>     do_softirq
+>       rcu_core_si
+>         delayed_put_task_struct
+>           kprobe_flush_task
+>             kprobe_busy_begin
 
-[Severity: Medium]
-Can dropping synchronize_rcu() here let an in-flight ring_buffer_swap_cpu()
-swap buffer->buffers[cpu] out from under ring_buffer_reset_cpu()?
+[ ... ]
 
-Opening per_cpu/cpuN/trace with O_TRUNC runs tracing_reset_cpu() without
-trace_types_lock, while update_max_tr_single() runs ring_buffer_swap_cpu()
-with IRQs disabled and without buffer->mutex.  The outer synchronize_rcu()
-previously drained in-flight swaps once ring_buffer_record_disable() ran.
+> Tested on arm64 KVM using minimal out-of-tree kprobe, kretprobe, and
+> shared-fprobe reproducers which enable bottom halves in handlers while
+> short-lived tasks generate task cleanup RCU callbacks.  The kprobe and
+> kretprobe tests each run for 60 seconds with over 1.5 million handler
+> hits and no BRK errors.
 
-CPU0 (tracing_reset_cpu)          CPU1 (update_max_tr_single)
-ring_buffer_record_disable(B1)
-                                  ring_buffer_swap_cpu(B2, B1, cpu)
-                                    /* past record_disabled check */
-ring_buffer_reset_cpu(B1, cpu)
-  cb =3D B1->buffers[cpu]
-                                    B1->buffers[cpu] =3D cb2
-                                    B2->buffers[cpu] =3D cb
-  mutex_lock(&B1->mutex)
-  ...
-  reset_disabled_cpu_buffer(cb)   <-- resets B2's buffer, B1 un-reset
+[Severity: Low]
+Is the arm64 kprobe and kretprobe bottom-half enabling scenario valid as
+motivation and test coverage here?
 
-Worse, if the swap finishes before ring_buffer_reset_cpu() increments
-cb->resize_disabled, a concurrent ring_buffer_resize() on B2 can take
-B2->mutex, pass rb_resize_disabled(), and populate cb->new_pages.
+On arm64, kprobe_brk_handler() and kretprobe_brk_handler() run inside
+el1_brk64() -> arm64_enter_el1_dbg(), where hardware IRQs remain masked
+and both lockdep_hardirqs_off() and ct_nmi_enter() are active.
 
-rb_reset_cpu() then runs INIT_LIST_HEAD(&cb->new_pages) under B1->mutex,
-orphaning the allocated pages.  Because rb_insert_pages() does not check
-list_empty(), it splices &cb->new_pages itself into the circular page list,
-corrupting the ring buffer.
+Calling _raw_spin_unlock_bh() -> __local_bh_enable_ip() from that context
+trips lockdep_assert_irqs_enabled(), and when softirqs are pending
+do_softirq() -> handle_softirqs() calls local_irq_enable(), unmasking
+hardware IRQs inside el1_brk64() and ct_nmi_enter().  Even with this
+patch, enabling bottom halves from arm64 kprobe or kretprobe handlers
+violates lockdep and context-tracking rules.
 
-> @@ -1570,13 +1567,10 @@ void tracing_reset_online_cpus(struct array_buffe=
-r *buf)
-> =20
->  	ring_buffer_record_disable(buffer);
-> =20
-> -	/* Make sure all commits have finished */
-> -	synchronize_rcu();
-> +	ring_buffer_reset_online_cpus(buffer);
-> =20
->  	buf->time_start =3D buffer_ftrace_now(buf, buf->cpu);
-> =20
-> -	ring_buffer_reset_online_cpus(buffer);
-> -
->  	ring_buffer_record_enable(buffer);
->  }
-
-[Severity: Medium]
-Does removing synchronize_rcu() here also allow ring_buffer_swap_cpu() to
-race between the two loops of ring_buffer_reset_online_cpus()?
-
-ring_buffer_reset_online_cpus() reloads buffer->buffers[cpu] on each pass
-across its internal synchronize_rcu():
-
-CPU0 (tracing_reset_online_cpus)  CPU1 (update_max_tr_single)
-ring_buffer_record_disable(B1)
-                                  ring_buffer_swap_cpu(B2, B1, cpu)
-                                    /* past record_disabled check */
-ring_buffer_reset_online_cpus(B1)
-  /* pass 1 */
-  cb1 =3D B1->buffers[cpu]
-  cb1->resize_disabled +=3D RESET_BIT
-  cb1->record_disabled++
-  synchronize_rcu()
-                                    B1->buffers[cpu] =3D cb2
-                                    B2->buffers[cpu] =3D cb1
-  /* pass 2 */
-  cb =3D B1->buffers[cpu]  /* cb2 */
-  if (!(cb->resize_disabled & RESET_BIT))
-    continue;                     <-- cb2 skipped, cb1 counters leaked
-
-Because cb2 does not have RESET_BIT set, pass 2 skips it, leaving B1
-un-reset with stale events readable via trace_pipe.  Meanwhile cb1
-permanently leaks +1 in record_disabled and RESET_BIT in resize_disabled,
-breaking future swaps (-EAGAIN), resizes (-EBUSY), and tracing on that CPU.
-
-When array_buffer and snapshot_buffer are reset back to back (as in
-tracing_reset_all_online_cpus_unlocked()), the second reset adds RESET_BIT
-(1 << 30) to cb1 again, overflowing resize_disabled to 0x80000000 and
-clearing bit 30 so pass 2 skips cb1 as well, leaving both buffers un-reset.
+The commit message could instead motivate the change with probes that
+legitimately run with hardware IRQs enabled when
+CONFIG_KRETPROBE_ON_RETHOOK is disabled, such as FPROBE_FL_KPROBE_SHARED
+handlers via __fprobe_kprobe_handler() on arm64.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-feat-trace=
--reset-gp-v2-1-1ec5a783a1ab@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/81BA6D33A2450B58+20=
+261222023839.105074-1-guanwentao@uniontech.com?part=3D1
