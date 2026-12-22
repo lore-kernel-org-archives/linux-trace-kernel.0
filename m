@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906936;
-	b=poz8tMDeqBP9ZE/dU6KlifWtVVdW9vGhz+bq3gg+OqSVR0UMXIL94TXh2BzB3KPYcNHt
-	 1gD6j7TWhe4foPUgDbochpTZuFXu20WCF2EB+A0i6rAq0nwVljRLOLijnYwKgHjGm0XQW
-	 j7vAvEa3DShhzmxB3d9jp5AAOOcXjR5ZRuNUKnojzoOnIUqThK7kOlvzvWUsTgAViH9Zu
-	 IRtmQqmajHQ3kokaxyBHel1aLg5lljdO3rd34+Ey+EKvAKvmTcFAbpviJ10jEZVrT8s0m
-	 9EJNC/ONK9a7rS3sb4y3YtJkdbPRSWMErvyR8DbjOpTkp7J7iDgZmSxRqHSe3VoFNwQ==
+	t=1797907206;
+	b=DdyOQy0gERYDK+P6wxnluJUR46Qj16F6XN527Dje+58Z4zK1sGRW8q6EioQIsE4AYm3w
+	 KUGFMeQR3jEeBTJqfqOOWue41YomdMpSWc38A4dbLa0wF83fiHJ9cH6sdHfcLxhn2APoZ
+	 z5jEt2xUivB3ibPUax2iAwgZwMI69/z+abbmITCcN98kK34GqAqDXzm640KRs6K8ISpKw
+	 FRYq9FBU60QwyBDM7mokD2EBN2u1+T+dMB5FuS0j2jBb+wOKEHhcO9FROGZMIAjtiV0rM
+	 5+23XlBvKADF6QQd7md76FmbT4PfU+YQA0sQ0YwK/hcgwmuZArVVigkMUAWKFnxowZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906936;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=DI2UixZ9QQwi5NW1bNe4V79ZVx99ckgtdji5mRTdmdk=;
-	b=u6bcB8Dz/ERYVtqdv6i57OFU4NcW+lPqN5mpCEkfO7tsjE/+6d3x0ZOVdYujRzuTUYqi
-	 G8In4C57WkgYwblEky2eG3GIRL9Rl7sBQM93eeRFD2K6DA+T2dzWB9NvE7InYrhLrkO2l
-	 S6/PvdMJM9nZg3rF/3qK1gBjK2cJmNDnNWmUA1f7PfQP/rzAnwMKINkMVF/ssZBG/nIW4
-	 ovPg3g5zg4GZsYsFLSKypByfDSu8bxj9VAxH8EeEO3oFgG0SfF7mA3SJbS3zpiQuCk4pV
-	 Lj0+mVNPrUb9Db6ZhxEW0MvVsrdnerhZ+WfT4YE91+UtplMyIYn+XwLrFENAEB5B5+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907206;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=RXGSbrAQwaLpbxk9amYJXzrDL5Kq7Wf67mifp0HpQrE=;
+	b=0odNmOEUsNZw1E7dr0eBr36OxVWg4TrqfwvJNFAnt1j0w4xncCltj/DRZsPMTwn+dDHM
+	 OhCKTCxEq+2RPNNqgyXjiC8cRUlBdtsd0w5cPCOb+GvobLe1KvtokF6VJ+r7nIGSzRTqG
+	 Zd+iK4+Z/qZdoAC27xJPMBBC4Btcpj7bpiGJ5TzNdc6axvFqfS0pxV/nJiIB8lgXwIeum
+	 mYgdpqY+o5ZWUCc2mjfUlYSvIFnq98a7ool2p3sEvmrN42udAmtoJX8Soa45q3Qszw/eI
+	 EIsQfvYjnJ62VN899xkU3CWTzgQOxWHcOcWglCfTh+Z+ureKtH5gjXeBtA7T7KV4svA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J+FJfTQX;
-	arc=none smtp.remote-ip=91.218.175.183
-Received: from mta0.migadu.com (out-183.mta0.migadu.com [91.218.175.183])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=bmq5muut;
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C363F606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 02:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C363F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CB0606A31A;
+	Tue, 22 Dec 2026 02:40:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CB0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J+FJfTQX
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=uaAEX3WdxU0aQxmlXCocKk8ioU0HfujKveVeslPGmMM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797906932; v=1; x=1798511732;
- b=J+FJfTQXRq1JG7LtjnO/XEVKKL8sP2QIjCPkYlI08f4u8WGOg4PJ82oLUhOVsgDBechjmnJY
- DwYtPxtzo6++eWjoVnlIOYy6uguwsfGS4THUXBhoQOmfcsjsFZIn88vJax+sa5X+ldRMLAOTHNi
- X3XInIsmHKOQ89e17OzK6458=
-X-Envelope-To: linux-trace-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2617c108c3129519;
-	Tue, 22 Dec 2026 02:35:32 +0000
-X-Mizu-Trace-ID: 2617c108c3129519
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 21 Dec 2026 21:35:27 -0500
-Subject: [PATCH v2] tracing: Drop the grace period before resetting a ring
- buffer
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=bmq5muut
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797907162;
+	bh=RXGSbrAQwaLpbxk9amYJXzrDL5Kq7Wf67mifp0HpQrE=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=bmq5muutdOXRPiKkj1OPRTTpJJVyATGpfnTqNbNgTFZzE4uWPABoDBiHxK09gMbWl
+	 cRTx12OyF8DQKPbSg1VDAd/ib/O2JQYTZ6AYYw29KiG0LmWptisPgBGfgUldQQrqso
+	 SCjvayY/WRrF4paERNu2ZPpD/EHtGPfegyS2crig=
+X-QQ-mid: zesmtpsz4t1797907136t0fb10805
+X-QQ-Originating-IP: m9ADYrHWKeVw8DLWmJZ1OM7zJ3JbB53cNmr1/79EP6Q=
+Received: from localhost.localdomain ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 22 Dec 2026 10:38:46 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 5239757147091568876
+EX-QQ-RecipientCnt: 9
+From: Wentao Guan <guanwentao@uniontech.com>
+To: guanwentao@uniontech.com
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	mhiramat@kernel.org,
+	naveen@kernel.org,
+	peterz@infradead.org,
+	stable@vger.kernel.org,
+	tglx@kernel.org,
+	zhanjun@uniontech.com
+Subject: [PATCH v2] kprobes: Preserve active probe state during task cleanup
+Date: Tue, 22 Dec 2026 10:38:39 +0800
+Message-ID: <81BA6D33A2450B58+20261222023839.105074-1-guanwentao@uniontech.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
+References: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,119 +75,112 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-feat-trace-reset-gp-v2-1-1ec5a783a1ab@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAO7hKWsC/32NTQ6CMBBGr0Jm7RhafqqsvIdhUcoUJjGFtLXBE
- O5u5QAu30u+9+0QyDMF6IodPCUOvLgM8lKAmbWbCHnMDLKUrZCyREs6YvTaEHoKFHFa8W4N1ZV
- qyqEdIS9XT5a3s/rsM88c4uI/50kSP/u/lwQKbAZ1q0mJShn5eLF7b9eREvTHcXwBvPlUJrYAA
- AA=
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- Vincent Donnefort <vdonnefort@google.com>, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: M9ATNeoOM1wWDdwJ6/E70ueTSZIJyUV468Tu8yffgLnbdu2ASFw+ssLZ
+	hjMDybLrzwkgeaICjWfvtTDkAaKUfWwFJefAh7qHIuEMfqvThNwR1K7d/D7Stljv4+uAfRi
+	PmtQ/fgRwC1idvI/NN3XCeyiV6nChQfocvX1+03AcPcScvKAvOqUu+CiE7pNIEpyO2XXUxw
+	SHPj1/SKqhaM6g89BRTzODT9bJdN6cfhGRs2Ijp5Kh30QKV/3S1s/MQU5x/efqgoxV8aW1c
+	Bp29noLi4W096OxScjJlxepo0E9kVqEFQr3mZY+JW9YzVoyzGRwNXbob2Dgs956bQqVdLHl
+	5YAzZ7AWdflMEXDjaCaUWqGr4IRZkberN+FW1gskwTC9Rd7Lw5B97mbxyIuQ3/vPqiLPi1I
+	oxOqPk8OKAuuXDQMS2S1HOWR7xqlROpNy48cjcy/+Joo5neYQIGFCJsq3rRcYGgXzFUOpPl
+	U62g8YQoW3Z4XNfZOo8inG4RX11wp+srSrqSJGPSNbXhRg0G88cT6cDBM81X6Bpg7JLbmvh
+	y/dVehhYyPs0f7K8AOztuLB94ZyNhldk+FmdeKPAmp0AAE/5NV+OHmJ7Al8U/PCQChrpNWT
+	9tFIJUzPT3XF5uNHWvSRfVVC3XZg1Phh+EidWd9oxbTn/y27BUKn96oPCkxa9dfGjI3Jv8h
+	GApCHdG3QwL/rQQVDIc/i2duKc1YEJvv0uorM8smv5bS1FpatoKWi8OHD1+0HEwlhqKsHzw
+	D0WtR4voDwFv7Br9rzz2Pyo0DcS3EkxCqFX1VSRGmLGWPgXzKDt3c8lGqIozVSnTxZgwiFA
+	3gg48gLgpNBudODQzAUUnJ7MbeZpZHVSMoIb69r6GiEixj0m9+mJKwHqTPZAHWu73vGJLtg
+	6cfKLLmROd6rlA7QsjleeNsdA5BgaLgIjs+OqdPeIaWORu6cI4dW0Ayiqmw/AJL0SBj1fvm
+	LFO1pivfzFu2yqMlgtG+2GwXkgoErryOtCR7PYqkcYQgX+e/ZKzb+KuiJwr8H6LLhN4XiU+
+	mZcUPwhnv+g97O8Ih4ZRmYrqpe8WgIHoSBQ1ERi0z6Tu+htXu+cM5RRHP+IEpvLH0o03WZC
+	Q7CDeYuhux7X4HbwN/M+P0=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-tracing_reset_cpu(), tracing_reset_online_cpus() and
-tracing_reset_all_cpus() disable recording on the buffer and call
-synchronize_rcu() before handing it to the ring buffer reset helpers.
-Those helpers disable recording on each per-CPU buffer they reset and
-call synchronize_rcu() themselves, so that in-flight commits finish
-before the pages are reset.
+With CONFIG_KRETPROBE_ON_RETHOOK disabled, kprobe_flush_task() can run
+from delayed_put_task_struct() in an RCU callback.  A probe handler which
+enables bottom halves can thus let task cleanup interrupt an active probe.
 
-Every reset therefore waits for two grace periods back to back. An
-off-CPU profile of tracefs operations showed the time in both of
-them, and clearing the trace file, switching trace_clock, changing
-the tracer or removing a dynamic event that has been enabled all go
-through these resets, some of them once for the main buffer and once
-for the snapshot buffer. Tracing tools go through them on every
-session: Perfetto and atrace truncate the trace file when a session
-starts and again when it ends, and trace-cmd record clears the trace
-file of every instance it uses.
+kprobe_busy_begin() replaces current_kprobe with kprobe_busy and changes
+kprobe_status, and kprobe_busy_end() clears current_kprobe.  Destroying
+the interrupted state can prevent the probe from finishing correctly.
+On arm64, the single-step completion breakpoint loses its context and
+falls into DBG_HOOK_ERROR, resulting in:
 
-Drop the outer synchronize_rcu(). The grace period in the ring buffer
-helper comes after recording is disabled on every per-CPU buffer
-being reset, so it already covers the writers the outer one waited
-for. Read time_start after the reset instead of before it, so that an
-event committed during that grace period on a CPU that went offline,
-and thus was not reset, still predates it.
+  Unexpected kernel BRK exception at EL1
+  Internal error: BRK handler: 00000000f2000006
 
-On a 32-vCPU guest, tracefs writes take (median of three boots of
-twenty runs each, range of the boot medians in parentheses; trace_clock
-x2 switches the clock twice, the kprobe event cycle adds, enables,
-disables and removes one event):
+The relevant call chain is:
 
-  operation                     before (ms)           after (ms)  change
-  clear trace           14.94 (14.56-16.72)   10.09 (9.63-10.29)  -32.5%
-  clear instance trace  14.91 (14.84-16.77)    9.24 (8.97-10.85)  -38.0%
-  trace_clock x2        46.62 (46.41-47.64)  30.45 (30.00-31.86)  -34.7%
-  kprobe event cycle    51.68 (51.22-51.82)  45.66 (45.45-45.72)  -11.6%
+  _raw_spin_unlock_bh
+    do_softirq
+      rcu_core_si
+        delayed_put_task_struct
+          kprobe_flush_task
+            kprobe_busy_begin
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
-V1 -> V2:
-- Read time_start after the reset so events left on a CPU that went
-  offline mid-reset stay filtered (Vincent Donnefort, Sashiko review)
-- Name the tracing tools that reset the buffer on every session
-  (Vincent Donnefort)
+An active probe already provides recursion protection, so the temporary
+kprobe_busy guard is only needed when kprobe_running() returns NULL.
+Call kprobe_busy_begin()/end() only in that case and preserve the active
+probe state without manually restoring the helpers' internal state.
+Recycle the task's kretprobe instances on both paths.
 
-v1: https://lore.kernel.org/r/20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev
----
- kernel/trace/trace.c | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Tested on arm64 KVM using minimal out-of-tree kprobe, kretprobe, and
+shared-fprobe reproducers which enable bottom halves in handlers while
+short-lived tasks generate task cleanup RCU callbacks.  The kprobe and
+kretprobe tests each run for 60 seconds with over 1.5 million handler
+hits and no BRK errors.  The shared-fprobe test completes with zero
+illegal nested handler calls while the inner probe continues to reject
+recursive calls, confirming that the kprobe_busy guard stays intact.
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index f3d603b80a6e2..cb66edbe3d2f8 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
- 		return;
- 
- 	ring_buffer_record_disable(buffer);
--
--	/* Make sure all commits have finished */
--	synchronize_rcu();
- 	ring_buffer_reset_cpu(buffer, cpu);
- 
- 	ring_buffer_record_enable(buffer);
-@@ -1570,13 +1567,10 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
-+	ring_buffer_reset_online_cpus(buffer);
- 
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
--	ring_buffer_reset_online_cpus(buffer);
--
- 	ring_buffer_record_enable(buffer);
- }
- 
-@@ -1589,13 +1583,10 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
- 
- 	ring_buffer_record_disable(buffer);
- 
--	/* Make sure all commits have finished */
--	synchronize_rcu();
-+	ring_buffer_reset(buffer);
- 
- 	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
- 
--	ring_buffer_reset(buffer);
--
- 	ring_buffer_record_enable(buffer);
- }
- 
-
+Fixes: 670721c7bd2a ("sched: Move kprobes cleanup out of finish_task_switch()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
 ---
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
 
-Best regards,
+v2: Skip kprobe_busy_begin()/end() when a probe is already active, rather
+than saving and restoring current_kprobe and kprobe_status manually.
+
+v1:
+Link: https://lore.kernel.org/all/19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com/
+
+ kernel/kprobes.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index e5867faeac6f3..960927b1974b6 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -2409,13 +2409,16 @@ NOKPROBE_SYMBOL(recycle_rp_inst);
+ void kprobe_flush_task(struct task_struct *tk)
+ {
+ 	struct kretprobe_instance *ri;
++	bool need_busy;
+ 	struct llist_node *node;
+ 
+ 	/* Early boot, not yet initialized. */
+ 	if (unlikely(!kprobes_initialized))
+ 		return;
+ 
+-	kprobe_busy_begin();
++	need_busy = !kprobe_running();
++	if (need_busy)
++		kprobe_busy_begin();
+ 
+ 	node = __llist_del_all(&tk->kretprobe_instances);
+ 	while (node) {
+@@ -2425,7 +2428,8 @@ void kprobe_flush_task(struct task_struct *tk)
+ 		recycle_rp_inst(ri);
+ 	}
+ 
+-	kprobe_busy_end();
++	if (need_busy)
++		kprobe_busy_end();
+ }
+ NOKPROBE_SYMBOL(kprobe_flush_task);
+ 
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.47.3
 
