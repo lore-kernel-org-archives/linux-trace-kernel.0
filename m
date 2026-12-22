@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960674;
-	b=ClvRBGXutYY1PQAY/sZH8kPf6JibZRqOKyJ0sz3xhlYK3F4OMjCNjSh5m0zlhkNLc7VK
-	 dJ3D4d8Xzjb7EhHCZPVsVTVBZKaAVSH7r2GIfmtX6l6IKD5rXlg63HVrYAXOv8VTEQ4yj
-	 epJWC9ajb04MAA9Wl8LRGzG9/ipXRa0jUoJ0m1fV5tT2hSWIXzpfwBwZx/Nvq3BAXAy0B
-	 caG9e6ReNnLbZpbdAaGam7tvMhtQU+oVZKvPUYY8IJkwxZOh6hayE4bGYxcPwYtAHbSgL
-	 lhURHICXNR13BpBY5CTUhRv81d4Av+1Z/Z0eLKvHKGGrQ9B+Yhrdfx9gJdNFha+9LwA==
+	t=1797960681;
+	b=J8iwh7x4WGgkZuvMEv5EFexp5ytVP8rWYLMISXmm6oK+KAHHFC9FfUUsfP8KT5KMDSkW
+	 V/D0/AmfK2N0Xw1BkwqIGrTEOimK0rlWFdZm2oL4cuRBZ3/C/pncfC8YiFLhsoufZid9C
+	 9dc53gs0OzlzNLJ+fSY/lowI8505PRy5YhA33+Z1mQsS1Tsg3Zp9pjEH+OQovOQb/zDZv
+	 tFH63Ap2ghSpciLH2H3m0x2ALWdtEK/QepeRX9nw3753NA1WizOmjHJfzBDTu2bqwXPXN
+	 hLuVcnCqamZYZGfV5pirIQmnxihA1226WvR++PHQni5U8IiiMyQ3GIOjPNVWNWZjQ7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960681;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eS0IF53rcjFYgITrFX0jN9nNV4x6BHkLElF6cdG61G0=;
-	b=T3CqX405gh13KIv/rlRqwrcS5J0/DVmfhMAbZ3i5rg810P+AE8h6NyiwAUQyNwaG3zSl
-	 jMnbdro3PvD2umkSUfHL/URGn/GZOTEZZAKhF0V69v4zdCAlupGJ+u4sEp1nqpNxDsKvE
-	 gha2+9Ltpc6UFs92JygoOpsKgITId0ZO990Do0BOukByvgDs3xUvzDQldF/ikpOuE6hEA
-	 uNQLC307DVMGujLnwYm+TRGhudWGQ3M0X6LZ4s+sqQvjN8N2qkSQIhN+F5ykO8bv+xEdp
-	 /bGZC+hCNwpUHI1Mn/6GE28cKNiU+TTgnvnLjQmb2TAlSLKxsE1F+mjqbTmnbAk9pgQ==
+	bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
+	b=oZvOEwsKtP0VmTTEU2UBiTEjpfwVqpfQAkeTC4sf0SmglKEVzAq1btnC/v0JEC1ydDYb
+	 kaWIs/DcMtufxqkhgR9AfX4HrCqN+N1M9sj/dHc1cKKELybJiJty4GHA/bRKdNzJABXhP
+	 Fyj5JEuyJskFBq/i8rBqni29E8YQfeaYTn+mYsHK3uAypd4apzGDo3ZWvsBuRyQdqKBN1
+	 2r85XGyRJtsAaAdVA9nb7H/DQfFHbw/6WIOFJl03EiFZ6UGdVf//Wqc1v7bD/4DBXgoRU
+	 Jljh/w1Vd6d8vHzO78qRoReCL+NEMWQQYvU0z3O21PnPfsIREwMzMtp5r+KQjuSL4uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFzAZqkO;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAYJ8Cpd;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB36D606A338
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:31:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB36D606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 632F6606A339
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:31:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 632F6606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFzAZqkO
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efa69d4cc1so734644f8f.0
-        for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:31:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAYJ8Cpd
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efa36da9ccso657931f8f.0
+        for <linux-trace-kernel@vger.kernel.org>; Tue, 22 Dec 2026 09:31:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797960672; x=1798565472; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797960679; x=1798565479; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eS0IF53rcjFYgITrFX0jN9nNV4x6BHkLElF6cdG61G0=;
-        b=hFzAZqkOj5bilj82KDixNtAMtfb4T86noDCtnZTJ4JK5OvjvBM3zDnQY9dOUPZps4C
-         WJvIFkBOyn6x9P0rooebusi8pe6EGLstP19YpNN3hnunhkOK1u79jZUs7G4f8vDdho68
-         x8h37yeGEuMY1Tbkob3pn1KhJz9yUiqKhakIGb18kNjx0/1RGRkpM0HwEI8vYwpgOWbu
-         oej5+1LokbZGmuVsSpx1/VxFAbJpgXh8vu/BcBkg35vv9kvA+kJuADJCJbEBcaP+9H8T
-         NAurQUXvxn1HlW5JSrdr+mp66GXqTAd4dm6bjNCnGFE3wxp7DCppoysMi5JvMBvuIorc
-         jLsg==
+        bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
+        b=UAYJ8CpdRU1Vs5lyOvzO+R/gniD39STf6T9uP2+xKi3pArRVeLhTRCNONu2XQ+59Gr
+         BW2T0yCvKE5Cw/6TCgILKDWe0sEX31KQ61Q1GtVL16i+ATv3BvxDMat3sSTWZnh2BiBY
+         gehn4PXzlzWc4A0ODbP2YQX7Li9w+t7ia3m+s6yIxL64oaC0wC0u5BaXkmTQXaAXZzOm
+         iFgsLwZjVR3dZ0eQ/FCexIu/RWGZz3q7AQET5ZKdoJo6a86FgwmFUCnJiq3WRLCvfLOP
+         ZNu74jpfsHJGhHLvbOPm/bRdk39rs286bCmsmxC4uihKiOh6YVMKI4jtQcj4fBInrh6K
+         DXbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960672; x=1798565472;
+        d=1e100.net; s=20260707; t=1797960679; x=1798565479;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eS0IF53rcjFYgITrFX0jN9nNV4x6BHkLElF6cdG61G0=;
-        b=rHn/NrVmbAmCh/y1ZmeMpo1H6WzeisAuTg7Lf1QbBe0TDHqXBHjxvNdMRk3uY8uxlM
-         0xju5r4dWGYcj/nTGb8RL/htyRkHiqxRA3wyOpjt9O8W4HmARjQfkNhp19qLpeX0hFC7
-         sBbfpO/w67K4LTrXWbUcCZa38O4zmfRFmgDzy7NqIcio3bSbWhD3LNgRW2YNmtE87zgg
-         dSPVx/+n/deD3eQ8Mlajkz+gjjiy1aXUojgSbPME3i6OBgCkeqZzLURRL9EFLlN5GvDu
-         gQXf+PmEWYRTrTrDhDSbncyPkG0Glltq9h+aiPzpPv/lIQIYBSv/wXGqg0DVbzAmqF/S
-         k6tw==
-X-Forwarded-Encrypted: i=1; AL+hErFcMs/OkrIo0VA/NRK+JJNxJf0Lmu/ikR2HMMtbN9Q+1jvYiV0wN22YYZiXsdqqhy0eXs2iu34Oy4T/geCjtr3hApk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ0ucggtjUaUUA5InyH4SA4rxQMbYbgv1dbJvmpBYvAQroEcyL
-	C4VCItoXDk7YO/kp2UkoHg9dFdVRI4QZoQs6busOonUlrt4tGBdi0z3Z
-X-Gm-Gg: AZFdTZell19LhlE00lNgkVzgme2Bl5gLaJ1aTicJNdB5a4PgmpPScyl8B0GZONVSaBH
-	BtmGqOREbRMHgn1Qd+xlERTKyXtGh98jLOR+pPuiK6vniA5uHJpou5gnpJebLRdHnvttgyLwEJh
-	9J37lTJmFXujCd/FQhd9ZYKFAVSQr1ONDvKR8xvYkLB6W+7VoZF9QRPwGCkBVJi6hX0TVmab/8h
-	QbPgvbw/3kyN1Cp+M0ILWOTaPta5nV9wnCFzVJoYpHLw/4Renelms3k1qLQT6T50IjHuRmmTKiw
-	wxgHbCNj0mfIWBpXHy5dnJJGTkmwRe28jc6peazlVe/32nwOpzFEhryxTKWfK3+oKWhbcrSm1gt
-	1qmLuzuzPB3jcQqUDE0+w5QpnCVnk0T2dAB3iJ7rAslg2bAFzW66sOoG3CiyzFx5G4o7ZrXCDY6
-	OuoU+WV9jbVoSUiKiX6aQOyPvQ/JVpw9PoYO55mL2BUXwjO9rpGZSpi/XxUXlPQL5U/+rXDA2eN
-	3xLVU7eV6QB9H7Q5AVGmplv04rLCj4ybVYehuplB/69etlnirur0OO2bavGrRdWl2kkyi4ejrW6
-	Xsp3Gnd2t8o8GU5zLpeSacxdqHCWEp5y8XaZ2sEeeitHcu1M4J+S+1e45BfcTXtZQgyI/H8492M
-	rrpUyM5aXqaYeVZilfSBhGYKUGeDfNLLirXmzmetEG0AoU+DUF2ZN31cI
-X-Received: by 2002:adf:e197:0:b0:4ce:6b61:1405 with SMTP id ffacd0b85a97d-4eff79baaa5mr7813846f8f.1.1797960672007;
-        Tue, 22 Dec 2026 09:31:12 -0800 (PST)
+        bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
+        b=n/YfqpXB097Tr4Mfm1KsBBWhiN2yir44mKjDW7tESUMSf/JOzEd+VLZWuouFK+6cHE
+         TkUBaaZ6MH3vfGr87uw5aLPEH948qKUsDK1aOgxa1wokn6RCfDw2v4OSHtX99CE2tccF
+         fM5wG8IT4Li4WOqOruysarT5XqUx25v1CEbpIYg6pnDA9zUuYKUYYfq6p2rxOlDJBKw3
+         +FYO8efIWPNkrpYjorp110927uRT9KyXLQl3FNmAKM4YJW2BryA22g6xs8YqcQAFabLX
+         8t0ay2eGfznrGLVaGcMfesdt29TB9R+7gDmzPdlstzZR20mDBQ0Jaid1dd2asYMrCug7
+         ROQg==
+X-Forwarded-Encrypted: i=1; AL+hErFp9BdwfHnQVFTJOFPHxH6QibYcnttHi/8OzZnfoOe9auVNO3CihLe94Z7Ux9RSuOlLlb+ZlmAVtD9v4+AXuQiYSEY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExRePO+rud8xnDZTogtWHeTOhPNsA4M06QkMKa8LcdCL5+eJ4J
+	xUWMcG7MbiNfn4emzRfwLNqJeCPBRoBDw5fLE/VnGWJZOBuNihYb2RyN
+X-Gm-Gg: AZFdTZc3J8lQHRLr57Ytfhnd25dIMs6X9iXfPeMW22rVUMRH7CbC2e6qpnEFwgN/Xv/
+	HNTFu1DTHAsKfRdanTA+zePTZYnTd3x2qnzgCvX1wfGy0W6ZH+89Eo7095Km6epAeKlQXtTEXFO
+	tg2/Qux4vZOEK2l26Uh5yElfry4mpTEbM+u0x2yMONk7MbgqMxYOVIm1HGhID9v5d6pTETCtJP3
+	aNRqyuFc5Vr+cPuhvF5jiTEPFIfbK7jRp9K6CfE9ySC0HT3QhU1UZ1SRho6vgutPH55ipOWE8qd
+	es0NzasW/kHVpOPCyDYug+Os959kBf/dkVH0NftrBKMmvQNRhohU8VRitoTpVznZNoFb9SQ5aU6
+	ch7GOFfCpQyrmpu0s1hLSdS1iYh40FNbhF3VEZOSD9p3CMQv6+InmWvuN6q06iTvZeSJ7s0n4mS
+	1+cZcvD3Nj9JU4Pc/IgWMxxhHrfeDXPj6cxwOaRR62b+p7bRdIUALgFfiPuIARN10Y1ngDmdr0X
+	ngPxRRQhXJOkRisZZYrVkon9B3jCJkuvQFB4zo5yy0SSuXjfSy5ezDLpauENt0EHY2cFjmOJCjJ
+	KGcJV1H6zotkkZggR1ooa4B/cDRGUGePRDdEF1ASQoi5Vu/7QGGF61bOZK+bTZ6J9juFe3YIjul
+	MzxNe2TtFMwMPluEOIllmqp4wFUt3jUje+8YbDx8tXtEmHsjbzpIymY3xiQ==
+X-Received: by 2002:a05:600c:4f0e:b0:4bd:b4f1:45b4 with SMTP id 5b1f17b1804b1-4bdcf8a18cemr52940205e9.16.1797960678720;
+        Tue, 22 Dec 2026 09:31:18 -0800 (PST)
 Received: from ypw-gentoo.ts.ypw.org.il ([46.121.7.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm18050585f8f.27.2026.12.22.09.30.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm18050585f8f.27.2026.12.22.09.31.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:31:11 -0800 (PST)
+        Tue, 22 Dec 2026 09:31:18 -0800 (PST)
 From: Yehoshua P Wallach <yehoshuapw@gmail.com>
 To: bpf@vger.kernel.org,
 	ast@kernel.org,
@@ -112,9 +112,9 @@ Cc: martin.lau@linux.dev,
 	linux-trace-kernel@vger.kernel.org,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf 1/2] bpf, x86: Do not reach the traced function via call *%rbx
-Date: Tue, 22 Dec 2026 19:30:17 +0200
-Message-ID: <20261222173018.679096-2-yehoshuapw@gmail.com>
+Subject: [PATCH bpf 2/2] selftests/bpf: Test fexit together with fail_function
+Date: Tue, 22 Dec 2026 19:30:18 +0200
+Message-ID: <20261222173018.679096-3-yehoshuapw@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222173018.679096-1-yehoshuapw@gmail.com>
 References: <20261222173018.679096-1-yehoshuapw@gmail.com>
@@ -129,118 +129,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a fexit or fmod_ret trampoline shares a function with an IPMODIFY
-ftrace_ops (livepatch, a kprobe with a post_handler, fail_function), it
-is built with BPF_TRAMP_F_ORIG_STACK and calls the original function
-through its own return address, i.e. wherever ftrace_regs_caller left
-regs->ip:
+fail_function is a kprobe with a post_handler, so it is an IPMODIFY
+ftrace_ops even when it injects nothing. With a fexit program on the same
+function the trampoline has to reach regs->ip itself
+(BPF_TRAMP_F_ORIG_STACK). Test the two addresses it can find there,
+neither of which has an ENDBR:
 
-	mov 8(%rbp), %rbx
-	call *%rbx
+ - resume: nothing is injected, so the function continues right after its
+   __fentry__ call;
+ - redirect: an error is injected, so the call goes to just_return_func.
 
-With IBT enforced that is an indirect call to an address that is often
-not a valid target:
+Without the previous patch, on an IBT kernel (IBT-capable CPU,
+CONFIG_X86_KERNEL_IBT=y) each subtest takes a #CP: by default the kernel
+BUGs, with ibt=warn the test passes but the kernel warns. Elsewhere it
+still exercises the ORIG_STACK return sequence.
 
- - func+9 (after the ENDBR and the __fentry__ call), which is where a
-   kprobe post_handler leaves regs->ip, and where livepatch leaves it
-   for tasks in the unpatched state during a transition and for the
-   nop functions of an atomic-replace patch;
- - just_return_func, which fail_function redirects to when it injects
-   an error, and which has no ENDBR;
- - with FineIBT, any redirect target, since function ENDBRs are
-   poisoned.
+The injected value is not checked: it does not survive the trampoline,
+before or after the previous patch, which is a separate issue. What the
+caller gets instead is arbitrary, so use a system call, whose return
+value only goes back to user space. The error is injected through
+fail-nth, which affects only the calling task. The test is serial because
+fail_function is global and other tests attach to nanosleep. It is
+limited to x86, the only architecture it was run on.
 
-Each such call raises #CP, which is fatal unless booted with ibt=warn.
-With the first subtest added in the next patch (Bochs, emulated CET):
-
-  Missing ENDBR: __x64_sys_nanosleep+0x9/0xf0
-  kernel BUG at arch/x86/kernel/cet.c:133!
-  Oops: invalid opcode: 0000 [#1] SMP NOPTI
-  RIP: 0010:exc_control_protection+0x122/0x130
-  Call Trace:
-   <TASK>
-   asm_exc_control_protection+0x26/0x40
-  RIP: 0010:__x64_sys_nanosleep+0x9/0xf0
-   bpf_trampoline_6442538053+0x77/0x121
-   __x64_sys_nanosleep+0x9/0xf0
-   do_syscall_64+0x10b/0x5f0
-   ...
-
-ftrace avoids this by never branching indirectly to such an address:
-it returns to it, and where nothing called it first it adds a dummy
-CALL to keep the RSB balanced (ftrace_regs_caller, when it turns its
-return into a call to a direct trampoline).
-Do the same here. This also removes a raw indirect call that bypassed
-the retpoline/ITS thunks, and accounts the call to the traced function
-for call depth tracking, which the old code did not. The final RET is
-always mispredicted (to the INT3); that is acceptable because
-ORIG_STACK is only used while an IPMODIFY ftrace_ops shares the
-function, so no direct-call fast path is kept.
-
-Found while developing an out-of-tree module with an IPMODIFY ftrace
-hook. Reproduced, without that module, in the Bochs x86 emulator with
-CET (not tested on IBT hardware): with fail_function, with and without
-an injected error (the selftest in the next patch), and with a kprobe
-post_handler and a livepatch transition set up by small test modules.
-The fix was tested against the same cases on gcc IBT, call depth
-tracking and clang FineIBT kernels, with the new selftest and existing
-trampoline-related BPF selftests. Without the fix, on a clang FineIBT
-kernel with IBT fatal, the existing livepatch_trampoline selftest panics
-the kernel when run without the new selftest.
-
-The analysis and the patches were done with an AI coding assistant; see
-the cover letter.
-
-arm64 fixed the same problem with BTI in commit 738a96c4a8c3 ("bpf,
-arm64: Fixed a BTI error on returning to patched function").
-
-Fixes: 316cba62dfb7 ("bpf, x64: Allow to use caller address from stack")
 Signed-off-by: Yehoshua P Wallach <yehoshuapw@gmail.com>
 ---
-Please queue for stable. It applies to 6.12 and later as is. 6.1 and 6.6
-need a small backport (6.6 has the older x86_call_depth_emit_accounting()
-signature, 6.1 has no call depth tracking); I can send them.
+ .../bpf/prog_tests/fexit_fail_function.c      | 59 +++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
 
- arch/x86/net/bpf_jit_comp.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index a45668e971a4..abcd2df30f42 100644
---- a/arch/x86/net/bpf_jit_comp.c
-+++ b/arch/x86/net/bpf_jit_comp.c
-@@ -4552,8 +4552,30 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
- 		}
- 
- 		if (flags & BPF_TRAMP_F_ORIG_STACK) {
--			emit_ldx(&prog, BPF_DW, BPF_REG_6, BPF_REG_FP, 8);
--			EMIT2(0xff, 0xd3); /* call *rbx */
-+			u8 *jmp_end;
+diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+new file mode 100644
+index 000000000000..84601cf4b51a
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+@@ -0,0 +1,59 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <sys/syscall.h>
++#include <test_progs.h>
++#include "fexit_sleep.lskel.h"
 +
-+			/*
-+			 * 8(%rbp) may not be a valid IBT target, so return to
-+			 * it. This PUSH;RET unbalances the RSB, inject a CALL
-+			 * to rebalance, like ftrace_regs_caller.
-+			 */
-+			x86_call_depth_emit_accounting(&prog, NULL,
-+						       image + (prog - (u8 *)rw_image));
-+			EMIT1_off32(0xE8, 2);		/* call 1f */
-+			EMIT2(0xEB, 0);			/* jmp 2f */
-+			jmp_end = prog;
-+			EMIT3(0xFF, 0x75, 8);		/* 1: push 8(%rbp) */
-+			EMIT1_off32(0xE8, 1);		/* call 3f */
-+			EMIT1(0xCC);			/* int3 */
-+			EMIT4(0x48, 0x83, 0xC4, 8);	/* 3: add $8, %rsp */
-+			if (cpu_feature_enabled(X86_FEATURE_CALL_DEPTH)) {
-+				/* call 3f is not accounted: no return thunk */
-+				EMIT1(0xC3);		/* ret */
-+				EMIT1(0xCC);		/* int3 */
-+			} else {
-+				emit_return(&prog, image + (prog - (u8 *)rw_image));
-+			}
-+			jmp_end[-1] = prog - jmp_end;	/* 2: */
- 		} else {
- 			/* call original function */
- 			if (emit_rsb_call(&prog, orig_call, image + (prog - (u8 *)rw_image))) {
++#define FAIL_FUNC_INJECT "/sys/kernel/debug/fail_function/inject"
++
++/*
++ * fail_function is IPMODIFY even when it injects nothing. With fexit on the
++ * same function the trampoline has to reach regs->ip itself, which has no
++ * ENDBR. An injection makes the return value garbage, so use a syscall.
++ */
++static void test_fail_function(bool inject)
++{
++	struct fexit_sleep_lskel *skel;
++
++	skel = fexit_sleep_lskel__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++	skel->bss->pid = getpid();
++
++	if (!ASSERT_OK(fexit_sleep_lskel__attach(skel), "attach"))
++		goto out;
++	if (write_sysctl(FAIL_FUNC_INJECT, SYS_NANOSLEEP_KPROBE_NAME))
++		goto out;
++	if (inject && write_sysctl("/proc/thread-self/fail-nth", "1"))
++		goto disarm;
++
++	/* EFAULT, unless the call is redirected */
++	errno = 0;
++	syscall(__NR_nanosleep, NULL, NULL);
++	if (inject)
++		ASSERT_NEQ(errno, EFAULT, "redirected");
++	else
++		ASSERT_EQ(errno, EFAULT, "resumed");
++	ASSERT_EQ(skel->bss->fexit_cnt, 1, "fexit_cnt");
++
++disarm:
++	write_sysctl(FAIL_FUNC_INJECT, "!" SYS_NANOSLEEP_KPROBE_NAME);
++out:
++	fexit_sleep_lskel__destroy(skel);
++}
++
++void serial_test_fexit_fail_function(void)
++{
++#ifndef __x86_64__
++	test__skip();
++	return;
++#endif
++	if (access(FAIL_FUNC_INJECT, W_OK)) {
++		test__skip();
++		return;
++	}
++
++	if (test__start_subtest("resume"))
++		test_fail_function(false);
++	if (test__start_subtest("redirect"))
++		test_fail_function(true);
++}
 -- 
 2.53.0
 
