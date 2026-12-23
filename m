@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023124;
-	b=4iJS6q4gZDPMC8RIEjnB83nG3ToEn2Ra+2X/AHYF2YpF7GkgqydvJKAOF/2hJFJq6gFm
-	 7Gc4bgtGommekjau3eV7dBnKG3aEBOGHhlEYKZAnU1s68lFw3FkdX6YXIIOiiu87HL9RN
-	 5gkAuHZPALiSzXbCPbkPbPdXWp3jEP0bshxhq9UUAX+O7ZAjIrQ1OlWLMxoAIXaClXeTn
-	 Xl/O4qk6KEoVwINimnB4NJs3KEY5XrKHGFuFb80nxHxBcuJgu6qLK4tThDeyc0BUetDCt
-	 5OziNzXZtvk4qmIByrga4zJFwOKXe99mYwhEYpIzg4zFe3MLDqyl7HJMQpLkExt9ABA==
+	t=1798039999;
+	b=xQjEIvH2NKTTU6cU7WUS0QjXFa6pxLWxx3slaM5Iu0qCR08zC17ScGSwmHb8DSqFCk6C
+	 2by148H5urQR1oi8nUf8KocyYMvc1PnxGeiPEmFV9jh2xLxemA5nZi59JuM7Iv0fFRRdG
+	 xCq+pP6qj4cEeNenOSdsO2qnHPMq6k/Nyvq0sTvcA9PIYk4geLiJvVpF00xHupQDoLP5q
+	 zkojYGxPbYjILFW0hTiapvLj+o0WTAHOehtN7PLC7kUHx+fYANjLK9IGCS3NYOP+KQtNB
+	 XWLLeiEguufhFf2qPXLYGgyvoXQLl2igkHJlDt90lncYmh588OLu0W7CLGwB4b2p+xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023124;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=5shvrlwSGrSPyXX+oT4HekQmavtsoEeCOP1KGeUkMIY=;
-	b=cT4R6nbYIdZpa2bks/EiTEK7Eloee0vTUTGCeIkHZnbqIuqe88e81GF6izpgtd1ds6ZJ
-	 6ryaADyQlUMiWHuwogTikaBcnVHLLzfIGhBJGVcrbGbV53NKsdHI9GUnjvpnXp6pYbymk
-	 6XkSwTk7fmDMrxUW0xdmbvPzEW09lnsGb0bzOz8xfW3RTqsTxnmWe9BPCpm8IYA3lgoH/
-	 8aj6N6swR9jsDf+zT8xXxUX+ffaHvnM+BFBZUBFphK0BZLNionI80Pu0xBigwKb9whfNf
-	 pasKazuTeSIaO79LD5+MwE0F1LOCwH/qu53dPuJjAjNKrN1wZnnfrYkGVGcc7ErBHUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039999;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
+	b=CKx9C2mElu2lYRshxyS/Na1n/BfqVOND0lwxyJlAjibJSLJclo1LDOg75FpEcXPt1LZw
+	 xFKBCswsgNqtj7h4NnvYIlS1PFDUb/AlLAlM2bHjhNM7af2euV0os9uCIevuGaqgFgO1q
+	 ubXCFUvYKbqWuf7TRLrEyJ/VdOqdnwUgrX5bQ9cv3+weMRFUx2pKxLXi1EjjemKFjNibO
+	 Eqpkl0NflhrFlyAtaZ/XvXFFS75Z2npW6NEhZf3j8hDyPXEWM0SHOqAWoVuXvrjPre9D1
+	 K4dPqqNiMZsY8SA/XUFMye0Nh/k8nEzi3Iu8VUxfb71i3NJA1Ld3uDv9ym0mtCdxthQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hBaqNvCA;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHGXiC9X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5812B606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5812B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC4F606A31F;
+	Wed, 23 Dec 2026 15:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hBaqNvCA
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so4609325e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:52:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798023122; x=1798627922; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5shvrlwSGrSPyXX+oT4HekQmavtsoEeCOP1KGeUkMIY=;
-        b=hBaqNvCAf8Yr87yXkRB5d5DYUsOT4FqsfnOsTZgkvw+jtU6CvtM9jLAOumuoxUUy45
-         fZnX9xcayc3SuSuPXqB5k9/VjlcxjJ6Quu93V08ES+QtjFrOVgPGewTFMAoS3YXd+p4b
-         nVoMAWTTjIwb5pefcrlHPpOmGGtDMun8yY9LbGAWTgAxokd9AcNvAERqallWJC1+WjWg
-         NDcBq6HJbeLzbsV8l9ypOY8Y8QKnLnKKcyJ5kua01NSlEdIF7xBXvJHhjSCcDrRb00Lx
-         sppAea1QlkRQ135wT+544nDwI/Lo9S3r4LPsTmX6ZqeOT/rA5ls0fFbL9aZDdeUDIQn8
-         SyeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798023122; x=1798627922;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5shvrlwSGrSPyXX+oT4HekQmavtsoEeCOP1KGeUkMIY=;
-        b=E3s0spQRdPwIVHfFzCyPP//CtAIxu3614FkJ8sWm3/nJALU8gVeRe9Dy98BmUNEgZM
-         MtOjxhG+LZvUYho7zQRWIZ1ABmobYccx9H0oVRp6P5OPO7Guq69lYqxZPw5tUiA/WBdT
-         EuQac/KVmKa285vTtZIHd+woX/wh5/D/vXltW0aOD7SD8oPkPgtBapho89WeEOuDcU+O
-         Kh8Vbz+WzNga1WU2DRKk3IB+swf+IZyeDGRLIiPASlAey2I0PZDrDN0FLseNqRBONp5Y
-         OVHkCpbigFJedRYlA96pLZYcH1dHaoibIqsERf1lU8OaODPOxUry+fbuJVsJDApv99+z
-         DH+g==
-X-Forwarded-Encrypted: i=1; AL+hErHfIq8zrnM2bNA4tShk0BLG4U5M6G3/RIHJt9XDyl86YmY3xaW7hsQ/CWEkKZd2LHzQAkYfZF/5VcDDWfuQeho+yHg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFy8W+QfzlbQ0eLGi+PG4+iYEZb2imSA+decBZFrYCFFY3Zi2TD
-	0/TxyqiDDAhZUsFCdbeLa3OMvq055lKI61RLiWPcDFkxVr0fvPxQIkVx4D3YFbQV2w==
-X-Gm-Gg: AZFdTZdER6KdpEgzL3QR2+yvgDxzjqouvGnNmMzRo94wSFsVaGxNeolG5MbLWVnezWJ
-	a3HER6S3++2htkVhl0EKNSZ0x9XyxL/lh3nhg8NOqPfrgqcJka7jKRDV9rzvRfgRiSgZV3XzYoy
-	wNfZEfYswHaLbnBTNcAnNvtRFNO99YGqbsYw9TzTaQkjErgooeT6tdUIae8T2a7nfi27TGNBbJX
-	HehmQ9A+Q8Z7pW6Jsa1ygNaGp9UWq89sk8F9El9RASMahU+y8j2CdySi0oOqKUIAeh1Jur35rFB
-	0ML1UOEUE9NtorgvtlTfwX9jnOVHpbYzJ+zLAhO9hsg0Hq/+e+90bbKjimcmX7v5jmeMjbe+TfH
-	Q9x6yfagIsx/ak6IGtSIoXKCg4ZSkuVVDsDBrxdxY6guhdJHmpk+FQob2ObgiSYkavBworu1N3j
-	741ByjgmH8ABRjbwZJKD/cdULTP90AIZdiVh99EkQejdCarnENI5zPYtGvxZX+2dsRyu27bKBkX
-	IDc6i/1SMVS0R8SZWCyU31MhDt4ZcnVz2Y7Xlbii2hZ7sJDzn84k9mVojQtLiz0hAqsuO3iBruL
-	zmI4562T0ZfRGOTBylgNgz02yHTx78sqTtiDPv1JLZsGCYvvWFInOGP+AvW+wRH2PRKM8daFVAa
-	JemKsBKrYdgORlniHmzYnvV4Q0Rogpx132L5kT2ZXD2Q=
-X-Received: by 2002:a05:600c:8b74:b0:4bd:c248:797a with SMTP id 5b1f17b1804b1-4bdcf88f629mr91427245e9.5.1798023121251;
-        Wed, 23 Dec 2026 02:52:01 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm354431185e9.5.2026.12.23.02.52.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:52:00 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:51:57 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] tracing: Drop the grace period before resetting a
- ring buffer
-Message-ID: <ayunzQOYMgWKXtzu@google.com>
-References: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
- <20261222-feat-trace-reset-gp-v3-2-c9d213a6d8af@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHGXiC9X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D821F000D9;
+	Wed, 23 Dec 2026 15:33:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798039999;
+	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IHGXiC9XKpryM/7J2wYBtJjEilSvbFJdTPjpH6SPDSYysGYEsrvGICNRis8jEitTL
+	 M+QmMS4NXuhVyBHEnLxJTWCEtCvmp2dA+N/Rwtn3snGRmJUy0DGnKWK3Q8dCBrAFhJ
+	 T2SXQ/uVwlP00qkvA/v1gzhyCP1RYW5wV8o1qol+hOpdr029xI4YhicdTZAnua9yzT
+	 n+p2DlD46NMy5lX5AYE8xOrOuy/WkIbnG2i2FQC6YSDJ1Xm/CxKOc1YgdyaROuTQ2z
+	 yw7+AOYGvCpCYXfqyI1uYLnPlCdMv0RQ0jSVIInsM+kEwwT/Lx+ugF9VMojYDX35W8
+	 a9rVhTVugf+4w==
+Date: Wed, 23 Dec 2026 15:33:10 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, 
+	jannh@google.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, 
+	jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, 
+	david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, 
+	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, 
+	martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, 
+	linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
+ mmap_lock is busy
+Message-ID: <ayvpoqhS0PES-hDM@gremlin>
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
+ <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+ <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
+ <ayVQdeotgdsx7ZI9@gremlin>
+ <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
+ <ayV0ZGOfSrMpPRdE@gremlin>
+ <ayV13vZnYfP-M4NO@gremlin>
+ <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -103,99 +73,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222-feat-trace-reset-gp-v3-2-c9d213a6d8af@linux.dev>
+In-Reply-To: <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
 
-On Tue, Dec 22, 2026 at 09:35:45PM -0500, Qiliang Yuan wrote:
-> tracing_reset_cpu(), tracing_reset_online_cpus() and
-> tracing_reset_all_cpus() disable recording on the buffer and call
-> synchronize_rcu() before handing it to the ring buffer reset helpers.
-> Those helpers disable recording on the buffer as well and call
-> synchronize_rcu() themselves, so that in-flight commits and per-CPU
-> buffer swaps finish before the pages are reset.
-> 
-> Every reset therefore waits for two grace periods back to back. An
-> off-CPU profile of tracefs operations showed the time in both of
-> them, and clearing the trace file, switching trace_clock, changing
-> the tracer or removing a dynamic event that has been enabled all go
-> through these resets, some of them once for the main buffer and once
-> for the snapshot buffer. Tracing tools go through them on every
-> session: Perfetto and atrace truncate the trace file when a session
-> starts and again when it ends, and trace-cmd record clears the trace
-> file of every instance it uses.
-> 
-> Drop the outer synchronize_rcu(). Read time_start after the reset
-> instead of before it, so that an event committed during the remaining
-> grace period on a CPU that went offline, and thus was not reset, still
-> predates it.
-> 
-> On a 32-vCPU guest, tracefs writes take (median of three boots of
-> twenty runs each, range of the boot medians in parentheses; trace_clock
-> x2 switches the clock twice, the kprobe event cycle adds, enables,
-> disables and removes one event):
-> 
->   operation                     before (ms)           after (ms)  change
->   clear trace           14.42 (14.20-16.03)  10.22 (10.22-10.55)  -29.1%
->   clear instance trace  14.93 (14.49-16.64)   10.30 (9.74-10.57)  -31.0%
->   trace_clock x2        47.02 (46.26-47.46)  30.36 (30.28-30.44)  -35.4%
->   kprobe event cycle    52.03 (51.16-56.46)  45.55 (42.90-45.97)  -12.5%
-> 
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-> ---
->  kernel/trace/trace.c | 13 ++-----------
->  1 file changed, 2 insertions(+), 11 deletions(-)
-> 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index f3d603b80a6e2..cb66edbe3d2f8 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
->  		return;
->  
->  	ring_buffer_record_disable(buffer);
+On Fri, Dec 18, 2026 at 10:51:21AM -0800, JP Kobryn (CrowdStrike) wrote:
+> On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
+> > On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
+> >> Hmm but we're talking about quite a big redesign in v3? It's last working day of
+> >> -rc7 and you're talking about a respin right?
+> >>
+> >> You're also putting a bunch of work in the fork path too potentially here in
+> >> dup_mmap().
+> >>
+> >> I don't want any of that merged until VMA maintainers have had a chance to
+> >> review it, and Linus said to send early and not later.
+> >>
+> >> So can this wait until 7.6?
+> >>
+>
+> v3 might not be the final revision anyway so I think that would be ok.
+>
+> >> I am also on holiday from, well now at least in theory :)
+>
+> Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
+> to this thread letting you and others know how it goes. I'll wait though for
+> your input before a v3.
+>
+> >
+> > I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
+> >
+>
+> Let me go ahead and split those off.
 
-Since atomic_inc(&buffer->record_disabled) is now called in
-ring_buffer_reset_cpu(). Do we still need this line?
+Thanks for all and happy holidays :)
 
--- 
-Vincent
-
-> -
-> -	/* Make sure all commits have finished */
-> -	synchronize_rcu();
->  	ring_buffer_reset_cpu(buffer, cpu);
->  
->  	ring_buffer_record_enable(buffer);
-> @@ -1570,13 +1567,10 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
->  
->  	ring_buffer_record_disable(buffer);
->  
-> -	/* Make sure all commits have finished */
-> -	synchronize_rcu();
-> +	ring_buffer_reset_online_cpus(buffer);
->  
->  	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
->  
-> -	ring_buffer_reset_online_cpus(buffer);
-> -
->  	ring_buffer_record_enable(buffer);
->  }
->  
-> @@ -1589,13 +1583,10 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
->  
->  	ring_buffer_record_disable(buffer);
->  
-> -	/* Make sure all commits have finished */
-> -	synchronize_rcu();
-> +	ring_buffer_reset(buffer);
->  
->  	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
->  
-> -	ring_buffer_reset(buffer);
-> -
->  	ring_buffer_record_enable(buffer);
->  }
->  
-> 
-> -- 
-> 2.43.0
-> 
+--
+Cheers, Lorenzo
