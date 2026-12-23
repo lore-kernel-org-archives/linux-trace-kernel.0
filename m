@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021596;
-	b=B2E0iXyWgpLa01dPMZRj/ysRyiOL4rLQbBkzRI4utXOCCDTAoKnB7bLpvGnGgX7aFL2Y
-	 4hd329Paq/ACq3c4pJamixJ1A83RykYoMZZqLINJCfKwXpskrksRrANOUNLuifZI5u7FQ
-	 ONdDpjRuh/UExVXUIdjmwzkoE3uqOa5WfWCVlXPEja3bQ8ecYut3p/WIXYVdmLA56YQVy
-	 ALpvXGINCjaHHdfHPHfh4MyQR+Hkas7sFbnyvsG3+mEg1L4ln2S3OOE0FIGTZ1t38YHxl
-	 BuWznxAVcnEQrRRNu38gZePAxhmKXP224AWBMZ/LSEkDpocu7pbS+Ybjl3b2yBVOx9g==
+	t=1798022635;
+	b=0V3yQT0oHJLSIIPkBCZldJMehX8t9RJHImEoWzZDJV0MWDzXG2cWq6y3gcnNtIaTX52d
+	 D/2vDjQNhVYXGU/tkUGpmGYgAWqT1nwTSFerQXW+DgRY08IlntN7Bz3WffDLRJKsTbL41
+	 /uBDKA+DCMDNLNdBlzgPWhuX3VPswrN2GeZ55AS//O8tga3vd2Ax1B6fnRtkFikXeWoKV
+	 MPtCXPqw01hojeWeyQybTEuyRwry9cPfyR83NQxahNlDHCos4ghZgjlgFCCGWImWox2lY
+	 LfgGharrmedPkvvzM+Pl8RALVwuox3sHyxMDK3VRGINrK0KMbUc/RqbSsmXFUJQkCYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022635;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qIx/uZkwDFkXyud8m30bzYa5T68sAJ3dnFVvm0GXhlI=;
-	b=2i95S4vXkVXrrOOZyWcbbYY7PENy6ZGSvNB7mj5gidg3brEIe2M7k5cFA1W46SoqXnEn
-	 vZbRXv0iIvE3CqoXnHeNqSGVoxo2O/cHMWBssJA6+69D/NGZb1H2o9yotBPmv/DAEUF9q
-	 ul9ctkXVtAZyOyTvLwqj87He5ichPX/yc8vMww7w0kXCs5iiYBQeML2YKAbbdXXf3vSyj
-	 a0NPIDdEwgtUX1sb8e/WBZLLUWPP7Bg8eqQ7ODrDWDCvLK3Uw77n0vWUbpkXFIhUlYhEi
-	 wsYOtCMJ64HX8WEq5RZMrDojyUzyHZ7v9hk1zhWTIIOU9UmiNzcSQsHBjflbiviOxHg==
+	bh=k6h5Kp5Lle9S/pjHWUnM6nG8jOQZ+9tpnCuEQgu8P+E=;
+	b=xRjoQg3+jog1StjrH12fTLXiiWN27y3UfF3by/lGVARqH91Uo9RkW/XKBTql46RaBIDb
+	 d+pBGbGPqjK+xuS9QKo9U0ab/oyeDrtNPFLC5dWwpk20+PAkVwcSTu3hh4K/OTRyYrCjL
+	 Y/YAtSzpQH43DUTtRBFudnwKzQmxKGzlWvtbea7yM4eNPIHq97B4QegixeBVi0VyNevbS
+	 hwwjSHUw9RLAhMUrey4qj+hKUrloFraMQ0QwjVHw/6M4Zyaibpqoo+G1ODc+1NORL9ziC
+	 91SbI7otJtRncBlVuknGm0GYCf0U5+Xm/1fOikWlBYss/ThjWmNsuHXtkhfx0vC5H6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=byB+L7h2;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lKKF6MOA;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A60E606A333
-	for <linux-trace-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A60E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9B8606A333
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:43:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B9B8606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=byB+L7h2
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so8954015e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:26:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lKKF6MOA
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c566eb60272so283770966b.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:43:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798021594; x=1798626394; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798022634; x=1798627434; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qIx/uZkwDFkXyud8m30bzYa5T68sAJ3dnFVvm0GXhlI=;
-        b=byB+L7h2UwKylakTgE6GZg749BVL4FMOjRs0bBP143f/xcZi47G9tZTXXuSHFqNnJn
-         428S7gnuasWBcfaJoYlLG1nAsKc/lcEfB3yBtTSh7x4ASXFtpY/gFX9WJHn8Fex0qrmq
-         WlClS721LaA/ucfbVNV1RaWJKDr1gqWZwcnKoP20ym5CleEbSgKYkX51HSm7CBEvdf4V
-         HnMVQQgXmur1XqRkFk3NBNS7Z2IQP2rYkbhlBHuZDO8EUoGhcpvqFgflwxdwD4O9YYxa
-         ckjAnWnIILVSs69UPwBti8Do/N4oln7/r28N4635A9Cyrj8DztcIcgQX3iilP6wtWTcJ
-         gQ7w==
+        bh=k6h5Kp5Lle9S/pjHWUnM6nG8jOQZ+9tpnCuEQgu8P+E=;
+        b=lKKF6MOACJAOigbpLs2KNNUOFt6eUm8JkESm1r1w/4TKq/GtWFoAjpz1Tv7+LUil6C
+         m5IIph8cC20n47a8tTRcce/KWYL+7i5CZV86sJdro2F7HRYcb2pVxwgNebNK/yN0vZKY
+         LlddUaW3XjjHKH3JbyPAyyQsSNy6fx3/aT7SV4mJtXnoLwj/QrtgtbeaQYxk8urKQmJE
+         nvwJRxWIMr84Eu1gtKL6GjcwPtWsvCwcBDquGHPfCF8EdPEuq3yoYWoS+tm1MNLcoXvY
+         afNt7Okr6VDWViP1WJ67mhCe3TIeo1TpbiO+Hm/OHArannUmOxWS3hLO9DhrQIzKdA2e
+         V1Yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021594; x=1798626394;
+        d=1e100.net; s=20260707; t=1798022634; x=1798627434;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qIx/uZkwDFkXyud8m30bzYa5T68sAJ3dnFVvm0GXhlI=;
-        b=H7jLGQjH3ONas6eTivRFocv55izbb7jveuhHKvrsY+HR6zOFlcV75kwPLfL/nbsLrw
-         sloXFK1xAsY9EdNXgyfVYC67PWcZAYbTu/L5smpqxCX7BofltK9NKKxSSH+ms7E+kE0I
-         8S6BhDCeejYbefibCtdM1REMMf/HDYCsLr41MZSvztzR/1jqaHbMP4i+1WjS+zMkn7QB
-         14XjADI2PhyMfZ5iJ37E52Mn6iOiVmVc73lHVLfgtfNZ7FwefD5//cZpPqA1brXBtbfU
-         3lgLl60lpuGlpV/2+QSHjJLs6rrQKJgvFZydYR6xzImrfBztz/pEnuVovi2kdOa8TONF
-         tXXw==
-X-Forwarded-Encrypted: i=1; AL+hErGYBh8jF/OPSCOrwGVTtDo87hvn/13mSFIBy6IDQdjCBTjS10VpIKQa0wY96JuLOiFEnuk95EcR8bUuN9GspMhLsAw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFKfYzkhVWr3T94hnOeypSsZALFPzw3cw75jFcHyouyrWWf7J1
-	czFwO2myEVA07QW42yTy4xjcCP7ygT3wwH7lwrW0zymKONJ0zn3mDCNTscqhKAxcksurEfgQOFg
-	HykQVtg==
-X-Gm-Gg: AZFdTZdq0A16VGU7uWrlEJOrG6eKuohjhff5YR32ND2uDHOOdv+OU6nmvyWQoVyz3/h
-	nZf+xpk+oa88pDAVa7b6Im1X0Apg/ac6h/3v1TPNBTtd/IuU3oCHcIcwsChoFaMj4fYZYGIPwNl
-	rLWnvZdLffw6gXonl7EbTjDoy1u7pKm7twvE4j0S+rr0IJFEalkzLE7iHYtgDhSyCg1SL02fSne
-	Pj/gWw68L77uz4Jkc/d0cg7VwVqmr1UkSMz8AfwKOpLi8qpChEcxMmkAGdJLNgQjkJxsTI+RVc6
-	8jweL1U+xGzqJwZUfsVn9Us2Z5m4nxwNlSLzEPJFDLmlLLNBufLlsF641Fvb0lpXkWnhW9d4wZh
-	nWHqWNKiFPCLWfgu8vcw1jwXwf2jJmB8vSbIamAQeFEKjXM3XeYJhMCMQW3CpH2DFTVZ6kCirkl
-	nYrWmccG7xj9qA5ds++dy0KkIM1FN5wLUq7KBtpJ1o60sKe0USFErEe4bHU+lEBULsX0c6viwCE
-	qP+yoh++0MH//5Bo23K1sOhXAjnXuFeLp4rKpODEcd0WKb3TwLk8O6XBAGm54Jd2xsGaJKG5CpN
-	CUqny7HY/BMqdrQ5jehSS5SQk1cMXaS6Zx7FJVPWSpCaP1T6h3TUlqA1W3NdMjXtSOWgU0hh0mu
-	XiFJcsN6fpPg6MXVbdoiGOvaX9P4to/b+mIbtl0ouoac=
-X-Received: by 2002:a05:600c:46cd:b0:4bd:d4b0:c688 with SMTP id 5b1f17b1804b1-4bdd4b0c6e3mr79554785e9.8.1798021593928;
-        Wed, 23 Dec 2026 02:26:33 -0800 (PST)
+        bh=k6h5Kp5Lle9S/pjHWUnM6nG8jOQZ+9tpnCuEQgu8P+E=;
+        b=iB6jUvmbEjg+thnUHVV8/nPcBj5/aTLOuffhpLoPdgKieU6wpZhoSDLFGDb2z0H9nc
+         AGaw+5UldsDtBLwH12L795VNfia00A+/93cjemk/YtBGHI4lVinXzvuTjjF/tCn2JMHB
+         1lUvEKwMm9Pt8ETth4NWHFNgwDc8PoXashcNji9SwWKXJ6ud4srzhsC6p9niX2xgjixe
+         u/qxQCom6Y3DGAfsS/cWA353tYx2esg2DiYj1RrZBbjezsoMnuHJhu72uQyJ1LlLS/56
+         hH+aq0F4PWA88NihvDzV5nwo/WBXkq/uP7cjup2K+fgQXTYaT2P9vqOMboadlgy6nWtt
+         9M7Q==
+X-Forwarded-Encrypted: i=1; AL+hErFSal38BluD0cEOWMoKNDM+kSyENGwndBU1YLAvQ2k0hiKWWHW+wmHduCCWVWgDixnP+w5yWGBcXJ+Hv3ZTw1Dy6oA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmlh9of8+QQ+V91ERVifO63RFgnTx/N+ukt/QvRJ10w01hLvM6
+	d0R7Iz8K/YQJrRCsipji4u1O/sKsGmV3xigkMoVLTB7sDbKYkxvOsdM6d5RUc36OtIqANjXhhba
+	LOEiI9w==
+X-Gm-Gg: AZFdTZdmbeQjlesDISIHnia7mqCw4A6TEcXYYnBDqrlg9wF7Bq0YsJ7cE076aP4qjiB
+	1FTKyTNv2X5mJgc7FSlOrHkb35G0LnM6h94gMG8ILMGDcr37MU8UxHDRPXkTBzVp4AKEJ8MX1Em
+	IjqhQcH6zYr/CRTj21wrb77gh6EaNGvtNCSl+xQSNJAv/Yiv9pbf1dgjSRjFJEyuZW+0MDo+iGu
+	+AzPHdLBlr6Gk/1ZAgXgcIGd3ZOi4TaTNkNzXfJ8IfbgIlM+sZdzQp4moScfVfGqPyEP4DP1SDk
+	cmTIJGCeYEVel5wNGJ9yqIvEZOqCFmIaeh8W9WTIcSn1vlBJCQ9SFKt7LOhuzWzKy3CmaoAOTSt
+	V+Xh+kBdcJQMU9gb/EksIgqD/8Qx9P/NGbsy2FOPY4/3K7es0sBv9hg0SzQCTKr9oOtSTlKgFRv
+	VF/PgGiJBIWQ0wMrVt/ft6mxBjgB2LnvM+xi4/04baBb9Dhnl2jAzQ9tVt3j6tJQVCogjZNjIOi
+	dhfG2Tlq63lGV/eoqbWq89jnt4Gp1WQ0nCjCOOo6rXAAfBPbPwuYE+RnmDVLqFWy4CE75bPUCzb
+	ijfStrT/IyCuDNhjz0Zz8ePS+EZbJaHaJG9F/aMPjSEMtqRQZdborDJvzykunfc2dE3t6OC8FmY
+	43l9gPqDfMXzfCKYhUG5moNixrzZudsCKayRN/W8o6LU=
+X-Received: by 2002:a17:907:d1b:b0:c52:7560:ba91 with SMTP id a640c23a62f3a-c59ea82d8c0mr369152566b.44.1798022633368;
+        Wed, 23 Dec 2026 02:43:53 -0800 (PST)
 Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm10398134f8f.41.2026.12.23.02.26.33
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb191sm324449166b.30.2026.12.23.02.43.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:26:33 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:26:29 +0000
+        Wed, 23 Dec 2026 02:43:52 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:43:49 +0000
 From: Vincent Donnefort <vdonnefort@google.com>
 To: Qiliang Yuan <qiliang.yuan@linux.dev>
 Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] tracing: Reset ring buffers with a single grace
- period
-Message-ID: <ayuh1f5zz0PoH7pY@google.com>
+Subject: Re: [PATCH v3 1/2] ring-buffer: Look up per-CPU buffers after the
+ reset grace period
+Message-ID: <ayul5RSOPwrWFbqq@google.com>
 References: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
+ <20261222-feat-trace-reset-gp-v3-1-c9d213a6d8af@linux.dev>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -103,53 +104,206 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
+In-Reply-To: <20261222-feat-trace-reset-gp-v3-1-c9d213a6d8af@linux.dev>
 
-On Tue, Dec 22, 2026 at 09:35:43PM -0500, Qiliang Yuan wrote:
-> Resetting a trace buffer waits for two grace periods back to back, one in
-> trace.c and one in the ring buffer reset helpers.
+On Tue, Dec 22, 2026 at 09:35:44PM -0500, Qiliang Yuan wrote:
+> The ring buffer reset helpers disable recording on each per-CPU buffer,
+> wait for a grace period so that in-flight commits finish, and reset the
+> buffers. ring_buffer_swap_cpu() exchanges buffer->buffers[cpu] between
+> two buffers with interrupts disabled and without buffer->mutex. It only
+> backs off if it finds recording disabled when it starts.
 > 
-> The outer one also waits for a ring_buffer_swap_cpu() that has already
-> passed its checks, which the helpers do not handle on their own. Patch 1
-> makes the helpers safe against such a swap, and patch 2 drops the outer
-> grace period.
+> The helpers look up buffer->buffers[cpu] before the grace period. A swap
+> that has already passed its checks can still replace the pointer
+> afterwards. ring_buffer_reset_cpu() then resets a buffer that now belongs
+> to the other trace_buffer. ring_buffer_reset_online_cpus() finds a buffer
+> without RESET_BIT in the second loop and skips it, and leaves recording
+> and resizing disabled on the one that was swapped out. Only the
+> synchronize_rcu() that the callers in trace.c issue beforehand prevents
+> this. Without it, and with a 200 us delay added before the swap, running
+> per-CPU snapshots against resets for 20 seconds left 3 of 8 CPUs unable
+> to swap and made writes to buffer_size_kb fail with -EBUSY.
+> 
+> Disable recording on the whole trace_buffer, which stops both writers and
+> new swaps, and look up the per-CPU buffers after the grace period. The
+> per-CPU disable counts and RESET_BIT are then not needed: recording stays
+> disabled for CPUs that come online in the meantime, and resizing is
+> excluded by buffer->mutex.
+
+None of this states the motivation for the commit.
+
 > 
 > Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 > ---
-> V2 -> V3:
-> - Add patch 1: without the outer grace period, a concurrent
->   ring_buffer_swap_cpu() could leave a per-CPU buffer with recording and
->   resizing disabled, or get the wrong buffer reset (Sashiko review)
-> 
-> V1 -> V2:
-> - Read time_start after the reset so events left on a CPU that went
->   offline mid-reset stay filtered (Vincent Donnefort, Sashiko review)
-> - Name the tracing tools that reset the buffer on every session
->   (Vincent Donnefort)
-> 
-> v2: https://lore.kernel.org/r/20261221-feat-trace-reset-gp-v2-1-1ec5a783a1ab@linux.dev
-> v1: https://lore.kernel.org/r/20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev
-> 
-> ---
-> Qiliang Yuan (2):
->       ring-buffer: Look up per-CPU buffers after the reset grace period
->       tracing: Drop the grace period before resetting a ring buffer
-> 
 >  kernel/trace/ring_buffer.c | 104 ++++++++++++++-------------------------------
->  kernel/trace/trace.c       |  13 +-----
->  2 files changed, 34 insertions(+), 83 deletions(-)
-> ---
-> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-> change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
+>  1 file changed, 32 insertions(+), 72 deletions(-)
 > 
-> Best regards,
-> -- 
-> Qiliang Yuan <qiliang.yuan@linux.dev>
-> 
+> diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+> index cbf507b457d76..67adce1d37e2b 100644
+> --- a/kernel/trace/ring_buffer.c
+> +++ b/kernel/trace/ring_buffer.c
+> @@ -6786,7 +6786,7 @@ rb_reset_cpu(struct ring_buffer_per_cpu *cpu_buffer)
+>  	}
+>  }
+>  
+> -/* Must have disabled the cpu buffer then done a synchronize_rcu */
+> +/* Call between rb_reset_begin() and rb_reset_end() */
+>  static void reset_disabled_cpu_buffer(struct ring_buffer_per_cpu *cpu_buffer)
+>  {
+>  	guard(raw_spinlock_irqsave)(&cpu_buffer->reader_lock);
+> @@ -6801,6 +6801,26 @@ static void reset_disabled_cpu_buffer(struct ring_buffer_per_cpu *cpu_buffer)
+>  	arch_spin_unlock(&cpu_buffer->lock);
+>  }
+>  
+> +static void rb_reset_begin(struct trace_buffer *buffer)
+> +{
+> +	/* prevent another thread from changing buffer sizes */
+> +	mutex_lock(&buffer->mutex);
+> +
+> +	atomic_inc(&buffer->record_disabled);
+> +
+> +	/*
+> +	 * Make sure all commits have finished, and that no
+> +	 * ring_buffer_swap_cpu() can change buffer->buffers[] anymore.
+> +	 */
+> +	synchronize_rcu();
+> +}
+> +
+> +static void rb_reset_end(struct trace_buffer *buffer)
+> +{
+> +	atomic_dec(&buffer->record_disabled);
+> +	mutex_unlock(&buffer->mutex);
+> +}
 
-While this looks better and the list is quiet at this time of year, please
-rate-limit your posting to the list. Once a week is considered good practice.
-This isn't exactly an urgent bug.
+Remove those helpers. They are just a few lines and returning with a mutex held
+is an anti-pattern.
+
+You can use guard(mutex) to make it one line smaller.
+
+> +
+>  /**
+>   * ring_buffer_reset_cpu - reset a ring buffer per CPU buffer
+>   * @buffer: The ring buffer to reset a per cpu buffer of
+> @@ -6808,71 +6828,29 @@ static void reset_disabled_cpu_buffer(struct ring_buffer_per_cpu *cpu_buffer)
+>   */
+>  void ring_buffer_reset_cpu(struct trace_buffer *buffer, int cpu)
+>  {
+> -	struct ring_buffer_per_cpu *cpu_buffer = buffer->buffers[cpu];
+> -
+>  	if (!cpumask_test_cpu(cpu, buffer->cpumask))
+>  		return;
+>  
+> -	/* prevent another thread from changing buffer sizes */
+> -	mutex_lock(&buffer->mutex);
+> -
+> -	atomic_inc(&cpu_buffer->resize_disabled);
+> -	atomic_inc(&cpu_buffer->record_disabled);
+> -
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+> -
+> -	reset_disabled_cpu_buffer(cpu_buffer);
+> -
+> -	atomic_dec(&cpu_buffer->record_disabled);
+> -	atomic_dec(&cpu_buffer->resize_disabled);
+> -
+> -	mutex_unlock(&buffer->mutex);
+> +	rb_reset_begin(buffer);
+> +	reset_disabled_cpu_buffer(buffer->buffers[cpu]);
+> +	rb_reset_end(buffer);
+>  }
+>  EXPORT_SYMBOL_GPL(ring_buffer_reset_cpu);
+>  
+> -/* Flag to ensure proper resetting of atomic variables */
+> -#define RESET_BIT	(1 << 30)
+> -
+>  /**
+>   * ring_buffer_reset_online_cpus - reset a ring buffer per CPU buffer
+>   * @buffer: The ring buffer to reset a per cpu buffer of
+>   */
+>  void ring_buffer_reset_online_cpus(struct trace_buffer *buffer)
+>  {
+> -	struct ring_buffer_per_cpu *cpu_buffer;
+>  	int cpu;
+>  
+> -	/* prevent another thread from changing buffer sizes */
+> -	mutex_lock(&buffer->mutex);
+> +	rb_reset_begin(buffer);
+>  
+> -	for_each_online_buffer_cpu(buffer, cpu) {
+> -		cpu_buffer = buffer->buffers[cpu];
+> +	for_each_online_buffer_cpu(buffer, cpu)
+> +		reset_disabled_cpu_buffer(buffer->buffers[cpu]);
+>  
+> -		atomic_add(RESET_BIT, &cpu_buffer->resize_disabled);
+> -		atomic_inc(&cpu_buffer->record_disabled);
+> -	}
+> -
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+> -
+> -	for_each_buffer_cpu(buffer, cpu) {
+> -		cpu_buffer = buffer->buffers[cpu];
+> -
+> -		/*
+> -		 * If a CPU came online during the synchronize_rcu(), then
+> -		 * ignore it.
+> -		 */
+> -		if (!(atomic_read(&cpu_buffer->resize_disabled) & RESET_BIT))
+> -			continue;
+> -
+> -		reset_disabled_cpu_buffer(cpu_buffer);
+> -
+> -		atomic_dec(&cpu_buffer->record_disabled);
+> -		atomic_sub(RESET_BIT, &cpu_buffer->resize_disabled);
+> -	}
+> -
+> -	mutex_unlock(&buffer->mutex);
+> +	rb_reset_end(buffer);
+>  }
+>  
+>  /**
+> @@ -6881,32 +6859,14 @@ void ring_buffer_reset_online_cpus(struct trace_buffer *buffer)
+>   */
+>  void ring_buffer_reset(struct trace_buffer *buffer)
+>  {
+> -	struct ring_buffer_per_cpu *cpu_buffer;
+>  	int cpu;
+>  
+> -	/* prevent another thread from changing buffer sizes */
+> -	mutex_lock(&buffer->mutex);
+> +	rb_reset_begin(buffer);
+>  
+> -	for_each_buffer_cpu(buffer, cpu) {
+> -		cpu_buffer = buffer->buffers[cpu];
+> -
+> -		atomic_inc(&cpu_buffer->resize_disabled);
+> -		atomic_inc(&cpu_buffer->record_disabled);
+> -	}
+> -
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+> -
+> -	for_each_buffer_cpu(buffer, cpu) {
+> -		cpu_buffer = buffer->buffers[cpu];
+> -
+> -		reset_disabled_cpu_buffer(cpu_buffer);
+> -
+> -		atomic_dec(&cpu_buffer->record_disabled);
+> -		atomic_dec(&cpu_buffer->resize_disabled);
+> -	}
+> +	for_each_buffer_cpu(buffer, cpu)
+> +		reset_disabled_cpu_buffer(buffer->buffers[cpu]);
+>  
+> -	mutex_unlock(&buffer->mutex);
+> +	rb_reset_end(buffer);
+>  }
+>  EXPORT_SYMBOL_GPL(ring_buffer_reset);
+>  
+> 
+> -- 
+> 2.43.0
+> 
 
 -- 
 Vincent
