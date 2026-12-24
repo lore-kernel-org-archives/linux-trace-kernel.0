@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113830;
-	b=ZGh0fX53s4vXiDEmfnab+f6M3jMsHRiSB0b6Cewqt0hwSKzY5Vs1GRYEgUIkZ+2mwwN1
-	 1PZ5R3eWdaSA0tc5crrkFCN+vMoGcA/DF68SONDrIlSzS8ez8QgQ2wGFrih8PWIuiCpaZ
-	 CWLA7G9vgUx6K0FS0NfHPytQAIc73qLarm2eM//IIS0jN6S3TWMR9ea3MBTrgbnTg2hDq
-	 bCfEyYssZ3FDNx1T/mtzWVQpUHmc9JH5qp2qcj2yeJWmMUczJCxILDLqKl07anWYF0jg/
-	 Vq2O4YHW2feLxNVaseiSKRem/WuYyCH2yphEB49mT2U4iSow5vlbw8j7KqxBSYqvlsQ==
+	t=1798114824;
+	b=jnIbYj15bSMTCCfK9Y2pUT9lBH9hWydQ/CqwgfQEOPjSb0DD42XuJ8C6KS+50SpzBKgk
+	 HdNbTfCk4P2f2ZLtBuw9PYUKTXpg+oDhfbiYaa6ocLvu+iVSJd1fT2u4uvzV5LFe/8PhV
+	 dSAtJcuuz1wiZxJ4d4BR3eyOiemxHAPZSKUUdZZ1TmR/geu14360AQa9CjZqtzOf5Unv2
+	 YNefqj8p63xjEzxgYkHhvS1Bkua5Q6uwZlusbLPcdqnsuvMsCY286czuHYpDr5nOQx4A6
+	 Sp62UuJkYEbkCsMPPT+16Of2OHQEBWxHR3h6Rdk0hImipedJYOnUH7NMugSV/Uhfv7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113830;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sE4qcZp8U7ut1C+2PRK8xJvWNqFf3gCaSHZ7BgFfi4Y=;
-	b=Ta1yfdbDHa8AsOxqHuh9x2YWDXVPWyaDcxbu0AbNp0LWrvB08vX/st4sRNJdwg9c3b7E
-	 1Ih9KWr42vJjm4ExMJCw2LIHEuGc77/WucRy0SyNhtopdNpUTA6j8YhmVuiiQs4a3I66n
-	 mbNU3jIGJZV0dkINdupJafHGeoKTlOMYD0lvMV24s2n1RWPQqpsgHkFgAlhyPnEPdXF+U
-	 On7i2bt3SJq3F9G7dZyGaek3st0eJOpo8/u9j92MGOAfuS/8cSPzwzBdQtQdRjVuMdluC
-	 TvP0lNkg2LLNGGQEysJmH5l56kY4Gwqmqy/70Ns4n29JYjH+8E/lnSZaJl0qf+YhGpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114824;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jU/74E41MCCEPahs941Yze6iDBWiZMxn5sp9gS+oRFQ=;
+	b=SScQ+Xj9ADvfCTKnYpOi83+Q021uB1ABFRray3zt2qTvu+aHwC3B5PpDnCf1tljLjtQ1
+	 2jxe6PqHc//TYQpqNqfOiLOAOYefxRhtumoaS21bbMhiDF7gwD8Lsojfv85HIBuGeLfA8
+	 HSH6XyFs4PfdmiSeryc4JWVCXWJWpsBpfnnXDOMJZGS9DzON9m49bEBW7wUX2q5f+qBoL
+	 TFLo0ILcP7fAp4XXwTN5ZJIvKif9sLD3Y6p59q8hqXa1+td/Xz4tr1mkgER5cbbwaRJSa
+	 iG4tuy4t79VyLPLooRhmiRZ+9BOuK5tCa/V5HhL64q6wHxSjy1V/OlRnQKkWiw4exng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhypdnzU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcDrKMrN;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB85606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:03:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A4D606A320
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A4D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhypdnzU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383AB1F000D9;
-	Thu, 24 Dec 2026 12:03:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798113830;
-	bh=sE4qcZp8U7ut1C+2PRK8xJvWNqFf3gCaSHZ7BgFfi4Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DhypdnzUiVEcM+guIiVxHm2vC4eLv9G0TLFpoxmzV8xGdE4+syICOefJapjC8dLsm
-	 OXmcrkFnLFpfCHVjeo69POBLQiH2L7ijSnJvB9shEW3Md/gKvIvAvoG1/IctZiWcIj
-	 EwxhIVSgcOoE8ECe0T0TdTM0ygWTT5VdX/Vn40/DDCi1wT0Os4ijfowRjCZPY/OAe4
-	 Fj5mNFzDA74LI13p4rUtVEFt8zA/rD/FFwegduzCzWwt8HlJch41qY9r07SzxiUPdm
-	 ZO0UhTHotrtkPwzMSB6PqH4bVuQGZbFsbNHNpouRK1zuKzwSW1D8AoPaPZ2MaYN+yF
-	 WPTOjlmjm/AbQ==
-Message-ID: <sashiko-outbox-287269@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] locking: yield optimistic spinning to sleep when local
- rq is congested
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yafang Shao" <laoar.shao@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261224114744.51171-1-laoar.shao@gmail.com>
-References: <20261224114744.51171-1-laoar.shao@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcDrKMrN
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3898297c88.1
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:20:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798114822; x=1798719622; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jU/74E41MCCEPahs941Yze6iDBWiZMxn5sp9gS+oRFQ=;
+        b=wcDrKMrNgpy8EqpdNAWML+MEvj4kqGsQnyZfeNW6f6Poz+EDPz7ZtiEmW62HT5lnpe
+         +KML0Pp1iu3nn/RGiy1QSMLBrwo3rR0Cw9cYAFQa6rkbzQmTvvoT3d7QMTboXiKSJHgb
+         z1DFZpXY0zg9Fex0nku5lifIvVs4tTjwuYGiYRLR/gNm4/U6sw52UWevk8lxxpUKP1Qo
+         gbF18ZCEd3jY2Q/7Nb4NQYKLMole8d+O3Ee6ZRMjp/V2s2fdKaIBaEVJ0rBZA49LT45s
+         OaYmZwsMQi6BTFLuVVv77eT62yKJdkyl5UrikYmcaHDspPh73JVrLCQd/m0+GsQabMSq
+         qCsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798114822; x=1798719622;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jU/74E41MCCEPahs941Yze6iDBWiZMxn5sp9gS+oRFQ=;
+        b=yg6B76sxOKZ4OaMDioLPfv5Qvj5j0hmhFiImyLnR0M8rkDRrlRk0mr9yV0ROIvEj2m
+         NetUxAI+mFTVwYU2sLpa4Jv8DTjOIIiYq4WrMdDPizIry9sXUCbn93dHqGz+/U+3UNJf
+         uAKznoA/LUCZSLMzEIVLxMetcxLQQLq8bb4uxS6JMxLvoy2WTeRQDYhYDwA7+MuyrL9S
+         5F5tEaa/gXMcSmaenzyFDzLMlTc3NZ8RHm9POn8vbRLS0yJrHmKEts5diQyWr3jne8F7
+         oc9V3gZsph3/lm68g1JvWLYHP6322m08P334aR7RWu9Q1urQoinmjz3iXkEVglEtZMvc
+         IeCw==
+X-Gm-Message-State: AB4q+uExSnuUCff3Sxo+5bp0btjq7noGJRaff0gRBcmoiGUu5MQXG7Pz
+	t/35ZViWtAthNFvCqi84iEUJNlXMQ2cSOi2By+zHPqtQ6L2e+qQlcS/R
+X-Gm-Gg: AZFdTZf7I8QNMXIItIDKcxPGycnsN2M4ASCLOw1yQjVO1wMQXqW/h1IdeGJ31GODLRx
+	tEWWX/r0iIhWZ88lxSilJc9pDK/XdfRqW02UI69Bm9IK8PWfGQLUoIKplwbkkYHo+Wc2w6FkN+V
+	WKSKpx196eWQkI4M9C3oOObMusN4mFRrvXJfEFEE/kQWlu2/96dQ7V6HZAHthde7liyYE1VK5hY
+	EExFh+Z89uERLNOlZhqlVwbFPUENldD6MAP2UssHU8a9jTYAB0JAYtrw7o2UeUBlTrd8LRzDT3F
+	ywkD5zjWGmjQNEMvdCOYMjZocyrjBnbMq253OmlfAVKkxLctr0YaVMQA11yR4niVJYxewl7jTCb
+	Itl96H+/7GSVRZWKsYFDX4aO3uV/sS0HIc+MNjF+cSKyXdE46dLv7BVgGJxO4n2CtrsyjIkLAkh
+	/q/ZEd0erdwAt0kWULJ1RmqGs4Of1kCZUBg7EWUONCwVk6oHLgDddkCG88NQURaKR7Baf8V7t+N
+	Rq1bviVIfFueIGgdiDBmnnYq+a7QVjSMJLObU5Zfsx5HL2ZQb6DyKj+fe41HZP3jyCy27heUjgY
+	EaGWTd9EOKKgS7MUtAtgU7T2bFwieB2haqANRNVTOvBk22uEbgldcs1RBJSjjGmg0ax4Gzpe9DP
+	8uYVpRflEYA8rVhUhSRvxY+X4m9d9JUls
+X-Received: by 2002:a05:7300:5403:b0:36f:4981:da16 with SMTP id 5a478bee46e88-38b1fc8a847mr11212048eec.25.1798114821686;
+        Thu, 24 Dec 2026 04:20:21 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm49865324eec.21.2026.12.24.04.20.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 04:20:21 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: mhiramat@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] proc: bootconfig: Track the output length without advancing a NULL pointer
+Date: Thu, 24 Dec 2026 12:20:17 +0000
+Message-ID: <20261224122017.968448-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,139 +94,100 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:03:49 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] locking: !single_task_running() causes priority inversion and
-  handoff stalls
-- [Medium] locking: missing single_task_running() checks in osq_lock()
-  and spin gates
-- [Medium] locking: single_task_running() counts delayed-dequeue
-  sleeping tasks
-- [Low] locking: out-of-line single_task_running() call in hot spin
-  loops
---
+proc_boot_config_init() calls copy_xbc_key_value_list(NULL, 0) to
+measure the text for /proc/bootconfig. The formatter advances dst by
+each snprintf() return value and subtracts pointers to recover the
+length, even though the sizing pass has no destination buffer.
 
-commit 967ebcab40c49c955876bf7bb45ef3af3f2be0ef
-Author: Yafang Shao <laoar.shao@gmail.com>
+Count bytes separately, as xbc_snprint_cmdline_filter() does. Only
+form a pointer into the destination while space remains. Otherwise
+use snprintf(NULL, 0, ...) to keep counting.
 
-locking: yield optimistic spinning to sleep when local rq is congested
+Made with an AI coding assistant, reviewed by the submitter.
 
-This commit adds !single_task_running() checks to mutex and rwsem optimistic
-spinning loops so a spinning task yields to sleep when other tasks are queu=
-ed
-on the local runqueue.
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+Booted x86-64 QEMU before and after the change with no bootconfig,
+mixed values, a large subtree and an init argument. /proc/bootconfig
+matched the expected output byte for byte in each case. A host harness
+also checked the required length and truncated output for 170 buffer
+size and bootloader comment combinations.
 
-Link: https://lore.kernel.org/all/20260311115250.78488-1-laoar.shao@gmail.c=
-om/ [0]
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules [1]
+ fs/proc/bootconfig.c | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-> diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
-> index 942a939cee957..22e92262dc475 100644
-> --- a/kernel/locking/mutex.c
-> +++ b/kernel/locking/mutex.c
+diff --git a/fs/proc/bootconfig.c b/fs/proc/bootconfig.c
+index 87dcaae32..673eb15c6 100644
+--- a/fs/proc/bootconfig.c
++++ b/fs/proc/bootconfig.c
+@@ -26,8 +26,9 @@ static int boot_config_proc_show(struct seq_file *m, void *v)
+ static int __init copy_xbc_key_value_list(char *dst, size_t size)
+ {
+ 	struct xbc_node *leaf, *vnode;
+-	char *key, *end = dst + size;
++	char *key;
+ 	const char *val;
++	size_t len = 0;
+ 	char q;
+ 	int ret = 0;
+ 
+@@ -39,10 +40,11 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
+ 		ret = xbc_node_compose_key(leaf, key, XBC_KEYLEN_MAX);
+ 		if (ret < 0)
+ 			break;
+-		ret = snprintf(dst, rest(dst, end), "%s = ", key);
++		ret = snprintf(dst && len < size ? dst + len : NULL,
++			       rest(len, size), "%s = ", key);
+ 		if (ret < 0)
+ 			break;
+-		dst += ret;
++		len += ret;
+ 		vnode = xbc_node_get_child(leaf);
+ 		if (vnode) {
+ 			xbc_array_for_each_value(vnode, val) {
+@@ -50,29 +52,32 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
+ 					q = '\'';
+ 				else
+ 					q = '"';
+-				ret = snprintf(dst, rest(dst, end), "%c%s%c%s",
+-					q, val, q, xbc_node_is_array(vnode) ? ", " : "\n");
++				ret = snprintf(dst && len < size ? dst + len : NULL,
++					       rest(len, size), "%c%s%c%s", q, val, q,
++					       xbc_node_is_array(vnode) ? ", " : "\n");
+ 				if (ret < 0)
+ 					goto out;
+-				dst += ret;
++				len += ret;
+ 			}
+ 		} else {
+-			ret = snprintf(dst, rest(dst, end), "\"\"\n");
++			ret = snprintf(dst && len < size ? dst + len : NULL,
++				       rest(len, size), "\"\"\n");
+ 			if (ret < 0)
+ 				break;
+-			dst += ret;
++			len += ret;
+ 		}
+ 	}
+ 	if (cmdline_has_extra_options() && ret >= 0 && boot_command_line[0]) {
+-		ret = snprintf(dst, rest(dst, end), "# Parameters from bootloader:\n# %s\n",
++		ret = snprintf(dst && len < size ? dst + len : NULL,
++			       rest(len, size), "# Parameters from bootloader:\n# %s\n",
+ 			       boot_command_line);
+ 		if (ret > 0)
+-			dst += ret;
++			len += ret;
+ 	}
+ out:
+ 	kfree(key);
+ 
+-	return ret < 0 ? ret : dst - (end - size);
++	return ret < 0 ? ret : (int)len;
+ }
+ 
+ static int __init proc_boot_config_init(void)
+-- 
+2.47.3
 
-[ ... ]
-
-> @@ -403,7 +404,7 @@ bool mutex_spin_on_owner(struct mutex *lock, struct t=
-ask_struct *owner,
->  		/*
->  		 * Use vcpu_is_preempted to detect lock holder preemption issue.
->  		 */
-> -		if (!owner_on_cpu(owner) || need_resched()) {
-> +		if (!owner_on_cpu(owner) || need_resched() || !single_task_running()) {
->  			ret =3D false;
->  			break;
->  		}
-
-[Severity: High]
-Can checking !single_task_running() here (and in rwsem_spin_on_owner() and
-rwsem_optimistic_spin()) cause priority inversion and lock-wide handoff
-stalls?
-
-single_task_running() checks raw_rq()->nr_running =3D=3D 1 across all sched=
-uling
-classes, ignoring need_resched().  If a SCHED_FIFO, SCHED_DEADLINE, or
-higher-priority task spins on a running lock owner while a SCHED_IDLE or
-lower-priority task is queued on the same CPU, this aborts spinning and
-yields the CPU to the lower-priority task.  In rwsem_optimistic_spin(), it
-also overrides the rt_or_dl_task(current) handling.
-
-Both mutex_spin_on_owner() (called from __mutex_lock_common() via
-mutex_optimistic_spin() after setting MUTEX_FLAG_HANDOFF) and
-rwsem_spin_on_owner() (called from rwsem_down_write_slowpath() with
-RWSEM_FLAG_HANDOFF set) run on handoff waiter paths.  Aborting them puts the
-handoff waiter to sleep with the handoff flag armed, blocking lock
-acquisition on all other CPUs, including idle ones, until the waiter is wok=
-en
-and rescheduled on its busy CPU.
-
-On moderately loaded systems where CPUs routinely have two or more runnable
-tasks, this also disables optimistic spinning across contended mutexes and
-rwsems, pushing callers onto wait_lock contention and sleep/wakeup cycles.
-
-[Severity: Medium]
-Will !single_task_running() falsely abort spinning when delayed-dequeue
-sleeping tasks remain on the runqueue?
-
-With DELAY_DEQUEUE enabled by default, a CFS task that sleeps with negative
-lag stays queued via set_delayed() in __dequeue_task() and remains counted
-in rq->nr_running, unlike wake_affine_idle() which subtracts
-cfs_h_nr_delayed(rq).
-
-Whenever a task on the local CPU recently slept with negative lag,
-raw_rq()->nr_running stays at least 2 even though current is the sole
-runnable task, forcing mutex and rwsem spinners to stop spinning and sleep.
-
-> diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
-> index 828b271f8b5d3..b61d2687bc80e 100644
-> --- a/kernel/locking/rwsem.c
-> +++ b/kernel/locking/rwsem.c
-
-[ ... ]
-
-> @@ -943,6 +944,10 @@ static bool rwsem_optimistic_spin(struct rw_semaphor=
-e *sem)
->  		}
->  		prev_owner_state =3D owner_state;
-> =20
-> +		if (!single_task_running()) {
-> +			break;
-> +		}
-> +
->  		/*
->  		 * The cpu_relax() call is a compiler barrier which forces
->  		 * everything in this loop to be re-loaded. We don't need
-
-[Severity: Medium]
-Should single_task_running() also be checked in mutex_can_spin_on_owner(),
-rwsem_can_spin_on_owner(), and osq_lock()?
-
-Without a pre-spin check, a task on a congested CPU still acquires and
-releases osq_lock(), bouncing the shared osq.tail cacheline before
-immediately breaking out of the spin loop.  On reader-owned rwsems,
-rwsem_optimistic_spin() also executes rwsem_try_write_lock_unqueued() and
-rwsem_rspin_threshold() (calling sched_clock()) before reaching this check.
-
-When another spinner already holds osq, a task on a congested CPU will also
-spin inside osq_lock() with preemption disabled until need_resched() fires,
-hitting the same base_slice_ns latency spike this patch aims to eliminate.
-
-[Severity: Low]
-Does calling the out-of-line single_task_running() on every spin iteration
-add avoidable overhead to the hot spin loops?
-
-single_task_running() is declared extern in include/linux/sched/stat.h and
-defined in kernel/sched/core.c, so without LTO it turns the bare-metal inner
-loops of mutex_spin_on_owner(), rwsem_spin_on_owner(), and
-rwsem_optimistic_spin() into cross-TU function calls on every iteration even
-on idle CPUs.
-
-In rwsem_optimistic_spin(), placing this check outside the
-if (owner_state !=3D OWNER_WRITER) block also causes a redundant call right
-after rwsem_spin_on_owner() has already checked it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224114744.5117=
-1-1-laoar.shao@gmail.com?part=3D1
