@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798069754;
-	b=IrDSCpBBl8u6Xgmz+UEe8i31igkSie9mJW7Q3rY9GK3tYF8nO8C1jjgTGluva/8OcZIN
-	 2F6/4MRsiwLtkGWTy4EE9izHR0IBOCuKuJ09LksAxK64NgXpZoZ29sbaxkC9jjurxsJLW
-	 uzFzLmRA3U29pi8IpAUCbeXu5a4/S/U7L/6K3JuPa48owt9Ffqy40Zpem+t9wAeHHHgPj
-	 qdZWygp6D2MCvDjHFpMh1NSvdOWVph97Nu8n+o/nTeyI04HbWN7oBDSWdrEfSov1emIHJ
-	 V84ZRjxw9ou0PyhM2La2rwb+7dnltXms1ja6Sgyv7oJYxMSvyhMn+ZbRun1WbahnGMQ==
+	t=1798070427;
+	b=dL60CnVGP4lU8N5ueOEQWutu/8U+SJS8wUssqE5pJjrisPyOsM60ZFlpYyMsCtuCVcZr
+	 0Y6FjCK/M+Sw9EfcfOpLxCh44TDG98oA03pGqriSwA70W8Qgmvlokf8ED3p2oGd3RTz3A
+	 NR+1WSsgab01twYNaYho9znpMHCOMz4S1Ymgs/qYWNNziEUF3vY/uXKKsrn0NU4tXABeR
+	 Abtm5pSsIHCkWpTSQM/n+vmqf810lIvzAHHWFvJlq809tuoioRsLtA2iUtfd5iE9oijJF
+	 fQ8nDKVdGYoGMmm3mVwC7bZxEKwuWg2U8ke5mWSXXt+4Q1qTpQAoShiSOs+2h+dmWAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798069754;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OkLhBgfbdzrCDnhjIS3DvGKi7mWN2JlVxKp73IzM4Ew=;
-	b=1dGOLLZwaJe5sTouU14+/od+R7KlvA1Y1gRHoztQMSY/S4gLc+Smp6mlC6iTtelWh86T
-	 YW/mjv2XT3DzCBh+eqQ4t5OTDWL0Z5xC9Fwi5DkHvT4blgHvLDpWXW3cOiqVHQGp2jNyG
-	 VIb3CjKPSLUveUJEycMg0e116jrn8CAPOX3PE/93iDXHk1vLHHNh0PDI2XpUUigzdcn4k
-	 Ba+aLuZk9lW0bDqi6Af3YiwKiO0LFWMCDp4/TniNOAcxIWadnZPaM09cEyWghnlAkrdvk
-	 rCdPlyB3zje4KBNR2CO3lzje3jmM34q1oMxHSAG+mqeqc0Y6ZW1XCc/1BymJDCW28sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070427;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=RfTpoI2z4kKg4LmY2RJQPC9r24DpHRE0vZBR5AKY7sA=;
+	b=3WzflyA3jNIOYsH5MrctRJxcCzwpurfGqFxodLi45k5iMnpqEUZe9sv4qdTKKQaVmxVE
+	 Yfe4OEnxcfMDmRD0voXxfc46wmiPxRost23xo7QLjLDTRWNSU1c+s15snyWDxuJUqKxAX
+	 0STiZip2AzkipgADhZ1uGqHI9Q6H+qGldU8LdLheUMHa6QOjRNUMYVj7wzuuy9sqcsfVg
+	 jLaivNfA1O6gb2aEV8jbwmur8TxdboDqw48ezNaHi2A4yFhK6VpDaP2RWbV8Z8xfXqTCL
+	 dGEakFt+8sdQOiwVTrWVmPjWirhSqoO3F5SMxnlp4XMw3Z+nyz4vwbW8TK/9YgY9yrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WIDz4zl1;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEJgklkv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB8D606A31A;
-	Wed, 23 Dec 2026 23:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB8D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED49C606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WIDz4zl1
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=OkLhBgfbdzrCDnhjIS3DvGKi7mWN2JlVxKp73IzM4Ew=;
-	t=1798069753; x=2113429753; b=WIDz4zl1dXErYP8aF6R/Go44YgHvRn3oF7ExTXCI005tKhG
-	/SK9BL82qpvbQKdsRP6vf5d4dKkVwqoPBg+nfZVR+m/83//wYtlmebqW+2brovzAK3Vfrq16nO0fn
-	/M0nkT8MJJSOwy1DRZwXlApSa1w6LiUTF7HUaxgBn7QJRzkzCPqTLwCDzIQP2p0AE81Wp3+0vhzqv
-	tSbzhL1I7ch8uHhZXs3mkLaIjLVsIrDcHpMMDtpsSmyha+4U+7c11mrEWrgQKpCIa78DZd/By06la
-	kP1SaI4OdP5o9JPx4Wox06WNFjYG0XrgGYpXda78TvsLaeZ++2U4cf7W5YNFD83w==;
-Received: from [177.62.247.34] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <gpiccoli@igalia.com>)
-	id 1xgW4s-00000009dtZ-3rbf;
-	Thu, 24 Dec 2026 00:49:03 +0100
-From: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-To: linux-trace-kernel@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	kernel@gpiccoli.net,
-	kernel-dev@igalia.com,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Mauricio Faria de Oliveira <mfo@igalia.com>
-Subject: [PATCH] tracing: Add panic event trigger
-Date: Wed, 23 Dec 2026 20:48:35 -0300
-Message-ID: <20261223234849.118957-1-gpiccoli@igalia.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEJgklkv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D39E1F000D9;
+	Thu, 24 Dec 2026 00:00:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798070426;
+	bh=RfTpoI2z4kKg4LmY2RJQPC9r24DpHRE0vZBR5AKY7sA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=DEJgklkvLfckeLAGOTkIK9/WMDlc9YJMKKbWVUwyPNkHCTrUEHGIGL2lt3ySuUAPW
+	 YCaaDY0Df7PzWBGNGokb9mShPLxB0ou0zti4SWugX+kPk2ImzQGPkR5Uqq/wJR/bwl
+	 VcM0nfgewjKMlXD4w2g9+BK6ulWPaVXC4eOF+r46sq+XQwvKzjT5H+7qJzTFtliSMS
+	 LVCqdKnOk2bJMVjF6lE6OQ1oXwcl+IUFQjkmwzfe/M73W64DRKctPScVE0OpAiPqQG
+	 QPeXSZqrlmIEcQ/CO+yjlJ81T4dj+kCpYiQ5zpav2/7ED5+SAyEXe4UD4VoTOayyID
+	 CkmkFbO+K4EyA==
+Message-ID: <sashiko-outbox-286661@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tracing: Add panic event trigger
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guilherme G. Piccoli" <gpiccoli@igalia.com>, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261223234849.118957-1-gpiccoli@igalia.com>
+References: <20261223234849.118957-1-gpiccoli@igalia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -73,168 +58,186 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 00:00:26 +0000
 
-Event triggers let an action run when a trace event fires, gated by an
-optional filter on the event's fields - for example, there is the action
-"stacktrace" to show the call trace of such event. Being able to panic on
-a trigger is very useful to stop the system at the exact moment some
-filter-expressed (and potentially rare) condition occurs, so that the
-state can be captured by a kdump or pstore, for example. This can be
-useful as a form of soft watchdog, helpful when working with remote
-systems - just set the panic trigger at points where odd failures might
-occur, and if the conditions ever occur, system panics and not only have
-the panic data collected, but automatically reboots as well, if that is
-configured by the remote operator.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] tracing: panic_trigger() recurses in vpanic() and breaks NMI
+  kdump
+- [Medium] tracing: panic trigger docs claim commit for soft-disabled
+  events
+- [Medium] tracing: trigger_panic_cmd inherits broken :count UAPI
+  semantics
+- [Medium] tracing: panic trigger skips co-registered post-triggers in
+  LIFO list
+- [Medium] tracing: trigger_panic_cmd lacks capability check in
+  delegated tracefs
+- [Low] tracing: broken ftrace_dump_on_oops doc reference in events.rst
+- [Low] tracing: panic trigger missing from tracefs readme_msg in
+  trace.c
+--
 
-Add a new "panic" trigger command that calls panic() when the (optionally
-filtered) event fires - example:
-  # echo 'f foo%return ret=$retval' >> dynamic_events
-  # echo 'panic if ret == 0' > events/fprobes/foo__exit/trigger
+commit b1c03449482c968b6b9f0411e79c5cea2eca451c
+Author: Guilherme G. Piccoli <gpiccoli@igalia.com>
 
-It is registered as a post trigger, so the triggering event is committed
-to the ring buffer before the panic happens. The command reuses the
-generic trigger helpers and, like the other simple commands, is limited
-to a single instance per triggering event. It can also be armed at boot
-time via the "trace_trigger=" kernel parameter (for events that exist at
-boot) or via boot-time tracing (bootconfig) for dynamic probe events.
+tracing: Add panic event trigger
 
-Suggested-by: Mauricio Faria de Oliveira <mfo@igalia.com>
-Tested-by: Mauricio Faria de Oliveira <mfo@igalia.com>
-Signed-off-by: Guilherme G. Piccoli <gpiccoli@igalia.com>
----
- Documentation/trace/events.rst      | 45 +++++++++++++++++++++++++++++
- include/linux/trace_events.h        |  1 +
- kernel/trace/trace_events_trigger.c | 41 ++++++++++++++++++++++++++
- 3 files changed, 87 insertions(+)
+This commit adds a "panic" post-trigger command to trace events and
+documents its runtime, kernel command-line, and bootconfig usage.
 
-diff --git a/Documentation/trace/events.rst b/Documentation/trace/events.rst
-index 88a9099f1688..ba1db9f5bc32 100644
---- a/Documentation/trace/events.rst
-+++ b/Documentation/trace/events.rst
-@@ -604,6 +604,51 @@ The following commands are supported:
-   Note that there can be only one traceon or traceoff trigger per
-   triggering event.
- 
-+- panic
-+
-+  This command causes a kernel panic whenever the triggering event
-+  occurs, as if panic() had been called at that point. It is meant to
-+  catch a rare condition, expressed as a filter, and stop the machine
-+  exactly when it happens so the state can be captured by kdump or a
-+  pstore, for example. A typical use is a return probe on a function
-+  that only occasionally fails, combined with a filter on its ret value.
-+
-+  This is a "post" trigger: the triggering event is committed to the ring
-+  buffer before the panic, so it is present in any trace dumped on panic
-+  (see ftrace_dump_on_oops in Documentation/trace/ftrace.rst).
-+
-+  The following command panics the kernel when a kmalloc request happens
-+  with a size >= 64K::
-+
-+	  # echo 'panic if bytes_req >= 65536' > \
-+		/sys/kernel/tracing/events/kmem/kmalloc/trigger
-+
-+  To remove the above command::
-+
-+	  # echo '!panic if bytes_req >= 65536' > \
-+		/sys/kernel/tracing/events/kmem/kmalloc/trigger
-+
-+  The panic trigger can also be armed at boot. For an event that already
-+  exists at boot time, use the "trace_trigger=" kernel command-line
-+  parameter::
-+
-+	  trace_trigger="sched_switch.panic if prev_pid == 0"
-+
-+  For a dynamic event (kprobe/fprobe) the probe does not exist yet when
-+  boot triggers are applied, so "trace_trigger=" alone is not enough; use
-+  boot-time tracing (bootconfig) to create the probe and attach the action
-+  together. This needs CONFIG_BOOTTIME_TRACING and CONFIG_HIST_TRIGGERS::
-+
-+	  ftrace.event.fprobes.myprobe {
-+		  probes  = "some_func%return ret=$retval"
-+		  actions = "panic if ret == 0"
-+		  enable
-+	  }
-+
-+  See Documentation/trace/boottime-trace.rst for details.
-+
-+  Note that there can be only one panic trigger per triggering event.
-+
- - hist
- 
-   This command aggregates event hits into a hash table keyed on one or
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 3c684bd9b4bc..1b69cc095894 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -737,6 +737,7 @@ enum event_trigger_type {
- 	ETT_EVENT_HIST		= (1 << 4),
- 	ETT_HIST_ENABLE		= (1 << 5),
- 	ETT_EVENT_EPROBE	= (1 << 6),
-+	ETT_PANIC		= (1 << 7),
- };
- 
- extern int filter_match_preds(struct event_filter *filter, void *rec);
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index 96203ba72ab9..ad96a49909ae 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -1662,6 +1662,46 @@ static __init int register_trigger_stacktrace_cmd(void)
- static __init int register_trigger_stacktrace_cmd(void) { return 0; }
- #endif /* CONFIG_STACKTRACE */
- 
-+static void
-+panic_trigger(struct event_trigger_data *data,
-+	      struct trace_buffer *buffer, void *rec,
-+	      struct ring_buffer_event *event)
-+{
-+	panic("event trigger\n");
-+}
-+
-+static int
-+panic_trigger_print(struct seq_file *m, struct event_trigger_data *data)
-+{
-+	return event_trigger_print("panic", m, (void *)data->count,
-+				   data->filter_str);
-+}
-+
-+static struct event_command trigger_panic_cmd = {
-+	.name			= "panic",
-+	.trigger_type		= ETT_PANIC,
-+	.flags			= EVENT_CMD_FL_POST_TRIGGER,
-+	.parse			= event_trigger_parse,
-+	.reg			= register_trigger,
-+	.unreg			= unregister_trigger,
-+	.set_filter		= set_trigger_filter,
-+	.trigger		= panic_trigger,
-+	.count_func		= event_trigger_count,
-+	.print			= panic_trigger_print,
-+	.init			= event_trigger_init,
-+	.free			= event_trigger_free,
-+};
-+
-+static __init int register_trigger_panic_cmd(void)
-+{
-+	int ret;
-+
-+	ret = register_event_command(&trigger_panic_cmd);
-+	WARN_ON(ret < 0);
-+
-+	return ret;
-+}
-+
- static __init void unregister_trigger_traceon_traceoff_cmds(void)
- {
- 	unregister_event_command(&trigger_traceon_cmd);
-@@ -1994,6 +2034,7 @@ __init int register_trigger_cmds(void)
- 	register_trigger_traceon_traceoff_cmds();
- 	register_trigger_snapshot_cmd();
- 	register_trigger_stacktrace_cmd();
-+	register_trigger_panic_cmd();
- 	register_trigger_enable_disable_cmds();
- 	register_trigger_hist_enable_disable_cmds();
- 	register_trigger_hist_cmd();
--- 
-2.50.1
+> diff --git a/Documentation/trace/events.rst b/Documentation/trace/events.=
+rst
+> index 88a9099f16886..ba1db9f5bc325 100644
+> --- a/Documentation/trace/events.rst
+> +++ b/Documentation/trace/events.rst
+> @@ -604,6 +604,51 @@ The following commands are supported:
 
+[ ... ]
+
+> +  This is a "post" trigger: the triggering event is committed to the ring
+> +  buffer before the panic, so it is present in any trace dumped on panic
+
+[Severity: Medium]
+Is the triggering event actually committed to the ring buffer when only
+the panic trigger is armed?
+
+register_trigger() calls trace_event_trigger_enable_disable(), which
+enables the event in soft mode and leaves EVENT_FILE_FL_SOFT_DISABLED set
+unless the event is also explicitly enabled.  When the event fires,
+trace_event_buffer_commit() calls __event_trigger_test_discard(), which
+discards the buffered record via __trace_event_discard_commit() before
+event_triggers_post_call() invokes panic_trigger().
+
+With the runtime and trace_trigger=3D examples below, the triggering event
+will be missing from a panic trace dump unless the event is also enabled.
+The documentation and commit message should note that requirement.
+
+> +  (see ftrace_dump_on_oops in Documentation/trace/ftrace.rst).
+
+[Severity: Low]
+Does Documentation/trace/ftrace.rst document ftrace_dump_on_oops?  In the
+tracing documentation it is covered in Documentation/trace/debugging.rst
+instead.
+
+[ ... ]
+
+> diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_eve=
+nts_trigger.c
+> index 34943c648fa88..1bb92b639fef3 100644
+> --- a/kernel/trace/trace_events_trigger.c
+> +++ b/kernel/trace/trace_events_trigger.c
+> @@ -1666,6 +1666,46 @@ static __init int register_trigger_stacktrace_cmd(=
+void)
+>  static __init int register_trigger_stacktrace_cmd(void) { return 0; }
+>  #endif /* CONFIG_STACKTRACE */
+> =20
+> +static void
+> +panic_trigger(struct event_trigger_data *data,
+> +	      struct trace_buffer *buffer, void *rec,
+> +	      struct ring_buffer_event *event)
+> +{
+> +	panic("event trigger\n");
+> +}
+
+[Severity: High]
+Can panic_trigger() recurse infinitely inside vpanic() if the trigger
+fires on a CPU that is already panicking?
+
+vpanic() checks panic_try_start() and panic_on_other_cpu(), but falls
+through when panic_on_this_cpu() is already true.  If a panic trigger is
+attached to a tracepoint hit during panic, such as printk:console, it
+re-enters vpanic() until the kernel stack overflows:
+
+vpanic()
+  panic_try_start()  (succeeds)
+  pr_emerg()
+    ...
+      trace_console()
+        event_triggers_post_call()
+          panic_trigger()
+            panic()
+              vpanic()  <-- panic_on_this_cpu() falls through, recurses
+
+This prevents kdump, pstore, ftrace dump, and reboot from completing.
+
+Separately, if panic_trigger() fires in NMI context (such as
+nmi:nmi_handler) while another CPU is panicking, calling panic() enters
+panic_smp_self_stop() instead of nmi_panic_self_stop(), which on x86
+stalls kdump shootdown and loses that CPU's crash notes because NMIs
+remain blocked.
+
+Returning early when panic_on_this_cpu() is true and using nmi_panic()
+when in_nmi() is true avoids both issues.
+
+[ ... ]
+
+> +static struct event_command trigger_panic_cmd =3D {
+> +	.name			=3D "panic",
+> +	.trigger_type		=3D ETT_PANIC,
+> +	.flags			=3D EVENT_CMD_FL_POST_TRIGGER,
+> +	.parse			=3D event_trigger_parse,
+
+[Severity: Medium]
+Should arming the panic trigger require CAP_SYS_ADMIN or CAP_SYS_BOOT?
+
+tracefs supports delegating instances and eventfs files to non-root users
+via mount options or chown/chmod, and every instance exposes per-event
+trigger files.
+
+Because trigger_panic_cmd reuses event_trigger_parse() with no capability
+check, any deployment that delegates a tracefs instance to a non-root
+tracing service silently grants it the ability to panic the host kernel.
+
+> +	.reg			=3D register_trigger,
+
+[Severity: Medium]
+Does registering trigger_panic_cmd via register_trigger() cause it to
+skip co-registered post-triggers such as stacktrace or traceoff?
+
+register_trigger() prepends entries to file->triggers in LIFO order via
+list_add_rcu(), and event_triggers_post_call() runs matching
+post-triggers from head to tail.
+
+When stacktrace or traceoff is added before panic (either interactively or
+via a bootconfig actions list), panic sits ahead of them and never
+returns, dropping the requested stacktrace or traceoff before the crash.
+
+Deferring ETT_PANIC in event_triggers_post_call() until after other
+post-triggers finish would avoid this.
+
+[ ... ]
+
+> +	.count_func		=3D event_trigger_count,
+> +	.print			=3D panic_trigger_print,
+
+[Severity: Medium]
+Should trigger_panic_cmd accept and print :count parameters when panic()
+can only fire once?
+
+Reusing event_trigger_parse(), event_trigger_count(), and
+event_trigger_print() exposes broken tracefs UAPI: panic:0 silently
+installs an inert trigger, panic:5 prints panic:count=3D5 yet panics on the
+first hit, and plain panic prints panic:unlimited.
+
+Rejecting a non-NULL param in a dedicated parse helper, omitting
+.count_func, and printing without a count suffix would avoid locking in
+misleading count semantics.
+
+[ ... ]
+
+> @@ -1998,6 +2038,7 @@ __init int register_trigger_cmds(void)
+>  	register_trigger_traceon_traceoff_cmds();
+>  	register_trigger_snapshot_cmd();
+>  	register_trigger_stacktrace_cmd();
+> +	register_trigger_panic_cmd();
+
+[Severity: Low]
+Should "panic" also be added to readme_msg in kernel/trace/trace.c?
+
+readme_msg (/sys/kernel/tracing/README) lists every other command
+registered in register_trigger_cmds(), and userspace tools and ftrace
+kselftests parse it to discover supported triggers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223234849.1189=
+57-1-gpiccoli@igalia.com?part=3D1
