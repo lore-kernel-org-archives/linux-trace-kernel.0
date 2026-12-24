@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115180;
-	b=rgeQfNLNgokqKRwi7Q1aMyANyFjuGWJo/IJtZs7UGQO/tBtFpJvG6HPRU8LoY5eVBVph
-	 U8I+7nPe5Vm6GJJuJmnwfRzsMz2beBMrGD+46Caqhd135y+b8PZm8POLYsVzB2sch1xdK
-	 gCm9DkkbwNJ4YBVZVNCXK9Sycf8QuySBnL2zBsewdR7dAqdXM0dJdXu4skUnb0p5592JX
-	 acC0GvlK99c1wgbnwk60rn/pEvww17CnIFSIwR1Ct8TfOKHQkHhD5aX9BJ4UlmLty3SM9
-	 B7RylLyxAzu6Bxi0QpUThFqtv7dAokkPJ/fe1Poowx94h63U7Q2e+kdT1IgpyhrvXUg==
+	t=1798116106;
+	b=tWw0o/SZ9LOHGbJZK73ARyNP/v+bq5Dut+x1wWckPlKum4OVyWvNLVqMvvMINB33cBfO
+	 oqe0yLmUzcDVXoTqafAlJg1RHAcmlI6cv5NzY18omylw85XHIoz9/MWs+SBb4AT5to1Ke
+	 OkdWczE/GPQVCBd+zgSFXYHpmepSGzle4dlm6uV+GN8vibSOlLjL+8f1fUQcmHh1cLB8u
+	 l54K7Z76vYHKCX6qp40GA+z5lQG9vBpVlEFHeF3GJiDgQ++4jiDwiimr+cbQCrf+2XXhO
+	 YuI/xzQhFFfULJHHwutqtawJ0FY8iDXuIrLAysWh9YnbdrS2T8uovNtUNYIJ9Jje1uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115180;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=boHzdVye3U1I50SIPtxyFMI9tz8q3nP9/L8z/UdB2LI=;
-	b=YzYNteQf8KQc/qpseLqXXv83Ux2WE/J0PUvfjNhDsXsAEIbd/LGoq2FFBr3kWRW/sP8H
-	 o7EKkN0KoPi1yvt5/En296vdaq0lpemFOfJch0qdLZ4VpBHr86I4jUAvukp0J+pbuB1I7
-	 Dl2QcczQ1zq1DxKusm8kHRPQIffKbLsPXcbDuLX2v+/AJQtlluwb23vqtoT3GPtoQaw9G
-	 HmKNtRMO3BdItvm6XJ4HcwP1F+SFcrNfNpIUsJBOH1WqYY+zhwJUQTN3KY0K1+p93L8kG
-	 MpItleWppS+AQursSiDAIj5cjGoc2q1thFouIPlQIItldHE9xNJ1Lzvi+HioCa7AmQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116106;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q9WPd0/9ASJMzB6WJI5stAx2MgAdQYm4K6lY/Pnuwo0=;
+	b=QpTDuQ74yeGwibG6f0WjM/0eH9FdKhNncp/blbwxUsHha6qQOIX8/HapRn+uzbzv/YPO
+	 pEmy9fKa3aGQpK47j32LX/2D9gcxLhJITDN1Yh8/zAcEP1he+wGJQ04P+kXFZS9MlxvY1
+	 DAJl/RvujAWXqioFCVq/JsBkugNICXDvOCaC6aHSnnP6//HGdYM+n1HKulGf9Pz8Ds/Vq
+	 lhYWC7kV93/OE7yAkndhAG81PVyfuO4JRcpSgYxC0RyD60MQhQn1hiXfkUq/g1gE1RVDw
+	 LNSwA+4Z6fEW7IaqwhWDJ2zgM9aj4EnXgy0DlA0wltjfjnjTh+W1NtITNkWfAcLLpPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckhKRlqg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYoAChwv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3107B606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE91606A31A;
+	Thu, 24 Dec 2026 12:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckhKRlqg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE02E1F000D9;
-	Thu, 24 Dec 2026 12:26:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYoAChwv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56511F000D9;
+	Thu, 24 Dec 2026 12:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115180;
-	bh=boHzdVye3U1I50SIPtxyFMI9tz8q3nP9/L8z/UdB2LI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ckhKRlqgv/z8m9K/Z5m/SwXwGfU5YuAeXPkfa6C2ijVV5E0kEjpMuDvNxd41NG0l6
-	 6vBxUW0LoQGIZQ8pra2v2T6GTwKIZbOyo2X4sZ275ZWCjdBBXye92knjDiOPgYnGwJ
-	 4TL1GhrpulidaEp5lB8pHon4M69raCTrGiDogZgWY90FySuBTEfwpgIM/iXYSxyYyx
-	 koCpt7TzDM6IV4NdxRWAPgTVV1pRN3V6nwQMwrcVcJzmPdA40id7cQ2ZSHiG5yxmUT
-	 t8wf+Qve+KIB+f1JGgqBkoP92XGpyQUwJUWByUxw4xqv/cq7WWZ4p5E4wMDNXuMEsS
-	 J4HKb9LlfLQMg==
-Message-ID: <sashiko-outbox-287308@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] proc: bootconfig: Track the output length without
- advancing a NULL pointer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qijun Xie" <xqjun0315@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261224122017.968448-1-xqjun0315@gmail.com>
-References: <20261224122017.968448-1-xqjun0315@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798116106;
+	bh=Q9WPd0/9ASJMzB6WJI5stAx2MgAdQYm4K6lY/Pnuwo0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XYoAChwvQpW8Bbh8ryhMEiyGhPEiM81eOrxrnEwVaH+OZgtAkST8HqKoQWFvpvJhf
+	 SuvisIgqGN6h9OidJbs2mZMmvmpFA24XW8/j9DdRCTJmc4DHJ33OpJGGfvyfQr3lLS
+	 e3ffvdt5b6+jyhqCcJjRrlorZiyJGRKXBvWq/GdrLAlHn7EkAiJaUGSP43AFRlzDk7
+	 9IL+EYhDPDQpgVGU4NuD7cvqyk3qiRv0TODCt35tH3E3GKW9+fXZYLWFgUEHCkSxj6
+	 rr/ZNvA8kcqXjxUIHNlgvvN7a25ImduQL1ljiRTidC0ZovNobpUJOEFNkGc67hkDrX
+	 OdQQphfExF6WA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing: fix non-RMW atomic barrier usage on nr_records
+Date: Thu, 24 Dec 2026 21:41:44 +0900
+Message-ID: <undine-1798116104020213786-5755de28f054dd30@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <179790806012.1290947.2771561486721334254@otcaix.iscas.ac.cn>
+References: <179782992659.3852368.12015866900263678465@otcaix.iscas.ac.cn> <179790806012.1290947.2771561486721334254@otcaix.iscas.ac.cn>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,40 +58,81 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:26:19 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] proc: bootconfig: missing Fixes tag for
-  copy_xbc_key_value_list() UB fix
---
+On Tue, 22 Dec 2026 02:54:20 +0000, Yang Wang <wangyang25@otcaix.iscas.ac.cn> wrote:
+> trace_recursion_record.c pairs smp_mb__after_atomic() with non-RMW
+> atomic_read() and atomic_set() on nr_records. Those barriers do not
+> order non-RMW operations on weakly ordered architectures.
+> 
+> Use atomic_read_acquire() on entry to ftrace_record_recursion(), add
+> smp_mb() before re-reading nr_records after updating parent_ip, use
+> smp_mb() after setting nr_records to -1 when clearing, and use
+> atomic_set_release() when re-enabling recording after memset().
+> 
+> Found by static analysis and manual code review. Not triggered at
+> runtime and not tested on weakly ordered hardware.
+> 
+> Fixes: 773c16705058 ("ftrace: Add recording of functions that caused recursion")
+> Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 
-commit 11e9f7a14194a0046209e59782bf4d7147260391
-Author: Qijun Xie <xqjun0315@gmail.com>
+Looks good to me.
 
-> proc: bootconfig: Track the output length without advancing a NULL pointer
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
+Thanks,
+
+> ---
+> Changes in v2:
+> - Cover both ftrace_record_recursion() and recursed_function_open().
+> - Add Fixes tag and thread under v1.
+> 
+> diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
+> index 0452c9c4c..dbf2a3253 100644
+> --- a/kernel/trace/trace_recursion_record.c
+> +++ b/kernel/trace/trace_recursion_record.c
+> @@ -33,9 +33,8 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
+>  	if (ip == cached_function)
+>  		return;
+>  
+> -	i = atomic_read(&nr_records);
+> -	/* nr_records is -1 when clearing records */
+> -	smp_mb__after_atomic();
+> +	/* Pair with the release that re-enables recording after a clear. */
+> +	i = atomic_read_acquire(&nr_records);
+>  	if (i < 0)
+>  		return;
+>  
+> @@ -107,8 +106,9 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
+>  	 * the recursed_functions array, and it's likely that "func" will
+>  	 * be recorded again.
+>  	 */
+> +	/* Order the parent_ip store before checking for a concurrent clear. */
+> +	smp_mb();
+>  	i = atomic_read(&nr_records);
+> -	smp_mb__after_atomic();
+>  	if (i < 0)
+>  		cmpxchg(&recursed_functions[index].ip, ip, 0);
+>  	else if (i <= index)
+> @@ -187,11 +187,11 @@ static int recursed_function_open(struct inode *inode, struct file *file)
+>  	if ((file->f_mode & FMODE_WRITE) && (file->f_flags & O_TRUNC)) {
+>  		/* disable updating records */
+>  		atomic_set(&nr_records, -1);
+> -		smp_mb__after_atomic();
+> +		/* Publish the disabled state before clearing the slots. */
+> +		smp_mb();
+>  		memset(recursed_functions, 0, sizeof(recursed_functions));
+> -		smp_wmb();
+> -		/* enable them again */
+> -		atomic_set(&nr_records, 0);
+> +		/* Publish the cleared slots before re-enabling recording. */
+> +		atomic_set_release(&nr_records, 0);
+>  	}
+>  	if (file->f_mode & FMODE_READ)
+>  		return seq_open(file, &recursed_function_seq_ops);
+> 
 >
-> proc_boot_config_init() calls copy_xbc_key_value_list(NULL, 0) to
-> measure the text for /proc/bootconfig. The formatter advances dst by
-> each snprintf() return value and subtracts pointers to recover the
-> length, even though the sizing pass has no destination buffer.
->
-> Count bytes separately, as xbc_snprint_cmdline_filter() does. Only
-> form a pointer into the destination while space remains. Otherwise
-> use snprintf(NULL, 0, ...) to keep counting.
->
-> Made with an AI coding assistant, reviewed by the submitter.
->
-> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 
-[Severity: Low]
-This fixes undefined behavior from NULL and out-of-bounds pointer arithmetic
-in copy_xbc_key_value_list(), which was introduced with /proc/bootconfig.
-Should this include a Fixes tag?
-
-  Fixes: c1a3c36017d4 ("proc: bootconfig: Add /proc/bootconfig to show boot=
- config list")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224122017.9684=
-48-1-xqjun0315@gmail.com?part=3D1
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
