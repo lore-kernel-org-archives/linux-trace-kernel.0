@@ -1,92 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186699;
-	b=Tew3tKGxL7T14DfDtGjAjTZgYr1Lb0redztjSsmtFN/84oSI7V38C2pVfaXQ7VzyTCq3
-	 G2RDKbVXDPXI2mYIyB0hDnI65W5AAlMjqVjlM+k2Nv657ymLjwPI2PIJfu54kDHUFB0RE
-	 LumEEwxJPlV29WP5VEZx8b3tQzaqV9KZE2lRJDS30Tp3F0n8pURbciqaWvjV0W0OrmhZn
-	 7OP06dvT48hbzut9j3O3B5B1zxP8wN1TxyguuxwuLddyJAbjLqfB6RpzWi1JWNWOAWD6H
-	 PTuXhFabpzQgFnWj3fMZq/bx+yhk+VMuPp/GgIvXfVuCDCkf4BNNXC5d5ahFa+JZxEw==
+	t=1798197979;
+	b=l7XeQuNtPDoykU9l00CDN1HfiGGJh7ofixC1YXtASgCVrxjJ43YbPdXcJG2Zk8EBsfUo
+	 FwmvfCx0YBndmjUKg0YGmE8WOU22jUteUY4koX61jPtyj5k4Oj+vK6X7xqt1F3bLCsMoz
+	 A/m0FkgvT1I6cxqtdjStRu3JdhQOxmtkWRo6tHPuelocm60EpCgetxE1gq2eVbm43g8ao
+	 RhaeByOUpnDGOutkG5PKXwuUjD8SGxYzWE77r1whLdL/f3oT1yoPjv4EaK6DKltJrx/Db
+	 X4J93dNWub0PbjK6tb7d7qzODMZE0uw8JUWZYx7GK/UWVN9qDv2Rq90+19RE8byWMSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186699;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vuohbvpAaX6MwaQUbhOfZlhVfBwO2uMjYfCOzWbxiiw=;
-	b=WcleWicbILNyotdU/vu4ud35qD0RVnMSbZLCo2R2iIvqZupmVemL9JQSXMdpnyiAvjA/
-	 dv1grLmFqgXXF4KZz240Q08lECg6/i+FOdGxJXIpw4pYJtLHDvXHnhym/dXKVPAoQNlxE
-	 KK/UlqZ5SrCRdqfpllE17Hi47r1QsRUS9fPG6vy4pM/lIMDP6fGaYNF61a1CMPcMbe1RP
-	 pREfgsKN412ltUlT70UsZyEmrFpCzU1d0tzHm5Oe9tgcsbUdB69PpWumtIMkowxh/cAPP
-	 LzpCkjR2rtbYH2zWkcHislyYMSjP9i0seYnGr+pUMsjapcuh8FMkSxkWUwmwfqec8Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798197979;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=nlvJMCg23lkGedsM+H9rCyII72/w//tDKqyRL/Y/fh0=;
+	b=Pcllt4IjP4vl4fsr0eTBVIZBKFTb2546/psfsEYeEUzs+5gsi0Tgy77sRMmFLxYn1myE
+	 BKbqzm2G0cK+khj1O3IJC8fEJ38FgjShnkzgc1zUDCNQT+HOWS5TnoWgds4G0ivW3eF1h
+	 Ffy3c+r+OnNA0dI0FmQUedPRjljuONLrci8LsRH4P8szVeTDtpjZLxqQWK//XGf0YfO7H
+	 JHdwu97tPvYxxGNGMYd5aaQ1NfuaASjJRknotfNXMSrfYrZ2c/1mCUriIEaqjRa7XdbeF
+	 P8sQv1o0QJKcVvA8V/DqxhL9asLucnnFPbBar7Z+XL2R0cUv7uNh9M9he1OYs3KxuCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uf0y7dNX;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=YHqv7MBb;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BD7606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:18:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BD7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1852606A320
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1852606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uf0y7dNX
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ffcf1681so4435149c88.1
-        for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:18:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798186698; x=1798791498; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vuohbvpAaX6MwaQUbhOfZlhVfBwO2uMjYfCOzWbxiiw=;
-        b=Uf0y7dNX/TbHswLFm8bxoa2qMkn/OwcI/04jh7YI/S9MaUTmCkik2aBuKw6nf+jemr
-         hr0RoR7p3bBHWftix14uI67Ho2FVqAomIlNnAGBVIUkXVAp/PpCJXlM4WAXIB1ZUn/jO
-         HMMGV/U+SA4lBCWBIdZYxWVSMZVhWGGBDKXwydZGJVp7ismA5kml6gQw69QHD+Owl5n/
-         xz6OnbeI06yRE17kJ45Y8nZf3tbbJMvndPRglT5mhwzLpfBO6mGoM9+zN3iAFlEfCffs
-         sMnMw2+T2bJGOWbHLyu9kTfvNfYGreuo/pUfYG/Tg1NXqs3SBurz+o6pBpf0IUqVLcfx
-         NMDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798186698; x=1798791498;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vuohbvpAaX6MwaQUbhOfZlhVfBwO2uMjYfCOzWbxiiw=;
-        b=Clcue/5S7efaeFZ12X8eh30OFKwcow2oxQX3ktEy0nzh+dmziYznkzQ05tgjrVNepi
-         f29pSqvpLzWC6pVw0RR93lOrD4ZEe8VtbETUJ1hZDnm36zIRKW3nMkbitUEBrbnSkxKQ
-         zGYVcTm2fl4iYxG9A4lvtXXJ6FMOOF/Mb2ju7FbGoS4ptRDnAb516s6oyVdPOvkrCibv
-         vb9u9kFWe1GTAY+W5uCXixFdeUSdsmGj+0l57GiZMBhrTsAN7AN2mnugkQSfh4hU1Nyq
-         h1PgF7JM2mZskx5QZRbGHJjaDaUzJaayrbK29iRxoXottBpYsZQrp03QmT9REEDhiY8T
-         vZeA==
-X-Forwarded-Encrypted: i=1; AL+hErGiPvD7QZyOnsS4DOSJlly1ccHezOIh4L7OeBomCgvs86it55Cjje8imKdNsSejTraMy9Yg7+ToqekQRkcIHrqQBhs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGymQlaKK8T45IVNLCFFOdTHUJBLysPtBf7BUprwXMR7albtk44
-	BTbGcsr1cbubajP68zFHsepCreuwsyzcYzybOnFuZyJANJJ3qKPmlGA30BRyFw==
-X-Gm-Gg: AZFdTZcSQXStEtOa+Fucmb274BoZFD7TTQi91V84Yd/z/uzeA4ys/biOMi0UGCCQPNs
-	jQeKECQ2J2DqR7e7fHPT0S86Ojpxo+t+GdS7B3RDpXgts2A7mD1qiSNMS7krm8uZxjZhpIXpjSn
-	0L/GCZEa3OvR1KFuTH+roDLmd7DE5Fw5Mlc4YMD5rxJrUUm1WbRvX4L2904yI0nYTQlDONy/ih6
-	htyAsytsu89fMiPtezuX26BQJZExMtDdHkR0P3B4Ow5TzcksP1DVPouTJp6XnK84pxarQxJYryj
-	NdiXo1r8dL24ALgxd43xNw4bpimvWEBWLe4X8fcSFloYeCJ4wzIAsFa6uciJBzG1nttOpUIP93+
-	l9lk/gUoD91XkJ/f7SkwkarTMwAUegQ0Cma3iZckexDCFyqIUc9QEQeobkzTYmDM954SnazAv1o
-	stQC/02pos7IV616VKGm4WralhVX1mKPwRCYtbE8P5beHv3j70DFOBh6g5EAiQLCvpL2QQYuXOj
-	ukhNoYijKDJrgPq4KfCr1Qfa7spAvGE52YJXPHxQ1MuT7m6ekgAkHN5gfjEtv03PmkkIkjzI44S
-	siej6CchOCfajH2NooXavXRd965HP7J7QcxUMDlw/Qti/A==
-X-Received: by 2002:a05:701a:6987:10b0:1b5:d515:d2e with SMTP id a92af1059eb24-1c9b8375e0dmr10198320c88.5.1798186698431;
-        Fri, 25 Dec 2026 00:18:18 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm55300584c88.13.2026.12.25.00.18.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 00:18:18 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC] tracing/fprobe: syntax for filter, notfilter, and symbol lists in fprobe-events
-Date: Fri, 25 Dec 2026 15:18:12 +0700
-Message-Id: <20261225081812.364728-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=YHqv7MBb
+Received: from epcas1p1.samsung.com (unknown [182.195.41.45])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261225112609epoutp01ab51374a2040eb575b45f211de892ffc~0e4a_t5wj2714527145epoutp01d
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:26:09 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261225112609epoutp01ab51374a2040eb575b45f211de892ffc~0e4a_t5wj2714527145epoutp01d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798197969;
+	bh=nlvJMCg23lkGedsM+H9rCyII72/w//tDKqyRL/Y/fh0=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=YHqv7MBbVBN0dDSZb4inV3/EdotRgp624GaEeNL3EbmfgtE9vA4LfGPgktLx/c7nZ
+	 WYjqNI8G1MYxeU5cR8eRA8HeugSw4q6WEk2esPSNhpi9tDic98IhB/Hbyu8AsqVE2t
+	 dQijeLvcbl/tohBUgpmgeo32DAtrPjh4Od1LfAtw=
+Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
+	epcas1p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261225112609epcas1p24796fdca6445ee92ffd06066cdfdfc89~0e4aakpI-1915819158epcas1p2y;
+	Fri, 25 Dec 2026 11:26:09 +0000 (GMT)
+Received: from epcas1p2.samsung.com (unknown [182.195.38.115]) by
+	epsnrtp01.localdomain (Postfix) with ESMTP id 4jwk290R4nz6B9m4; Fri, 25 Dec
+	2026 11:26:09 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas1p4.samsung.com (KnoxPortal) with ESMTPA id
+	20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0~0e4ZgJUpD2442124421epcas1p4f;
+	Fri, 25 Dec 2026 11:26:08 +0000 (GMT)
+Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
+	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261225112608epsmtip2a03101e0ff571560e1eaafb8690cf899~0e4Zckpm71978019780epsmtip23;
+	Fri, 25 Dec 2026 11:26:08 +0000 (GMT)
+From: Sangmoon Kim <sangmoon.kim@samsung.com>
+To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+	johan@kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, hk416.an@samsung.com,
+	soohyung75.lee@samsung.com, sashiko-bot@kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, Sangmoon Kim <sangmoon.kim@samsung.com>
+Subject: [PATCH v2] driver core: add device_shutdown tracepoints
+Date: Fri, 25 Dec 2026 20:25:38 +0900
+Message-ID: <20261225112601.1718045-1-sangmoon.kim@samsung.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -97,43 +82,138 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 101P
+cpgsPolicy: CPGSC10-712,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0
+References: <CGME20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0@epcas1p4.samsung.com>
 
-Hi Masami and Steven,
+Add device_shutdown_start/end tracepoints so that a hang during
+device_shutdown() can be attributed to the device whose shutdown did
+not complete: the last start event without a matching end event
+identifies the device, its driver and its parent.
 
-In kernel/trace/trace_fprobe.c, __register_trace_fprobe() currently has:
+The shutdown phase currently has no ftrace coverage: pm_print_times
+and the existing device_pm_callback_start/end events only cover the
+suspend/resume callbacks. These events mirror device_pm_callback_start/end
+and are consumed the same way: live tracing, or post-mortem analysis
+of a persistent ring buffer (reserve_mem / trace_instance) after a
+soft reset.
 
-  /* TODO: handle filter, nofilter or symbol list */
-  return register_fprobe(&tf->fp, tf->symbol, NULL);
+For example, attributing a shutdown hang from a persistent buffer
+after a watchdog reset:
 
-Both register_fprobe() and fprobe_count_ips_from_filter() already accept
-comma-separated filter and notfilter patterns, and single-glob filters
-(e.g. "f:ev vfs_rea*") already work in practice, though they are not yet
-documented in Documentation/trace/fprobetrace.rst.
+  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
+  device_shutdown_end:   gpio-keys gpio-14
+  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
 
-I would like to work on adding notfilter and comma-separated symbol list
-support for fprobe events (along with fprobetrace.rst documentation and
-ftracetest coverage). Before writing the parser, could you confirm the
-preferred user-space syntax for dynamic_events?
+Here foo-dev has a start event but no matching end, so the shutdown
+hung there.
 
-1. Filter / exclusion syntax:
-   Comma-separated patterns in SYM using "!" to mark exclusions, e.g.:
-     f:ev vfs_*,!vfs_read,!vfs_write
-     f:ev vfs_read,vfs_write
-   Positive entries would be joined into filter and "!"-prefixed entries
-   (with "!" stripped) into notfilter. Or would you prefer a separate
-   token/option?
+Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
+---
+Changes in v2:
+- Move the tracepoints inside the device_lock(dev) critical section
+  so that dev_driver_string() is evaluated under the same lock as the
+  shutdown callback dispatch.
+- Pass the parent pointer that device_shutdown() already pins with
+  get_device() to device_shutdown_start, instead of re-reading
+  dev->parent.
 
-2. Exit probes (%return):
-   Keep %return as a single trailing suffix on the whole SYM spec, e.g.:
-     f:ev vfs_*,!vfs_read%return
-   (rejected if combined with t: tracepoint events).
+Review feedback: https://lore.kernel.org/all/sashiko-outbox-284173@kernel.org/
+v1: https://lore.kernel.org/all/20261222105026.10340-1-sangmoon.kim@samsung.com/
 
-3. Auto-generated event names & BTF args:
-   Require an explicit event name when SYM contains a comma or "!", and
-   continue rejecting BTF argument fetching for glob/multi-symbol probes.
+ drivers/base/core.c          |  6 ++++++
+ include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
 
-If this direction looks reasonable, I am happy to send a patch series
-with the implementation, docs, and ftracetest cases.
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d..2cfbfd354 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -33,6 +33,8 @@
+ #include <linux/swiotlb.h>
+ #include <linux/sysfs.h>
+ 
++#include <trace/events/power.h>
++
+ #include "base.h"
+ #include "physical_location.h"
+ #include "power/power.h"
+@@ -4912,6 +4914,8 @@ void device_shutdown(void)
+ 			device_lock(parent);
+ 		device_lock(dev);
+ 
++		trace_device_shutdown_start(dev, parent);
++
+ 		/* Don't allow any more runtime suspends */
+ 		pm_runtime_get_noresume(dev);
+ 		pm_runtime_barrier(dev);
+@@ -4931,6 +4935,8 @@ void device_shutdown(void)
+ 			dev->driver->shutdown(dev);
+ 		}
+ 
++		trace_device_shutdown_end(dev);
++
+ 		device_unlock(dev);
+ 		if (parent)
+ 			device_unlock(parent);
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+index 4d17eb307..cc69a7367 100644
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
+ );
+ #endif
+ 
++TRACE_EVENT(device_shutdown_start,
++
++	TP_PROTO(struct device *dev, struct device *parent),
++
++	TP_ARGS(dev, parent),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++		__string(parent, parent ? dev_name(parent) : "none")
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++		__assign_str(parent);
++	),
++
++	TP_printk("%s %s, parent: %s",
++		__get_str(driver), __get_str(device), __get_str(parent))
++);
++
++TRACE_EVENT(device_shutdown_end,
++
++	TP_PROTO(struct device *dev),
++
++	TP_ARGS(dev),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++	),
++
++	TP_printk("%s %s",
++		__get_str(driver), __get_str(device))
++);
++
+ TRACE_EVENT(suspend_resume,
+ 
+ 	TP_PROTO(const char *action, int val, bool start),
+-- 
+2.55.0
 
-Thanks,
-Cong
