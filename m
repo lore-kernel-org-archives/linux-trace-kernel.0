@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198109;
-	b=VPD50BZLgv0NZlWioAkyYfztPmh6I8S+0PYT+0bT1zFYCK2dFLvf0nNFrr0K18+Gbvgv
-	 xL8hk4PcHcDQY4yz3+ldu4RhXITtspqW427t/YA++Gyf6UU6P+ZvQNANpxpxINl9XKCBq
-	 sMvmApSXKrL+df7qlaG/9juF1YAQgP/gTqu/R5/2egIi2SzmF3M4BUQiTNjnbNdLwU39I
-	 PYhJbalOnI1IjgvOmINZe5oe/UV/v39dp88fqVqsecf7VuBmfrbVceA8ptULDn2AcOxxk
-	 IIdlmz1UjmfXgijBZzRdPaOaEKW58U5bvsevC5lL3repSVcLAaSY9xyERV1ebfzmYbw==
+	t=1798198597;
+	b=eG6LdsNki5rD36v8J9Jl2CuvJoZW5ALwv9GOqFNZHuycUqEg3HWBZsycIARq1Y2nUOyl
+	 pt4J2QqJsDdVFPwej8fqus5Y2zH2HkniBFmpxK0E/cy6aVrjWUcWzWwgChwHEfrfy14x5
+	 Cal/Yzse9jL65L5AKGQzKeRZZU1KrQ1zTtP0RgScUqZpKshL2rktcsmBtX+KruS0L4Tq6
+	 Xix81HLR+k/x9IWGbuz34ztBlaE6oxxTHQlXcLg4sgkGxK3QBu14V270acE+aQSomnm2F
+	 6Ts287lyvAOwgL29IxUFGjtSPjpLV4uTDVFmt3wetutXCa6bavC9c9CRWjzX1Jsn5QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198109;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Disposition;
-	bh=09iyWIW6819xKkQ2hwUZCKXB8XnGdJxbqixmUfi6a78=;
-	b=K/Ndp3uucbSqcqEns3ifZaRrnN1vADrf1bfnovYvKw8uwS6hh0jcwx3m8muEY67xTpTV
-	 KwuDgKESyhm4g9xyk8a6bEvCapcsO8s92v0TUs81sxMnk5T2V3/eb3Lmi0XdQT+yyPl0D
-	 KDDtLmolwrNzqn9pXPjpbSMDzwRicCrf2594rb4HNzSMzEqEdGHbtKdvrysKi26GwqQBq
-	 pUoNRtAwP52vDHbWaq2T1dTRrAE3TssvRd2idlhJHyqAYgcy4wKNNUHuts5/d0yGyqwDd
-	 ew+Fa+EWAGT6yrSAt6w3/TH1dbSxm5jF/KwJPRUtjjNCYhMcVFXhrkI+oNe+/1lzJsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198597;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1IGq8XlM8HHwVyPE9+LWXbB6kd4A35jswcwc/M7JKPY=;
+	b=DPOS9boq7k5qu3GZxBouwzU4D9/NtwwUJmm7c37W6heBLDyos5y5CgQOpYxAapuFJ4Yr
+	 sKh5Kvm5yVkFGzl45h7NQbbQocI/kryKi5CVwZhaFoHr5z8oRc5eaC8Mz0SLXuTJuj11f
+	 MkFb/DB4tdH6f7pTWD9uImkC6DpmmhJdlJKgFy8Ea7bpg6CgMiObkiVUxyAQsQ3PzoHKI
+	 sc3KFesCN+6BWzYfioQRSs5iqzF29DIPdleCh67DhOWf9WaRVJ8ljnnuCuhSfTO6nW8uB
+	 s40AYyX1SnvQ/Ek7Jnw6r7gvx4AgPmi+H04TL3FtlPgjexvDFXQyTAhoscWGBXRp0ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="IU60x3/F";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSMSA7BY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63715606A321
-	for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63715606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51580606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IU60x3/F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798198107;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=09iyWIW6819xKkQ2hwUZCKXB8XnGdJxbqixmUfi6a78=;
-	b=IU60x3/Fzt6Ck9Msg3bH5e0gKjnx4mOECSRbw5CPU7u+kdOIfCoz8nAW/Yblz0e/zq1j1y
-	Nxq5F1NUPF46bQ63sXrUli6YC9I5BD7BEtV3oIgtBAlakjGBpWeb2VNkOPhFpDnTYueqC9
-	GAXFRUj27cipsucfp0u+Oc7/xl3avlk=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-504-aElOW272PP2aBaG9GcMKHg-1; Fri,
- 25 Dec 2026 11:28:21 +0000
-X-MC-Unique: aElOW272PP2aBaG9GcMKHg-1
-X-Mimecast-MFC-AGG-ID: aElOW272PP2aBaG9GcMKHg_1798198099
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 238DC1800471;
-	Fri, 25 Dec 2026 11:28:19 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 26FFD180063D;
-	Fri, 25 Dec 2026 11:28:14 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Fri, 25 Dec 2026 12:28:18 +0100 (CET)
-Date: Fri, 25 Dec 2026 12:28:13 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] uprobes: Fix 32-bit offset truncation in
- find_active_uprobe_speculative()
-Message-ID: <ay5TTb274BEuQVMZ@redhat.com>
-References: <20261215221644.79-1-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSMSA7BY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D171F000DA;
+	Fri, 25 Dec 2026 11:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798198596;
+	bh=1IGq8XlM8HHwVyPE9+LWXbB6kd4A35jswcwc/M7JKPY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iSMSA7BYIwsvE9HX9qtckK8Lms2eayhTXKM3PRH84KroIgIgJp1Z1GnUmybundzpu
+	 pN/6M4ba2qqiZze3Swm+hFezkkDeghiAFsPJ4QuTTcN3QOkLvwDC6FSjnrU1BcJSQN
+	 +v4Ftvs3P2hZ61WIci01xXqkbCQdEFFKtkHQvdblJkZy2XSW8GqMkVgvGe0ZbfxyHf
+	 QEYSH1ZbJEuSMVMi6YWaY4t+ynNQvR3z8rEOlwpVcu4h0HRyaCd1ftP2moPj6eVAs0
+	 p3mpw6CMV9HqLuraILXuqK/KaDTnTL4Yr1tPYTBpAmniCxRQhqLE4qmBVoN4rDdgbL
+	 oq+J81rdqNx9Q==
+Message-ID: <sashiko-outbox-288194@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] driver core: add device_shutdown tracepoints
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sangmoon Kim" <sangmoon.kim@samsung.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261225112601.1718045-1-sangmoon.kim@samsung.com>
+References: <CGME20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0@epcas1p4.samsung.com>
+ <20261225112601.1718045-1-sangmoon.kim@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -92,24 +60,93 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261215221644.79-1-ndokutovich@gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-X-Mimecast-MFC-PROC-ID: VUiuz5DYQjMWnQKU2ocsFVfQbXIO_ukik1aL7IERV2s_1798198099
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Date: Fri, 25 Dec 2026 11:36:36 +0000
 
-On 12/16, Nikolai Dokutovich wrote:
->
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -2484,8 +2484,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
->  	if (!vm_file)
->  		return NULL;
->  
-> -	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> -		(bp_vaddr - vma->vm_start);
-> +	offset = vaddr_to_offset(vma, bp_vaddr);
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] driver core: missing BPF nullability for parent in
+  device_shutdown_start
+- [Medium] driver core: unlocked dev_name() in shutdown tracepoints
+  races with rename
+--
 
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+commit 0d94fa2cf1422303ab75e4a7aea099fd613cec11
+Author: Sangmoon Kim <sangmoon.kim@samsung.com>
 
+driver core: add device_shutdown tracepoints
+
+This commit adds device_shutdown_start and device_shutdown_end tracepoints
+to device_shutdown() so hangs during shutdown can be attributed to a
+specific device, driver, and parent.
+
+> diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+> index 4d17eb307b6ab..cc69a73670634 100644
+> --- a/include/trace/events/power.h
+> +++ b/include/trace/events/power.h
+> @@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
+>  );
+>  #endif
+> =20
+> +TRACE_EVENT(device_shutdown_start,
+> +
+> +	TP_PROTO(struct device *dev, struct device *parent),
+> +
+> +	TP_ARGS(dev, parent),
+
+[Severity: High]
+Can a tp_btf BPF program attached to device_shutdown_start trigger a NULL
+pointer dereference when parent is NULL?
+
+device_shutdown() passes a NULL parent for every root device.  Because
+device_shutdown_start is a built-in tracepoint, btf_ctx_access() marks
+parent as non-NULL PTR_TRUSTED unless the parameter uses the __nullable
+suffix or the tracepoint is listed in raw_tp_null_args[] in
+kernel/bpf/btf.c (like device_pm_callback_start).
+
+Without PTR_MAYBE_NULL, loads through parent are emitted without
+BPF_PROBE_MEM fault protection, and the verifier prunes explicit
+if (!parent) checks as dead code, causing a deterministic kernel oops
+during shutdown or reboot.
+
+Naming the parameter parent__nullable and adding
+{ "device_shutdown_start", 0x10 } to raw_tp_null_args[] (which also
+updates btf_raw_tp_null_mask()) would satisfy the verifier nullability
+contract.
+
+> +
+> +	TP_STRUCT__entry(
+> +		__string(device, dev_name(dev))
+> +		__string(driver, dev_driver_string(dev))
+> +		__string(parent, parent ? dev_name(parent) : "none")
+> +	),
+
+[Severity: Medium]
+Can reading dev_name(dev) and dev_name(parent) here (and dev_name(dev) in
+device_shutdown_end) race with a concurrent device rename and cause a
+use-after-free or slab out-of-bounds read?
+
+Unlike suspend/resume, device_shutdown() runs with userspace unfrozen and
+holds only device_lock().  Network interface renames (SIOCSIFNAME ->
+netif_change_name() -> device_rename() -> kobject_rename()) do not acquire
+device_lock() and free the old kobj->name immediately with kfree_const():
+
+CPU0                              CPU1
+device_shutdown()                 netif_change_name()
+  device_lock(dev)                  device_rename()
+  trace_device_shutdown_start()       kobject_rename()
+    strlen(dev_name(dev))
+    ptr =3D dev_name(dev)
+                                        dup_name =3D kobj->name
+                                        kobj->name =3D new_name
+                                        kfree_const(dup_name)
+    __assign_str(device)
+      memcpy(..., ptr, len)  <-- use-after-free
+
+Because __string() evaluates dev_name() twice (once in strlen() to size
+the ring buffer entry and again to save the pointer for memcpy()),
+swapping kobj->name from a longer name to a shorter one between those two
+evaluations also causes a slab out-of-bounds read into the trace buffer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225112601.1718=
+045-1-sangmoon.kim@samsung.com?part=3D1
