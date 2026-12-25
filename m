@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119768;
-	b=OPI+0NVsyxv1ePuMhHqVktMF6R/ZGbNGWgtkPCe64INx6jDM62Z6LDAJplc8EoWlt8id
-	 D7AelSwVpRLF3xB85rIYsotd90boL9jj2BxSwhJdZ+c0QVmfxuhhEz5iSnQWBFi8uhQRr
-	 KsoPChFYvbxHLTVmcSQILws8omas5EHaib1MfwVNjdeumliNbSb8bnvsL4v1t1/SOOhsp
-	 E/F7piI7cUaKz26SBOmYWAl8oBJV4Qrbj3UYX5UFRrcWdzlYpESGXOYx10cypmuUKDCPp
-	 ua4WF3vVqgtQegL8ex4LsouRJ7a+309GLINWh9zjUAQoQE14YL4OKrIISI3X3QfiuTQ==
+	t=1798183578;
+	b=hHyL2Oay/px71LkoAz/pX6mmoOpW38+IVnXE8t3MDn5plSFxDsxOPlvbEoOKVQS7H+B6
+	 TEMf6gFrXlB1LTarBEETe4eNXMAyAcQFutsgyXyIlr+zLvXcktcXXHpFQsfeE0xiSjChK
+	 rUA5r5aKqbyLs6AFOFVbAOuaQNrgHeJaOOlbl4kqeLkUmwSyNC7sCm1YlNAeVF2dOGUVs
+	 6QUWzoHwITEI8r0qJhCCyzMuhFHL6XKKjEpLymI2hX5nNJlykdjToc0fCxkqWgcpOTkKp
+	 QcfBZlBEyFAzn4kAISSVebNW3dShHDHHW6aR2/d4W12S3K6lJR6GMTaAQdwtRlJL1cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119768;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UkWbz7v/d8PZMZYUu++DEKUwFoTpfpSLnQNQ2Lpw7Fg=;
-	b=47dk3PVnODAlqRy3BhcMp3NtFZwSBOxzb0Oe81xEwe8/ACA519izVQe+K+kHY6rgispo
-	 GdW+zqhJd1G90W9CEt2M4EGfGKOG7DkPKraePXnH+Qf03xmW7gv0LQbp5U1apzYOi6joN
-	 2S3rBd7YcBv/MUVGUqZ/0EbX2juyrSLDimSKu3fxEBK4zZeNU13dxYvY0BiQaduX+V+fS
-	 1uIQkuWuixZKsP5YAjZwDsLvQWF1HA9J31hEUNFoJPGG3Zwg1UeKMzHMME6pV/hWgPMSy
-	 6xrF1+02ap54w28vCeJsUk5LaCM2qk9jxxUWpdZJBWsbRq3QsiMVfBjuf0m9bwQtQCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183578;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9MmVXkmF1X8jEKGz3dkU1mSwuaX71kHJi54L4D/+MBs=;
+	b=VFFa+BpNsr8k7tQEuPGgWkvaULo2yoWPWw1kmcDNy7eFsf7P1GSN+qNE9VM3en/IhCPS
+	 H0REIkXa9rHuAjsKXnaKQLK64Ydro6GRve+tkANmoP7XkuIoA4l/82tjgbTVcyD51NTKO
+	 qXb44+B6b8Y04EuswfNQS140j0FEbVhTQKQcAManhlpm+IFpHe5UZ/LdqSczoRe60jJpR
+	 w+H89rh25zMonFxhFEC/X5+1+bpRF12zsCTVtaXOTeQaDXs9XrXH7AFNclpDrGOjwfsEC
+	 8xv69AVD9ndjNk5PBM7CX+MMZVU9VrSTtbbZ/rEODh9FTqhzs16mbX5Ql57S+8i2M2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfPwaaZF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xSUPOY9e;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABB0606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A50606A320
+	for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A50606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfPwaaZF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650801F000DE;
-	Thu, 24 Dec 2026 13:42:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119768;
-	bh=UkWbz7v/d8PZMZYUu++DEKUwFoTpfpSLnQNQ2Lpw7Fg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IfPwaaZF9FoQtxwDvgY3Wl93HHxuSZ94wi+/AbHynS5hoqYoCaM/r4XceBn05XRAu
-	 7IUoEd7pA7o0daF75whgJIaT9zXzdkylarVhLFGXM91GpcjFMiNm9xIvDzAa+HDOuX
-	 TQ0eokZedftzV8jzELsEiLNkEdQzBYNDpkphqvnpWG9ZKF89uYKsOlWl+2uTmKx/4q
-	 ksEYcK+CFvU1e0nzceeYCHoisFnIVky4uELcLoRQYaxI/n2w/Znb+fGn61TR+7Ok/f
-	 AWiXYlcK9fSfQ4xNsB5XFeYSLoqml6sXv6Y8MgWeeXgebbyt223UOHTiLpmPm7ALDF
-	 EsDUgMJKwxf2A==
-Message-ID: <sashiko-outbox-287385@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] selftests/ftrace: Add test for kprobe event on
- module init function
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261224133530.1386156-1-congnt264@gmail.com>
-References: <20261224133530.1386156-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xSUPOY9e
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso5531689eec.0
+        for <linux-trace-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:26:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798183577; x=1798788377; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9MmVXkmF1X8jEKGz3dkU1mSwuaX71kHJi54L4D/+MBs=;
+        b=xSUPOY9erkiCXE8+BnW3PvYSvK8Fyq+evzeukfxRzMGn4vxKq5dzF1AwKXkOeXBz0n
+         nl4A0+lgJ2Z08iXKcXKXEU85zRpLnpw6Ze2lBVSgNEwaFEcPvuff6bAvm/xbezLblzgw
+         NSnOtwdr2jFTH/VMOkRn97mcssBaXoRW7NEtQzC6RLH4H/94LBQswVVQCsMuhH13e6hL
+         O/Bmzkd2FDuU0nHeh9f47az7BQpd4CykjtF45EXR6mgwpbDSC2lK0Bw++6UCD4iV+WdY
+         R36BhT6jtvag3ameUZaFeog9bE6x5vuL4Lv/AjGwkg43VBq63Y2AAjoVGAqyxFXalnoG
+         Z8HA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798183577; x=1798788377;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9MmVXkmF1X8jEKGz3dkU1mSwuaX71kHJi54L4D/+MBs=;
+        b=jrR1xFKAinXKcaC3NMYqsAeGWLqPkrGfw4WvsWrb1VpOGhg547hsdevbosBPsiImFY
+         0UoZq3Y1rXyYdQBFaPrGxdp7WYZ2UFCbCnpjJ4vN97eUPEok1j+vKDZ4os+0KkBRZoCz
+         6DcwYhSNRx7DKx/8redHsKpKF1MQkBM1RTRXpIyyx/PsXSqHVp8MdsUb/tuxOb8uKC76
+         jVa8LETHsChsf5XZ+sM348RODz/h37+aQl9OxOXuXIU4f4mlvPUJGpuf4eNkm270vwYZ
+         bONaFlTGmfBTVSYoDRY174jU24wOQWGF1gzpRCnLhm5vfJ7FMBwDqy9ms88k4bLb0baQ
+         nkcA==
+X-Forwarded-Encrypted: i=1; AL+hErFNhT6J7P4lZMLKbm7rl7EySk8YKuYCUyicb7tYK0IgicWRN3OuMKQeF6ErVjwQQAs53gjzUDrzjJSTrrpua9URcno=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHm9K6c7EYgHqTqRjc/At88MbDaIJVJnHph7v48okK0tAaCnYE
+	17A+rBHtH2SeHSUwH5VhV/kRcZ561wU9YJ98QIp2zeOJH/JBDyS3Y03z
+X-Gm-Gg: AZFdTZdl4l9dFXsw9kiwh+UvHm23BkO4fJ2Oh4Df/MwCmT6cDbqSZ2QiojlSjtxz3Wv
+	BOvrTw8KYL1SmoOYRRuY2HM8WLevO2lGfWWLUyGLVX8hGaEAiE9wm7aQFxpGrst7jC+R3Dj3HEd
+	qSBtLhCem2kExP4oZ0JUsSEJzW5a3BMxOFdBqZ2rq4IKYY3CXIIPEbr45Y9nG4TWrMigRh7PnwV
+	hnMeQP+hvZ5tB6VQEc/duIsW/Jz11fcWr0CKGRUcLRCA7rchGe1zzZLiN+xzfgN1wXQOAZbnyyF
+	f1xE43/STv5hg+OKBZtc7rGqgdnibiurowcDj2hEOkaOLcEx2EujBSxixXeKNTRaaHKBnDJZ98p
+	FIN3NWIssiWA7QOZOcy4sUcKO89cTfWniRIJzqKegijILpOerB0KNYWBdArLZgi+DFilwPZpBKR
+	A9ZZC3qhhGaUYfy2xHP9I4Sg4Tf1EWNhJfoEqofwPlMYoDrlST+gTOsFJCVmLv2IbeCDolh2iAK
+	tSJEFX/ufzForeZPsDGRJeisqWOY+Sr9iwpY2zNbghmHQdcNk4K/1DvzTg4rRe4hcUwh0AqLaA/
+	Rl0twRNd/keOrzRbmrGrmn4Ij6JGByXV8VIvoa9O9XG3IA==
+X-Received: by 2002:a05:701b:4594:10b0:1a6:53cc:7454 with SMTP id a92af1059eb24-1c9b94dfe3cmr9488498c88.27.1798183576662;
+        Thu, 24 Dec 2026 23:26:16 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm64490575c88.11.2026.12.24.23.26.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:26:16 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] selftests/ftrace: Test kprobe event on module init function
+Date: Fri, 25 Dec 2026 14:26:09 +0700
+Message-Id: <20261225072610.243810-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,76 +98,62 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:42:47 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] selftests/ftrace: kprobe_module_init.tc duplicates
-  kprobe_module.tc
-- [Low] selftests/ftrace: undefined exit_failure called instead of
-  exit_fail
-- [Low] selftests/ftrace: missing EXIT trap leaks trace-events-sample on
-  failure
---
+Extend kprobe_module.tc to also define a kprobe event on
+trace_printk_init() (an __init function) while trace-printk is
+unloaded, enable it, reload the module, and check that the event is
+recorded. Also add an EXIT trap so a failure does not leave
+trace-printk loaded.
 
-commit e3c4849adcd4d464a633c26bc999c72f4d8c13d1
-Author: Cong Nguyen <congnt264@gmail.com>
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+Changes in v2:
+- Fold the module __init test into existing kprobe_module.tc using
+  trace_printk_init() instead of adding a separate test file (Sashiko).
+- Use exit_fail instead of exit_failure and add an EXIT trap to unload
+  trace-printk on failure (Sashiko).
+- Link to v1: https://lore.kernel.org/r/20261224133530.1386156-1-congnt264@gmail.com
 
-selftests/ftrace: Add test for kprobe event on module init function
+ .../selftests/ftrace/test.d/kprobe/kprobe_module.tc   | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-This commit adds an ftrace selftest that defines a kprobe event on
-trace_event_init() while trace-events-sample is unloaded, then loads the
-module to verify the event fires and unloads it again.
+diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc
+index 4b32e1b9a8d3..75a86563fdec 100644
+--- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc
+@@ -9,6 +9,7 @@ if ! modprobe trace-printk ; then
+ m"
+   exit_unresolved;
+ fi
++trap 'rmmod trace-printk >/dev/null 2>&1 ||:' EXIT
+ 
+ MOD=trace_printk
+ FUNC=trace_printk_irq_work
+@@ -45,14 +46,22 @@ test -d events/kprobes1/event1
+ :;: "Check posibility to defining events on unloaded module";:
+ echo "p:event2 $MOD:$FUNC" >> kprobe_events
+ 
++:;: "Add an event on a module init function while the module is not loaded" ;:
++echo "p:event3 $MOD:trace_printk_init" >> kprobe_events
++test -d events/kprobes/event3 || exit_fail
++
+ :;: "Target is gone, but we can prepare for next time";:
+ echo 1 > events/kprobes1/event1/enable
++echo 1 > events/kprobes/event3/enable
+ 
+-:;: "Load module again, which means the event1 should be recorded";:
++:;: "Load module again, which means the event1 and event3 should be recorded";:
+ modprobe trace-printk
+ grep "event1:" trace
++grep "event3:" trace || exit_fail
+ 
+ :;: "Remove the module again and check the event is not locked"
+ rmmod trace-printk
+ echo 0 > events/kprobes1/event1/enable
+ echo "-:kprobes1/event1" >> kprobe_events
++echo 0 > events/kprobes/event3/enable
++echo "-:kprobes/event3" >> kprobe_events
+-- 
+2.25.1
 
-> diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_i=
-nit.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
-> new file mode 100644
-> index 0000000000000..f0513227cce0b
-> --- /dev/null
-> +++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
-> @@ -0,0 +1,35 @@
-> +#!/bin/sh
-> +# SPDX-License-Identifier: GPL-2.0
-> +# description: Kprobe dynamic event - probing module init function
-> +# requires: kprobe_events
-
-[Severity: Low]
-Could this test case be folded into kprobe_module.tc instead of adding a new
-standalone test file?
-
-kprobe_module.tc already runs the same unload, probe-while-unloaded, reload,
-and cleanup sequence on trace-printk.  samples/trace_printk/trace-printk.c
-also defines an __init function (trace_printk_init()), so extending it avoi=
-ds
-duplicating the flow and depending on CONFIG_SAMPLE_TRACE_EVENTS.
-
-[ ... ]
-
-> +echo "p:event0 $MOD:$FUNC" > kprobe_events
-> +test -d events/kprobes/event0 || exit_failure
-
-[Severity: Low]
-Should this (and the grep check below) call exit_fail instead of
-exit_failure?  ftracetest defines exit_fail, so invoking exit_failure prints
-a command-not-found error and exits with status 127 when an assertion fails.
-
-[ ... ]
-
-> +modprobe trace-events-sample
-> +grep "event0:" trace || exit_failure
-> +
-> +:;: "Remove the module and check the event is not locked" ;:
-> +
-> +rmmod trace-events-sample
-
-[Severity: Low]
-Does a failing grep here leave trace-events-sample loaded?
-
-ftracetest runs tests under set -e and does not unload modules on exit, so
-failing before rmmod leaves the module, its 1 Hz timer, and its event-sample
-kthread running.  An exit trap (trap 'rmmod trace-events-sample >/dev/null
-2>&1 ||:' EXIT), as in test.d/event/tracepoint_string.tc, would clean it up.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224133530.1386=
-156-1-congnt264@gmail.com?part=3D1
