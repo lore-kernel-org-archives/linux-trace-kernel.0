@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798313728;
-	b=n0dPHeiCYfx7GLLL+zqjNRhaUxzh78BWYihGXYse3kqyyHgoTsxer0nO4ViyNhlU7Wcb
-	 nBXH140gfkFngu8m22+Vjqv9rgCsb6y6/eqN6ixTcSNbQsFzdd3V8b6McUuwLVimlQHMV
-	 FU1bbKaWyBRjXbxnO7pUKrrxT5TiVMbu8B1OPjk6gCf//zyFQcEGOYi8sVXaMpxtvXBwx
-	 tFkXtyXegPnEVi4ix6pgSbis72gg24/OdkJZJdpZjwMZsRMdrbXvrPtDLm88Gg6W1iiAy
-	 raA8ec2RaBrFT0VgL90Bso5jZMlCymuNr91ArvB7CQziUqIEoXp18OVELDFfF1vYMlg==
+	t=1798320372;
+	b=PzA/roehlt6+qS3M1ik1T+549icSyu7XuKbfk0fBB7zSVgRVsHG3wGdX5KhkVOgZiNgP
+	 HkbVFUM4nGrNAI4otNoSHBQCiz70FHJ1mmOlXutsnfM7qv/SZoaCeYIedtBUFhIh2Dgll
+	 Q24jnbTB2adbCncg53OBWMcitZTxjJw2eKIDfvOGo0errlRoJ+rK67TJYuIzd5SKzu8Zt
+	 t24SJ8hWcLLMwzwrZs353f1jrc+OCOJk5qEKeD9AuIO1/zRtat3xxc+ANNuvzy0sWLa4I
+	 GDmk6ZQ8QwxQn1NaOdE5aRX8sf6EqSTcszMU1MHNIG7t9UT7BtNhXb4CI6a1hU0DPPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798313728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798320372;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=puXqy3X3PAKtlqiz1zn/kUXz5zJ8tqupkTHv3S1DMf8=;
-	b=G+ib67w3cpjtWKlZxd6/La6kXpq//ylH+7wrhONB/YSklyMKGPB4ns6JzUkmYYHqb/uV
-	 8Mnb367h3XPqHNCszJolfOVJeRzqdGfUvS42kU7UmtNpm8wbaxGZLqWsKWx3cFFsq764b
-	 FRXzeF3TQmBfhutwsrVEREoSQGzBotlAHlsjnszZsGVtAzHOCPoWLgD8iZCTT4LjECzX/
-	 E8nU/ld/2XHO/szJmDpcAXH2Lw99i09nPUajc9J8qWxfsDbd6OMXmGK9Z6pe7RrYjFWHt
-	 FWQTyJfQjq1whnKdnRSN2ikQz1IUS+lFUnpFYZeex6TyrORLfOflsjTQjalQDUOe2hg==
+	bh=1WlKufrmiZoQRqGbcbkkBL0Cc4YPr2kRmAmerFnk1jI=;
+	b=wI3oOetCyWlaX0k+S2dy3VFXuUJ2PgdeIpoDLWqrMiC1N7QnSnkZzKPpXn/4j9m9GncC
+	 /0zKuUybTffmMa6kaky5lJvsMTZrfcdOKAIoo4JX2Dh6zlraT80atj61pcGWTXrzZmIBI
+	 zmDr8lzwVuSomqLBbNf1RE9Clejp19ZuF9HDULTZr8IzhxTGAo+sOwmKHumQQHj0S6yC6
+	 NCcq/2SzS9TvnLuhAepNC4V3PQ0A999xDnMRyvdV8o5523iUZVQ6FEufFfOZGYwUXRuZk
+	 er1YBS8D+LSL9sehrIknxKFV43BCzAGni0poOy7tZrM+hS3DLW5YEI14JcJMytlnYdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=EvaggwOY;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Q8KV68Rb;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=gSq+f3vq;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=VV4tALfr;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D5D606A320
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5D5D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4108F606A320
+	for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4108F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=EvaggwOY;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Q8KV68Rb
-DKIM-Signature: a=rsa-sha256; b=EvaggwOYSLiiTe6azZZQjFHlwoxqTG2bWVemoVz72EG8m/JVPR4Cq97OfJShHw94egUb/5gaywTDxrkyzps6AJSixTqUtY6p7nI8LtaxttvRHDLU2aYE2lIEH9CcU4l1kfxKrMAGxFWG2lD4ZyynrEa4c6OSZAVgy9hi8L40cOanTEr0QSYWkkJ3Ny5K07+HUtkT0l13PCyDCFrItJQ44EAwKDtT4JY5OpQ74jOg2JY0grrQhGbQy4wHL/DnDwxMe4H293d7cQ8ublFaakZbYg3J/bECvDkrqIJiWQsX0i6LX/wicLMuF7gnItKi93OoUyQwp9CWOCRgXaG4dtX9Vw==; s=purelymail1; d=atomlin.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=Q8KV68RbmCDYBSC1ovAZPI0OmBKihVOh0jpx4eA2mTnNWgmDrqSE8Z3W/OAfStpAQmwPAEmyoTQAowmZj1XID2gmZ9tboxtQETjUG/1dvvR48QWEM01UeIL86ZI+Nkz6Mx0o3ZvjmQui3BIZ1JAs94Lw6/nFkwXrplgm6WVpDhxKtk1Jx+Uogq3PZE0W8d5TIdiy/0BBQ35GDe2vsQzjJcmAql4lHTYAuRCoBd6dreD5yId5IZRGS98MzjvijuIv+O8lat2l28KOiHdlxSy2tbwjw80fJBU3GTVipdTBTcILChAFpbCJzJLATO+cqVBO7BO6n7GSGM3pPlhRdF947g==; s=purelymail1; d=purelymail.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=gSq+f3vq;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=VV4tALfr
+DKIM-Signature: a=rsa-sha256; b=gSq+f3vqZdg8OiTd8U0M2DkFDdylZqM5CONCZ7hfLzdJXfSNBhOqLNmwNijPJ3j0Rnd8MW0ne+YVuqcQBoH94/zbYc4OSfyI+nQGphOY2AUZAmRvRE7ES+p37OR1diNKnnQV5SVqzs5S6GV3ozU/J9KjoDxZh34R8sLSsM33XCSoFlFYDeadzM+zA6ucDJo47fBH0kbtRxkSIMoPtuA1B+Txh/q6kR0aMIsx7fNNCPeOLSsXPAaJfQDNnLvmHJMT+1JbBusU7odSzmiMA9laF6UsnNDdoMcMywnuWEJ+b0d7ERVHYkoZEghwHMVEh30q274Kq1qktOTGdN2DAWnEWw==; s=purelymail1; d=atomlin.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=VV4tALfrX3LARRYkKybjYjlgNirgEq2OnQfiwVy5FtQxr4j53Ru7V4CIR3D3XuC1xR3ch5LV2WNOyI7mAREqla5s30AkoNGJeAJUxgdg1IRyO03/pPTZ5xlRJQpOUJ+YfTCmJhDUfVfrgdKbMH2s8lMGn9uYKZpanB0gxRg9L6h/EiZHsGeZdC71KhTCZuCH7u8llujg+U8bO8T3pacED8o4LAjECuxkAJxi6mEwX2EEUsSz3lSzyAuvazcqEVEpIwpIRrKrudgwiG9RQVEWDbH8Hj3+TQdXphC9Q/VCGpI6YkZB2yFzeHJ3OnCt8JH2ztYsFcm0mF2dSC+9KOhWoQ==; s=purelymail1; d=purelymail.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-trace-kernel@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 907140482;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1536336880;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 26 Dec 2026 19:33:52 +0000 (UTC)
-Date: Sat, 26 Dec 2026 14:33:51 -0500
+          Sat, 26 Dec 2026 21:24:56 +0000 (UTC)
+Date: Sat, 26 Dec 2026 16:24:55 -0500
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: Petr Mladek <pmladek@suse.com>
 Cc: john.ogness@linutronix.de, rostedt@goodmis.org, 
@@ -58,12 +58,13 @@ Cc: john.ogness@linutronix.de, rostedt@goodmis.org,
 	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
 	kexec@lists.infradead.org, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
 	linux-rt-devel@lists.linux.dev
-Subject: Re: [RFC PATCH v2 1/5] panic, sys_info: Fix duplicate and dropped
- all-CPU backtraces in panic
-Message-ID: <tbc7bk2ic2tnwhlfd6zflinsgbz7zwldbzc62nwdggmxlk7lpj@75mov456rm2b>
+Subject: Re: [RFC PATCH v2 4/5] printk, tracing: Support console flush
+ suppression and tail pinning
+Message-ID: <svarx5jwxnca52sekdv3ostsocdavilamj24frhpjsgwuije7y@gcavjc6bt6nl>
 References: <20261103024453.922373-1-atomlin@atomlin.com>
- <20261103024453.922373-2-atomlin@atomlin.com>
- <avshouTNBIeM5qtP@pathway.suse.cz>
+ <20261103024453.922373-5-atomlin@atomlin.com>
+ <avs4igB_mEc9U-Yw@pathway.suse.cz>
+ <avtgx3WkeDvn7zoK@pathway.suse.cz>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -75,105 +76,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <avshouTNBIeM5qtP@pathway.suse.cz>
+In-Reply-To: <avtgx3WkeDvn7zoK@pathway.suse.cz>
 
-On Mon, Nov 16, 2026 at 04:30:42PM +0100, Petr Mladek wrote:
-> On Mon 2026-11-02 21:44:49, Aaron Tomlin wrote:
-> > When sys_info() was factored out of kernel/panic.c by
-> > commit b76e89e50fc3 ("panic: generalize panic_print's function to show
-> > sys info"), __sys_info() gained an unconditional call to
-> > trigger_all_cpu_backtrace() when SYS_INFO_ALL_BT is set, while
-> > panic_other_cpus_shutdown() retained its own call to
-> > panic_trigger_all_cpu_backtrace().
+On Mon, Nov 16, 2026 at 09:00:07PM +0100, Petr Mladek wrote:
+> On Mon 2026-11-16 18:08:31, Petr Mladek wrote:
+> > On Mon 2026-11-02 21:44:52, Aaron Tomlin wrote:
+> > >     2.  Ring buffer tail pinning
+> > > 
+> > >         Provide printk_mark_panic_start(), printk_clear_panic_start(),
+> > >         printk_freeze_tail(bool), and printk_is_tail_full(). Recording
+> > >         the next reserved sequence number at the start of a crash (or
+> > >         clamping to prb_first_valid_seq(prb) if the crash output itself
+> > >         already wrapped the buffer) allows data_make_reusable() and
+> > >         desc_push_tail() to continue recycling older pre-crash records
+> > >         while refusing to advance the tail past the pinned crash
+> > >         sequence number. Once the watermark is reached, prb_reserve(),
+> > >         prb_reserve_in_last(), and ftrace_dump_one() finalize the last
+> > >         record and stop reserving descriptors or consuming trace entries
+> > >         so the primary crash context and remaining trace buffer remain
+> > >         intact.
+> > > 
+> > > --- a/kernel/printk/printk_ringbuffer.c
+> > > +++ b/kernel/printk/printk_ringbuffer.c
+> > > @@ -377,6 +377,90 @@ static struct prb_data_block *to_block(struct prb_data_ring *data_ring,
+> > >  	return (void *)&data_ring->data[DATA_INDEX(data_ring, begin_lpos)];
+> > >  }
+> > >  
+> > > +static atomic64_t printk_panic_seq = ATOMIC64_INIT(U64_MAX);
+> > > +static bool printk_tail_frozen;
+> > > +static bool printk_tail_full;
+> > > +
+> > > +/**
+> > > + * printk_mark_panic_start - record the ring buffer sequence at crash start
+> > > + *
+> > > + * Pin the next reserved sequence number at the beginning of a top-level Oops,
+> > > + * fatal warning, or panic so subsequent tail freezing can recycle older
+> > > + * pre-crash records without overwriting the primary crash output.
+> > >
+> > > + * Context: Any context.
+> > > + * Return: true if this call newly pinned the crash start sequence from
+> > > + *         U64_MAX, false if a crash start sequence was already active.
+> > > + */
+> > > +bool printk_mark_panic_start(void)
+> > > +{
+> > > +	s64 panic_seq = atomic64_read(&printk_panic_seq);
+> > > +	u64 first_seq, next_seq;
+> > > +	bool pinned;
+> > > +
+> > > +	do {
+> > > +		first_seq = prb_first_valid_seq(prb);
+> > > +		if ((u64)panic_seq == U64_MAX) {
+> > > +			next_seq = prb_next_reserve_seq(prb);
+> > > +			pinned = true;
+> > > +		} else if ((u64)panic_seq < first_seq) {
+> > > +			next_seq = first_seq;
+> > > +			pinned = false;
 > > 
-> > This causes two problems during a kernel panic:
+> > What scenario does this handle, please?
+> > Why do we need to move the "pin" when there are concurrent callers?
+> > What happens when the original caller clears the pin and
+> > the other racy caller continues with panic()?
 > > 
-> >     1.  vpanic() invokes panic_trigger_all_cpu_backtrace() inside
-> >         panic_other_cpus_shutdown() before stopping secondary CPUs, and
-> >         then invokes trigger_all_cpu_backtrace() a second time inside
-> >         sys_info(panic_print) after secondary CPUs have already been
-> >         shut down, stalling for up to 10 seconds waiting for offline
-> >         CPUs to respond to NMIs. Furthermore, if SYS_INFO_ALL_BT is
-> >         configured via the kernel.kernel_sys_info sysctl rather than
-> >         panic_print, panic_other_cpus_shutdown() misses it prior to CPU
-> >         shutdown.
+> > > +		} else {
+> > > +			return false;
+> > > +		}
 > > 
-> >     2.  If sys_info(SYS_INFO_ALL_BT) is invoked on the panicking CPU
-> >         prior to panic_other_cpus_shutdown(), calling
-> >         trigger_all_cpu_backtrace() directly bypasses
-> >         panic_trigger_all_cpu_backtrace() and leaves
-> >         panic_triggering_all_cpu_backtrace unset. Because panic_cpu is
-> >         already active, vprintk_emit() silently drops all NMI backtrace
-> >         messages originating from non-panic CPUs.
 > > 
-> > Export panic_trigger_all_cpu_backtrace() with a panic_on_this_cpu() and
-> > one-shot guard so all-CPU backtraces are only emitted once before
-> > secondary CPUs are stopped, consult sys_info_get_mask(panic_print) in
-> > panic_other_cpus_shutdown(), record prior Oops stack dumps in
-> > panic_try_start(), and route SYS_INFO_ALL_BT in __sys_info()
-> > through panic_trigger_all_cpu_backtrace() on the panicking CPU.
 > > 
-> > --- a/kernel/panic.c
-> > +++ b/kernel/panic.c
-> > @@ -451,13 +452,21 @@ bool panic_try_start(void)
-> >  	old_cpu = PANIC_CPU_INVALID;
-> >  	this_cpu = raw_smp_processor_id();
-> >  
-> > -	return atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu);
-> > +	if (!atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu))
-> > +		return false;
-> > +
-> > +	if (atomic_read(&panic_redirect_cpu) == PANIC_CPU_INVALID &&
-> > +	    (test_taint(TAINT_DIE) || oops_in_progress))
-> > +		panic_this_cpu_backtrace_printed = true;
+> > 
+> > > +	} while (!atomic64_try_cmpxchg(&printk_panic_seq, &panic_seq, next_seq));
+> > 
+> > Are the atomic64 operations safe in NMI? I would expect that they use
+> > some locking.
 > 
-> This would be pretty hard to maintain. The complexity of the check
-> shows how many code paths affect the decision. I can't imagine how
-> to synchonize all the pieces this way.
+> To make it clear. I think that it is not safe on 32-bit system.
+> This is why we used 32-bit lpos values internally in the ring buffer.
+> Also we use struct latched_seq for "clear_seq" in the printk code.
 > 
-> We need another approach. I remember that I have already proposed
-> something some time ago.
+> > I am afraid that we might need another approach.
+> > 
+> > IMHO, it would be much easier when the caller knows whether it will
+> > panic() or not. And the panicing caller would just freeze buffer so
+> > that the next_seq will always stay there.
 > 
-> The idea was to enhance sys_info() API to remember what has already
-> been printed. trigger_all_cpu_backtrace() and frieds should
-> not longer be called directly. They should be called only via
-> sys_info() API.
+> I know that your proposed design make the new API easier for use.
+> You just remember next_seq at the beginning of a potential panic()
+> message. And you freeze the buffer when you realized that it really
+> ended in panic(), ...
 > 
-> See https://lore.kernel.org/all/aj5tFiwhRqPkAkqU@pathway.suse.cz/
-> for more details.
+> But the proposed changes in the printk_ringbuffer code look complicated.
+> They are not easy to review, definitely.
 > 
-> I think that this would be a better way to go.
-> What do you think, please?
+> I feel that there must be an easier solution. For example,
+> desc_push_tail() reads the state of the tail_id descriptor
+> including the @seq number. It should be enough to compare it
+> with the pinned sequence number and return failure when
+> it is greater or equal.
 > 
+> One more variable might be set when the pinned sequence is reached.
+> And prb_reserve() might then always fail at the very beginning
+> when we could not make any more space reusable.
+> 
+> I am not sure why you touched so many other locations. I guess that
+> you wanted to allow saving short strings when they would fit
+> into the remaining free space. But I think that it is not worth
+> the complexity. This feature should be used with a big log buffer
+> so using few more bytes is negligible. And it might even be misleading
+> when we store some random short string later.
+
 Hi Petr,
 
 Apologies for the late response.
 
-I agree. The state-tracking approach is much cleaner and replaces
-panic_this_cpu_backtrace_printed, panic_all_cpu_backtrace_printed, the
-panic_try_start() check, and panic_sys_info_dumped in patch 5/5 [1].
+Yes, I agree. This approach is racy, and the ring buffer changes are more
+complex than needed.
 
-I would add the following:
+To simplify both sides:
 
-    - Track already-dumped CPUs in a cpumask alongside sys_info_done_mask
-      and handle SYS_INFO_ALL_BT inside lib/sys_info.c (excluding dumped
-      CPUs and toggling panic_triggering_all_cpu_backtrace on the panicking
-      CPU), removing direct all-CPU backtrace calls from panic,
-      oops_enter(), and the watchdogs
+    - Drop printk_mark_panic_start(), printk_clear_panic_start(), and all
+      per-task Oops/WARN tracking. Instead, have printk_freeze_tail(true)
+      walk back from head_id to pin a trailing window of the existing ring
+      buffer (e.g. up to 1/4 of DATA_SIZE and DESCS_COUNT). Because this
+      only runs once on the panicking CPU, there are no concurrent writers,
+      and storing the pinned sequence in an atomic_long_t via
+      __u64seq_to_ulseq() keeps it NMI-safe on 32-bit. Freezing at next_seq
+      would still let sys_info() overwrite an Oops or watchdog report
+      printed just before panic/crash_kexec, whereas a trailing window
+      preserves both the primary crash context and recent pre-crash logs
+      while leaving 3/4 of the buffer for sys_info()
 
-    - In panic_other_cpus_shutdown(), consult the effective mask (including
-      kernel_si_mask) before calling sys_info(SYS_INFO_ALL_BT), then
-      unconditionally call sys_info_done(SYS_INFO_ALL_BT) before stopping
-      secondary CPUs
+    - Drop the partial tail_lpos advance in data_push_tail() and the
+      pre-check in prb_reserve(), and fail fast at the top of prb_reserve()
+      and prb_reserve_in_last() once the full flag is set. One detail:
+      because text_data_ring usually wraps before desc_ring (whenever
+      average messages exceed 32 bytes), we still need the same seq >=
+      pinned_seq check in both desc_push_tail() and data_make_reusable()
 
-    - Use atomic bitops for sys_info_done_mask, ignore sys_info_reset() once
-      panic_in_progress(), and only reset in oops_exit() for non-fatal
-      Oopses
-
-Does that match what you had in mind? Would you prefer this rework as a
-standalone prerequisite series, or at the front of v3?
-
-[1]: https://lore.kernel.org/all/20261103024453.922373-6-atomlin@atomlin.com/
+Does the above seem reasonable?
 
 Kind regards,
 -- 
