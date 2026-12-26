@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798296009;
-	b=MUfScC1OscLwX0jFwiccAvmFcC3u+gbw3kGsPv3xNa1xUl0K/fmJPzEL3xPARlypoT8v
-	 /LG9ohZEl3wBI5TQjXm8e2fuwaH3PrjWLYDyiQeazWCBdEOc6cX5reoGekh1zYbwkNEFb
-	 h/e1f/0vstuwK3eG4/nXaUGMf1EDzqOKSahk7iDPXJS6RT+8iM5cIYGEqlk4W9AYYfEXn
-	 3E4fUSb9srjtTFSWB+I0fLb7Rm1hPs8S9aY/lMsW/2sIAe8nKdIPxJTWLIUkxO04AkYFw
-	 HoI/sPLeof/E92CZqDeHX8EhL7vYUw66uXAK7j65K9YVgs6+hd7yrdwM8zh0wHdOvRA==
+	t=1798304162;
+	b=FUDgBti+TtTu5i1jCFQ6AX18Ygg+DcSg1cRg+LzMvyXjD4tLhvu4B3iGjPBx34Q/PxM1
+	 D1JVzfMMMa+XQCL6bPhv5BBpQ3tIvlN7SdMJN1kJP+yK549WAMT8roaYCX3o7wcb6qxjl
+	 irSdOVR3o4icTSZ6TWj9UCtT2Xlw8jfU/CyImgOVUP5EBeVO4NhxM89bMhUw2RJh2ix1c
+	 ekWYYCe+FGAYKNVr9Kb5tJl1L7bTVxiDDm2mZAnF6jW57VfZ6K49yKMiXfERlDAQ6hquf
+	 qptGwm/kvvPyCaMnvz/a+hz4jFBdK38B+wWtuPDTYlCc7eeBflrEx8LQ5mMOKvHHHoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798296009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798304162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=V3kynhZfE6R4un+6QD6FGA+bEkptGxpOGZ3RcDVyd88=;
-	b=WG3E54dv1ZV2ayPE3V9oQlw1Dn67OZ+fSEpPwqauucGk9BWbyRNR9au4dNY8ep4Kci6m
-	 RI4COw2rbEzj5I3VUwAz0/WVPIdeNm/LXhv++t0NEFzeJJKCVjc4jpGsMuaf7z1MPXQfF
-	 6x0DBZRM2CnWxu/B+zbHDn/tOBcgJUWhVXnQ6jzHa/nQm+ZUDDn0FudBPKFgRS3yLK/lF
-	 EGPjoWZuIcb37FenHXVTjaBAQQMK/KA36GJLrSB/Pn6pGsKF8eYccHkd+jSD3VmZ20NeT
-	 VFqgD94Gd+Vj6W/mWDF7pv2YuWIeL7/3WKqVEmczbiPZAKNeyq7hCPGvTUUMZhVcjeQ==
+	bh=1h09fDXgNTEoP2drdxlcxr1WV2BQkC5vOcOCBipJNjQ=;
+	b=c4j7EIA+/0MIDIGp4ityS0mZ4tBNSWEYRzN6jxu0dhLKp6BA9LT9n6mz7q7EYkhXZ5Ks
+	 Qz3e0PLPikkrrgfGLK7OMajx9+e/nYDtBSF9RR+3/2ORo+5i3LsnFq5wrZBLi9LKiX1CA
+	 mlJ9vs7f0AcVChGr+ZyvZkGx1yzT8lfJLHEBpXYMkAy8LXa3ggbne8Wa7kRhyVz6hpFQg
+	 Dx2pwLh3ruQVdO2f5Nep8bifY9WZ8yZ7ypksaBVpQTNMuT/vgmZ+rTrpDIV34kJdcS/mV
+	 0zTBdXY6SwTPOK/qU54inbNgFsXboRA1++EztdI0crvaxYWALALHhOVTWRZDFQRrnqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uS2qiWht;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L555gWYI;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C66606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 14:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C66606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A631F606A320
+	for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A631F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uS2qiWht
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so27196585e9.1
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:40:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L555gWYI
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso2412207f8f.2
+        for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:56:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798296007; x=1798900807; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798304160; x=1798908960; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V3kynhZfE6R4un+6QD6FGA+bEkptGxpOGZ3RcDVyd88=;
-        b=uS2qiWhtiLOfVPBWgtRJTjLv6mjHrd2fT2AmlAM1rTYGxm8xDSgrfiLWzqqW7+xFm8
-         8Iv9eQ7/PIPjasc78Nyiva+ojux9tvD+y1keP/yn5jw8iqBd51Me2u8eJVgrDZJHCOWY
-         QMtIaafOKWvo0Gwvs6gLeR5iDG+rlGtkRQb/GIMIjV/WA9OVgNbmfiRBmawLShTuc5HE
-         I3zY8BFJlr5pT6vO0G3nNYIBU/zIkflR7kvA5lQV8lNffT+omWIaUh/bddCRDvoblXUG
-         uVV4sqBdZUkEZjLnIUBOPCj0zqDBU5DGLr4V546xrW/IKKIqkrarZcI2fQv9Vad0omw3
-         k5Mw==
+        bh=1h09fDXgNTEoP2drdxlcxr1WV2BQkC5vOcOCBipJNjQ=;
+        b=L555gWYI9Uaw6neYpBfo9GRq6lrEkHK4ex2n5qRsS/DzWM+kvP5uwpkhVp6fCfhWtc
+         Aiqa6alBR5pLa8HthHuO5JMJXa0hY2HILAAUQmQt+O7sSvtGqW2MGM1NM4SgVF+WYbvu
+         tNtEYwnYfefXmCfXDxLmU27J11laiXhhrrgaWUeu47lXK9CAfeBcdBePziizb9eZipV7
+         ncpScBq9OGq+jyKSvTkzbNBvXWMCaQGZV7Bgf/XvGYMZ4PQKPRlCQKpnBu5uC3i5wS+d
+         6MiJVBRyLEIY/SGV1lfhWg1WkvPC9aK0X3NUR3hY9+KzlCtX5GheMO64ke6cl1poI7B8
+         PtCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798296007; x=1798900807;
+        d=1e100.net; s=20260707; t=1798304160; x=1798908960;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V3kynhZfE6R4un+6QD6FGA+bEkptGxpOGZ3RcDVyd88=;
-        b=am/jFhCo1tjDRLkx+iqEtgpv1Ps7/JD6VVpYdUwLdL6fbn2FxbSaVorzcU0rPZ714e
-         jDLWpNXceWLlZkfMFIvgp713GSNyCy3LfDXlIplee0tVyPTlZaD13tED7g0VFLR4nx4w
-         DPM66i7Wdtjk6rcQgqxeAf7b5S7JZ71oEVRvO/hMxCSOdC9/XtuJdreUjznX2O8psHmT
-         fpQmA3LNj4XAfx9/hPoSoibwCyhnIIF2SwveziP8aYG1Ng5BXflz2KNH0vR+Co9Dgis9
-         ky+PkRnLSN2divu7ayRMLj0v+ANiM/x/8zfZhn5J35ZnU2hXob5AZflV7EegYQv2HGbH
-         3X0A==
-X-Forwarded-Encrypted: i=1; AL+hErFvTfr4LfAC2hBxJCC56eYJ+KhwLIyG4y6qBY2Hq/JA7OFs2T1njkk4Q7WUmbBJ4FhmNWXq/vbz45CG1lH58qbwbac=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPg6rVRHFFq4RN7tBHXSvNTTwOdqFJZzsZtJY/itXAmEdxGqbH
-	kkGK+c5e/yFYKSNI06CUD2Xz4Big6jjo2uIxbOhpHpnKHWJY0VjLsc2T
-X-Gm-Gg: AZFdTZf0Ti2XjeHzf8Swfizfe2IZ1c18Skyuk29R6g5mHjG9a31bRoitjRIm3zsbXLQ
-	zZnzvzLC8fVk/dPtQxF7dgSfCYLBX+vn2E1NcD+REX3Pvld8ENWrolYPkCMdft74/KzUje3XoIu
-	jmzal2KsyPp7Z15ZRe3Aw2UnOrcVxK7Aa0B5g4JZQRWZXxS2F9RpwnNGBI8wpSpd/rYKdGtHxks
-	HpfXoxydYVlK+r8LRJGwGHWyVCU+MtoeLVY3/JlXQVTS4IQCkDvIzqGpfn1T9rnTDnf1j0pG1fE
-	5pJwcJlKyHk8STYvhTn1JrTR6z3t9gV9feTbGkCgBNF+NVHDxMzHveI29kd02zXH8RDFO+I9SCU
-	dBi34kNZ6DtfrlewKJ+fc9RkXS8QZcLjGpxPaF6Y76yWuQT7TYCVYaPd03+wtU7ykFuLFq6vk1M
-	zNvSOpBBVAYVVhWJ77mPjMJBfa6YnbEGwSz04N+ogUcvXyRHqQALlpgfJpRlv9PjmVxwhl46O7j
-	Al82lRv+HI8/PsGhemtw2WsU1z9/dIncDqEYoLMhupoHl7giu1jeVVfm4PDO3lop+YXUw7l/zHs
-	ObyHTBcvGgg6d2lGUNNXGb/8KoFHHOpiThEgv4DOviT3/hdtPf1tDPTufDnFzBBOqvw=
-X-Received: by 2002:a05:600c:83c4:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bdcf8a0addmr220487525e9.18.1798296007400;
-        Sat, 26 Dec 2026 06:40:07 -0800 (PST)
-Received: from DESKTOP-7KDDCQ4 ([46.2.218.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm425132125e9.1.2026.12.26.06.40.06
+        bh=1h09fDXgNTEoP2drdxlcxr1WV2BQkC5vOcOCBipJNjQ=;
+        b=neT7kfemzFFc+oCI5kKj0ua4g7QdtraAb80Y9gGCa8i5MbSP0usMFOif4VNrhhhNO6
+         dnHt5VXfnR7DBwfAqTFzcpteIOf7oXHjNyOEq+6ThLqGgGQTYJs6WfqGNdacNlGa9KbA
+         u1JXYt7yaOLGvcc3W/HKnql9eEM04d42jy+QZzXIJgpg6RbXaD8F0wzR9sc+WEoOzn7h
+         rfOsG2YN3ZyX1NC8ak2Z2PMr97FLTt9JgaJyDmBA9Tp2wQw8G8RD+c9VGlUTkHxsUGXQ
+         0knE2UPfd0sjKMxFnayPLGPgYjq0q/X0CSG3UVeKu7JdO5EuipzQvWnup05+VkCTQf4X
+         ImpQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqNtV4RiCW1aDYUjntQfjrRRNGdkwq9AUHls1mUsVzFD4CytA08ksjdvjbXCkTxom2tGnU07MYrR7GapB+mjCOXZ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBHKfdF8CyTV4dEYqc9lrA1Hk84U6eoPdg3HcRk6w+KBmHDyJi
+	sdExTtCQ3YqZCMGQT+8g0WpPG27zcs/vcR3tDgpdq488h1AEStss62JFkjiJ/g==
+X-Gm-Gg: AZFdTZf96OYzzAVe2yOdWUom60qZ0TjhWP993rzb6Z2iPy1HFV0jIH/SZNCMW6JtG4/
+	1eZBP7cRxg3Qz1i+XCSp2ILTQc0cwcyRFuFg3p/bH10+4tDoQVWseRtDT/+R1vGh2U1LLHhDix1
+	QCn0TtGFNBbphhzrsBVrgUaklXgn6IeFO4CYL8glMflSLjiaU+hBLS1Ykk6hWfHIiCGYOXC4Fzu
+	UHRLhKwfrftuCwXqnWApRBTaSDee3NxJwDOghV77JixXzmiGsyBIzLgun5aFDlbYyh/KEr8CzFw
+	ht3cM6JiogZhMhF3nbaQvuvnSwo4xOD2cDCMCtvwl6lovBCXIBz6HJdTs3y5HYD81jRGiFfpEIA
+	Kb/OK7oSSAmbGu4NqJ9W6FFguW7cYlDmzAbASC1KGyJ3ZyIqoeuCC5+pB4/Hh/Ouxa/tJeEaZWs
+	suZdKZoZSfVyZhXB9YQld5buHUlwYpcgMpxnZSL/KCHm4GmkxYsyVTc6m621enYJsEvGvi+BPmw
+	sShXlxbarFvNxa1vGB8y2vWPfpe2/Dv0ev5tVIM/8igk1AeGubwBdITq8JBjES4Uan8nm/6ik80
+	Hm9opgf7A4F5/8+785AdW94sXCHf6JAZtY2/yctHzPDyGNaSSNmgKrFM/lMv1B0ouErW2wx29Vs
+	gSNzLbnkfUEh4Ji1XdyymAGphW9b20XPbpiQ=
+X-Received: by 2002:a05:600c:34d6:b0:4bd:b775:74e8 with SMTP id 5b1f17b1804b1-4bdcf8bec9bmr245187695e9.12.1798304159591;
+        Sat, 26 Dec 2026 08:55:59 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm564548005e9.14.2026.12.26.08.55.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 06:40:06 -0800 (PST)
-From: Kerem KIRMACI <kerem300yt@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+        Sat, 26 Dec 2026 08:55:59 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+96134c41d697333989c7@syzkaller.appspotmail.com
-Subject: [PATCH] ring-buffer: Reset per-CPU counters in ring_buffer_subbuf_order_set()
-Date: Sat, 26 Dec 2026 17:40:04 +0300
-Message-ID: <20261226144004.580-1-kerem300yt@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+	David Carlier <devnexen@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] tracing: Fix NULL deref in cond_snapshot_update()
+Date: Sat, 26 Dec 2026 16:55:56 +0000
+Message-ID: <20261226165557.673095-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -100,115 +101,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changing the sub-buffer order via ring_buffer_subbuf_order_set() allocates
-fresh sub-buffers and resets reader_page, head_page, tail_page, and
-commit_page, discarding all previously recorded pages. However, it leaves
-per-CPU statistics such as overrun, last_overrun, lost_events, and
-entries untouched.
+A plain snapshot trigger passes no context. If the instance also has a hist
+snapshot() action, cond_snapshot_update() dereferences it and oopses.
 
-When overruns occurred before resizing the sub-buffer order, a subsequent
-TRACE_MMAP_IOCTL_GET_READER call computes missed_events = overwrite -
-last_overrun using the stale overrun count on an empty commit page,
-triggering:
-
-  Reader on commit with 38 missed events
-  WARNING: kernel/trace/ring_buffer.c:8116 at ring_buffer_map_get_reader+0x1fb/0x230
-
-Extract rb_reset_cpu_stats() from rb_reset_cpu() and call it from
-ring_buffer_subbuf_order_set() under cpu_buffer->lock so all per-CPU
-event and overrun counters stay consistent with the newly allocated
-sub-buffers.
-
-Reproduced on linux-next in KVM/QEMU with the syzbot C reproducer, and
-verified that the warning no longer triggers after applying this change.
-
-Fixes: 8e7b58c27b3c ("ring-buffer: Just update the subbuffers when changing their allocation order")
-Reported-by: syzbot+96134c41d697333989c7@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=96134c41d697333989c7
-Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+Fixes: a3785b7eca8f ("tracing: Add hist trigger snapshot() action")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Carlier <devnexen@gmail.com>
 ---
- kernel/trace/ring_buffer.c | 52 +++++++++++++++++++++-----------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ kernel/trace/trace_events_hist.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 65dddfac5..375c91bb6 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -6673,6 +6673,33 @@ static void rb_update_meta_page(struct ring_buffer_per_cpu *cpu_buffer)
- 	flush_kernel_vmap_range(cpu_buffer->meta_page, PAGE_SIZE);
- }
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index 33d4292b4b6f..4f463c2cbf45 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -3472,7 +3472,7 @@ static bool cond_snapshot_update(struct trace_array *tr, void *cond_data)
+ 	struct action_data *action;
+ 	u64 track_val;
  
-+static void rb_reset_cpu_stats(struct ring_buffer_per_cpu *cpu_buffer)
-+{
-+	local_set(&cpu_buffer->entries_bytes, 0);
-+	local_set(&cpu_buffer->overrun, 0);
-+	local_set(&cpu_buffer->commit_overrun, 0);
-+	local_set(&cpu_buffer->dropped_events, 0);
-+	local_set(&cpu_buffer->entries, 0);
-+	local_set(&cpu_buffer->committing, 0);
-+	local_set(&cpu_buffer->commits, 0);
-+	local_set(&cpu_buffer->pages_touched, 0);
-+	local_set(&cpu_buffer->pages_lost, 0);
-+	local_set(&cpu_buffer->pages_read, 0);
-+	cpu_buffer->last_pages_touch = 0;
-+	cpu_buffer->shortest_full = 0;
-+	cpu_buffer->read = 0;
-+	cpu_buffer->read_bytes = 0;
-+
-+	rb_time_set(&cpu_buffer->write_stamp, 0);
-+	rb_time_set(&cpu_buffer->before_stamp, 0);
-+
-+	memset(cpu_buffer->event_stamp, 0, sizeof(cpu_buffer->event_stamp));
-+
-+	cpu_buffer->lost_events = 0;
-+	cpu_buffer->last_overrun = 0;
-+	cpu_buffer->pages_removed = 0;
-+}
-+
- static void
- rb_reset_cpu(struct ring_buffer_per_cpu *cpu_buffer)
- {
-@@ -6711,31 +6738,9 @@ rb_reset_cpu(struct ring_buffer_per_cpu *cpu_buffer)
- 	INIT_LIST_HEAD(&cpu_buffer->new_pages);
- 	rb_clear_buffer_page(cpu_buffer->reader_page);
+-	if (!track_data)
++	if (!context || !track_data)
+ 		return false;
  
--	local_set(&cpu_buffer->entries_bytes, 0);
--	local_set(&cpu_buffer->overrun, 0);
--	local_set(&cpu_buffer->commit_overrun, 0);
--	local_set(&cpu_buffer->dropped_events, 0);
--	local_set(&cpu_buffer->entries, 0);
--	local_set(&cpu_buffer->committing, 0);
--	local_set(&cpu_buffer->commits, 0);
--	local_set(&cpu_buffer->pages_touched, 0);
--	local_set(&cpu_buffer->pages_lost, 0);
--	local_set(&cpu_buffer->pages_read, 0);
--	cpu_buffer->last_pages_touch = 0;
--	cpu_buffer->shortest_full = 0;
--	cpu_buffer->read = 0;
--	cpu_buffer->read_bytes = 0;
--
--	rb_time_set(&cpu_buffer->write_stamp, 0);
--	rb_time_set(&cpu_buffer->before_stamp, 0);
--
--	memset(cpu_buffer->event_stamp, 0, sizeof(cpu_buffer->event_stamp));
--
--	cpu_buffer->lost_events = 0;
--	cpu_buffer->last_overrun = 0;
-+	rb_reset_cpu_stats(cpu_buffer);
- 
- 	rb_head_page_activate(cpu_buffer);
--	cpu_buffer->pages_removed = 0;
- 
- 	rb_update_meta_page(cpu_buffer);
- 	if (cpu_buffer->ring_meta) {
-@@ -7586,6 +7591,7 @@ int ring_buffer_subbuf_order_set(struct trace_buffer *buffer, int order)
- 		arch_spin_lock(&cpu_buffer->lock);
- 		old_free_data_page = cpu_buffer->free_page;
- 		cpu_buffer->free_page.data = NULL;
-+		rb_reset_cpu_stats(cpu_buffer);
- 		arch_spin_unlock(&cpu_buffer->lock);
- 
- 		rb_head_page_activate(cpu_buffer);
+ 	action = track_data->action_data;
 -- 
-2.53.0.windows.1
+2.55.0
 
