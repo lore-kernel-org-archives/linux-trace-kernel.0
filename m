@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798260416;
-	b=t7woFrEFF5UbeAvdFLJObg7Gn7nDFTvaHdSrcHcV3Et0CDuPU0OsYvREeQAJQaWjHO80
-	 wsE5NUqnJdjuQXIe4rXma+GuWcnV2mrGf1nnD3bhxArshDlKX+EvZJCO/c8s4ryspkii7
-	 ZKH515lYP1v6X7rU3+MPfLG3uG3g/AnaEjxm+8XxbkqK+x3TggnzYuJdVIeYqK8ypQJwt
-	 wJs/j1Z3yB7cosATOV7exDidS8qFluGVAmPYNbIGIx3mu+JiCTllF63GLekZwmln7WR8C
-	 qXDK7qkOWqQGvk083tebTzqKAK3nScaCVTPR6azWaqsXjt9j0iW2B8nMAUVlZNSkasg==
+	t=1798266603;
+	b=gVjCUZrCwfFQvy6inFU846vA66GaoyZsaEi9KUzTB/9ZqJ4J/YAlsekb+H13itcHxi63
+	 AKoUYlkH2ARkDdC0JrkV0dGkuRsFW6tcBPU/kUlUV2mDxmv1320t60DzyyBTWoWbJMtkw
+	 JDYJlWU+vGqFeS6KxVWN+k/TAwJKaF5AEU3SahpVIE+jfrDT4T3XuIYRZ+GLp5QKgrLBg
+	 kGUjPUDLNTPDVHd8PEMIynBE+f6dhysWOJCY11pEt0XtSHt4tMsIjLjwoEpG6Z1XwvVvu
+	 Qhk6T9yLwMP3xEvcmB+8QNBk5EMjFwYPTF8JMPlLhHl9aeZAxYG7bGlGgdUWkKixR/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798260416;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798266603;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/EhnF7XRtYZAKx7LW3sV/ow8PcxVjamSh//EpOU4Uto=;
-	b=XLCuoxG2xRKxej98eFyBMQsUYU08tBoMi1X8W+it6hrHgATTFsDjnTfbjkpjvulfrqPP
-	 1FQ27w0yI7ZDAPT5BkVcufzU4abaIhcFAtdF/PLKHIzno/08es2sye720O7FxylcFlwMb
-	 td91uoYBhw0WkYNgs0Yh9kSukaaH+gTh6hiZQty3Kqcn+4lBmpFek45kqPrvBISlGshxL
-	 1QUPQi8Bsq9m5oRhUQCzOneiSw3LcGkWQlfgttvY5rJFpFqb/dOZb1o56gvJ4c5PUk1Ea
-	 sBHDVFQX3/qUgnnP8X4gHy4jfD6XwQ89R42WtX/R64Ut3eZ7ZomT/CeatfNN5eGAG+w==
+	bh=5Ss+X+yjDGMoAK4Vfp5bkYdx51okjxwI5xJyBiOZWc4=;
+	b=IvFvBwCYLXnWM8YYbXWS089KbJLf7zy28+ghlU/jKhHuq7HD4D4rTL6wl8FTgoMRuNUI
+	 R3kQo/80zwIZJ0SUudxMgacPF60MoywPKe5EYzx/WU4ezMrzThXbkp799AF0Xhuzuarkt
+	 jSnqs/4hjpra/G8PmaWRjkPGPMv/LbU2zEMUjRclYp/R3sj364E+6nLIvqDP/3zGmt5Bn
+	 NdmtGBbFCVL8NixCwGCR6IMoTtZiKiIOrwjRyLa0tvuTMs+4DHsvPbPwdnhSIvFlDoiQx
+	 fnaLIWWzEMc5NXNqdlRYEQ2oZUJ4dr5G3S8KL/hggen7C14NLewhGrQ1eCEWgJBGijg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjlIc5of;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4Le+N4B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDFC606A321
-	for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 04:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CDFC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A708606A31A;
+	Sat, 26 Dec 2026 06:30:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjlIc5of
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a2a394335so5149302eec.1
-        for <linux-trace-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:46:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798260415; x=1798865215; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/EhnF7XRtYZAKx7LW3sV/ow8PcxVjamSh//EpOU4Uto=;
-        b=sjlIc5ofCYuobd7kYy4TAm0yhWBM8hVuIeZN8edOZDY5HNKa/2xkzPc9fBICkHCfBh
-         cNkQbE9G4W1hf+Ym4i9+2t49XwAOlvsg6fu2zy7cAep6u77X3LlFb4weZv5Zuzud/DXb
-         QQ7ebEfMmqTcGzvLkaN51OWOtXxaFBCslqdwfKfgTrOWgavWHM0TqRQHzd13ceAmIBQw
-         RQj6LO57Mei11TkHjqUX9qKrvmrmgGEDQU1/y6VPE+t57YpmteVo+E5b0btb/x275h2W
-         uqMN/ewlEyiVq5YE4WQzSK9nJApfQ81GQUJ5miQa3mhJkvXzhWAs285nWLz3uknG8nWp
-         6hPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798260415; x=1798865215;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/EhnF7XRtYZAKx7LW3sV/ow8PcxVjamSh//EpOU4Uto=;
-        b=xseWdMtcmyLKWwXW+ZzzYGjP8/FWFmLvdHcsGHvvYNVU1Ka48gJwgQ8i9vGtCT8zCy
-         xMsWi5YOWsxgEsYX2A6N6eLUog1P1R8jSfVPYk9OWQ7EAWMJw3tdCrinz36j2PCdVDXJ
-         c9jpPko2Uwo/4z5NibhnIKr1NtMQIYKuQIzAhRZH9Kmw57AbAa1ghXrAg4jNjpKWztve
-         xPPu82/xnINF/dJ6ZMUohiq/4GWQtdXPr1BlkKrFhQ74If4VUMRaAoFjkiR3ErAPCJV2
-         R/p3SoVq6B5D6IEnVWRLhKKxVUTuizIcabfFBuC/FoTRlSS5MP1RyQhG3AYfAAScc6/l
-         F0dg==
-X-Gm-Message-State: AB4q+uGap3wZQkf5wfCVqE6TNFOWSyDKsJcNVTzaG6PXxTFRam5IG5kT
-	7fy/aqFy7JcvgiplD5WtSK4JvTVhLteOoMvDwkkvGVAfyq5uQSzne6bL
-X-Gm-Gg: AZFdTZdEILaXHaeA+nZLhPGFKQNf5FjxM27CihCx1YJJIgDa0mqDR4skbvWwAb6WQf1
-	gojOgArEGCoj62/QsRvbpAK1oWqCEJCLTC6lv5H+XqBeKyuL/l4xkNWWmB7+MVgzBpOylPSUKsz
-	xveu0iADCwl+TMrGg6hhXvhTLeIetSou+QEfysCoQvqRP8u/HLNANaeWmHeZ6wC6W0u0jR++M18
-	7xvf+LRKgKgsWqcfQYzm29ehKKdHzgNgpigPvyET0ZmOkIjPqveYhqN1qCwNkpfMfWJVfLz/GCu
-	kYwkpHikptLvLzKOze8aNw7JAoM1If6PCNysPvqOxst7jTBu8CZ4dfpTyNoBx4dNOjxavXJgYM0
-	ZinA7mBeXLL9NNLMeMBbSLSvx+P/WlK8CytdQJTSLTNUYYY/+cFU3V3EUI5+/rK45mzztqIClv+
-	EsGUwoByyHzqzrgk/XOJhmVDhpFASYC9FUnHQA2/7uFFNYQZgkrnvCNgsltyaTApEFpeziO36W6
-	BSJtQMY4O1RmqYYoXKEZEH+wWK9iKQdQ3J3MmNXOfI4ddfxB0ozoNv7KJ0CGiY077uzpf6g8HyB
-	FPkGFz9idOyWS2rZzyKPVWByXQeNLvg7Psx/3W09Yq/HBbGjlGbYD3RiLcSkAUwMvXXT+PyPYvU
-	t026LBScYZgwC
-X-Received: by 2002:a05:7300:2d07:b0:38d:1577:6877 with SMTP id 5a478bee46e88-38d15778dfamr12580604eec.12.1798260415298;
-        Fri, 25 Dec 2026 20:46:55 -0800 (PST)
-Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm6992277eec.21.2026.12.25.20.46.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 20:46:55 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: mhiramat@kernel.org
-Cc: linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] proc: bootconfig: Track the output length without advancing a NULL pointer
-Date: Sat, 26 Dec 2026 04:46:51 +0000
-Message-ID: <20261226044651.75920-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224122017.968448-1-xqjun0315@gmail.com>
-References: <20261224122017.968448-1-xqjun0315@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4Le+N4B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681D01F000D9;
+	Sat, 26 Dec 2026 06:30:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798266602;
+	bh=5Ss+X+yjDGMoAK4Vfp5bkYdx51okjxwI5xJyBiOZWc4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=n4Le+N4B0gcyoueNg0aB9uQGSysjsMX5ob/fUlmjknQk3GIWRFDOFwIzfcK/no4EI
+	 CWnfGfjzjWXUx+42eg/qnsqDK93pXiDW1VhqMhyM+D9fgUtbRHVap8vaBVPza6RD+h
+	 dhRdRODUqYhV6Jb9H9fVME0GivqfI8Fw+S+xbKiRRRbVrjlO2P6FKTy/TShysVa0q0
+	 k6H7vkPpxPsxrrzBxviq8XCNjmtphJ7g7ibKsWDsiN4gT4NoiajQUW8oolvP6FurA9
+	 Y6vJok9RzL5JuNssGKthS1jpkWuJUM+V4XEDAXNviomcHPrhJTyMkap5XdxhEvfmpT
+	 ZD8enQvh1j5bA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Shuah Khan <shuah@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] tracing/kprobe: Remove stale TODO about module init functions
+Date: Sat, 26 Dec 2026 15:29:59 +0900
+Message-ID: <undine-1798266599173085093-e0e14c55cea8f07f@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261225072610.243810-2-congnt264@gmail.com>
+References: <20261225072610.243810-1-congnt264@gmail.com> <20261225072610.243810-2-congnt264@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -98,17 +58,41 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi Masami,
+On Fri, 25 Dec 2026 14:26:10 +0700, Cong Nguyen <congnt264@gmail.com> wrote:
+> A kprobe event on a module __init function already works. The module
+> notifier registers the probe at MODULE_STATE_COMING, when
+> check_kprobe_address_safe() still accepts the init text. The previous
+> patch extends kprobe_module.tc to test it. Remove the TODO.
+> 
 
-I checked the original commit. It introduced both the call to
-copy_xbc_key_value_list(NULL, 0) and the pointer arithmetic used to
-calculate the length.
-
-Could you please add the following tag if you apply the patch?
-
-Fixes: c1a3c36017d4 ("proc: bootconfig: Add /proc/bootconfig to show boot config list")
+Good catch :) Let me pick this series.
 
 Thanks,
-Qijun
+
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
+>  kernel/trace/trace_kprobe.c | 1 -
+>  1 file changed, 1 deletion(-)
+> 
+> diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
+> index da80ccd0182a..708082050b15 100644
+> --- a/kernel/trace/trace_kprobe.c
+> +++ b/kernel/trace/trace_kprobe.c
+> @@ -972,7 +972,6 @@ static int trace_kprobe_create_internal(int argc, const char *argv[],
+>  			}
+>  		}
+>  
+> -		/* TODO: support .init module functions */
+>  		ret = traceprobe_split_symbol_offset(symbol, &offset);
+>  		if (ret || offset < 0 || offset > UINT_MAX) {
+>  			trace_probe_log_err(0, BAD_PROBE_ADDR);
+> -- 
+> 2.25.1
+> 
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
