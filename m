@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798352324;
-	b=z8uv3pd7YcopFCLqFryxytq37CKB56828IGjg7hFYSBNQEDIskOVcu3w7dIUlu0TZiSM
-	 Jn+XsDQi/tsLv8X+rXHL0vWziEnKSBGRj3QePZxzvYj/dWLjEj98p/GQk1YzcEz8QtnRF
-	 r50i9+VhSakLHd2SX8fbV/3wQeucA4MsfjLqQHzmg4ZDlTWa+R7KfG38hSHbCyXqFLxSr
-	 aPH4BrAlyXvjy1sdFYBrFi02nnjr/EmVvenMJh0QjmTSuvb+VH9nhgGtBV3gM6aViXgHo
-	 nHQ3ubqrchHRXVskY8Mw3tuH+JmUvNPedG4o6pyODQ4GLrIUF62SrGdU3RmPfkB6qfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798352324;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P5qvJquk115JlMN6xOKppA1U06mOqtDRhpa75unagWU=;
-	b=BeWu/O+AJkyBVs0r4nme36hOwaa5bfs9hbKD1rbJ64C4x950L9MtKKjck3BwtSWNBj+z
-	 3nESBYiLEFJu2L+19NpIYuCDK9m7Jq+LFTVYKehjgDT4IUwReMYi7sZh8hIhFXmqV8Akm
-	 vyfVXdeK9v5ZPUwFahj86PTG+5fgvFzIkqeUFQnGpfaKAq2rjDYFKOtqTsS3ofAXAXWDZ
-	 jQBnahAIktTbgBd7+kZyjIUeU1FloqtgfJxOKjGnwhYBXJKghs5YS42rrUHPXRPCZwgnS
-	 r60TDzVoL1XCjLI3mn9EMK6MsYSBQvXLAwVRF9w2UVWJG5dJ0WzsTuaojOnVOJzZjXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQ3Bofbp;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798354072;
+	b=1H2fqL0Ab/AlWMjTOcgfBoFqhdXmMvxeuHDuouR9H4HijFtGZarvBv8Q7j3jsi/YJalA
+	 qcm4D2X8CiriRTqqZ6gkiXA0rtbjfKAG/hTUQbnyw7LaqwOO8LU/mWldnBjZxRRrsfEmK
+	 dbUHGHyCtv8Xlyj6+RERLZmjztqHF2GB8vvXg3uJ4fmKyr+HqmCG/R/AbM2tI2SzG5/jC
+	 A0TFrSKrRDInwAH08ph7J2XgXC+8bMQLOIgYO770JpGCEOmDozYydkWhCUd5p4GJ5mLG6
+	 gUQ/bU/o7gKqWE2KurBY5DzDEWb/CqDaRWX+4eREML3q/v0JrsGOmsBlE8m1jNQs4hA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798354072;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=s8ktd7fNEm53PrWDpvgf9/dOWfNiiyR8oBHvPjCK8sk=;
+	b=KkWnNtKzjP7t53J1+DB9iKkIFD8VuAwDQk4IPmYFsJwegnBrFXYArbV6QD4xFa2usFAs
+	 fKrrkhXmacWg3q+ADmFbsZ86c5lOXcB/YWseuyKyJgSlkHQ17TdJNUVEJphQnUdpJkzSc
+	 KX9vgiFuat+x0sEkxXoj9R4bAL2/4VsxIMfOifxUosg1Lcw5WcAH/LR0486quCoBOYroZ
+	 BtT35itCik+JMJNGne6ugq6BpfCiSYda68bnIkAB62Je/W/k4cvA4aMt57/ojKH1RPmWE
+	 SfpsrPG0WSfXg1f1abWf3oOfgJWhaZWbdW6FlqPqrrxOLDBIVqLsVlzd90ZGO7TCw/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwfS2jUg;
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D6F606A31F;
+	Sun, 27 Dec 2026 06:47:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwfS2jUg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798354071;
+	b=N91NJ8hF05qJsUHGVixmAqdItCChxTOKumUmRUmwp4ueT5+mFVJH3QX0pVO02H7mW1JA
+	 mfnzNInUDi0ao7EpCgXC5lPWyngSyvPZHdVCYNpAwiRwv/BC0t1aIS+L+q246CSggh7Mz
+	 jmFjxLYeI8UKFfrjkAxxwZN3/VfTBlzKZnHQ/M7RBF0erNPU/dtSN9T9StS3MU3szvkcH
+	 lhF4JnpXvKXdn4Q+vozXXdBc7STy7RZ4y0AG861TR2sTHPYnvbHhfIXwtRuDM6dxV6R36
+	 68nQ+qRc84vRcQ21O5UYpXfc8r8mBqy53LgVPs1pexPBG9JINc29SQn3wTrxUrB40gA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798354071;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=s8ktd7fNEm53PrWDpvgf9/dOWfNiiyR8oBHvPjCK8sk=;
+	b=LHkXm/4rbewmE7l+f7dcroTliuZLECwdY2w9UVPVwS1hteCHUsIfaVshErgQSLuryoQ3
+	 HgMCrBSS9BerBd1IRLJkTBHLg8fuBnYfb0fReVAjJe6PHaBLMjmkGDA+cS6i9lTwtrdbK
+	 aRNFqoYSNx60iTqWWhGImjLndqTMDtX8P3X4TkU/qkL/MRlHXr8DN9RZpbQM0xAbQyPRS
+	 1SMEOrMxHg2RpX1aEH0EJx6lKP7BmYoU/3P0lF7FvIaBTN+TTbyirD0JSo86ag1so3CTD
+	 lylrjpo6uWENFkOMQp+rmsFr5NCrEcsSt7imiFT7HZUYZnYEGJyBUoekU3InJ1G36bw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8058A606A31A
-	for <linux-trace-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:18:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8058A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQ3Bofbp
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso9234275ad.0
-        for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:18:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798352324; x=1798957124; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=P5qvJquk115JlMN6xOKppA1U06mOqtDRhpa75unagWU=;
-        b=vQ3Bofbp5q4DrPlP3qjXF1dPeb0q6fi4gNiuwDCZ/kt1GY7kkV/Hbk1Pzo770xcvt1
-         DPtJ/g2tWhmiWSpTWamrz+KVurBUuUYl5rRsV4Cg9MRhwQhE8LyuCcmlZphoC1Yy/zfr
-         1FIqpQMa6PA4pMxHDJsUPxQfHPKOHs5MCf4hymXeQX741T5ymTX/fGJHciS3YBzujTV4
-         JvIemeBczMIc/HM/h9zTOc+N6rMgi0mVzqcceH5+ZlKhhsBhYWka5G9mR9Qh5bP/dhkb
-         6Qdgno7JX/uoFqB+Ia1ABLlL37Mmt8AVe69GGdW/7+t+4jSxycLTezja/qsUP/4UOrs9
-         xfUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798352324; x=1798957124;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P5qvJquk115JlMN6xOKppA1U06mOqtDRhpa75unagWU=;
-        b=yS0eQ0CWtGd3l8JXKWSEcgz426xiMcSTOoxgxtesdCEpe/gO/rYSboj6ojNsQ005s0
-         QDeZbs7/+X9t3dXKHONEk/7HBZAFpxv8fzp2UoT6Iq6h40M8PvagF0TuXuO5t06duNoa
-         +WVQhIgzjFCjlMyeIa0DEUQlp2nosTGQT/cRgvYd8qmFyIM4zBVhyrkBUHhRrhndgJbn
-         LnyXx22OqTow4d9JsjFtJD5eWtmhtTSd/g5qbioK2Qs1FzDto1xd7S58J6InIVX0oYX5
-         TMUIsor5WB3RzEvSFD6LXJL4hqmTgAEstqpLiXDho5sIZ+IQrhiNEqwLalxiEihAUlRy
-         YHLA==
-X-Gm-Message-State: AB4q+uFq242TQLfiZ27X67aMcLPxi/zfiwWNhscpzD8F34xjMykIz0wa
-	6i3LWc/fIsj4/7BsWYpKefsHqUNDfF/azx0CxhrDBCakqPGqCYUhaV4WfHyCup9d
-X-Gm-Gg: AZFdTZcSXXFkLZ6nV+3saTCnUlhtA1mIk+cG6Gv8jzxaK0OgnTjtjO8gDOK+iAKnVt2
-	WEveIQfp0OQNOfYZB0mld/UhQdYDiY4O/2BPBNxQratNiuOwvsNwxieIctRwxRDYwCpYRA5maPM
-	5FTjqQSMR4pPxVh5p2dU9n6CF/bg4PwYK+EPpKNHi6OGCG5Ci/9DJAp6H+uoqVxZkG3AVD1k/xw
-	3sI781Sd+HVJ9tyC1aN/ys2zUXqSiSEiYlNE833K/u+waRUQCFmUATuh7BU1NiJtESs+3AwjAiA
-	DeMtgZQ8UwlnpsbHPAXjFNMMaEEYFZiT6csemb40bDqfylFqSMzlFt8czAN04bu4tuVYp3z/Olp
-	ba9PAmOVqlsYXy6QV1efVFuDkRJExyyntaB4p/6j+4CwqKyix8DKEu3v5S2krnbjiKaGLAzbjXB
-	q12Ksulq4ZCaoBZzFTm06PfQ5fv63Tee8VKRorOlahOZiElBkp93S6uyolOsyVpBw7mVVNaxuUj
-	KJL8QP6w5vRXL7w5v8XzzNzaP12bzTX29CnPA5ONtnEMyDmKZ8d94mbinTky1CKILmMBBjPLc6c
-	XECFXjXXQPnFfaKrzKTYmcmwf+nX+fI9HKbE9S+BPPNjbx5RP4WztcGLub5semI=
-X-Received: by 2002:a17:902:fc85:b0:2f7:26e7:d303 with SMTP id d9443c01a7336-2f7722fe83emr154827565ad.30.1798352323795;
-        Sat, 26 Dec 2026 22:18:43 -0800 (PST)
-Received: from [127.0.1.1] ([180.154.13.193])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm158623775ad.60.2026.12.26.22.18.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:18:43 -0800 (PST)
-From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-To: linux-trace-kernel@vger.kernel.org
-Cc: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/3] rtla/tests: Test cleanup on SIGINT and SIGTERM
-Date: Sun, 27 Dec 2026 14:18:00 +0800
-Message-ID: <3cc5e70cc579e66211712c264dd51c154c1b1bfc.1798352280.git.chaosheng.qu.linux@gmail.com>
-In-Reply-To: <cover.1798352280.git.chaosheng.qu.linux@gmail.com>
-References: <cover.1798352280.git.chaosheng.qu.linux@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id D66101F000DA;
+	Sun, 27 Dec 2026 06:47:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798354071;
+	bh=s8ktd7fNEm53PrWDpvgf9/dOWfNiiyR8oBHvPjCK8sk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TwfS2jUg1aTvInIXwe1kWo+1gq74Ap26wUJOb/MM35UjwerfjyS+MrCzwsxw6hIau
+	 jEZIMg/PjyIKV/S0zmOyo7tHc9KL/L114cKth4T6f8fioDAhZx1aAU5nIgpluMKUoF
+	 wvv4HoTMqmr0iAiH82e2PaNq4ewZW7fGkLnZf5I+9k05TpGfuA8Knvxhzl09gehhJm
+	 TpeHtnCWyOpECuud04jHX7HKEpYhAsDT7f8koktPksVHMwS/tfZcUUg4soqIvBKeFx
+	 IfLq618V0JWJeS0O0j0jzb2AZzdBZsl3iLvLORRXtcYRHzQaBic+8kQQ3pxh38HYCg
+	 8g+X4zzSr6GAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6462C57FD7;
+	Sun, 27 Dec 2026 06:47:50 +0000 (UTC)
+From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 00:47:49 -0600
+Subject: [PATCH RFC v2 1/2] scripts/sorttable: Generate symbol hints for
+ module ftrace call sites
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -96,81 +84,250 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261227-ftrace-mod-weak-rfc2-v2-1-07fc86074f69@gmail.com>
+References: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
+In-Reply-To: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Luis Chamberlain <mcgrof@kernel.org>, 
+ Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org, 
+ Lawrence Lin <deduce@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798354069; l=7245;
+ i=deduce@gmail.com; s=default; h=from:subject:message-id;
+ bh=5PvsO2dT8YlrOKLBGiy5eZGi2j7zelXE3KJGtVu8rkc=;
+ b=vPzFjX1ptaGztFWGjb+fP7t+5sdRrZdtobpAtEMarXYyHcwO1J0yVZEZlRZB2ley+SjhKQa4P
+ FXZsyaf7riwDgG8/B6wiDdfYC/5To1gaHTwtW6eMYKUeXUvbpCrxyBp
+X-Developer-Key: i=deduce@gmail.com; a=ed25519;
+ pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
+X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
+ auth_id=1106
+X-Original-From: Lawrence Lin <deduce@gmail.com>
+Reply-To: deduce@gmail.com
+Content-Transfer-Encoding: 7bit
 
-timeout sends SIGTERM by default, which rtla now handles through its
-cleanup path.  Add tests to osnoise and timerlat that run the top tool
-without a duration and let a 10 second timeout stop it.  Both the SIGTERM
-and SIGINT cases use set_timeout_signal(), which passes the signal to
-timeout.
+From: Lawrence Lin <deduce@gmail.com>
 
-Pass --preserve-status and expect exit code 0, and check for timeout's
-"sending signal" line.  Without --preserve-status, timeout reports 124
-for any exit after the signal, so an rtla that failed to shut down
-cleanly would still pass.  In timerlat.t the tests are inside the
-BPF/tracefs loop, so both modes are covered.
+The module ftrace validator sorts a copy of the loaded symbol addresses
+before it can validate individual records. At module build time the
+symbol table already identifies most call sites directly.
 
-Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Add an x86-64 prototype mode to sorttable which emits an STT_FUNC ordinal
+for each __mcount_loc entry. A zero ordinal requests full validation.
+Store the table in a non-allocated .ftrace_sites section after final
+module linking. The section does not require relocations.
+
+Count only function symbols so removing debug, file and section symbols
+does not invalidate the hints. Removing local function symbols can still
+change the ordinals, so a consumer must check each hint against the
+loaded symbol address before using it.
+
+Keep the feature optional. Other architectures and module formats
+continue using the existing validation.
+
+This RFC prototype was developed with OpenAI Codex assistance. The
+assistant generated the implementation and local verification scripts.
+
+Link: https://lore.kernel.org/all/20261215155952.40471032@gandalf.local.home/
+Signed-off-by: Lawrence Lin <deduce@gmail.com>
 ---
- tools/tracing/rtla/tests/engine.sh  | 4 ++++
- tools/tracing/rtla/tests/osnoise.t  | 9 +++++++++
- tools/tracing/rtla/tests/timerlat.t | 9 +++++++++
- 3 files changed, 22 insertions(+)
+ kernel/trace/Kconfig      |  10 ++++
+ scripts/Makefile.modfinal |   9 ++++
+ scripts/sorttable.c       | 126 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 145 insertions(+)
 
-diff --git a/tools/tracing/rtla/tests/engine.sh b/tools/tracing/rtla/tests/engine.sh
-index 1cbc7b9f0388..688dddbf810f 100644
---- a/tools/tracing/rtla/tests/engine.sh
-+++ b/tools/tracing/rtla/tests/engine.sh
-@@ -179,6 +179,10 @@ set_timeout() {
- 	TIMEOUT="timeout -v -k 15s $1"
+diff --git a/kernel/trace/Kconfig b/kernel/trace/Kconfig
+index a940dbe551b3..b0b62147bb2e 100644
+--- a/kernel/trace/Kconfig
++++ b/kernel/trace/Kconfig
+@@ -134,6 +134,16 @@ config BUILDTIME_MCOUNT_SORT
+        help
+          Sort the mcount_loc section at build time.
+ 
++config FTRACE_MODULE_HINTS
++	bool "Generate symbol hints for module ftrace call sites"
++	depends on X86_64 && HAVE_FENTRY && MODULES && KALLSYMS
++	depends on BUILDTIME_MCOUNT_SORT && BUILDTIME_TABLE_SORT
++	help
++	  Add four bytes per ftrace call site to the module file. These
++	  hints let ftrace validate most records without sorting the
++	  module symbol table at load time. They are discarded after load.
++	  Modules without usable hints still use normal symbol lookup.
++
+ config TRACER_MAX_TRACE
+ 	bool
+ 	select TRACER_SNAPSHOT
+diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+index 458b56620ce7..9d0df3d4a740 100644
+--- a/scripts/Makefile.modfinal
++++ b/scripts/Makefile.modfinal
+@@ -116,6 +116,15 @@ lineinfo_ldflags_last = $(filter --be8 --build-id --build-id=%,		\
+ 	rm -f $@.lineinfo_pre $@.lineinfo.o
+ endif
+ 
++ifdef CONFIG_FTRACE_MODULE_HINTS
++ftrace_sorttable := $(objtree)/scripts/sorttable
++$(modules:%.o=%.ko): $(ftrace_sorttable)
++cmd_ld_ko_o += ; $(ftrace_sorttable) -m $@ > $@.hints;		\
++	if test -s $@.hints; then					\
++		$(OBJCOPY) --add-section .ftrace_sites=$@.hints $@;	\
++	fi; rm -f $@.hints
++endif
++
+ # Re-generate module BTFs if either module's .ko or vmlinux changed
+ %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
+ 	+$(call if_changed,ld_ko_o)
+diff --git a/scripts/sorttable.c b/scripts/sorttable.c
+index 88e49a5c4251..dbb86fdc5b36 100644
+--- a/scripts/sorttable.c
++++ b/scripts/sorttable.c
+@@ -979,6 +979,128 @@ static int do_file(char const *const fname, void *addr)
+ 	return do_sort(ehdr, fname, custom_sort);
  }
  
-+set_timeout_signal() {
-+	TIMEOUT="timeout -v --preserve-status -k 15s -s $2 $1"
++#ifdef MCOUNT_SORT_ENABLED
++/*
++ * For ET_REL, addresses are only comparable within one section. Record
++ * the ordinal of a nearby function in the input symbol table for each
++ * call site. Counting just STT_FUNC makes the hints survive strip -g,
++ * which removes file and section symbols. Zero requests a full lookup.
++ */
++struct mod_func {
++	uint64_t offset;
++	uint32_t section;
++	uint32_t ordinal;
++};
++
++static int cmp_mod_func(const void *a, const void *b)
++{
++	const struct mod_func *x = a, *y = b;
++
++	if (x->section != y->section)
++		return x->section < y->section ? -1 : 1;
++	return (x->offset > y->offset) - (x->offset < y->offset);
 +}
 +
- unset_timeout() {
- 	unset TIMEOUT
- }
-diff --git a/tools/tracing/rtla/tests/osnoise.t b/tools/tracing/rtla/tests/osnoise.t
-index c7ac5b0a952f..56a576a672d7 100644
---- a/tools/tracing/rtla/tests/osnoise.t
-+++ b/tools/tracing/rtla/tests/osnoise.t
-@@ -112,4 +112,13 @@ check_top_hist "with trace output at end" \
- check_top_q_hist "action with no threshold" \
- 	"osnoise TOOL -d 1s --on-threshold shell,command='echo BAD'" 0 "" "BAD"
- 
-+# Signal cleanup tests
-+set_timeout_signal 10s TERM
-+check "cleanup on SIGTERM" \
-+	"osnoise top -q -c 0" 0 "sending signal TERM"
-+set_timeout_signal 10s INT
-+check "cleanup on SIGINT" \
-+	"osnoise top -q -c 0" 0 "sending signal INT"
-+set_timeout 2m
++static uint32_t mod_func_hint(struct mod_func *funcs, size_t nr,
++			      uint32_t section, uint64_t offset)
++{
++	struct mod_func key = { .section = section, .offset = offset };
++	size_t lo = 0, hi = nr;
 +
- test_end
-diff --git a/tools/tracing/rtla/tests/timerlat.t b/tools/tracing/rtla/tests/timerlat.t
-index fe53950ca58a..de352381d57d 100644
---- a/tools/tracing/rtla/tests/timerlat.t
-+++ b/tools/tracing/rtla/tests/timerlat.t
-@@ -166,6 +166,15 @@ else
- 		"timerlat TOOL -T 2 --bpf-action $testdir/bpf/bpf_action_map.o" \
- 		1 "BPF actions are not supported in tracefs-only mode"
- fi
++	while (lo < hi) {
++		size_t mid = lo + (hi - lo) / 2;
 +
-+# Signal cleanup tests
-+set_timeout_signal 10s TERM
-+check "cleanup on SIGTERM" \
-+	"timerlat top -q -c 0" 0 "sending signal TERM"
-+set_timeout_signal 10s INT
-+check "cleanup on SIGINT" \
-+	"timerlat top -q -c 0" 0 "sending signal INT"
-+set_timeout 2m
- done
++		if (cmp_mod_func(&funcs[mid], &key) <= 0)
++			lo = mid + 1;
++		else
++			hi = mid;
++	}
++
++	/* x86-64 can put ENDBR64 between the symbol and the call. */
++	if (!lo || funcs[lo - 1].section != section ||
++	    offset - funcs[lo - 1].offset > 4)
++		return 0;
++	return funcs[lo - 1].ordinal;
++}
++
++static int module_hints(const char *path)
++{
++	Elf_Shdr *sites = NULL, *relocs = NULL;
++	struct mod_func *funcs = NULL;
++	uint32_t *hints = NULL;
++	size_t i, nr = 0, count;
++	struct elf_file elf;
++	int ret = -1;
++
++	if (elf_open_ro(path, 1 << ET_REL, &elf))
++		return -1;
++	if (elf_map_machine(elf.base) != EM_X86_64 ||
++	    elf_map_long_size(elf.base) != 8)
++		goto out;
++
++	for (i = 1; i < elf.shnum; i++) {
++		Elf_Shdr *sh = elf_section(&elf, i);
++
++		if (!strcmp(elf_section_name(&elf, sh), "__mcount_loc"))
++			sites = sh;
++		if (shdr_type(sh) == SHT_RELA &&
++		    !strcmp(elf_section_name(&elf, sh), ".rela__mcount_loc"))
++			relocs = sh;
++	}
++
++	if (!sites || !relocs) {
++		ret = 0;
++		goto out;
++	}
++
++	count = shdr_size(sites) / sizeof(uint64_t);
++	funcs = calloc(elf.nr_syms, sizeof(*funcs));
++	hints = calloc(count, sizeof(*hints));
++	if (!funcs || !hints)
++		goto out;
++
++	for (i = 1; i < elf.nr_syms; i++) {
++		Elf_Sym *sym = elf_symbol(&elf, i);
++
++		if (sym_type(sym) != STT_FUNC)
++			continue;
++		funcs[nr].section = sym_shndx(sym);
++		funcs[nr].offset = sym_value(sym);
++		funcs[nr].ordinal = nr + 1;
++		nr++;
++	}
++	qsort(funcs, nr, sizeof(*funcs), cmp_mod_func);
++
++	for (i = 0; i < shdr_size(relocs) / sizeof(Elf64_Rela); i++) {
++		Elf_Rela *r = elf.base + shdr_offset(relocs) + i * sizeof(Elf64_Rela);
++		size_t slot = rela_offset(r) / sizeof(uint64_t);
++		size_t index = ELF64_R_SYM(rela_info(r));
++		Elf_Sym *sym;
++		uint32_t hint;
++
++		if (slot >= count || index >= elf.nr_syms)
++			goto out;
++		if (ELF64_R_TYPE(rela_info(r)) != R_X86_64_64)
++			continue;
++		sym = elf_symbol(&elf, index);
++		if (!sym_shndx(sym) || sym_shndx(sym) >= SHN_LORESERVE)
++			continue;
++		hint = mod_func_hint(funcs, nr, sym_shndx(sym),
++				     sym_value(sym) + rela_addend(r));
++		elf_parser.w(hint, &hints[slot]);
++	}
++	if (fwrite(hints, sizeof(*hints), count, stdout) == count && !fflush(stdout))
++		ret = 0;
++out:
++	if (ret)
++		fprintf(stderr, "%s: cannot generate module ftrace hints\n", path);
++	free(funcs);
++	free(hints);
++	elf_close(&elf);
++	return ret;
++}
++#endif
++
+ int main(int argc, char *argv[])
+ {
+ 	int i, n_error = 0;  /* gcc-4.3.0 false positive complaint */
+@@ -986,6 +1108,10 @@ int main(int argc, char *argv[])
+ 	void *addr = NULL;
+ 	int c;
  
- test_end
++#ifdef MCOUNT_SORT_ENABLED
++	if (argc == 3 && !strcmp(argv[1], "-m"))
++		return !!module_hints(argv[2]);
++#endif
+ 	while ((c = getopt(argc, argv, "s:")) >= 0) {
+ 		switch (c) {
+ 		case 's':
+
 -- 
-2.43.0
+2.56.0
 
 
