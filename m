@@ -1,53 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798346047;
-	b=kBYzZnG4ZKhOrBlWvjSVDvDRkZMTdsJn9LP5ETnnrUjARScSDnlQYeGLlOJdjWOEqab7
-	 3/D7SfKJriDby5TJZNdR2XWKkCG3+pVrEEP/joIShgH/ZPk7urZFxd6sA2RhhgAbH9K6K
-	 Z1pe1gWVI60hQ3exbgIdlM6g2yifkdvRtYvpgQJ6X78yfG4bFI1Wt/Gk4wwed7PrqxGqt
-	 759pKraeIkIaRSOJRe0Ee/4H9uwalAr4q9OlLF7n7D2z6ea/sqsZ4sbIAxcDO0I605JXb
-	 RuzmaWEt0i7wdvD1UxHCCpF6uHfqaKrMETYPMhT4mpNl2yesO8VhwiaSvNuwzXgbSng==
+	t=1798351039;
+	b=ma/OR+2rZyQ4/7cHSQsK8YyrBc4YnI2/Q5C0YK1aF3qIgZce2bRV0B3LPWe1Xhny/LRA
+	 TkIMQOSNsZHa0pavjgz0EGprripXYajzGo4ZRiDB2wqofTQITC9iW6q964pMHaHRszLuZ
+	 NKyhza049jjRw/Je5jJA1ORri+5IY8aENnNckdb7D6www2oF7bcgs6ojzImImu471ckJ1
+	 lcgCuSNUyIOgcYhgD5tVcQ8K2nVW0Iou0uUaCVgPbH5SbpvTN70CIuLFNodBmvsXVl0fv
+	 cz8DH46NMmJVa384TeadoDhAIJMavHTsRR9KTKk3Ee9cRcSwOogc3FXijjNdaYH/gpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798346047;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=S7cnBFRb4E38T5GjPnjPR93uWoSYmyLDGgo/2seXC3U=;
-	b=iBHsZJMem1R4s1gWXu3vj7Xx7Egrx089AI2D+TATWhpXoXOSR1nxJJuwu6s1m0vBIblC
-	 lpQYbh2oNXa6jWLpMEQB1oxVnK42gOGYFXgIJXV6LRsH5fNqprbiFltMivt/Q0sM7itU1
-	 5liZ8YaIdlxmK4/3i8GVo9BCtpPgIJiLoZ+El/zP+N1idudueG/kevnugjbRUWLAmO0+B
-	 srI0Vo2vChTnChBhWziwIVDVgBW+qi8yAtAnNVG/vu+UBJuY37dwBvc5yi5V2QY/3cA+U
-	 M2YeFlOnfrxtKc1XH6udNhFILRi9UUhRntX4GXtD+whk6CPrbmbDfrnpUt0XXVal2Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351039;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=t5nj0ZBbjTrbW0kDxTvDyYaKaD3ER5kYumKJf2pZIQA=;
+	b=gW/83f3ka/ooUjkqtxYcEQQm69qy0KQMh7RXYz/4zrpsGHp2P5bKT/z4MGJ/yxZ1293A
+	 JvSe9ZelM4/IAtrkseBHQVmUXgV0D3U1Pg3x9/7oY6AWt+gzRwbJEnwQi+Ph2iX3cvuUT
+	 l11eMXxNM35voOWWBAO0Eh1KwF20VmlkY5b8gspRsZeD4WvLnq6ixlD5URdvxW1FT5rre
+	 OfSmzvHCVmD5jkcqsMCiSj4qzk4SOCJmMwTscFeAObdmjtQk9JdtD47GVg2M2sQEymb8E
+	 1v8Ip+TrWunX0Gm1jlplNIawjkohlWYfzFOLsCbK85Iv00Az8H4VymvoX6mEo13r0Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TCkC9+jn;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rqHGYMFD;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3FB606A31A;
-	Sun, 27 Dec 2026 04:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3FB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950C1606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:57:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 950C1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TCkC9+jn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=S7cnBFRb4E38T5GjPnjPR93uWoSYmyLDGgo/2seXC3U=;
-	b=TCkC9+jnfC0RawdX8dnuRoUnDEqs+MK3fik2aNlBNSseAVJ2+pGnc3GngPZaUR
-	kgaiIj4+3RrfKZnIfgrnCTkLNhRAxdZtrZEYeL80E7bXP1CgSZeBtn5ERmQop0Fd
-	bGsi/jiXSIkeJHvPV+o6pgK2hCyT+K/BUusCCmhV7K0eA=
-From: Chaosheng Qu <quchaosheng000406@163.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: show tracepoint_string() strings from modules in printk_formats
-Date: Sun, 27 Dec 2026 12:19:13 +0800
-Message-ID: <1798345154.71658.223845471648827@163.com>
-In-Reply-To: <20261215102820.6476ca2a@gandalf.local.home>
-References: <1797343937.113119.213280381830014@163.com> <sashiko-outbox-270805@kernel.org> <20261215102820.6476ca2a@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rqHGYMFD
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7607efdb3so38553335ad.3
+        for <linux-trace-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:57:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798351038; x=1798955838; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t5nj0ZBbjTrbW0kDxTvDyYaKaD3ER5kYumKJf2pZIQA=;
+        b=rqHGYMFDn45tDTlfGvs8XFLKFtnLnQaVDBZYvZbCpzPZx1SfCdfCYONyAIIIkD5u0Z
+         eyuHGf95kmviw0WMpqcrNwAGdINzkUCOcpSZ1MsuC/Uo+lPZgQbJ0ONkxG5CPwwdnR0u
+         UEltPotgaPmVyxkFEYqqEVkrxlJH5Ye8J3xYT0YarpwYtRz2+dwYVnN7drBCSK/KZg00
+         L1Usay0yLD36Ae1MXZ8NcvCbya3MTt8C8KJMoNqt2MWCu1JjXO/zSwYhNqN6ltFqLQ1n
+         tfrvZEAJGF2/YvSfy7s9M+wcDAwUUBqOUr5onIk1Lno70z4MU5iG4QvQ5KJX7UI/KPmK
+         4YHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798351038; x=1798955838;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=t5nj0ZBbjTrbW0kDxTvDyYaKaD3ER5kYumKJf2pZIQA=;
+        b=u6kY037l/a2XKaWlmSQZTjdBwqsrHeizt+HksK3rpQex/LqT/wPbV6TD4bEg0e85+V
+         PYvndPI4GwkrLoKas1tu+Ugm9tv40qQm0nfuLz6AGvSfiK2TGTFcIOL9Vf6rinYVmP5C
+         jliXb7WBBzxnmoTyRIyFq7yMi1SfXndmVmmsl39QN1tdSSD82ym7b7+qe+ReTLD1cEQw
+         mRBzYv+ZuQZ1j9uSR3yej+88eoLkRaZvN+YGpnWKIJBEqiUpC7NgZuZy7wKGklm9HtaR
+         h6LS3l/a6QC8YIYTHzIyL+Q/zPR1QcvM1niQdBlAoBD+UvSGB8XCqIfQ70iJF11yU5Fz
+         K5Fw==
+X-Gm-Message-State: AB4q+uG4kS0avfFiOFugPw2qMVast0xJcLSS+b90O/wpMXVnXU793Ga9
+	eRmIf5RdMa0s6Bnsm9XJ+Fup1Zt+oOMto2KHsVs5gIUliUmN982Q4LKLBStpWqh5
+X-Gm-Gg: AZFdTZdrek+YH6nka2/i6vWBb18+jckZwP7MzmEzMirXyYtsYEclo08atCrokN6v2g9
+	2zidOEPQpKEaNBgFAYGnpgYWaWVlJ6MNPQg6lUsQ3Ktb4QEgX6M0iqRQyjjaSb1h0B52uOe7SFz
+	SIz4RzVudWaJCsflZcZ3U7hyXkcGmJSFYOzDoKL2bmLvXvsqibvykdgho/CxRO28MVedKXksCuK
+	FSZwncr+26709OkxYKxt0fz0xNejVLIoEFKtxn7+gI6kx4aBMYuf1H5aJNPCzy+cwSf0w9TaTwJ
+	PBUq8z7g64z2STl9EdR1qi+JMMnTselX5FERm5QRNdY2Ghcr+gcU1P/uFuGBnElTYXAElINg0zZ
+	kpQYT6zZQ20yhRxiPxiqx40N0kKMkTBsqmzPs28dP14155iUAWBQeAwuXsoaHU2X5IMqwo3yMA6
+	/CMSZtFEXnDq1sQEsK4FSz1xjELlm20I1JTJPbalXC3FaTqc1oUq+qyMrlE5UEh18nPTATc0Eiy
+	mgdBZFAtSYOG0ma6Qj/8ac1OwLPDtaebGqEm8DAThxwQ8qmDFxgnxgEuGepWDRcXRRHY2/cern7
+	/r+LQCHUFYulNcYyS/qWlDTSUyijar1CrF73WLKe2j1068X5KTE7d17SsYZlfvU=
+X-Received: by 2002:a17:902:ec8a:b0:2ed:790:b8f8 with SMTP id d9443c01a7336-2f77210c0f9mr149790555ad.2.1798351037838;
+        Sat, 26 Dec 2026 21:57:17 -0800 (PST)
+Received: from [127.0.1.1] ([61.173.158.134])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm159524435ad.19.2026.12.26.21.57.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 21:57:16 -0800 (PST)
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+To: linux-trace-kernel@vger.kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v6 0/3] rtla/tests: verify tracefs instance cleanup
+Date: Sun, 27 Dec 2026 13:55:57 +0800
+Message-ID: <cover.1798350957.git.chaosheng.qu.linux@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,18 +93,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDH2pQdlTBrG82WOA--.22693S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUOjgxUUUUU
-X-CM-SenderInfo: xtxfxtprvkv0bjqqikiqw6il2tof0z/xtbC5B1TyGswlR1vjgAA3Q
 
-Hi Steve,
+This is v6 of the rtla cleanup tests, based on current master
+(a79543c10b20).  The two code fixes are already in, so this series only
+contains tests.
 
-I just noticed 1e443753bfdd ("tracing: Export live module tracepoint strings
-in printk_formats") is in mainline and already covers this. Please drop my
-patch; I should have checked mainline before sending it. I won't send the v2
-I had prepared.
+v4 replaced the separate cleanup.t and helper script with a cleanup
+check in check(): every test case now verifies that no tracefs instance
+created by rtla remains.  Patch 1 also makes reset_osnoise() remove all
+instances rtla can create, including osnoise_trace and timerlat_aa.
 
-Thanks,
-Chaosheng
+Patch 2 adds explicit tests for the -d/--duration option to osnoise,
+timerlat and hwnoise.  Patch 3 adds set_timeout_signal() and tests that
+SIGTERM (timeout's default signal) and SIGINT stop osnoise and timerlat
+and remove their instances.  The SIGTERM cases fail without the handler
+that is in master.
+
+v6: pass --preserve-status to timeout and expect exit code 0, and match
+timeout's "sending signal" line.  Without --preserve-status, timeout
+returns 124 for any exit after the signal, so a failure to shut down
+cleanly would be masked.
+
+v5: https://lore.kernel.org/linux-trace-kernel/cover.1797661487.git.chaosheng.qu.linux@gmail.com/
+
+Testing: v5 passed on a 7.3-rc7 4 vCPU QEMU guest: the cleanup check,
+the -d tests in top mode, trace-output and failed-action cleanup, and
+the SIGTERM/SIGINT tests for osnoise and timerlat, including the
+negative case with an older rtla.  v6 only changes the timeout
+invocation; I did not re-run the guest for it.  I checked the
+--preserve-status behaviour with a small signal-handling script, and all
+four test scripts pass bash -n.
+
+Chaosheng Qu (3):
+  rtla/tests: Verify instance cleanup in check()
+  rtla/tests: Test the -d/--duration option
+  rtla/tests: Test cleanup on SIGINT and SIGTERM
+
+ tools/tracing/rtla/tests/engine.sh  | 19 ++++++++++++++++++-
+ tools/tracing/rtla/tests/hwnoise.t  |  7 +++++++
+ tools/tracing/rtla/tests/osnoise.t  | 16 ++++++++++++++++
+ tools/tracing/rtla/tests/timerlat.t | 16 ++++++++++++++++
+ 4 files changed, 57 insertions(+), 1 deletion(-)
 
