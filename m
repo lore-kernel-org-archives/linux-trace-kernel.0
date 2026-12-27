@@ -1,54 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798340072;
-	b=2c6Hj8AbaiolJ0qUH67rAAicsBSTjaWhNZ936XhV5hsQhTPL/UotVs64B7BTUIf8+f8U
-	 vyCAEHSoPuyEhwHT92xMDpT1cScKG7l5gn9N5yfquVTa95EYmQ02F1NZDVPfijC3VqO4E
-	 biWNdQ9fZb2JSnG3R7MI3rC3nx80aM9uwdGZMCQ7Ruk7X6puucL3hHcwOiKRmGf2mS5wK
-	 u+Y3eKK1MMQJ9smkArpDMTTXMAk0E61c2OeVVMfubkVeoUCaipmvOuhVfpPEIpvsaG6UX
-	 +mz9RDK82FNnhxmaMihX9i5VlVSprwAbTfzYwjgeRtsRoGGhaOmr/ZZU1iij8vjzIXg==
+	t=1798346047;
+	b=kBYzZnG4ZKhOrBlWvjSVDvDRkZMTdsJn9LP5ETnnrUjARScSDnlQYeGLlOJdjWOEqab7
+	 3/D7SfKJriDby5TJZNdR2XWKkCG3+pVrEEP/joIShgH/ZPk7urZFxd6sA2RhhgAbH9K6K
+	 Z1pe1gWVI60hQ3exbgIdlM6g2yifkdvRtYvpgQJ6X78yfG4bFI1Wt/Gk4wwed7PrqxGqt
+	 759pKraeIkIaRSOJRe0Ee/4H9uwalAr4q9OlLF7n7D2z6ea/sqsZ4sbIAxcDO0I605JXb
+	 RuzmaWEt0i7wdvD1UxHCCpF6uHfqaKrMETYPMhT4mpNl2yesO8VhwiaSvNuwzXgbSng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798340072;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346047;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tliJdJjZ1X2LtLNzPo9HyQsNrasTHRIXlrUAM6ZyeQ4=;
-	b=qQXNtLVuO4VCH/IpMla7b8/8EN0DBcaHC09dIdUoGMp8m/ybHwomrD9+MUj7InRPsnGt
-	 kJZJ8J3bIMa3yAKKmZPrqiBGJVHqT6tgzhVJQNphK9FNt1t8qk42dugzcKhSTRU0tp+6x
-	 pagY05jKVXQV+HPphK4UpE8X9a8RYbswk2kxbllOQitg1z3EqGyKf8gWvD1m4USM6uj2V
-	 S2NcKQw8OAR+hkatcY6lrg5EBsXFDwW8ilWQHCkGTpsJ5k9xY57Bgv6A4tUdVrGsqT5cj
-	 ceyqnwBMZjJj+7c9U9xghLWY+DamtNotXjrjiLkaMb8AQebaUI6CblLqxfMQ2YGT9pw==
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=S7cnBFRb4E38T5GjPnjPR93uWoSYmyLDGgo/2seXC3U=;
+	b=iBHsZJMem1R4s1gWXu3vj7Xx7Egrx089AI2D+TATWhpXoXOSR1nxJJuwu6s1m0vBIblC
+	 lpQYbh2oNXa6jWLpMEQB1oxVnK42gOGYFXgIJXV6LRsH5fNqprbiFltMivt/Q0sM7itU1
+	 5liZ8YaIdlxmK4/3i8GVo9BCtpPgIJiLoZ+El/zP+N1idudueG/kevnugjbRUWLAmO0+B
+	 srI0Vo2vChTnChBhWziwIVDVgBW+qi8yAtAnNVG/vu+UBJuY37dwBvc5yi5V2QY/3cA+U
+	 M2YeFlOnfrxtKc1XH6udNhFILRi9UUhRntX4GXtD+whk6CPrbmbDfrnpUt0XXVal2Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Dt+Dys;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TCkC9+jn;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D18C606A31A;
-	Sun, 27 Dec 2026 02:54:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3FB606A31A;
+	Sun, 27 Dec 2026 04:34:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Dt+Dys
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060781F000D9;
-	Sun, 27 Dec 2026 02:54:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798340072;
-	bh=tliJdJjZ1X2LtLNzPo9HyQsNrasTHRIXlrUAM6ZyeQ4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k2Dt+DysUDY/bGoxL5f20NXdUzx46/fNL0nqhUn1dn7TSahB6rkdLO6bJInnXa7yl
-	 AvxOydejGNrjtI/E0GjyqhWFiHofUeM2/K8iov1/kqr99hz/oo1whM9zmHPGF+pdfr
-	 QZ9RRnLplKpWd6Cl/cWUsulGJxlKnqztwsohuLCcLPnZmjGYJxQW1ZyeQbG5vHlilS
-	 fK1PuouJ/IX24DZz4xWYkReFcS2ZEnaT7OsS0xr4ah3sNOoSBbL7ZUFekr0T3ZvtOv
-	 TRRZdmv41FIPe7zHGk0Km/uG/fdazNSbenGzfstYBsholGdCx94lZ84rgeR8Voee3q
-	 RfHtlFQdESUvA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Qijun Xie <xqjun0315@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] proc: bootconfig: Track the output length without advancing a NULL pointer
-Date: Sun, 27 Dec 2026 11:54:29 +0900
-Message-ID: <undine-1798340069246628021-d43fe5464d115855@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261224122017.968448-1-xqjun0315@gmail.com>
-References: <20261224122017.968448-1-xqjun0315@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TCkC9+jn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=S7cnBFRb4E38T5GjPnjPR93uWoSYmyLDGgo/2seXC3U=;
+	b=TCkC9+jnfC0RawdX8dnuRoUnDEqs+MK3fik2aNlBNSseAVJ2+pGnc3GngPZaUR
+	kgaiIj4+3RrfKZnIfgrnCTkLNhRAxdZtrZEYeL80E7bXP1CgSZeBtn5ERmQop0Fd
+	bGsi/jiXSIkeJHvPV+o6pgK2hCyT+K/BUusCCmhV7K0eA=
+From: Chaosheng Qu <quchaosheng000406@163.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing: show tracepoint_string() strings from modules in printk_formats
+Date: Sun, 27 Dec 2026 12:19:13 +0800
+Message-ID: <1798345154.71658.223845471648827@163.com>
+In-Reply-To: <20261215102820.6476ca2a@gandalf.local.home>
+References: <1797343937.113119.213280381830014@163.com> <sashiko-outbox-270805@kernel.org> <20261215102820.6476ca2a@gandalf.local.home>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,115 +57,20 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDH2pQdlTBrG82WOA--.22693S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUOjgxUUUUU
+X-CM-SenderInfo: xtxfxtprvkv0bjqqikiqw6il2tof0z/xtbC5B1TyGswlR1vjgAA3Q
 
-On Thu, 24 Dec 2026 12:20:17 +0000, Qijun Xie <xqjun0315@gmail.com> wrote:
-> proc_boot_config_init() calls copy_xbc_key_value_list(NULL, 0) to
-> measure the text for /proc/bootconfig. The formatter advances dst by
-> each snprintf() return value and subtracts pointers to recover the
-> length, even though the sizing pass has no destination buffer.
-> 
-> Count bytes separately, as xbc_snprint_cmdline_filter() does. Only
-> form a pointer into the destination while space remains. Otherwise
-> use snprintf(NULL, 0, ...) to keep counting.
-> 
-> Made with an AI coding assistant, reviewed by the submitter.
-> 
-> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+Hi Steve,
 
-This looks good to me. Let me pick it with:
+I just noticed 1e443753bfdd ("tracing: Export live module tracepoint strings
+in printk_formats") is in mainline and already covers this. Please drop my
+patch; I should have checked mainline before sending it. I won't send the v2
+I had prepared.
 
-Fixes: c1a3c36017d4 ("proc: bootconfig: Add /proc/bootconfig to show boot config list")
+Thanks,
+Chaosheng
 
-as you said.
-
-Thanks!
-
-> ---
-> Booted x86-64 QEMU before and after the change with no bootconfig,
-> mixed values, a large subtree and an init argument. /proc/bootconfig
-> matched the expected output byte for byte in each case. A host harness
-> also checked the required length and truncated output for 170 buffer
-> size and bootloader comment combinations.
-> 
->  fs/proc/bootconfig.c | 27 ++++++++++++++++-----------
->  1 file changed, 16 insertions(+), 11 deletions(-)
-> 
-> diff --git a/fs/proc/bootconfig.c b/fs/proc/bootconfig.c
-> index 87dcaae32..673eb15c6 100644
-> --- a/fs/proc/bootconfig.c
-> +++ b/fs/proc/bootconfig.c
-> @@ -26,8 +26,9 @@ static int boot_config_proc_show(struct seq_file *m, void *v)
->  static int __init copy_xbc_key_value_list(char *dst, size_t size)
->  {
->  	struct xbc_node *leaf, *vnode;
-> -	char *key, *end = dst + size;
-> +	char *key;
->  	const char *val;
-> +	size_t len = 0;
->  	char q;
->  	int ret = 0;
->  
-> @@ -39,10 +40,11 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
->  		ret = xbc_node_compose_key(leaf, key, XBC_KEYLEN_MAX);
->  		if (ret < 0)
->  			break;
-> -		ret = snprintf(dst, rest(dst, end), "%s = ", key);
-> +		ret = snprintf(dst && len < size ? dst + len : NULL,
-> +			       rest(len, size), "%s = ", key);
->  		if (ret < 0)
->  			break;
-> -		dst += ret;
-> +		len += ret;
->  		vnode = xbc_node_get_child(leaf);
->  		if (vnode) {
->  			xbc_array_for_each_value(vnode, val) {
-> @@ -50,29 +52,32 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
->  					q = '\'';
->  				else
->  					q = '"';
-> -				ret = snprintf(dst, rest(dst, end), "%c%s%c%s",
-> -					q, val, q, xbc_node_is_array(vnode) ? ", " : "\n");
-> +				ret = snprintf(dst && len < size ? dst + len : NULL,
-> +					       rest(len, size), "%c%s%c%s", q, val, q,
-> +					       xbc_node_is_array(vnode) ? ", " : "\n");
->  				if (ret < 0)
->  					goto out;
-> -				dst += ret;
-> +				len += ret;
->  			}
->  		} else {
-> -			ret = snprintf(dst, rest(dst, end), "\"\"\n");
-> +			ret = snprintf(dst && len < size ? dst + len : NULL,
-> +				       rest(len, size), "\"\"\n");
->  			if (ret < 0)
->  				break;
-> -			dst += ret;
-> +			len += ret;
->  		}
->  	}
->  	if (cmdline_has_extra_options() && ret >= 0 && boot_command_line[0]) {
-> -		ret = snprintf(dst, rest(dst, end), "# Parameters from bootloader:\n# %s\n",
-> +		ret = snprintf(dst && len < size ? dst + len : NULL,
-> +			       rest(len, size), "# Parameters from bootloader:\n# %s\n",
->  			       boot_command_line);
->  		if (ret > 0)
-> -			dst += ret;
-> +			len += ret;
->  	}
->  out:
->  	kfree(key);
->  
-> -	return ret < 0 ? ret : dst - (end - size);
-> +	return ret < 0 ? ret : (int)len;
->  }
->  
->  static int __init proc_boot_config_init(void)
-> -- 
-> 2.47.3
-> 
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
