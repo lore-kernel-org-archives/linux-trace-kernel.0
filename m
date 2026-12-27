@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798354072;
-	b=Jo3YrqFv1EYHsSn6xZD6H43PuvpBL/XuiHV5hVAmKnK7BnW11pNyZitfiZ19Hm8I/Zko
-	 qvCVyK374QepGBJO+O4L2nUaaL0DlTPpnBvJJU1pKdrSlY641cZohZijA6CkdH93RgZpB
-	 Ujbm4TvFBseg6+X2JTh/6Z330xTkq7E8G19OEh9BXK2hSWRpdss+J2dPjWy52LRu68iQw
-	 ojcIoGzQ0iTzWNIRk8GjvkV5eaZPiwTT/MoIGcXLOJm+jexGh+Al4afSJX1+Ad6QSE2fD
-	 2ZPoclLKcMOLwYKoQM1bagHAe8xvbhTtAqRCUs/Bz8V2Jiva7uYk+CS4qyQiF8Qt4Ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798354072;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=byDyzDd5jgtIy2EiynvWcSB+awsAlZSEyxxpkB/L2Nc=;
-	b=TQeBiZegVCycHUDnHeQDaidGQwp6GpG8MNn8SOUhnYPrXMdLxqDDS1svt6Ny8XyJi8P+
-	 rD0Y/JCqdkNfuJlCpVCeaSoO5V3iR4LCoNDL/0hRKd69Pc9OvHqvdiLw1OFUidXhDg28u
-	 KE4gl2AAmCBjPlIafnm80Znsse7MlA1s7XzXgiOMa4rUYHpiY0fYmLzUMB4QTsvH4ZU4f
-	 12+quV/F7ism1puotv7bblcRs/p0LO9jBBZw8nzlm1uGM4NE8Kh+QIT5SBsideY1zggxh
-	 cnhKQRbq/oltHq8Ptc46o9rSjvRhAxTeEIXFW3U6HTFn/Sy/zHv92M23EwEZJ/kjCBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJactJp4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798372907;
+	b=hflDYMVhmkGFE1fV1cC3IfcmrXfRDxXs2bt55eukYCs57ofh7HhEPu+BGATwxi6s5m8R
+	 xW1E1d0DeV8rUp22xPn+sj0nKudO1/sXwTgCpolSzz2gZJ06mchM/MpsdCYzX7GjFwpAB
+	 /zbAaHAq6nStc6mIjI6NXVZHBIAhKvFV53mks3HoCdfj1pHhAJdXzGz2sbYhdWY71t0Wv
+	 xFi4pMHHHzuLGagRui1tv8Y4tP6e1ipLR/dbn9I4XkyKWsWYxU4xdzKC53tZJUK4YLOxi
+	 MkyrOvRQ+bgb7krn9yS68nr4X7i1nWtLoTdVWw7RCOnW6RGEjRuEP8PRu4vSHcNlMTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798372907;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=ZJWXndKMBHg6+kIPJAG5I/umU0hoybNah+L2ev6q8YI=;
+	b=lsSaBvpHO+jMwMHvF/7vQ6QrbW0q0DXo22OjKXM4+ta9/XqQ43ULQJZisTeQCFB7CPOF
+	 Nh5CWPEV5yrHIm9BcqY7Ghf1wXSH/tdeTLdplnx7CUYUqaWjbFsArD95rDtM2Ydvd0n1X
+	 O6hzZGbfhUEKGpcWAzyJZ/QbstKRC+WFpZCQEtnavmKHf6PQTNUrJ08mokYHPMUK0MPTy
+	 KV/nv+W0iOnNCyzgsQLJD7WMCXSoDAQjXE/+TIStHmNfrxNTcjKML6k3WRNxcL0tHMy35
+	 cj2SNHD4/Ufbb8od1+wfO5n5J/HyZOY1h+dEVa4q4TJuWEujY/CJ/QEwSgIlDrhjiDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ULVXlHby;
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CCC606A320;
-	Sun, 27 Dec 2026 06:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF39606A31A
+	for <linux-trace-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF39606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJactJp4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798354072;
-	b=y8sQSfrU/P0gxbP570/x4zgdkVxIZ7HRsR6C56xBDcbPiG63DtylCaHmEy9jFu99HsbL
-	 9jfad5C7Tgo0prCnfaZ1RRLqywTuWVDzq1ew28YMmlsw9SPuqAPu4z+fAF1+i9tnCXPY0
-	 XkVdkrJ98UUEjzdhnWea/D5cXIW4sfKU4IWaKFV79utEvzVvM3WSROwyNcB7Xr0DmruyI
-	 Yo5A6m+ElyBql+hHdQT3bKhEpvt+8lhM64/bpdVUf4qmOxNiRVOhCeFIDrE0n+SnAisW+
-	 3064LTrPXLNBWo5L8YJWRgXl/bXojw2IxWJ3K5e4m6GJPZBRKOyleE6Jj2BBmTYygZw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798354072;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=byDyzDd5jgtIy2EiynvWcSB+awsAlZSEyxxpkB/L2Nc=;
-	b=UqSb94PPuS1NcrVu2irYuuuyYeiZxKBhmqdIi0qJn9E5eiIFRYya5HT83Fdpms0V1z6i
-	 5ROMnrYxP/IQfXuq7jaMAJ12dmLd7H9N6qCYo8FO+2mRGeHmd1gN/CBoirOwD++H9RjIk
-	 mtOEQZZBj+vuDlOnhArUgekD3FWo/vRanyj9uX4d73CewY7SzEk448lp+TlJDi0Lfdb/s
-	 kytHZ+Nk7ldnAUMEhRevwt7D69gOn8y6X2wnfsg7iNloXf2nkKcAgxFK5dkKczc6JKMza
-	 rvg/aDjuvYnSp8+BSBplMCoZ3W6H0ExZ67OHZ+0kKvh6sJGfV9yOeZGuvk3lFbb6fDw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F7531F000DB;
-	Sun, 27 Dec 2026 06:47:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798354072;
-	bh=byDyzDd5jgtIy2EiynvWcSB+awsAlZSEyxxpkB/L2Nc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jJactJp4sfXCEjIBofe8HvVkf9lmR2G3uR04a8wJ49HhKY3oDRTcJ1rI0oW34hwRZ
-	 6m8/Putoon4MFyvdHuYN+mChEmQrOtYEscaBi/kJkLIraGx3/YUNtT1MB6My+qcsSW
-	 2rOnaqxsx8pFgEEFmbBLVxZJCIGvYNo31BgqCXoxw6Z63drpjbvh9+sOvmu4nZ3EWu
-	 wZDKSVJxBnHALuDJotVvN/zBLmUCKiQjxkouR5KXjdEVODwMat0ia6r6b185bVia3I
-	 d8F0/s7hbIweKcKcxB7q0uHxXbpalbhsBY93utVd3O5JjhCJNUPoS8NnPswgLH6U+R
-	 OKqi1aGVmAiHg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A14CE57FE1;
-	Sun, 27 Dec 2026 06:47:50 +0000 (UTC)
-From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 00:47:50 -0600
-Subject: [PATCH RFC v2 2/2] ftrace: Validate module records using checked
- build-time symbol hints
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ULVXlHby
+Received: from epcas1p3.samsung.com (unknown [182.195.41.47])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261227120139epoutp04e9eea575b7673138302d851373af1b08~1Gp_tIip42437024370epoutp04h
+	for <linux-trace-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:01:39 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261227120139epoutp04e9eea575b7673138302d851373af1b08~1Gp_tIip42437024370epoutp04h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798372899;
+	bh=ZJWXndKMBHg6+kIPJAG5I/umU0hoybNah+L2ev6q8YI=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=ULVXlHbyhsNJEnv90+968eP8SdcXVmjokAnBhXCQq208NoYokzTari+Pv/72lGyIf
+	 W8LleFdM5bgm/kvh9AgmgTGsu4C+H+MTycTpK2QUycPt4Pnoxf7UD7ca9nH3JNgAUf
+	 IZ514mSWfaEQopr3z4BRVbf7qKkTdmBQMEphicV8=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas1p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261227120137epcas1p4e4cc2c91637880aad9226a54b6cec4c1~1Gp9aRXDW1469314693epcas1p4i;
+	Sun, 27 Dec 2026 12:01:37 +0000 (GMT)
+Received: from epcas1p2.samsung.com (unknown [182.195.38.115]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jxyk9529Gz3hhT4; Sun, 27 Dec
+	2026 12:01:37 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261227120136epcas1p215387db1cd7ca5425011237734386d1e~1Gp8Z9DcO2397623976epcas1p2k;
+	Sun, 27 Dec 2026 12:01:36 +0000 (GMT)
+Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261227120136epsmtip1edcc697b709a909a04cd7c5170d7f4b3~1Gp8VghiZ2245922459epsmtip14;
+	Sun, 27 Dec 2026 12:01:36 +0000 (GMT)
+From: Sangmoon Kim <sangmoon.kim@samsung.com>
+To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+	johan@kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, hk416.an@samsung.com, soohyung75.lee@samsung.com,
+	bpf@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	sashiko-bot@kernel.org, Sangmoon Kim <sangmoon.kim@samsung.com>
+Subject: [PATCH v4] driver core: add device_shutdown tracepoints
+Date: Sun, 27 Dec 2026 21:00:55 +0900
+Message-ID: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -83,360 +82,164 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261227120136epcas1p215387db1cd7ca5425011237734386d1e
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-ftrace-mod-weak-rfc2-v2-2-07fc86074f69@gmail.com>
-References: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
-In-Reply-To: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Luis Chamberlain <mcgrof@kernel.org>, 
- Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org, 
- Lawrence Lin <deduce@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798354069; l=11782;
- i=deduce@gmail.com; s=default; h=from:subject:message-id;
- bh=QUN+BtCGbQXlwfofRjMdpjEQQY+0ZUtamHWGceseUoY=;
- b=BCRMNLFNkFw6lo8RJOlEhlZUTiT8ncLyiRpAh0dEWt+a21bbWw1sK5YIWEah2wn2rLDWq/YLm
- LdG4CizPrnnBH+heZyE2dPZyFI5H+LVs90c+c9SCIDPZavCBwdNITFH
-X-Developer-Key: i=deduce@gmail.com; a=ed25519;
- pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
-X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
- auth_id=1106
-X-Original-From: Lawrence Lin <deduce@gmail.com>
-Reply-To: deduce@gmail.com
-Content-Transfer-Encoding: 7bit
+CMS-TYPE: 101P
+cpgsPolicy: CPGSC10-712,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261227120136epcas1p215387db1cd7ca5425011237734386d1e
+References: <CGME20261227120136epcas1p215387db1cd7ca5425011237734386d1e@epcas1p2.samsung.com>
 
-From: Lawrence Lin <deduce@gmail.com>
+Add device_shutdown_start/end tracepoints so that a hang during
+device_shutdown() can be attributed to the device whose shutdown did
+not complete: the last start event without a matching end event
+identifies the device, its driver and its parent.
 
-A build-time list of weak overrides cannot identify local function
-symbols removed later by INSTALL_MOD_STRIP=--strip-unneeded. Skipping
-validation for those call sites would enable records without usable
-names.
+The shutdown phase currently has no ftrace coverage: pm_print_times
+and the existing device_pm_callback_start/end events only cover the
+suspend/resume callbacks. These events mirror device_pm_callback_start/end
+and are consumed the same way: live tracing, or post-mortem analysis
+of a persistent ring buffer (reserve_mem / trace_instance) after a
+soft reset.
 
-Check each nonzero build-time hint against the loaded symbol table
-before sorting the call sites. The hinted symbol must be named, eligible
-for kallsyms lookup, in the same module text region, and no further than
-FTRACE_MCOUNT_MAX_OFFSET below the call site. If such a symbol exists,
-the nearest eligible symbol satisfies the same offset bound.
+For example, attributing a shutdown hang from a persistent buffer
+after a watchdog reset:
 
-Preserve the existing records and call-site NOP conversion. Retain a
-sorted list of zero-hint call sites for normal kallsyms validation during
-module enable. Fall back to the existing sorted symbol table if any hint
-cannot be verified, metadata is absent or malformed, allocation fails,
-or more than 32 call sites require a full lookup.
+  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
+  device_shutdown_end:   gpio-keys gpio-14
+  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
 
-Use the current symbol table to resolve function ordinals. This keeps
-strip --strip-debug usable and makes strip --strip-unneeded fall back
-when its removal of local function symbols invalidates a hint.
+Here foo-dev has a start event but no matching end, so the shutdown
+hung there.
 
-Pass the temporary state through module loading and free it on every
-exit path. The section remains in the temporary module image and is not
-retained as allocated module memory.
+The parent argument of device_shutdown_start is marked __nullable for
+BPF, as device_shutdown() passes NULL for root devices.  If the named
+tracepoint template cannot be resolved, BPF falls back to the unnamed
+btf_trace_ typedef, where the suffix is lost; the event is therefore
+also listed in raw_tp_null_args[], mirroring device_pm_callback_start.
 
-Tested on the Linux 7.5 development mainline with GCC on x86-64
-in virtme-ng.
-All 185 ftrace selftest outcomes match the baseline, with 90 passes,
-zero failures, 9 unresolved and 86 unsupported tests. Both kernels
-produce zero warnings. Normal, debug-stripped and unneeded-stripped KVM
-record lists match, as do stripped amdgpu record lists. Absent, truncated,
-invalid, zero and reordered hint tables use the fallback.
-
-Across 10 warm-cache loads, median amdgpu init plus enable time changes
-from 16.638 ms to 6.219 ms. Median enable time changes from 10.791 ms
-to 0.061 ms. Median insmod wall time changes from 152.128 ms to 142.839 ms.
-These are instrumented test kernels using the same configuration except
-for CONFIG_FTRACE_MODULE_HINTS.
-
-This RFC prototype was developed with OpenAI Codex assistance. The
-assistant generated the implementation and local verification scripts.
-
-Link: https://lore.kernel.org/all/20261216103549.2be70931@gandalf.local.home/
-Signed-off-by: Lawrence Lin <deduce@gmail.com>
+Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
 ---
- include/linux/ftrace.h |  15 +++++--
- kernel/module/main.c   |  20 +++++++--
- kernel/trace/ftrace.c  | 117 ++++++++++++++++++++++++++++++++++++++++++++-----
- 3 files changed, 132 insertions(+), 20 deletions(-)
+Changes in v4:
+- Add device_shutdown_start to raw_tp_null_args[]: the fallback to the
+  unnamed btf_trace_ typedef cannot see the __nullable suffix.
 
-diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
-index 84769f00db35..8aa267d8e72f 100644
---- a/include/linux/ftrace.h
-+++ b/include/linux/ftrace.h
-@@ -83,6 +83,7 @@ static inline void early_trace_init(void) { }
+Changes in v3:
+- Mark the parent argument of device_shutdown_start as nullable for
+  BPF, as device_shutdown() passes NULL for root devices.
+
+Changes in v2:
+- Move the tracepoints inside the device_lock(dev) critical section.
+- Pass the pinned parent pointer to device_shutdown_start instead
+  of re-reading dev->parent.
+
+v3: https://lore.kernel.org/all/20261226121806.2713670-1-sangmoon.kim@samsung.com/
+v2: https://lore.kernel.org/all/20261225112601.1718045-1-sangmoon.kim@samsung.com/
+v1: https://lore.kernel.org/all/20261222105026.10340-1-sangmoon.kim@samsung.com/
+---
+ drivers/base/core.c          |  6 ++++++
+ include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
+ kernel/bpf/btf.c             |  1 +
+ 3 files changed, 49 insertions(+)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d..2cfbfd354 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -33,6 +33,8 @@
+ #include <linux/swiotlb.h>
+ #include <linux/sysfs.h>
+ 
++#include <trace/events/power.h>
++
+ #include "base.h"
+ #include "physical_location.h"
+ #include "power/power.h"
+@@ -4912,6 +4914,8 @@ void device_shutdown(void)
+ 			device_lock(parent);
+ 		device_lock(dev);
+ 
++		trace_device_shutdown_start(dev, parent);
++
+ 		/* Don't allow any more runtime suspends */
+ 		pm_runtime_get_noresume(dev);
+ 		pm_runtime_barrier(dev);
+@@ -4931,6 +4935,8 @@ void device_shutdown(void)
+ 			dev->driver->shutdown(dev);
+ 		}
+ 
++		trace_device_shutdown_end(dev);
++
+ 		device_unlock(dev);
+ 		if (parent)
+ 			device_unlock(parent);
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+index 4d17eb307..0d7191281 100644
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
+ );
  #endif
  
- struct module;
-+struct ftrace_mod_syms;
- struct ftrace_hash;
- struct ftrace_func_entry;
- 
-@@ -1061,13 +1062,19 @@ static inline int ftrace_modify_call(struct dyn_ftrace *rec, unsigned long old_a
- #endif
- 
- extern int skip_trace(unsigned long ip);
--extern void ftrace_module_init(struct module *mod);
--extern void ftrace_module_enable(struct module *mod);
-+struct ftrace_mod_syms *
-+ftrace_module_init(struct module *mod, const void *hints, size_t size);
-+void ftrace_module_enable(struct module *mod, const struct ftrace_mod_syms *suspects);
- extern void ftrace_release_mod(struct module *mod);
- #else /* CONFIG_DYNAMIC_FTRACE */
- static inline int skip_trace(unsigned long ip) { return 0; }
--static inline void ftrace_module_init(struct module *mod) { }
--static inline void ftrace_module_enable(struct module *mod) { }
-+static inline struct ftrace_mod_syms *
-+ftrace_module_init(struct module *mod, const void *hints, size_t size)
-+{
-+	return NULL;
-+}
-+static inline void ftrace_module_enable(struct module *mod,
-+					const struct ftrace_mod_syms *suspects) { }
- static inline void ftrace_release_mod(struct module *mod) { }
- static inline int ftrace_text_reserved(const void *start, const void *end)
- {
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 3fda27a55ab3..ac84f0206a07 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -3418,11 +3418,12 @@ static int complete_formation(struct module *mod, struct load_info *info)
- 	return err;
- }
- 
--static int prepare_coming_module(struct module *mod)
-+static int prepare_coming_module(struct module *mod,
-+				 const struct ftrace_mod_syms *suspects)
- {
- 	int err;
- 
--	ftrace_module_enable(mod);
-+	ftrace_module_enable(mod, suspects);
- 	err = klp_module_coming(mod);
- 	if (err)
- 		return err;
-@@ -3496,6 +3497,9 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 		       int flags)
- {
- 	struct module *mod;
-+	struct ftrace_mod_syms *suspects __free(kfree) = NULL;
-+	const void *hints = NULL;
-+	size_t hints_size = 0;
- 	bool module_allocated = false;
- 	long err = 0;
- 	char *args = NULL, *after_dashes;
-@@ -3605,14 +3609,22 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 	init_build_id(mod, info);
- 
- 	/* Ftrace init must be called in the MODULE_STATE_UNFORMED state */
--	ftrace_module_init(mod);
-+	if (IS_ENABLED(CONFIG_FTRACE_MODULE_HINTS)) {
-+		Elf_Shdr *sh = &info->sechdrs[find_any_sec(info, ".ftrace_sites")];
++TRACE_EVENT(device_shutdown_start,
 +
-+		if (sh->sh_type == SHT_PROGBITS && !(sh->sh_flags & SHF_ALLOC)) {
-+			hints = (const void *)sh->sh_addr;
-+			hints_size = sh->sh_size;
-+		}
-+	}
-+	suspects = ftrace_module_init(mod, hints, hints_size);
++	TP_PROTO(struct device *dev, struct device *parent__nullable),
++
++	TP_ARGS(dev, parent__nullable),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++		__string(parent, parent__nullable ? dev_name(parent__nullable) : "none")
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++		__assign_str(parent);
++	),
++
++	TP_printk("%s %s, parent: %s",
++		__get_str(driver), __get_str(device), __get_str(parent))
++);
++
++TRACE_EVENT(device_shutdown_end,
++
++	TP_PROTO(struct device *dev),
++
++	TP_ARGS(dev),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++	),
++
++	TP_printk("%s %s",
++		__get_str(driver), __get_str(device))
++);
++
+ TRACE_EVENT(suspend_resume,
  
- 	/* Finally it's fully formed, ready to start executing. */
- 	err = complete_formation(mod, info);
- 	if (err)
- 		goto ddebug_cleanup;
- 
--	err = prepare_coming_module(mod);
-+	err = prepare_coming_module(mod, suspects);
- 	if (err)
- 		goto bug_cleanup;
- 
-diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-index f0682d21c81a..1a45bf41eb75 100644
---- a/kernel/trace/ftrace.c
-+++ b/kernel/trace/ftrace.c
-@@ -25,6 +25,7 @@
- #include <linux/kthread.h>
- #include <linux/uaccess.h>
- #include <linux/bsearch.h>
-+#include <linux/unaligned.h>
- #include <linux/module.h>
- #include <linux/module_symbol.h>
- #include <linux/ftrace.h>
-@@ -8043,6 +8044,11 @@ void ftrace_release_mod(struct module *mod)
- 	}
- }
- 
-+struct ftrace_mod_syms {
-+	unsigned int	nr;
-+	unsigned long	addr[];
-+};
-+
- #ifdef FTRACE_MCOUNT_MAX_OFFSET
- /*
-  * ftrace_module_enable() validates every record with test_for_valid_rec(),
-@@ -8052,11 +8058,6 @@ void ftrace_release_mod(struct module *mod)
-  * The array is an accelerator only; records it cannot resolve are tested the
-  * old way, so the verdict does not change.
-  */
--struct ftrace_mod_syms {
--	unsigned int	nr;
--	unsigned long	addr[];	/* sorted, @nr entries */
--};
--
- static int ftrace_mod_syms_cmp(const void *a, const void *b)
- {
- 	unsigned long va = *(const unsigned long *)a;
-@@ -8147,8 +8148,6 @@ static bool ftrace_mod_rec_is_valid(struct module *mod,
- 	return rec->ip - best <= FTRACE_MCOUNT_MAX_OFFSET;
- }
- #else
--struct ftrace_mod_syms;
--
- static inline struct ftrace_mod_syms *ftrace_mod_syms_alloc(struct module *mod)
- {
- 	return NULL;
-@@ -8162,10 +8161,96 @@ static inline bool ftrace_mod_rec_is_valid(struct module *mod,
- }
- #endif /* FTRACE_MCOUNT_MAX_OFFSET */
- 
--void ftrace_module_enable(struct module *mod)
-+#ifdef CONFIG_FTRACE_MODULE_HINTS
-+static bool ftrace_mod_same_text(struct module *mod, unsigned long ip, unsigned long addr)
-+{
-+	return (within_module_mem_type(ip, mod, MOD_TEXT) &&
-+		within_module_mem_type(addr, mod, MOD_TEXT)) ||
-+	       (within_module_mem_type(ip, mod, MOD_INIT_TEXT) &&
-+		within_module_mem_type(addr, mod, MOD_INIT_TEXT));
-+}
-+
-+/*
-+ * Validate the hints before ftrace_process_locs() sorts the call sites.
-+ * Check each hint against the loaded symbols. The symbol must be
-+ * one kallsyms would use, in range of this very call site. If there is
-+ * such a symbol, the nearest eligible symbol can only be closer.
-+ *
-+ * Zero hints are possible weak overrides. Keep their relocated addresses
-+ * for the normal lookup at enable time. Bound the number of linear scans
-+ * under ftrace_lock and use the existing sorted table on any mismatch.
-+ */
-+#define FTRACE_MOD_MAX_SUSPECTS 32
-+
-+static struct ftrace_mod_syms *
-+ftrace_mod_check_hints(struct module *mod, const void *data, size_t size)
-+{
-+	const struct mod_kallsyms *ks = rcu_dereference_raw(mod->kallsyms);
-+	struct ftrace_mod_syms *suspects __free(kfree) = NULL;
-+	unsigned int *funcs __free(kvfree) = NULL;
-+	unsigned int i, nr = 0;
-+
-+	if (!data || !ks || size != mod->num_ftrace_callsites * sizeof(u32))
-+		return NULL;
-+
-+	funcs = kvmalloc_array(ks->num_symtab, sizeof(*funcs), GFP_KERNEL);
-+	if (!funcs)
-+		return NULL;
-+
-+	for (i = 1; i < ks->num_symtab; i++)
-+		if (ELF_ST_TYPE(ks->symtab[i].st_info) == STT_FUNC)
-+			funcs[nr++] = i;
-+
-+	suspects = kmalloc(struct_size(suspects, addr, FTRACE_MOD_MAX_SUSPECTS),
-+			   GFP_KERNEL);
-+	if (!suspects)
-+		return NULL;
-+
-+	suspects->nr = 0;
-+	for (i = 0; i < mod->num_ftrace_callsites; i++) {
-+		unsigned long ip = mod->ftrace_callsites[i];
-+		u32 hint = get_unaligned((const u32 *)data + i);
-+		const Elf_Sym *sym;
-+		const char *name;
-+
-+		if (!ip)
-+			continue;
-+		if (!hint) {
-+			if (suspects->nr == FTRACE_MOD_MAX_SUSPECTS)
-+				return NULL;
-+			suspects->addr[suspects->nr++] = ip;
-+			continue;
-+		}
-+		if (hint > nr)
-+			return NULL;
-+
-+		sym = &ks->symtab[funcs[hint - 1]];
-+		name = ks->strtab + sym->st_name;
-+		if (sym->st_shndx == SHN_UNDEF || !*name ||
-+		    is_ignored_kernel_symbol(name) ||
-+		    ip - kallsyms_symbol_value(sym) > FTRACE_MCOUNT_MAX_OFFSET ||
-+		    !ftrace_mod_same_text(mod, ip, kallsyms_symbol_value(sym)))
-+			return NULL;
-+	}
-+
-+	sort(suspects->addr, suspects->nr, sizeof(unsigned long), ftrace_cmp_ips, NULL);
-+	return no_free_ptr(suspects);
-+}
-+#endif
-+
-+static bool ftrace_mod_needs_lookup(const struct ftrace_mod_syms *suspects, unsigned long ip)
-+{
-+	if (!suspects)
-+		return true;
-+
-+	return suspects->nr && bsearch(&ip, suspects->addr, suspects->nr,
-+				       sizeof(ip), ftrace_cmp_ips);
-+}
-+
-+void ftrace_module_enable(struct module *mod, const struct ftrace_mod_syms *suspects)
- {
- 	struct ftrace_mod_syms *syms __free(kvfree) =
--		ftrace_disabled ? NULL : ftrace_mod_syms_alloc(mod);
-+		ftrace_disabled || suspects ? NULL : ftrace_mod_syms_alloc(mod);
- 	struct dyn_ftrace *rec;
- 	struct ftrace_page *pg;
- 
-@@ -8204,7 +8289,8 @@ void ftrace_module_enable(struct module *mod)
- 		cond_resched();
- 
- 		/* Weak functions should still be ignored */
--		if (!ftrace_mod_rec_is_valid(mod, syms, rec)) {
-+		if (ftrace_mod_needs_lookup(suspects, rec->ip) &&
-+		    !ftrace_mod_rec_is_valid(mod, syms, rec)) {
- 			/* Clear all other flags. Should not be enabled anyway */
- 			rec->flags = FTRACE_FL_DISABLED;
- 			continue;
-@@ -8244,18 +8330,25 @@ void ftrace_module_enable(struct module *mod)
- 	process_cached_mods(mod->name);
- }
- 
--void ftrace_module_init(struct module *mod)
-+struct ftrace_mod_syms *
-+ftrace_module_init(struct module *mod, const void *hints, size_t size)
- {
-+	struct ftrace_mod_syms *suspects = NULL;
- 	int ret;
- 
- 	if (ftrace_disabled || !mod->num_ftrace_callsites)
--		return;
-+		return NULL;
-+
-+#ifdef CONFIG_FTRACE_MODULE_HINTS
-+	suspects = ftrace_mod_check_hints(mod, hints, size);
-+#endif
- 
- 	ret = ftrace_process_locs(mod, mod->ftrace_callsites,
- 				  mod->ftrace_callsites + mod->num_ftrace_callsites);
- 	if (ret)
- 		pr_warn("ftrace: failed to allocate entries for module '%s' functions\n",
- 			mod->name);
-+	return suspects;
- }
- 
- static void save_ftrace_mod_rec(struct ftrace_mod_map *mod_map,
-
+ 	TP_PROTO(const char *action, int val, bool start),
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index 4e5a31d83..9bf17da9a 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -7335,6 +7335,7 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+ 	{ "netfs_failure", 0x10 },
+ 	/* power */
+ 	{ "device_pm_callback_start", 0x10 },
++	{ "device_shutdown_start", 0x10 },
+ 	/* qdisc */
+ 	{ "qdisc_dequeue", 0x1000 },
+ 	/* rxrpc */
 -- 
-2.56.0
-
+2.55.0
 
