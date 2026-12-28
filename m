@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460476;
-	b=QpqqohzPD/A3BN52rLgCxhpm8MsocyvQkrHgxs2k59lkXH1WpTrqgkEKb+Ju/VubgbiM
-	 BQOHXetEk3qdwTGcXvBAYFV4Ou4JItl/fP4h6BHql7Gp+bDV72W+/QXMgdlmdw8EESKkI
-	 BiGRQFkqEqnGUtZfD5ifdp42bpGLcE+fLoZhIK4A2Y80xNXqxaNjAOSzV6y1WIJVRxi0x
-	 cCgGnSZ8vzNk42gXYp0JdIlmPQ615Ldlc7me4WEn+an4qR58lA3PBCNpsbqRH9HjxjEk3
-	 nfz2HQ1N68KcfDf/zpWUOalU519RvvwMuE9atTkLqU7dAuTVhA5oh8BMWjL6aATQ/Hg==
+	t=1798461451;
+	b=qKNUCoLycPPzKQvNgaY1WKWKYj0N+ACB6fovMR0nnqy/OKlG8mqd/ICdL0MdmDVgkoiz
+	 lCSLp7RNaRy5YrpXqpxs5Es8/C8BsAAC8qKzrEsTIa/1V6hMF36IhvvpfHZqAHyxB5fMS
+	 /vgDWED11xOQVwqnJtOKZGCt7caeTj+2LWWHuk7xwdmcmmvrtFXOutSKPFu7mj49k+pBT
+	 4nC7wbDKDv/JX3KNnYVD9J7DzXOF3U/9cquZlMP7J6q0blUVeHJ7ezmiurnUU7z2cw/Pg
+	 g5YYiBxR1EvQfZ5tVOhYr6He8xm7D0M0comXwu7mAtMX66WDVYVC0BOBKiWJWIhERiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461451;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-Originating-IP:X-ClientProxiedBy;
-	bh=jqQzeGf2CEXB2eVS65i5OkzAsb9Dq7H3cmLWXSimhgI=;
-	b=vNVyiV1supksdxSgAZuf6EEuN+2kvddkzbKVtpOxWL2Oo5lf8w6L7HEZVKxDKjM+RbfA
-	 RyH3NxepQmaJgYagVZVijyi+nAGvvF8lL9kY518k1+ji6vy3kJxlg+MhDId17wE9vW9Gp
-	 69UFPytvD89MPed6OFvJ6t1fNTrupSE0E1UmIDXtG7etcLZC8qTkBqnb7bA5yXpWGKHf9
-	 K69TWUqNNd1ZRzZHB3en7bUyXruC29yNsQ3T9fm8yrdAZthORMjZ4eoSoEB82HI/QMumU
-	 ydWPy90Vg9gW3JYvWOL5Iq8QgaUSkdCzJEGI1/kBLQNKxvooyiccb88gJzsyGV1G07A==
+	bh=0VtKoGpIdhD6viF4PUX8dyQnxVYWbPfe5DNGXf2D0LA=;
+	b=2KtOjHA5QKbz5Frl/tlWZjuvxu+7tk1AvpvDCdD5rCbjNMbWYUwDwdtVak/USO2etJop
+	 eAhIKt0i/uKrakK90dZS1U6PT270G153r2HyA4HLZcLhukJI2X3ANhUekq4rWuZcoVAW8
+	 /G4yQhWezX0bWGPlWczstUOxXq3b/JICRc9eD7R9D7QJIfI+7lFjvxlWLlB7quwsW+K8r
+	 jHggX+tTSE9Ovyh4WIWEq7QfRoSCENwx+8L5GQ5QzWrsGapC5eMyUF0ddDHvKlmlH7iaP
+	 AIArhjlIvX8aWYgbwaqxPw1TLn/aE372jP8wDmHlzT0kjb5N284D7dXrR9cENXoLPiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=DYMAD+D1;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3UX4fspf;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0F9606A31F;
-	Mon, 28 Dec 2026 12:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A0F9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0863606A31F;
+	Mon, 28 Dec 2026 12:37:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0863606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=DYMAD+D1
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3UX4fspf
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=jqQzeGf2CEXB2eVS65i5OkzAsb9Dq7H3cmLWXSimhgI=;
-	b=DYMAD+D1m6ReMVdwkwMYzG62pQPveaLVFHTkGUhlxqjzjVp5J4uj32FvfTe0cHngiBX9wwJJt
-	BZ+aXZYFXHOGtuEkot3ik9fzG4n5jKOITQY64URXViOwJ4kQQ4nxeWYlNQrjUSbUzM+udqe4s9s
-	PoBItsXDmyk4gzpReJWFyOU=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jyb4F0DN3zLlSt;
-	Mon, 28 Dec 2026 20:19:25 +0800 (CST)
+	bh=0VtKoGpIdhD6viF4PUX8dyQnxVYWbPfe5DNGXf2D0LA=;
+	b=3UX4fspfPgmufvR3DjHpgJe3zQio8L3VZR7lwjkYCJEk045gAtWfY6e8TqIQjXB5qunypXn6j
+	4uJaOgU+RX/RJeqv1/YK4G+9gkIUljNYZkZ7b9l2Yzt/dPWs+NBXatPIM1X5/0YJiBOKwfNLluD
+	RkMcXtG8KF8gCeBGBYnwV04=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jybR14htqz1prQ0;
+	Mon, 28 Dec 2026 20:35:41 +0800 (CST)
 Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
-	by mail.maildlp.com (Postfix) with ESMTPS id 590E940580;
-	Mon, 28 Dec 2026 20:21:11 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 27A3640579;
+	Mon, 28 Dec 2026 20:37:21 +0800 (CST)
 Received: from [10.174.176.104] (10.174.176.104) by
  whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 28 Dec 2026 20:21:09 +0800
-Message-ID: <68574700-d68f-42ef-958d-71c310164eb8@huawei.com>
-Date: Mon, 28 Dec 2026 20:21:08 +0800
+ 15.2.2562.56; Mon, 28 Dec 2026 20:37:19 +0800
+Message-ID: <9f60e8b4-19e5-4d38-98e7-4e81c24f6eb4@huawei.com>
+Date: Mon, 28 Dec 2026 20:37:18 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -63,64 +63,122 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] rv: Update monitors through a quiesce helper
+Subject: Re: [PATCH v2 1/6] rv: Mark all reactors used by nested monitors
 To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
  Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
 	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
 CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-References: <CY8PR19MB70098BF493A3B67418C7B9ABB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <CY8PR19MB7009AD3DA7BC39C8D5419B1EB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
- <adf958e52bab320a5568ae5786435979d9a904a1.camel@redhat.com>
- <9d766e1a-7800-47a9-ba6d-254d6edfb243@huawei.com>
- <f7415563f887bc57524b35f6ed1cbe34a0e5267d.camel@redhat.com>
+References: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <CY8PR19MB700990569902E30BB4B5034AB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <0c091c456846018f96a91e9ce2e5ae284c51639f.camel@redhat.com>
 From: "liwei (GF)" <liwei391@huawei.com>
 Content-Language: en-US
-In-Reply-To: <f7415563f887bc57524b35f6ed1cbe34a0e5267d.camel@redhat.com>
+In-Reply-To: <0c091c456846018f96a91e9ce2e5ae284c51639f.camel@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
  whupemk100006.china.huawei.com (7.152.185.214)
 
 
 
-在 2026/12/15 16:15, Gabriele Monaco 写道:
-> Hi Wei,
-> 
-> On Wed, 2026-12-09 at 15:50 +0800, liwei (GF) wrote:
->> Hi Gabriele,
+在 2026/12/14 21:51, Gabriele Monaco 写道:
+> On Mon, 2026-12-14 at 10:49 +0800, Wei Li wrote:
+>> From: Wei Li <liwei391@huawei.com>
 >>
->> It's not so much about avoiding exporting the enable/disable functions. The
->> idea was
->> to abstract this as a monitor update method, which in principle isn't limited
->> to the
->> reactor updating — I think that's a more generic and elegant design in the
->> kernel. I'd
->> greatly appreciate hearing your thoughts on this approach.
+>> Each nested monitor carries its own reactor pointer. Changing a single
+>> nested monitor's reactor leaves the container view unchanged. The user
+>> cannot see which reactors the nested monitors activate.
 >>
+>> Mark every reactor in use by the container's nested monitors.
+>>
+>> Signed-off-by: Wei Li <liwei391@huawei.com>
+>> ---
 > 
-> I see, I'm not quite sure we need a generic monitor update method though.
-> This pattern is used for APIs that have various external users (e.g. tracing,
-> kthreads).
-> RV core does not, monitors are the users and aren't really supposed to update
-> themselves.
+> Uhm, this approach may also be a bit confusing, one might think all of them are
+> enabled concurrently. Which cannot work though.
 > 
-> Using void * adds generality but loses type checking, I don't think it's worth
-> it here, at least not for generality's sake alone.
+> Anyway I cannot think of a better way, so let's go ahead with your proposal.
+> I'd be more explicit in the documentation (I'll come to that in 4/6).
 > 
-> Or do you have other users of this update pattern in mind?
+>>  kernel/trace/rv/rv_reactors.c | 23 ++++++++++++++++++++++-
+>>  1 file changed, 22 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
+>> index 8e57a95d446b..fdfe5cb0434f 100644
+>> --- a/kernel/trace/rv/rv_reactors.c
+>> +++ b/kernel/trace/rv/rv_reactors.c
+>> @@ -134,6 +134,27 @@ static const struct file_operations
+>> available_reactors_ops = {
+>>  	.release = seq_release
+>>  };
+>>  
+>> +static bool monitor_reactor_in_use(struct rv_monitor *mon,
+>> +				   struct rv_reactor *reactor)
+>> +{
+>> +	struct rv_monitor *p = mon;
+>> +	bool has_children = false;
+>> +
+>> +	if (rv_is_container_monitor(mon))
+> 
+> This works in C because the next thing is a single statement, but is generally
+> discouraged in the kernel coding style as not much readable [1].
+> 
+> Use braces when the statement is multiple lines, even if a single statement:
+>    
+>    if (rv_is_container_monitor(mon)) {
+>    	list_for_each_entry_continue(...) {
+>    		...
+>    	}
+>    }
 
-Hi Gabriele,
+I apologize for having overlooked this rule previously; I have just discovered that
+the Chinese version [2] I read earlier was an outdated translation that omitted precisely
+this provision, which in turn led to misguidance.
 
-Thanks for the clarification. I agree that RV core doesn't really have external users
-beyond the monitors, so a generic update method may be over-engineering for now.
+> 
+>> +		list_for_each_entry_continue(p, &rv_monitors_list, list) {
+>> +			if (p->parent != mon)
+>> +				break;
+>> +			has_children = true;
+>> +			if (p->reactor == reactor)
+>> +				return true;
+>> +		}
+>> +
+>> +	if (!has_children)
+>> +		return mon->reactor == reactor;
+>> +
+>> +	return false;
+>> +}
+>> +
+>>  /*
+>>   * Monitor's reactor file.
+>>   */
+>> @@ -142,7 +163,7 @@ static int monitor_reactor_show(struct seq_file *m, void
+>> *p)
+>>  	struct rv_monitor *mon = m->private;
+>>  	struct rv_reactor *reactor = container_of(p, struct rv_reactor,
+>> list);
+>>  
+>> -	if (mon->reactor == reactor)
+>> +	if (monitor_reactor_in_use(mon, reactor))
+>>  		seq_printf(m, "[%s]\n", reactor->name);
+>>  	else
+>>  		seq_printf(m, "%s\n", reactor->name);
+> 
+> Rest looks alright,
+> 
+> Reviewed-by: Gabriele Monaco <gmonaco@redhat.com>
 
-I'll handle this directly in rv_reactors.c in v3 as you suggested.
-
-Thanks,
+Thanks for your review,
 Wei
 
+> 
 > Thanks,
 > Gabriele
+> 
+> [1] -
+> https://www.kernel.org/doc/html/latest/process/coding-style.html#placing-braces-and-spaces
 
+[2] - https://www.kernel.org/doc/html/latest/translations/zh_CN/process/coding-style.html#id3
