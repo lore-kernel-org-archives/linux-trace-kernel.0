@@ -1,54 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798421653;
-	b=b+QXQqaZxIXH+SOY+oARNGULgoF6afDjwjqMAxNMdpOPcapLBaZTqN+lFA2wjDeKKVJj
-	 5SOElnt1FGr7r/DRhTz7vlAbSugRRqzUOBrh5fVFOO/EVvOBY9Zo46o2HW/5qqHdlhglS
-	 kdAaDkJODHqyljIVRfL4mLVmKVoN0vHVIcL7TmdY5Kmc0pjkI5Y+uDoi2n1r/6zUHH7lI
-	 PpqzfqP0tQ118mcgVpDFrAzaJ7c9yXG9JDkoasszUpBTQdDS38YYkEvJr1mq+m0VOJWXf
-	 4n+Lo/tjRCySBD8H5lKH3IP0LX7UFTEt2oKE2UgNFwbPOzC+NINnEmGdNjVJmCD4pSg==
+	t=1798440480;
+	b=tOixaBi9kK2d0SM42G7WeFD2S7vA1oJoMBS64vIuHNgfKZKiy1+KNxRN4Qpo/KwvDQQC
+	 cYf7pzBIpgDHv1d1vgo+0Wg0zMraX2+RvL8Wfl2bmovOx4tJoB21VOIr7mfHa+uwvqJTu
+	 5oTnd6bkaND9wfUx8LSBZDknoakxtLxsS24QMFZjQFAHaG+EQFogfPosoKGT+b/xbe8wG
+	 DNaEXe4lIUSDzJOHdLKYpuu5+JApBFJYcvipGZAkIPw0wgEnrV8YSJUfCbK4pnmi+AjGJ
+	 7uOcgiNaxPg2n4ve2kttVPKGrjuP+oWIdaBNVTtIVWotfK8cXk8oiMdBSdvD+Ix6CWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798421653;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VC+FVIeXrKnJpEobAb5jBdu1ute3+dCIEm0Pi87YzkM=;
-	b=OKj3CrfsFdXTxp/RsxJ8MzjrosA43Ov/O95ARVeSe89k61znWbUz55CJy9WBmJOh6zmM
-	 B7Z8RG1xAqbYjKi/pGxPdnUajsX7qa1YEexC2ZiciQEMn5azKQn6JYZ6ZRUL+UMeQd92l
-	 9wNKqWefz2XOyTSYUZK4cOBJ9vdMwE6VL/rNv3twdokRLA4vTHF2hshSqwAkKCNW3gNm+
-	 FFjSoZLSX0MMk6ZOTDM3HqFzP77mYiZvXf7Pyct2y8n6VtkUhB98bIhHRQdNoOEgBF3S6
-	 PvgUwMOi1HsjP8+8jvf35RmU2h8gSEqeWhrgiqx+XaMKfZhfto6PMGE1D1v/DTXBXBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440480;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OskRpkSkdD9iayGvOSLKknbbnqne3YtwrHcJll1uXfs=;
+	b=YdDReZ24TdBHly0ajjWDYzMdwQzI/TTW+JyRvDGpsDL9eRJx3brhzUzkRK2AcfvvGENk
+	 Crpar52mdOMFBXkCatzJbcEI5oTU0GP++vtEMaQinfgVily941P/O3HS80LJlkcZ3xSqO
+	 nN+THPMQ7O+S5iEIACF+XyLt6RbCBtv4eDOyvQqv2WHUAfnotguHSViKzvTjzfy7Fuh1J
+	 A/hE5AqEuwSO8i/o5VUbOsxCcyhFm5T0cBFJtDegu/Yl22UoeC3eSkkuh2qJ5l2rlmIvQ
+	 Qj9hgn4qoLFZyixjeAHvkHAV2lFQNxIDjcfQCzg4j4fsdQAGVosCfOx2ptHLaLasj7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGKef9xN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j/vJNopq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C31606A31F;
-	Mon, 28 Dec 2026 01:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF026606A682;
+	Mon, 28 Dec 2026 06:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGKef9xN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8A71F000D9;
-	Mon, 28 Dec 2026 01:34:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/vJNopq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928C81F000DC;
+	Mon, 28 Dec 2026 06:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798421653;
-	bh=VC+FVIeXrKnJpEobAb5jBdu1ute3+dCIEm0Pi87YzkM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oGKef9xN2+xjkGfDYCANpmq2WftQl32rA/6VUYfl7IzlrWEeN9Mo9ZqX8IxxJk/Dk
-	 UxSQoQWYUFmPrcE1SkmYXOWUurOHBiyIM5crt9ERicw/bGQDzFP3+xE99f73/7pur5
-	 ZNBSiUJPlQ0lo1amGnlgDEwp5ox8OG4nGzAdI5hgdCTMcyoG/6K/xpUVfcWEKDlhW3
-	 Ei7VciKm/9ONGtDL5BAbID9yBdCgKhqYuDbBsdBNjY9kO2ADFOWZeU5bPYGxuKw9Ek
-	 7ZMeUCJjguMy9YXIRAyvspPIEIHQwwbrQe0oXTEeV5Y+pad636qOOryTL4gPHWiBiB
-	 YVdSvGscCJAww==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: daichengrong <daichengrong@iscas.ac.cn>, "Oleg Nesterov" <oleg@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>
-Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, "Oleg Nesterov" <oleg@redhat.com>
-Subject: Re: [PATCH v2] uprobes: Restore original return address in uretprobe context
-Date: Mon, 28 Dec 2026 10:34:09 +0900
-Message-ID: <undine-1798421649126834221-054c2dfcce93e254@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20260810080140.96587-1-daichengrong@iscas.ac.cn>
-References: <20260810080140.96587-1-daichengrong@iscas.ac.cn>
+	s=k20260515; t=1798440480;
+	bh=OskRpkSkdD9iayGvOSLKknbbnqne3YtwrHcJll1uXfs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j/vJNopqUIFArfANRbCvZxyFyr2qoTWDrnHdZ2lifbImop6Wk1NA/35xd4G8Sr2/i
+	 Ljb5d0m+9lVtABPdcdzVYAVAdMghQYbjWnKsctjepI6pCrYcuF1QNCU/og3VfHZPk/
+	 PHIrfX6F8Wi4yWrTtf7IcOVT01lgfZNpmffP5a9Jy8Rxq9cV0XZGD5WbfdGayc6Hd8
+	 56BgU89U7CV48jQgGnlGJFor8VOPmhS5fN3xo8IYl3nmD7tLL3+KZfaeE5dhgjov+h
+	 QGN2tWmfUzGU8g5tWsRbfi3j/XSD4pSu3YLmjxxbdr6Rwn6p35fIChZ/SmeOID76k/
+	 +8e5d84pw3NHA==
+Message-ID: <sashiko-outbox-290072@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 1/2] scripts/sorttable: Generate symbol hints for
+ module ftrace call sites
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lawrence Lin" <deduce@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Nathan
+ Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
+ Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
+ Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org
+In-Reply-To: <20261227-ftrace-mod-weak-rfc2-v2-1-07fc86074f69@gmail.com>
+References: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
+ <20261227-ftrace-mod-weak-rfc2-v2-1-07fc86074f69@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -58,99 +66,93 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 06:47:59 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scripts/sorttable: cmp_mod_func() lacks tie-breaker for aliased
+  symbols
+--
 
-Sorry, I found this is not picked yet. This looks good to me, especially
-non x86 arch. I would like to pick this and make another series to fix
-this leakage problem on other architectures too.
+commit 4cabdff766f989d1a36c023d9ae730e493284d70
+Author: Lawrence Lin <deduce@gmail.com>
 
-Thanks,
+scripts/sorttable: Generate symbol hints for module ftrace call sites
 
-On Mon, 10 Aug 2026 16:01:40 +0800, daichengrong <daichengrong@iscas.ac.cn> wrote:
-> uretprobe replaces the original return address of a probed function with
-> a trampoline address to capture function return events.
->
-> After the trampoline is entered and the uretprobe handler completes, the
-> original return address needs to be restored in the user register context
-> to keep the register state consistent with the state before probing.
->
-> Add an architecture-specific hook for restoring the original return
-> address during uretprobe handling.
->
-> The initial implementation adds support for RISC-V. Other architectures
-> keep the default empty implementation until their corresponding restore
-> logic is implemented.
->
-> Signed-off-by: daichengrong <daichengrong@iscas.ac.cn>
-> ---
-> Change in v2:
->  - Rename arch_uretprobe_hijack_set_addr() to arch_uretprobe_restore_return_address() as suggested
->  
-> v1: https://lore.kernel.org/all/20260717082331.27058-1-daichengrong@iscas.ac.cn/
-> ---
->  arch/riscv/kernel/probes/uprobes.c | 7 +++++++
->  include/linux/uprobes.h            | 1 +
->  kernel/events/uprobes.c            | 5 +++++
->  3 files changed, 13 insertions(+)
->
-> diff --git a/arch/riscv/kernel/probes/uprobes.c b/arch/riscv/kernel/probes/uprobes.c
-> index eb177d0ce8ab..90ed8596e73f 100644
-> --- a/arch/riscv/kernel/probes/uprobes.c
-> +++ b/arch/riscv/kernel/probes/uprobes.c
-> @@ -139,6 +139,13 @@ arch_uretprobe_hijack_return_addr(unsigned long trampoline_vaddr,
->  	return ra;
+This commit adds an optional x86-64 mode to sorttable that generates
+per-call-site STT_FUNC ordinals for module __mcount_loc entries and
+embeds them in a .ftrace_sites section after module linking.
+
+Link: https://lore.kernel.org/all/20261215155952.40471032@gandalf.local.hom=
+e/
+
+> diff --git a/scripts/sorttable.c b/scripts/sorttable.c
+> index 88e49a5c42512..dbb86fdc5b366 100644
+> --- a/scripts/sorttable.c
+> +++ b/scripts/sorttable.c
+> @@ -979,6 +979,128 @@ static int do_file(char const *const fname, void *a=
+ddr)
+>  	return do_sort(ehdr, fname, custom_sort);
 >  }
->  
-> +void
-> +arch_uretprobe_restore_return_address(unsigned long orig_ret_vaddr,
-> +				  struct pt_regs *regs)
+> =20
+> +#ifdef MCOUNT_SORT_ENABLED
+> +/*
+> + * For ET_REL, addresses are only comparable within one section. Record
+> + * the ordinal of a nearby function in the input symbol table for each
+> + * call site. Counting just STT_FUNC makes the hints survive strip -g,
+> + * which removes file and section symbols. Zero requests a full lookup.
+> + */
+> +struct mod_func {
+> +	uint64_t offset;
+> +	uint32_t section;
+> +	uint32_t ordinal;
+> +};
+> +
+> +static int cmp_mod_func(const void *a, const void *b)
 > +{
-> +	regs->ra = orig_ret_vaddr;
+> +	const struct mod_func *x =3D a, *y =3D b;
+> +
+> +	if (x->section !=3D y->section)
+> +		return x->section < y->section ? -1 : 1;
+> +	return (x->offset > y->offset) - (x->offset < y->offset);
 > +}
 > +
->  int arch_uprobe_exception_notify(struct notifier_block *self,
->  				 unsigned long val, void *data)
->  {
-> diff --git a/include/linux/uprobes.h b/include/linux/uprobes.h
-> index f548fea2adec..af5b633f92dd 100644
-> --- a/include/linux/uprobes.h
-> +++ b/include/linux/uprobes.h
-> @@ -230,6 +230,7 @@ extern bool arch_uprobe_xol_was_trapped(struct task_struct *tsk);
->  extern int  arch_uprobe_exception_notify(struct notifier_block *self, unsigned long val, void *data);
->  extern void arch_uprobe_abort_xol(struct arch_uprobe *aup, struct pt_regs *regs);
->  extern unsigned long arch_uretprobe_hijack_return_addr(unsigned long trampoline_vaddr, struct pt_regs *regs);
-> +extern void arch_uretprobe_restore_return_address(unsigned long orig_ret_vaddr, struct pt_regs *regs);
->  extern bool arch_uretprobe_is_alive(struct return_instance *ret, enum rp_check ctx, struct pt_regs *regs);
->  extern bool arch_uprobe_ignore(struct arch_uprobe *aup, struct pt_regs *regs);
->  extern void arch_uprobe_copy_ixol(struct page *page, unsigned long vaddr,
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 6300b216012c..9a2e9ce4e398 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -1748,6 +1748,10 @@ void * __weak arch_uretprobe_trampoline(unsigned long *psize)
->  	return &insn;
->  }
->  
-> +void __weak arch_uretprobe_restore_return_address(unsigned long orig_ret_vaddr, struct pt_regs *regs)
+> +static uint32_t mod_func_hint(struct mod_func *funcs, size_t nr,
+> +			      uint32_t section, uint64_t offset)
 > +{
-> +}
+> +	struct mod_func key =3D { .section =3D section, .offset =3D offset };
+> +	size_t lo =3D 0, hi =3D nr;
 > +
->  static struct xol_area *__create_xol_area(unsigned long vaddr)
->  {
->  	struct mm_struct *mm = current->mm;
-> @@ -2659,6 +2663,7 @@ void uprobe_handle_trampoline(struct pt_regs *regs)
->  		valid = !next_chain || arch_uretprobe_is_alive(next_chain, RP_CHECK_RET, regs);
->  
->  		instruction_pointer_set(regs, ri->orig_ret_vaddr);
-> +		arch_uretprobe_restore_return_address(ri->orig_ret_vaddr, regs);
->  		do {
->  			/* pop current instance from the stack of pending return instances,
->  			 * as it's not pending anymore: we just fixed up original
->
+> +	while (lo < hi) {
+> +		size_t mid =3D lo + (hi - lo) / 2;
+> +
+> +		if (cmp_mod_func(&funcs[mid], &key) <=3D 0)
+> +			lo =3D mid + 1;
+> +		else
+> +			hi =3D mid;
+> +	}
+> +
+> +	/* x86-64 can put ENDBR64 between the symbol and the call. */
+> +	if (!lo || funcs[lo - 1].section !=3D section ||
+> +	    offset - funcs[lo - 1].offset > 4)
+> +		return 0;
+> +	return funcs[lo - 1].ordinal;
+> +}
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[Severity: Low]
+Can cmp_mod_func() produce non-deterministic .ftrace_sites output when two
+STT_FUNC symbols share the same section and offset?
 
+Modules routinely define aliased functions at the same address, such as
+init_module and cleanup_module via module_init() and module_exit().  Since
+cmp_mod_func() returns 0 for equal pairs, qsort() leaves their relative
+order implementation-defined.
+
+mod_func_hint() then writes whichever ordinal lands at funcs[lo - 1] into
+.ftrace_sites, breaking reproducible builds across host C libraries.
+Breaking ties on ordinal in cmp_mod_func() (with key.ordinal set to
+UINT32_MAX in mod_func_hint()) would make the output deterministic.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-ftrace-mod=
+-weak-rfc2-v2-0-07fc86074f69@gmail.com?part=3D1
