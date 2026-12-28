@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463309;
-	b=dVgSgdPyDPaQkvtZlD35ZrNrolx9XERBkPoeomecM4PHszlgxGxwQIDYMqDQxKUnl6NU
-	 Br12wui5pd8u2op7yFwSEM9qnWYsjInxFTJ8EewYv+bd6UxMGGSHRpg0+mLmSApxHu3Q5
-	 PCRALpYPqj+EjrNVe5DfD9A6iTggTuUO2tYyRmTZBXAMtuAZKM8aXSGfewogUvZ13hje8
-	 vonliuPGReq/7k/QQrUI5GcdBLtTnXIR2RJJ4toc29gZUTuQXLYTnCmDWbUJ50J37GM5v
-	 LRdXGVZA6T6CPrbim13Al1yCgKmGNkXFWu/M1ve5zdWyEaLWI7sBLdFWYrDNJmJYvwQ==
+	t=1798463568;
+	b=gsL800HDQSYrSxXBE3TqhqyngyiB9TxCcco79slRZr9nH+z5175KcejLIiN1Sntpfxfx
+	 xMXy+qP2iH62c4WlkImO0n0N2carTh5fdzA3ikexWUPGlGDc4xkqxFWan9WaMVkQpgSwl
+	 kHXQtwYn1H7DnTWKvBLJDDp3JKyaiRLSjbtaRzLuwKVGwCC00UUQ9l3UFX1pC7/g1T6ph
+	 KuzSLUfGVIRkqoxG5hDQD9mJr5A+rXvSB1DOCxM6T3hvLztLP8iQ2+RHuvw137MyF+YJx
+	 oWZzGBvyAcrCcXVqijNde6rj9rdiwxbpZHuAwee0cJqek5QKVIoWwSgW5WgF/wqGWUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463309;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BbPvuHqYjHIYZdYUzSK6XXmgDZFDkQXvVbGwETW6pDE=;
-	b=OkZ3T2fN0dyCDjH6pX4lDxMFXtP62LFb8emWqVpsuVXl6gXlhOFsqMTXJdkLwtUXuu5B
-	 7YbP+MHaF+EZDV2bBoPrWjHsL7DTE9u30DVKqpY6nu0AGE8ds/gJoqoyxDDOyLR9wIipD
-	 TQyk52g9jU+JW+qwDVMnmx5+LP7qAZm86yCh/INCBoQdhh48BzQIxfHYOe6qxFVZXGVqc
-	 aU8QlsSSNxJAtF+r2HOBFYY6ttjz4CIaHBHoP/06b3iHxSqZktBHLZfpmXenEUYUI95ik
-	 Mu0vhC0Am+1kbpvyxsD5fd2l6IT/S6o00kS+/7Qsk7gBACAD536FgCmAo89EzHBb8AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463568;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=s+hwDoyAIkEevU3MKMRtDVCo+HYIqbzEK7+qKDH8r2M=;
+	b=tLGdVoPjXFF3m5CaFDrd/cT9NotOSdWZcW+sOO7N7ryrr8STE0UOBNf/3A18B0NfBJv7
+	 k11d1cG583B83jnBXesmz1y/sCRx+3KV5Z+1IuL692+EWEumkoIO/FFsitiPvR8GbdYFc
+	 wczCOVKvhB8I0ei6VU0oM78guknsEsdFmeVjXI5Cf2v/zY6vbBDQ/JuLuGIHM08y4zmuH
+	 hIxgNmOSGvjkbTj8sLuWaDlLHS4pN5/Gx2oazteytQya6mCywklD3/ogtc8MZJmLwuIPh
+	 adASLa28X0miag+tJ8MMwqZEaz5huyL/TiKJB7lKOa39XvP/noXgWeiuh0+ZWl39mtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAxx+dPV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KPV9z4KC;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCBD5606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4977B606A31F;
+	Mon, 28 Dec 2026 13:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4977B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAxx+dPV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1E61F000DA;
-	Mon, 28 Dec 2026 13:08:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798463309;
-	bh=BbPvuHqYjHIYZdYUzSK6XXmgDZFDkQXvVbGwETW6pDE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cAxx+dPV0DUdzsGk4rjK1lrQ91RhpWxPwopxBiHu8sSiXv187e3zQ5uP2v38f87f6
-	 PhjUckCOiPC8AoyATo13P2CNQKMDIcXayG/vfQp67dKMUt9wiGvJLWosLiZln9a5/K
-	 fkkNqmxuGo7rBthSBVPzxv27fZ0RdJ2htDsCZLymgeFEaIr/aCEWyvBN9WW3v/r04X
-	 H41iPGVHKfW7gMYP4MOXBMgZG0+VEmYaqUhj1Xv+YPoERKXLmV5iPT/c7ISLImB1PN
-	 ftsBIq1+/r+pv1ppbknarGlRPgsNplA7yk6cS0az+LQAiTAT/mUyCyG+rfkhUz1upC
-	 l9n9wEyFgRsbQ==
-Message-ID: <sashiko-outbox-290425@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/6] rv: Keep nested monitor states on reactor swap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wei Li" <liwei1412@hotmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <CY8PR19MB7009C66363E52CC23A99E5D5B722A@CY8PR19MB7009.namprd19.prod.outlook.com>
-References: <CY8PR19MB70093315D7763568F917867BB722A@CY8PR19MB7009.namprd19.prod.outlook.com>
- <CY8PR19MB7009C66363E52CC23A99E5D5B722A@CY8PR19MB7009.namprd19.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KPV9z4KC
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=s+hwDoyAIkEevU3MKMRtDVCo+HYIqbzEK7+qKDH8r2M=;
+	b=KPV9z4KCGZ4fJmup4TxthlwqEEJ6LAfLXiroxCzsWRIKwblRxHvaVXcAxuyppDNqLv+pS+0ig
+	LPmEtP/Sdb5QvbkEIO5XdgEdZ5/RUiJEjrc6PS6DwjUm+cChVXCjkcF06VjlwRawujwEhBEFt0b
+	Q1U3IjdFVlJIDBEeChKIQUU=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jycCq4Lw0z1T4ft;
+	Mon, 28 Dec 2026 21:11:03 +0800 (CST)
+Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
+	by mail.maildlp.com (Postfix) with ESMTPS id D4AD140561;
+	Mon, 28 Dec 2026 21:12:40 +0800 (CST)
+Received: from [10.174.176.104] (10.174.176.104) by
+ whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 21:12:38 +0800
+Message-ID: <c62fd02e-8a0c-4f61-b152-3adeb819343a@huawei.com>
+Date: Mon, 28 Dec 2026 21:12:37 +0800
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,124 +62,152 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 13:08:27 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/6] tools/rv: Parse the mixed enable state of
+ containers
+To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
+CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+References: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <CY8PR19MB7009CD286453BD7F1660DAA1B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <9726d5917977df7544654d84d6882b01eaff3749.camel@redhat.com>
+From: "liwei (GF)" <liwei391@huawei.com>
+Content-Language: en-US
+In-Reply-To: <9726d5917977df7544654d84d6882b01eaff3749.camel@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemk100006.china.huawei.com (7.152.185.214)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] rv: partial reactor swap and inconsistent state on re-enable
-  failure
---
 
-commit efcc990788ff2786cb5dba803009e252c3b6ef84
-Author: Wei Li <liwei391@huawei.com>
 
-rv: Keep nested monitor states on reactor swap
+在 2026/12/15 16:08, Gabriele Monaco 写道:
+> On Mon, 2026-12-14 at 10:49 +0800, Wei Li wrote:
+>> From: Wei Li <liwei391@huawei.com>
+>>
+>> A container reports "X" in its enable file when its children have mixed
+>> states. The rv tool fails to list or start such a container.
+>>
+>> __ikm_read_enable() cannot parse "X" now and returns -1. 'rv list'
+>> skips the container line and reports "error reading". 'rv mon' takes -1
+>> as a true value and reports a spurious "already enabled" info.
+> 
+> Sashiko complains about this, although it misses the point.
+> 
+> Here you say rv mon reports a spurious "already enabled" because -1 is true,
+> also 2 is true so it still reports the exact same, doesn't it?
+> 
+> I believe that's correct behaviour, if the rv tool skips enabled monitors, it
+> should skip also mixed ones.
+> The "already enabled" there isn't spurious, the error is (but rv mon doesn't
+> quite care about it, and that's ok). I would simply say something like:
+> "'rv mon' interprets a mixed state as a true value, so it prevents enabling
+> containers in the mixed state".
+> 
+> But move it to the next paragraph, that's not a /problem/ your commit fixes (the
+> behaviour remains the same), but rather an information on the intent of your
+> commit, that fits better with the results (rv list now accepts X).
+> 
+>>
+>> Add support of parsing the mixed enable state of containers. Show a
+>> mixed container as [MIX] in 'rv list'.
+>>
+>> Signed-off-by: Wei Li <liwei391@huawei.com>
+>> ---
+>>  tools/verification/rv/src/in_kernel.c | 40 +++++++++++++++++++++++----
+>>  tools/verification/rv/tests/rv_list.t |  2 +-
+>>  2 files changed, 35 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/tools/verification/rv/src/in_kernel.c
+>> b/tools/verification/rv/src/in_kernel.c
+>> index e6dea4040f8f..2c54a9a5c03b 100644
+>> --- a/tools/verification/rv/src/in_kernel.c
+>> +++ b/tools/verification/rv/src/in_kernel.c
+>> @@ -24,26 +24,52 @@ static int config_trace;
+>>  static char *config_initial_reactor;
+>>  static char *config_reactor;
+>>  
+>> +/*
+>> + * Monitor state. A plain monitor is either disabled or enabled. A container
+>> + * monitor tracks its children, may be mixed if only some are.
+>> + */
+>> +enum rv_monitor_state {
+>> +	RV_MON_DISABLED		= 0,
+>> +	RV_MON_ENABLED		= 1,
+>> +	RV_MON_MIXED		= 2,
+>> +};
+> 
+> Same comments from 3/6 apply here, you can drop the numbers (or keep only 0, be
+> consistent).
 
-This commit updates reactor swaps for container monitors so that each nested
-monitor is disabled and re-enabled individually instead of re-enabling the
-entire container, and propagates re-enable errors back to the writer.
+Hi Gabriele,
 
-> diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
-> index f57965b30de60..7119dd07cb4c4 100644
-> --- a/kernel/trace/rv/rv_reactors.c
-> +++ b/kernel/trace/rv/rv_reactors.c
-> @@ -181,15 +181,14 @@ static const struct seq_operations monitor_reactors=
-_seq_ops =3D {
->  	.show	=3D monitor_reactor_show
->  };
-> =20
-> -static void monitor_swap_reactors_single(struct rv_monitor *mon,
-> -					 struct rv_reactor *reactor,
-> -					 bool nested)
-> +static int monitor_swap_reactors_single(struct rv_monitor *mon,
-> +					struct rv_reactor *reactor)
->  {
->  	bool monitor_enabled;
-> =20
->  	/* nothing to do */
->  	if (mon->reactor =3D=3D reactor)
-> -		return;
-> +		return 0;
-> =20
->  	monitor_enabled =3D mon->enabled;
->  	if (monitor_enabled)
-> @@ -198,28 +197,37 @@ static void monitor_swap_reactors_single(struct rv_=
-monitor *mon,
->  	mon->reactor =3D reactor;
->  	mon->react =3D reactor->react;
-> =20
-> -	/* enable only once if iterating through a container */
-> -	if (monitor_enabled && !nested)
-> -		rv_enable_monitor(mon);
-> +	if (monitor_enabled)
-> +		return rv_enable_monitor(mon);
-> +
-> +	return 0;
->  }
-> =20
-> -static void monitor_swap_reactors(struct rv_monitor *mon, struct rv_reac=
-tor *reactor)
-> +static int monitor_swap_reactors(struct rv_monitor *mon, struct rv_react=
-or *reactor)
->  {
->  	struct rv_monitor *p =3D mon;
-> +	int retval =3D 0;
-> +
-> +	if (!rv_is_container_monitor(mon))
-> +		return monitor_swap_reactors_single(mon, reactor);
-> =20
-> -	if (rv_is_container_monitor(mon))
-> -		list_for_each_entry_continue(p, &rv_monitors_list, list) {
-> -			if (p->parent !=3D mon)
-> -				break;
-> -			monitor_swap_reactors_single(p, reactor, true);
-> -		}
->  	/*
-> -	 * This call enables and disables the monitor if they were active.
-> -	 * In case of a container, we already disabled all and will enable all.
-> -	 * All nested monitors are enabled also if they were off, we may refine
-> -	 * this logic in the future.
-> +	 * Update each nested monitor on its own. Children of a container
-> +	 * keep their enabled state.
->  	 */
-> -	monitor_swap_reactors_single(mon, reactor, false);
-> +	list_for_each_entry_continue(p, &rv_monitors_list, list) {
-> +		if (p->parent !=3D mon)
-> +			break;
-> +		retval =3D monitor_swap_reactors_single(p, reactor);
-> +		if (retval)
-> +			return retval;
-> +	}
-> +
-> +	/* Nothing to quiesce for the container itself. */
-> +	mon->reactor =3D reactor;
-> +	mon->react =3D reactor->react;
-> +
-> +	return 0;
->  }
+Accepted, has been taken in v3 too.
 
-[Severity: Medium]
-Can a re-enable failure here leave a container monitor split across two
-reactors and leave the failing child disabled on the new reactor?
+> 
+>> +
+>>  /*
+>>   * __ikm_read_enable - reads monitor's enable status
+>>   *
+>>   * __does not log errors.
+>>   *
+>> - * Returns the current status, or -1 if the monitor does not exist,
+>> + * Returns enum rv_monitor_state, or -1 if the monitor does not exist,
+>>   * __hence not logging errors.
+>>   */
+>>  static int __ikm_read_enable(char *monitor_name)
+>>  {
+>>  	char path[MAX_PATH];
+>> -	long long enabled;
+>> -	int retval;
+>> +	char *buffer;
+>> +	int enabled;
+>>  
+>>  	snprintf(path, MAX_PATH, "rv/monitors/%s/enable", monitor_name);
+>>  
+>> -	retval = tracefs_instance_file_read_number(NULL, path, &enabled);
+>> -	if (retval < 0)
+>> +	buffer = tracefs_instance_file_read(NULL, path, NULL);
+>> +	if (!buffer)
+>>  		return -1;
+>>  
+>> +	switch (buffer[0]) {
+>> +	case '0':
+>> +		enabled = RV_MON_DISABLED;
+>> +		break;
+>> +	case '1':
+>> +		enabled = RV_MON_ENABLED;
+>> +		break;
+>> +	case 'X':
+>> +		enabled = RV_MON_MIXED;
+>> +		break;
+>> +	default:
+>> +		enabled = -1;
+>> +	}
+>> +
+>> +	free(buffer);
+>> +
+>>  	return enabled;
+>>  }
+>>  
+>> @@ -343,6 +369,8 @@ static int ikm_has_id(char *monitor_name)
+>>   */
+>>  int ikm_list_monitors(char *container)
+>>  {
+>> +	const char *set_to_string[3] = {[RV_MON_DISABLED] = "[OFF]",
+>> [RV_MON_ENABLED] = "[ON]",
+>> +		[RV_MON_MIXED] = "[MIX]"};
+> 
+> And here, you can format it nicer with clang-format.
 
-Re-enabling a nested monitor can fail with -ENOMEM, for example in
-enable_nomiss().  Returning immediately from the loop leaves earlier childr=
-en
-on the new reactor while skipping remaining children and the container's
-mon->reactor update, leaving both reactors reported as active.
+Yes, I have made it nicer in v3.
 
-In monitor_swap_reactors_single(), mon->reactor and mon->react are already
-overwritten before rv_enable_monitor() fails, so retrying the same reactor
-write hits the mon->reactor =3D=3D reactor early return and silently succee=
-ds
-while the monitor stays disabled.
+The number of set_to_string[] entries was retained, as I noticed that
+removing them would trigger a checkpatch.pl warning.
 
-At this commit mon->enabled on the container also stays set when re-enable
-fails; commit "rv: Show the mixed enable state of containers" later address=
-es
-container enabled tracking, while the partial swap and overwritten reactor
-pointer remain.
+Thanks,
+Wei
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CY8PR19MB70093315D7=
-763568F917867BB722A@CY8PR19MB7009.namprd19.prod.outlook.com?part=3D2
