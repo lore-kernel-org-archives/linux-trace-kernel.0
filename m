@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442527;
-	b=oEr/aU0SoKrFTOQTH0HxI39OhYz1AdZHYj1SCbKVj9AqsqfJ3pJzB4n4JAROGi2iyWUA
-	 7mR/vKHBDYF+95QYHQJob0gBpLGwJ3vun4zCxPhS+GMI1OaV2bw6WobMHGZPh2CUL1TwC
-	 9AEE22/lkw/3Y+Z3aU7TDUFc1Do9YFbyOP34HPJwYAUk5Jeib3/+RXdaMAS/i7ROrkm3Q
-	 ILYSS30z/0jAVNEheOuY23DODevqLulN8TMLpGP9AUHsq1Q/+ayn70scQL1ieK12Ndt0m
-	 4FPcndbBbnEvjCFTD423Bl1YJ/vyGcDmALFDmsGnCHUagwEEJt19VmCLGOevDxBqLAw==
+	t=1798444838;
+	b=5GTIhLqFRGvZ9d8JgAAP7dcKK4NVUAciJol7J9YL0oy+qOnrIK2tjCSYwPjXwogG/j5X
+	 +KKQ/+mPu6Q4Ng5+3HqfzIalfaezzoh9ibWXfV/UhEWHDWUyUQtLvme8nVHHtMtfBxd5S
+	 eUbgCJgLgyOhRDL4brm6ejoRaCtYnIdjVsAzUKtEpKwSfciiEpiJWcBk7wMRvLHEpqNc/
+	 Dw7BNL+dUZ6rbNwySdEJbrDy/2pJbfJulAJXmA5+mYMswoGQg4PY8ghjqeac2fbx1syG9
+	 EkiCYKZNluBt4wZ7CkoM2sdK8lBldbWvioZ97n8VAnenRbCalNpQLn9H1USXw2x8QvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798444838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qseIrDHEKE/4E74KD6x3KHKMVn6nmsu0BCPHfBmQ2VQ=;
-	b=ey4qHgf62c6St01d61bdbbI8Xem7twdiEUck5Q7NqD+70YWTnA3rPReM4FQ2u+nSKPb3
-	 wzKaB+9/bgISBEeDualBH2W2CwYecsEXpnR6f9FuebJ/C7aB4GZSfqxGIkFsDQwPFkR6w
-	 ixlxO5psce56WIQhQVvE6M8KFVp5BN4yyB34fCJHeU65q0vVp5itC25Iq5EOichPAKQnL
-	 UXzcWiI9oNCTYZwBL6W6ZPiMn3CLEtLYx4LwItqVuSpOBxjiXDgsIFsraie6ypVD7hpQ1
-	 VpoLjejNxFLwj7PQSyg8etUMsoSyvKruDL9Ijmdma6rucXbOptYTxbqFcQ+8Liuf/wg==
+	bh=iJbqt4sMRf8Gj14NYAmorRW8ORwxkHLXS4OzSEMH1Ag=;
+	b=boSKSuH+fZysXAjXrTjrZZFNKl5jX7Bo1S0VRAr6wZPo7n/l9xaoGcnfFnPATYMOMIhN
+	 aL6SbRfq5JnCIblWSNPcQcAm5O8BLb8KB2eIER8ppeujY3/mNFogvUXKpK4Lz8YWtwym/
+	 o0hK/rQHcGgqWPEgG649JmdKEZZLP/5GEEV7M0Hc/QEfF18HLEUnVbbnDLM/ThZl4Dj7Z
+	 v8CHDW0xIU0teIzqw1HG9aDbtAxr+LGc9Pd9j6gChx4JNwdWzxEOGDaLtm+dmG4ILFtTk
+	 sKJXsOT6uQLgYdj6kU1srekAfgW+i6zWrVo+frLCtEzCE5QIPbpZSPHe5E5lcrbxi8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ioF93p/0";
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwetNYxP;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF61606A682
-	for <linux-trace-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DF61606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219D5606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:00:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 219D5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioF93p/0
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92106d5371dso70365836d6.1
-        for <linux-trace-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:22:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwetNYxP
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b589050416so3128300c88.0
+        for <linux-trace-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:00:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798442526; x=1799047326; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798444837; x=1799049637; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qseIrDHEKE/4E74KD6x3KHKMVn6nmsu0BCPHfBmQ2VQ=;
-        b=ioF93p/0qMR3TDN/sMMzjcXjRHyi4ICQOvAFhMCJANwnEHPZrfXe4k0n/Y713XHytJ
-         DUccOjHB3YxmSEkJY++wwXMhi9Ls9NQA5K7b6sCBfGtlgJobMWbH7Z1TcKU7Wf1igc9F
-         dKhKQKaAIw6OMfGAmY72be2MSMBIseBMBYqoSsssE0LfBFcXyxLLZlRFPBuYtxbnSloi
-         0ChLYrJn1/y7uF1ewRM9JhkHRfHRLp1lHn05mq8tMJvZ3NfLfGnoicY9bupE/06mMY0w
-         jg+WoQ7yaveMPw9SRXHHR/exE8aclSTOWe6clijwydxgx48YL96i/lqPBl3B2RvGaNud
-         B7tg==
+        bh=iJbqt4sMRf8Gj14NYAmorRW8ORwxkHLXS4OzSEMH1Ag=;
+        b=GwetNYxPSCEw8zkFfenbqretO0xcJaWWMrr8ZSogCeMyoCNqUcAqW34FU7/Gt3aUu7
+         PeRbLzbfiSxHabliq+odEsGF3JCU5e18ekKlt/u0WlKk7O9e4ZCSxlxycy+u3lnKoKfs
+         TP9j2BAkL2m98bQrJLi159BZMmnocTRCvEI7V5gLo3wb+Bkjy5XUgvT4G70lXGjhtzX+
+         52siZyiTobJxkk6MQl98CYVFIvbIAbcjfmJFs+LMkpd/KPU4FI/P5sq3LzMv8hBS8WD6
+         N6iKcarVsqrRZDLv9hCxqYnEaT0KsobqfCdnrTqnOvyUIl5nhQiy2ITnVbHtz8zmNpGF
+         zjCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798442526; x=1799047326;
+        d=1e100.net; s=20260707; t=1798444837; x=1799049637;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qseIrDHEKE/4E74KD6x3KHKMVn6nmsu0BCPHfBmQ2VQ=;
-        b=EMLvsf4WG3Y19dAfcH3Dqx3kiwvaaUByYOkIDisfh8FxGn5ejGWjPgnvrqGm63eLdu
-         DkaiMGKMeK74PGZG7J3MK+qHgIEmVm3PdTjPjrVOgZxC2eYcFbNcwC2N2Cv1IXOYL8QW
-         1dDq7CCipmpMJGetth/Z082l2loUpYPj4t8uHEgqAykHw0V1ha2meVXKogA9Y2OKeCIs
-         Ck6gXw2KZ9QC+HSVZ/46ZTPhIw8c1NC42k7cijfdwYeyfw10TKLTKKP/47rG/QYu80SI
-         mlYaMl/1wVY+aUsoiX6YLvbifBGejo8FlfjGnuXw7kje2DKrrprz0tYZyUcte0ome/Lg
-         VHug==
-X-Forwarded-Encrypted: i=1; AL+hErFGnu4UEOrAavqtzLXaPsABpOQkIjs79PZXGo/GVxnoeyMJzVkuTXTGLmfr5+gYTQexk07M16xMuEos90O5ZirAJGI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEul8lSG8zkmDfjEK1Aj3tfpCn8IejVq1rvsFiSiv1Rzy2zgoni
-	tw4u+zufH1gRBcfotb7QC0rVzOS1jt+pdIixmSkH1Mox2eaOeBrohGh8
-X-Gm-Gg: AZFdTZdcfIEk2N5DdJFlpNGErW/J5JpJtr5sjRgrhQieUDNhBxsUHMGYT8PHO1YBBk/
-	QnLaZGTwrEpC81UrzrepsLeCC3RZDQLydAtmuYWQfKWSgKJCs6n0PLNMyVeGiYZwoWXxVR9jGoH
-	LoGpTw6egmzJDzUl0ttNM57Z1EluP5A+XxH1gCtExlldeuUbTEMirrRxQvl1iCs9flKlw82g2sd
-	9DNWSPc1lGIeXEwr1h/4/YMR0aRwmuGfGiwF9mFQhzndxuYXbiiyYNaWs0jev26V/ylFH9FG6Bc
-	jHzvbIPxrltrQadgLHOlg5gL5WsbWy4IsqsPvViYcqfZlucavNqCkqq+LbqgSQec7UTVZNRA1oN
-	o5a/Cgj/Vlei0x1QtKe6Rxw0tO9A/o6hWtXP5O64QGKxayLJsDp6v1P+c+F2z+ltGEImIbpJUlZ
-	sbPeBQ7YQkUKED3sCBXTGom4/0t1qq5s7q9VCugAV6FoWfWLYxAGo1KPeeazrOjYFBlAzZf+EdP
-	gP4Esq50tYuwXTceVcswWIhmq+h53Jek7uXbY5ET2b+Xry34+GZ8cRxQPRORUkYOAUIJNHAL8jR
-	VjI/x7pRXzgcU6j0lmv2UFlHm9N4t0Ze1hudcPaMAdULlIAQQvmooH4BshgxoMSEOmKv3EIZVRP
-	z9dJBa/oPO/60u5vCCzVE8EWBkGd1
-X-Received: by 2002:ad4:5ccb:0:b0:926:4fa4:b2dd with SMTP id 6a1803df08f44-9264fa4b49emr271299676d6.8.1798442526357;
-        Sun, 27 Dec 2026 23:22:06 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5b2bsm225052076d6.3.2026.12.27.23.22.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 23:22:05 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
+        bh=iJbqt4sMRf8Gj14NYAmorRW8ORwxkHLXS4OzSEMH1Ag=;
+        b=KWkpeoD3Nhwx/AepafwZJgjWYSO2b4oB++tWQTTwg/E6fyB6yAOvlfdWeIHpd4ll6P
+         6+QGVjY1bTRSos5H1MnZTR5zE4uRs6C0PnWGgcVZAcaTeLxw9ttnsOqqhgkxk9YiF9xf
+         uhsfo+26BVkJF/WWv7ecjutRX/SmhiEpylsIkVfyD9RFy6jFUNewr+VnVVwxNj8V15QH
+         8WgPLcDVWBcltRm1kxCrgWLqSS00r7d+6e0kpTrQjIbFRynm75O+Ysp/BVsn6Lw58/Vn
+         7cWjpkxATldptXiWRWClhsk2ecNWlKlIdia1/a+1GSK2w9iehCDACPMBVqF0SxT6IhEx
+         guMQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+ohpkY6D9y0E6PrywdtQiogRhpCqSUilLT+L20cA99jnic9ZuJDaNOTzgTop94nQWTJDbgUHB0d376dHZxXXzaG8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF364yR7ivA233WgBuB29ZWPIZSykiINtLyYPYpw9g7OESHMquz
+	sKUkagfQy78n/jwudFKDnWEHCSp4z3Oq7KP2cHG5YQrIUWbSkSYgvGIlUkIVkQ==
+X-Gm-Gg: AZFdTZfNOmnnvFAb6KYNT4pwbfxVMpGfF8OJIuuHSLUB+7YQSreRI9rk1QIheoDW2Kz
+	DHU7PhYH2QSmfhFvKlDxj1oZAlXxq4VBHnclOYCOEdkU9/XDUQfPV/6rP5Z6PxrgdJW/HA4EY+Q
+	6mkLNSSb4/LLKRVylzrnOTz95Ea/alzZuVVjP5DCrC8VJxkIDYE4lzDFElbsfWoT7/74QbT5s94
+	IEvoikD7ekCdwSa5Ajxiwn+5u6kJ6CIlmOSDchq+xKHK/SqedNSgXe8NwpUz4LINA/XMBuWKlHk
+	4KqYdPPZhH8unahjybnwFW2yVvsTVenwqaJtxRqhxIoCdy19Y0aG5BIl4HmWXkzF0mlSsO89XO6
+	BZWzQdj0V5YBmYubkbK3Ss6WVgu3uxgTYGTieBe1sQOPh/Osecdhi4SW7zRfpOTWXIhcrMZFegp
+	GC3F2qqpIykgz3v2PlESwA/vkTEjoS4nc2X7DWJXhmd8WbFYH+GRNqwLK8i13taZr2PEhGJEla6
+	jhHtWhpd3FmlBgbump3NnoXpCgQASXfmhm+VknmovjFPjXt3c7ocep20Wn18NV9A4fEY5bmM6Y+
+	teHNU0kzOmZV5Os0MUMuIVWWpzmnVkegW19qjVWlyvQLww==
+X-Received: by 2002:a05:701b:4506:20b0:1b7:8093:dd17 with SMTP id a92af1059eb24-1c9b210df1cmr17096423c88.1.1798444836978;
+        Mon, 28 Dec 2026 00:00:36 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm80810824c88.7.2026.12.28.00.00.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 00:00:36 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Beau Belgrave <beaub@linux.microsoft.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] tracing/user_events: Propagate copy errors in user_unreg_get()
-Date: Mon, 28 Dec 2026 15:21:54 +0800
-Message-Id: <20261228072154.43559-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+Subject: [PATCH] tracing: Free trigger reference on enable failure in register_trigger()
+Date: Mon, 28 Dec 2026 15:00:31 +0700
+Message-Id: <20261228080031.3664881-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -100,57 +99,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-user_unreg_get() checks the reserved fields of struct user_unreg
-before checking the return value of copy_struct_from_user().
+Both register_trigger() and event_enable_register_trigger() invoke
+data->cmd_ops->init(data) (which increments data->ref) before calling
+trace_event_trigger_enable_disable(file, 1). If
+trace_event_trigger_enable_disable() fails, they remove data from
+file->triggers and return without calling data->cmd_ops->free(data).
 
-When validating an oversized structure (sizeof(*kreg) < size <=
-PAGE_SIZE), copy_struct_from_user() can return -E2BIG or -EFAULT
-before copying anything into the destination. Without automatic
-stack initialization, the reserved field check can then read
-uninitialized data and turn -E2BIG or -EFAULT into -EINVAL.
+In event_enable_trigger_parse(), the caller already holds a reference
+via event_trigger_init(trigger_data) (ref = 1), so init(data) bumps ref
+to 2; on failure, out_free only drops ref from 2 to 1 via
+event_trigger_free(trigger_data), leaking trigger_data.
 
-A short copy can also leave a non-zero reserved field in the
-copied portion of the structure. Since copy_from_user() zeroes
-only the uncopied remainder, the reserved field check can mask
--EFAULT with -EINVAL.
+Call data->cmd_ops->free(data) in the error path of both
+register_trigger() and event_enable_register_trigger() when
+trace_event_trigger_enable_disable() fails.
 
-Return the copy error before examining any fields, matching
-user_reg_get().
-
-Fixes: dcb8177c1395 ("tracing/user_events: Add ioctl for disabling addresses")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
-Tested on x86-64 QEMU with GCC 15.2 and Clang 21.1.8 + KMSAN.
-The partial-copy test returned EINVAL in all 64 runs before the
-fix and EFAULT in all 64 runs afterwards with both kernels.
-All seven user_events ABI selftests passed before and after.
+ kernel/trace/trace_events_trigger.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
- kernel/trace/trace_events_user.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
-index ed6944bf7..ec55d35c7 100644
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -2659,11 +2659,14 @@ static long user_unreg_get(struct user_unreg __user *ureg,
- 
- 	ret = copy_struct_from_user(kreg, sizeof(*kreg), ureg, size);
- 
-+	if (ret)
-+		return ret;
-+
- 	/* Ensure no reserved values, since we don't support any yet */
- 	if (kreg->__reserved || kreg->__reserved2)
- 		return -EINVAL;
- 
--	return ret;
-+	return 0;
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index 34943c648fa8..b82875167954 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -726,6 +726,8 @@ static int register_trigger(char *glob,
+ 	if (ret < 0) {
+ 		list_del_rcu(&data->list);
+ 		update_cond_flag(file);
++		if (data->cmd_ops->free)
++			data->cmd_ops->free(data);
+ 	}
+ 	return ret;
  }
- 
- static int user_event_mm_clear_bit(struct user_event_mm *user_mm,
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+@@ -1899,6 +1901,8 @@ int event_enable_register_trigger(char *glob,
+ 	if (ret < 0) {
+ 		list_del_rcu(&data->list);
+ 		update_cond_flag(file);
++		if (data->cmd_ops->free)
++			data->cmd_ops->free(data);
+ 	}
+ 	return ret;
+ }
 -- 
-2.53.0
+2.25.1
 
