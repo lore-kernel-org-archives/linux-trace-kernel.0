@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376503;
-	b=3n/57b4hxVESPCfvJT3JT7MrHHKEjAwO6kihtlp61pjefdFI6FwBpFzcz7bEdK3/j+MZ
-	 BgXOzb8+Cg5XUoduygvpkrPEAdFl9bYNFrbXtLiIfh3lvUh5aVn7m3bzhZRSZRC8FcmuE
-	 MMjBpAdgFdWF2q/aAyhQFPiC2zMq+uyfkT+bpo1OQ0qnoGckHiiVgwWYyUqGApYSGHgSU
-	 Xnqk42FKm61LJv4CXLPdvqG2emVHzF8bIjmrWFwV1n8BtwS11a4XjHIuPKEtzFEvbRwIG
-	 4tigUmwMWpJp/k+YvBNqR9l42HTXHIcy/+HNYWEubmmRL7eat2DxQW246I52gAfgP0g==
+	t=1798421653;
+	b=b+QXQqaZxIXH+SOY+oARNGULgoF6afDjwjqMAxNMdpOPcapLBaZTqN+lFA2wjDeKKVJj
+	 5SOElnt1FGr7r/DRhTz7vlAbSugRRqzUOBrh5fVFOO/EVvOBY9Zo46o2HW/5qqHdlhglS
+	 kdAaDkJODHqyljIVRfL4mLVmKVoN0vHVIcL7TmdY5Kmc0pjkI5Y+uDoi2n1r/6zUHH7lI
+	 PpqzfqP0tQ118mcgVpDFrAzaJ7c9yXG9JDkoasszUpBTQdDS38YYkEvJr1mq+m0VOJWXf
+	 4n+Lo/tjRCySBD8H5lKH3IP0LX7UFTEt2oKE2UgNFwbPOzC+NINnEmGdNjVJmCD4pSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376503;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qmLCF7sni+JMqYGvLJ9kJS8bBCoU2HWCbcgdFDzMuv0=;
-	b=1Xlaiqc1A0+ub/Eb9HbOmXqLQzcaRYKefPssXAP04Lcdrd5O4Nz6wwp1dj4DDlucT5LN
-	 kNv9JNgvzzIPaMMOnf7gzB82LyRvqGAU7AWFx4vjh29muI1rSFdlL6Az0J1y9cWnKphVB
-	 1pRgCuag5uouQ/65ar5DEhdEN8pGzY98dJEzHYq51JkAmZran7eE4mw700EADUnPYsTOJ
-	 jyFty8sqmuixuVDYtQxqdVFkdBS4I0A0ZOoflpFveH1VibX6A+OQfXc8Gt8svZNIUPSwZ
-	 Z5rLRgxyMKHMNxWGdI39MCwmZIT06N3A7cn6bj/ddcpci5xd9r4g1dLy9g7/ecEkVpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798421653;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VC+FVIeXrKnJpEobAb5jBdu1ute3+dCIEm0Pi87YzkM=;
+	b=OKj3CrfsFdXTxp/RsxJ8MzjrosA43Ov/O95ARVeSe89k61znWbUz55CJy9WBmJOh6zmM
+	 B7Z8RG1xAqbYjKi/pGxPdnUajsX7qa1YEexC2ZiciQEMn5azKQn6JYZ6ZRUL+UMeQd92l
+	 9wNKqWefz2XOyTSYUZK4cOBJ9vdMwE6VL/rNv3twdokRLA4vTHF2hshSqwAkKCNW3gNm+
+	 FFjSoZLSX0MMk6ZOTDM3HqFzP77mYiZvXf7Pyct2y8n6VtkUhB98bIhHRQdNoOEgBF3S6
+	 PvgUwMOi1HsjP8+8jvf35RmU2h8gSEqeWhrgiqx+XaMKfZhfto6PMGE1D1v/DTXBXBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbI7cJdQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGKef9xN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC9D606A334;
-	Sun, 27 Dec 2026 13:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C31606A31F;
+	Mon, 28 Dec 2026 01:34:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbI7cJdQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7031F000D9;
-	Sun, 27 Dec 2026 13:01:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798376503;
-	bh=qmLCF7sni+JMqYGvLJ9kJS8bBCoU2HWCbcgdFDzMuv0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hbI7cJdQ/Jx8/FmJ0jLiKgskxusZ2JGf+qdaKMNbZ4zXQ0ys2x5uMarg9DuKEQVrq
-	 z3+KHrgXnQ886wtB5nbZ19tEYnkixawF5J1KEh80uXtZFAW4vvZRv5eKsvmQ3FFSkU
-	 3VtanBf1Y7citMoX5VKe96rQLg9rDTUZz8chNg08=
-Date: Sun, 27 Dec 2026 13:46:48 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Sangmoon Kim <sangmoon.kim@samsung.com>
-Cc: rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-	rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, ast@kernel.org,
-	daniel@iogearbox.net, andrii@kernel.org, hk416.an@samsung.com,
-	soohyung75.lee@samsung.com, bpf@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] driver core: add device_shutdown tracepoints
-Message-ID: <2026122725-procreate-accurate-4972@gregkh>
-References: <CGME20261227120136epcas1p215387db1cd7ca5425011237734386d1e@epcas1p2.samsung.com>
- <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGKef9xN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8A71F000D9;
+	Mon, 28 Dec 2026 01:34:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798421653;
+	bh=VC+FVIeXrKnJpEobAb5jBdu1ute3+dCIEm0Pi87YzkM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oGKef9xN2+xjkGfDYCANpmq2WftQl32rA/6VUYfl7IzlrWEeN9Mo9ZqX8IxxJk/Dk
+	 UxSQoQWYUFmPrcE1SkmYXOWUurOHBiyIM5crt9ERicw/bGQDzFP3+xE99f73/7pur5
+	 ZNBSiUJPlQ0lo1amGnlgDEwp5ox8OG4nGzAdI5hgdCTMcyoG/6K/xpUVfcWEKDlhW3
+	 Ei7VciKm/9ONGtDL5BAbID9yBdCgKhqYuDbBsdBNjY9kO2ADFOWZeU5bPYGxuKw9Ek
+	 7ZMeUCJjguMy9YXIRAyvspPIEIHQwwbrQe0oXTEeV5Y+pad636qOOryTL4gPHWiBiB
+	 YVdSvGscCJAww==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: daichengrong <daichengrong@iscas.ac.cn>, "Oleg Nesterov" <oleg@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, "Oleg Nesterov" <oleg@redhat.com>
+Subject: Re: [PATCH v2] uprobes: Restore original return address in uretprobe context
+Date: Mon, 28 Dec 2026 10:34:09 +0900
+Message-ID: <undine-1798421649126834221-054c2dfcce93e254@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20260810080140.96587-1-daichengrong@iscas.ac.cn>
+References: <20260810080140.96587-1-daichengrong@iscas.ac.cn>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,45 +58,99 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 09:00:55PM +0900, Sangmoon Kim wrote:
-> Add device_shutdown_start/end tracepoints so that a hang during
-> device_shutdown() can be attributed to the device whose shutdown did
-> not complete: the last start event without a matching end event
-> identifies the device, its driver and its parent.
-> 
-> The shutdown phase currently has no ftrace coverage: pm_print_times
-> and the existing device_pm_callback_start/end events only cover the
-> suspend/resume callbacks. These events mirror device_pm_callback_start/end
-> and are consumed the same way: live tracing, or post-mortem analysis
-> of a persistent ring buffer (reserve_mem / trace_instance) after a
-> soft reset.
-> 
-> For example, attributing a shutdown hang from a persistent buffer
-> after a watchdog reset:
-> 
->   device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
->   device_shutdown_end:   gpio-keys gpio-14
->   device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
-> 
-> Here foo-dev has a start event but no matching end, so the shutdown
-> hung there.
-> 
-> The parent argument of device_shutdown_start is marked __nullable for
-> BPF, as device_shutdown() passes NULL for root devices.  If the named
-> tracepoint template cannot be resolved, BPF falls back to the unnamed
-> btf_trace_ typedef, where the suffix is lost; the event is therefore
-> also listed in raw_tp_null_args[], mirroring device_pm_callback_start.
-> 
-> Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
+Hi,
+
+Sorry, I found this is not picked yet. This looks good to me, especially
+non x86 arch. I would like to pick this and make another series to fix
+this leakage problem on other architectures too.
+
+Thanks,
+
+On Mon, 10 Aug 2026 16:01:40 +0800, daichengrong <daichengrong@iscas.ac.cn> wrote:
+> uretprobe replaces the original return address of a probed function with
+> a trampoline address to capture function return events.
+>
+> After the trampoline is entered and the uretprobe handler completes, the
+> original return address needs to be restored in the user register context
+> to keep the register state consistent with the state before probing.
+>
+> Add an architecture-specific hook for restoring the original return
+> address during uretprobe handling.
+>
+> The initial implementation adds support for RISC-V. Other architectures
+> keep the default empty implementation until their corresponding restore
+> logic is implemented.
+>
+> Signed-off-by: daichengrong <daichengrong@iscas.ac.cn>
 > ---
-> Changes in v4:
-> - Add device_shutdown_start to raw_tp_null_args[]: the fallback to the
->   unnamed btf_trace_ typedef cannot see the __nullable suffix.
+> Change in v2:
+>  - Rename arch_uretprobe_hijack_set_addr() to arch_uretprobe_restore_return_address() as suggested
+>  
+> v1: https://lore.kernel.org/all/20260717082331.27058-1-daichengrong@iscas.ac.cn/
+> ---
+>  arch/riscv/kernel/probes/uprobes.c | 7 +++++++
+>  include/linux/uprobes.h            | 1 +
+>  kernel/events/uprobes.c            | 5 +++++
+>  3 files changed, 13 insertions(+)
+>
+> diff --git a/arch/riscv/kernel/probes/uprobes.c b/arch/riscv/kernel/probes/uprobes.c
+> index eb177d0ce8ab..90ed8596e73f 100644
+> --- a/arch/riscv/kernel/probes/uprobes.c
+> +++ b/arch/riscv/kernel/probes/uprobes.c
+> @@ -139,6 +139,13 @@ arch_uretprobe_hijack_return_addr(unsigned long trampoline_vaddr,
+>  	return ra;
+>  }
+>  
+> +void
+> +arch_uretprobe_restore_return_address(unsigned long orig_ret_vaddr,
+> +				  struct pt_regs *regs)
+> +{
+> +	regs->ra = orig_ret_vaddr;
+> +}
+> +
+>  int arch_uprobe_exception_notify(struct notifier_block *self,
+>  				 unsigned long val, void *data)
+>  {
+> diff --git a/include/linux/uprobes.h b/include/linux/uprobes.h
+> index f548fea2adec..af5b633f92dd 100644
+> --- a/include/linux/uprobes.h
+> +++ b/include/linux/uprobes.h
+> @@ -230,6 +230,7 @@ extern bool arch_uprobe_xol_was_trapped(struct task_struct *tsk);
+>  extern int  arch_uprobe_exception_notify(struct notifier_block *self, unsigned long val, void *data);
+>  extern void arch_uprobe_abort_xol(struct arch_uprobe *aup, struct pt_regs *regs);
+>  extern unsigned long arch_uretprobe_hijack_return_addr(unsigned long trampoline_vaddr, struct pt_regs *regs);
+> +extern void arch_uretprobe_restore_return_address(unsigned long orig_ret_vaddr, struct pt_regs *regs);
+>  extern bool arch_uretprobe_is_alive(struct return_instance *ret, enum rp_check ctx, struct pt_regs *regs);
+>  extern bool arch_uprobe_ignore(struct arch_uprobe *aup, struct pt_regs *regs);
+>  extern void arch_uprobe_copy_ixol(struct page *page, unsigned long vaddr,
+> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+> index 6300b216012c..9a2e9ce4e398 100644
+> --- a/kernel/events/uprobes.c
+> +++ b/kernel/events/uprobes.c
+> @@ -1748,6 +1748,10 @@ void * __weak arch_uretprobe_trampoline(unsigned long *psize)
+>  	return &insn;
+>  }
+>  
+> +void __weak arch_uretprobe_restore_return_address(unsigned long orig_ret_vaddr, struct pt_regs *regs)
+> +{
+> +}
+> +
+>  static struct xol_area *__create_xol_area(unsigned long vaddr)
+>  {
+>  	struct mm_struct *mm = current->mm;
+> @@ -2659,6 +2663,7 @@ void uprobe_handle_trampoline(struct pt_regs *regs)
+>  		valid = !next_chain || arch_uretprobe_is_alive(next_chain, RP_CHECK_RET, regs);
+>  
+>  		instruction_pointer_set(regs, ri->orig_ret_vaddr);
+> +		arch_uretprobe_restore_return_address(ri->orig_ret_vaddr, regs);
+>  		do {
+>  			/* pop current instance from the stack of pending return instances,
+>  			 * as it's not pending anymore: we just fixed up original
+>
 
-Please slow down, there is no rush here.  Take a few weeks off before
-resending this properly.
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
