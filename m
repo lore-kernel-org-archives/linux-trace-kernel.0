@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511217;
-	b=JWsoIlogFtY0jgFPY1y41Lx8hphOlK7y+OSOdfZNRJ4ADoVHgJalH2SE03ASsEqDKZ0X
-	 FBC/lVVm85T5j76oXo/3zP7s244we/yHFxTdkHqIkZeNieevnCELl8JYe/6eikGs52y2y
-	 spwRBQYNxM78ZB4PTZTPHJMlgcYWxIbxapENJdQu60zdJU7oCdWU4Cc3qQZxQaIy1GTsC
-	 WZGzQ5pabPcHvsjOlDR1Mt7GzELmICToCSQAGswI4dT1OETMziZyRq42ueHkgab7mymOn
-	 0BGNH9Jx7QYvXt4p+lZu6vkJz5IkQew5safFA5CNffWDi0vKlhVEY3+WP2qAGdyaglw==
+	t=1798511218;
+	b=ZRth7r6QHo1ZDOM2SgbWCbO86CWuakmHoo9FrzjC8E7PpkDVC0X5jv8gAQ2pvMyDMA0E
+	 4ckAK45hig0KXG6ReNouR80NeQ+QAhniuCyJCUtJPXIWjyUjPlV0kJHN5RZDSNm0Rdp7L
+	 kXqG0F/F8rE8MP3zIW1WdrZ74+H6QPMpvX4IGz6bL5s9BCIEze8RwX52WmOPdu7Do6wvq
+	 bQpn49bPdIO6DAOKMdzZZZUmaRh6/p12cVEZxupECSACkT10CNgJhnCmZ7v8X1Oq32PpB
+	 UJiH9Wa9VgLXslVoQhkwP+5Trny5lopqqfUQOaV5TYUnePHWTFgZwEnHJ9ZuGzTGxew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QZ4gQnYxRcODshm06ovDEzUOQI1zVZH84m8i89olrfs=;
-	b=WxZ+p+GkS7N5kozn3D7wuN1vUW0CkgduK62lkjxzlp8D11KohuBoVDzf6jClwnMRLENx
-	 gGYCkLAoCs9gXsbSZW+Dgbk6lfrHqvkfuI9wbDm9g8Q50lBgk+t/Tw+Ywa3wJ6Xrg+1Qh
-	 6aPNtxBny3xUGIDD5op2P+xVGawXuEnszScKbAf3Fn0lFhAFBYQKjzsfTNXNPLLKr59Mm
-	 8XRitOkDNl3ATgLFZFG1H1kWBcwePyU4Wb4Wtteac5C04KjRoWB423cwkujIO7W8h6JZf
-	 g7Cowgw+BgQkys5qgf9E1wfnTASmLKFdtMrz5DYmDsvxVH5r3X6BKky+ybrGrL+8lhg==
+	bh=RLSUyfBHeSfE9ow7XcvcxRScigz1AFKiMBtrp+AJWkY=;
+	b=mNODROpHoGNxVwXoGao+OWkrnuD6TXXEyPpwiPGeNOn2/5t0S1WJ6n74LtjGFR/ASiUD
+	 pQc5xINMH4ue7EqTradYhnCzko036sUltbcDOAhsiwqVclSQkYzKY8KnSJSgLugL93oUr
+	 iYxIun8tNW/BFPBovZ1bhIjgqjA0RoshgOvd++DAt3sFi+wwtTpxk69vqFe89B2zqekkN
+	 zakAApQqXtr5izY0y6ylvqJRPt6HEB2StzlmdjzTwgOfCD/AIROVk6m3xb5hgclt4AMap
+	 3k9lknB366VD0HXAfA5ZwvKWypcD/qiRJldpSFA/OuVqfrzy7Vv0BzGBPKy2rokjtbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHKMW7GA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ke7fXQa2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE4E606A68A;
-	Tue, 29 Dec 2026 02:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37EF5606A683;
+	Tue, 29 Dec 2026 02:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHKMW7GA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1681C1F000DC;
-	Tue, 29 Dec 2026 02:26:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ke7fXQa2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F581F000D9;
+	Tue, 29 Dec 2026 02:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798511216;
-	bh=QZ4gQnYxRcODshm06ovDEzUOQI1zVZH84m8i89olrfs=;
+	s=k20260515; t=1798511218;
+	bh=RLSUyfBHeSfE9ow7XcvcxRScigz1AFKiMBtrp+AJWkY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lHKMW7GAev4hCg3leZyF9WPLGEpmrfBArTjbTLKHsaximOlOiw/X4p/164jdZOZld
-	 9XaPYBBIYbMtyn+EDxkYG6+E+8YszeCHi9wH6MzU2OB8Ish6SVJ5UnRdIbKQ2NjzCf
-	 Wi3hPwUczGvRWEq6wK16whdP1pv8TaPl2KzgNr4yyB51sQve/C0XyBzv8/BOXyoklF
-	 l8Ch9b4Ce2XIV/lO8P+8oTodD6K6HSJXI91Yo9djgZYz7lMbVzYtrM05HikP6W1gRM
-	 MTKk9b51yPSbO+Rw+W5TWBRex9G/b5mfEAcep5rjboh8chCzOqb+anye1hon1zf7ur
-	 o8gmSAGGhJ2ig==
+	b=Ke7fXQa29zXw4A6vxD29uzgA3Pfu/OdEPqEBEF01CCOz40zOliItO+8KP9HdQ5QeS
+	 +f3j9o7KtCrV593oWQP+RL6h7sH7w+z8PbLIFiDyV1gwI5ap7t31e46qGxHaRh6/GG
+	 cCDz8CNmKXGQLgaWQV5jm4MOhOOS60F7JyDAhvdZXdvo/XNoAKupgQIBwAC7i1707c
+	 wjXWgG7jrEDL0TfWggS6LOGz25OM+2w2mz1AnM/g403B15YEIl0gWaw2boJkzxXnrU
+	 tNLKS080vK4dGtlngWkcTtk0ukNhGih9UM8lg/tiIxqZFz6Wlf4a577TqfNuWxWRAf
+	 h5mUNwZfzs5JA==
 From: Sasha Levin <sashal@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
@@ -48,9 +48,9 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	linux-trace-kernel@vger.kernel.org,
 	Sasha Levin <sashal@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/4] tracing: Fix deadlock when an enable_event function probe is removed
-Date: Mon, 28 Dec 2026 21:26:50 -0500
-Message-ID: <20261229022653.1252141-2-sashal@kernel.org>
+Subject: [PATCH 2/4] ftrace: Free only the new functions when ->init() of a probe fails
+Date: Mon, 28 Dec 2026 21:26:51 -0500
+Message-ID: <20261229022653.1252141-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229022653.1252141-1-sashal@kernel.org>
 References: <20261229022653.1252141-1-sashal@kernel.org>
@@ -65,155 +65,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Removing an enable_event or disable_event function probe hangs when its
-event is still soft disabled and is a kprobe event on a function entry
-or an fprobe event:
+When ->init() fails for a function of a new function probe,
+register_ftrace_function_probe() calls ->free() with an ip of zero,
+which frees the data of every function of that probe_ops, and clears
+probe->data. If ->init() fails for the first new function, it only
+clears probe->data, and the data leaks. The functions that earlier
+commands gave to the probe are still traced, but have lost their data.
 
-  # cd /sys/kernel/tracing
-  # echo 'p:myevent vfs_read' > kprobe_events
-  # echo 'vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
-  # echo '!vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
+A traceon or traceoff probe with a count then crashes the task that
+calls its function. With failslab failing the allocation in
+ftrace_func_mapper_add_ip() for a second traceoff command:
 
-  INFO: task sh:400 blocked for more than 15 seconds.
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:ftrace_traceoff_count+0x2f/0x80
   Call Trace:
-   __mutex_lock+0x5ea/0x1400
-   unregister_ftrace_function+0x2d/0x270
-   disarm_kprobe_ftrace+0xc8/0x270
-   __disable_kprobe+0x343/0x4a0
-   disable_kprobe+0x26/0x50
-   disable_trace_kprobe+0x22a/0x2b0
-   __ftrace_event_enable_disable+0x3ce/0x530
-   event_enable_free+0x98/0x1b0
-   unregister_ftrace_function_probe_func+0x7b0/0xa20
-   event_enable_func+0x12a/0x4e0
-   ftrace_process_regex+0x1d7/0x250
-   ftrace_regex_write+0x163/0x2c0
-  INFO: task sh:400 is blocked on a mutex likely owned by task sh:400.
+   function_trace_probe_call+0xb6/0xe0
+   __x64_sys_personality+0x9/0xb0
+   do_syscall_64+0x15d/0x480
 
-The task keeps event_mutex and ftrace_lock, so every later user of them
-hangs as well. Removing a tracing instance that has such a probe hangs
-in the same way.
+The other probes with a count lose it. An enable_event or disable_event
+probe no longer does anything and is no longer listed, and its event
+stays in soft mode for good.
 
-The function probe code calls ->free() with ftrace_lock held. For the
-last function of a probe, event_enable_free() takes the event out of
-soft mode, which unregisters an event that is still soft disabled, and
-that takes ftrace_lock again for these events. For other kprobe events
-it takes kprobe_mutex inside ftrace_lock, against the order in which a
-kprobe on a function entry is armed.
-
-Let the callback only queue the data, and release the event when the
-function probe code has returned, in event_enable_func() and in
-event_trace_del_tracer(), which run with event_mutex held all along.
-Calling ->free() outside of ftrace_lock is not enough: the regex_lock
-of the probe is held as well, and lockdep cannot tell it from the one
-that arming a kprobe takes inside kprobe_mutex.
+Call ->free() for the functions that were initialized instead, as is
+done when the update of the hash fails, and leave probe->data alone.
+release_probe() frees the data when the probe has no function left.
+Do it with ftrace_lock held, as reading set_ftrace_filter looks at the
+data with only that lock.
 
 Found while analysing a report from slockdep, a static lock-order checker.
 
-Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
+Fixes: 6e4443199e53 ("tracing/ftrace: Add a better way to pass data via the probe functions")
 Cc: stable@vger.kernel.org # 6.1.x: db29e94eb113: tracing: Fix double free of event probe data on registration failure
 Cc: stable@vger.kernel.org # 6.1.x
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events.c | 42 +++++++++++++++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 4 deletions(-)
+ kernel/trace/ftrace.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index de74a9da718d5..56ace39b93759 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -4307,8 +4307,19 @@ struct event_probe_data {
- 	unsigned long			count;
- 	int				ref;
- 	bool				enable;
-+	struct list_head		list;
- };
+diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+index 5b161959e7019..9655423bfa245 100644
+--- a/kernel/trace/ftrace.c
++++ b/kernel/trace/ftrace.c
+@@ -5587,11 +5587,8 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
+ 						      entry->ip, data,
+ 						      &probe->data);
+ 				if (ret < 0) {
+-					if (probe_ops->free && count)
+-						probe_ops->free(probe_ops, tr,
+-								0, probe->data);
+-					probe->data = NULL;
+-					goto out;
++					mutex_lock(&ftrace_lock);
++					goto err_unlock;
+ 				}
+ 			}
+ 			count++;
+@@ -5634,12 +5631,17 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
+ 	if (!probe_ops->free || !count)
+ 		goto out_unlock;
  
-+/*
-+ * Probe data that has lost its last reference. The function probe code
-+ * calls event_enable_free() with ftrace_lock held, and removing the soft
-+ * mode can unregister the event, which takes ftrace_lock for a kprobe or
-+ * fprobe event. So the data waits here for release_probe_data(), which is
-+ * called once the function probe code has returned.
-+ * Protected by event_mutex.
-+ */
-+static LIST_HEAD(event_probe_free_list);
-+
- static void update_event_probe(struct event_probe_data *data)
- {
- 	if (data->enable)
-@@ -4420,14 +4431,27 @@ static int free_probe_data(void *data)
- {
- 	struct event_probe_data *edata = data;
- 
-+	lockdep_assert_held(&event_mutex);
-+
- 	edata->ref--;
--	if (!edata->ref) {
-+	if (!edata->ref)
-+		list_add_tail(&edata->list, &event_probe_free_list);
-+	return 0;
-+}
-+
-+static void release_probe_data(void)
-+{
-+	struct event_probe_data *edata, *tmp;
-+
-+	lockdep_assert_held(&event_mutex);
-+
-+	list_for_each_entry_safe(edata, tmp, &event_probe_free_list, list) {
-+		list_del(&edata->list);
- 		/* Remove soft mode */
- 		__ftrace_event_enable_disable(edata->file, 0, 1);
- 		trace_event_put_ref(edata->file->event_call);
- 		kfree(edata);
+-	/* Failed to do the move, need to call the free functions */
++	/*
++	 * Call the free functions for the @count new functions that were
++	 * initialized. The other functions of the probe still use its data.
++	 */
+ 	for (i = 0; i < size; i++) {
+ 		hlist_for_each_entry(entry, &hash->buckets[i], hlist) {
+ 			if (ftrace_lookup_ip(old_hash, entry->ip))
+ 				continue;
+ 			probe_ops->free(probe_ops, tr, entry->ip, probe->data);
++			if (!--count)
++				goto out_unlock;
+ 		}
  	}
--	return 0;
- }
- 
- static void
-@@ -4523,8 +4547,11 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
- 	else
- 		ops = param ? &event_disable_count_probe_ops : &event_disable_probe_ops;
- 
--	if (glob[0] == '!')
--		return unregister_ftrace_function_probe_func(glob+1, tr, ops);
-+	if (glob[0] == '!') {
-+		ret = unregister_ftrace_function_probe_func(glob + 1, tr, ops);
-+		release_probe_data();
-+		return ret;
-+	}
- 
- 	if (param) {
- 		number = strsep(&param, ":");
-@@ -4567,6 +4594,9 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
- 	 * Consider no functions a failure too.
- 	 */
- 
-+	/* Its error paths call event_enable_free() as well */
-+	release_probe_data();
-+
- 	/* Just return zero, not the number of enabled functions */
- 	if (ret > 0) {
- 		data->ref--;
-@@ -4608,6 +4638,7 @@ static __init int register_event_cmds(void)
- }
- #else
- static inline int register_event_cmds(void) { return 0; }
-+static inline void release_probe_data(void) { }
- #endif /* CONFIG_DYNAMIC_FTRACE */
- 
- /*
-@@ -4843,6 +4874,9 @@ int event_trace_del_tracer(struct trace_array *tr)
- {
- 	lockdep_assert_held(&event_mutex);
- 
-+	/* For the function probes that clear_ftrace_function_probes() removed */
-+	release_probe_data();
-+
- 	/* Disable any event triggers and associated soft-disabled events */
- 	clear_event_triggers(tr);
- 
+ 	goto out_unlock;
 -- 
 2.53.0
 
