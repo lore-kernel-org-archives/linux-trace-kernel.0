@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798564223;
-	b=aXUnh1TwZPf+6DFNZhoj+iUqCUrXLIQpSI7y1cNr2pOS5s5hx0xNhTvaoQq3MXvtyYSa
-	 4YUydriKac26+2QJ7QDjG8K9MQQvh1+G4xdVs1lNeCJLPy2KfcorilH9c8MfGxK/BGoFp
-	 pZwJNMkzc4BFjhCy/JFoCrb9PVRJDFwzstf7m6JjyoDtjWCJsu9tKN6YPXjFyF0EvDHlG
-	 QY82OgKgEmQVdYACnbz1hGKLajZ2NXwNe1xUd8cmMHW/3pyQSm9RGpwpdt4OXVaPMzeom
-	 rSN4THKq7boQJJfX2VL6aiYbVGbfo2wJtHXQIXxwC+lLdmU7Z4XSrNg86zMoO5y8gqQ==
+	t=1798564254;
+	b=AA3x7k4bqHT44P+Nb/jk/elmIx8U9dbayxBLKfqU0DenCPmz65DuesH2WL9Im6spash2
+	 vsUCFWYv6TZ2IF1yibZThsAGfE9rWZTlU/PHscLLjDidOm10i/N68IZnN2saiEwiLHOYT
+	 6UueBP42XztNRWTGl3UDRHHiSFO/yZOlOr+GwJJAJejg8mm/5Cmaohip7H0DVOsPVWBA1
+	 bHoQPIq9BboVRc14uMIhjekuOQFUrhGFqQsweHKf3dp+1N6zLQXEDjnrU+azKry01WOQU
+	 FA97zNA/6/Sput/mNdvXma01erGedcA83GOh8Sb772qQJ/anxdnTaSWrHDHAYyhwrxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564254;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=z2q9MOg4IPZXFITAg47PEM1x1N7wNmjso7LAUm2jrmw=;
-	b=OPLi29iQTOqFQeAPBLztnmQ+2NvYqRB4cOQp9BziVnQGIkAqQx5oWDSxSw7oEXG+LvAj
-	 FvRb+e3c0xU/j2w86/J8xaNb3bnCzTahiM7pO0lsNkphTNyFR+11mX9vSjrY3RwRSgIeE
-	 10IP/uVykZfQGp8i5QMoFpYoqGtStZ6jbmEI/yD2Wl9AKtvCZnv1VoUoCczNl/8FhEpih
-	 iKfRdrdP0kioRtdbUZeyWgNWoUXGMqu20tQV2WW5Qg1bp+bq17kkiQzj7Sdxwpx/qxdNu
-	 8TObNm9IO843SRCzZ5gT4GMwQPnjA5hjLae93tKGVcOVbkMO4zKvzgoqdaYURsjWIVA==
+	bh=VnqA99v/DK+7BoM4QO8xGtxIpln7YM80smBefdYJpM0=;
+	b=G9EfncA6IdwNtSaPhDK7k2e7g/W0GRPG9sHmQT+hBh5g9b5a8BKGbmoqLeN08pOgBkh1
+	 Nq89anvn2nfBh046fzg/tkZjoEZ1NYWph3EL8mFjOCFNqVWyh+DdBe+GfCu9vIZeXZmML
+	 7hv8tR4wc9DRFjhYcxrE8hyUV8qXqNdHk/slrhR3LJJPfgpptk0PTUM76YrGoWGvvUTqx
+	 P3VRF3Rh2rKbGvg24Cragzo6D30yTzu9BbmCPkuhtRbakWa1iEbcIW6U4vgi2YQZwUzrK
+	 WzrszfrOC/7GbUyoCD5pxxRV+o9HUk+QR5ErY9Jh7gF0DADrD2QlyWJfSMZ2AliesfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIdVlosc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBBiQ0ER;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E68606A31F;
-	Tue, 29 Dec 2026 17:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEC6606A31F;
+	Tue, 29 Dec 2026 17:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIdVlosc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B761D1F000D9;
-	Tue, 29 Dec 2026 17:10:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBBiQ0ER
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621761F000D9;
+	Tue, 29 Dec 2026 17:10:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798564222;
-	bh=z2q9MOg4IPZXFITAg47PEM1x1N7wNmjso7LAUm2jrmw=;
+	s=k20260515; t=1798564253;
+	bh=VnqA99v/DK+7BoM4QO8xGtxIpln7YM80smBefdYJpM0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aIdVloscV17N2H6gswtbUiI94fZYNXOVdxroRlzG78bSEgXaJicRrH/ploEoNnN1K
-	 3ab7L3Y1gySGS3mBaCTvvBbA+6JO+3/1OCB5loQYEpNP8xAkXgf7e0iAa1NB0CkL/0
-	 iSt39ZkTkmQcndTxu1X4rap68BIvK2sHwtJ88N1e5IzbCpTLIQWPEvsLSEoZdHd0DL
-	 /6fYMmT1mB1JhP803HRznrObolRvJDEnvWhBGUCArGKBqjAUiU/PcR/UIra6qGw+Z/
-	 iu5uPDp1o1XdTxGgrxKcmbxf/4QbcabwEpt9BRX8jZTNVabPkAcZxCrW9zZHc/PpvI
-	 lUUfIfGbWV83A==
-Message-ID: <sashiko-outbox-291896@kernel.org>
+	b=VBBiQ0ER0Hw7Zm93TIMP+Qp2gefO+D1ji2gSL+vo2TagwsfAfF0AzJX8YBQSXtRzz
+	 hdSrFn28B+MpebGHZKGKyVPJnc5uMCDmfufBkHyHltxW6mEm6E6/QNsLgdsX+eQDcS
+	 /QK1E0lkwt6+lqk5M5U/9ocCQSlL07p5+0jiHIVOcHLpLX0OxrkJDa+/XH5VqciJj1
+	 uS0Tu8Gh1uzpR+GhJxYVAUFpx3GHqnkLNqkRqTbwQhZR3T2ovlYd8GcZiupDpAkKdB
+	 LblxPt3v1Ud4T7O5997ruzkN8V+7GaBsOLQSe7qEmPRGb4k6yhEZjfKmdf4RQVOYqU
+	 M3l7cZ/jwj3JQ==
+Message-ID: <sashiko-outbox-291898@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 23/26] fprobe: Document in-place sorting of @syms in
- register_fprobe_syms()
+Subject: Re: [PATCH 08/26] tracing/fprobe: Fix module COMING/LIVE races in
+ tracepoint_user lookup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229155540.78182-24-mhiramat@kernel.org>
+In-Reply-To: <20261229155540.78182-9-mhiramat@kernel.org>
 References: <20261229155540.78182-1-mhiramat@kernel.org>
- <20261229155540.78182-24-mhiramat@kernel.org>
+ <20261229155540.78182-9-mhiramat@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,59 +61,162 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:10:22 +0000
+Date: Tue, 29 Dec 2026 17:10:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] fprobe: kernel-doc Note: in register_fprobe_syms() captures
-  Return line
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tracing/fprobe: full tracepoint rescan on every
+  MODULE_STATE_LIVE event
+- [Low] tracing/fprobe: tracepoint_user_find_get() can return unpinned
+  module IP
 --
 
-commit 50bde00fe139f3ad2447b5f6a3c6e91a9742157c
+commit 97726ae27fa28d1bd4ab58fde05ac0957b1b27ed
 Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-fprobe: Document in-place sorting of @syms in register_fprobe_syms()
+tracing/fprobe: Fix module COMING/LIVE races in tracepoint_user lookup
 
-This commit updates the register_fprobe_syms() kernel-doc comment to
-document that @syms is sorted in place and must be a writable array.
+This commit inserts or looks up tracepoint_user under tracepoint_user_mutex
+before searching modules, skips coming modules in find_tracepoint(), and
+binds remaining unregistered tprobes on MODULE_STATE_LIVE.
 
-> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 96bfc11c8409a..ee61837350c30 100644
-> --- a/kernel/trace/fprobe.c
-> +++ b/kernel/trace/fprobe.c
-> @@ -1117,12 +1117,15 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
->  /**
->   * register_fprobe_syms() - Register fprobe to ftrace by symbols.
->   * @fp: A fprobe data structure to be registered.
-> - * @syms: An array of target symbols.
-> + * @syms: An array of target symbols. Note that this array is sorted in =
-place.
->   * @num: The number of entries of @syms.
->   *
->   * Register @fp to the symbols given by @syms array. This will be useful=
- if
->   * you are sure the symbols exist in the kernel.
->   *
-> + * Note: @syms is sorted in place before symbol lookup, so callers must =
-pass
-> + * a writable array and must not rely on its element order being preserv=
-ed.
-> + *
->   * Return 0 if @fp is registered successfully, -errno if not.
+> diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
+> index 35915fdb2a5c6..51a6748bdb3b0 100644
+> --- a/kernel/trace/trace_fprobe.c
+> +++ b/kernel/trace/trace_fprobe.c
+
+[ ... ]
+
+> +found:
+> +	/*
+> +	 * Search outside tracepoint_user_mutex to preserve lock order:
+> +	 * tracepoint_module_list_mutex -> tracepoint_user_mutex.
+> +	 * Coming modules are skipped here and bound on MODULE_STATE_LIVE.
+> +	 */
+> +	tpoint =3D find_tracepoint(name, &mod);
+> +	if (tpoint) {
+> +		ret =3D 0;
+> +		mutex_lock(&tracepoint_user_mutex);
+> +		if (!tuser->tpoint)
+> +			ret =3D tracepoint_user_register_again(tuser, tpoint);
+> +		if (!ret)
+> +			*pip =3D tracepoint_user_ip(tuser);
+> +		mutex_unlock(&tracepoint_user_mutex);
+> +		if (ret) {
+> +			tracepoint_user_put(tuser);
+> +			return ERR_PTR(ret);
+> +		}
+> +	}
+> =20
+> +	*pmod =3D no_free_ptr(mod);
+>  	return tuser;
+>  }
 
 [Severity: Low]
-Does the "Note:" prefix cause kernel-doc to pull the "Return 0" line into a
-Note section?
+Can tracepoint_user_find_get() return an unpinned module IP in *pip here
+when tuser->tpoint was already bound to a different module than tpoint?
 
-KernelDoc.is_new_section() in kdoc_parser.py treats "Note:" as a section
-header that persists across blank lines.  Since "Return 0 ..." has no colon
-after "Return", the generated fprobe documentation places the return-value
-description under the Note heading.
+Non-exported tracepoint names are not globally unique across modules or
+between built-in code and modules.  If a coming module M1 binds
+tuser->tpoint while tracepoint_user_mutex is dropped, find_tracepoint()
+skips M1 and can return a same-named tracepoint from built-in code or a
+live module M2:
 
-Using "Return:" on the return line, or avoiding the "Note:" prefix (for
-example, "Note that @syms ..."), would keep the return description out of
-the Note section.
+CPU0 (enable tprobe)              CPU1 (load module M1)
+tracepoint_user_find_get()
+  insert tuser, unlock mutex
+                                  __tracepoint_probe_module_cb(COMING)
+                                    tuser->tpoint =3D M1's tp
+  find_tracepoint() -> M2's tp
+    pins M2 in mod
+  lock(&tracepoint_user_mutex)
+  *pip =3D tracepoint_user_ip(tuser)  <-- M1's unpinned IP, mod =3D=3D M2
+
+__register_tracepoint_fprobe() then registers tf->fp on M1's unpinned
+probestub while holding a reference to M2 (or NULL), breaking the
+live-and-pinned IP guarantee and allowing M1 to unload with tf->fp still
+registered if another colliding module rebinds tuser->tpoint before
+__tprobe_event_module_cb(MODULE_STATE_GOING) runs.
+
+Checking tuser->tpoint =3D=3D tpoint under tracepoint_user_mutex before set=
+ting
+*pip and transferring mod to *pmod would keep the IP and module pin in sync.
+
+[ ... ]
+
+> @@ -1121,6 +1135,24 @@ static struct notifier_block tracepoint_module_nb =
+=3D {
+>  	.notifier_call =3D __tracepoint_probe_module_cb,
+>  };
+> =20
+> +static unsigned long tprobe_bind_live_module(struct tracepoint_user *tus=
+er,
+> +					     struct module *mod)
+> +{
+> +	struct module *pin_mod __free(module_put) =3D NULL;
+> +	struct tracepoint *tpoint;
+> +	unsigned long ip =3D 0;
+> +
+> +	tpoint =3D find_tracepoint(tuser->name, &pin_mod);
+> +	if (tpoint && pin_mod =3D=3D mod) {
+> +		mutex_lock(&tracepoint_user_mutex);
+> +		if (!tuser->tpoint)
+> +			WARN_ON_ONCE(tracepoint_user_register_again(tuser, tpoint));
+> +		ip =3D tracepoint_user_ip(tuser);
+> +		mutex_unlock(&tracepoint_user_mutex);
+> +	}
+> +	return ip;
+> +}
+> +
+>  /* module callback for tprobe events */
+>  static int __tprobe_event_module_cb(struct notifier_block *self,
+>  				     unsigned long val, void *data)
+> @@ -1129,7 +1161,8 @@ static int __tprobe_event_module_cb(struct notifier=
+_block *self,
+>  	struct dyn_event *pos;
+>  	struct module *mod =3D data;
+> =20
+> -	if (val !=3D MODULE_STATE_GOING && val !=3D MODULE_STATE_COMING)
+> +	if (val !=3D MODULE_STATE_GOING && val !=3D MODULE_STATE_COMING &&
+> +	    val !=3D MODULE_STATE_LIVE)
+>  		return NOTIFY_DONE;
+> =20
+>  	mutex_lock(&event_mutex);
+> @@ -1149,6 +1182,13 @@ static int __tprobe_event_module_cb(struct notifie=
+r_block *self,
+>  		    !trace_fprobe_is_registered(tf) &&
+>  		    within_module(ip, mod)) {
+>  			WARN_ON_ONCE(register_fprobe_ips(&tf->fp, &ip, 1));
+> +		} else if (val =3D=3D MODULE_STATE_LIVE &&
+> +			   !trace_fprobe_is_registered(tf)) {
+> +			/* Bind tusers added while this module was still coming. */
+> +			if (!ip)
+> +				ip =3D tprobe_bind_live_module(tf->tuser, mod);
+> +			if (within_module(ip, mod))
+> +				WARN_ON_ONCE(register_fprobe_ips(&tf->fp, &ip, 1));
+>  		} else if (val =3D=3D MODULE_STATE_GOING &&
+>  			   /*
+>  			    * tracepoint_user_within_module() does not work here because
+
+[Severity: Medium]
+Does tprobe_bind_live_module() rescan all built-in and module tracepoints
+on every MODULE_STATE_LIVE notification when deferred tprobes are pending?
+
+__tprobe_event_module_cb() calls tprobe_bind_live_module() under
+event_mutex for each unregistered tprobe with ip =3D=3D 0, even when
+mod->num_tracepoints is zero.
+
+find_tracepoint() then walks every built-in kernel tracepoint and acquires
+tracepoint_module_list_mutex to scan every tracepoint of every loaded
+module without early exit, only to discard matches where pin_mod !=3D mod.
+
+With deferred tprobes enabled across many module loads, this does quadratic
+O(M^2) string comparisons while holding global event_mutex and
+tracepoint_module_list_mutex, stalling concurrent trace event operations.
+
+Returning early when !mod->num_tracepoints and searching only mod's own
+tracepoints would avoid the full rescan.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229155540.7818=
-2-1-mhiramat@kernel.org?part=3D23
+2-1-mhiramat@kernel.org?part=3D8
