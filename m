@@ -1,78 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514014;
-	b=UfZAxaDILMCJyGMiKpWs1neZDhf6qyjg4AO3DrdmyPN3SLfRcSfnrHirNcfKIYwmzxRC
-	 jnoHJBpdFrm9v9dRVYcgctbF1NJsSxMAA7GTa7c0MiWE4hJlfVxBpyxO4AwqHRd6UAdcn
-	 tzTqXnf/zltgtsuU72lU9tSQcL7q2EFcGhX88ExKaNPqeWjbndOzZxszmYcuMnYTCUsyF
-	 o6rI0nKoqd9sKqm5itMK93iWpxGNa5eZz8dVxOrXp6u4+JXSFnVUJcLHIA4Ba7s2A1W7b
-	 I7Oo1uBQinqrtfelzdFO0k4rFz6l0Z7j/Z8YgbmJGCTIHTL7CSGveosDV7j+3ZZXdGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514014;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gel9Mi6Yr+EWFz6UaHzl/B1pAU80sQeggRVbhdkwD7g=;
-	b=vz/QcWr1u2uj16AErhMGuLXV3iotGqA0dhNbdcMMSlDOjZxUNT1vb2nGX/iV3XDcPO65
-	 YQGQkf0tg2gzx2hkDY095pyfdJEDCDuWv9QqLwiBrvJYME2m+q10zXFd0ZAZejhzkf2z+
-	 prJJQJIzpvdhieiqAOAl7j86XX5vfu+H4Xg6mnCuxP+0RSzb/syxRq4DBsbN4l1XPMAuf
-	 IndoLWuO7FBCxcKyEZzUS3zN51ait6FTORiOU9oqpyXnVsd7cC0bQ/lx6iCF1b37mXCkI
-	 p8sGPeS7O0/XE3o6mhJ7R0YkrrdFdocAI64iu/TZ8TDTDNQGAx/uL6OstehvoCiDDtA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WDtys49r;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798515450;
+	b=WewZWbFMQ4UlAgTQHl1oKs4aY7EFdtIZx+TT6if3+17ooDXrtU3AwMBnk/v95Au9ujJ/
+	 xx1d3YrGLNE3aR0bdwkOG4t9eySjM0yvG2yKOcseEHJHX+RbLdy4soKTd3OM12m9c4OnK
+	 ZN7I7JFDip+Lq8cfyA9dewbN9I5ulCJAS3qSa0ICrvtQvWo/72Z/VdFnBsivI+wcWQO/i
+	 tP5C1eQAI3R6nOKyuQ/+nhomlctL+WTg+jNbDKFq1Lu34BbDDAgU5GdEnahGOB7Si6TYr
+	 PRkhgOXFfe57q7UpbXBGGfBa+UZpWAS7DPv0YYshw8nwJrx+XIIy4wXOkw2rkUvbXgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515450;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=v9BBs4tXnacdv72WufUlDwlu8e3nMYTS1TmLAewO6Y8=;
+	b=nzUx+DyrfMdBF8pNCTc8UyxjvOu4uMnLg1txjb9kagslphMsDGzi52VLXcXMXjzAvzI9
+	 Ez3o7XWfefcIf6Yr1clqvlqAatxlQZClZ+juuiOeaHNTCHhtamYQNEZxea4vHmSie5K84
+	 aWqgotYwlTc9esWcXMqHwPYbTW21AtKcYzIATV/6mA0Bc8RtNZUr0I/X4Tm0e7kq4AF3w
+	 nXkVdAxfPYmtEYo46SK9AJbN9DU8wY6uKZn0k71hUwpcHBP9B5Kwv5rbNQACsy6ifk44L
+	 8XQ17Hl1WAm68zwKfygcD7Io2tMAjVTgzyvZiUVoYuAcQl1aUEfM9x+LhPeaJ7H2Y9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJNEYpWN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63A2606A31F;
-	Tue, 29 Dec 2026 03:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A63A2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE3A606A68D;
+	Tue, 29 Dec 2026 03:37:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WDtys49r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798514014; x=1830050014;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=5CQbI/AurGMnTf1m1THgM6riAqWsIaWvob9ilquwWQI=;
-  b=WDtys49rTeSy28BhO8acGdYCg+K1amfDd5mKkiXXU17r53N7s+iK4Baw
-   v5OteIeVNOb99ldFiHq4aCJ/7fG80mwz71uSFuJJaJSNe7T43S/rinDU9
-   s27A4DDixUyhgPE5gNfhb0wDq9f9fRuq5PRgL6FBEh4keg3aE+4h5Cl71
-   O3jHv0lFSUlst8U2pX6orD9mNXUeZyQapuSRuoLLjjIF1w41QeqAqigHp
-   YMChQoGfGWfRJKtLS7tixmdBckE9tidzZNoM07Z2SlwJDa+OuZBr3Mo53
-   MaZW3KgTr/K8wzD7Cqklk6TQIFaPvD+Cq5g8GNAX5NJRVMEOnk8gtJxnw
-   A==;
-X-CSE-ConnectionGUID: G1P/VPTlSrqTp8NRBcrbYw==
-X-CSE-MsgGUID: PVNBhBEARg+bXI7xdeNq3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="364845"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="364845"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:13:34 -0800
-X-CSE-ConnectionGUID: R8x1GHSrSIq78B6xVOrxLQ==
-X-CSE-MsgGUID: mpTLasriQXmqUjk0CZeCog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="11948588"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:13:30 -0800
-Date: Tue, 29 Dec 2026 11:13:26 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Yafang Shao <laoar.shao@gmail.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	peterz@infradead.org, mingo@redhat.com, will@kernel.org,
-	boqun@kernel.org, longman@redhat.com, rostedt@goodmis.org,
-	mhiramat@kernel.org, mark.rutland@arm.com,
-	mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
-	Yafang Shao <laoar.shao@gmail.com>, yi1.lai@intel.com
-Subject: Re: [PATCH] locking: yield optimistic spinning to sleep when local
- rq is congested
-Message-ID: <20261229105110.72975dfb-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJNEYpWN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798515450;
+	b=DwzNUtwFWxOJytL3CMAlVobiU66AwlJkJEYoYjYztUkzrLZrl4xYKyx48QRpMniKHNdO
+	 iaFXCF9DLW+VtT3AZEKHJGs6rf4UNvP3KVw2IWSF0u2eKlcB+wnxwdSP9t8XLkqqQWadn
+	 RUbhntnJA/8jt3uVAvxVSfxzEXVuXF55Q+gyKuzjE2S6jVZYvwHBv7sKVfovu+NFO6MtZ
+	 kdxEgI8uz3w/8v1/+8RPdThVc6zQv8TVHyc7ynDHTgQPDdviyqDYWcDHRw2gI95LtWcyH
+	 eRQkb9KCsU6Tuyj0Jzhsb/OPCQNo6EiRY9M2hwjjbRtSRmTmMEx34KnRF6QnotAqA9w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798515450;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=v9BBs4tXnacdv72WufUlDwlu8e3nMYTS1TmLAewO6Y8=;
+	b=KV2q4iXwPTZHt+c/tcZzMJ4lkjDKdp7mewkNMkPoF2LfTN0yvwnxQQSqjqXttY/zPhMR
+	 HZmxXtj5hMpQCFijhqLmQdm9LsxnzT1Aqo+jnA+jitVzIetN0C72gKUnY5EZcx6dqH9wa
+	 ThOwdmX0fJKIW/mEVgKkWVDxS+rJIXcR00wuAy0RMBLZIVDTDAZg3nWc/156aWXLZzbH5
+	 Oh+/Pg1XoqXov8yDmHltFEKVQ8YvHEEXhDLxI0Oow8IOLp4DimG3hVyu1QGr8kXRUVsRz
+	 vIeK0A9/zEiZ7+dVj3zGzdVLpTUC8tGkaBS/KsNhvX8b2ZOcUpZ6z1B6rVw5Hu4Pt/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 85A1D1F000DC;
+	Tue, 29 Dec 2026 03:37:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798515450;
+	bh=v9BBs4tXnacdv72WufUlDwlu8e3nMYTS1TmLAewO6Y8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NJNEYpWNc4+fww/yvDi6ScUd4T9sodB8utU0F9Z+MxiWI+5lswBQTDwlwOKSkTxHl
+	 Az9yccqS13u1lvwiwtEUsj9PgBS844uLGpvaRGAKOk8erFYjqnCL+py9+MFzLUJh8c
+	 31Yf7vhpKV9OYllcpeJgnisIycWew7IEvwcnHfUoxzIbqlR6qAAOxqT/B6TcU3oQ5j
+	 HE+Eu0aROCGFra3zVtppQuhy5PpEdlC/I3ExQGrckOzzr1NbMymcqtdPaD4AzE3JUy
+	 aCi0b6LSbzw2FwKkrBBV50zRUKZq4LUSgGRQnClktrEQkUSGHWKTVQjh/WaeaLts9Z
+	 u4GrdvUX1lo8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0FE7A5852D;
+	Tue, 29 Dec 2026 03:37:29 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: [PATCH bpf 0/2] bpf: Preserve tracing helper restrictions across
+ tail calls
+Date: Tue, 29 Dec 2026 11:37:26 +0800
+Message-Id: <20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-0-c4e6a5139a95@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -82,79 +84,104 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224114744.51171-1-laoar.shao@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQrCMBBFr1Jm7UAzSmm8irhI06kZDTEkqQild
+ 3fU5fs83t+gchGucO42KPySKs+kYA4d+ODSjVFmZaCeBkNkMbvmAy7yxgeXRDjlBWcdAzYn0bs
+ Y0fRsj+PJjgMTaCgXVv93cgH14fof6zrd2bdvHvb9A1YyL7SLAAAA
+X-Change-ID: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+ Matt Bobrowski <matt@bobrowski.net>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798515447; l=3212;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=S9e2+gZL3YwLX6A09cHV26VGUz5gUBogk92FyzAznlQ=;
+ b=lwFqiAlCu8VV9CxSzQOwfoauU6FlM2EH7i8tAmHF64E8rmj2/hide29LZ9Z8a7YVWd1Xk7Jg+
+ wImDs37cOl8BQyH3UFaotyU3SDD6e1YHmkLoUtFShyHbPes/uWNvqrW
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
 
+Commit 98ff9cff0b94 ("bpf: Compare what a hook tells next to its
+prototype at tail calls") tightened tail-call compatibility via
+bpf_prog_hook_key(), but kernel-targeted non-iterator tracing programs
+still share a single key (0). Two tracing programs attached to different
+kernel functions with the same prototype can therefore still share a
+PROG_ARRAY and bypass attach-target-specific helper restrictions
+enforced by bpf_d_path_allowed() and bpf_sk_storage_tracing_allowed()
+(also noted earlier in [1]).
 
-Hello,
+Patch 1 exports both predicates (with inline stubs for disabled
+Kconfigs), guards them on saved_dst_ctx_type in addition to dst_prog for
+post-attach safety, and encodes both permissions in bpf_prog_hook_key().
+Patch 2 adds tailcalls selftests covering direct map-update, 2-hop
+non-calling bridge, reverse load-time rejection, valid cross-target
+sharing, and post-attach/post-detach dst_prog hook-key invariance.
 
-kernel test robot noticed a 19.5% regression of hackbench.throughput on:
+Per Documentation/bpf/bpf_devel_QA.rst, Cc: stable is omitted from the
+commit message; please consider queuing Patch 1 for stable trees. Note
+that Patch 1 builds on bpf_prog_hook_key() from 98ff9cff0b94 (v7.4), so
+older stable branches will need 98ff9cff0b94 as a prerequisite or a
+small backport adjustment in __bpf_prog_map_compatible(), and Patch 2
+uses filp_close_sync() from 3a00ecc89069 (v7.4).
 
+Testing & disclosure:
+- Drafted and tested with assistance from an AI coding assistant.
+- Built and booted arm64 in QEMU (CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DEBUG_INFO_BTF=y).
+- Unpatched bpf/master (204d9a62039b) reproduced all 6 negative bypass
+  assertions (direct map-update, 2-hop bridge, and reverse load-time
+  paths for both bpf_d_path and bpf_sk_storage).
+- Patched kernel passed targeted test_progs (-t tailcalls -t d_path
+  -t sk_storage_tracing: 3/50 PASSED, 0 SKIPPED, 0 FAILED) with clean
+  dmesg.
+- W=1 clean on kernel/bpf/core.o, kernel/trace/bpf_trace.o, and
+  net/core/bpf_sk_storage.o across full config and 4 Kconfig matrix
+  combinations (CONFIG_BPF_EVENTS=n, CONFIG_NET=n with BPF_EVENTS=y,
+  CONFIG_BPF_SYSCALL=n, and minimal BPF_SYSCALL without NET/BPF_EVENTS).
+- Scope note: only arm64 was built and booted, and test_progs was built
+  for the three suites above without bpf_testmod.ko (not used by them).
 
-commit: cf25615694877a94b658fbeeca4c644e56ee985e ("[PATCH] locking: yield optimistic spinning to sleep when local rq is congested")
-url: https://github.com/intel-lab-lkp/linux/commits/Yafang-Shao/locking-yield-optimistic-spinning-to-sleep-when-local-rq-is-congested/20261224-194744
-base: https://git.kernel.org/cgit/linux/kernel/git/tip/tip.git 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
-patch link: https://lore.kernel.org/all/20261224114744.51171-1-laoar.shao@gmail.com/
-patch subject: [PATCH] locking: yield optimistic spinning to sleep when local rq is congested
+[1] https://lore.kernel.org/all/sashiko-outbox-232540@kernel.org/
 
-testcase: hackbench
-config: x86_64-rhel-9.9
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
-parameters:
+---
+Pavee Zheng (2):
+      bpf: Include tracing helper permissions in bpf_prog_hook_key()
+      selftests/bpf: Test tracing helper permissions across tail calls
 
-	nr_threads: 50%
-	iterations: 4
-	mode: process
-	ipc: pipe
-	cpufreq_governor: performance
+ include/linux/bpf.h                                |  18 ++
+ kernel/bpf/core.c                                  |   9 +-
+ kernel/trace/bpf_trace.c                           |   4 +-
+ net/core/bpf_sk_storage.c                          |   4 +-
+ tools/testing/selftests/bpf/prog_tests/tailcalls.c | 327 +++++++++++++++++++++
+ .../selftests/bpf/progs/tailcall_tracing_helpers.c | 139 +++++++++
+ 6 files changed, 495 insertions(+), 6 deletions(-)
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
 
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261229105110.72975dfb-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261229/20261229105110.72975dfb-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/ipc/iterations/kconfig/mode/nr_threads/rootfs/tbox_group/testcase:
-  gcc-14/performance/pipe/4/x86_64-rhel-9.9/process/50%/debian-13-x86_64-20250902.cgz/lkp-spr-r02/hackbench
-
-commit: 
-  98b4d9a1ea ("dyndbg: Batch classmap param bit-changes")
-  cf25615694 ("[PATCH] locking: yield optimistic spinning to sleep when local rq is congested")
-
-98b4d9a1ea9e39be cf25615694877a94b658fbeeca4
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-   2114329           -19.5%    1702654        hackbench.throughput
-   2009404           -20.7%    1593085        hackbench.throughput_avg
-   2114329           -19.5%    1702654        hackbench.throughput_best
-   1824377           -21.8%    1426936        hackbench.throughput_worst
-     53.68           +25.4%      67.34        hackbench.time.elapsed_time
-     53.68           +25.4%      67.34        hackbench.time.elapsed_time.max
- 2.035e+08           +50.9%  3.071e+08        hackbench.time.involuntary_context_switches
-     20783            +3.0%      21413        hackbench.time.percent_of_cpu_this_job_got
-     10026           +31.1%      13142        hackbench.time.system_time
-      1132           +12.8%       1277        hackbench.time.user_time
- 7.212e+08           +56.7%   1.13e+09        hackbench.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
 
