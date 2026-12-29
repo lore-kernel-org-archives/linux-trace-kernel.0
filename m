@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798564175;
-	b=uGTFHZ6lup81HMnb7Gvhhz9QmvWky2j0N4fpQLKLKFRWxsodkVIePMLoZcwbJpJCSCmz
-	 NBm8kr49/vHNkTktcBAOwZhKk09+t+IVdulE+KBp7aw2x7DKQdSdNkD1ufA9q8VvRCWdw
-	 I7pOPpDaqPOLttnhDPWjwxkc8sOpE3s/mLM9l2+azH7TgtUFKiq14qL15LZTMLsyAuc/D
-	 VbYZKgypDd0l5NEH/RqB9mkokiWuyKq/jdNGlxGMgYNvZ1130OKjQ3i1cAD8JEM1ouX1o
-	 bEkrwyiZ3l2vY2C2L5Ml0k+Rh/hIl2ngYQIQcRJl11l7l2ThSlE1ts6zxT/pPtaj0wA==
+	t=1798564223;
+	b=aXUnh1TwZPf+6DFNZhoj+iUqCUrXLIQpSI7y1cNr2pOS5s5hx0xNhTvaoQq3MXvtyYSa
+	 4YUydriKac26+2QJ7QDjG8K9MQQvh1+G4xdVs1lNeCJLPy2KfcorilH9c8MfGxK/BGoFp
+	 pZwJNMkzc4BFjhCy/JFoCrb9PVRJDFwzstf7m6JjyoDtjWCJsu9tKN6YPXjFyF0EvDHlG
+	 QY82OgKgEmQVdYACnbz1hGKLajZ2NXwNe1xUd8cmMHW/3pyQSm9RGpwpdt4OXVaPMzeom
+	 rSN4THKq7boQJJfX2VL6aiYbVGbfo2wJtHXQIXxwC+lLdmU7Z4XSrNg86zMoO5y8gqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564223;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=o0IpnGI5k6scxm9nLn/VC6usX+hEKdvCZqvoCvgBGOw=;
-	b=i91+g6YfrOuA5OK5OIWHtGZUuyvgI8alFcvLsbwgJDykEGBGpa/rcB9QBUcgHBQjRR2N
-	 K9bA1HAbkLRQh73+/+MtG9W31HjBFleQI1KVkNO/1UvDMIyWdc8hreuTCHfhpCvE7RRS0
-	 DGkvHjzZMK8O6eAYcW5RoYA4qcjSvWnvjLdP5RnJ1KF/lO9JBq7gMdl/ZR2rqWv4lZ/Hh
-	 4Mu4teQBSMFFQvLTjpLMtZjAdskB+YtCwP2HWFEYJzB890/WAP33B8YhQPWl5NnDXxKFU
-	 TBcih+wGQLjMSRaqBYqz8/UNpXiYla5PEFJnfhmsAXAfKm49wnhEdqFNtvkJH2ufEqQ==
+	bh=z2q9MOg4IPZXFITAg47PEM1x1N7wNmjso7LAUm2jrmw=;
+	b=OPLi29iQTOqFQeAPBLztnmQ+2NvYqRB4cOQp9BziVnQGIkAqQx5oWDSxSw7oEXG+LvAj
+	 FvRb+e3c0xU/j2w86/J8xaNb3bnCzTahiM7pO0lsNkphTNyFR+11mX9vSjrY3RwRSgIeE
+	 10IP/uVykZfQGp8i5QMoFpYoqGtStZ6jbmEI/yD2Wl9AKtvCZnv1VoUoCczNl/8FhEpih
+	 iKfRdrdP0kioRtdbUZeyWgNWoUXGMqu20tQV2WW5Qg1bp+bq17kkiQzj7Sdxwpx/qxdNu
+	 8TObNm9IO843SRCzZ5gT4GMwQPnjA5hjLae93tKGVcOVbkMO4zKvzgoqdaYURsjWIVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTVIbhAS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIdVlosc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449A4606A31F;
-	Tue, 29 Dec 2026 17:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E68606A31F;
+	Tue, 29 Dec 2026 17:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTVIbhAS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96EF61F000DD;
-	Tue, 29 Dec 2026 17:09:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIdVlosc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B761D1F000D9;
+	Tue, 29 Dec 2026 17:10:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798564175;
-	bh=o0IpnGI5k6scxm9nLn/VC6usX+hEKdvCZqvoCvgBGOw=;
+	s=k20260515; t=1798564222;
+	bh=z2q9MOg4IPZXFITAg47PEM1x1N7wNmjso7LAUm2jrmw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cTVIbhASuC1czGAuW13oVxYalHqhI1xtTimCoUkORZzFg8/tySUO1jvmx2UlN+VMO
-	 J9yQNmpjUokVr05+FMvtIm6mCNQeiJIkq6lXwqs+uKOLFH0/D4H1kuH49N9eBh35g5
-	 s5pdp/g0Szd8l1F6KcwjFIK3ednG1niQfDlFuIpfuHVHn2Mhy8bi6kVTNpWrRxShKE
-	 Rg+spHO/Epe62OmLUAXd6wuZFaUTi1uf3ScXRSvSso5ElnjEORTzSEX8v4DXMTPqz3
-	 h0F33UUZmHQ6/WQURKyCNGI+Gu0x4ZbPL8yXQMWIWKBkhP+4sHtRjuGoG1awAns8Un
-	 Vx/6G/jZqn/4g==
-Message-ID: <sashiko-outbox-291893@kernel.org>
+	b=aIdVloscV17N2H6gswtbUiI94fZYNXOVdxroRlzG78bSEgXaJicRrH/ploEoNnN1K
+	 3ab7L3Y1gySGS3mBaCTvvBbA+6JO+3/1OCB5loQYEpNP8xAkXgf7e0iAa1NB0CkL/0
+	 iSt39ZkTkmQcndTxu1X4rap68BIvK2sHwtJ88N1e5IzbCpTLIQWPEvsLSEoZdHd0DL
+	 /6fYMmT1mB1JhP803HRznrObolRvJDEnvWhBGUCArGKBqjAUiU/PcR/UIra6qGw+Z/
+	 iu5uPDp1o1XdTxGgrxKcmbxf/4QbcabwEpt9BRX8jZTNVabPkAcZxCrW9zZHc/PpvI
+	 lUUfIfGbWV83A==
+Message-ID: <sashiko-outbox-291896@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/26] fprobe: Pin owning modules in
+Subject: Re: [PATCH 23/26] fprobe: Document in-place sorting of @syms in
  register_fprobe_syms()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229155540.78182-14-mhiramat@kernel.org>
+In-Reply-To: <20261229155540.78182-24-mhiramat@kernel.org>
 References: <20261229155540.78182-1-mhiramat@kernel.org>
- <20261229155540.78182-14-mhiramat@kernel.org>
+ <20261229155540.78182-24-mhiramat@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,123 +61,59 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:09:34 +0000
+Date: Tue, 29 Dec 2026 17:10:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] fprobe: UAF in register_fprobe_syms() pinning
-  MODULE_STATE_UNFORMED module
-- [Low] fprobe: commit message says skipping coming modules instead of
-  -ENOENT
-- [Low] fprobe: __free(kfree) vars initialized to NULL in
-  register_fprobe_syms()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] fprobe: kernel-doc Note: in register_fprobe_syms() captures
+  Return line
 --
 
-commit 9dd29b8b2b13d2b5827244926798964af4d9fbb1
+commit 50bde00fe139f3ad2447b5f6a3c6e91a9742157c
 Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-fprobe: Pin owning modules in register_fprobe_syms()
+fprobe: Document in-place sorting of @syms in register_fprobe_syms()
 
-This commit updates register_fprobe_syms() to take references on the
-modules owning resolved symbols around register_fprobe_ips() so they
-cannot unload concurrently.
-
-> Pre-allocate mods[] before lookup, pin owning live modules under RCU
-> (skipping coming modules) around register_fprobe_ips(), and release the
-> references afterward.
-
-[Severity: Low]
-Is "skipping coming modules" accurate here?  When module_is_coming(mod)
-is true, register_fprobe_syms() sets ret =3D -ENOENT and breaks out of the
-loop, failing the whole registration rather than skipping the symbol.
+This commit updates the register_fprobe_syms() kernel-doc comment to
+document that @syms is sorted in place and must be a writable array.
 
 > diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 29b1780719ebe..9ff666255f915 100644
+> index 96bfc11c8409a..ee61837350c30 100644
 > --- a/kernel/trace/fprobe.c
 > +++ b/kernel/trace/fprobe.c
-> @@ -1143,19 +1143,41 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
->   */
->  int register_fprobe_syms(struct fprobe *fp, const char **syms, int num)
->  {
-> -	unsigned long *addrs;
-> -	int ret;
-> +	struct module **mods __free(kfree) =3D NULL;
-> +	unsigned long *addrs __free(kfree) =3D NULL;
-> +	int i, ret;
-> =20
->  	if (!fp || !syms || num <=3D 0)
->  		return -EINVAL;
-> =20
-> +	mods =3D kzalloc_objs(*mods, num);
-> +	if (!mods)
-> +		return -ENOMEM;
-> +
->  	addrs =3D get_ftrace_locations(syms, num);
->  	if (IS_ERR(addrs))
->  		return PTR_ERR(addrs);
+> @@ -1117,12 +1117,15 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
+>  /**
+>   * register_fprobe_syms() - Register fprobe to ftrace by symbols.
+>   * @fp: A fprobe data structure to be registered.
+> - * @syms: An array of target symbols.
+> + * @syms: An array of target symbols. Note that this array is sorted in =
+place.
+>   * @num: The number of entries of @syms.
+>   *
+>   * Register @fp to the symbols given by @syms array. This will be useful=
+ if
+>   * you are sure the symbols exist in the kernel.
+>   *
+> + * Note: @syms is sorted in place before symbol lookup, so callers must =
+pass
+> + * a writable array and must not rely on its element order being preserv=
+ed.
+> + *
+>   * Return 0 if @fp is registered successfully, -errno if not.
 
 [Severity: Low]
-Per the cleanup.h conventions, mods and addrs can be defined and
-initialized with __free(kfree) at their allocation sites instead of
-being declared =3D NULL at the top of the function.
+Does the "Note:" prefix cause kernel-doc to pull the "Return 0" line into a
+Note section?
 
-> -	ret =3D register_fprobe_ips(fp, addrs, num);
-> +	/* Pin owning modules so they cannot unload before registration complet=
-es. */
-> +	ret =3D 0;
-> +	scoped_guard(rcu) {
-> +		for (i =3D 0; i < num; i++) {
-> +			struct module *mod =3D __module_text_address(addrs[i]);
-> =20
-> -	kfree(addrs);
-> +			if (mod && (module_is_coming(mod) || !try_module_get(mod))) {
-> +				ret =3D -ENOENT;
-> +				break;
-> +			}
-> +			mods[i] =3D mod;
-> +		}
-> +	}
-> +
-> +	if (!ret)
-> +		ret =3D register_fprobe_ips(fp, addrs, num);
-> +	for (i =3D 0; i < num; i++) {
-> +		if (mods[i])
-> +			module_put(mods[i]);
-> +	}
+KernelDoc.is_new_section() in kdoc_parser.py treats "Note:" as a section
+header that persists across blank lines.  Since "Return 0 ..." has no colon
+after "Return", the generated fprobe documentation places the return-value
+description under the Note heading.
 
-[Severity: Medium]
-Can this pin a module in MODULE_STATE_UNFORMED and trigger a
-use-after-free in module_put()?
-
-When a module's init fails in do_init_module(), mod->state is set to
-MODULE_STATE_GOING, module_put() drops mod->refcnt from 2 to 1 (not 0),
-and free_module() runs unconditionally.  free_module() sets mod->state
-to MODULE_STATE_UNFORMED before mod_tree_remove() and free_mod_mem().
-
-Because module_is_live() only checks mod->state !=3D MODULE_STATE_GOING,
-try_module_get() succeeds once mod->state becomes MODULE_STATE_UNFORMED:
-
-CPU0                              CPU1
-register_fprobe_syms()            do_init_module() -> free_module()
-  rcu_read_lock()
-  __module_text_address()
-    (sees MODULE_STATE_GOING)
-                                    mod->state =3D MODULE_STATE_UNFORMED
-  module_is_coming(mod) -> false
-  try_module_get(mod) -> true
-  mods[i] =3D mod
-  rcu_read_unlock()
-                                    mod_tree_remove(mod)
-                                    synchronize_rcu()
-                                    free_mod_mem(mod)
-  register_fprobe_ips()
-  module_put(mods[i])  <-- use-after-free
-
-Checking READ_ONCE(mod->state) !=3D MODULE_STATE_LIVE ||
-!try_module_get(mod), as get_modules_for_addrs() does in
-kernel/trace/bpf_trace.c, would reject coming, going, and unformed
-modules alike.
+Using "Return:" on the return line, or avoiding the "Note:" prefix (for
+example, "Note that @syms ..."), would keep the return description out of
+the Note section.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229155540.7818=
-2-1-mhiramat@kernel.org?part=3D13
+2-1-mhiramat@kernel.org?part=3D23
