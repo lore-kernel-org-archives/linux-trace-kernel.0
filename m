@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798564329;
-	b=brtbiuC+6HayiBXU2o6wxgGDoNvcGecky5d3a1/ePdRgf2YdN/JNIAY6htL+JoksHPJl
-	 CEBTiFf5LoqKq81YiQoHxsBb79MSI4euL9syAa7JnBSUKzIG39RDXfzx2XbwC7mkBsB6e
-	 U51QON472jKghJYL7zXLhb9x2Ckqk2yG2DRZrNqvS70UvdNQUE5O7+8Qb1n8bjw1JKUiF
-	 e3AqQCwSYbGuTxid97vul0/oVfiiOPoTaOHwzcrvVao5TXrZfdzngcOo4D+cjN0YAHNLD
-	 qJqUqW0kA/UOnuj+UL/JcIiyX/5TlLJTCflDgipNhHlp/g9eBt+DSUM1GfJuhezyy6A==
+	t=1798564405;
+	b=XBDFs+ioUkY1XM10kDSjqSDztEk6VL53D2uJAeYmZTRt71Um368IIjnZMD1M92ayLZAi
+	 UH7UxUtdl57vbodQv+ESK8vhTRJ4n9mgiMeAzlBgkp6KdXuB7a04d87I+Kwqd57/1z3sZ
+	 0lBsfmiIBIIebtcs/csJH/Foo4PE4w2brxl+FP5HMtxegOkiWw7mBTgLA61TPClt+ye6/
+	 u6qVRmnYSXG9O9ZE1GbthDjiCyVUta/bKu87VtLr/znL7QDtTfLURYfkW0U6++NrZrxeb
+	 xBEaAmoImjV8iFvSJzYKLi5Wt7sGrig9OXonosAXUNL+pPr6gfJpsANHmDgcJljmbMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564405;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=F8A077X7sbErYU4zl1fn2s9sR7Hl8zbvU/soghyvOVU=;
-	b=tSWKQ8BQl8Pp1SEEyE0Ax4Wewk/iiEJUDFM2AZeEzjAZ5UAU6ktX25h3g0/oQhcQLtuS
-	 AK7M4GR03KCKre6Bu45PHZXz6H1npb8h2tgOhzm6Gi6xgnLG9D41YOTulDPc6HIj8/XTE
-	 27Bx41VlrZG3O+1QhNho4EMKL81gWYdS7I+ZXSmcwyZPC/V1f88rUGFow9JYlna59N7rm
-	 rdPPqGvC+C+iMzaEznxgbe44Ee1uC0O02N6ZVDj6cBWNis/kw4/uy8BTkOszv7zO1LfTr
-	 eW4Cs4ys9+9HAnBBdk3+pFfQEm/dWztTCKztcixmSdwKLB74iIttXlS75jlBrdLySPQ==
+	bh=V8O2iLte2E0nYjdEbxjG1qlyqmBn6ptOa+BwJrhSngc=;
+	b=lGsM/peGZxO2/X4syi8mGcVAEAakZqntY4EEVuNaqAriWGqMjNv0N7WRlMVNn7xHfigs
+	 Gdx3mu1hXhJZLIV5rB1EDtu1rKyyIXnOK5swaP/R2gaxrXxR2xikJjUGqcVry6963hH7Z
+	 faQvboQ6a0rd6/mqlsOlgt8MZ+YTJg4sUivbqW+DnTUOHcvsQqeoHgTrf5hj4g0NlpRMT
+	 mza9o3ur/6EeTkTt79yKXGqNLmWN2tra57t8xRsTKcXP/z9/5l3PA0u+6oTJdhjmMU8vN
+	 6Dh+8gQrRju5xN9tAcqOuhekmS7XNhklh517T5GlzYGIHZcM6fQa+czZLfz76OvVuDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkH4RK6I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZOCcCKD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF58606A31F;
-	Tue, 29 Dec 2026 17:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D88606A31F;
+	Tue, 29 Dec 2026 17:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkH4RK6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF621F000DA;
-	Tue, 29 Dec 2026 17:12:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZOCcCKD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210C41F000D9;
+	Tue, 29 Dec 2026 17:13:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798564329;
-	bh=F8A077X7sbErYU4zl1fn2s9sR7Hl8zbvU/soghyvOVU=;
+	s=k20260515; t=1798564405;
+	bh=V8O2iLte2E0nYjdEbxjG1qlyqmBn6ptOa+BwJrhSngc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SkH4RK6IP58dZFXliYBhyEknZU9VCyB+zGzKcU3AZzHu5hxHClasXltjbHTjkhV/m
-	 y+w2Y3z71o1kioLR+LEgX2eBsvD9B+cGgF+2iyPCzKsqlkogQyK6eIi5HpaBLWNnOg
-	 ljex4YR2FE/6iWPQba6Ye4YsH1ngQh7dPxkJOqyKLQ4iUmy7O7+VhMKLVNm32v2ioN
-	 YIz4A0XbLr1/Xc/eKJb2/ln11k1JZt77LqUHdnKfVPmsveLgJcUjrMPVUyZJ1SWUMS
-	 7NBY0r5D2fpTae5502OqzTID9cq2VWgB81Ti6Pi8Dh0upGrDRA6Il9gJW2ARGB+/wA
-	 mYNESe/qOv+IA==
-Message-ID: <sashiko-outbox-291902@kernel.org>
+	b=eZOCcCKDGnvN+KZOKHu+16C6U6o3Kkia05ZA8DurG9u8A8QnJnfcNFJSCGZkCCxtZ
+	 T1/WWJ+kY44FCglECotBNyW8P8BTA9815g1SFn7ZdqrdtV2OiCOtkxCZ18oJntS/8x
+	 CwHYLPrL/lpfYmShUIihJjBO+echR7BmVcyfj9qiRFWq8+HzEpfmNhuY+CbddE9m6s
+	 RbpNWoch8cXuKlqU4skOGAPfEr2iZGj05JiC4VWtHCggdbw4gcyvpxKfIn8B3uDlm4
+	 8UuyY5BKZGj1zkSuTT9wN9XiHTXDPseBCBMHgxtIvdSLmUCaqkq899S9d7oNh3fcFb
+	 /GDeful+1MTRg==
+Message-ID: <sashiko-outbox-291904@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 14/26] fprobe: Use default rhashtable hash and cmp
- functions
+Subject: Re: [PATCH 25/26] selftests/ftrace: Add fprobe module unload filter
+ leak and syntax tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229155540.78182-15-mhiramat@kernel.org>
+In-Reply-To: <20261229155540.78182-26-mhiramat@kernel.org>
 References: <20261229155540.78182-1-mhiramat@kernel.org>
- <20261229155540.78182-15-mhiramat@kernel.org>
+ <20261229155540.78182-26-mhiramat@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,86 +61,76 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:12:09 +0000
+Date: Tue, 29 Dec 2026 17:13:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] fprobe: dropping obj_cmpfn makes rhltable_lookup() call
-  out-of-line memcmp()
+- [Medium] selftests/ftrace: mixed module unload test misses leaked
+  filter hash IPs
 --
 
-commit 96761bd62aef8e6311de3c238462fbafe745d2ee
+commit 4bb1604d441325498cf54011251697144e025703
 Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-fprobe: Use default rhashtable hash and cmp functions
+selftests/ftrace: Add fprobe module unload filter leak and syntax tests
 
-This commit removes the custom hash and comparison callbacks from
-fprobe_rht_params so rhashtable uses its default seeded hash and key
-comparison, and drops the unused FPROBE_IP_HASH_BITS and
-FPROBE_IP_TABLE_SIZE macros.
+This commit adds fprobe selftests covering module unload with mixed
+entry/return and wildcard probes, deleting return fprobes with the
+SYM%return syntax, and rejecting a bare %return address.
 
-> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 9ff666255f915..016d3afe3520e 100644
-> --- a/kernel/trace/fprobe.c
-> +++ b/kernel/trace/fprobe.c
-
-[ ... ]
-
-> @@ -52,34 +49,10 @@ DEFINE_LOCK_GUARD_0(rcu_sched_notrace,
->  		    rcu_read_lock_sched_notrace(),
->  		    rcu_read_unlock_sched_notrace())
+> diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fp=
+robe_module.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_=
+fprobe_module.tc
+> index 89660a9adf445..d1f202b759857 100644
+> --- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_mo=
+dule.tc
+> +++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_mo=
+dule.tc
+> @@ -89,8 +89,49 @@ echo "-:fprobes/test2" >> dynamic_events
+>  funcs=3D`count_enabled_functions`
+>  test $funcs -eq 0
 > =20
-> -static u32 fprobe_node_hashfn(const void *data, u32 len, u32 seed)
-> -{
-> -	return hash_ptr(*(unsigned long **)data, 32);
-> -}
-> -
-> -static int fprobe_node_cmp(struct rhashtable_compare_arg *arg,
-> -			   const void *ptr)
-> -{
-> -	unsigned long key =3D *(unsigned long *)arg->key;
-> -	const struct fprobe_hlist_node *n =3D ptr;
-> -
-> -	return n->addr !=3D key;
-> -}
-> -
-> -static u32 fprobe_node_obj_hashfn(const void *data, u32 len, u32 seed)
-> -{
-> -	const struct fprobe_hlist_node *n =3D data;
-> -
-> -	return hash_ptr((void *)n->addr, 32);
-> -}
-> -
->  static const struct rhashtable_params fprobe_rht_params =3D {
->  	.head_offset		=3D offsetof(struct fprobe_hlist_node, hlist),
->  	.key_offset		=3D offsetof(struct fprobe_hlist_node, addr),
->  	.key_len		=3D sizeof_field(struct fprobe_hlist_node, addr),
-> -	.hashfn			=3D fprobe_node_hashfn,
-> -	.obj_hashfn		=3D fprobe_node_obj_hashfn,
-> -	.obj_cmpfn		=3D fprobe_node_cmp,
->  	.automatic_shrinking	=3D true,
->  };
+> +:;: "Add mixed entry/return events on kernel and test module" ;:
+> +modprobe trace-events-sample
+> +echo "f:k_ent vfs_read" >> dynamic_events
+> +echo "f:k_ret vfs_write%return" >> dynamic_events
+> +echo "f:m_ent foo_bar_reg" >> dynamic_events
+> +echo "f:m_ret foo_bar_unreg%return" >> dynamic_events
+> +echo 1 > events/fprobes/k_ent/enable
+> +echo 1 > events/fprobes/k_ret/enable
+> +echo 1 > events/fprobes/m_ent/enable
+> +echo 1 > events/fprobes/m_ret/enable
+> +funcs=3D`count_enabled_functions`
+> +test $funcs -eq 4
+> +
+> +:;: "Unload module and verify both ftrace and fgraph filters drop module=
+ IPs" ;:
+> +rmmod trace-events-sample
+> +funcs=3D`count_enabled_functions`
+> +test $funcs -eq 2
+> +
+>  echo 0 > events/fprobes/enable
+>  echo > dynamic_events
+> +funcs=3D`count_enabled_functions`
+> +test $funcs -eq 0
 
 [Severity: Medium]
-Can dropping obj_cmpfn cause rhltable_lookup() in fprobe_ftrace_entry() and
-fprobe_fgraph_entry() to call out-of-line memcmp()?
+Can this test detect leaked module IPs left in fprobe_ftrace_ops or
+fprobe_graph_ops.ops filter hashes after module unload?
 
-Without obj_cmpfn, rhashtable_compare() falls back to memcmp().  Under
-CONFIG_KASAN and CONFIG_FORTIFY_SOURCE, fortify-string.h routes memcmp() to
-extern __underlying_memcmp() (__RENAME(memcmp)), forcing an out-of-line call
-to lib/string.c:memcmp() in these NOKPROBE_SYMBOL hot-path callbacks.
+During rmmod, ftrace_release_mod() runs right after the module going
+notifier and drops the module records from ftrace_pages_start.  Since
+enabled_functions only walks ftrace_pages_start, count_enabled_functions
+returns 2 even if fprobe_module_callback() leaked IPs in the filter hashes.
 
-Because lib/string.c:memcmp() is not marked NOKPROBE_SYMBOL and lib/Makefile
-strips CC_FLAGS_FTRACE, a kprobe on memcmp() uses a breakpoint trap.  Hitti=
-ng
-it from an fprobe while a kprobe is active enters reenter_kprobe(), causing
-missed kprobes or a BUG() panic under KPROBE_REENTER, plus lookup overhead.
+Disabling events/fprobes/enable then drops both probe counts to zero and
+unregisters both ops, silently discarding any leaked filter hashes so the
+final check also passes on an unfixed kernel.
 
-__rhashtable_init_noprof() allows keeping obj_cmpfn with a non-zero key_len
-while leaving hashfn and obj_hashfn NULL to use the default seeded jhash2().
-Retaining fprobe_node_cmp() as obj_cmpfn would fix the unseeded hash without
-calling memcmp().
+Reloading trace-events-sample while k_ent and k_ret remain enabled and
+re-checking enabled_functions would let ftrace_module_enable() surface
+stale module IPs still in the live filter hashes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229155540.7818=
-2-1-mhiramat@kernel.org?part=3D14
+2-1-mhiramat@kernel.org?part=3D25
