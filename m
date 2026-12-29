@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543499;
-	b=MUXBh0Dnn12ZO65ik0d2za2CbEnOXwCAGe1NNMeNCoqc5ZymsKJjkiRx5u25zt/j4OFI
-	 thKwjPKP1znAWjjn8/55qECpJ+2ewGxlexd5X6rigqDRZ8yuU6WITUh6BqK9qderCqwda
-	 aWhbljxBLZEtbe1otcAaWcDsmLhVeOn+uLHEfQSPqz1gAXiOJxE34FXuqmzrmQTKeeNg8
-	 +G6Z7f6uLXtOWqjj5cdLs2mNzLXYaY2AYmjQDoXY1NagtLy5s2R+XM9sXWGeATovr0QVU
-	 B8xbULQz9NxYnvcz/PVAnBUUrNJPl5GtDgvUt9z1NwhISTkE6/JStq8aPbfqW+pTG8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543499;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bXFfK7kfcN7ChmqrpVrh0mFSnDoFv36nMAYeTLIbeCs=;
-	b=w31b2gVk0atSyZqg1RXlzUIpDafc6bnKuHUM/uMEjKeuYuj+SGvGvevnbHrVmE2IyI3c
-	 z/jrjJofBVomLCJodMkCdhixe7D10mr+P4NHnSpeHGpTVcuKYq38Jcv4BQ7dMLdoEbaqc
-	 C9OwTnPcU9bsuK919CgZY9UmfC3Vb2QQX2cEG8z5p79JtbKVME0hVtjxNPwH6vBi8RZkQ
-	 XVZwnA8W4ZBiknY4usgm7X+bEjPg1rxWLyYjBXj6IVwC3cayfpX/16bnKmK6tXjIk7S9u
-	 aNFS7k6Og2/LRvan1OmkcGmTLATQRQqJ0ZY7F+fjD35FBQKD9XI5/JACawGnhxmE82A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0Nimojj;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798549419;
+	b=icnBum+wd1uxsQxTvEgupyeWwrHB1CfTNgopYiPxM6QkKL/eAe+aCtKOR2WJ6lJskcDP
+	 w13aKKWNqt05bOh2f2TwaYamKxHudgSnTOJp/WdwRz2bxEbZvrjbdQyADEXr/f/0se/zH
+	 xCfJu5Gay6KnGxE++/ZqLZU6RdaawM+AchORZDmO0My79CuGxs84aw1Uul3EGS1U8zwaL
+	 IRowTDqNcdhO0Pko8N5OQdWdcVtncKxC7pbQFCUnQR2H8jAn9Gp+ZuGLo3AECxvUCXb8Z
+	 qFY0oam4M6+7edscQdiR+eAzF4P3WfeL0psTyrC9wTiUbCz17A0Rr/n1QQhExbh8FDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549419;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QoYqZiF5b6p+DlMkYGcfwetJwCSMRmIsLAf7ipzIr3E=;
+	b=VuZJjXACjL/PkXNr4ExjlhskyVxO3lR3WXVmYX7SAKJwxTYImPz44e1rcRxaTMtpg6T6
+	 knUo6o3WoqtNuqjUJ5JBoMYqQn0Pu0PhrQnOStggHWdqqtrDX1hdVlNuC2Xo+yOl833QX
+	 MLp356GUudwcEaa5d32JSka2wmDqPJgATUqlwOkLKOd4+jUEyddlKW9pVpS0LC65yJ11Q
+	 qCBxgH8FCC5Pi7lBmXgrQrbpGgDyCc7w4YpswJjeMulB54swXcNsKOBlOx/rxOnhHW5a6
+	 KueAf4PYygOva2/0n+wiZJcdc3OZbhOqAttLuF36S4yEOjrX0CBDnWhA7ClJukZfs/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juwncqqJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED75606A330
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08F9606A330;
+	Tue, 29 Dec 2026 13:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0Nimojj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E977F1F000D9;
-	Tue, 29 Dec 2026 11:24:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juwncqqJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798549419;
+	b=TtqcX/88o7AFRQZ3qP8cXRKha4zItC8z+F+9yx5ubdDjlaprMKfJsx2ufT1/9ekaglOx
+	 VmocoTlCcUEz0D8fzCjetlcWzOerz11NkiQSMxIarz/kKBw2JdjKPmqUquUrQBMb/fdCN
+	 esNwaFF8cUhVLcvXvd71QOmxAjpd3j8IyIeEIAAqSd3zull7c6THPg6ULesjjw3oVKijQ
+	 OjTZNOc+lRx56c9vivHKsoysoynBkqZDnGJyVn3Wa42eTgsVgbYjR2jlsEaNPkxCMCdJ7
+	 yMCtB3bdeR7tHcR7Z8FhKm/202nDP+yBGp8+5Ag6vmvpN2UQLL8xHm16o2DbtcnAeqw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798549419;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QoYqZiF5b6p+DlMkYGcfwetJwCSMRmIsLAf7ipzIr3E=;
+	b=L2lxB0vZg7fLHGS7HVtGTOrGA8JEWnRm0JA189ykYMMwR0esSrYlqjacwTWh2EZvk9eQ
+	 mfRMGo+qNrgI7FDq+RGU0fHObczX0DYi2efjDSS563asZFlqP3754gGBol59Dq/kfenRF
+	 cSDmi0udYNIErfHxECWDQ/l0sQrN2vchx3Aposv00QCJ3QGTR8rSGMGfHyIqaCKnN8+xS
+	 LaSaGKvjBZN5x0BYopBKSV/WcbPg0Su7WTGmANa6yeGh9/PAThmAD0QJvMmF6Nqu0qQBq
+	 NNYHnqGemqQ62Tkoha1S9+GFoRoMBhKenFmhfhukY8xahDz8509IAavyIxlz+HNU7dw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 12A911F000E7;
+	Tue, 29 Dec 2026 13:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798543499;
-	bh=bXFfK7kfcN7ChmqrpVrh0mFSnDoFv36nMAYeTLIbeCs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K0NimojjOocp55JdpDb9elJfE/QyQMa3bTwotb/ZcjnGmZOXUSVWwdI7IVZ115NMD
-	 Old082uVzOlWWCnWFFHIwTYm2d22+B8o5TwA8DxfUMEWRlzjAT0QDiWI3iCok8pQ7K
-	 EnV9FxmZoRXhSlKmu9Uj/lJ4yJF50EGTGsBOYAasK5mkRLoseuAzXDebzbWwJSsMvi
-	 kz4u9mUK/oo0CuU4btUI/kgBqQlvXZi+4wIXbum9BTuv1BSHEdWdMaYIzcJ4eYBfSj
-	 4Q4dSJeEIK/wx9C4hzCzClyV9ifM8Yh13X8RDp2VQLLV2bKz5LjOsN54NyCiI6cDFu
-	 0nfzHrk9Do0Vw==
-Message-ID: <sashiko-outbox-291409@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] riscv: kprobes: call set_memory_rox() for kprobe insn
- page
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tianyu Li" <lty2wxm@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261229111441.7479-1-lty2wxm@gmail.com>
-References: <20261229111441.7479-1-lty2wxm@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798549419;
+	bh=QoYqZiF5b6p+DlMkYGcfwetJwCSMRmIsLAf7ipzIr3E=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=juwncqqJeto3pBak5zRWY/XUo+713gYgYMtkEz6PglO4IfYlQapGw/GrTo1agZ9JF
+	 xNgaBmayK7wQ3er1rM1LadNsnsSMFTHjxwX5V6uFbrQKPFEdzEBbo/RwvCrUJHCG3I
+	 LPDFa+trF05dftS0FryYB7uxsd2Jgzz9JrtKFOixoMyHcO+suT8IZDgbCHFXlhc46k
+	 SVw1fWpvDWtgPRR5I1ZZLJBLaYv9wMKRwBMS3knNUmCdPLHy6LDRQFVbeizvZdFP0l
+	 vCDL/w2duTrVVKbOnJJV5zYxlQKx6JORCcfXjsJ2dx+2j/bg6Z2rQMMu0apbS0jvJc
+	 gliXGDjwURMlA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 635B858690;
+	Tue, 29 Dec 2026 13:03:38 +0000 (UTC)
+From: pikammmmm via B4 Relay <devnull+email.pikammmmm.xyz@kernel.org>
+Date: Tue, 29 Dec 2026 14:03:38 +0100
+Subject: [PATCH] rtla: Fix hang on broken CPU lists
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,123 +82,99 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:24:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-rtla-cpu-list-v1-1-a2e02fefbb5c@pikammmmm.xyz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAxFf2Xk2cBSdDB/RXxou+gis46kG8LYv
+ 6/Vx3O552xgrMIG12YD5VVMPqkAnRqIo09PRhkKg2tdR871qHnyGOcFJ7GMXUuBLi7QuScozqz
+ 8kO+vd7v/2Zbw4phrpD6CN8agPsWxTm9vmRX2/QAJUNI7igAAAA==
+X-Change-ID: 20261229-rtla-cpu-list-601b152b1491
+To: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ pikammmmm <email@pikammmmm.xyz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549417; l=2426;
+ i=email@pikammmmm.xyz; s=20261228; h=from:subject:message-id;
+ bh=+PTh4D0PhJxg27TIRmrRt+LoEPKa6b9C4fNPPqr4HK0=;
+ b=3XnG+ZUnqQbqL13zHtJHVzEYZKCiyI9oA0qA0XdVHthRu4PgW2QlZmxO6RGRZh0v0u/bDUaqs
+ a2KdVg+8+eEC1h7yb9D6KE7reztItrTd07PajWyvGbr7XbtBsQ8qRs3
+X-Developer-Key: i=email@pikammmmm.xyz; a=ed25519;
+ pk=/P1UF5GXqUrPdFRlXEmlqr0QqSnViie0TzrSESC3Erk=
+X-Endpoint-Received: by B4 Relay for email@pikammmmm.xyz/20261228 with
+ auth_id=2029
+X-Original-From: pikammmmm <email@pikammmmm.xyz>
+Reply-To: email@pikammmmm.xyz
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] riscv: kprobes: set_memory_rox() marks linear map X and
-  doubles TLB flush
-- [Low] riscv: kprobes: alloc_insn_page() splits 64-bit linear-mapping
-  hugepages
-- [Low] riscv: kprobes: Fixes trailer misattributes bug to 4d7b321a9ce0
---
+From: pikammmmm <email@pikammmmm.xyz>
 
-commit 568b61b0bbe67937fa2618757db912860fd4711b
-Author: Tianyu Li <lty2wxm@gmail.com>
+rtla can hang when a CPU list has a space before a number:
 
-> riscv: kprobes: call set_memory_rox() for kprobe insn page
->
-> On RISC-V, commit 4d7b321a9ce0 ("riscv: extend execmem_params for
-> generated code allocations") dropped the arch-specific alloc_insn_page()
-> and relies on the generic execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE).
->
-> When CONFIG_STRICT_MODULE_RWX is enabled, EXECMEM_KPROBES allocates a
-> vmalloc page with PAGE_KERNEL_READ_EXEC, but __vmalloc_node_range() only
-> sets permissions on the vmalloc mapping and does not update the linear
-> mapping alias of the underlying physical page. On riscv64 (7.4-rc6),
-> registering a kprobe using an XOL slot (e.g. vfs_read+0x10) adds a 4K
-> RX vmalloc PTE in /sys/kernel/debug/kernel_page_tables while leaving the
-> corresponding linear mapping entry untouched and writable (RW).
->
-> This leaves a writable direct-map alias to an executable kprobe
-> instruction page, breaking W^X enforcement. arm64 fixed the same issue
-> in commit 195a1b7d8388 ("arm64: kprobes: call set_memory_rox() for
-> kprobe page") and commit 0ec364c0c95f ("arm64: kprobes: check the return
-> value of set_memory_rox()").
->
-> Override alloc_insn_page() on CONFIG_MMU to call set_memory_rox() when
-> CONFIG_STRICT_MODULE_RWX is enabled, preserving the behavior of
-> commit bdc46e507b59 ("riscv: mm: make EXECMEM_KPROBES writable without
-> CONFIG_STRICT_MODULE_RWX") when CONFIG_STRICT_MODULE_RWX is disabled, so
-> that __set_memory() splits and updates the linear mapping alias
-> accordingly. Check the return value of set_memory_rox() and free the
-> page on failure.
->
-> Fixes: 4d7b321a9ce0 ("riscv: extend execmem_params for generated code all=
-ocations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tianyu Li <lty2wxm@gmail.com>
+  # rtla osnoise top -c "0, 1"
 
-[Severity: Low]
-Should the Fixes tag point to cdd1b2bd358f ("riscv: kprobes: Implement
-alloc_insn_page()") instead?
+cpu_list_iterate() reads the 0 and saves it and gets to the space. atoi()
+skips the space because it is unimportant to it and reads the 1. But the
+loop after it only moves past digits so the position never changes and
+the same CPU is read again and again.
 
-Commit 4d7b321a9ce0 ("riscv: extend execmem_params for generated code
-allocations") only moved the existing PAGE_KERNEL_READ_EXEC
-__vmalloc_node_range() allocation into execmem_params without changing its
-linear-mapping permissions.  Citing the later refactoring can prevent
-stable backporting to older LTS branches such as 6.6.y.
+The same happens with a space in a range like "0- 3" and with the -H
+option.
 
-> diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probe=
-s/kprobes.c
-> index 5efa64e19c3db..76dff89d38cf6 100644
-> --- a/arch/riscv/kernel/probes/kprobes.c
-> +++ b/arch/riscv/kernel/probes/kprobes.c
+Check for a digit before reading a number and reject the list if there
+is none.
 
-[ ... ]
+Found with Claude Code which also wrote the first version of the fix and
+the unit test lines. Tested with and without the patch using the command
+above and the unit test.
 
-> @@ -19,6 +21,23 @@
->  DEFINE_PER_CPU(struct kprobe *, current_kprobe) =3D NULL;
->  DEFINE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
-> =20
-> +#ifdef CONFIG_MMU
-> +void *alloc_insn_page(void)
-> +{
-> +	void *addr;
-> +
-> +	addr =3D execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
-> +	if (!addr)
-> +		return NULL;
-> +	if (IS_ENABLED(CONFIG_STRICT_MODULE_RWX) &&
-> +	    set_memory_rox((unsigned long)addr, 1)) {
-> +		execmem_free(addr);
-> +		return NULL;
-> +	}
-> +	return addr;
-> +}
-> +#endif
+Fixes: b1696371d865 ("rtla: Helper functions for rtla")
+Signed-off-by: pikammmmm <email@pikammmmm.xyz>
+---
+ tools/tracing/rtla/src/utils.c        | 4 ++++
+ tools/tracing/rtla/tests/unit/utils.c | 2 ++
+ 2 files changed, 6 insertions(+)
 
-[Severity: Medium]
-Does calling set_memory_rox() here mark the 64-bit linear mapping alias
-executable and double the TLB shootdown cost?
+diff --git a/tools/tracing/rtla/src/utils.c b/tools/tracing/rtla/src/utils.c
+index 5d91c9151..f8b8bacef 100644
+--- a/tools/tracing/rtla/src/utils.c
++++ b/tools/tracing/rtla/src/utils.c
+@@ -121,6 +121,8 @@ int cpu_list_iterate(const char *cpu_list, int (*callback)(int, void *), void *d
+ 	int i, cpu, end_cpu, count = 0, retval;
+ 
+ 	for (p = cpu_list; *p && *p != '\n'; ) {
++		if (!isdigit(*p))
++			return -1;
+ 		cpu = atoi(p);
+ 		if (cpu < 0 || (!cpu && *p != '0'))
+ 			return -1;
+@@ -129,6 +131,8 @@ int cpu_list_iterate(const char *cpu_list, int (*callback)(int, void *), void *d
+ 			p++;
+ 		if (*p == '-') {
+ 			p++;
++			if (!isdigit(*p))
++				return -1;
+ 			end_cpu = atoi(p);
+ 			if (end_cpu < cpu || (!end_cpu && *p != '0'))
+ 				return -1;
+diff --git a/tools/tracing/rtla/tests/unit/utils.c b/tools/tracing/rtla/tests/unit/utils.c
+index cdd84ff89..f3d9fe4ce 100644
+--- a/tools/tracing/rtla/tests/unit/utils.c
++++ b/tools/tracing/rtla/tests/unit/utils.c
+@@ -133,6 +133,8 @@ START_TEST(test_parse_cpu_set)
+ 	ck_assert_int_eq(parse_cpu_set("-1", &set), 1);
+ 	ck_assert_int_eq(parse_cpu_set("abc", &set), 1);
+ 	ck_assert_int_eq(parse_cpu_set("9999", &set), 1);
++	ck_assert_int_eq(parse_cpu_set("0, 1", &set), 1);
++	ck_assert_int_eq(parse_cpu_set("0- 3", &set), 1);
+ }
+ END_TEST
+ 
 
-Under CONFIG_STRICT_MODULE_RWX, execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE)
-already maps the vmalloc page with PAGE_KERNEL_READ_EXEC.  RISC-V uses the
-generic set_memory_rox() helper, which runs set_memory_ro() followed by
-set_memory_x().
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261229-rtla-cpu-list-601b152b1491
 
-Because __set_memory() applies both masks verbatim to the 64-bit linear
-mapping alias, the redundant set_memory_x() sets _PAGE_EXEC on the direct
-map, breaking the PAGE_KERNEL_READ invariant for text aliases.  It also
-triggers a second global flush_tlb_all() broadcast on RV64 SMP.
+Best regards,
+--  
+pikammmmm <email@pikammmmm.xyz>
 
-Calling set_memory_ro((unsigned long)addr, 1) instead clears _PAGE_WRITE
-on the linear mapping alias without making it executable and avoids the
-extra pass.
 
-[Severity: Low]
-Will calling __set_memory() on unpooled 4KB EXECMEM_KPROBES allocations
-permanently shatter 64-bit linear-mapping hugepages?
-
-Each alloc_insn_page() call takes an arbitrary order-0 physical page and
-runs split_linear_mapping(), permanently breaking the containing P4D, PUD,
-and PMD direct-map entries down to 4KB PTEs without re-coalescing on free,
-reducing direct-map dTLB reach for unrelated kernel memory.
-
-Because arch_remove_kprobe() is currently empty on RISC-V, repeated kprobe
-attach/detach cycles keep allocating new pages and scattering these splits
-across physical RAM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229111441.7479=
--1-lty2wxm@gmail.com?part=3D1
