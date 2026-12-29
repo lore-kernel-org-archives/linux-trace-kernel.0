@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549918;
-	b=tMGeV57rfvkBUlL27MAo7+FzIEknXanhxZXIuafGAW7UVSkCuhqnHro9F3WfgZgEHofc
-	 XwKDiMPaZtyEob06iSiMX5ojLZtW51i9rDheg/Rh/uGnBXwQxHadR0osWzou4BnudnBoy
-	 7HDmI4wF4JkE46S90rXdO5b1WqDUWllOi0VNmeDJxvAf2S8ETXG7CgvO+zpSUCkSMdgCl
-	 ftbUDcoAAV+OG8ewG6JpOiLdUZwHKpBXLevk6sIUPtQTb/c/NUQTtQ/Q+2hdqR4xJGlt2
-	 8QMpUvBcCBX1eOF0bXKQTUox74vYAKlicf1ZBFX2z3NjErvuUX//SnGvAMBPVx04HTA==
+	t=1798551752;
+	b=jA+cRrRJWl9oIv/lVY+W1iQLzbGwS372BfayCGdWt/+Ft6aL6OxtXOLpvOEa8PQC0JJP
+	 tYO99N2/kx3TSr9bK8G4KSMpmuvcLIIwCXtMc9siKK3n0IKPpeAPH9Lzu8p9fRpr9sMc1
+	 vpzZpokVDEmu+XmSxiHocxCeJLI4y2KQSaukBRG3wX+dGR+Y34YkErMJURN99XOndZ5Q6
+	 Nmg8LJtbhrYnFezH60EudW3OF5zPZa/CkS641vODsdIKkJfnInGPOnIHQMOK5COy/I08t
+	 jVR2x8v2+rh3rFJRwCxZ1rHKCLesTu2SEyOPUVpaBz5wMaVzi36LzgYWLjH/7qNQUkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549918;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=V28yrlwv+eoicAlYYRH1bXVDa6t9mBGt6A8rbZpwIqc=;
-	b=UT44kOY0DFXpj9wnvo3EswtvBFcuv2unQ8Fwi6tbUzlwUjOS5jqU5SBPcrTe1elmV3AH
-	 c53lQCtwCSQDu9ODITfWJOaJvyBtejeXHMe1OybDN+GXZ3pWO0ZCM8XZQ2lbQCjI8zgXn
-	 RunIhi1SgBNQHfM64j2PBh0EhfR6BbBh25mm8tO029MaMnV3lsLq9JA5HckncFMGddVCP
-	 Uxz+7gfbe60DTGtqrzzojlEfrpw5pezXmTZOBET4whrhndDkOc6M0ohrFk959pHp3Bbol
-	 NV/ln+HBIYYEIbps+pODrLrxeeA1Q1PeJqcatow7oppR14gzh+XJUqKudiaTZES05PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551752;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t+vTQDcfBIhhO2IItna/xvKKxbcyNUq+bPCyFF74miQ=;
+	b=nufXytqsUTji+vZqYV4CnQBc3WqsaRq1rlJbE3XNF+rFTVF9LpnFovh5qnwnV+kpQzu0
+	 Mchn3i/ZGszFWFz47ECMTQqPCn5RQZUwl39lP2MDZWQfVhp0FYZecuEm874FaeVhnrOel
+	 D/+4iZ/ZYel4FPwYxMNtsAsfoD1ngzVs7ZgyHLIb4bDw0Yb6xObfVDJs4n/ZV2fYNRZjM
+	 QCuZ0g0f4emMXw7MfYLPjgCS4Bekt/5z3sw/d6QWDFdboHFLFtkzShLUs13Ij4jM7IIkn
+	 of/VSPGddazxHF+m0r0ujR2wBgXZ4IxPzSl10W8bTdy2N/hIX1+u9NX9ma5oyWWuaUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NArkMN9/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pEdnMGn8;
+	arc=none smtp.remote-ip=185.70.43.19
+Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D051606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEC1606A335
+	for <linux-trace-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:42:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CEC1606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NArkMN9/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 364EC1F000DA;
-	Tue, 29 Dec 2026 13:11:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549918;
-	bh=V28yrlwv+eoicAlYYRH1bXVDa6t9mBGt6A8rbZpwIqc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NArkMN9/4SJR9ZgQma9KTZ3IpmZWlEgbuF8amEVcnWhfDNDI/wxIbge5kRZ4HHXFq
-	 mqUoRyXws84FC4LybLOzSXPEUWHVi3RDkJ3/YYCdl5vh3KNXCe+Q/Mxnupg2JRX4CO
-	 0MZZvntDDAoplpwhSJkCxbgexvhjFOAK4W2JlwdUYEwVlaV7fBNsojyMQDySDPh/Tt
-	 aFAWwuNM3YR6WYDM5BF8YnIQTEzC2TpXCaHnuE9xwMoFrrsqeK5tURSBahaDYj9yqd
-	 9aGth53yQ36DVrCk4yEDvWLld5fO6drGMceBqXNK2ITVMeiXi2gmE/ndiW8yv6bHuo
-	 2crayyIje9yww==
-Message-ID: <sashiko-outbox-291578@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pEdnMGn8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798551749; x=1798810949;
+	bh=t+vTQDcfBIhhO2IItna/xvKKxbcyNUq+bPCyFF74miQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=pEdnMGn8ZcsOszijK/KLEqu0eN8trAW9zIYPrPrZgoHNIh2DwFe2OtQcO8Ow2CoGa
+	 Cl3XHj4tPY+JB2qumqcdjc8BTgXsmBfTzPw1JPfakGK+xGzZCRADgJh78qxdJDSjYk
+	 l1x3cFzxp3fa1OFouz3umUwtOWtD0SNiqS6Qgmt9IIeF+c+DqiY0FDskpdKNRMcRoT
+	 DHcikkzV988eBQ+6QxtnFrng6ZRl0ytIZxoXwlLx/nx5k+BgBUbZBlm/t1PvZj0NOO
+	 nBHykOJYYkTwpH03ecZigkjg9kmxdmpxfItIn97SJu5ApBcZvQq61zz/uJJaUT/F2k
+	 IRQ8WlI2YHHOg==
+Date: Tue, 29 Dec 2026 13:42:26 +0000
+To: sashiko-reviews@lists.linux.dev
+From: pikammmmm <pikammmmm@protonmail.com>
+Cc: pikammmmm <email@pikammmmm.xyz>, linux-trace-kernel@vger.kernel.org, "rostedt@goodmis.org" <rostedt@goodmis.org>, "tglozar@redhat.com" <tglozar@redhat.com>
 Subject: Re: [PATCH] rtla: Fix hang on broken CPU lists
-Reply-To: sashiko-reviews@lists.linux.dev
-To: pikammmmm <email@pikammmmm.xyz>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261229-rtla-cpu-list-v1-1-a2e02fefbb5c@pikammmmm.xyz>
-References: <20261229-rtla-cpu-list-v1-1-a2e02fefbb5c@pikammmmm.xyz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Message-ID: <wASbmQHsD1sr2PV43cdEVk7dG5GYjaPI-Ij5fwe24npasYlCOQmjEmUftAgo31nX-zutLuSzcObCgJ65k_wIvzaABIN2GFGZuf90qhYtl40=@protonmail.com>
+In-Reply-To: <sashiko-outbox-291578@kernel.org>
+References: <20261229-rtla-cpu-list-v1-1-a2e02fefbb5c@pikammmmm.xyz> <sashiko-outbox-291578@kernel.org>
+Feedback-ID: 230599204:user:proton
+X-Pm-Message-ID: ec69faf459987e1e5e64927a5cf0a35f8cffeb90
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -59,59 +64,16 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 13:11:57 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rtla: signed char passed to libc isdigit() in cpu_list_iterate()
---
+On Tue, Dec 29, 2026, sashiko-bot wrote:
+> Should *p be cast to unsigned char before passing it to isdigit()?
 
-commit 30aa76eb016c8983927a8c7ace831c9a89c9101e
-Author: pikammmmm <email@pikammmmm.xyz>
+The existing isdigit() calls in rtla do the same. I tested non-ASCII
+characters and got the normal "not a valid cpu set" error even though
+they are stored as negative values.
 
-rtla: Fix hang on broken CPU lists
+I can add the cast in a v2 if the maintainers want it.
 
-This commit checks for a leading digit before calling atoi() in
-cpu_list_iterate() so malformed CPU lists with whitespace no longer hang,
-and adds unit tests for those cases.
-
-> diff --git a/tools/tracing/rtla/src/utils.c b/tools/tracing/rtla/src/util=
-s.c
-> index 5d91c9151aa4a..f8b8bacef10ff 100644
-> --- a/tools/tracing/rtla/src/utils.c
-> +++ b/tools/tracing/rtla/src/utils.c
-> @@ -121,6 +121,8 @@ int cpu_list_iterate(const char *cpu_list, int (*call=
-back)(int, void *), void *d
->  	int i, cpu, end_cpu, count =3D 0, retval;
-> =20
->  	for (p =3D cpu_list; *p && *p !=3D '\n'; ) {
-> +		if (!isdigit(*p))
-> +			return -1;
->  		cpu =3D atoi(p);
->  		if (cpu < 0 || (!cpu && *p !=3D '0'))
->  			return -1;
-> @@ -129,6 +131,8 @@ int cpu_list_iterate(const char *cpu_list, int (*call=
-back)(int, void *), void *d
->  			p++;
->  		if (*p =3D=3D '-') {
->  			p++;
-> +			if (!isdigit(*p))
-> +				return -1;
->  			end_cpu =3D atoi(p);
->  			if (end_cpu < cpu || (!end_cpu && *p !=3D '0'))
->  				return -1;
-
-[Severity: Low]
-Should *p be cast to unsigned char before passing it to isdigit()?
-
-cpu_list_iterate() uses libc <ctype.h>, where passing a negative value
-other than EOF to isdigit() is undefined behavior.  On signed-char
-targets like x86_64, a non-ASCII byte passed via -c or -H can cause an
-out-of-bounds ctype table read or crash on some C libraries.
-
-Casting to (unsigned char)*p here (and in the existing while loops)
-avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-rtla-cpu-l=
-ist-v1-1-a2e02fefbb5c@pikammmmm.xyz?part=3D1
+pikammmmm
