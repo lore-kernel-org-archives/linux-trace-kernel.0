@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798564254;
-	b=AA3x7k4bqHT44P+Nb/jk/elmIx8U9dbayxBLKfqU0DenCPmz65DuesH2WL9Im6spash2
-	 vsUCFWYv6TZ2IF1yibZThsAGfE9rWZTlU/PHscLLjDidOm10i/N68IZnN2saiEwiLHOYT
-	 6UueBP42XztNRWTGl3UDRHHiSFO/yZOlOr+GwJJAJejg8mm/5Cmaohip7H0DVOsPVWBA1
-	 bHoQPIq9BboVRc14uMIhjekuOQFUrhGFqQsweHKf3dp+1N6zLQXEDjnrU+azKry01WOQU
-	 FA97zNA/6/Sput/mNdvXma01erGedcA83GOh8Sb772qQJ/anxdnTaSWrHDHAYyhwrxg==
+	t=1798564274;
+	b=OBzTtZhou1jPXdEIDhZXmm9SjV/UeeuNQtvpXhSMmI7k247pg+MJ3GTsCTipxkafhOjJ
+	 DnTfZH6MbqR1kH+y+m5XnFSBWdvtki0L9+BLP1QmQtxT2hBmnrnHVba1ivFJSY1NUSbtD
+	 AXGFJTkfUKedmk92HSroBZEH7eu3p+u9p4CfT7oM6fcY5haSuKogTsAT8yd00EY39YM2x
+	 9fiJ9h1JtVJ11G71sH10do8PrNRlJ8OpfCk6jX/y/Jp7Nr9B0iZqDMPEgizDqagO7hFFx
+	 bRjUH9+TZG0uRjZ29myLIUSccfqyATpFSPHWnI+e6u1lRqYLRaBU767bNijrGxRcqmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564274;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VnqA99v/DK+7BoM4QO8xGtxIpln7YM80smBefdYJpM0=;
-	b=G9EfncA6IdwNtSaPhDK7k2e7g/W0GRPG9sHmQT+hBh5g9b5a8BKGbmoqLeN08pOgBkh1
-	 Nq89anvn2nfBh046fzg/tkZjoEZ1NYWph3EL8mFjOCFNqVWyh+DdBe+GfCu9vIZeXZmML
-	 7hv8tR4wc9DRFjhYcxrE8hyUV8qXqNdHk/slrhR3LJJPfgpptk0PTUM76YrGoWGvvUTqx
-	 P3VRF3Rh2rKbGvg24Cragzo6D30yTzu9BbmCPkuhtRbakWa1iEbcIW6U4vgi2YQZwUzrK
-	 WzrszfrOC/7GbUyoCD5pxxRV+o9HUk+QR5ErY9Jh7gF0DADrD2QlyWJfSMZ2AliesfA==
+	bh=rP21HVX1IqNVcXLpQTOb1LzjXQdlqrK8u3MU0FZ8t1E=;
+	b=t9O/WcxWV7JzLOZ4BfP6HicA/kfZum9kezWuWw5SrzIi9pbA0QHbKWSkPme11cT8h592
+	 laXBiztmuWiI55+vQDkhe+Yf8+f0MC8fMPmNY7gSgO+LIajAV/U+oC73tlJ7YkOY1yBuX
+	 Sfh710TTDoyofNgo8Yh9tw5mYlIJrHLHJCewRo4u5iQBJJA+CLIv96zm+eeGo1i7EeiMJ
+	 9RnJkhy9bNxs/WCAKYYtucrgrbM1BxSCsEUI3XpGmS2zHR47HTadnDtckZTCPJ4aBVEoy
+	 lZx/63Cf18bbjImb8GGX3rSL/twloehwtv6kT73zRxobO6nk/8le6wPVSBa+tqohKyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBBiQ0ER;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHUNuDYe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEC6606A31F;
-	Tue, 29 Dec 2026 17:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477DC606A31F;
+	Tue, 29 Dec 2026 17:11:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBBiQ0ER
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621761F000D9;
-	Tue, 29 Dec 2026 17:10:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHUNuDYe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056A41F000D9;
+	Tue, 29 Dec 2026 17:11:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798564253;
-	bh=VnqA99v/DK+7BoM4QO8xGtxIpln7YM80smBefdYJpM0=;
+	s=k20260515; t=1798564274;
+	bh=rP21HVX1IqNVcXLpQTOb1LzjXQdlqrK8u3MU0FZ8t1E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VBBiQ0ER0Hw7Zm93TIMP+Qp2gefO+D1ji2gSL+vo2TagwsfAfF0AzJX8YBQSXtRzz
-	 hdSrFn28B+MpebGHZKGKyVPJnc5uMCDmfufBkHyHltxW6mEm6E6/QNsLgdsX+eQDcS
-	 /QK1E0lkwt6+lqk5M5U/9ocCQSlL07p5+0jiHIVOcHLpLX0OxrkJDa+/XH5VqciJj1
-	 uS0Tu8Gh1uzpR+GhJxYVAUFpx3GHqnkLNqkRqTbwQhZR3T2ovlYd8GcZiupDpAkKdB
-	 LblxPt3v1Ud4T7O5997ruzkN8V+7GaBsOLQSe7qEmPRGb4k6yhEZjfKmdf4RQVOYqU
-	 M3l7cZ/jwj3JQ==
-Message-ID: <sashiko-outbox-291898@kernel.org>
+	b=SHUNuDYepDAw8Ge3l+Yve2pu8pdeednDnd9nmcZmUV2OcpGrxZ0OiVqUlG/1m/DZa
+	 lCnFi7QWJqHxaEiSAbqrLo23G70UXmnXeMn1TMiJ8rcnz40EZ9uf6os1OkLlBbA8HV
+	 w/MerTxfoeByIrt0ai0B1JoVpkKUYJPjctABvwv7dRK4Ak8iAFioPT4VZfFlcsGv5o
+	 J9Y3SsvnhkxSa5wJCUQVNhRwrAN79hygpG5ovGXTAottnNQ0ujf/BMyKCXD0la95tz
+	 lu943LF15dpnvfi+ndMY9beALwzo0gmi0UBFHdmVuVODRz2FgzStHiwgls+WXvPggE
+	 8tLf5Y4xSPAQg==
+Message-ID: <sashiko-outbox-291899@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/26] tracing/fprobe: Fix module COMING/LIVE races in
- tracepoint_user lookup
+Subject: Re: [PATCH 20/26] fprobe: Use unaligned accessors for shadow stack
+ header
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229155540.78182-9-mhiramat@kernel.org>
+In-Reply-To: <20261229155540.78182-21-mhiramat@kernel.org>
 References: <20261229155540.78182-1-mhiramat@kernel.org>
- <20261229155540.78182-9-mhiramat@kernel.org>
+ <20261229155540.78182-21-mhiramat@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,162 +61,90 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:10:53 +0000
+Date: Tue, 29 Dec 2026 17:11:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] tracing/fprobe: full tracepoint rescan on every
-  MODULE_STATE_LIVE event
-- [Low] tracing/fprobe: tracepoint_user_find_get() can return unpinned
-  module IP
+- [Medium] fprobe: unaligned header accessors degrade strict-align
+  hot-path codegen
+- [Low] fprobe: missing Fixes trailer for unaligned shadow stack header
+  fix
 --
 
-commit 97726ae27fa28d1bd4ab58fde05ac0957b1b27ed
+commit 6abcf45778d2e841ad3422d02e461dfaa27fce6e
 Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-tracing/fprobe: Fix module COMING/LIVE races in tracepoint_user lookup
-
-This commit inserts or looks up tracepoint_user under tracepoint_user_mutex
-before searching modules, skips coming modules in find_tracepoint(), and
-binds remaining unregistered tprobes on MODULE_STATE_LIVE.
-
-> diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
-> index 35915fdb2a5c6..51a6748bdb3b0 100644
-> --- a/kernel/trace/trace_fprobe.c
-> +++ b/kernel/trace/trace_fprobe.c
-
-[ ... ]
-
-> +found:
-> +	/*
-> +	 * Search outside tracepoint_user_mutex to preserve lock order:
-> +	 * tracepoint_module_list_mutex -> tracepoint_user_mutex.
-> +	 * Coming modules are skipped here and bound on MODULE_STATE_LIVE.
-> +	 */
-> +	tpoint =3D find_tracepoint(name, &mod);
-> +	if (tpoint) {
-> +		ret =3D 0;
-> +		mutex_lock(&tracepoint_user_mutex);
-> +		if (!tuser->tpoint)
-> +			ret =3D tracepoint_user_register_again(tuser, tpoint);
-> +		if (!ret)
-> +			*pip =3D tracepoint_user_ip(tuser);
-> +		mutex_unlock(&tracepoint_user_mutex);
-> +		if (ret) {
-> +			tracepoint_user_put(tuser);
-> +			return ERR_PTR(ret);
-> +		}
-> +	}
-> =20
-> +	*pmod =3D no_free_ptr(mod);
->  	return tuser;
->  }
+> fprobe: Use unaligned accessors for shadow stack header
+>
+> Shadow stack slots returned by fgraph_reserve_data() are aligned to
+> unsigned long, so 64-bit fprobe headers on 32-bit architectures may sit
+> on a 4-byte boundary. While 32-bit targets supporting fprobe split 64-bit
+> accesses into two 32-bit operations, direct *(u64 *) casts still trigger
+> CONFIG_UBSAN_ALIGNMENT warnings.
+>
+> Use put_unaligned() and get_unaligned() for reading, writing, and
+> zero-terminating the 64-bit fprobe header on the shadow stack.
+>
+> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
 [Severity: Low]
-Can tracepoint_user_find_get() return an unpinned module IP in *pip here
-when tuser->tpoint was already bound to a different module than tpoint?
+This fixes a CONFIG_UBSAN_ALIGNMENT issue introduced when the shadow stack
+header switched to direct u64 accesses.  Should it include:
 
-Non-exported tracepoint names are not globally unique across modules or
-between built-in code and modules.  If a coming module M1 binds
-tuser->tpoint while tracepoint_user_mutex is dropped, find_tracepoint()
-skips M1 and can return a same-named tracepoint from built-in code or a
-live module M2:
+  Fixes: 9b053c350a4a ("fprobe: Use unique IDs to tell fprobes apart")
 
-CPU0 (enable tprobe)              CPU1 (load module M1)
-tracepoint_user_find_get()
-  insert tuser, unlock mutex
-                                  __tracepoint_probe_module_cb(COMING)
-                                    tuser->tpoint =3D M1's tp
-  find_tracepoint() -> M2's tp
-    pins M2 in mod
-  lock(&tracepoint_user_mutex)
-  *pip =3D tracepoint_user_ip(tuser)  <-- M1's unpinned IP, mod =3D=3D M2
-
-__register_tracepoint_fprobe() then registers tf->fp on M1's unpinned
-probestub while holding a reference to M2 (or NULL), breaking the
-live-and-pinned IP guarantee and allowing M1 to unload with tf->fp still
-registered if another colliding module rebinds tuser->tpoint before
-__tprobe_event_module_cb(MODULE_STATE_GOING) runs.
-
-Checking tuser->tpoint =3D=3D tpoint under tracepoint_user_mutex before set=
-ting
-*pip and transferring mod to *pmod would keep the IP and module pin in sync.
+> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+> index 8dab8843111f8..bfd332bfbefd5 100644
+> --- a/kernel/trace/fprobe.c
+> +++ b/kernel/trace/fprobe.c
 
 [ ... ]
 
-> @@ -1121,6 +1135,24 @@ static struct notifier_block tracepoint_module_nb =
-=3D {
->  	.notifier_call =3D __tracepoint_probe_module_cb,
->  };
-> =20
-> +static unsigned long tprobe_bind_live_module(struct tracepoint_user *tus=
-er,
-> +					     struct module *mod)
-> +{
-> +	struct module *pin_mod __free(module_put) =3D NULL;
-> +	struct tracepoint *tpoint;
-> +	unsigned long ip =3D 0;
+> @@ -160,17 +161,20 @@ static int del_fprobe_hash(struct fprobe *fp)
+>  static inline bool write_fprobe_header(unsigned long *stack,
+>  					struct fprobe *fp, unsigned int size_words)
+>  {
+> +	u64 header;
 > +
-> +	tpoint =3D find_tracepoint(tuser->name, &pin_mod);
-> +	if (tpoint && pin_mod =3D=3D mod) {
-> +		mutex_lock(&tracepoint_user_mutex);
-> +		if (!tuser->tpoint)
-> +			WARN_ON_ONCE(tracepoint_user_register_again(tuser, tpoint));
-> +		ip =3D tracepoint_user_ip(tuser);
-> +		mutex_unlock(&tracepoint_user_mutex);
-> +	}
-> +	return ip;
-> +}
-> +
->  /* module callback for tprobe events */
->  static int __tprobe_event_module_cb(struct notifier_block *self,
->  				     unsigned long val, void *data)
-> @@ -1129,7 +1161,8 @@ static int __tprobe_event_module_cb(struct notifier=
-_block *self,
->  	struct dyn_event *pos;
->  	struct module *mod =3D data;
+>  	if (WARN_ON_ONCE(size_words > MAX_FPROBE_DATA_SIZE_WORD))
+>  		return false;
 > =20
-> -	if (val !=3D MODULE_STATE_GOING && val !=3D MODULE_STATE_COMING)
-> +	if (val !=3D MODULE_STATE_GOING && val !=3D MODULE_STATE_COMING &&
-> +	    val !=3D MODULE_STATE_LIVE)
->  		return NOTIFY_DONE;
+> -	*(u64 *)stack =3D FPROBE_HEADER_FLAG | (fp->id << FPROBE_DATA_SIZE_BITS=
+) | size_words;
+> +	header =3D FPROBE_HEADER_FLAG | (fp->id << FPROBE_DATA_SIZE_BITS) | siz=
+e_words;
+> +	put_unaligned(header, (u64 *)stack);
+>  	return true;
+>  }
 > =20
->  	mutex_lock(&event_mutex);
-> @@ -1149,6 +1182,13 @@ static int __tprobe_event_module_cb(struct notifie=
-r_block *self,
->  		    !trace_fprobe_is_registered(tf) &&
->  		    within_module(ip, mod)) {
->  			WARN_ON_ONCE(register_fprobe_ips(&tf->fp, &ip, 1));
-> +		} else if (val =3D=3D MODULE_STATE_LIVE &&
-> +			   !trace_fprobe_is_registered(tf)) {
-> +			/* Bind tusers added while this module was still coming. */
-> +			if (!ip)
-> +				ip =3D tprobe_bind_live_module(tf->tuser, mod);
-> +			if (within_module(ip, mod))
-> +				WARN_ON_ONCE(register_fprobe_ips(&tf->fp, &ip, 1));
->  		} else if (val =3D=3D MODULE_STATE_GOING &&
->  			   /*
->  			    * tracepoint_user_within_module() does not work here because
+>  static inline bool read_fprobe_header(unsigned long *stack, u64 *id,
+>  				      unsigned int *size_words)
+>  {
+> -	u64 header =3D *(u64 *)stack;
+> +	u64 header =3D get_unaligned((u64 *)stack);
+> =20
+>  	*id =3D (header & ~FPROBE_HEADER_FLAG) >> FPROBE_DATA_SIZE_BITS;
+>  	*size_words =3D header & MAX_FPROBE_DATA_SIZE_WORD;
 
 [Severity: Medium]
-Does tprobe_bind_live_module() rescan all built-in and module tracepoints
-on every MODULE_STATE_LIVE notification when deferred tprobes are pending?
+Does using get_unaligned() and put_unaligned() here (and for the terminator
+in fprobe_fgraph_entry()) regress hot-path code generation on strict-align
+architectures?
 
-__tprobe_event_module_cb() calls tprobe_bind_live_module() under
-event_mutex for each unregistered tprobe with ip =3D=3D 0, even when
-mod->num_tracepoints is zero.
+On default portable RISC-V and LoongArch builds,
+HAVE_EFFICIENT_UNALIGNED_ACCESS is off and -mstrict-align is enabled, so
+these accessors expand to 1-byte-aligned __packed struct accesses.
 
-find_tracepoint() then walks every built-in kernel tracepoint and acquires
-tracepoint_module_list_mutex to scan every tracepoint of every loaded
-module without early exit, only to discard matches where pin_mod !=3D mod.
+Because fgraph_reserve_data() and fgraph_retrieve_data() return opaque
+pointers, each 64-bit header read or write degrades into 8 byte-wise loads
+or stores plus shifts and bitwise-or ops on every probed function entry and
+exit.
 
-With deferred tprobes enabled across many module loads, this does quadratic
-O(M^2) string comparisons while holding global event_mutex and
-tracepoint_module_list_mutex, stalling concurrent trace event operations.
-
-Returning early when !mod->num_tracepoints and searching only mod's own
-tracepoints would avoid the full rescan.
+Since shadow stack slots are already aligned to sizeof(unsigned long),
+accessing *stack directly on CONFIG_64BIT and splitting across stack[0] and
+stack[1] on 32-bit would avoid CONFIG_UBSAN_ALIGNMENT warnings while keeping
+word-sized accesses.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229155540.7818=
-2-1-mhiramat@kernel.org?part=3D8
+2-1-mhiramat@kernel.org?part=3D20
