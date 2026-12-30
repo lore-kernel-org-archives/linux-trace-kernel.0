@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609548;
-	b=v2YB0hOoR1gYxXF5GHzERWYqpp035lHMykxqr43Oq6qu9Jcqz2qumjxCpgoFv9UE5uTk
-	 +s74sXVibTPDnehStlcDD0ykv0+0+8yR761Lcs7Q3Q0/vEc76CyCC7vE1pEs84owZfDO7
-	 j7cGDBKaT1HvW5n9G4YCgSeCp0GgLtPqoyw5NNW1fUyrg8WSd+SgieMx3+N5LxtNwo6tB
-	 Da2rBYfAhfPtM8EGCgdg9Iz0v0CNnhunuBK+qVUXtT/pKjUh3ikpR4X0pZwCtkD82yY/l
-	 WSrDRs2MoUUXWwkqdUkrQoe8Hx6Ghn0UmogiAlnRWbXjLsJXGV68S9VLdsjhtjmTHhA==
+	t=1798634694;
+	b=HeFyB7r1yjNE+LKrd+d5w5fLKuJfw7kctGEd/ms0wYG7fki66PUUxZ8wINENrOxGnorc
+	 WLIZF8+gpyEUegwbcO9gWPwyE6/fAQoCB4QsfYU1KpxI6XRhRM5ANYS/CHEfm3sbiEjSV
+	 ecUzlwTvpRtIXm797htxwGPhLKh02fa7MPEiJyQKISuzLxVv4rA6tfjfBdqndA+c0cWlT
+	 CTce+c68PvRjUy3LtWkN8L0yYcyFOMogW3AnGPUTU/WaTrmho2+Ashwz315JXjpuhZSoO
+	 I5tQbHJ+/SDO0k5ydFq/F5pmyESC6hSKylPeN65iPjQEDfKuqM5jjMOfxpV0s4oHNpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609548;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=q5ZMzLA0js13VOXPMregGIdXeWt7Drg5IxTkNeRsWgs=;
-	b=1ALiOafs+p3m+aPmal+05GfzCsJzsufjMRM/8o1RcDHd7t5JEiSPWKEJlzzUoSv0eBF1
-	 BdUO9eWyC9yvoe2tHleTh/0DtvR3AWH0zaV54SzT/8Jm9BTj1IPgo8TUc5DyMaq5t1J/1
-	 BodBTDaKRuzO+qf2Ycqjl9w+gKWHpxU//9HiFwyfbM876Ze9/DZq30DiobWWdtwnTzWD0
-	 PLIj3Ok72B078FL/fnblyWx+30Osgno4pqpMNpRbyhsQ2fMO2vD6Bp1Cu2y7QRxfudSxi
-	 vFvw+9ztr5oGCtdH3MZOep0KNkl0kcnCl8oq+zJUhoDweThp+dGapuC1vtv02bh7j4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634694;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Yv/0JC1gmzASEy5tUpp4vspZvF+eF7N5EOpoq84siaM=;
+	b=aBxjXijZHaHDbxgg9RJRvB+KyQaYQGffPsOnTWtogfkFgtqz4wcZdJRpiQiYzwkCRhiI
+	 lEgJWsPzsg71s+DO/6LuN4P7NlhD/f/jTiRcG0Yh+KQ2Z7p8ZEbJZ8pVZiMEnsoyskRsv
+	 E2g/T2O/SxhC1ImPYCJ1AjAJNORCm2otash+RlxlDuJ1asi2BAGW4YeXwdIqjj+8IakAb
+	 uQS77Ruh6ZtYMKuqbKuWVWFCX0F0tKalpTrtds2JMQPnROXrjeGVM1Jc0s3rmKvlZpzWK
+	 xcg3V1Fl+9Tz8lEYsMWQIRAZEcb2bYzrws59DCWJhdyX41H7RDaS5p0GyMvkH6jiCsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEA5Zwa5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w7F1Oted;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDFAA606A686;
-	Wed, 30 Dec 2026 05:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA85606A686
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:44:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA85606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEA5Zwa5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB3B1F000D9;
-	Wed, 30 Dec 2026 05:45:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798609548;
-	bh=q5ZMzLA0js13VOXPMregGIdXeWt7Drg5IxTkNeRsWgs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dEA5Zwa5fKe9oc8u1ftaGFVozT40Tptq5ysVVYh2TRWqHAhkBECw8KWJNHLBCq5qv
-	 W/HmE9HBLnULEHJb6M4cRf2/7E0opj7OQxaDXnUMI675VrWdoehQ9432fopYKMGkVF
-	 inZi6qeamN1kI+N5AjmD2W86E+jPO/bPMyS/qdQSUl1yxbKs+nzagmpDpJuy34mHUa
-	 3zqp+Chv8jS2wR3eYtjwttWEyrbjl+530IB6s7NqiCbGuJ2s6sJEn2X6QqHJxv0F+8
-	 7U6nudKFWGFmzbG/bs/7N17Mx2dDFFAXSIUPl+r/siqBpERvjq8Lb8ILUQkUP6s+TH
-	 bHM3cRXGhenTw==
-Message-ID: <sashiko-outbox-292322@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [BUG] perf probe: heap overflow in the "$vars"/"$params"
- expansion when a scope holds more than MAX_PROBE_ARGS (128) variables
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junzhe Yu" <junzheyu1@gmail.com>
-Cc: linux-perf-users@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261230053811.1289-1-junzheyu1@gmail.com>
-References: <20261230053811.1289-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w7F1Oted
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so4298623f8f.1
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:44:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798634692; x=1799239492; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yv/0JC1gmzASEy5tUpp4vspZvF+eF7N5EOpoq84siaM=;
+        b=w7F1Oted1h5n7hXNercU+vJXSTLiBD3zY7v/2wNlcjkz9uZK6SXiCwbqPaxYLs3QvI
+         IjCp5YKPsEinpkcY74fMzycgw+L9pBeferASabPrBdr+9pcOExD3AVvppg7QaVghn/qi
+         zJVhQbIsyWL5ByIj01KQIMFZ4UG9Tko10NKPNj2p5bkGUCPoafBI2Q7XsheDR/b+Ngxi
+         7jr4wRmQ4p/xHNcqTea09Zx3uyYfJT36V7DQDKVkUcE1fFvNqpQ7hiXbQiOxd3nXqnBT
+         lhWPLkFHC31FUl1ifOqZzAtLsPae/I91yj16FQfQIkjG6YQE5KEhBQ5m05+FcQiJ8uxz
+         uvhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798634692; x=1799239492;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yv/0JC1gmzASEy5tUpp4vspZvF+eF7N5EOpoq84siaM=;
+        b=ckKwnEbArJFNYKR1JJe1oMtqD7ibGqCMZ1F4rjuUg96Fl2pvjSDAGKZY+hnNn1z+Ct
+         i7J2f9sGVKFFlgfkLXUe8vMYCPHqV8rlcd2LSL5xWNVq7QzyunYIvz0p7t+CEzM+8q1i
+         jBpP52qvO+s1NQfo4ZKC9K7JY4DM9yLGePOLk1vBZxvEtk6oeqwVba/4Joxe+BGOxCWS
+         6/zcBaXNSlNTGHrKppIqOY9BM7EGhpBXw7TomVdDECH0XErIxigW9OzyAMCdWI1h059x
+         M0/f1jVG2AeRErSCnE11eIGeEbc0pecqG5tVkUyCzKLu5sQz+5sQOI5FrO7FlHtrrZ2O
+         u8bw==
+X-Forwarded-Encrypted: i=1; AL+hErGlMMRujH6YZFEwfrIEZm8Tqpzz6qUEhxlbbXcFwY0rl+K11LAWGsvHfT5HfCMQSzoIR2Os9LN0kHnwn/l45V3ptoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6pRWDAiPKyl+Y/VI6dzP0sjIA3E1ISyEkixV5NSs8GaiR0LTe
+	YcSOvhhAyBe5Egbj6XHpO9kq8lccEsgYXSf4wL0IV4RU04Bzqt/wZz1r
+X-Gm-Gg: AZFdTZd6S2GlMXdQUj5khifI9fOZW3Oz8PfLqTH2wBrfSOE51w+8+KRN2LT3IL1bpdK
+	TliffMscpWOFEnbizQYuAoWSrJNl+S5t9hv5QbcpyLEWUfNe3qBKW72NBgKvdzhqdZMsRtwhFLn
+	a3hh990H9Nf4vpLmDYu+kp4uXsHkZEstz97cBNIiRKKCI2jCcK/7arE83f9bvGhBDOQgo6orcAH
+	WlBfgXUVDNROr9+pQETKyxl6pisE0ijpEWrGz/gTYS9etmBDKAGfZzurVFa3v80rGUHj0j6474E
+	89JtSBYQWq6lbXxiYDVfL9fsVFej2Rq35Vcq7Oto528jk5n699Ik7zZjZ9V2/se1IrL37C3qPbj
+	ax9OtA/Zx704qctqzc+WsbkuHYcaK4OsZmwQgSsWGFJ56ww7s/p3mH6ybbaLBsxAZPyEX7HAU17
+	Hd/bY6bl8rs/0oDHthjHz/UJxsrVM3wjpr9OP7PLOSSpM0jX4+wHsBH8ZIZ7Tn3hO/+dVtc1KuB
+	9nBcWJ/5m1DlGRIlJ0ksyhKz5eQRX6gboghdgGBLCOxdjK82G9TAjyf+JfpAnrWzT43EagPmH29
+	hXgU9WFx8PgmPrfj66oCRqFt8pYO2OgsTvAO9b9Mh5yG4DFCUlXMbwTtgI3h0wfQ5ATgSREEbrP
+	xWdd2L/3FNBQPZbDZIDBOj68gd/6HA/iYkKbe6k7BoZ+fzxQcDm07tFhHTAfIiRKHDOOeVZqI8A
+	==
+X-Received: by 2002:a05:600c:620c:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdcf8e49ffmr436394025e9.30.1798634692120;
+        Wed, 30 Dec 2026 04:44:52 -0800 (PST)
+Received: from Developer ([216.234.217.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm877398345e9.6.2026.12.30.04.44.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:44:51 -0800 (PST)
+From: Seke Kazuru <kazuruuni@gmail.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>,
+	Miroslav Benes <mbenes@kernel.org>,
+	Petr Mladek <pmladek@suse.com>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Song Liu <song@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	live-patching@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] Documentation: livepatch: Kretprobes no longer conflict with livepatches
+Date: Wed, 30 Dec 2026 14:44:44 +0200
+Message-ID: <20261230124444.36858-1-kazuruuni@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -60,128 +105,53 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 05:45:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] perf probe: missing Signed-off-by trailer in commit message
-- [Low] perf probe: premature max_args check in copy_variables_cb()
---
+The list of limitations says that a kretprobe and a livepatch cannot be
+used on the same function. This has not been true since commit
+0bc11ed5ab60 ("kprobes: Allow kprobes coexist with livepatch"). Only
+kprobes with a post_handler still register their ftrace handler with
+FTRACE_OPS_FL_IPMODIFY, and a kretprobe has none.
 
-commit 4f41fe31bfd2697001bcc58f70878bc56749941e
-Author: Junzhe Yu <junzheyu1@gmail.com>
+Tested with the test_klp_livepatch selftest module and probes on
+cmdline_proc_show(), on distribution kernels from 5.14 to 7.0, in both
+orders. Kretprobes and kprobes without a post_handler kept firing while the
+patch was enabled. A livepatch was refused with -EBUSY when a kprobe with
+a post_handler was there first, and such a kprobe did not work when the
+livepatch was there first.
 
-> perf probe: heap overflow in the "$vars"/"$params" expansion when a scope=
- holds more than MAX_PROBE_ARGS (128) variables
->
-> Hello,
->
-> perf probe overflows a heap buffer while expanding the "$vars" and
-> "$params" meta arguments: copy_variables_cb() appends one perf_probe_arg
-> per locatable variable of the probed DWARF scope into the fixed array
-> that add_probe_trace_event() allocated with
-> calloc(MAX_PROBE_ARGS /* 128 */, sizeof(struct perf_probe_arg)),
-> without ever comparing vf->nargs against vf->max_args
-> (struct local_vars_finder carries max_args =3D MAX_PROBE_ARGS since
-> 7969ec7728ba, but nothing reads it). expand_probe_args() likewise
-> copies normal arguments into args[n++] without a bound check, while n
-> accumulates across all earlier $vars/$params expansions. Any probed
-> scope with more than 128 locatable variables -- or a definition with
-> enough repeated $params arguments, each re-expanding the same formal
-> parameters -- writes past the end of the 5120-byte allocation. The
-> command-line arity check in parse_perf_probe_command()
-> (probe-event.c, "argc - 1 > MAX_PROBE_ARGS") does not bound the
-> expansion.
->
-> With a perf built with libdw (the analysis path is stubbed out
-> otherwise), target any binary with debuginfo:
->
->   # target: bigfunc() declares 300 locals at -O0 -g
->   gcc -O0 -g -o poc poc.c
->   perf probe -x ./poc -D 'bigfunc $vars'
->
-> On an ASan build of tools/perf from c44104f3642d (v7.4-rc3-803) this
-> reports:
->
->   WRITE of size 8 at 0x522000002d08 thread T0
->       #0 0x630e62179fad in copy_variables_cb util/probe-finder.c:1215
->       #1 0x630e62192a25 in die_find_child util/dwarf-aux.c:596
->       #2 0x630e6217abe4 in expand_probe_args util/probe-finder.c:1266
->       #3 0x630e6217abe4 in add_probe_trace_event util/probe-finder.c:1340
->
->     allocated by thread T0 here
->       #0 0x7b7231ba6340 in calloc ../../../../src/libsanitizer/asan/asan_=
-malloc_linux.cpp:77
->       #1 0x630e6217a914 in add_probe_trace_event util/probe-finder.c:1334
->
->     0x522000002d08 is located 8 bytes after 5120-byte region [0x522000001=
-900,0x522000002d00)
->
-> "-D" only analyses the definition and prints it, so no probe is ever
-> registered and no tracing filesystem is involved. Repeated "$params"
-> trip the same write (same first frame,
-> `perf probe -x ./poc -D "pfunc $params $params ..."`, 128 times, on a
-> three-parameter function: 384 entries for the 128-entry array).
->
-> Patch below (against tools/perf); it bounds both write sites:
->
-> The second check is not redundant: a scope with exactly 128 locatable
-> variables fills the array without tripping the callback check, and a
-> normal argument after "$vars" would still write args[128].
->
-> With the patch, the same commands fail cleanly with
-> "Too many variables (> 128) in this scope." and
-> "Error: Failed to add events." (-E2BIG) instead of corrupting the heap.
->
-> Tested on c44104f3642d; master ec4bfec84a86 (checked 2026-12-30) has the
-> identical probe-finder.c. I can send the target generator and the ASan
-> log if you want them.
->
-> Thanks,
-> Junzhe Yu
-> junzheyu1@gmail.com
->
-> Fixes: 7969ec7728ba ("perf probe: Support "$vars" meta argument syntax fo=
-r local variables")
+Describe the conflict that is left.
 
-[Severity: High]
-This patch is missing a Signed-off-by trailer, which is required by the
-Developer Certificate of Origin before it can be accepted.
+Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
+---
+ Documentation/livepatch/livepatch.rst | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-> diff --git a/tools/perf/util/probe-finder.c b/tools/perf/util/probe-finde=
-r.c
-> index f3f9a1573502c..dbd26e6932fac 100644
-> --- a/tools/perf/util/probe-finder.c
-> +++ b/tools/perf/util/probe-finder.c
-> @@ -1209,6 +1209,12 @@ static int copy_variables_cb(Dwarf_Die *die_mem, v=
-oid *data)
->  	tag =3D dwarf_tag(die_mem);
->  	if (tag =3D=3D DW_TAG_formal_parameter ||
->  	    (tag =3D=3D DW_TAG_variable && vf->vars)) {
-> +		if (vf->nargs >=3D vf->max_args) {
-> +			pr_warning("Too many variables (> %d) in this scope."
-> +				   "\n", vf->max_args);
-> +			vf->ret =3D -E2BIG;
-> +			return DIE_FIND_CB_END;
-> +		}
->  		if (convert_variable_location(die_mem, vf->pf->addr,
->  					      vf->pf->fb_ops, &pf->sp_die,
->  					      pf, /*tvar=3D*/NULL) =3D=3D 0) {
+diff --git a/Documentation/livepatch/livepatch.rst b/Documentation/livepatch/livepatch.rst
+index 2567e09..8cd3cbd 100644
+--- a/Documentation/livepatch/livepatch.rst
++++ b/Documentation/livepatch/livepatch.rst
+@@ -445,12 +445,15 @@ The current Livepatch implementation has several limitations:
+     this is handled on the ftrace level.
+ 
+ 
+-  - Kretprobes using the ftrace framework conflict with the patched
+-    functions.
++  - Kprobes with a post_handler conflict with the patched functions when
++    they use the ftrace framework.
+ 
+-    Both kretprobes and livepatches use a ftrace handler that modifies
+-    the return address. The first user wins. Either the probe or the patch
+-    is rejected when the handler is already in use by the other.
++    Both these kprobes and livepatches use a ftrace handler that is allowed
++    to modify the instruction pointer. The first user wins. Either the probe
++    or the patch is rejected when the handler is already in use by the other.
++
++    Kretprobes, and kprobes without a post_handler, do not conflict. They
++    can be used at the entry of a patched function.
+ 
+ 
+   - Kprobes in the original function are ignored when the code is
+-- 
+2.51.0.windows.1
 
-[Severity: Low]
-Can checking vf->nargs >=3D vf->max_args before convert_variable_location()
-spuriously fail with -E2BIG on valid probes?
-
-Only DIEs where convert_variable_location() returns 0 are stored in
-vf->args[] and increment vf->nargs.  Once vf->nargs reaches 128, any
-later unlocatable DIE (such as an optimized-out variable without
-DW_AT_location) trips this check even though it would be skipped.
-
-This also contradicts the commit message claim that a scope with 128
-locatable variables fills the array without tripping the callback check.
-Moving the check inside the convert_variable_location() =3D=3D 0 branch
-avoids rejecting unlocatable DIEs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230053811.1289=
--1-junzheyu1@gmail.com?part=3D1
