@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644943;
-	b=qvG11/NQYnsipASElS5lgQnTM4bqRn3BGyIn4ch87GyNyJMxs75DkkOamc2yv5S5J8kz
-	 ZYS81rgi4ZTTK+sOu/Cl6/funOjvU3E2qaXBHlTmdQ6bSS6XX9za4832Z5vprB0FStj3L
-	 fxfnu2v7CKrD0NB3i5QtWSrFHwsSm/S8JJK/MjcqAaPwlsqbvL4VbiyLQJVwwdD/w/2Sk
-	 cIVkAna0qb8+Bfi9VPunTmsVW5zO8M18o+rUlV93qT7yIzzYht0LM3TQgvaz5vsYPHocd
-	 IS+kJX1Ky26JJAYtOzjLgbXCz4vOnIW36S80gITgTYaLkiouAObVifJP6sBkg4T6IyA==
+	t=1798644950;
+	b=WtI2WGXi6NIk6GkcRLEEGKow3UISbJzpX6kHOuLa+HStXnDaWK/+43dhIaaD6byYbNRw
+	 pKSF1AsTgxfq9vfn4ZidqHjo9jVYmEF1ZvKKIKL2wBPqh6FXLf7xYUWWVMr60AWhHeVMD
+	 J6Naa/mJeOuG7dChV4wOXL3M+nn5qnF0zkePOsjHT6Eo0EN61+hsM23+69SdnF3N+pslX
+	 H8oSYAaCHr8C1fAG3jCyLKkTHedSX6/XCVKQw1OjwxgyXMQ0ugpOd7d+yl5l1s8uMv+bk
+	 RgPOmVeiogBOSas2/bBzFtKSVK52aKgP103zwhfuyq13QiWz1WcQdYa9GpKFg0tdjow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644950;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=K7MGZ1W1fRVYGdRc92TB16ytKhVG2v/ALVZ92JPws94=;
-	b=xHCWzuwLw2FdGsHvft+blvSKd53Ab88Itf4kO+LA9yGGv3oOMSbtN4D22DbGxYUISpV1
-	 j/BvyiMw66H2Q5zTCJLSf0Ha2PcY1EeFvNzzuR1WBN9pW4eVNzyfO0wqLOLYWzy5GmLSl
-	 RNYFE8/uMhL+Xt/QBzeb089cg1i0wjoa5+niJeIiM0N5dv35PcUZLvt6KBjTzc6MkVeDt
-	 eEud2BH3p4Fcgcxv8bFKvKi9mq7iwEui+cWO4Xza+inypL3XATcLpSKOqDD/iHXaJnkTb
-	 C1IWmsph4HzlyGibn/QYB/j+V+wDtjBBoTOnZFQy8+izwrROBCPpWDhu08u2lIxcssw==
+	bh=fU3XKZob6vdxMaNxoE7zTUWC20CjlKbJatHqcG/TGkU=;
+	b=wbutC/OD4rrDN9DBKF8s0W+97p1XBwBrgd9WhQyMJv2QqRi8TeGUlFmjWQ7HoknhD8ns
+	 +eRjGqGgd0EjcfPjqgbpy8LsR9GBeSUb8jAspC2pubd5uLF4yXiY7Mbs7WStoiXPOrOE1
+	 2uDuEp4XmQdawCvxgbnU7ufK+Ouj+u6kzPCguIS0UzNwpvKk8L3C6z6GXGpu8BSqqjDoM
+	 oGy0C7kSEWTp8RHI3Vb6zIs7cURSLt+liLzL2nZmLLZDLApAmv/gcmQcv5gWvJhj9jqQs
+	 OKwc1xhG0VN/XLDzJhemxn6ZQ58A7zE8Ipu47DNAAVy+J/zBP/pJHMKkCl6aIdq2gog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFlC5Iln;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+puYlj6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3A1606A68C;
-	Wed, 30 Dec 2026 15:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D72606A31F;
+	Wed, 30 Dec 2026 15:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFlC5Iln
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9D91F000D9;
-	Wed, 30 Dec 2026 15:35:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+puYlj6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABF621F000DB;
+	Wed, 30 Dec 2026 15:35:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644943;
-	bh=K7MGZ1W1fRVYGdRc92TB16ytKhVG2v/ALVZ92JPws94=;
+	s=k20260515; t=1798644949;
+	bh=fU3XKZob6vdxMaNxoE7zTUWC20CjlKbJatHqcG/TGkU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TFlC5IlnEuDkkuMWFGGz28flj2WXPDmnmPKgHfPckxKMUBt1Ak3ncqMuAEvQo1qFB
-	 0h42DnxaGln9Ig/sLdbwuD7FVqB9lOzLcyoZjwBHRQb12B3Ov52pGt7AZv9OW6ZezC
-	 VmY/L3jbU3GjKsp8ccyFawzJ7mN/LiJVlXfwf926t8Wv8c/c3sjDh2VLSdi6ToXlVc
-	 SGJhSFvTbG17z+uFHuwangT7T6fbx5bn8UzwwR6UGNnAVdAPHiysBpbUrVb5CksXXb
-	 ompxkfKlJCCKWlWv52GsR9mW/eyZRDoxh/drC/wssmBDmtQktYaVR2EDc6cT5FcuN8
-	 PewLRIw6p2u+A==
+	b=B+puYlj6loBy77ue+YV9JDWfyQLkYBSzv29RDsQjzUs+2ZAkw1ZdeDLLCo6yEsG9z
+	 c0lOPQqemilJY9wiNwSAnAvTYoupdHoSsfREMKtYFLXGN0sr5DjH7Mi70MSXVdcuJD
+	 6ycPaaykFSD33iXMxCCPT8pZCkjTR00THPS+BgNJPJEvMztoUIJKKbc1ZU55M4jNsK
+	 U9zV2kRqrwuU7aVtd4XD/AWupfCKo+Xw4FTrsKDDg7UV50lC8Px4yiFiqrwF3r9trf
+	 3C6dCvvUa8yGHHk9rUuN2fpJvpSepIexOQK9T9/ovErWgG3pmncRiZEsgl3eu4nAuu
+	 /XSYAAi5VfweA==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v2 08/26] tracing/fprobe: Fix module COMING/LIVE races in tracepoint_user lookup
-Date: Thu, 31 Dec 2026 00:35:38 +0900
-Message-ID: <20261230150245.82233-9-mhiramat@kernel.org>
+Subject: [PATCH v2 09/26] fprobe: Initialize fprobe_ip_table in early_initcall
+Date: Thu, 31 Dec 2026 00:35:45 +0900
+Message-ID: <20261230150245.82233-10-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
 References: <20261230150245.82233-1-mhiramat@kernel.org>
@@ -61,295 +61,82 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-tracepoint_user_find_get() searched for the tracepoint before taking
-tracepoint_user_mutex and adding the new tracepoint_user to the list, so
-a module loading in between could be missed and leave tuser->tpoint
-permanently NULL. In addition, __find_tracepoint_module_cb() called
-try_module_get() on modules in MODULE_STATE_COMING; if module init
-failed, the module could be freed despite references, leaving dangling
-pointers.
+fprobe_module_nb was registered in early_initcall() while
+fprobe_ip_table was initialized later in core_initcall() without
+checking the return value of rhltable_init(). Any registration running
+earlier in core_initcall (or if rhltable_init() fails) would dereference
+an uninitialized rhltable.
 
-Insert/lookup tracepoint_user under tracepoint_user_mutex before calling
-find_tracepoint(), skip coming modules in __find_tracepoint_module_cb()
-and return only a live pinned IP to __register_tracepoint_fprobe(), and
-bind and register remaining unregistered tprobes on MODULE_STATE_LIVE.
+Combine table initialization and module notifier registration into a
+single early_initcall(), check rhltable_init() errors, and guard
+register_fprobe_ips() with an initialized flag.
 
-Fixes: 2867495dea86 ("tracing: tprobe-events: Register tracepoint when enable tprobe event")
+Fixes: 0de4c70d04a4 ("tracing: fprobe: use rhltable for fprobe_ip_table")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
-Changes in v2:
- - Check READ_ONCE(mod->state) != MODULE_STATE_LIVE in
-   __find_tracepoint_module_cb().
- - Require tuser->tpoint == tpoint in tracepoint_user_find_get() before
-   returning *pip and transferring *pmod.
- - Search only mod->tracepoints_ptrs in tprobe_bind_live_module() and
-   skip MODULE_STATE_LIVE early when mod has no tracepoints or bad taint.
+ kernel/trace/fprobe.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
- kernel/trace/trace_fprobe.c | 157 ++++++++++++++++++++++++------------
- 1 file changed, 106 insertions(+), 51 deletions(-)
-
-diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
-index 35915fdb2a5c..61c1d568539e 100644
---- a/kernel/trace/trace_fprobe.c
-+++ b/kernel/trace/trace_fprobe.c
-@@ -67,6 +67,18 @@ static int tracepoint_user_register(struct tracepoint_user *tuser)
- 					tpoint->probestub, NULL, 0);
- }
- 
-+static int tracepoint_user_register_again(struct tracepoint_user *tuser,
-+					  struct tracepoint *tpoint)
-+{
-+	int ret;
-+
-+	tuser->tpoint = tpoint;
-+	ret = tracepoint_user_register(tuser);
-+	if (ret)
-+		tuser->tpoint = NULL;
-+	return ret;
-+}
-+
- static void tracepoint_user_unregister(struct tracepoint_user *tuser)
- {
- 	if (!tuser->tpoint)
-@@ -94,10 +106,9 @@ static void __tracepoint_user_free(struct tracepoint_user *tuser)
- 
- DEFINE_FREE(tuser_free, struct tracepoint_user *, __tracepoint_user_free(_T))
- 
--static struct tracepoint_user *__tracepoint_user_init(const char *name, struct tracepoint *tpoint)
-+static struct tracepoint_user *__tracepoint_user_init(const char *name)
- {
- 	struct tracepoint_user *tuser __free(tuser_free) = NULL;
--	int ret;
- 
- 	tuser = kzalloc_obj(*tuser);
- 	if (!tuser)
-@@ -106,14 +117,6 @@ static struct tracepoint_user *__tracepoint_user_init(const char *name, struct t
- 	if (!tuser->name)
- 		return NULL;
- 
--	/* Register tracepoint if it is loaded. */
--	if (tpoint) {
--		tuser->tpoint = tpoint;
--		ret = tracepoint_user_register(tuser);
--		if (ret)
--			return ERR_PTR(ret);
--	}
--
- 	tuser->refcount = 1;
- 	INIT_LIST_HEAD(&tuser->list);
- 	list_add(&tuser->list, &tracepoint_user_list);
-@@ -124,37 +127,66 @@ static struct tracepoint_user *__tracepoint_user_init(const char *name, struct t
- static struct tracepoint *find_tracepoint(const char *tp_name,
- 	struct module **tp_mod);
- 
-+static void tracepoint_user_put(struct tracepoint_user *tuser);
-+
- /*
-  * Get tracepoint_user if exist, or allocate new one and register it.
-- * If tracepoint is on a module, get its refcounter too.
-- * This returns errno or NULL (not loaded yet) or tracepoint_user.
-+ * If tracepoint is on a live module, get its refcounter too.
-+ * This returns errno or NULL (ENOMEM) or tracepoint_user.
+diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+index f050dbd60557..d6bf0a78f415 100644
+--- a/kernel/trace/fprobe.c
++++ b/kernel/trace/fprobe.c
+@@ -44,6 +44,7 @@
   */
--static struct tracepoint_user *tracepoint_user_find_get(const char *name, struct module **pmod)
-+static struct tracepoint_user *tracepoint_user_find_get(const char *name,
-+							struct module **pmod,
-+							unsigned long *pip)
- {
- 	struct module *mod __free(module_put) = NULL;
- 	struct tracepoint_user *tuser;
- 	struct tracepoint *tpoint;
-+	int ret;
+ static struct hlist_head fprobe_table[FPROBE_TABLE_SIZE];
+ static struct rhltable fprobe_ip_table;
++static bool fprobe_initialized;
+ static DEFINE_MUTEX(fprobe_mutex);
+ static struct fgraph_ops fprobe_graph_ops;
  
--	if (!name || !pmod)
-+	if (!name || !pmod || !pip)
- 		return ERR_PTR(-EINVAL);
- 
--	/* Get and lock the module which has tracepoint. */
--	tpoint = find_tracepoint(name, &mod);
-+	*pmod = NULL;
-+	*pip = 0;
- 
--	guard(mutex)(&tracepoint_user_mutex);
--	/* Search existing tracepoint_user */
--	for_each_tracepoint_user(tuser) {
--		if (!strcmp(tuser->name, name)) {
--			tuser->refcount++;
--			*pmod = no_free_ptr(mod);
--			return tuser;
-+	/*
-+	 * Register tuser on tracepoint_user_list before searching modules so a
-+	 * concurrent MODULE_STATE_COMING notifier cannot miss it.
-+	 */
-+	scoped_guard(mutex, &tracepoint_user_mutex) {
-+		for_each_tracepoint_user(tuser) {
-+			if (!strcmp(tuser->name, name)) {
-+				tuser->refcount++;
-+				goto found;
-+			}
- 		}
-+		tuser = __tracepoint_user_init(name);
-+		if (!tuser)
-+			return NULL;
- 	}
- 
--	/* The corresponding tracepoint_user is not found. */
--	tuser = __tracepoint_user_init(name, tpoint);
--	if (!IS_ERR_OR_NULL(tuser))
--		*pmod = no_free_ptr(mod);
-+found:
-+	/*
-+	 * Search outside tracepoint_user_mutex to preserve lock order:
-+	 * tracepoint_module_list_mutex -> tracepoint_user_mutex.
-+	 * Coming modules are skipped here and bound on MODULE_STATE_LIVE.
-+	 */
-+	tpoint = find_tracepoint(name, &mod);
-+	if (tpoint) {
-+		ret = 0;
-+		mutex_lock(&tracepoint_user_mutex);
-+		if (!tuser->tpoint)
-+			ret = tracepoint_user_register_again(tuser, tpoint);
-+		if (!ret && tuser->tpoint == tpoint)
-+			*pip = tracepoint_user_ip(tuser);
-+		mutex_unlock(&tracepoint_user_mutex);
-+		if (ret) {
-+			tracepoint_user_put(tuser);
-+			return ERR_PTR(ret);
-+		}
-+		if (*pip)
-+			*pmod = no_free_ptr(mod);
-+	}
- 
- 	return tuser;
- }
-@@ -781,17 +813,14 @@ static int __register_tracepoint_fprobe(struct trace_fprobe *tf)
- 		return -EINVAL;
- 
- 	/* If the tracepoint is in a module, it must be locked in this function. */
--	tuser = tracepoint_user_find_get(tf->symbol, &mod);
-+	tuser = tracepoint_user_find_get(tf->symbol, &mod, &ip);
- 	/* This tracepoint is not loaded yet */
- 	if (IS_ERR(tuser))
- 		return PTR_ERR(tuser);
- 	if (!tuser)
- 		return -ENOMEM;
- 
--	/* Register fprobe only if the tracepoint is loaded. */
--	mutex_lock(&tracepoint_user_mutex);
--	ip = tracepoint_user_ip(tuser);
--	mutex_unlock(&tracepoint_user_mutex);
-+	/* Register fprobe only if the tracepoint is live and pinned. */
- 	if (ip) {
- 		ret = register_fprobe_ips(&tf->fp, &ip, 1);
- 		if (ret < 0)
-@@ -999,10 +1028,10 @@ static void __find_tracepoint_module_cb(struct tracepoint *tp, struct module *mo
- 	struct __find_tracepoint_cb_data *data = priv;
- 
- 	if (!data->tpoint && !strcmp(data->tp_name, tp->name)) {
--		/* If module is not specified, try getting module refcount. */
-+		/* If module is not specified, pin only live modules. */
- 		if (!data->mod && mod) {
--			/* If failed to get refcount, ignore this tracepoint. */
--			if (!try_module_get(mod))
-+			if (READ_ONCE(mod->state) != MODULE_STATE_LIVE ||
-+			    !try_module_get(mod))
- 				return;
- 
- 			data->mod = mod;
-@@ -1020,9 +1049,9 @@ static void __find_tracepoint_cb(struct tracepoint *tp, void *priv)
- }
- 
- /*
-- * Find a tracepoint from kernel and module. If the tracepoint is on the module,
-- * the module's refcount is incremented and returned as *@tp_mod. Thus, if it is
-- * not NULL, caller must call module_put(*tp_mod) after used the tracepoint.
-+ * Find a tracepoint from kernel and live modules. If the tracepoint is on a
-+ * module, the module's refcount is incremented and returned as *@tp_mod. Thus,
-+ * if it is not NULL, caller must call module_put(*tp_mod) after use.
-  */
- static struct tracepoint *find_tracepoint(const char *tp_name,
- 					  struct module **tp_mod)
-@@ -1066,18 +1095,6 @@ static bool tracepoint_user_within_module(struct tracepoint_user *tuser,
- 	return within_module(tracepoint_user_ip(tuser), mod);
- }
- 
--static int tracepoint_user_register_again(struct tracepoint_user *tuser,
--					  struct tracepoint *tpoint)
--{
--	int ret;
--
--	tuser->tpoint = tpoint;
--	ret = tracepoint_user_register(tuser);
--	if (ret)
--		tuser->tpoint = NULL;
--	return ret;
--}
--
- static void tracepoint_user_unregister_clear(struct tracepoint_user *tuser)
- {
- 	tracepoint_user_unregister(tuser);
-@@ -1121,6 +1138,32 @@ static struct notifier_block tracepoint_module_nb = {
- 	.notifier_call = __tracepoint_probe_module_cb,
+@@ -831,12 +832,6 @@ static struct notifier_block fprobe_module_nb = {
+ 	.notifier_call = fprobe_module_callback,
+ 	.priority = 0,
  };
+-
+-static int __init init_fprobe_module(void)
+-{
+-	return register_module_notifier(&fprobe_module_nb);
+-}
+-early_initcall(init_fprobe_module);
+ #endif
  
-+static unsigned long tprobe_bind_live_module(struct tracepoint_user *tuser,
-+					     struct module *mod)
-+{
-+	struct tracepoint *tpoint = NULL;
-+	unsigned long ip = 0;
-+	unsigned int i;
+ static int symbols_cmp(const void *a, const void *b)
+@@ -1065,6 +1060,9 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
+ 	struct fprobe_hlist *hlist_array;
+ 	int ret, i;
+ 
++	if (!fprobe_initialized)
++		return -ENODEV;
 +
-+	for (i = 0; i < mod->num_tracepoints; i++) {
-+		struct tracepoint *tp =
-+			tracepoint_ptr_deref(&mod->tracepoints_ptrs[i]);
+ 	guard(mutex)(&fprobe_mutex);
+ 
+ 	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
+@@ -1223,7 +1221,21 @@ EXPORT_SYMBOL_GPL(unregister_fprobe);
+ 
+ static int __init fprobe_initcall(void)
+ {
+-	rhltable_init(&fprobe_ip_table, &fprobe_rht_params);
++	int ret;
 +
-+		if (!strcmp(tuser->name, tp->name)) {
-+			tpoint = tp;
-+			break;
-+		}
++	ret = rhltable_init(&fprobe_ip_table, &fprobe_rht_params);
++	if (ret)
++		return ret;
++
++#ifdef CONFIG_MODULES
++	ret = register_module_notifier(&fprobe_module_nb);
++	if (ret) {
++		rhltable_destroy(&fprobe_ip_table);
++		return ret;
 +	}
-+	if (tpoint) {
-+		mutex_lock(&tracepoint_user_mutex);
-+		if (!tuser->tpoint)
-+			WARN_ON_ONCE(tracepoint_user_register_again(tuser, tpoint));
-+		ip = tracepoint_user_ip(tuser);
-+		mutex_unlock(&tracepoint_user_mutex);
-+	}
-+	return ip;
-+}
++#endif
 +
- /* module callback for tprobe events */
- static int __tprobe_event_module_cb(struct notifier_block *self,
- 				     unsigned long val, void *data)
-@@ -1129,7 +1172,12 @@ static int __tprobe_event_module_cb(struct notifier_block *self,
- 	struct dyn_event *pos;
- 	struct module *mod = data;
- 
--	if (val != MODULE_STATE_GOING && val != MODULE_STATE_COMING)
-+	if (val != MODULE_STATE_GOING && val != MODULE_STATE_COMING &&
-+	    val != MODULE_STATE_LIVE)
-+		return NOTIFY_DONE;
-+
-+	if (val == MODULE_STATE_LIVE &&
-+	    (!mod->num_tracepoints || trace_module_has_bad_taint(mod)))
- 		return NOTIFY_DONE;
- 
- 	mutex_lock(&event_mutex);
-@@ -1149,6 +1197,13 @@ static int __tprobe_event_module_cb(struct notifier_block *self,
- 		    !trace_fprobe_is_registered(tf) &&
- 		    within_module(ip, mod)) {
- 			WARN_ON_ONCE(register_fprobe_ips(&tf->fp, &ip, 1));
-+		} else if (val == MODULE_STATE_LIVE &&
-+			   !trace_fprobe_is_registered(tf)) {
-+			/* Bind tusers added while this module was still coming. */
-+			if (!ip)
-+				ip = tprobe_bind_live_module(tf->tuser, mod);
-+			if (within_module(ip, mod))
-+				WARN_ON_ONCE(register_fprobe_ips(&tf->fp, &ip, 1));
- 		} else if (val == MODULE_STATE_GOING &&
- 			   /*
- 			    * tracepoint_user_within_module() does not work here because
++	fprobe_initialized = true;
+ 	return 0;
+ }
+-core_initcall(fprobe_initcall);
++early_initcall(fprobe_initcall);
 -- 
 2.53.0
 
