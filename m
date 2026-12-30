@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798606070;
-	b=ScfUmv3pPMSgFwdbfezJfQKiBNst7OO5jDTGRFMlTecC64RGBrfbJN59Xs2iIkjvYJUC
-	 SNncRR0l/yh7IrEAL70m1VVdccYpAntlaws5A9VolPThpjNzbcFstPWzIkcceSCp5FsD0
-	 SJByeGK4b4wjdSMMYTBNh83xGZG7uVlnOWRcxF3sgA+fkWAk1s9yVHtrBO1bYOEgQtqhg
-	 JX5zbl+btV9jhxjezbKlrfmR6Ogpe2m5xu67Q/SGQFlgTS6FHsGrMoZITMntjvHtz5804
-	 BpZpNsknUgEONK+S93wB3o4I6wW4TbDB5OzAYsMm87Eqap8ybLCNESM3rxxKJQdoG0g==
+	b=MJ9gZvwuGb8LlxDZLbM0bwlQgNfypIRu3mg68+Kn+wnwPSrSQ1ji3Pxc+f804JWE0oE6
+	 yn6o1JIo6adhKzFU4fmkC5I7oJyAD9jK50HBagjJi39RC4uUOTiZo0VnWAn/0Bf9/vU8Q
+	 HOcoL3u+r8rJkeQnuIcYxv5nUcLvRRZ2GRY2WAyH6rQYnZUKT1H1O+H1UvojesnBcEU1n
+	 x8tZH3WAGrTR+A1whniX0jkY8RvXT71RcSiLB4J4Pda3As5l/OOl/qBTF/dfso+dgHAyO
+	 o1mV7KgMfQBp+ygiINQ+HqZ25I0O5WSj8Ov+CMfFmH4pSUSVoDUbTB985UIyZPz9NBg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798606070;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=tJbM2iWIJpiLtcsT9NimGaVKQKxXHTDLDrPMv4vp3wc=;
-	b=ryYNlZjiLh4l9RKG0QT+8LF4ASp1j+6wDo55hnbQ88HiqYkb8cGlZIc3w22Focyw8jyy
-	 7+16/ULaLn0RPKzRJRWkwgoUnmK2fLnDpuFVcNviNmdWSeALdGmY78vloRKB9Y/EgP35c
-	 VGfaCJraxUs9TZO7N9diKAPrMCXpSe2o5D01vtVLhIhDWbSZwCde5tOV8TMJ9w1cGw0se
-	 zkPqxnCXslu6XM67f+zWhc2hJeqiAxubvvrZwyjZcqp4AZpFbD4cKfLJFxOo5xYtQo4gZ
-	 tE4VPV1lI/+JCNxN9zH6kn/7Xo8U8fMjKYJS2KgRitDK01PvZMTYIcCqn5KNvqyKjmA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0/Gbyn13II8VQD8xVvAjUO9bk17N1b69xi2VVlZ6XJA=;
+	b=uYjX5tExZY+6bk7YyLFvkX5ODlUJcJrPfcUpQpDHCEI2mDJLtC+o28EiyQ/eh0KjC9Rq
+	 NJ7wA21hn6yuOdQ9nMeumNhdXvcZyWKpwVTvp0+MTUovsA5FjTsBBJGnTCZjqhZ1OHmKw
+	 qEEXEKCuBmizXd4o85mrfRk9FFK7mieIKvzUpwMvRxn/fllaoh+TIjpIr6BRDQD8LHbsA
+	 GyMiMBsCgtJuRzV9eBoigF5YKk3u03l8rwGgn2wV0l2n7kT2M55Kv12o9dNGiwTi3BeeT
+	 W4e+U23BBHMGcO6ULAw67/Svq1kktuwx2L0g2Nod9JZessh51gn7llk0g5xwHvE4H2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivj6P+qb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8nVitQl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D1A606A31F;
-	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AEC606A686;
+	Wed, 30 Dec 2026 04:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivj6P+qb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8nVitQl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798606069;
-	b=cctxSd1s2A7eMXDtU9SDVv/oKuarMGRi3l6lzYSxaa9LTCS7zlrOMbjUVMH7AoPTTszV
-	 O9Ps4vykk1b/uGbXCjOhQzH1NbXCDUCpbbgJh4Ng07SarqBRrqr5FsL8HMsmYxl/2tgk7
-	 vH2UCDifTJEg9zyNf9k/3CZE+YTiQix5Bo6M14aqmoMJ014JGPBtQV3MlYVn9byxuOAzi
-	 7vuNk8kRoimnkkYpxrxVmtQaTtMLE71hdma3VLdq5sVZhIPr5NpOhmnuA9/plZ2Nrqdal
-	 hzM+lx+tmoZ6lUcPiwIMIOvTh40Krr6WLgP24Y+PGL7XYxPj6QSZgZkYT1JHKgD5ItA==
+	t=1798606070;
+	b=RKschHrrAKKWzqgNP/3l/PcHgfX/gGS/wmIvoqYN44sqz7DNfndPdNqIFS5BvJvN1ak9
+	 Mcm83M2dq+vw9bevospSJTqTQP6LSB+veqiv16VB2BSxH/ctCcJgecI/7C5fp1vs6VoAt
+	 ElU73OoK8EcGuirkN3HfZi/ptLizccnlPUbdk8Ncf4TRxWvYigCn+TYqvnDywd9+135Gw
+	 dOywSZ5KUtgryzBvmmUlyHucAlzehUXV4JO4wqz5BmFin8ELCJUGYqP7UYJa1NtGqVC/a
+	 XrU1X+Qd9+dRTqVVkNcFUi3h4je/XT44A1Jk++lOE3773ZX0Lp1LC1t/9hqUYgSs9sQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798606069;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=tJbM2iWIJpiLtcsT9NimGaVKQKxXHTDLDrPMv4vp3wc=;
-	b=BB478BXwE519MGh/jgetHGa7CZWcytXq47n7T63vxDkofS7Hh+dQBH5qKtinUD+zkqx7
-	 48j4RG0ApLkjz8jH94Wflq60AWmcHnrHICfqJAuSVH410w2CWfgYngWOIs6jwJLhjlEBN
-	 dt/inf7TlTWCt1/AZEktl7M+9eEKx5uQke24X50a2o6JcYLYThmQpaHa+VZwz0tASBnBZ
-	 71lJyW3oBYrCupHYq6N/ufuh0+U7pqsNlaUFC0vAI10guNQ6nDmlu9R1CMHa4bYoShiFk
-	 JnMPQKgNmp7zGqfVQ3Z3ZJgfeASfsCOabrQ3WhR8lArWfi2G6oL/R0Sn/5SG10GMfWQ==
+	c=relaxed/relaxed; t=1798606070;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0/Gbyn13II8VQD8xVvAjUO9bk17N1b69xi2VVlZ6XJA=;
+	b=Yhp/hqVuaaLM3l4V7o/rjJS2b5HB+F44TMt9zK64fhmrdck9SjCkxj4aaCktU59QdXkD
+	 yNpBHtXiNI3oWuxLODJ82jJZ860+Bs0ufPjh86667OQ2+z5B0T9kEM5W0Lmo4pkESov9U
+	 B93sKRs6E+cSrPozDLNuBoSIwRmIILgalBPpcf5PmjF8Ph8Ocm3+oIPQATt+UxZD8YZmr
+	 DsiBA/If1+GpOmd453QzHugX2J6DLYMHT2cZBLfL61euHyXvuHoQ1Htb2KTODY/mp4zba
+	 UpxstDAXMsyp3+ZnPgm6zUBbisVTjV2rNPS00CsCtjTREM6EQvow45su/yF14QvsTLg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 123471F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C9A41F000DA;
 	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798606069;
-	bh=tJbM2iWIJpiLtcsT9NimGaVKQKxXHTDLDrPMv4vp3wc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ivj6P+qbnyZqoTyuzoN63BIrQ6ridTdhDmhfS7pTWQsf+mY04Rq9TCgCK8JQlWGiq
-	 6yihSjmSWaufGIoj6Eox2DBkc+K/WxBAsBlEX4WlSyZ9UVYL8lkCLXzEBsW05cKUYm
-	 5bGcALc1O2i5KoR6z8HWYRU5l6IVOp22kfXUEdChZ6Nvf+dir1LjrNxzxXdqYWrxEK
-	 tpEDFrcJ5aYiDdU8Ot8dil3HVcAalm9dsmodIYXWApyo+spAJ2MuGBIuhdu5IxRfzm
-	 tf9vX895z+puwRTbR4ONCY9gqELk5Q9FUIr0oKZyLLgWqQi3LiM4ZQA+/T+/3qMzB0
-	 Abcg1HExG0Hfw==
+	s=k20260515; t=1798606070;
+	bh=0/Gbyn13II8VQD8xVvAjUO9bk17N1b69xi2VVlZ6XJA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=W8nVitQleZe0oG79iJqkxQYRMGEzx7/k75cq+NCX9Z3fZTF78k1PUbANevg33Itj4
+	 XpYl962EI6uCfqBqy6IHI5FEUrxQsDA/z3i/37nyIwkEag6CkGl9BDenoICDdMAOkl
+	 f2AGw493Khwys2xRHLLJ2/oU2dKzdPw+aY8Yncu+rcOm8AtGmqg/bSODOvCV1SO0Ls
+	 rJ32lfg+/lFGQ+134kwM7SJZAn+iXSxTt40svCgUK+PM3DJ+qOnwA/W3ICK0muAtwK
+	 w+FTaUYA78jWDYpSwrCvZqIuZUP/yyY7te9Ls43GRFUM/c801vRK0hzLapgB+MANg2
+	 oE5ThikEXu4Zg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5F1A1589C8;
-	Wed, 30 Dec 2026 04:47:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 14F71589B8;
+	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Subject: [PATCH bpf v2 0/2] bpf: Preserve tracing helper restrictions
- across tail calls
-Date: Wed, 30 Dec 2026 12:46:32 +0800
-Message-Id: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
+Date: Wed, 30 Dec 2026 12:46:33 +0800
+Subject: [PATCH bpf v2 1/2] bpf: Include tracing helper permissions in
+ bpf_prog_hook_key()
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOzQ6CMBCEX4Xs2TV0+Qn15HsYDqUstIpA2ko0h
- He34BN4nJkvM7OCZ2fZwyVZwfFivZ3GKOiUgDZq7BltGzVQSqUgkjiroA129o0PdiNhM3fYRtN
- gUHbQahhQpCyzKpdVyQSxaHYc+WPkBpGH+mf6V3NnHfb6HTPWh8l9jiuLOOB/VheBKeqcS1WIT
- CpZXPtnzM56ekK9bdsXhZ/IqesAAAA=
-X-Change-ID: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
+Message-Id: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-1-d8c26c947e6b@gmail.com>
+References: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
+In-Reply-To: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
  Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
  Eduard Zingerman <eddyz87@gmail.com>, 
@@ -111,105 +107,155 @@ Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-trace-kernel@vger.kernel.org, netdev@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798606066; l=4721;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798606066; l=5576;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=HCdiMCmJ2phf+ECr8Fw12fkXGgGtmRfAzDCbiO/mLiY=;
- b=3aOk+dKRVq61H/6MCLbrmDF1K/7RqLrYlJd+SdmOL9xMghGU8O1nvRCbWZ+s4XaINg6dvIp0H
- +Xr2jdAVe98DCxRxUs0OFnvnzZLwWR6aor+ql5kTPnKUDmS7Oo9wZNY
+ bh=ijP2loanDbZwAPVNBUF+HM4sLKhAsPCzZNvMiWiRPag=;
+ b=16ZFojLOBEnZyx1bAllvYF3nq8wVAxAsaoT721r9+JLu8zmLuskkP5ZRVsg4qns36ZcU86LfG
+ hNHAJ/GCZ3rC5t3lihqu22VdsCxTX+5nZGreefpj5am+2pXIvnjWWDx
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
  auth_id=1729
 X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
 Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Commit 98ff9cff0b94 ("bpf: Compare what a hook tells next to its
-prototype at tail calls") tightened tail-call compatibility via
-bpf_prog_hook_key(), but kernel-targeted non-iterator tracing programs
-still share a single key (0). Two tracing programs attached to different
-kernel functions with the same prototype can therefore still share a
-PROG_ARRAY and bypass attach-target-specific helper restrictions
-enforced by bpf_d_path_allowed() and bpf_sk_storage_tracing_allowed()
-(also noted earlier in [1]).
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Patch 1 exports both predicates (with inline stubs for disabled
-Kconfigs), switches them to check the immutable saved_dst_ctx_type
-instead of dst_prog for lockless post-attach safety, and encodes both
-permissions in bpf_prog_hook_key(). Patch 2 adds tailcalls selftests
-covering direct map-update, 2-hop non-calling bridge, reverse load-time
-rejection, valid cross-target sharing, and post-attach/post-detach
-dst_prog hook-key invariance.
+For non-iterator, non-tp_btf BPF_PROG_TYPE_TRACING programs attached to
+kernel functions, bpf_prog_hook_key() currently returns 0 (the zeroed
+saved_dst_ctx_type). As a result, two tracing programs attached to
+different kernel functions with the same expected_attach_type and
+attach_func_proto can share a BPF_MAP_TYPE_PROG_ARRAY and tail-call each
+other even when the verifier granted attach-target-specific helpers to
+only one of them.
 
-[1] https://lore.kernel.org/all/sashiko-outbox-232540@kernel.org/
+Two .allowed() callbacks enforce per-hook restrictions on tracing
+helpers:
 
+- bpf_d_path() via bpf_d_path_allowed(): e.g., filp_close_sync() and
+  filp_close() share the same prototype, but filp_close_sync() only
+  allows bpf_d_path() in fentry, whereas filp_close() also allows it in
+  fexit. An fexit/filp_close_sync program can tail-call into
+  fexit/filp_close and invoke bpf_d_path() after fput_close_sync() may
+  have freed file->f_path.
+- bpf_sk_storage_get()/bpf_sk_storage_delete() via
+  bpf_sk_storage_tracing_allowed(): bpf_sk_storage_free() and sk_free()
+  share the same prototype, but bpf_sk_storage_free() forbids
+  bpf_sk_storage_* helpers to prevent recursion during storage teardown
+  (fentry) and post-free allocation/leaks on a dying struct sock in
+  __sk_destruct() (fexit). An fentry/fexit program on
+  bpf_sk_storage_free() can tail-call into sk_free() and bypass this
+  restriction.
+
+Export bpf_d_path_allowed() and bpf_sk_storage_tracing_allowed() (with
+inline stubs when CONFIG_BPF_EVENTS or CONFIG_NET/CONFIG_BPF_SYSCALL are
+disabled), check the immutable saved_dst_ctx_type instead of dst_prog so
+post-attach callers stay safe after bpf_tracing_prog_attach() clears
+dst_prog without needing dst_mutex, and encode both permissions into the
+upper 32 bits of bpf_prog_hook_key() for kernel-targeted non-iterator
+tracing programs. Return saved_dst_ctx_type first when non-zero so
+tracers attached to BPF programs keep a disjoint, attachment-invariant
+hook key.
+
+Tracing programs targeting different kernel functions with matching
+prototype and helper permissions continue to share a PROG_ARRAY as
+before.
+
+Fixes: 6e22ab9da793 ("bpf: Add d_path helper")
+Fixes: 8e4597c627fb ("bpf: Allow using bpf_sk_storage in FENTRY/FEXIT/RAW_TP")
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
-Stable queueing note:
-Per Documentation/bpf/bpf_devel_QA.rst, Cc: stable is omitted from the
-commit message; please consider queuing Patch 1 for stable trees. Note
-that Patch 1 builds on bpf_prog_hook_key() from commit 98ff9cff0b94
-("bpf: Compare what a hook tells next to its prototype at tail calls")
-in v7.4, so older stable branches will need that commit as a
-prerequisite or a small backport adjustment in
-__bpf_prog_map_compatible(), and Patch 2 uses filp_close_sync() from
-commit 3a00ecc89069 ("bpf: Allow bpf_d_path() from filp_close_sync()")
-in v7.4.
+ include/linux/bpf.h       | 18 ++++++++++++++++++
+ kernel/bpf/core.c         |  9 +++++++--
+ kernel/trace/bpf_trace.c  |  4 ++--
+ net/core/bpf_sk_storage.c |  4 ++--
+ 4 files changed, 29 insertions(+), 6 deletions(-)
 
-Testing & disclosure:
-- Drafted and tested with assistance from an AI coding assistant.
-- Built and booted arm64 in QEMU (CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DEBUG_INFO_BTF=y).
-- Unpatched bpf/master (base-commit below) reproduced all 6 negative
-  bypass assertions (direct map-update, 2-hop bridge, and reverse
-  load-time paths for both bpf_d_path and bpf_sk_storage).
-- Patched v2 kernel passed targeted test_progs (-t tailcalls -t d_path
-  -t sk_storage_tracing: 3/50 PASSED, 0 SKIPPED, 0 FAILED) with clean
-  dmesg.
-- Additionally rebuilt fs/open.o with -fno-inline-small-functions
-  -fno-inline-functions (disassembly verified __arm64_sys_close calls
-  out-of-line filp_close_sync()) and re-ran the same targeted test_progs
-  in QEMU (3/50 PASSED, 0 SKIPPED, 0 FAILED, clean dmesg).
-- W=1 clean on kernel/bpf/core.o, kernel/trace/bpf_trace.o, and
-  net/core/bpf_sk_storage.o across full config and 4 Kconfig matrix
-  combinations (CONFIG_BPF_EVENTS=n, CONFIG_NET=n with BPF_EVENTS=y,
-  CONFIG_BPF_SYSCALL=n, and minimal BPF_SYSCALL without NET/BPF_EVENTS).
-- Scope note: only arm64 was built and booted locally, test_progs was
-  built for the three suites above without bpf_testmod.ko (not used by
-  them), and the GCC BPF (bpf-gcc) flavor was not built locally.
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 9530379258f1..f897830272a7 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2776,6 +2776,24 @@ static inline bool map_type_contains_progs(struct bpf_map *map)
+ bool bpf_prog_map_compatible(struct bpf_map *map, const struct bpf_prog *fp);
+ int bpf_prog_calc_tag(struct bpf_prog *fp);
+ 
++#ifdef CONFIG_BPF_EVENTS
++bool bpf_d_path_allowed(const struct bpf_prog *prog);
++#else
++static inline bool bpf_d_path_allowed(const struct bpf_prog *prog)
++{
++	return false;
++}
++#endif
++
++#if defined(CONFIG_NET) && defined(CONFIG_BPF_SYSCALL)
++bool bpf_sk_storage_tracing_allowed(const struct bpf_prog *prog);
++#else
++static inline bool bpf_sk_storage_tracing_allowed(const struct bpf_prog *prog)
++{
++	return false;
++}
++#endif
++
+ const struct bpf_func_proto *bpf_get_trace_printk_proto(void);
+ const struct bpf_func_proto *bpf_get_trace_vprintk_proto(void);
+ 
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 67397b3a3aec..d8435e537022 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -3032,8 +3032,13 @@ static u64 bpf_prog_hook_key(const struct bpf_prog *fp)
+ {
+ 	if (IS_ENABLED(CONFIG_BPF_SYSCALL) && fp->aux->attach_btf_trace)
+ 		return btf_raw_tp_null_mask(fp);
+-	if (fp->type == BPF_PROG_TYPE_TRACING && fp->expected_attach_type != BPF_TRACE_ITER)
+-		return fp->aux->saved_dst_ctx_type;
++	if (fp->type == BPF_PROG_TYPE_TRACING &&
++	    fp->expected_attach_type != BPF_TRACE_ITER) {
++		if (fp->aux->saved_dst_ctx_type)
++			return fp->aux->saved_dst_ctx_type;
++		return ((u64)bpf_d_path_allowed(fp) << 32) |
++		       ((u64)bpf_sk_storage_tracing_allowed(fp) << 33);
++	}
+ 	if (fp->type == BPF_PROG_TYPE_TRACING || fp->type == BPF_PROG_TYPE_LSM)
+ 		return fp->aux->attach_btf_id;
+ 	return 0;
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index f2273a2120c6..e11bf2872e7a 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -983,10 +983,10 @@ BTF_SET_START(btf_allowlist_d_path_fentry)
+ BTF_ID(func, filp_close_sync)
+ BTF_SET_END(btf_allowlist_d_path_fentry)
+ 
+-static bool bpf_d_path_allowed(const struct bpf_prog *prog)
++bool bpf_d_path_allowed(const struct bpf_prog *prog)
+ {
+ 	/* attach_btf_id is a function of the target program */
+-	if (prog->aux->dst_prog)
++	if (prog->aux->saved_dst_ctx_type)
+ 		return false;
+ 
+ 	if (prog->type == BPF_PROG_TYPE_TRACING &&
+diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+index 67288177492a..44a0266041f6 100644
+--- a/net/core/bpf_sk_storage.c
++++ b/net/core/bpf_sk_storage.c
+@@ -361,9 +361,9 @@ const struct bpf_func_proto bpf_sk_storage_delete_proto = {
+ 	.arg2_type	= ARG_PTR_TO_BTF_ID_SOCK_COMMON,
+ };
+ 
+-static bool bpf_sk_storage_tracing_allowed(const struct bpf_prog *prog)
++bool bpf_sk_storage_tracing_allowed(const struct bpf_prog *prog)
+ {
+-	if (prog->aux->dst_prog)
++	if (prog->aux->saved_dst_ctx_type)
+ 		return false;
+ 
+ 	/* Ensure the tracing program is not tracing
 
-Changes in v2:
-- Patch 1: Check immutable prog->aux->saved_dst_ctx_type instead of
-  prog->aux->dst_prog in bpf_d_path_allowed() and
-  bpf_sk_storage_tracing_allowed() to avoid an unlocked read of dst_prog
-  concurrent with bpf_tracing_prog_attach() (reported by Sashiko review).
-- Patch 2: Tighten the my_pid capture window in
-  test_tailcall_tracing_d_path() and clear my_pid before
-  bpf_link__destroy(link) so closing link->fd cannot overwrite d_path_buf
-  when filp_close_sync() is not inlined into close(2) (reported by
-  Sashiko review and observed on s390x CI).
-- Patch 2: Target tc_bpf2bpf / subprog_tc instead of tailcall_bpf2bpf2 /
-  subprog_tail in test_tailcall_tracing_dst_prog() so the subtest loads
-  under the GCC BPF test_progs flavor without LD_ABS in a subprog
-  (reported by BPF CI AI review and observed in GCC BPF CI).
-- Link to v1: https://patch.msgid.link/20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-0-c4e6a5139a95@gmail.com
-
----
-Pavee Zheng (2):
-      bpf: Include tracing helper permissions in bpf_prog_hook_key()
-      selftests/bpf: Test tracing helper permissions across tail calls
-
- include/linux/bpf.h                                |  18 ++
- kernel/bpf/core.c                                  |   9 +-
- kernel/trace/bpf_trace.c                           |   4 +-
- net/core/bpf_sk_storage.c                          |   4 +-
- tools/testing/selftests/bpf/prog_tests/tailcalls.c | 329 +++++++++++++++++++++
- .../selftests/bpf/progs/tailcall_tracing_helpers.c | 139 +++++++++
- 6 files changed, 497 insertions(+), 6 deletions(-)
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
+-- 
+Git-157)
 
 
