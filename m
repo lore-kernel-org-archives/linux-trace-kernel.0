@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671570;
-	b=S0An/TSFhMwj1N1NKu3NcbBKSCzqaZIw1fqeO3BPq/VrOua3FvyuQfKy9QknjBUDR7y4
-	 rHO3IwHKRxy72jnFLgjb/HtL+WXAqShHgcOP5rETH7HbNakRj5aCclpok0ZwoVFN1kdnj
-	 McFTvvM9LUzh3SUGxJOKQDe/gQqdp++TSTXMT4o7edTLIvY+oCEbG3PVKtS5F8cbMNwjQ
-	 Jr0VVPlN+2Unsy9yQ/A3vZ76/uXhtJA/JVjBUEd9Z6D6iTzcZzRtBopPQ3yY7Xu8W8b9a
-	 TANlVmHaUod8IxmW+7FvwoI3UfD+V//YN7fridH/Pl79mmt0VzXFkh3cp/EDf9oaTjA==
+	t=1798674702;
+	b=G+81j7F74M5l4RfBzyNv/46ra14/Ph2bnjictPPFIWEq4JnS+khqXOmm+NRmhUsBsIIx
+	 XFiZvMA8564LubvkuTazPe+8j73u/wGmtmGCLqc2whC9+RybJ6OAWQ3DjSl3Njw6L16p2
+	 B7jDuHSCCse1OThh5XcbZzc1uOIXgwtYXDOMBDmH39tald43ZKjQ2LRF357ALNmg0tJTQ
+	 LSnBM2ntLtV0E5vRFpHQTuxLU2L4yJHoWWxbSCKegO3laGghV+/xWee0FJfHfa2gYdOTw
+	 iFxACJI5NVHaiOWXIag/kswzfgXjyAnaPPys7TXcbxlXs7CcGbfPf9UKTLM8vTND7Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671570;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=CIUSOT/zdWqpbIlD3iE0I2k8PRaXLvOcb5thlpKspN4=;
-	b=TDSJVfNjjVZWGoKqQjs/7ZLvbfT4cjiL1sMBMcT0akgSZHc0CIOZVsOGiDofQHt39DgW
-	 ny/CRejYmgZ595gLTI0XWqz3ntLfedjHpdF0ChnFA9xvu6CjlHVuw9zTPkH/Ia/XyuzW9
-	 GyTn9CnJf5cy02ZKrGMRBazHMmuKr2+uxevWs4IByTAnA7uw5a1CflhGPxELjnv2e6ld6
-	 RyNfgDtgNGfrhG8pGLmC/BTmlun6+BYjvOh39ieOZLElTOzJJLR5tNOh7ICSRNgAQEsBy
-	 DsfsWtvbl1SRG7mnyls1y82U0x39Pix4uvyKam0TicK1yGyTSdX0p42GQD1k+8PxXlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798674702;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/B21cNMtZsseIlorXAkIo98zrBXSYgfj1uqMie1oLLA=;
+	b=1NzGYmoOwQr5KBMItzzCtm4uM+DFWn7r/3BP5wqjjwz6xk0X71/d4lEJFEoXeWwGRHA3
+	 nHMuJlf8tvJUdPulWyMOxCsjd4mm/pMBdxpA8tORcqPkzUHH7i3KMl2Ed09OSlpe9LLoW
+	 SZUtSWPXXO2h75qnLLSPJjveeqKUXnRz8DBSmU7RRQ7rf2Y6DGOceX/g+nzt+f8GXJOCi
+	 MwmulWU0wSVYmGnULtPBWI1PaURyl6LN9Tto+mhMZCgBlE06PyEQq9ayF2w615jhk1U0h
+	 QgZ3ijqzytBt2rsa+X6F8/5HG75iSQWrjeH5EWQGCODFJWBmS3cIKqARK5I+M6K+D1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p2SaCS6L;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBpXQ8i8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27EC606A31F;
-	Wed, 30 Dec 2026 22:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27EC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B3E606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p2SaCS6L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798671569; x=1830207569;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=CIUSOT/zdWqpbIlD3iE0I2k8PRaXLvOcb5thlpKspN4=;
-  b=p2SaCS6LyQBbapt3qcS5BOLY8ZP2bYJU4GfZyG6WT0Su8VXgkV6V9hRa
-   u7gi2OUWa0Ke4bli2HoF6boq32Pr+/RWntnGWr8/e5cL0a5VmzS48IJH5
-   8CFBq9LtiSY8DZ5XreqkOimMCQ92mmH8TiOMq1enoQ1p4BSjGbPa/mAY2
-   UDdyCpcDU9btYl+GNz6UA9mJq9oKyUywJWoSForCrHuBjcsFnPnLvKYVy
-   4pW0pEF/X3xyblgVtr40YzOPzXKXFyXR/Gpklxmr6TKSIpfapBmkwEnvf
-   yZ+fnduv2a9tFhWipGA+Os23X4HFhr2VBkBR7QB5V5p/rmbpqOhhl966f
-   w==;
-X-CSE-ConnectionGUID: 0lYaiGqzSoelan0k6GMY7w==
-X-CSE-MsgGUID: XD5tvc5RT+S80AXfuvb4SQ==
-X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38467031"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:59:29 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:26830]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.31.200:2525] with esmtp (Farcaster)
- id 7791ca3c-d39c-4f52-9f45-af88cfdd53bc; Wed, 30 Dec 2026 22:59:29 +0000 (UTC)
-X-Farcaster-Flow-ID: 7791ca3c-d39c-4f52-9f45-af88cfdd53bc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 22:59:28 +0000
-Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 22:59:28 +0000
-From: Jay Wang <wanjay@amazon.com>
-To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
-	<mhiramat@kernel.org>, <linux-trace-kernel@vger.kernel.org>
-CC: Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH] ftrace: Show all saved module init functions in /proc/kallsyms
-Date: Wed, 30 Dec 2026 22:59:26 +0000
-Message-ID: <20261230225926.32422-1-wanjay@amazon.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBpXQ8i8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281D91F000DA;
+	Wed, 30 Dec 2026 23:51:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798674702;
+	bh=/B21cNMtZsseIlorXAkIo98zrBXSYgfj1uqMie1oLLA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LBpXQ8i8oRY0e1oOuJjzJ17YYvM2an6gpyMHXvOu+JImFY61ZDTmRO8Fb8BaWGqaa
+	 oFw6Sn5T8E6KFdW/ok6I55FPP0F7B59M5a/ze/q2knO5Aq7x2+HvjqelCETnWmWhZj
+	 YGJwKttqpRIoUXB7HQ9OUXQTbEpAeW8B6Uyew85Hv3E1HXKyxAkewGVAc+oRnmHhzH
+	 A+x6rnoh3SlHs4aBdYYy7Z5H8fdGcpVBIENfPJjKEtimR4NY+T9QQgUt8vga4P6gN3
+	 MLXYCXeLsQumnr5WjsDRMFy3M901mtsoHgEe7Q3bAvNBT01vD7bPuyCdIF4VB6LDLl
+	 IYl28OV3jtYog==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: Myeonghun Pak <mhun512@gmail.com>, linux-trace-kernel@vger.kernel.org, "Paul E . McKenney" <paulmck@kernel.org>, "Steven Rostedt" <steven@rostedt.org>
+Subject: Re: [PATCH] ftrace: Free ftrace_func_map via RCU in ftrace_func_mapper_remove_ip()
+Date: Thu, 31 Dec 2026 08:51:39 +0900
+Message-ID: <undine-1798674699629116337-68f541fc2879e98c@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-293285@kernel.org>
+References: <20261230200424.36481-1-mhun512@gmail.com> <sashiko-outbox-293285@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -83,91 +58,134 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-When a module is loaded while function tracing is active, ftrace saves
-the names of the module's init functions so that /proc/kallsyms can
-still show them after the init memory is freed.
+On Wed, 30 Dec 2026 20:17:56 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ftrace: kfree_rcu() misses !rcu_is_watching() probe readers
+> --
+> 
+> commit 05bb2d0744c3dba6c5ee8e04ede03fa10037e999
+> Author: Myeonghun Pak <mhun512@gmail.com>
+> 
+> ftrace: Free ftrace_func_map via RCU in ftrace_func_mapper_remove_ip()
+> 
+> This commit adds an rcu_head field to struct ftrace_func_map and replaces
+> kfree(entry) with kfree_rcu(map, rcu) in ftrace_func_mapper_remove_ip().
+> 
+> > diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+> > index 5b161959e7019..5cb2d66dce926 100644
+> > --- a/kernel/trace/ftrace.c
+> > +++ b/kernel/trace/ftrace.c
+> 
+> [ ... ]
+> 
+> > @@ -5429,7 +5430,7 @@ void *ftrace_func_mapper_remove_ip(struct ftrace_func_mapper *mapper,
+> >  	data = map->data;
+> >  
+> >  	remove_hash_entry(&mapper->hash, entry);
+> > -	kfree(entry);
+> > +	kfree_rcu(map, rcu);
+> >  
+> >  	return data;
+> >  }
+> 
+> [Severity: Medium]
+> Can kfree_rcu() free map while a probe callback is still reading it on a
+> CPU where RCU is not watching?
+> 
+> register_ftrace_function_probe() initializes probe->ops without
+> FTRACE_OPS_FL_RCU, and function_trace_probe_call() only disables
+> preemption without checking rcu_is_watching().
+> 
+> Because FTRACE_OPS_FL_RCU is unset, ftrace can invoke the probe during an
+> RCU extended quiescent state (such as idle transitions or before
+> user_exit()), where normal RCU ignores the CPU and
+> preempt_disable_notrace() does not delay kfree_rcu():
+> 
+> CPU0                              CPU1 (RCU not watching)
+> unregister_ftrace_function_probe_func()
+>                                   function_trace_probe_call(ip2)
+>                                     preempt_disable_notrace()
+>                                     ftrace_lookup_ip(ip2)
+>                                       // on ip1's entry
+>   ftrace_func_mapper_remove_ip(ip1)
+>     remove_hash_entry()
+>     kfree_rcu(map, rcu)
+>   <normal RCU grace period passes>
+>   kfree(map)
+>                                       entry->ip  <-- use-after-free
+> 
+> That leaves the same slab use-after-free in __ftrace_lookup_ip() on
+> entry->ip or entry->hlist.next.  Setting FTRACE_OPS_FL_RCU on
+> probe->ops.flags would make normal RCU sound here; otherwise this needs
+> synchronize_rcu_tasks_rude() as in ftrace_shutdown().
 
-ftrace_mod_get_kallsym() finds entry N of a module's list by skipping
-entries while "symnum > 1". Index 0 and index 1 both return the first
-entry, and every later index returns the entry before the one asked for.
-So /proc/kallsyms shows one init function twice and never shows the last
-one. With a test module that has four __init functions next to its
-module_init() function:
+Good catch... Hmm, we should use synchronize_rcu_tasks_rude() in 
+unregister_ftrace_function_probe_func(). But this also requires 2-stages
+freeing entries. 
 
-  ffffffffc0803010 T initfns_four.isra.0	[initfns]
-  ffffffffc0803010 T initfns_four.isra.0	[initfns]
-  ffffffffc08030d0 T initfns_init	[initfns]
-  ffffffffc0803040 T initfns_three.isra.0	[initfns]
-  ffffffffc08030a0 T initfns_one.isra.0	[initfns]
+```
+probe_ops->free() 
+ -> ftrace_func_mapper_remove_ip()
+   -> just unlink (move entries to another deferring queue)
 
-initfns_two() is missing.
+synchronize_rcu() [1]
+synchronize_rcu_tasks_rude()
 
-Skip entries while symnum is not zero.
+free entries in the deferring queue. [2]
+```
 
-save_ftrace_mod_rec() also increments num_funcs before it adds the entry
-to the list, so a concurrent reader can ask for an entry that is counted
-but not there yet and hit the WARN_ON(). With the index fixed, that would
-apply to every new entry. Add the entry first and then update the count
-with smp_store_release().
+[1] Since synchronize_rcu_tasks_rude() does nothing depending on kconfig,
+we need to call synchronize_rcu() too. Or we need a helper function to
+switch synchronize_rcu() and synchronize_rcu_tasks_rude() by the same
+Kconfigs.
 
-Fixes: 6171a0310a06 ("ftrace/kallsyms: Have /proc/kallsyms show saved mod init functions")
-Signed-off-by: Jay Wang <wanjay@amazon.com>
----
- kernel/trace/ftrace.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+```
+void synchronize_rcu_tasks_rude(void)
+{
+    if (!IS_ENABLED(CONFIG_ARCH_WANTS_NO_INSTR) || IS_ENABLED(CONFIG_FORCE_TASKS_RUDE_RCU))
+        synchronize_rcu_tasks_generic(&rcu_tasks_rude);
+}
+```
 
-diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-index f0682d21c81a..3ace06cd7629 100644
---- a/kernel/trace/ftrace.c
-+++ b/kernel/trace/ftrace.c
-@@ -8285,9 +8285,13 @@ static void save_ftrace_mod_rec(struct ftrace_mod_map *mod_map,
- 	mod_func->ip = rec->ip - offset;
- 	mod_func->size = symsize;
- 
--	mod_map->num_funcs++;
--
- 	list_add_rcu(&mod_func->list, &mod_map->funcs);
-+
-+	/*
-+	 * Count the entry only after it is on the list. The acquire in
-+	 * ftrace_mod_get_kallsym() pairs with this.
-+	 */
-+	smp_store_release(&mod_map->num_funcs, mod_map->num_funcs + 1);
- }
- 
- static struct ftrace_mod_map *
-@@ -8373,18 +8377,21 @@ int ftrace_mod_get_kallsym(unsigned int symnum, unsigned long *value,
- {
- 	struct ftrace_mod_map *mod_map;
- 	struct ftrace_mod_func *mod_func;
-+	unsigned int num_funcs;
- 	int ret;
- 
- 	preempt_disable();
- 	list_for_each_entry_rcu(mod_map, &ftrace_mod_maps, list) {
- 
--		if (symnum >= mod_map->num_funcs) {
--			symnum -= mod_map->num_funcs;
-+		/* The list holds at least this many entries. */
-+		num_funcs = smp_load_acquire(&mod_map->num_funcs);
-+		if (symnum >= num_funcs) {
-+			symnum -= num_funcs;
- 			continue;
- 		}
- 
- 		list_for_each_entry_rcu(mod_func, &mod_map->funcs, list) {
--			if (symnum > 1) {
-+			if (symnum) {
- 				symnum--;
- 				continue;
- 			}
+[2] to avoid long waiting time in the main thread, we can introduce our own
+rcu waiting worker instead of kfree_rcu(). Something like this:
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+```
+struct ftrace_func_map {
+	struct ftrace_func_entry	entry;	/* Must be first! */
+	void				*data;
+	struct llist_node		llist;
+};
+
+static LLIST_HEAD(ftrace_func_map_free_list);
+
+static void ftrace_func_map_free_workfn(struct work_struct *work)
+{
+	struct llist_node *head, *pos, *next;
+
+	head = llist_del_all(&ftrace_func_map_free_list);
+	if (!head)
+		return;
+
+	ftrace_sync_preempt_rcu();
+
+	llist_for_each_safe(pos, next, head) {
+		struct ftrace_func_map *map =
+			llist_entry(pos, struct ftrace_func_map, llist);
+		kfree(map);
+	}
+}
+static DECLARE_WORK(ftrace_func_map_free_work, ftrace_func_map_free_workfn);
+```
+
+This approach allows the issue to be resolved locally, resulting in a
+highly independent patch.
+
+Thank you,
+
 -- 
-2.47.3
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
