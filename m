@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644970;
-	b=FEllXkvBsfZkUakmgdpOXXI4sBoeRGfSVsMNCiHZpCnRGZ4DhNURHMvaVJ1ZWt5v43CD
-	 +3r14C0w2/LQJUXA9xgmqeUr/3qTYdaeWVzd8ir+xD5wj4SYOszq7zUVRpmOnFqMjg+dm
-	 nf73SiobEMnNMe/01znFeKRrxn2EdJQiacm+utC2LxqjhqiLbiprqNBmaXnXBdGY8YwR1
-	 GcUZOV3n3bE7/OePivkuRJ3jnAbo9GWXrofRRSmLEgzLJUNaUsPCqWWG4g4PDfjkojIcD
-	 q2PKv3Cu57mm4F6KhZjJW3swKY0WwmWBoBs49CMTIYREOBldrzVK2ktR5LUMBpokOvQ==
+	t=1798644976;
+	b=FkPFOCNfUFuNsA77Pselwrlajd9Rd/MKPMN0ODF0RNFJHda6DQ4W46sCERUH66adwu1J
+	 GnPCZNzAMNNCwGLB0Dk4S45EbQXM93yg6zrjcY+s2uuJ7DA3FXC69MP1G3dI+sPlLKbDy
+	 e2IIUqzu+8nM4NYBHAbdhwVEGkps2ej+AsRtwgAAzphJ1dmRs9VlN8HWrzy07Lemp8tM9
+	 bzPJilVrAuHR5xAu5jXoPrzkWsDuhy1gQzftxTKPpiydLakrBk4VVgw6mCeEe/soYZOMq
+	 BeA7vMS2nRlxnp8qSpQ0tdm8Fg4omBi/h+gOoYgQEE4S8s0DpHrnCCc/BzZV8l2Rviw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3W+sWLsMG8YitaS2jVqkZo7Ykne1PLbVvIlj+Mo2zUw=;
-	b=uQnmU8CRdfiO9cFCqbxHXfY3LgkqZtGYJ6bJRvVU+5v7d9XaPPf9dsOF0bMhjnshq/UZ
-	 FgeAtRxhFyXKBay9LQ17y8GgbTWd6+me6NwK2AdvjqmaY5fAEKW5yTq83siattBdRkPOe
-	 9ftC8+PHhb5exXzGxjbMZc413SV/ye0Al6mPCQGVPzgw6zaqjDst+/6ih5tq9JBiyKOf4
-	 R4Ba47XhyhZxZ6rBacWm5TyyNUroQs8sLqR5l2Ql1ra3mWxe/Je+ICcazJvMM61o31EMt
-	 n9qvdeMWsNYeJgDn4KzHb8b7WZPX3VoPk5ScInbItRRuVusELQwd2y+Sgbb9N17eazg==
+	bh=leYqqUrddlEd/TT7UsC1NDNzgKWh3ulhsSClR5KjZZE=;
+	b=J1+y1Ajsm/lQdlaoM3Zz/Bk343tWazMpneDIU4AlwLpqIgz87f+Odvqr/iBCVczJHdGc
+	 1prqT7JZIspvgOmrcRkGP/9VY8uoZqpiWPn2I9RkJ3nwgU8KmyjRFjW+Y+Z/XpFZ98tPl
+	 O7q0YvWsv1aRvReoGtJ6ZFyC2V9q0WVpHUOIEccjTX5knkfIK9WKJ6E7eU41W8BnVL+Ed
+	 ghzsKCqseDlStYgi3Qm+7iVyEkC1cfTHiy/5DmoyZDWHpBGoM99Sypf3gIdIZf4I/+8Bw
+	 vwPCiTrs/Vf+Tp5VmhzHWDGEvnRPvKx0L+NwXKOXyqNpjJCzZr0CfQFe95pp75NOsJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pw5HTn6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDALGy7k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1696F606A68B;
-	Wed, 30 Dec 2026 15:36:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2627606A684;
+	Wed, 30 Dec 2026 15:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pw5HTn6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96C01F000D9;
-	Wed, 30 Dec 2026 15:36:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDALGy7k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7826C1F00AC4;
+	Wed, 30 Dec 2026 15:36:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644969;
-	bh=3W+sWLsMG8YitaS2jVqkZo7Ykne1PLbVvIlj+Mo2zUw=;
+	s=k20260515; t=1798644976;
+	bh=leYqqUrddlEd/TT7UsC1NDNzgKWh3ulhsSClR5KjZZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pw5HTn6d0VH2zrolDmqgeQBNiDyyxc0nGldvuC/gngsKwRRVHsF864Qz5FmHl8Jws
-	 R/czXO9lU8sPxcjwZqQiesYoGCYcqhho7Ika5csqFg4oM56niUl6bxkO6h16qFm05R
-	 ATEt8XMzmp+8ZG7b3qDUD4UOEuWlxnQb8QRLJfbQlGI+LsKm0sMB0Pbh2B+mbNAatC
-	 ipCXiSnfO2EdHOTPxukbjQMIu75/O7WMp33o/KjhHeJ+vqq2lFXCbttEN7vdYoyL/9
-	 MLo15c7mblwKxBWKwtkbtHNdm5jC3Ip2/hEp+gCVHSDRGPMFzf2LCeYtLzlAL4F3Ee
-	 SiLEMR1q8/bZg==
+	b=XDALGy7kT8rlrqLn15T8be6/VcuZ3fme0vWJPhM0q0ZSNwxDjQpbqNoHuMzrJT8/M
+	 PBrKVRefZLeT+VVUjojZp9hFfMpHQ1NDQsIWS56EeRjlxPnTqAzbQhPIUS9W56hpy9
+	 6pKkMrLspTNOq73wtsxTbRTLMbMskt64Swo2K50cgPQQm6q6rNk9ye+7myECntJNri
+	 NyniCTFCKaGLkLJYUdsaJ84nxHgcUqrCoUIrQeesxXxovAKR9hKld+hIWzKBAAQf1w
+	 8MX5J8LWbIa3NqTh8jaer+F1HPYDnxVg9yBMMz9Q6JEutpzfkh1Yd3mTyIaHbJSqjC
+	 On7tGVCtszo+w==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v2 12/26] fprobe: Deduplicate ftrace location addresses on registration
-Date: Thu, 31 Dec 2026 00:36:05 +0900
-Message-ID: <20261230150245.82233-13-mhiramat@kernel.org>
+Subject: [PATCH v2 13/26] fprobe: Pin owning modules in register_fprobe_syms()
+Date: Thu, 31 Dec 2026 00:36:12 +0900
+Message-ID: <20261230150245.82233-14-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
 References: <20261230150245.82233-1-mhiramat@kernel.org>
@@ -61,68 +61,76 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Neither register_fprobe() (when alias symbols resolve to the same
-function) nor register_fprobe_ips()/register_fprobe_syms() deduplicated
-normalized ftrace_location() addresses. Inserting duplicate nodes into
-fprobe_ip_table caused the same fprobe's entry and exit handlers to fire
-multiple times per function call, and could abort filter removal on the
-registration error rollback path with -ENOENT.
+Unlike register_fprobe(), register_fprobe_syms() passed resolved symbol
+addresses to register_fprobe_ips() without taking references on the
+owning modules, leaving a race with concurrent module unloading.
 
-Sort and deduplicate the normalized ftrace_location() addresses in
-fprobe_init() before storing hlist_array->size.
+Pre-allocate mods[] before lookup, pin owning live modules under RCU
+(rejecting non-live modules with -ENOENT) around register_fprobe_ips(),
+and release the references afterward.
 
-Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
+Fixes: cad9931f64dc ("fprobe: Add ftrace based probe APIs")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/trace/fprobe.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+Changes in v2:
+ - Check READ_ONCE(mod->state) != MODULE_STATE_LIVE to avoid pinning
+   MODULE_STATE_UNFORMED modules, and clarify the commit description.
+
+ kernel/trace/fprobe.c | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
 
 diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index 51c92cecb59d..29b1780719eb 100644
+index 29b1780719eb..e32410724a99 100644
 --- a/kernel/trace/fprobe.c
 +++ b/kernel/trace/fprobe.c
-@@ -941,6 +941,18 @@ static void fprobe_fail_cleanup(struct fprobe *fp)
- 	fp->hlist_array = NULL;
- }
- 
-+static int fprobe_node_addr_cmp(const void *a, const void *b)
-+{
-+	const struct fprobe_hlist_node *na = a;
-+	const struct fprobe_hlist_node *nb = b;
-+
-+	if (na->addr < nb->addr)
-+		return -1;
-+	if (na->addr > nb->addr)
-+		return 1;
-+	return 0;
-+}
-+
- /* Initialize the fprobe data structure. */
- static int fprobe_init(struct fprobe *fp, unsigned long *addrs, int num)
+@@ -1143,19 +1143,42 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
+  */
+ int register_fprobe_syms(struct fprobe *fp, const char **syms, int num)
  {
-@@ -973,6 +985,21 @@ static int fprobe_init(struct fprobe *fp, unsigned long *addrs, int num)
- 		hlist_array->array[i].addr = addr;
- 	}
+-	unsigned long *addrs;
+-	int ret;
++	struct module **mods __free(kfree) = NULL;
++	unsigned long *addrs __free(kfree) = NULL;
++	int i, ret;
  
-+	/* Deduplicate normalized ftrace locations to avoid duplicate callbacks. */
-+	if (num > 1) {
-+		int unique = 1;
+ 	if (!fp || !syms || num <= 0)
+ 		return -EINVAL;
+ 
++	mods = kzalloc_objs(*mods, num);
++	if (!mods)
++		return -ENOMEM;
 +
-+		sort(hlist_array->array, num, sizeof(hlist_array->array[0]),
-+		     fprobe_node_addr_cmp, NULL);
-+		for (i = 1; i < num; i++) {
-+			if (hlist_array->array[i].addr !=
-+			    hlist_array->array[unique - 1].addr)
-+				hlist_array->array[unique++].addr =
-+					hlist_array->array[i].addr;
+ 	addrs = get_ftrace_locations(syms, num);
+ 	if (IS_ERR(addrs))
+ 		return PTR_ERR(addrs);
+ 
+-	ret = register_fprobe_ips(fp, addrs, num);
++	/* Pin owning modules so they cannot unload before registration completes. */
++	ret = 0;
++	scoped_guard(rcu) {
++		for (i = 0; i < num; i++) {
++			struct module *mod = __module_text_address(addrs[i]);
+ 
+-	kfree(addrs);
++			if (mod && (READ_ONCE(mod->state) != MODULE_STATE_LIVE ||
++				    !try_module_get(mod))) {
++				ret = -ENOENT;
++				break;
++			}
++			mods[i] = mod;
 +		}
-+		hlist_array->size = unique;
 +	}
 +
- 	fp->entry_data_size = size;
- 	fp->nmissed = 0;
- 	fp->hlist_array = hlist_array;
++	if (!ret)
++		ret = register_fprobe_ips(fp, addrs, num);
++	for (i = 0; i < num; i++) {
++		if (mods[i])
++			module_put(mods[i]);
++	}
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
