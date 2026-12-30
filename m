@@ -1,70 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656402;
-	b=0hCj+ID1ztpZRJsbe7PhtjHWxDBS6Z4Ti2WQQjkfikKKY1vAcByPDzBQAZS42dk/GxrT
-	 Iv6igizkLo1kH+0thPjTjtW87GRORv1ajluEjX1chGsYHVzcgqepSFH/K9EKb21u54QYa
-	 TQ5EXLyk24Stvtyg7jP8irHmegU5Q7JXBo2vpeCFD5NYsimsGs4l79f6pcnqxxZHuy2c9
-	 iXaW5fwMSOUx0nihv91ncNpghPNJ+db9KrgGvudNbJrKccpC9wSpBSlP9iKBEKiwe3i5r
-	 hNjI8Y4BAm8oMxyxT4y4rAyJXDH4NotxGClEbhhHvVCm1Jt91pNvFhE2S2QzAluwU8w==
+	t=1798661069;
+	b=Dp6VxUH0sYSTdb19ZLYz5Xqj9oX/EgAxO0RIBPB++dZvkwQNngzLopHx4WcbA1+AqvJk
+	 qzXXFD9NOeW5W0JyETAMqQqHehHr+vq5sJ8cnZC/vPzT2TT8WMYDQlfVQKmUghIv28uJC
+	 ueKhGA2Kcilcc1HnpDotd3Ux/8rf7/UwUupv3HoWS2hFs2RGRBdNvmkxwszYeOSi7OivR
+	 rUyt0TbyUfIIxjuvUWQUtDtxB0lbqaaj7E3RVOkpx8GYbeyFl0JGRabvBOp3zGHqgcLHY
+	 SYK/C+st15EKpftcrGNjGhBUorRqc9RqRqqbQ46vO50Ek6NHvrHJxTqzB4bMPu/x5+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656402;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=ohcki+DT1Og3VDV3y+TFP8EiVH59Obg8Vv18Wlqc7AA=;
-	b=DwcDrwodHa1ljnBNbHYfUp2GSrA2sSvHSGd9DGfWOF6zFzTdWKOpsZoCBi09FG0RaMpq
-	 7jE/YrOlZaTPfF7LzcVG3LgWgLB1ZaWQ0wOlWSdxmzyML9yBKSvGhv2Xfzb34Q6iQB9Co
-	 KpBNNBCWdDeiVcl2MtqoTl5hGoGKVPq1UPqL5LGLjpPiE/OvbxxLkraLl+zyLdk583j29
-	 Uh9z+pc6oUoy1aIUBCfFusINt8Shk917qVE6lngXSNygDSJk5hWK6XOcbG/qjRsgrWvgb
-	 efwUTIlzJ5uYqU1GPEXSNDpJBuRfEjwYGGjgyf4HpUh5VyrcSjioNR8FR6czDEpf0aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e8g5+8YE6gsVSF/8I0SdjN18+QjIjpBlugeyREefb0g=;
+	b=3qSUTU+1Keg1RXlVBnNtxsx+DPPnhsIr6JyA3S4V+eL8aPX+6aHtZxFLOk2rc18FnNdz
+	 qMK1uBhsm3bbUuGuEc/PWkfXhRxth63yd/50Y6PS/LHwjmYm+S/cXY8O64ARDrSgLgqTC
+	 OmIrkC7k6D8ldQ64j+ycBQWigskj+1G0f9PS7WGNT+/wdN6rD1p/e+tsxnAZoWefY16Wv
+	 KgNSHj/RcNvbyRPspzLKi8mpypQ5wKnOBZzVuF/ki0B6TdvrpmEezXG+OZXCCUfcBtayr
+	 v/+fYNTIL2bCm/NRmjX9xYYMw9bjgRylwX5u57ACQAO3Bo4BCBURvVTv2/BM1webC0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jGGu0U6J;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZvVBPh29;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D327606A31F;
-	Wed, 30 Dec 2026 18:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D327606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41CA606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Wed, 30 Dec 2026 20:04:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C41CA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jGGu0U6J
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DC1961A0B29;
-	Wed, 30 Dec 2026 18:46:36 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id B52F218;
-	Wed, 30 Dec 2026 18:46:27 +0000 (UTC)
-Date: Wed, 30 Dec 2026 13:46:26 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
- mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
- luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
- gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
- namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
- dylanbhatch@google.com
-Subject: Re: [RFC PATCH v5 01/16] unwind: Add Minimal DWARF CFI bytecode
- interpreter
-Message-ID: <20261230134626.02271a9f@gandalf.local.home>
-In-Reply-To: <20261230134448.5ebeb40a@gandalf.local.home>
-References: <20261216053228.145757-1-irogers@google.com>
-	<20261216053228.145757-2-irogers@google.com>
-	<20261230134448.5ebeb40a@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZvVBPh29
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-952c36154ceso719146285a.0
+        for <linux-trace-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:04:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798661068; x=1799265868; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e8g5+8YE6gsVSF/8I0SdjN18+QjIjpBlugeyREefb0g=;
+        b=ZvVBPh29ZzMMN42ofZ1CkQv5eM/XFkc/oNHKBgt+iMTg0tkFnWu5Ow7rYus0nvdmnt
+         6ix+yUYPw7z2VSfltyWg3Iph7RtZrzfRvILqHW2qbPKDaW8TFIidg7/jRqp725ZyMHVU
+         BYu8hPmDVweDSIAN2H1nXNp9GT+4p8o0X2Xf0MWJUYhf/eoDTIo0xD6el4OH+CpNUFXY
+         FnCX7UbIScaulPL5IXRqcf0BKnFgU+HXbJVfJ6iL8iLTBkWiUdIc67WzmQXVI0dShAAX
+         8r0LCYH8a2TWph9Wf166wq8/8U0BJdpgtB4VWQWJFGyyXC/Yh5HNapb7zKp0zBnB9Riq
+         oAQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798661068; x=1799265868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e8g5+8YE6gsVSF/8I0SdjN18+QjIjpBlugeyREefb0g=;
+        b=I/Ol1fE4tnwCqqIjkO4jUW/T2BOCQ+jlvEe2AuAnsOy7iyJ0/D1O7pcuOSsmm7QAq1
+         KIVXjEkb1xHIjO4U0mrPjheAyVl9YbpF+4nhfyMRkjEeVizsH/L0ua135MyJJh1sWzhe
+         UjNk4tlR7pSrebwtxW4BDDlZI/xdD7M17Eu+DGD8/JDwjik4XA6fwmm56E7vJr9bg5T+
+         srt9mvOMbwC5gSFJuDhRq4v0FkK5KiRzRdu0aVdPlb9mGlDKfJsG4bJx2uMRU0vNU5Lo
+         PrsgRnwo1yz7z/MwewhRn0eyr7VDTdWcJZjlD96iz7RKO13CK468GnnxODJuRUs5O4dg
+         09og==
+X-Forwarded-Encrypted: i=1; AL+hErGbHtu9GymnW1bnPPGaOa1k1Y4XhFRwP7wc5mqYUJHbksILGcY4RcY5g2pslx/kBMBxGYybO2rBr6kOGXATIFG8MS4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqhaiwXfbDalzdy/ydmcsRvwhXFPcIYi3HLaZX2BtFFee+Lcfg
+	zM1BYMoT24wZGZUdgniQqQ241NRFc6wyapmPzUlpmSa1lViSoef5ny4=
+X-Gm-Gg: AZFdTZcr8j2+ypZqtED0obvdbJDuDWm3jzpYiscNsZWSsY/RfVlfNwjR2gwdiToCpRb
+	AhXyg1FhfRuPehpjNTKsZCaeIN/aGVEDtba9nnuPkHYIG/9TtdL37bhDEF+0pdTAwW2/RPbZRrE
+	aWgTGcqV95iQqwihDEP8Z9Rx4yGUBJU88V4FfqTvonakJ8WZVoVzO5NlgPquLK2/Ajv4sNfD7hQ
+	iS1nPYAD/i2CaCWN9QirS3868A3nBQMrVkAA9Sh3NboNJy7JEQ2bHLtwq8ZuDDLkV9l47xZiZRS
+	HuNoz8DCxP8gL5iXcPDUMsA4Z63ZZkxfil0Df7O296dSoh7aq5IVlZAUadUFTF0osiD6oNPTKKR
+	wM2HXgX1BWkK0ZDcmCrUEis8wy5Hg7AZOFDquaAXQwW/TbCe/ANe0BXtED/mTtMHVQleYCeBcVy
+	Jl6urtVLXik/77JoHjSzIpLLZz2Z4c0irG87kcevndycK+HydJLrDwVUkvUcuarJlUwsnGVgsu4
+	zEkzWww2AXu/a6eQtJl0Sle2HbY1oyHmEUz02dBCuEJLo4FSueOYP2rDUORa8P25H5LpBnFMCkN
+	e1WCd+q4imvS6pd1/MZ2W0aXnZesMtYRW28xwff5Jr3ZbxFbHTxIJhoPso9uIYETSFboL5DeeB4
+	fA4ftU46Q51TmsNErF5YhsSX/0xFgHOZozfBqwvcfukPgkitDHDcqI4iSB/wOIOeOsM/WjXHcbA
+	jihGIpK0yG1us=
+X-Received: by 2002:a05:6214:4018:b0:924:228f:39ba with SMTP id 6a1803df08f44-9249fe0555fmr469171846d6.53.1798661067593;
+        Wed, 30 Dec 2026 12:04:27 -0800 (PST)
+Received: from localhost.localdomain ([104.39.216.13])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f49fsm290702556d6.25.2026.12.30.12.04.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 12:04:27 -0800 (PST)
+From: Myeonghun Pak <mhun512@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mark.rutland@arm.com,
+	mathieu.desnoyers@efficios.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ftrace: Free ftrace_func_map via RCU in ftrace_func_mapper_remove_ip()
+Date: Wed, 30 Dec 2026 15:04:23 -0500
+Message-ID: <20261230200424.36481-1-mhun512@gmail.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -74,39 +99,90 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 9dse54tu65si8hqs73rwqo6z7q5fp98c
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: B52F218
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/OOF83CtEaQlpPh9KShlOyAxmPzKLlUDg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ohcki+DT1Og3VDV3y+TFP8EiVH59Obg8Vv18Wlqc7AA=; b=jGGu0U6JgcmrrDNmo+trfEDgdtKMd9L08vfQemzmRJOUZXRRnvSpwRgD9VQFbvkYaY+p0E8sSPdpEEN4w2W8O2nFBB4hrbkI6rh0PkmNGgOOVUa98bum6NhSmyMJFrTyW1ymhcLwro3+HNuGWu9IJcSgzH7xolg2xsTvyryz0Hk=
-X-HE-Tag: 1798656387-42498
-X-HE-Meta: U2FsdGVkX18soajUR/8Hujqf0x/hSOYycLw7Z/lGqIGNuoQj3zkYEo+11Shav2+Ab72GMmrOts1//DSfZXJbiHMCKSos4mTvrFCZEB2yXL/lXTybinKEOaFJKPM71VAKyr/j307ezYM7O/CtD7J7uF1y0uhTYSDi2uihDU6FbadbkIlX6Bf6PgW0G0XrH+T+dz+vi2cCIpfvxwEJn4Avu9LB9tEpKzU4ZvPS/mSEMByOOMVlCB4lbI/vSjspJWmtRxeyL1OP0iTLd3Ra9WF9YMV+UrUDoBgoWAjNebstjXVmPLiv6y2ZvHEobKIPrDwI+Diebw9kdyqfuJPxVYKwY1EycORp+hvPLwN94Yyw6wNC2Br0bmh1JhBQ6+6X+3IkGTTyow/9o+mp505PEa93vy9fis5r7FzJFiimVrzuovM2gwSag3RopA==
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 13:44:48 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+ftrace_func_mapper_remove_ip() unlinks an entry from the mapper hash and
+frees it at once. Functions that still have the probe look up their own
+entry in the same hash with only preemption disabled, and can be on the
+entry that is freed. Here ip1 is removed, and ip2 is in the same bucket:
 
-> On Tue, 15 Dec 2026 21:32:13 -0800
-> Ian Rogers <irogers@google.com> wrote:
-> 
-> > Add a strictly bounded DWARF Call Frame Information (.eh_frame /
-> > .eh_frame_hdr) interpreter (CONFIG_UNWIND_DWARF_CFI) matching SFrame's
-> > stack-unwinding state model and security properties, without requiring
-> > new toolchain sections or duplicating user-space unwind metadata.
-> > 
-> > Instead of implementing a general DWARF expression virtual machine or
-> > tracking arbitrary architectural register arrays, struct dwarf_cfi_row
-> > tracks only:  
-> 
-> Was AI used to create this because the below looks very much like something
-> AI would write, as it's pretty unreadable. It has run-on equations that no
-> human would use.
+  CPU 0                             CPU 1
+  -----                             -----
+  unregister_ftrace_function_probe_func()
+    synchronize_rcu()
+                                    function_trace_probe_call(ip2)
+                                      preempt_disable_notrace()
+                                      ftrace_lookup_ip(ip2)
+                                        // on the entry of ip1
+    ftrace_func_mapper_remove_ip(ip1)
+      hlist_del_rcu()
+      kfree()
+                                        entry->ip // UAF
+                                        entry->hlist.next // UAF
 
+The synchronize_rcu() does not help, as it comes before the entry is
+unlinked. Use kfree_rcu().
 
-I just realized I replied to v5. Yeah, you have too many patches :-p
+Found by fuzzing and confirmed by code inspection. The KASAN report
+below is from a separate reproducer, which calls a function that has a
+traceoff probe with a count, while such probes on other functions are
+added and removed. It needs no added delay, and the same 30-second run
+is clean with the patch.
 
-Anyway, I'm sure it is still relevant to v6.
+  BUG: KASAN: slab-use-after-free in ftrace_lookup_ip+0x181/0x1f0
+  Read of size 8 at addr ffff88800c182f80 by task python3/176
+  Call Trace:
+   ftrace_lookup_ip+0x181/0x1f0
+   ftrace_func_mapper_find_ip+0x9/0x20
+   ftrace_traceoff_count+0x16/0x90
+   function_trace_probe_call+0xb2/0x150
+   __do_sys_getuid+0x9/0xb0
+  Freed by task 169:
+   kfree+0x204/0x410
+   ftrace_func_mapper_remove_ip+0x101/0x160
+   unregister_ftrace_function_probe_func+0x946/0x1000
+   ftrace_trace_onoff_callback+0x1dd/0x220
 
--- Steve
+The ftracetest function-trigger and filter tests
+(func_traceonoff_triggers, func_event_triggers, func-filter-glob,
+func_set_ftrace_file and fgraph-filter) pass with and without the patch.
+
+The analysis, the fix, the reproducer and this changelog were made with
+AI assistance.
+
+Fixes: 41794f190780 ("ftrace: Added ftrace_func_mapper for function probe triggers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+---
+ kernel/trace/ftrace.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+index 5b161959e701..5cb2d66dce92 100644
+--- a/kernel/trace/ftrace.c
++++ b/kernel/trace/ftrace.c
+@@ -5319,8 +5319,9 @@ static void function_trace_probe_call(unsigned long ip, unsigned long parent_ip,
+ }
+ 
+ struct ftrace_func_map {
+-	struct ftrace_func_entry	entry;
++	struct ftrace_func_entry	entry;	/* Must be first! */
+ 	void				*data;
++	struct rcu_head			rcu;
+ };
+ 
+ /*
+@@ -5429,7 +5430,7 @@ void *ftrace_func_mapper_remove_ip(struct ftrace_func_mapper *mapper,
+ 	data = map->data;
+ 
+ 	remove_hash_entry(&mapper->hash, entry);
+-	kfree(entry);
++	kfree_rcu(map, rcu);
+ 
+ 	return data;
+ }
+
+base-commit: bc0a931e0dbc577a668a14e7fa02e261e81bb42a
+-- 
+2.47.1
+
