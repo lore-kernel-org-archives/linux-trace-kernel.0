@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644930;
-	b=s5Ug0QKSX2jNQcwIXWN1q18nLK7m2PQq5YUUmE0fw7kLiAvymCf2a7zp6zm4REXgAzup
-	 J9XyMFGD1InfcMieS9aRR6RPydUbZhRpEPYxfG7nR//synWwE6ku//59RH33nyqennsku
-	 8QX4I+vHVEq6/EK0EXWkmO+ejaZBaW0A2aor7dTWaY+UblBpDlGryo3kKgt5RvIsfvuw2
-	 pt0Co0jkVJgBQyb2KMW+p6i971eOM37NClozhY0N/a1CRpZXrrr9urvpp9JFpwrAekNtO
-	 azPT1Svvc5jI8Lspb3mfWYAZyYkieCAsZU+EJNfUtGRO7XgDnt9IWiRihwfB7SRvWHw==
+	t=1798644936;
+	b=m1nCZFYnEAlwHogaZ0dQmwmRk9QwuWarwu69hKZlnCgQGeaBrpm8fO5F34Xs+Ic8EbvV
+	 0FdkGwzhKaOTYuNUYxNaHIMczOMAFafx056ipdEvjNQQ44RxTvgSIREiv7AxI3+cDCVeq
+	 IZW22ihavFhtdLW/RUGMj02kjXvt2HbKG0oBbGG6WDe4SVgG/1G3ade5huPvdHVkEpWt5
+	 tWvVm1Kxb8Cmi7adAgXid/DxJjo/TjMr+mKJfn302BueO9kAjIjJBdNwwpr2A016gUFS0
+	 dKyfmuyvi6KTjlhh/HyqixaRmjgxR2a6Z/BFsYQG/Vw3JyoexVW0GfvoJ1Gqg/QU1Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644936;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QY1Mf8bAQ/8Xs9rUdfgrYxUcA6/QJFddN4Gxd+VB94c=;
-	b=ljiAMmmXJAVCPrHXyfXfIvuM5icum+PX3GIKqiOqIfdMx5eWllOjmS4hGm2mUMwuVbiM
-	 o6Wrz2a1/6yjlVEOz+mFPxYiuyp3lsXS69muhP7Drv6U83wBjthe5B6sJhot6xhgVgPst
-	 Mg20Fkr7Ahc1K6hd6BQcgT3zZUKPruA8tB1bhYn/sPuajOurrzxPHzRRhfLVJlxf04Wvs
-	 xcuYEFf8VzAvRVH1JgGqX3QoVjqfUCRw84CT7h6CaDgDvhPXIksnfGjwu9cGz0I907ncs
-	 aqB5TCyNR1wE4iEp8QZ62drLiFvxM5kQazbDtsCGI6j1zemLdd9F3b9EbvI4pCNV5zg==
+	bh=LnKtKRQHJxCbaCxOqpM3PxeMt4f3vVFz7YU9LlY1x6A=;
+	b=i06RJjR2u0V4Kk3gv5yqAqs9Vmiqmyq1T9Qt7/paY9MqBIoWRPnn3xwTiDb2gcqbPTEQ
+	 wSnnbdEMGCr0AMC1IESlT+FTUbEjHQs24F5FdemNebUnmiDVy8c0O9HMXLRugoVv9tWFr
+	 ElY7dfnV0a3+0vj217SCnRNrY6i/QTXf7qy/C2c07acTO5SH3GzwlPAsducZOoJaTlZJz
+	 5T5K2owt/KSn8lCEv0RTJSWyNr1q7+wPQbFM/b2M+7KmiDL3x9SdPYcnWycJKVbDM2P1i
+	 8Yz0Q+A7VE28OwKQA1MWAGR4/kNW70WM+ZiRW2klAMTl69KfnxgX6muORLbaNdA0U2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFC2PZkW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1ZHEZKf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E436606A68B;
-	Wed, 30 Dec 2026 15:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F27A606A31F;
+	Wed, 30 Dec 2026 15:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFC2PZkW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD4C1F000D9;
-	Wed, 30 Dec 2026 15:35:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1ZHEZKf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3320B1F000DA;
+	Wed, 30 Dec 2026 15:35:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644929;
-	bh=QY1Mf8bAQ/8Xs9rUdfgrYxUcA6/QJFddN4Gxd+VB94c=;
+	s=k20260515; t=1798644936;
+	bh=LnKtKRQHJxCbaCxOqpM3PxeMt4f3vVFz7YU9LlY1x6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OFC2PZkWY4opsa+JaVTIjyk7WCHqeM/Vcbs0WRS/jVU5sjF+VuW1WFD0/kWyHENRD
-	 v7iq4GTxb2ANPJZh9kMPLPle77lHytd7jnPOWu7b6X0CEwW2G7pW6dP/nqhFmGE5Ha
-	 zzFGF7FAobw4pUDGvJJjcNvX+pTDw8J3XVGCcQrs2dpDmKoVyCVmfITD5z7NnDIxka
-	 VtMUS/oy64ucxsVQ2CEZcaZc/LvGEU2qGOKdCr5RkBz77/s1eLqLumALCCrVzpKwz4
-	 Xwhf30/nPpqKCYqIUAPxoM9oiHE8ePZiwGPmu8XBpZHnpPZdOy8l//D1HzG72SIGi0
-	 a4iZYe3YF3Ufw==
+	b=K1ZHEZKfc4BGI0+FgbpPUHlyruW+Rm0XHDyLd1GVS0e4MVDRX6oJvDEw6wf5gR9OU
+	 +/NhUYUBpgc4KVyPDBR+R4frBq+rL/ATRjgGbPtTUjAVhQIlTLJhPmRUKkKkbqfkOJ
+	 CpbFMe9NENc7lavpKhV1U18hBMyjCLN6I7mM9L9HFgOi70SAFqOJQJ7a9yEPHVsoJ7
+	 7VFcAGJUFSsQt+W2SmWInGlK70WUEYuGunovruFkFXrFhH+TxVM49je6PNJqu9Yfdv
+	 +Ja+uiklnuGD/C2I6ip96LQN6elbYenYEHjtXL4ivLq/yiX/k+OcHImORj+MpwkRHu
+	 YAu3MGFM7d6ZA==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v2 06/26] fprobe: Respect FPROBE_FL_KPROBE_SHARED in exit handler
-Date: Thu, 31 Dec 2026 00:35:24 +0900
-Message-ID: <20261230150245.82233-7-mhiramat@kernel.org>
+Subject: [PATCH v2 07/26] tracing/fprobe: Fix tracepoint_user locking and duplicate registration checks
+Date: Thu, 31 Dec 2026 00:35:31 +0900
+Message-ID: <20261230150245.82233-8-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
 References: <20261230150245.82233-1-mhiramat@kernel.org>
@@ -61,69 +61,102 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-FPROBE_FL_KPROBE_SHARED protects callbacks shared with kprobes against
-recursive invocation across normal and interrupt contexts using
-kprobe_running() and kprobe_busy_begin()/end(). However, fprobe_return()
-invoked fp->exit_handler() directly without checking
-FPROBE_FL_KPROBE_SHARED, allowing a kprobe and the exit handler to nest
-across interrupt context or if another kprobe became active before return.
+__register_tracepoint_fprobe() and __tprobe_event_module_cb() read
+tuser->tpoint without holding tracepoint_user_mutex, racing with
+__tracepoint_probe_module_cb() updates. In addition,
+__tprobe_event_module_cb() did not check whether tf->fp was already
+registered on MODULE_STATE_COMING (triggering WARN_ON_ONCE(-EEXIST)),
+__tracepoint_probe_module_cb() did not skip already-bound entries, and
+tracepoint_user_register_again() left tuser->tpoint set on error.
 
-Introduce __fprobe_kprobe_exit_handler() to check kprobe_running() and
-wrap fp->exit_handler() in kprobe_busy_begin()/kprobe_busy_end(), and
-call it from fprobe_return() when FPROBE_FL_KPROBE_SHARED is set.
+Guard tuser->tpoint reads with tracepoint_user_mutex, skip already-bound
+entries and already-registered tprobes on COMING, and clear
+tuser->tpoint when tracepoint_user_register_again() fails.
 
-Fixes: ab51e15d535e ("fprobe: Introduce FPROBE_FL_KPROBE_SHARED flag for fprobe")
+Fixes: 2867495dea86 ("tracing: tprobe-events: Register tracepoint when enable tprobe event")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/trace/fprobe.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ kernel/trace/trace_fprobe.c | 32 ++++++++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index e60b8cbb6644..f050dbd60557 100644
---- a/kernel/trace/fprobe.c
-+++ b/kernel/trace/fprobe.c
-@@ -244,6 +244,24 @@ static inline int __fprobe_kprobe_handler(unsigned long ip, unsigned long parent
- 	return ret;
+diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
+index 0b8af2c22363..35915fdb2a5c 100644
+--- a/kernel/trace/trace_fprobe.c
++++ b/kernel/trace/trace_fprobe.c
+@@ -789,11 +789,10 @@ static int __register_tracepoint_fprobe(struct trace_fprobe *tf)
+ 		return -ENOMEM;
+ 
+ 	/* Register fprobe only if the tracepoint is loaded. */
+-	if (tuser->tpoint) {
+-		ip = tracepoint_user_ip(tuser);
+-		if (WARN_ON_ONCE(!ip))
+-			return -ENOENT;
+-
++	mutex_lock(&tracepoint_user_mutex);
++	ip = tracepoint_user_ip(tuser);
++	mutex_unlock(&tracepoint_user_mutex);
++	if (ip) {
+ 		ret = register_fprobe_ips(&tf->fp, &ip, 1);
+ 		if (ret < 0)
+ 			return ret;
+@@ -1070,8 +1069,13 @@ static bool tracepoint_user_within_module(struct tracepoint_user *tuser,
+ static int tracepoint_user_register_again(struct tracepoint_user *tuser,
+ 					  struct tracepoint *tpoint)
+ {
++	int ret;
++
+ 	tuser->tpoint = tpoint;
+-	return tracepoint_user_register(tuser);
++	ret = tracepoint_user_register(tuser);
++	if (ret)
++		tuser->tpoint = NULL;
++	return ret;
  }
  
-+static inline void __fprobe_kprobe_exit_handler(unsigned long ip, unsigned long ret_ip,
-+						struct fprobe *fp, struct ftrace_regs *fregs,
-+						void *data)
-+{
-+	/*
-+	 * Even if the entry handler succeeded, another kprobe may be running
-+	 * on return or nest inside this exit handler from interrupt context.
-+	 */
-+	if (unlikely(kprobe_running())) {
-+		fp->nmissed++;
-+		return;
-+	}
+ static void tracepoint_user_unregister_clear(struct tracepoint_user *tuser)
+@@ -1094,6 +1098,9 @@ static int __tracepoint_probe_module_cb(struct notifier_block *self,
+ 	mutex_lock(&tracepoint_user_mutex);
+ 	for_each_tracepoint_user(tuser) {
+ 		if (val == MODULE_STATE_COMING) {
++			/* Keep existing tracepoint if already registered. */
++			if (tuser->tpoint)
++				continue;
+ 			/* This is not a tracepoint in this module. Skip it. */
+ 			tpoint = find_tracepoint_in_module(tp_mod->mod, tuser->name);
+ 			if (!tpoint)
+@@ -1127,15 +1134,20 @@ static int __tprobe_event_module_cb(struct notifier_block *self,
+ 
+ 	mutex_lock(&event_mutex);
+ 	for_each_trace_fprobe(tf, pos) {
++		unsigned long ip;
 +
-+	kprobe_busy_begin();
-+	fp->exit_handler(fp, ip, ret_ip, fregs, data);
-+	kprobe_busy_end();
-+}
+ 		/* Skip fprobe and disabled tprobe events. */
+ 		if (!trace_fprobe_is_tracepoint(tf) || !tf->tuser)
+ 			continue;
+ 
++		mutex_lock(&tracepoint_user_mutex);
++		ip = tracepoint_user_ip(tf->tuser);
++		mutex_unlock(&tracepoint_user_mutex);
 +
- static int fprobe_fgraph_entry(struct ftrace_graph_ent *trace, struct fgraph_ops *gops,
- 			       struct ftrace_regs *fregs);
- static void fprobe_return(struct ftrace_graph_ret *trace,
-@@ -683,10 +701,14 @@ static void fprobe_return(struct ftrace_graph_ret *trace,
- 		curr += FPROBE_HEADER_SIZE_IN_LONG;
- 		fp = find_fprobe(id);
- 		if (fp && !fprobe_disabled(fp)) {
-+			void *data = size ? fgraph_data + curr : NULL;
-+
- 			if (WARN_ON_ONCE(curr + size > size_words))
- 				break;
--			fp->exit_handler(fp, trace->func, ret_ip, fregs,
--					 size ? fgraph_data + curr : NULL);
-+			if (fprobe_shared_with_kprobes(fp))
-+				__fprobe_kprobe_exit_handler(trace->func, ret_ip, fp, fregs, data);
-+			else
-+				fp->exit_handler(fp, trace->func, ret_ip, fregs, data);
+ 		/* Before this notification, tracepoint notifier has already done. */
+ 		if (val == MODULE_STATE_COMING &&
+-		    tracepoint_user_within_module(tf->tuser, mod)) {
+-			unsigned long ip = tracepoint_user_ip(tf->tuser);
+-
++		    !trace_fprobe_is_registered(tf) &&
++		    within_module(ip, mod)) {
+ 			WARN_ON_ONCE(register_fprobe_ips(&tf->fp, &ip, 1));
+ 		} else if (val == MODULE_STATE_GOING &&
+ 			   /*
+@@ -1146,7 +1158,7 @@ static int __tprobe_event_module_cb(struct notifier_block *self,
+ 			    * must be adjusted anyway.
+ 			    */
+ 			    trace_fprobe_is_registered(tf) &&
+-			    !tf->tuser->tpoint) {
++			    !ip) {
+ 			unregister_fprobe(&tf->fp);
  		}
- 		curr += size;
  	}
 -- 
 2.53.0
