@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645053;
-	b=j25RNp5TqLvoUAXERbyfhI00WBqlcz/ucpeP95tiFPuR1LKXNNWrtNxYeKs6gMvO1WkU
-	 xOHfYDKSUxiDku5hjt6Gmpa4kumP+j7uPHf+FXvMiYgOeV/Lj3tBigdbw0jxgEErheXoR
-	 +dSZZ+cQHiLrcg9NRxwj9J9flrn3zKSp0fxK85klZzoo6cZu+ayicZi8mEoyCMOQEv5tT
-	 tfi01CbsE/jrKGl/OPlyzF3oZ/ObgArM6MA0Y6xwo85tY/CB2xXCfitvQ5/Cri6ngsEQ9
-	 SKjy859EK+fchMnPCDs6Vj2gJ6f0+/SEeXZABRXsBXptPfnypq0H+G1Lj6ID7sS18Fw==
+	t=1798645060;
+	b=yUgojwCCtBsJkkhFVeMqVjKhdLfA195yR0UdpmjG+DZFWI4UCV/1jN53BAIJHlolw18i
+	 PIM9D9zC2ryF6RuVIxM0F8DMQiRM8PS+QQMaar84eVoPhludzDfccSdUVOmdnQcJYfqvl
+	 dU9g6VHOR8IiuB3m1NR3ws6lrDv3M0TZbCW62ncM1pR8E7Vwl+AcsMGQT32CjLFY66zYn
+	 I2M+6zMTBMjtQNfqQTxlBHPLH+vI1n9CYZwAcl7RtvDREXMUZS2Ao/Miay/Jx8xFpG+of
+	 saZtZzxcr7nVOKVE3tvN53rg2N++nXROUdeRJdI10CpxgMJvOu76qZ7mkOYCWZ7DjDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=A4C0lMVqH+g7CpgOIDRQpom3FfV5TPkoUGlXRCaTILU=;
-	b=fPNDjDbL8zkMpcJNSE3zGCBo5WMdyokC7m+RRDOYPjT/1ex3zIwjwqV6uZmiNDV7uv1x
-	 jkmRLVqBkubHcQXlBbVJ2dcmpUmtCUYC7d/MlzquP+u/l6NCQnOCeVhOs4uQnNLSdueel
-	 wTdA2cIqANeyo9gghxr9HVvdoez3KtzsPAe7ToGE47TIxeZwd2bcVDUx7VIu8EKT0BqST
-	 4nRLmEMU5C5RuY5gOHev2a5cJ/AZBr7p5x3t5tlVWYLf6F+K2Tsu7kLxhDkr8IJGIBUvt
-	 n8Wlc2anj8kwHL1bGkruwcTnOAIgv4RmMgeo/sepjfxl1WmTfOK//wegKEAAVoyvIkA==
+	bh=BD+8mVv340LBTheEW4TeTTMYUcOlVwpVE3uNIZg/vWA=;
+	b=0Qq2np4E46W7GaxePq82YhwkwZkAj/FDOYA2rkTgTxpbtHJ2HodwD+NPzrp1Um4u9ZHS
+	 7Bx79WD0mAUX4QbsQaJ9mAIQ+B4fMztmyy6uaSdC9bn0iCQcMcn4ZYEQt6mDmOhIhd0d3
+	 ZVH/LHjZIBcdLUEFXA8iVHUtRfbuKd+mhIVtWBouw4zUY6UqiT/NM7tpdinhRZSr5py9X
+	 f/7zSrm0XnWMg0vYgZtpM/1fRYhVs6XDqWSsmaKE9TFF03RbX+9qawl8gQP2dSa53NAQi
+	 QKgulUiyqrpbDIlYcD0RaDJhZYxgNTIGBSctxbdk7I/pvdxRnMGOIKdi6RzDue3OpIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5qLRNcO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YF3QoapM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05FF606A31F;
-	Wed, 30 Dec 2026 15:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB70606A686;
+	Wed, 30 Dec 2026 15:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5qLRNcO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705471F000D9;
-	Wed, 30 Dec 2026 15:37:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YF3QoapM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6D21F000D9;
+	Wed, 30 Dec 2026 15:37:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645053;
-	bh=A4C0lMVqH+g7CpgOIDRQpom3FfV5TPkoUGlXRCaTILU=;
+	s=k20260515; t=1798645060;
+	bh=BD+8mVv340LBTheEW4TeTTMYUcOlVwpVE3uNIZg/vWA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f5qLRNcOAY3Q9EzguMy+oqF5UOwd5goldRV37C0Z2zLnnQGiv0VdZaKbdzmHP2U+S
-	 rH76f+j1ARgpwPI7bjn58oIqQpJZQmeFxX5rgBM3JcYiVG6CzKj/tmpwtdRdt10VaI
-	 obu0mQqlbTtcp40b9FvsswMCjFib1/oWDbNakw0p2iqXHs3PqrgJ1qUjvaVw9m+lsk
-	 li1+XXUDEBP8uzK90T8V8JnU0lV5S5xX/j3+zGlTCl0PN0FGuU6rp4eFkLDrTd7dSX
-	 VLfY4yI2mSVbXokIoMrIKITpUf6nghI6hYkqpIwyZRYH4kfb4HhUUWI30YjmQZJ2Nb
-	 AsB8jsZnSOJIQ==
+	b=YF3QoapMMRYeRXlF0sADAKaGzErh1Jw52eRHischGQ9BcULjb0jh+Ov6Ckjqe/uHH
+	 N3/OBAnowzcsGh26Xrz9lz0jqkFcpNks1JwrNbfCMwDaClFVae1PvEPTT+2pYyEB1A
+	 u7pnVFRxNs2JsKSAQLN2HO5GfUFKRaFGrEAomLjHYAkycpY6fbP7yExMp1DNN7l43N
+	 kgM1dJeqRsUBjHZnHjngIBKDa5H2bqXJAZPs0aH1ftFMGzEB9IlT4USHH6bOMlln+J
+	 ktxGEvI8yK9303MFghTUbrYMBjeBy/c6DpEkUHYQjWjF0plmBw2ZpuH8uxxcC2UO4F
+	 NDBnJpaQUFQzw==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v2 24/26] docs: fprobe: Update shadow stack header size and nmissed description
-Date: Thu, 31 Dec 2026 00:37:29 +0900
-Message-ID: <20261230150245.82233-25-mhiramat@kernel.org>
+Subject: [PATCH v2 25/26] selftests/ftrace: Add fprobe module unload filter leak and syntax tests
+Date: Thu, 31 Dec 2026 00:37:35 +0900
+Message-ID: <20261230150245.82233-26-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
 References: <20261230150245.82233-1-mhiramat@kernel.org>
@@ -61,55 +61,113 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Update Documentation/trace/fprobe.rst to reflect the 64-bit shadow
-stack header size and current nmissed semantics (shadow stack
-reservation failure and FPROBE_FL_KPROBE_SHARED skips), dropping the
-obsolete reference to fprobe::ops::flags.
+Add selftest coverage for fprobe module teardown and command parsing:
+
+- In add_remove_fprobe_module.tc, test unloading a module while both
+  entry-only (ftrace) and return (fgraph) probes are active on the
+  kernel and module, and test disabling a wildcard fprobe (simple_*)
+  that spanned kernel and module functions after unloading the module
+  to ensure core-kernel filter entries do not leak.
+- In add_remove_fprobe.tc, verify deleting a return fprobe using the
+  SYM%return form printed by dynamic_events.
+- In fprobe_syntax_errors.tc, verify bare '%return' is rejected.
 
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- Documentation/trace/fprobe.rst | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+Changes in v2:
+ - Reload trace-events-sample while kernel probes remain enabled in
+   add_remove_fprobe_module.tc to detect leaked module filter hash IPs.
 
-diff --git a/Documentation/trace/fprobe.rst b/Documentation/trace/fprobe.rst
-index 72e0fd9e1808..acf96ad9e2e9 100644
---- a/Documentation/trace/fprobe.rst
-+++ b/Documentation/trace/fprobe.rst
-@@ -138,7 +138,7 @@ Since the entry data is passed via per-task stack and it has limited size,
- the entry data size per probe is limited to `15 * sizeof(long)`. You also need
- to take care that the different fprobes are probing on the same function, this
- limit becomes smaller. The entry data size is aligned to `sizeof(long)` and
--each fprobe which has exit handler uses a `sizeof(long)` space on the stack,
-+each fprobe which has exit handler uses a `sizeof(u64)` header on the stack,
- you should keep the number of fprobes on the same function as small as
- possible.
+ .../test.d/dynevent/add_remove_fprobe.tc      |  2 +-
+ .../dynevent/add_remove_fprobe_module.tc      | 47 +++++++++++++++++++
+ .../test.d/dynevent/fprobe_syntax_errors.tc   |  1 +
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc
+index 47067a5e3cb0..2de3fe3c2cae 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc
+@@ -47,7 +47,7 @@ if [ $cnt -eq $cnt2 ]; then
+ fi
  
-@@ -179,20 +179,13 @@ The `fprobe` data structure has `fprobe::nmissed` counter field as same as
- kprobes.
- This counter counts up when;
+ echo 0 > events/fprobes/myevent2/enable
+-echo "-:myevent2" >> dynamic_events
++echo "-:fprobes/myevent2 $PLACE%return" >> dynamic_events
  
-- - fprobe fails to take ftrace_recursion lock. This usually means that a function
--   which is traced by other ftrace users is called from the entry_handler.
-+ - fprobe fails to reserve or fit data on the per-task shadow stack for
-+   the function exit.
+ grep -q myevent1 dynamic_events
+ ! grep -q myevent2 dynamic_events
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc
+index 89660a9adf44..62fa01f01721 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc
+@@ -89,8 +89,55 @@ echo "-:fprobes/test2" >> dynamic_events
+ funcs=`count_enabled_functions`
+ test $funcs -eq 0
  
-- - fprobe fails to setup the function exit because of failing to allocate the
--   data buffer from the per-task shadow stack.
-+ - fprobe with `FPROBE_FL_KPROBE_SHARED` skips entry or exit execution
-+   because another kprobe handler is already running on the current CPU.
++:;: "Add mixed entry/return events on kernel and test module" ;:
++modprobe trace-events-sample
++echo "f:k_ent vfs_read" >> dynamic_events
++echo "f:k_ret vfs_write%return" >> dynamic_events
++echo "f:m_ent foo_bar_reg" >> dynamic_events
++echo "f:m_ret foo_bar_unreg%return" >> dynamic_events
++echo 1 > events/fprobes/k_ent/enable
++echo 1 > events/fprobes/k_ret/enable
++echo 1 > events/fprobes/m_ent/enable
++echo 1 > events/fprobes/m_ret/enable
++funcs=`count_enabled_functions`
++test $funcs -eq 4
++
++:;: "Unload module and verify both ftrace and fgraph filters drop module IPs" ;:
++rmmod trace-events-sample
++funcs=`count_enabled_functions`
++test $funcs -eq 2
++
++:;: "Reload module while kernel probes stay enabled to detect leaked module IPs" ;:
++modprobe trace-events-sample
++funcs=`count_enabled_functions`
++test $funcs -eq 2
++rmmod trace-events-sample
++
+ echo 0 > events/fprobes/enable
+ echo > dynamic_events
++funcs=`count_enabled_functions`
++test $funcs -eq 0
++
++:;: "Add wildcard fprobe spanning kernel and module functions" ;:
++modprobe trace-events-sample
++echo "f:k_keep vfs_read" >> dynamic_events
++echo "f:mixed simple_*" >> dynamic_events
++echo 1 > events/fprobes/k_keep/enable
++echo 1 > events/fprobes/mixed/enable
++grep -q 'simple_thread' enabled_functions
++ofuncs=`count_enabled_functions`
++test $ofuncs -gt 2
++
++:;: "Unload module then disable mixed fprobe (no core kernel IPs should leak)" ;:
++rmmod trace-events-sample
++echo 0 > events/fprobes/mixed/enable
++funcs=`count_enabled_functions`
++test $funcs -eq 1
++
++echo 0 > events/fprobes/enable
++echo > dynamic_events
++funcs=`count_enabled_functions`
++test $funcs -eq 0
  
--The `fprobe::nmissed` field counts up in both cases. Therefore, the former
--skips both of entry and exit callback and the latter skips the exit
--callback, but in both case the counter will increase by 1.
--
--Note that if you set the FTRACE_OPS_FL_RECURSION and/or FTRACE_OPS_FL_RCU to
--`fprobe::ops::flags` (ftrace_ops::flags) when registering the fprobe, this
--counter may not work correctly, because ftrace skips the fprobe function which
--increase the counter.
-+In both cases the counter increases by 1.
+ trap "" EXIT
+ clear_trace
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
+index 70751573e8de..8d08f4c13495 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
+@@ -94,6 +94,7 @@ fi
  
+ # %return suffix errors
+ check_error 'f vfs_read^%hoge'		# BAD_ADDR_SUFFIX
++check_error 'f ^%return'		# BAD_PROBE_ADDR
  
- Functions and structures
+ # BTF arguments errors
+ if grep -q "<argname>" README; then
 -- 
 2.53.0
 
