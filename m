@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645629;
-	b=pP6CJVYAVO2OmhGrIp6yOfY85IdlikTz/qTjHsRbryUgbFh7KgfJr9t3ntTedmeJ+voU
-	 q0QcizN8ZHDYTIcVPSgLSO2BBwqo5Jwd0dGviMe/jnqJmKFuvjzu4TGKbr5FpBK2CHcq5
-	 t5y36CSW7Cu6pV3KGAoiW6e7XAsUYLnyVordrSt4RP0jHF+i992PmtJiWhnSuVSpZ4BBC
-	 t1e2zbzp22St4qh2/+xn3bYMgnfWt2JU/TeqwartVD+MJ9Du216cWW7hBV7MR3WmzPcBO
-	 jqWXq9FYmpZAPF3vIeR2KjaRPYMAcj6X6cLJEP4zDNjX74K/YyXFDaiM94pE0oHXcQw==
+	t=1798645775;
+	b=DMVdijE2A6neFr7+tqVq3G6g96jSC2goCLHnhmf+fZ6FlnMdK+77kOgIhxITzmzZhchJ
+	 tIjxmOde+w+cmdtfElio4PlOUAc13LkLCHDKNDWoI119fJEFdHf0zqLrNlmAGwL9w0vaC
+	 h4KWh8X68wgHC9BVA71irSysMPjDyqST2jLOwry7VtboRyQXAwoqaWrP5nn9DdK5snjO6
+	 0ucb9VshS4uhWrkldaWTos0fi+zhQLV5hN2R/UWypzx7Nd3Aw1LhXetBWep8PHANDFzUw
+	 LRhTYt6xAGMbgSZqcgvGAiKmHUKKPCyDAJkeD454r0FcY8GmIzbdkhhjLncSRO2c7Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645775;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p7UnaI2BcYQngQPfpLpvoJ3rP1nmOWQvtPTRjkFYPNQ=;
-	b=trsE/l5fQn5CW4tTL0Jmd/mI5K0Xvw7KsePE2pvtVIMJrcUk1hLyRLEansg1MU7HPfEa
-	 ITwl1DBscNc/lmg/0Cqjw/pCI5aoPF8BKVtU3gAmQJopKxCTtfXMez5PCRQEPbZhI60so
-	 hDF7YabF6L+dYgpl16YyBgMLIzmxX2XgsCwfFEK1cs3UsseAPXNsHmR4OmxnHSzljAJK3
-	 k7ej7Kegip6jLvqdsknh2lEr0QUrloI30QaZcS9/8Y8ht9h6ti/8z3QyrFE2cOR590HX9
-	 gbY8XPeOdfZPxuSklJIxkmp+sB14kpJ8hnacGW61WNBiNwBzvHLYoegGFZ/jXlLa4Xg==
+	bh=Y1/xsPImT9u95MkERIp5nH0+Th2wtpe6c5YUCVdPrQc=;
+	b=CQXGWgRlak+e7VdebTDGWfF8fiulCqZ5fWWjKGCvb7PUyeU9uFKaxRWvPTU+JGUfu2v3
+	 09gZnWrTuqpAbyWlkbNMw/uf/tdOr9xr1WUjw2vinhyUwTzZimy31HEn+SZPJecCxqJMs
+	 NHXuFoedOyXahBDLRsdiLaqLAIFqi6X3Q+BadReQdgZsO2dPUF5DAhhLpZjqY8JkAQ5YB
+	 PgsDcHbEqe555bEBkEQntRTfU9kBniGws0/sQXlBJqIDXW0cdF3IOF9HiFxDpP/8kX2dY
+	 /39qCpjy8HuvS3gsNUOUKwQRI7qNzKnc/JsmwGEuUser6OBWmde1mK2XkaDscQBjkLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLiJknW6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nes986bp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C47D606A683;
-	Wed, 30 Dec 2026 15:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A2C606A31F;
+	Wed, 30 Dec 2026 15:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLiJknW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F348A1F000DA;
-	Wed, 30 Dec 2026 15:47:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nes986bp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE41F1F000DA;
+	Wed, 30 Dec 2026 15:49:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645629;
-	bh=p7UnaI2BcYQngQPfpLpvoJ3rP1nmOWQvtPTRjkFYPNQ=;
+	s=k20260515; t=1798645774;
+	bh=Y1/xsPImT9u95MkERIp5nH0+Th2wtpe6c5YUCVdPrQc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KLiJknW61/b2xOtokX1LOXEyT+KsleoEa5uPJCxgQVpLCX8tmh7kdteVeuflXa/mr
-	 KAOaXbdpDeQFP/vHn5eVippkceZfxPI7s00VoCuYdP7oQMEz8LhOpM2vLJBhvfXobT
-	 QFpO2u+d8s5UqGB2GEbpCYTPrX371WYfLTniuMA9yPYiMwJOd2hTrkc5MqE6odAka/
-	 +qiAfeumKx3xcmVzBlkZxz0BRwnf8gQM6RpVU0jmgkEQjuyjdVS2amVRXRNgNwtA5A
-	 hPYkKqK7HLpI0CDSKoi6rnZxW12xYki4rB8mICWaPoFwlOAVJyJJD5cEnmMgmjJ7as
-	 5YopXmhp/WjZA==
-Message-ID: <sashiko-outbox-293008@kernel.org>
+	b=Nes986bp6fqSi3Qk+FDGwABiyOCAItydUzd0+vs/LyUkKtK56PthgV3eu61Etg2to
+	 LGMKdPBaTZPRdPSDRhkFbrqgJfZ8fPq71q+TfC4yXS40uiyfEFIJXsmcaYhx1+ZQhY
+	 4FXnX+yH8T0M1BBpLZnRNIVlSJbC6g4eqzEvP5p96LOpaRudxmnZ7EuIJrkBV1H3Hq
+	 SuXv9oWzoN9ylxJMJEzYbxp/DafOkv/j1kWFJv1CKKi1jw2QLU0IaWxXOVGZVL71k8
+	 P06ggx32EIhi0TIi58uekj70vvVAZG9K0CfnDGIhgwyGbWLASvBW6NtsyvFCbfs4Ud
+	 u2KwWA95BHTrQ==
+Message-ID: <sashiko-outbox-293021@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/26] fprobe: Separate ftrace and fgraph IP lists on
- module unload
+Subject: Re: [PATCH v2 13/26] fprobe: Pin owning modules in
+ register_fprobe_syms()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xlKQ==?= <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261230150245.82233-4-mhiramat@kernel.org>
+In-Reply-To: <20261230150245.82233-14-mhiramat@kernel.org>
 References: <20261230150245.82233-1-mhiramat@kernel.org>
- <20261230150245.82233-4-mhiramat@kernel.org>
+ <20261230150245.82233-14-mhiramat@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
@@ -61,61 +61,141 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 15:47:08 +0000
+Date: Wed, 30 Dec 2026 15:49:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] fprobe: define __free(kfree) addrs at allocation in
-  fprobe_module_callback()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] fprobe: TOCTOU race in register_fprobe_syms() module pinning
+- [Medium] fprobe: register_fprobe_syms() pins MOD_INIT_TEXT freed
+  during init
+- [Low] fprobe: split __free(kfree) declarations in
+  register_fprobe_syms()
 --
 
-commit 9fa7cb382aca08065571612a93586f50a0836f92
+commit 8135535907de088417f8c22472746fc36fb0580f
 Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-fprobe: Separate ftrace and fgraph IP lists on module unload
+fprobe: Pin owning modules in register_fprobe_syms()
 
-This commit tracks ftrace and fgraph module IPs in separate lists in
-fprobe_module_callback() and removes each list from its corresponding
-ftrace_ops filter hash separately.
+This commit pins the owning live modules under RCU in
+register_fprobe_syms() around register_fprobe_ips() so modules cannot
+unload before fprobe registration completes.
 
 > diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 5d7ca66021fc2..3acd33e8f9e8b 100644
+> index 29b1780719ebe..e32410724a99a 100644
 > --- a/kernel/trace/fprobe.c
 > +++ b/kernel/trace/fprobe.c
-
-[ ... ]
-
-> @@ -745,7 +739,9 @@ static int fprobe_remove_node_in_module(struct module=
- *mod, struct fprobe_hlist_
->  static int fprobe_module_callback(struct notifier_block *nb,
->  				  unsigned long val, void *data)
+> @@ -1143,19 +1143,42 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
+>   */
+>  int register_fprobe_syms(struct fprobe *fp, const char **syms, int num)
 >  {
-> -	struct fprobe_addr_list alist =3D {.size =3D FPROBE_IPS_BATCH_INIT};
-> +	struct fprobe_addr_list ftrace_alist =3D {.size =3D FPROBE_IPS_BATCH_IN=
-IT};
-> +	struct fprobe_addr_list fgraph_alist =3D {.size =3D FPROBE_IPS_BATCH_IN=
-IT};
+> -	unsigned long *addrs;
+> -	int ret;
+> +	struct module **mods __free(kfree) =3D NULL;
 > +	unsigned long *addrs __free(kfree) =3D NULL;
->  	struct fprobe_hlist_node *node;
->  	struct rhashtable_iter iter;
->  	struct module *mod =3D data;
-> @@ -754,26 +750,33 @@ static int fprobe_module_callback(struct notifier_b=
-lock *nb,
->  	if (val !=3D MODULE_STATE_GOING)
->  		return NOTIFY_DONE;
+> +	int i, ret;
 > =20
-> -	alist.addrs =3D kzalloc_objs(*alist.addrs, alist.size);
-> +	addrs =3D kzalloc_objs(*addrs, FPROBE_IPS_BATCH_INIT * 2);
+>  	if (!fp || !syms || num <=3D 0)
+>  		return -EINVAL;
+> =20
+> +	mods =3D kzalloc_objs(*mods, num);
+> +	if (!mods)
+> +		return -ENOMEM;
+> +
+>  	addrs =3D get_ftrace_locations(syms, num);
+>  	if (IS_ERR(addrs))
+>  		return PTR_ERR(addrs);
 
 [Severity: Low]
-This isn't a bug, but per the Cleanup API conventions, __free() variables
-should be defined and initialized in a single statement rather than declared
-as "=3D NULL" at the top of the function and assigned later.
+This isn't a bug, but Cleanup API convention is to define and initialize
+__free() variables in a single statement at their allocation point rather
+than declaring them as NULL at the top of the function.  Both mods and
+addrs are allocated unconditionally at top-level scope after the argument
+check, so they can be declared where kzalloc_objs() and
+get_ftrace_locations() are called.
 
-Defining addrs with __free(kfree) right at the kzalloc_objs() call after the
-MODULE_STATE_GOING check gives it the same scope and avoids running the
-cleanup on early returns.
+> =20
+> -	ret =3D register_fprobe_ips(fp, addrs, num);
+> +	/* Pin owning modules so they cannot unload before registration complet=
+es. */
+> +	ret =3D 0;
+> +	scoped_guard(rcu) {
+> +		for (i =3D 0; i < num; i++) {
+> +			struct module *mod =3D __module_text_address(addrs[i]);
+> =20
+> -	kfree(addrs);
+> +			if (mod && (READ_ONCE(mod->state) !=3D MODULE_STATE_LIVE ||
+> +				    !try_module_get(mod))) {
+> +				ret =3D -ENOENT;
+> +				break;
+> +			}
+
+[Severity: Medium]
+Can this pin a MOD_INIT_TEXT address that do_init_module() is about to
+free?
+
+__module_text_address() matches both MOD_TEXT and MOD_INIT_TEXT.  In
+do_init_module(), mod->state becomes MODULE_STATE_LIVE before init memory
+is freed, and try_module_get() does not stop do_init_module() from
+freeing it:
+
+CPU0                              CPU1
+                                  do_init_module()
+                                    mod->state =3D MODULE_STATE_LIVE
+register_fprobe_syms()
+  get_ftrace_locations()
+  __module_text_address()
+  try_module_get(mod)
+  register_fprobe_ips()  <-- installs MOD_INIT_TEXT IP
+                                    ftrace_free_mem(... MOD_INIT_TEXT)
+                                    mod->mem[MOD_INIT_TEXT].base =3D NULL
+                                    queue_work(... init_free_wq)
+
+ftrace_free_mem() only clears ftrace_trace_arrays, leaving the stale init
+IP in fprobe_ip_table and the fprobe ftrace ops even across module unload.
+A later unregister_fprobe() then fails in __ftrace_match_addr() with
+-EINVAL and aborts removing the remaining live IPs in the batch.
+
+Rejecting within_module_init(addrs[i], mod) inside the RCU loop avoids
+probing ephemeral init text.
+
+> +			mods[i] =3D mod;
+> +		}
+> +	}
+> +
+> +	if (!ret)
+> +		ret =3D register_fprobe_ips(fp, addrs, num);
+
+[Severity: Medium]
+Is there still a TOCTOU window between get_ftrace_locations() and pinning
+the owning module here?
+
+get_ftrace_locations() resolves module symbols via ftrace_lookup_symbols(),
+which drops RCU or module_mutex before returning raw addresses.  If the
+original module unloads before scoped_guard(rcu), __module_text_address()
+returns NULL and mods[i] is left NULL without checking core_kernel_text():
+
+CPU0                              CPU1
+register_fprobe_syms()
+  get_ftrace_locations()
+                                  delete_module(M1)
+                                    mod_tree_remove(M1)
+                                    free_mod_mem(M1)
+  scoped_guard(rcu)
+    __module_text_address() -> NULL
+    mods[i] =3D NULL
+                                  load_module(M2)  (reuses address)
+                                    ftrace_module_init(M2)
+  register_fprobe_ips()  <-- probes unpinned M2 (still unformed)
+
+If M2 already reached MODULE_STATE_LIVE at the recycled address before
+scoped_guard(rcu), this instead pins M2 and attaches the fprobe to an
+unrelated function because addrs[i] is never re-verified against syms[i].
+
+Pinning modules during symbol lookup under module_mutex (as
+register_fprobe() does), or rejecting !mod && !core_kernel_text(addrs[i])
+and re-verifying the symbol after pinning, would close this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230150245.8223=
-3-1-mhiramat@kernel.org?part=3D3
+3-1-mhiramat@kernel.org?part=3D13
