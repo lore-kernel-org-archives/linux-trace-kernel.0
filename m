@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720764;
-	b=eThf3BUB1zDYed5wKfW7JzMuq6Dg1NVbZlq97nmtajLNTzTX9SRrYUhEBKpeH6hh8PiL
-	 DyTcXiu+R0O7HrhAwv7qMKMJidRUKfJ3iRQhwd5vkhlpQmLMUAIBttjUdZNy+5Dg0hWyZ
-	 sBorXeJ9PuqeS4mhMVBgRebiB3G9R8O/kUwQTjM8AUEX6FXMGYmEKLoz3Hv04fCyKkQf7
-	 2qfJaOz81HOxMaDL56yaB86LlKtoepfl63rezWGVzabPDTPJL4S9SAw7aeUs9kHncd3yn
-	 eT7ocJO9AagPhn2h5jEljliC+N4ZPEPUacMxUxsMN/Bw90zQysJOX65rNZdQaz8NdMw==
+	t=1798720788;
+	b=ghjixJjjkF7ckgKwY722YRuqTtCAcOvp3WgD3wjhwLkOTeRFE147VlQmFgxJ9WRlLscv
+	 4zeR6QPm9ngBcHIu27nv/jyj1iaKKKTWHxpzdgF7fNQi12C1QvFsJpaxT1L7JYWbIzMo/
+	 /613IuqfFnH8ewurG7pZSI1i3PVVYDabm0cOBbmRdw7QCpmV8YHcHX8T1Je7jqBQ/xuxP
+	 qSxJZNPYj6qCym5eDVPVzTgdhXMtx6vl/pT6513irMHiXtEud7t6672IPvAHBS4p7Fz/r
+	 r9i2USWfPKxSjJmo1zhB8nSCAJK9nCIyzq0HH4khbp+HxCFNYJFjNvBapIt8Ylv7Ixw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6Qip0Fr2kJs/kPb94tI2K9XOecyuCElXqhPgf7TgPDE=;
-	b=THwPRau8noF1jytKjmoHRaAaaYuv/jW1Y/uor6X4Lw4dt9X0Tm58xZzk2XEkVLqzybKA
-	 NROPfpmJhdrjcRm6lMlr9/1McLs0RRZnjPDRBvaNvmS8WyrpoIspEOKBm89faXOtQNxld
-	 7uNy+Qoyxyz/gop6KCEyJEdNEXmhZlUdts3ADYF4rBvffDnaYsUNpMSgAsSz87fTRDmrq
-	 2SGfkUtkn4NXDrS3fiQEdzYehnEI9JW0nnD6ApI9DHomR8jcYFqubuHa2Ky8eOfY235kC
-	 P9dEcH0nYTaXsXKAzAxHHRq7sWRAahj2dzXNTgyV+Ul7k9DsfM8wCL6hgH9Ggdvo0bg==
+	bh=YDnJvsprzhVvOPaPxZ+gYIlBK444B08d/abyJgtz+FY=;
+	b=uue2ssM5/zNyV1D/i+zbY3gQO8x3QbRJDRRNSInSPGFjaus2stdNGSYWFr3M0HYhfeJb
+	 MP+9KMbcES34CCUNr+8sY8nr6SGrJnEjWlYF8n/bJ2cTb4o95Kj0vuKDplYN4azWM6/0D
+	 6Q3XqvDIJMdSZ5W13olk18YoO4WSYSsZY434SgxaXKyhnjf4zs9LirQarbYMZHtija49m
+	 wxNvdw+BzH5c2ENb4HJuI+7spX+rbrAGCW7Ac2BJAZHdObT3L9/w+7pVjggdajen/dtaj
+	 2f4fCRIC0jLf3O312C+KWeUbs5INTy9evbB9j27dedasyf5CV0T1I7erVN6q2qn1Wlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6h3y6Ox;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rd4o6LF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7433606A686;
-	Thu, 31 Dec 2026 12:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6CD606A31F;
+	Thu, 31 Dec 2026 12:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6h3y6Ox
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FA881F000DA;
-	Thu, 31 Dec 2026 12:39:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rd4o6LF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FD21F000DA;
+	Thu, 31 Dec 2026 12:39:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720764;
-	bh=6Qip0Fr2kJs/kPb94tI2K9XOecyuCElXqhPgf7TgPDE=;
+	s=k20260515; t=1798720787;
+	bh=YDnJvsprzhVvOPaPxZ+gYIlBK444B08d/abyJgtz+FY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W6h3y6OxWJ1khgjzaAeSiEmiKqwJL3Yj24Z/5xM5LX+CZf1XxvC+6bTS2WPKSKkw5
-	 UIiNn0N0AgWaj9VPs123rq3TmePB29ndwz68WYospUMArgDPDZ/TOmaPfLoZtiFVdy
-	 DM1sAmtE81bs3KMohV6k5bOjdt+lx04tSFRYMhhOxVHiUXKEYxmsfh9aK/6sl6SQ0z
-	 gajjaGhppklstm6G2BdyPFegaKNWqGIUelDulCyPoc11EyAplHTP5xLKHADOXpMmC/
-	 UIUa/+ITWRU1+Mip5F8HIAo3lTCEhOkjVfO9VnHfXTMbWqJUX19ZxF876mfVZ24VWA
-	 W+dqFjs/k5ZZQ==
+	b=Rd4o6LF3EZNUgLRV0mhQ4QJM+iszIbOwjDU9tXI/GgAfpfkyYVTvaAXGYQR4PTprp
+	 FHOuHg/iz9cVrWSl/VyUsG7idPvmMRvmWRqKs9Fu8Ohfkxva71c8E8aPZs4Y58G5j4
+	 yVQ9DqO6aj2WsASC/BMHOzNEE3WnVWNuLVfMmRabPxK1B5CIDF1Lgn1sa+etkPlIr1
+	 qdJcSXiOBWbawFwc/gmCFP96rgT6+HYrSGwJGQ17nRh9g+cTj5vcVYg8kfu7/H8Pz5
+	 DuJcKSyD6kDQqEQ2V6ga2sYDaAi6G4fsm4rAff+V+vfe7S7nXm3x7Ig8Y2ffrFTbGG
+	 WRpYtzt3JXqAA==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v3 09/26] fprobe: Initialize fprobe_ip_table in early_initcall
-Date: Thu, 31 Dec 2026 21:39:17 +0900
-Message-ID: <20261231121228.93954-10-mhiramat@kernel.org>
+Subject: [PATCH v3 10/26] fprobe: Fix 64-bit entry_data_size truncation in fprobe_init()
+Date: Thu, 31 Dec 2026 21:39:26 +0900
+Message-ID: <20261231121228.93954-11-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261231121228.93954-1-mhiramat@kernel.org>
 References: <20261231121228.93954-1-mhiramat@kernel.org>
@@ -61,82 +61,50 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-fprobe_module_nb was registered in early_initcall() while
-fprobe_ip_table was initialized later in core_initcall() without
-checking the return value of rhltable_init(). Any registration running
-earlier in core_initcall (or if rhltable_init() fails) would dereference
-an uninitialized rhltable.
+fprobe_init() stored ALIGN(fp->entry_data_size, sizeof(long)) in a
+signed int before comparing against MAX_FPROBE_DATA_SIZE. A large
+64-bit size_t value could truncate to a small or negative int and bypass
+the check. fprobe_fgraph_entry() similarly used int for data_size.
 
-Combine table initialization and module notifier registration into a
-single early_initcall(), check rhltable_init() errors, and guard
-register_fprobe_ips() with an initialized flag.
+Use size_t for size and data_size, and reject
+fp->entry_data_size > MAX_FPROBE_DATA_SIZE before calling ALIGN().
 
-Fixes: 0de4c70d04a4 ("tracing: fprobe: use rhltable for fprobe_ip_table")
+Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/trace/fprobe.c | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ kernel/trace/fprobe.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index ca3235047d4e..d84bfefff8b3 100644
+index d84bfefff8b3..7e12d25286db 100644
 --- a/kernel/trace/fprobe.c
 +++ b/kernel/trace/fprobe.c
-@@ -44,6 +44,7 @@
-  */
- static struct hlist_head fprobe_table[FPROBE_TABLE_SIZE];
- static struct rhltable fprobe_ip_table;
-+static bool fprobe_initialized;
- static DEFINE_MUTEX(fprobe_mutex);
- static struct fgraph_ops fprobe_graph_ops;
+@@ -626,7 +626,7 @@ static int fprobe_fgraph_entry(struct ftrace_graph_ent *trace, struct fgraph_ops
+ 	ret_ip = ftrace_regs_get_return_address(fregs);
+ 	used = 0;
+ 	rhl_for_each_entry_rcu(node, pos, head, hlist) {
+-		int data_size;
++		size_t data_size;
+ 		void *data;
  
-@@ -832,12 +833,6 @@ static struct notifier_block fprobe_module_nb = {
- 	.notifier_call = fprobe_module_callback,
- 	.priority = 0,
- };
--
--static int __init init_fprobe_module(void)
--{
--	return register_module_notifier(&fprobe_module_nb);
--}
--early_initcall(init_fprobe_module);
- #endif
- 
- static int symbols_cmp(const void *a, const void *b)
-@@ -1066,6 +1061,9 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
- 	struct fprobe_hlist *hlist_array;
- 	int ret, i;
- 
-+	if (!fprobe_initialized)
-+		return -ENODEV;
-+
- 	guard(mutex)(&fprobe_mutex);
- 
- 	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
-@@ -1224,7 +1222,21 @@ EXPORT_SYMBOL_GPL(unregister_fprobe);
- 
- static int __init fprobe_initcall(void)
+ 		if (node->addr != func)
+@@ -947,11 +947,14 @@ static int fprobe_init(struct fprobe *fp, unsigned long *addrs, int num)
  {
--	rhltable_init(&fprobe_ip_table, &fprobe_rht_params);
-+	int ret;
-+
-+	ret = rhltable_init(&fprobe_ip_table, &fprobe_rht_params);
-+	if (ret)
-+		return ret;
-+
-+#ifdef CONFIG_MODULES
-+	ret = register_module_notifier(&fprobe_module_nb);
-+	if (ret) {
-+		rhltable_destroy(&fprobe_ip_table);
-+		return ret;
-+	}
-+#endif
-+
-+	fprobe_initialized = true;
- 	return 0;
- }
--core_initcall(fprobe_initcall);
-+early_initcall(fprobe_initcall);
+ 	struct fprobe_hlist *hlist_array;
+ 	unsigned long addr;
+-	int size, i;
++	size_t size;
++	int i;
+ 
+ 	if (!fp || !addrs || num <= 0)
+ 		return -EINVAL;
+ 
++	if (fp->entry_data_size > MAX_FPROBE_DATA_SIZE)
++		return -E2BIG;
+ 	size = ALIGN(fp->entry_data_size, sizeof(long));
+ 	if (size > MAX_FPROBE_DATA_SIZE)
+ 		return -E2BIG;
 -- 
 2.53.0
 
