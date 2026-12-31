@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686676;
-	b=wU7bCLiRzEWMyOAOH+J0/XBEhStcXAUB38B1vSLq+4mupi1SJSa6HBxhTsLlHAaNYaX2
-	 B+dxCqLfolXrrbpP71kAgU2gBAeURrgefS1+Eqej+iZ/xBSLzHMQ+tBtguGHBqHcY2vML
-	 oay7mcWE5apfoWueY07G/uHBv3r+PIB50el11klVxoBfUTEHD0j/ggqRWZb16ljY3OYq6
-	 5Qo5pjQKjU1/Shwr8tBZfJ0/R22pLrGc4J9XGHMKFSqEr6N7IHUmppIWaofDjI3ySy5sb
-	 MuOcFGw8ewqqKbV/liPdFrViYUOIGn5F2PgLVtZGx+8Mn1R+bN0AhH8Ic5YJxsjOOdg==
+	t=1798687236;
+	b=f8SudEKQSDPbKaxU1K+J+zYR8t32Q1EyrVvQzNGvl5txXkdzx0sGTg3f4A+qIA0X4RbE
+	 jJdmdmEld9K7RFRzZDnXaNgBtpF2PfpuhK/njjklqMhZ/molpuJBWyB2FLtJCRcrv747C
+	 sEtlEqsB0X0SRbWlt0ndGvWCDpoe+s+imWsIZmp4y3tuiNJai6sfLQwOB6KTwKfZ0Mchf
+	 sHck8TwEhftKnQDAhiIxhpcpU23afE8hxxEtK6ymzlgFYjwXjPOW6y93o2L/HaESJGIrY
+	 3hONsL+7R3GEpfvGyZeuPZjFX/T/4RghJpFJvEMOkXj+vmfFR/LHfDunqtVP6klGI6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ck4ZoL1QxdqNiFjOSR7Cbh9+BnAzonF0rfqwSjRSQHE=;
-	b=qcn5bX2+5+kdHIIz5W3YbDMAZczzS+9QOWaY2c9Cdf1BUTSHZ1GbHVetDUGevdFzka/s
-	 RDolEEPgNnUegMSemUFypPim7KnIg3HKOXPRbaaZu5VpZe3Jf+3mh8/U2H9zGgxys1IiU
-	 xxWuACI9TJ1+B6RnUplm7etv2EJcketNqx2z3VDUfhzKlqslzbb7GjOi5TxMOOk3YX4mA
-	 VuX4hwiOvTw7P4+lzCJMWi4gTP+JEzaeZuihVTQTIY4YtlcOw1sgJLYklWhNfN+6564Vj
-	 GovziW0LuHshVMzSDNVS1hf9QnbuOQ4e7s5DbXASQBIOeuqsgEDV6FUW8ncJR9cQ0rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687236;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ujfD+EVSDu78zvP42usnErXhvsd/ZF2v5qi18WgrbIk=;
+	b=II61k77Hk30Ix3VIVdpKaA0wSD+XN5YRsLqLN0n9r7KI7jMHtEyd9y4wGvoFSxHXcs8w
+	 M4iNxAaX+S1vtMGuxBSCcfwj9v+m1j07K2g5UpqLqUUzOxcN054bIrKgyvBOrp28Xj0t7
+	 svDW3tqSGEpfUBgxVdVCts0GSPEZF/iMl0P8VZI55U8fnhg5Mq1I0lzB0EUOIaQ5m75kt
+	 beLZvPMRmJdtNTwXhwqJ+mIdMBv9eBxOzTnJKoAWscJYsei4uyheRoT4jFwWl23g6/jUU
+	 PLqevC/IdelYdq1CCpxZCZ2Ai+jicaqqahhQexkVh4fOMHldW5yxQyjyIJjPmnv0IBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OrE3/Vx0";
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtPPjfOT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1698606A683
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:11:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1698606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D64606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrE3/Vx0
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f156ce1844so4455556b3a.1
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:11:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798686675; x=1799291475; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ck4ZoL1QxdqNiFjOSR7Cbh9+BnAzonF0rfqwSjRSQHE=;
-        b=OrE3/Vx0Tqa7ZXc28rkGc9ge5nGVsoigHXoCanjVQ4h8UPEPW882CzKiYVApLeLfJh
-         pbh90KE4pOJV3PNWqxkV7nOVibqhH7rX0U/RCaf1Gbi68XxQFIVUB6tIwCjO+tX/33gh
-         VD3VJEmMK7YPW3lNEx4z/yVkLOvxFs0Lqerj0AVkQjaC3kNiT21pRw72SCHmi1ng6G+a
-         frGI47PDhZX/aQWPlNvGxPQbQnHx5KAJUdqCjLZ3JvvGQxOfBOD74J4rCfq11pJStg1c
-         RbKY34v73KJcLCPnJVjYKDLR1ryGLzf5S3xeT4powWXCbHKCUm6Ur4ZSpD8AM9xQ9WGV
-         ofVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798686675; x=1799291475;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ck4ZoL1QxdqNiFjOSR7Cbh9+BnAzonF0rfqwSjRSQHE=;
-        b=vRxzX8z1nrFEVKlt3TgNB5tespGx5u/DKkV2J73lj6EfEVs6LWxFIAkzK/EtI6Whra
-         GgA9b8+mX7H16qJFFsMzfcm5zn97TDRi0dTCaPBTB8bEdoQN53aFqk+ISRAYh/cIgnGl
-         jTeS/j5haHJaiHRUjmTlINVAgZaprZa7EMOIM3GLEAGzUSpPcLoHb6VkEONx5sxROolV
-         9nNNwgo4VVx59kFZkDNPsjLHh5UPOgl/tUxXsUhh6SsaXpEZNTsOybHyeiss20mt2d90
-         s6hY3xYQ7BdngNKBLTgX/jvgLfTZ1rnx1t2LQ7yReV6Tn7KbokFWc6zvm3FFFKF7k5Wp
-         xP6w==
-X-Forwarded-Encrypted: i=1; AL+hErE04N9x7EdRA7RYpnvE8S4Nq5J2fVFUOr7nnJrnJIXwz7fff933tZzDUNg6Cjdxc6jiIgym5E0T0EWlNwhrurksWP8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYj2CkPhLxm7rClgD1ECkfo6YH16it2o8P2wuvMowZyDV+3+z3
-	bZ3byAoOLCzHuWXG55i9Crx8sC31EbmkfQfBAgncL3ocQnElazpoCvHE
-X-Gm-Gg: AZFdTZfPnc2u+JLpCr12bVxdeRnqgIuHx6EiWRhF7eipHyqVcn0STnp4NJeGrlgK5+S
-	O8cPVBDPQ2x8PHaovRVC4FAQWovpbOLA2fmd2oADXNX8eunerOKbPXuOBIxCRuQ/7XxO2+JjqUo
-	rZx+ZGDmZT7R4fCIUlZ2oCi7SiGWgTrH7XanZEqvstgSpmOoT9rnl0K/Sm76ZZtkngaeeJHpYDh
-	nZ/bgMDNZHkdNbOE+1+wmNrjmKv5DgxeeFWhlzXV+L42lP6JwSwe+AIp/2OcXtFCaKzJUc9oyXi
-	Wm5MTPkv9OFRvtjHUkpJhv4nz3gVHf6XNMFDyneS7LaoYBeQpGONZ6NURULnN9XqO5MVeFwhRpr
-	D+Y1agpsr29P7G+Q035YbGfyOlByn4ceMUrKanaqxxqOpFuQuGsuGtN4KUc1kvy4xjry+YPK3zv
-	QbtjUuNsAThBbgziHveXyeJtNgvxkE6pmff8kcgVv8PMJPDATAvf0oVqi0gCZH/2r5G4L/3bNAq
-	iW9zhnzhVTuRuVCEaT12t6rItxN/HFv5gIQJeYs4XJAWKt87qyGC2t0AjZ4ba06c0e6Yzx9B6cD
-	4LR5ssaeyJz4CWGIZ2FRRA3l54nGhk99zrkGooUSYzIMwq74SFHtBgULB7C8T0H8l9fionIHf8z
-	N1p6FurbraA==
-X-Received: by 2002:a17:90a:ec87:b0:3bb:f37d:effd with SMTP id 98e67ed59e1d1-3bbf37df437mr15039014a91.19.1798686674939;
-        Wed, 30 Dec 2026 19:11:14 -0800 (PST)
-Received: from localhost.localdomain ([112.10.199.210])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm31537660a91.0.2026.12.30.19.11.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 19:11:14 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] function_graph: Check the depth limit before matching graph roots
-Date: Thu, 31 Dec 2026 03:11:10 +0000
-Message-ID: <20261231031110.515885-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtPPjfOT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDDC41F000DA;
+	Thu, 31 Dec 2026 03:20:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798687236;
+	bh=ujfD+EVSDu78zvP42usnErXhvsd/ZF2v5qi18WgrbIk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QtPPjfOTtbHR/BTBPagXC6LhE4O+PTt4KoBwV+e4MaS+hcpaun2Mdfn3mebNAuOpQ
+	 IZfHpHigKRwNzVoiuNoDNfFYhvrK1c3y46iMLMXzbG8TbUg7be5enUIG26fFbV8X2r
+	 945nRGvLUkziPMHQTuKZQ3dzCo7zaA0D/49sVWwbzR5GW3bNGc586qP51XIYrZ/MUB
+	 q5tnxjQ3sD1/hxXuHKxMainuwn/1sFwl/T6k/3cIUejJD+S6lnnlCBCPsBtIW+9cWG
+	 V8M8M5XcFDAD/VuBYKKW4SxNWT0tB/j3Qz3N6uZODa9dCsI/hPQA7f1OPkcNB5YwYR
+	 S5HwTR1fiQ+TQ==
+Message-ID: <sashiko-outbox-293525@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] function_graph: Check the depth limit before matching
+ graph roots
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qijun Xie" <xqjun0315@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261231031110.515885-1-xqjun0315@gmail.com>
+References: <20261231031110.515885-1-xqjun0315@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -97,51 +60,63 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 03:20:35 +0000
 
-Two function graph tracers can share a call depth but have different
-function filters. If one tracer accepts a call, the other can first
-match a graph root in a nested call at its depth limit.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] function_graph: Fixes tag cites 12117f3307b6 instead of
+  5cf99a0f3161
+--
 
-For example, set max_graph_depth to 1 and set_graph_function to
-__x64_sys_dup2 and ksys_dup3. Trace ksys_dup3 and __x64_sys_fcntl in
-one instance and __x64_sys_dup2 in another. A task calling dup2() and
-then fcntl() can leave an unrelated fcntl() in the first trace.
+commit a9a8d850c86cfcab133bc562e06287fbaf16486b
+Author: Qijun Xie <xqjun0315@gmail.com>
 
-ftrace_graph_addr() sets TRACE_GRAPH_FL for ksys_dup3, but the depth
-check then rejects the entry. No return callback will clear the flag
-for that instance, so subsequent calls look like nested calls.
+> function_graph: Check the depth limit before matching graph roots
+>
+> Two function graph tracers can share a call depth but have different
+> function filters. If one tracer accepts a call, the other can first
+> match a graph root in a nested call at its depth limit.
+>
+> For example, set max_graph_depth to 1 and set_graph_function to
+> __x64_sys_dup2 and ksys_dup3. Trace ksys_dup3 and __x64_sys_fcntl in
+> one instance and __x64_sys_dup2 in another. A task calling dup2() and
+> then fcntl() can leave an unrelated fcntl() in the first trace.
+>
+> ftrace_graph_addr() sets TRACE_GRAPH_FL for ksys_dup3, but the depth
+> check then rejects the entry. No return callback will clear the flag
+> for that instance, so subsequent calls look like nested calls.
+>
+> Check the depth before changing the graph filter state.
+>
+> Made with an AI coding assistant, reviewed by the submitter.
+>
+> Fixes: 12117f3307b6 ("function_graph: Move set_graph_function tests to sh=
+adow stack global var")
+> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 
-Check the depth before changing the graph filter state.
+[Severity: Low]
+Should the Fixes tag point to 5cf99a0f3161 ("tracing/fgraph: Fix
+set_graph_function from showing interrupts") instead of 12117f3307b6
+("function_graph: Move set_graph_function tests to shadow stack global var"=
+)?
 
-Made with an AI coding assistant, reviewed by the submitter.
+The cited commit only moved the graph-root flag from current->trace_recursi=
+on
+to the per-gops shadow-stack variable without changing the evaluation order=
+ in
+ftrace_graph_ignore_func().
 
-Fixes: 12117f3307b6 ("function_graph: Move set_graph_function tests to shadow stack global var")
-Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
----
- kernel/trace/trace.h | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+The earlier commit introduced the side-effecting flag update in
+ftrace_graph_addr() before the depth checks, where an interrupt hitting a
+set_graph_function root at fgraph_max_depth already leaked TRACE_GRAPH_BIT.
 
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 748cab355b..1d81b365fb 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1218,12 +1218,15 @@ static inline bool
- ftrace_graph_ignore_func(struct fgraph_ops *gops, struct ftrace_graph_ent *trace)
- {
- 	unsigned long *task_var = fgraph_get_task_var(gops);
-+	unsigned int max_depth = READ_ONCE(fgraph_max_depth);
-+
-+	/* A depth-rejected entry has no return to clear TRACE_GRAPH_FL. */
-+	if (trace->depth < 0 || (max_depth && trace->depth >= max_depth))
-+		return true;
- 
- 	/* trace it when it is-nested-in or is a function enabled. */
- 	return !((*task_var & TRACE_GRAPH_FL) ||
--		 ftrace_graph_addr(task_var, trace)) ||
--		(trace->depth < 0) ||
--		(fgraph_max_depth && trace->depth >= fgraph_max_depth);
-+		 ftrace_graph_addr(task_var, trace));
- }
- 
- void fgraph_init_ops(struct ftrace_ops *dst_ops,
+Citing the later refactoring prevents older stable branches from automatica=
+lly
+picking up this fix:
+
+  Fixes: 5cf99a0f3161 ("tracing/fgraph: Fix set_graph_function from showing=
+ interrupts")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231031110.5158=
+85-1-xqjun0315@gmail.com?part=3D1
