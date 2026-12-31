@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720813;
-	b=FEo2KZuhan7Mg83SCSAPBErQDAUkxjkchVfg8MVotZwEw/s5syziOqwbXN2pPfIYoBS6
-	 HstUkhvwfsz5RZXaqD8Bl2QOKitw1w/IgLSZ+bANLGQ4l0uOTp2f4snKHfA2NDkuA7zOY
-	 xnW7i3WCZk1CXCJ6zEwwxrTzO1dhxmJAmTafAu1TVUg0OlByGz/y9SM2rG+YjR4t/S/Tl
-	 JrsKeMNwlkMt/K+yiquW/3Q6gdMeoSh2pBaIprN/v7TYZ0d+EiFq3XIhY7rCUTdq2wyRp
-	 upJek1+xJlfrzpkVvRSS7A5erQoVfTgY/fEBmvAk9dVI56RmP2yfUQcsz8PrWoB1uqQ==
+	t=1798720823;
+	b=jInWnYFV4/LUYZKaKHw8gpYx+WsqGFRmWU7W0fOAvlmJ87fJB4D0D3DnM7dVd2GfFAwh
+	 Gb4rAuVbuhmYVP/eLzm0QnPszXil3ZIKRWt1QplwuRoqbc8GJPvweeu9FVmnt2etUQeu0
+	 L2O2wJhWBbPKtrx/W3J5MQRMlBQ+4wt8SvENabGR8Irv70zCIg8ASJFfX4UMRz2JPcQYh
+	 MpnJGerbMKhjrPsWTVXHCk91I/3HMVtRLJVkXLGuEgX6YDJv0cNpuyZVSfd5tg6B5KBwC
+	 cTg8wF2uo39Zi1iKcHfgKVb1mq+WZQ0WfapQjjfYWRLXp01HSjWSwxhxxKMTmNW62oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720823;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=C/KZdqdMjrxCnBMXasgNd+XcQnZ0/+6WcarRlQzi+qw=;
-	b=XGtyRor6pa8Hu1zvziKQXx6qehsB9YA+aMe2oDtA6+J1YlTnseyoXG0+RhUuKcKbGD2r
-	 jTz6nWrlYFQrC3nmfVMEkfrLLLRTqbCAWsKk/cA/PQpyMoG3SK4EOUET8DQFmFAElNyGF
-	 QeyvOEzI11bUnNUi9j1/Hg228TrXJsoBVMZfmh/ymnE2Hze0h+SD1Tit5A4hAmNzNVwtj
-	 LJshL46T0PR+w3Lt3LGnjP/bi84yaqKNoRQV/6FGX5nElZO7zbVwyhKlWS4vga0sBmM79
-	 KUcdE1L8+XMb1aKpXkIOKxe9lwI+RLbcsQJ7N9RuqZjKn9ikVGJHb06LBw8ympIxRGQ==
+	bh=oTUf41jDHlafB3+hGoabfVmsHa+R9OnROyOtuOV7I8k=;
+	b=o1zHx2ys+NQ/5Oi1g3dwiv0KdYMBTPE5XoN6PV92itQKK3grjCHK/DfgW/WdzoHr6b3O
+	 mFpD0RWq5SirvpeO2/EdzRCXa9T5+hM7sCaCRfDA+k8U3R/tAQAs40+Zlh44+r2Ut7hD3
+	 RouChQVvz7b76ujYoqWN4APsrfC0pFFPe9ocB2TZi9L1h1Vht+34S9Vs+qG+uNv7552ZZ
+	 CR+34/ja4Q9q7touWXBbhgOtNr/vuS5NFDRnN3GQuajpfnxfcg4AI3lq5Se+OUgCwkQim
+	 iFI3JMBNQcV7KOGt4cMzULQlqAGGTiyp1MXIhphw5et2C2vCQO3fs4iVfs9FnCp7giQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX69I98E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltsgnL4o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF64606A31F;
-	Thu, 31 Dec 2026 12:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1925C606A68A;
+	Thu, 31 Dec 2026 12:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX69I98E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82641F000DB;
-	Thu, 31 Dec 2026 12:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltsgnL4o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7593F1F000DA;
+	Thu, 31 Dec 2026 12:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720813;
-	bh=C/KZdqdMjrxCnBMXasgNd+XcQnZ0/+6WcarRlQzi+qw=;
+	s=k20260515; t=1798720823;
+	bh=oTUf41jDHlafB3+hGoabfVmsHa+R9OnROyOtuOV7I8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RX69I98EdR+ST8vKrBpsq8Dtg2e0oFbtfbgUpSBoIhHTBlrcgYQ5grKG4BtIt3fjU
-	 WCiDKkycwFAqUPIJsB+X1wn7Hngg+ST4NS+1GDa8ogU29WrBLAp3vQnC0x4vomXy+A
-	 1cpISfNxSJtKDB1Qw59lQKWZYkbEqlAm5Sak+fTigqb916jTRTLfPgDg0/0pcEifd/
-	 L3o0sS35zc16lZhcvMdb+kx5eMqnDlhHrzMXAtLJuPLEN65GucUPRThetzshd+7n06
-	 s99q23aasSQkhui2sJ3lVay+W55ZMu5uIwza10JOPAKXj+/O4RLqhVHY1UcY3rwOnE
-	 t2+slv4MIrYjw==
+	b=ltsgnL4oSt0PBmo++715sz5+C2sHR6zrnTA5cdixDzSZKLROsxzfOgZOVAXzKPBHr
+	 UOl6Dg3BmopI6HdMQC4gQ8D+G1k4dltWVsA1L2pYP6YHttcLgoq4M7aqJ+JPJ8st6u
+	 gPxCFKxiS1bE6jhyhPmgeCPOoepUJ76lLtB/3NYcRUu9i8tO+hgGNt/frp/v/2EgXs
+	 oqjbhXWcMWPDJbQeJ0jAp+Ly194M36fAGk46yqnnGoNQ0tAg0M00IY9Kx+slPQu6fx
+	 Oyfvtj7OHR4n004aUhbNMWAEO4rP+vAsIfYHIusTBoc/rkS/7RuQ/FZI+q10WeFV2r
+	 buPURpu7i/XRQ==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v3 13/26] fprobe: Pin owning modules in register_fprobe_syms()
-Date: Thu, 31 Dec 2026 21:40:06 +0900
-Message-ID: <20261231121228.93954-14-mhiramat@kernel.org>
+Subject: [PATCH v3 14/26] fprobe: Use seeded hash function for fprobe_ip_table
+Date: Thu, 31 Dec 2026 21:40:16 +0900
+Message-ID: <20261231121228.93954-15-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261231121228.93954-1-mhiramat@kernel.org>
 References: <20261231121228.93954-1-mhiramat@kernel.org>
@@ -61,109 +61,102 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Unlike register_fprobe(), register_fprobe_syms() passed resolved symbol
-addresses to register_fprobe_ips() without taking references on the
-owning modules, leaving a race with concurrent module unloading.
+fprobe_node_hashfn() and fprobe_node_obj_hashfn() ignored the seed
+argument passed by rhashtable and always returned hash_ptr(..., 32).
+Because rhashtable resolves bucket chain overflow (RHT_ELASTICITY) by
+rehashing with a fresh random seed, ignoring seed prevents rehash from
+breaking collisions and can lead to -EBUSY insertion failures.
 
-Pre-allocate mods[] before lookup, pin owning live non-init modules
-under RCU (rejecting non-live, init-text, or vanished module addresses
-with -ENOENT), re-verify resolved addresses when any module was pinned
-to close the lookup-to-pin address-reuse window, and release module
-references after register_fprobe_ips().
+Update fprobe_node_hashfn() to mix the rhashtable seed via
+__jhash_final() and mark both fprobe_node_hashfn() and fprobe_node_cmp()
+with NOKPROBE_SYMBOL() so rhltable_lookup() inside fprobe callbacks does
+not call un-blacklisted jhash2(), rhashtable_jhash2(), or memcmp().
+Drop the redundant fprobe_node_obj_hashfn() callback (rhashtable reuses
+hashfn via key_offset/key_len) and the unused FPROBE_IP_HASH_BITS and
+FPROBE_IP_TABLE_SIZE macros.
 
-Fixes: cad9931f64dc ("fprobe: Add ftrace based probe APIs")
+Fixes: 0de4c70d04a4 ("tracing: fprobe: use rhltable for fprobe_ip_table")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
 Changes in v3:
- - Require within_module_core() (rejecting init text) and
-   core_kernel_text() for unowned addresses under RCU, and re-verify
-   resolved addresses via ftrace_lookup_symbols() after pinning modules.
+ - Use a seeded NOKPROBE_SYMBOL fprobe_node_hashfn() via __jhash_final()
+   (dropping only fprobe_node_obj_hashfn()) so rhltable_lookup() never
+   calls un-blacklisted jhash2() or rhashtable_jhash2().
 
 Changes in v2:
- - Check READ_ONCE(mod->state) != MODULE_STATE_LIVE to avoid pinning
-   MODULE_STATE_UNFORMED modules, and clarify the commit description.
+ - Retain fprobe_node_cmp() (marked NOKPROBE_SYMBOL) as obj_cmpfn so
+   rhltable_lookup() does not fall back to out-of-line memcmp() under
+   KASAN/FORTIFY_SOURCE, and update the subject and commit description.
 
- kernel/trace/fprobe.c | 57 ++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 53 insertions(+), 4 deletions(-)
+ kernel/trace/fprobe.c | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
 diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index f0db25f70565..4b57fd7f6dbe 100644
+index 4b57fd7f6dbe..9cd89fe8a97c 100644
 --- a/kernel/trace/fprobe.c
 +++ b/kernel/trace/fprobe.c
-@@ -1144,19 +1144,68 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
-  */
- int register_fprobe_syms(struct fprobe *fp, const char **syms, int num)
+@@ -7,6 +7,7 @@
+ #include <linux/cleanup.h>
+ #include <linux/err.h>
+ #include <linux/fprobe.h>
++#include <linux/jhash.h>
+ #include <linux/kallsyms.h>
+ #include <linux/kprobes.h>
+ #include <linux/list.h>
+@@ -19,9 +20,6 @@
+ #include "ftrace_internal.h"
+ #include "trace.h"
+ 
+-#define FPROBE_IP_HASH_BITS 8
+-#define FPROBE_IP_TABLE_SIZE (1 << FPROBE_IP_HASH_BITS)
+-
+ #define FPROBE_HASH_BITS 6
+ #define FPROBE_TABLE_SIZE (1 << FPROBE_HASH_BITS)
+ 
+@@ -54,8 +52,19 @@ DEFINE_LOCK_GUARD_0(rcu_sched_notrace,
+ 
+ static u32 fprobe_node_hashfn(const void *data, u32 len, u32 seed)
  {
--	unsigned long *addrs;
--	int ret;
-+	struct module **mods __free(kfree) = NULL;
-+	unsigned long *addrs __free(kfree) = NULL;
-+	unsigned long *verify_addrs __free(kfree) = NULL;
-+	bool has_mod = false;
-+	int i, ret;
- 
- 	if (!fp || !syms || num <= 0)
- 		return -EINVAL;
- 
-+	mods = kzalloc_objs(*mods, num);
-+	if (!mods)
-+		return -ENOMEM;
+-	return hash_ptr(*(unsigned long **)data, 32);
++	unsigned long addr = *(const unsigned long *)data;
++	u32 a = JHASH_INITVAL + len + seed;
++	u32 b = a;
++	u32 c = a;
 +
- 	addrs = get_ftrace_locations(syms, num);
- 	if (IS_ERR(addrs))
- 		return PTR_ERR(addrs);
- 
--	ret = register_fprobe_ips(fp, addrs, num);
-+	/*
-+	 * Pin owning live modules so they cannot unload before registration
-+	 * completes, and reject init text or vanished module addresses.
-+	 */
-+	ret = 0;
-+	scoped_guard(rcu) {
-+		for (i = 0; i < num; i++) {
-+			struct module *mod = __module_text_address(addrs[i]);
-+
-+			if (mod) {
-+				if (READ_ONCE(mod->state) != MODULE_STATE_LIVE ||
-+				    !within_module_core(addrs[i], mod) ||
-+				    !try_module_get(mod)) {
-+					ret = -ENOENT;
-+					break;
-+				}
-+				mods[i] = mod;
-+				has_mod = true;
-+			} else if (!core_kernel_text(addrs[i])) {
-+				ret = -ENOENT;
-+				break;
-+			}
-+		}
-+	}
- 
--	kfree(addrs);
-+	/*
-+	 * Re-verify resolved addresses after pinning modules to close any
-+	 * module-unload/reload address-reuse window after lookup.
-+	 */
-+	if (!ret && has_mod) {
-+		verify_addrs = kzalloc_objs(*verify_addrs, num);
-+		if (!verify_addrs) {
-+			ret = -ENOMEM;
-+		} else if (ftrace_lookup_symbols(syms, num, verify_addrs) ||
-+			   memcmp(addrs, verify_addrs, num * sizeof(*addrs))) {
-+			ret = -ENOENT;
-+		}
-+	}
-+
-+	if (!ret)
-+		ret = register_fprobe_ips(fp, addrs, num);
-+	for (i = 0; i < num; i++) {
-+		if (mods[i])
-+			module_put(mods[i]);
-+	}
- 
- 	return ret;
++	a += (u32)addr;
++#ifdef CONFIG_64BIT
++	b += (u32)(addr >> 32);
++#endif
++	__jhash_final(a, b, c);
++	return c;
  }
++NOKPROBE_SYMBOL(fprobe_node_hashfn);
+ 
+ static int fprobe_node_cmp(struct rhashtable_compare_arg *arg,
+ 			   const void *ptr)
+@@ -65,20 +74,13 @@ static int fprobe_node_cmp(struct rhashtable_compare_arg *arg,
+ 
+ 	return n->addr != key;
+ }
+-
+-static u32 fprobe_node_obj_hashfn(const void *data, u32 len, u32 seed)
+-{
+-	const struct fprobe_hlist_node *n = data;
+-
+-	return hash_ptr((void *)n->addr, 32);
+-}
++NOKPROBE_SYMBOL(fprobe_node_cmp);
+ 
+ static const struct rhashtable_params fprobe_rht_params = {
+ 	.head_offset		= offsetof(struct fprobe_hlist_node, hlist),
+ 	.key_offset		= offsetof(struct fprobe_hlist_node, addr),
+ 	.key_len		= sizeof_field(struct fprobe_hlist_node, addr),
+ 	.hashfn			= fprobe_node_hashfn,
+-	.obj_hashfn		= fprobe_node_obj_hashfn,
+ 	.obj_cmpfn		= fprobe_node_cmp,
+ 	.automatic_shrinking	= true,
+ };
 -- 
 2.53.0
 
