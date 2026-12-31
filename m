@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696613;
-	b=2YMw56M6Ng4w8F/v0S/PqKwphcAqHmsRS++YHLJefXcdYo2hIyKOLjCF+2mVj+liVtSO
-	 eVrwLkrtiv6BkmgTL98nO5iN55Sql7+eqSlWvIvaCQh/1lTaNOE0e/P245BsLU4XarTnH
-	 80DKbX4HCyQ0QadvnEbfmH2RQy+O8DBCVbZaG7IvuB5v3QFs5Bl6ElMXSPLExM/RPdvc+
-	 wVUaAuTfg76zBU5f1RB6I4umtQTW7vAHybbF+9CnrBtLG8y8x0ogcwcRjKVCmOSmXxONg
-	 oT6+gOLC/K2yoHw0tlnnVy3CJ5Rl7YK4aRja1RgqdEWnetKgyD7JmJdxgcB+RBXvGeA==
+	t=1798696635;
+	b=omJ+9ISl2o9DGvvxgohCJOD0eMfa2ZbPwh4f6eJeQXHP0js394uLgQS1iIBd9EgINzuA
+	 sa9//J0Go0UgomLvJzsklHF1lko5tZMSlbkLn1d7NpgKNor+Cb4iUJSXcOzxUtm9bl1MY
+	 0z5P1jq2cJ1g8IOF3bHRxWtKLvF5m5SegObnM0S8ORmhdW6Hdm2q9Tr6ltRTcstggYGK1
+	 ijhg1d4354q+rzpOc4klBgVwim2dpuwNymwh+J0fPNdis8MJDxtktYy5+LLLxn9jqwONZ
+	 Lybn/WS0P6nZ7lK1l0ELkQD52RTC05j4DJYdxwpgD/1wg0VzinRonQI2w/nLYNdNYjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696613;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=75q8oml0COS4Z0MT6X5JFesdY4JWpZK8SFvl9fjVwRc=;
-	b=Ngisagg0WGZ4UeC3BhU+h55WxTzgKiE7GMWppGldGhYUahemt4oYkRSB9aiUEe7pjSHv
-	 ffXhm0hB5MNfiG3N3Y+AiSkQXPimh/J509PhKm2ctfIlti70VEhocGpm99BdaDPtVn4eU
-	 ufhkMOGHJDjInjIUoxvVziFPxGlu5fWH4eztfrKtiZNPEIXa0L/kbVA1dNB7vJ1ufCPzi
-	 s0+w10p968X9GkOnaluDMnNxU7tbZSVtc8ln03nJ0/hz2DtrhlAwIDB6Oge97jTSS5paF
-	 j58eYolaQ/lfoTeTjFF8Idv30e5FdWo36h2Qi0lIV75GLc4OkY25cHOAVBwyvVzsf6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696635;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BOAwq4xPx0NBPal9/sJPcMPSou7rJWgDeD0RB8i+sKo=;
+	b=lSE/3oh/WVftX9vytjsEs9OykTZPSegIaIRnOMtUWj3R163JTwT0hyfBvP+ris2ruY98
+	 v1i2A+ynyI8KTZlHtD22Pt1uxUa5Bh/6S13EiUBL+4fX9hwDge+9sssDuB6fI7wFzPL02
+	 XRgWVQ5HSVrnMmkPWJttcwYhJ6qBZiymad2AQqA6tW3lljaRpUSaCxlOVdIyzcvYaXFOC
+	 D1bwWd1KMWQRH8spZBA4DwASw3Mt2Dher+cr24wMLVez9CgevfE02XILXoFKkEcjtln01
+	 xmoJXrUEizJvsxZXNiDFHKuHAY662C47AvKKINMHi1K/t9bnO4DPOWOxlrwnvS+Uo8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=is5W1e7K;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQMIutkS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E7A606A31F;
-	Thu, 31 Dec 2026 05:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E7A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DEAC606A31F;
+	Thu, 31 Dec 2026 05:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=is5W1e7K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798696613; x=1830232613;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=75q8oml0COS4Z0MT6X5JFesdY4JWpZK8SFvl9fjVwRc=;
-  b=is5W1e7KEv53NJCOf+S0qzAdi6mxZFmy4Fn9r6Dg1BZ+QSUVKgaCo0ov
-   BMEIpx8cL8ZAzheg5PB2iLypDh46o3j+lz7IPuhPv7/09EL0FhN5rkqRN
-   RXaoitske2XIu6KS+rlL8zrzBD2mKEfeppC7FNjrzMfpbYWzBgRjY/wyx
-   gWpADyVdTO5rEU7pLzSy2T5ucLY21XkyVrPIYqdUUIs/af/7CzRJQj3kb
-   WhU7FQ13wHHB2CiXW+voMXbBwgWNO9427zrcLnZNV82nxyQfIfEeX3jV8
-   5eqxBFr93zRyZd2KLFSdveShEaqoj+fE1UYvy4jXPN3fyWXRF+8D9NfSq
-   A==;
-X-CSE-ConnectionGUID: FiZGadwcTnqlk4w37Tg9nw==
-X-CSE-MsgGUID: qWKlY1cRQVOXLPGLD2GxcQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7633240"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7633240"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 21:56:52 -0800
-X-CSE-ConnectionGUID: 6EyI8W9bQKunBC/5WpUU+Q==
-X-CSE-MsgGUID: /FwKsd28S4qQoi7e1UJFjw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="18020967"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 21:56:50 -0800
-Date: Thu, 31 Dec 2026 13:56:46 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Alexei Starovoitov <ast@kernel.org>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	linux-trace-kernel@vger.kernel.org, yi1.lai@intel.com
-Subject: [linus:master] [tracing]  a46023d561:
- BUG:unable_to_handle_page_fault_for_address
-Message-ID: <20261231063859.2665cf72-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQMIutkS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581151F000E7;
+	Thu, 31 Dec 2026 05:57:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798696635;
+	bh=BOAwq4xPx0NBPal9/sJPcMPSou7rJWgDeD0RB8i+sKo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MQMIutkS8sVxb+jyHpyHU8f77lH+ZYj+y4EEXp7GvLivt21YfeLF5VQBJIHtIrSCR
+	 9N/CnGXWcNhd/YhGvRD49tvnt07UxeQVs4vdJM3CdMUWBw7DGHtyPCPXdtEtmPBZUc
+	 b4D94CJXG1UsOCf7DSHhNdeakOK2VqzZ07/UBHLJdFMLtYbhgWYirKU478XPYDClyB
+	 MRRG/dIbMKjnFIWSlStbp/5P4lcSLtliz3gt5d/twUbg8JvKCWXjXyfpg2IdBW2qWC
+	 Td/rGiWpJpmJkeNu2Rk3KxDIUFWDBRXmAAscfzk4wRfwWbPc1MTTmg/5ydInrfHrKc
+	 sl7xFy3BybDOQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/4] ftrace: Pass the data to the free_func of free_ftrace_func_mapper()
+Date: Thu, 31 Dec 2026 14:57:08 +0900
+Message-ID: <undine-1798696628684371165-d003f834bf982afb@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261229022653.1252141-5-sashal@kernel.org>
+References: <20261229022653.1252141-1-sashal@kernel.org> <20261229022653.1252141-5-sashal@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -83,75 +58,53 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
+On Mon, 28 Dec 2026 21:26:53 -0500, Sasha Levin <sashal@kernel.org> wrote:
+> free_ftrace_func_mapper() is documented to call @free_func on each data
+> item, but passes the map entry that holds the item. Its only user with
+> a free function, event_enable_free(), then decrements a field of the
+> entry and not the reference count of its data. The data is never
+> released, so its event stays in soft mode and keeps its reference.
+> 
+> The previous patches fix the error paths that could free a mapper which
+> still has entries, so the free function is no longer called. Pass the
+> right pointer all the same.
+> 
+> Found while analysing a report from slockdep, a static lock-order checker.
+> 
+> Fixes: 41794f190780 ("ftrace: Added ftrace_func_mapper for function probe triggers")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
+This also looks good to me.
 
-Hello,
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-kernel test robot noticed "BUG:unable_to_handle_page_fault_for_address" on:
+Thanks!
 
-commit: a46023d5616ed3ed781e56ca93400eb9490e3646 ("tracing: Guard __DECLARE_TRACE() use of __DO_TRACE_CALL() with SRCU-fast") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+> ---
+>  kernel/trace/ftrace.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+> index f2cc36186182a..eaa492efce48a 100644
+> --- a/kernel/trace/ftrace.c
+> +++ b/kernel/trace/ftrace.c
+> @@ -5459,7 +5459,7 @@ void free_ftrace_func_mapper(struct ftrace_func_mapper *mapper,
+>  			hhd = &mapper->hash.buckets[i];
+>  			hlist_for_each_entry(entry, hhd, hlist) {
+>  				map = (struct ftrace_func_map *)entry;
+> -				free_func(map);
+> +				free_func(map->data);
+>  			}
+>  		}
+>  	}
+> -- 
+> 2.53.0
+> 
+>
 
-[test failed on linux-next/master 7fb701e686ca2395cb196a473617499557d0e56c]
-
-in testcase: boot
-
-config: i386-randconfig-2101-20261115
-compiler: clang-22
-test machine: qemu-system-i386 -enable-kvm -cpu Icelake-Server-noTSX,enforce,lm=off -smp 4 -m 4G
-
-(please refer to attached dmesg/kmsg for entire log/backtrace)
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261231063859.2665cf72-lkp@intel.com
-
-
-[   10.626380][  T118] BUG: kernel NULL pointer dereference, address: 00000004
-[   10.633859][  T118] #PF: supervisor read access in kernel mode
-[   10.639504][  T118] #PF: error_code(0x0000) - not-present page
-[   10.653041][  T118] *pde = 00000000
-[   10.661615][  T118] Oops: Oops: 0000 [#1] SMP
-[   10.667684][  T118] CPU: 0 UID: 0 PID: 118 Comm: sh Not tainted 6.19.0-rc7+ #1 PREEMPTLAZY
-[   10.678302][  T118] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[   10.690304][  T118] EIP: do_int80_syscall_32+0x1a4/0x700
-[   10.695842][  T118] Code: ff b8 00 00 00 50 83 c8 04 89 46 24 f7 c1 37 03 00 00 0f 84 f2 00 00 00 89 cf 64 a1 a0 9d 31 b3 85 c0 8b 5e 14 74 18 8b 45 00 <8b> 50 04 89 d9 e8 d2 f8 ff fe 64 c7 05 a0 9d 31 b3 00 00 00 00 e8
-[   10.714153][  T118] EAX: 00000000 EBX: b1000dcd ECX: 00000002 EDX: 00000000
-[   10.724701][  T118] ESI: f608bf50 EDI: 00000002 EBP: f608bfa4 ESP: f608bf50
-[   10.730771][  T118] DS: 007b ES: 007b FS: 00d8 GS: 0033 SS: 0068 EFLAGS: 00010002
-[   10.737089][  T118] CR0: 80050033 CR2: 00000004 CR3: 0566f000 CR4: 00350e90
-[   10.747700][  T118] Call Trace:
-[   10.753086][  T118]  ? do_user_addr_fault+0x1e8/0x540
-[   10.761689][  T118]  ? entry_INT80_32+0x10d/0x10d
-[   10.768327][  T118]  ? exc_page_fault+0x7c/0xc0
-[   10.773643][  T118]  entry_INT80_32+0x10d/0x10d
-[   10.778523][  T118] EIP: 0xa7f9f07f
-[   10.782365][  T118] Code: 24 04 53 56 57 55 8b 01 85 c0 75 23 8b 44 24 18 8b 5c 24 1c 8b 4c 24 20 8b 54 24 24 8b 74 24 28 8b 7c 24 2c 8b 6c 24 30 cd 80 <5d> 5f 5e 5b c3 5d 5f 5e 5b e9 30 09 00 00 65 8b 15 04 00 00 00 8b
-[   10.800556][  T118] EAX: 00000077 EBX: ffffffff ECX: afab5d54 EDX: 00000000
-[   10.806530][  T118] ESI: 00000000 EDI: 00000000 EBP: 00000000 ESP: afab5c9c
-[   10.815318][  T118] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00000246
-[   10.834245][  T118] Modules linked in:
-[   10.847370][  T118] CR2: 0000000000000004
-[   10.854341][  T118] ---[ end trace 0000000000000000 ]---
-[   10.856138][  T118] EIP: do_int80_syscall_32+0x1a4/0x700
-[   10.857930][  T118] Code: ff b8 00 00 00 50 83 c8 04 89 46 24 f7 c1 37 03 00 00 0f 84 f2 00 00 00 89 cf 64 a1 a0 9d 31 b3 85 c0 8b 5e 14 74 18 8b 45 00 <8b> 50 04 89 d9 e8 d2 f8 ff fe 64 c7 05 a0 9d 31 b3 00 00 00 00 e8
-[   10.863847][  T118] EAX: 00000000 EBX: b1000dcd ECX: 00000002 EDX: 00000000
-[   10.865983][  T118] ESI: f608bf50 EDI: 00000002 EBP: f608bfa4 ESP: f608bf50
-[   10.868104][  T118] DS: 007b ES: 007b FS: 00d8 GS: 0033 SS: 0068 EFLAGS: 00010002
-[   10.870420][  T118] CR0: 80050033 CR2: 00000004 CR3: 0566f000 CR4: 00350e90
-[   10.872554][  T118] Kernel panic - not syncing: Fatal exception
-[   10.874605][  T118] Kernel Offset: disabled
-[   10.875910][  T118] Rebooting in 30 seconds..
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261231/20261231063859.2665cf72-lkp@intel.com
-
-
---
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
