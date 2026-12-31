@@ -1,93 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798688366;
-	b=urPpeX8MHf+j46op4R5v5bMiJTnP/n1mFaWIkBMQdmIN72z6xG5xSH/Z3Jpc9FtSdzdp
-	 NDEKG+Hpx1NXEkyxnRooLilvieFjxieI71r5ND8yqhefKy7wJjZY5QWUa23CymI1m/FZl
-	 CxqLRu0kuIPdzIEW2WWEtn94IK+NELW+bK0Ph7YJg0AQXXNcGCimcDkC+sYnr6WmednWh
-	 snhHjdIZa3H9JksCSnkYm6+lW5am5d+PHZVS+BJa8nxns6q0W9Ya1Zj2GEfkpYxxD6A3r
-	 BGc6OcKEa4dOvIPq9wi8WmBeBtGyrCVSLLbt+QGssSNC6/FkzKeoGha/bQvxbfCNkQA==
+	t=1798695768;
+	b=09OFZamrPB//yJFDs1om6E/CW5Edpf7+oPwOi9nPKV9sN1b1ndvBENvjtw4Yp1gMAT8T
+	 Kvryv+h1+1fGyVQ4zcbKsQcqFbaFM/Ez9N0FSNJHTyh3Qt3sJYDYiBqzqTSn+qvIJB1sB
+	 VUNgxzQKlyW9JC6wtzIxurrS2W0aIwdErQC5nAj6cOCqUAgCXHEWKV9hSgzi836wApsUG
+	 vWB3IQzeha7tN8IXelTpLOrGWEX8hDplg/lynVexqIOuw2OEY23QO7FqWx0uBzqlthTOQ
+	 IFJCWwik+HPHcoK+UUqzaGg3PTeQHsZfjTGid1G4doN1Fx5iqYYWU0/QWNknzO3ApUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798688366;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695768;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kNL5DtDa+gG33mIIK2p190mm2GJUo4BG1RuIVAIxyP4=;
-	b=RhVAwQtS6pMN14WJBp+PKjXjLrPzz6uW6hrwqKG/k1BqI6hlTOWVcjrevdNMZPiQ78Zd
-	 CJu1gtDlcQDciJYjHX26S1oSzwLgpPzNeXyq/Pqm6apLyQVr5xYgEDWUZSnW3cwnsah/O
-	 jnrK4bMHPkATqY+ENI2BVUHerO+KVR5hD7Jr0Op01fBK6eHOnPW8XZp/5/jt0d/pBDl+X
-	 j0DEsWeKC/bc7hDrwMBj9URnzv1iLfZ0qfr5+mb/lTBypgF3miCfHTCeyCmrfj2i0Fd+1
-	 LVnItgux1cUbo5O8G9gk7niSca7xpwUCPma0V7jo/BKi0nat8juiyq2fmUvLupDbU7A==
+	bh=4cdsgWCi2vYVHoWcX995oVRdtQynR+Qr6uNEMRz2OCs=;
+	b=1i+nYhVLNmUhP5A7q5G/wexeB33RxNrtgMMkSwFhqk+eLlJK97vpNDhGuIJ7GqsE39u0
+	 KKAt9kJZnrsw+d2Qk2/LvvOyZbqimfZ5g3+gHCMHdgE0VpyywFobf2tTuhwHlons78sZx
+	 ewLN6UZp5zt2Zur5LMbzing7xxwjC3tSTBOv/cGsjH56EN6j8i0BQS3xXUQZYZ4zniX8G
+	 JgxCZ/71FnUDoThthfMLMtjT40CXstbPHMRi1EjsoO+npWS9CQ3EfKlAJU7MPMFI6fQ7H
+	 rDC9M0BxJySSfSAukoKPpDYXBEcjQ1jLl/jErYvIJ3cpEUYiQ2zBb5Xz4zP9vedlcEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VblOX4K0;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hX/Lt0Sx";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B45606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:39:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B45606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3441606A31F;
+	Thu, 31 Dec 2026 05:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VblOX4K0
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so1853430a91.0
-        for <linux-trace-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:39:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798688365; x=1799293165; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kNL5DtDa+gG33mIIK2p190mm2GJUo4BG1RuIVAIxyP4=;
-        b=VblOX4K0ERuG6zrGlP/cdwcDfuP3pNCIAwyeN4WPp/cocWE2mH3kWwgaGPR1jB4sMp
-         CZmbU7v7/LuCINQKH6gNNrShVrXpHAvUu+07bfAks3fdkfKWYei+kgBLwFoNtX0o3TxV
-         4V+SfqO3a4v+5gt7nMau2qAl40hf1I+RgObcutOeouqL9XGzdKXwcbzZNeTUJ9Fe6UVB
-         blpZl0z5AI7Ioc3RpF1usbdIEG7eelzWFsHtr4avu5aKpCzf9/uPpPOuQ7aKncdSDzI2
-         Vwez2gnPZS5mGK8NJvXBioPqhkMq1B3I7cVjI3fPWtSkUTyhrfZ4k6YZJwynSOOSS5T8
-         SESw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798688365; x=1799293165;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kNL5DtDa+gG33mIIK2p190mm2GJUo4BG1RuIVAIxyP4=;
-        b=yQcrInz0afwGr2lO141XOIld5EyaePbPEjcem5KjocPzGFD5my3ln5mJndaLZ2t5pB
-         LXXvzumim0jZnkvvVGJu5CsNQSbsEDg0rhFtg6/UNGib9AbaKzdX9NZtRSlOJK2JC40z
-         bCXEZwH2qRpwxNr5LyFyqhWUw9yLimZ6lcxLhQKii7rlQAWWYZyAuer/tOGfwOSq+vh5
-         3+osIx4aDXB+C2PSIkMon9jxeYj79gyUUvOeJxZWd4m/YTGptJUowAbbK+AwejEt/QnL
-         Kl9I8eaicbjinTNJbpOfCvyUPFjSpvTkCqRNS+ycTOI0+fDeNl0RqLwbadD+aAgBB9ty
-         K9RA==
-X-Forwarded-Encrypted: i=1; AL+hErFrOoAkgITgxWnof3HRm2JgHqjGHP1KQnseqUnBzK/TS6aQ6nRaMWQsQOVpYSJLUTczvFtI8iRm6TtvjvHVJzxCIuM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMWf7Ang9yocxJxsTHPCzoYAHtsRPTM7+wPLWswsYCNQXTFAnZ
-	/CvvNP3XnhqCVfn/qjaLc3eZUSozPxftCD3DdEBaN0gc907kU6mihMh1
-X-Gm-Gg: AZFdTZeCy/F5FV2kZIgVOSOLPPcWnqrlA7MLL5uELVlks+D+xs9gDyzvlzxRn9CHgEj
-	LZ7qNkkt+yjHC0wKIEu3kbGq4i4LP8ZWiYdwvJ31oNDcdC2gG6OSc8PW+wIfHDLmyU1buKJhXMs
-	6Cs11VmqmeYylrX0ca0yi8yfOLoAFjqMWIKzmRjuRCUL68scXUskpMG2wPM7bsN2/7PTIjZGW+u
-	aQUjzBuOpkqSu8ARaEG0n4+kWX/XVR8T+7Ur8RUQ+Kr3RD3LPwrV4LdUavG+wqu3t7qRkhx8iFZ
-	fRi9typLrMkhE5aGyugSR63xnhV5CSp2PBv0gDJBC0FJAswltCeHpkpd+R74c7zuhoI3S6xjiaf
-	49raW7zpR+Pil/syNLSnoAK8kfBXgl+vW92m6vHof0lKGqai4aBrNJ+p3/5M51ZYdVPmY3/SBG8
-	FP9GPChNXukLKvZFpfqej7Cd+cdiB7j6uar/joHVHuLXa2vsT/irLnW1UqX2Ft3v1AmKMuIba1r
-	5yeaY0HuIgYvwESlabb7puShAqrFRmmZ/E3G92JtC2er8I6yus/cQEw60MSvl2R35Vh7ctoriVf
-	iX7O8paWnjYIL+d1Q6eaZb7P9u2mvYRU2A5V8zeJMBfWZ3JFfDpwbj52ftYfr8tYg5YCWIW+cy0
-	9q2sLU0iLNA==
-X-Received: by 2002:a17:90b:2e46:b0:3b3:b36e:8c40 with SMTP id 98e67ed59e1d1-3bbbb7dc861mr19420462a91.62.1798688364949;
-        Wed, 30 Dec 2026 19:39:24 -0800 (PST)
-Received: from localhost.localdomain ([112.10.199.210])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc28525b77sm15812081a91.2.2026.12.30.19.39.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 19:39:24 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] tracing/boot: Allow event actions without histogram triggers
-Date: Thu, 31 Dec 2026 03:39:17 +0000
-Message-ID: <20261231033917.521985-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hX/Lt0Sx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EA31F000DA;
+	Thu, 31 Dec 2026 05:42:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798695768;
+	bh=4cdsgWCi2vYVHoWcX995oVRdtQynR+Qr6uNEMRz2OCs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hX/Lt0Sx0xt1ItOapIakoQIpWdF9z6BBhyLF2eMcT1Achd4aR3vp6j9O7AA6SKyf8
+	 viGFlvAKugVdTXIbo56uWHiiYdLzOToC2WeeZGWrvxm3aUeewoPD2k896CwJuF1L0Q
+	 a7mUmlckcO+f1C9/s5uAdI3Y7WEkVOyHJsgGrEpFXIHhNTiZjIhFeb3Uz3exrHplVg
+	 WZoPXg2WVDN6i02XBiiWkqlLx1RbohK/RXL2Mq5Kp5pIhLUpG7xgyFn6Uvbr0i8yEy
+	 S5/Jp6UZBGwIRqNdMe5IySuW4YKc4ze+YYL4UMT+XRAQtuouCPZq6u0UCwkFJFUpyw
+	 pdH6hyRAMWm2g==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] tracing: Fix deadlock when an enable_event function probe is removed
+Date: Thu, 31 Dec 2026 14:42:41 +0900
+Message-ID: <undine-1798695761996710437-36fd37aae4eec57f@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261229022653.1252141-2-sashal@kernel.org>
+References: <20261229022653.1252141-1-sashal@kernel.org> <20261229022653.1252141-2-sashal@kernel.org>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -97,67 +58,171 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-With CONFIG_HIST_TRIGGERS disabled, boot-time tracing rejects even
-simple event actions such as traceon. For example, the following
-bootconfig leaves tracing off, although writing traceon to the same
-event's trigger file works:
+On Mon, 28 Dec 2026 21:26:50 -0500, Sasha Levin <sashal@kernel.org> wrote:
+> Removing an enable_event or disable_event function probe hangs when its
+> event is still soft disabled and is a kprobe event on a function entry
+> or an fprobe event:
+> 
+>   # cd /sys/kernel/tracing
+>   # echo 'p:myevent vfs_read' > kprobe_events
+>   # echo 'vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
+>   # echo '!vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
+> 
+>   INFO: task sh:400 blocked for more than 15 seconds.
+>   Call Trace:
+>    __mutex_lock+0x5ea/0x1400
+>    unregister_ftrace_function+0x2d/0x270
+>    disarm_kprobe_ftrace+0xc8/0x270
+>    __disable_kprobe+0x343/0x4a0
+>    disable_kprobe+0x26/0x50
+>    disable_trace_kprobe+0x22a/0x2b0
+>    __ftrace_event_enable_disable+0x3ce/0x530
+>    event_enable_free+0x98/0x1b0
+>    unregister_ftrace_function_probe_func+0x7b0/0xa20
+>    event_enable_func+0x12a/0x4e0
+>    ftrace_process_regex+0x1d7/0x250
+>    ftrace_regex_write+0x163/0x2c0
+>   INFO: task sh:400 is blocked on a mutex likely owned by task sh:400.
 
-  ftrace.tracing_on = 0
-  ftrace.event.initcall.initcall_start.actions = "traceon"
-  ftrace.event.initcall.initcall_finish.enable
+Oops, good catch! It needs to modify ftrace, so nested deadlock is caused.
 
-The histogram dependency was added to avoid a build failure, but
-trigger_process_regex() is provided by trace_events_trigger.o under
-CONFIG_EVENT_TRACING, which already guards trace_boot_init_one_event().
+> 
+> The task keeps event_mutex and ftrace_lock, so every later user of them
+> hangs as well. Removing a tracing instance that has such a probe hangs
+> in the same way.
+> 
+> The function probe code calls ->free() with ftrace_lock held. For the
+> last function of a probe, event_enable_free() takes the event out of
+> soft mode, which unregisters an event that is still soft disabled, and
+> that takes ftrace_lock again for these events. For other kprobe events
+> it takes kprobe_mutex inside ftrace_lock, against the order in which a
+> kprobe on a function entry is armed.
+> 
+> Let the callback only queue the data, and release the event when the
+> function probe code has returned, in event_enable_func() and in
+> event_trace_del_tracer(), which run with event_mutex held all along.
+> Calling ->free() outside of ftrace_lock is not enough: the regex_lock
+> of the probe is held as well, and lockdep cannot tell it from the one
+> that arming a kprobe takes inside kprobe_mutex.
+> 
+> Found while analysing a report from slockdep, a static lock-order checker.
+> 
+> Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
+> Cc: stable@vger.kernel.org # 6.1.x: db29e94eb113: tracing: Fix double free of event probe data on registration failure
+> Cc: stable@vger.kernel.org # 6.1.x
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Pass each action to the trigger parser and keep the histogram check
-only for the structured hist options. This also lets a valid action
-following an unsupported hist trigger take effect.
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Made with an AI coding assistant, reviewed by the submitter.
+Thank you!
 
-Fixes: 6fe7c745f2ac ("tracing/boot: Fix a hist trigger dependency for boot time tracing")
-Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
----
-Booted x86-64 under QEMU with lockdep. With CONFIG_HIST_TRIGGERS=n,
-the example above recorded 225 initcall_finish events instead of none.
-In separate instances, traceoff:1 stopped tracing and a filtered
-traceon:1 fired after an unsupported hist action. With histogram
-triggers enabled, both raw and structured histograms remained active.
-Also built trace_boot.o and trace_events_trigger.o with W=1 on i386
-and arm64 with CONFIG_HIST_TRIGGERS=n.
+> ---
+>  kernel/trace/trace_events.c | 42 +++++++++++++++++++++++++++++++++----
+>  1 file changed, 38 insertions(+), 4 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+> index de74a9da718d5..56ace39b93759 100644
+> --- a/kernel/trace/trace_events.c
+> +++ b/kernel/trace/trace_events.c
+> @@ -4307,8 +4307,19 @@ struct event_probe_data {
+>  	unsigned long			count;
+>  	int				ref;
+>  	bool				enable;
+> +	struct list_head		list;
+>  };
+>  
+> +/*
+> + * Probe data that has lost its last reference. The function probe code
+> + * calls event_enable_free() with ftrace_lock held, and removing the soft
+> + * mode can unregister the event, which takes ftrace_lock for a kprobe or
+> + * fprobe event. So the data waits here for release_probe_data(), which is
+> + * called once the function probe code has returned.
+> + * Protected by event_mutex.
+> + */
+> +static LIST_HEAD(event_probe_free_list);
+> +
+>  static void update_event_probe(struct event_probe_data *data)
+>  {
+>  	if (data->enable)
+> @@ -4420,14 +4431,27 @@ static int free_probe_data(void *data)
+>  {
+>  	struct event_probe_data *edata = data;
+>  
+> +	lockdep_assert_held(&event_mutex);
+> +
+>  	edata->ref--;
+> -	if (!edata->ref) {
+> +	if (!edata->ref)
+> +		list_add_tail(&edata->list, &event_probe_free_list);
+> +	return 0;
+> +}
+> +
+> +static void release_probe_data(void)
+> +{
+> +	struct event_probe_data *edata, *tmp;
+> +
+> +	lockdep_assert_held(&event_mutex);
+> +
+> +	list_for_each_entry_safe(edata, tmp, &event_probe_free_list, list) {
+> +		list_del(&edata->list);
+>  		/* Remove soft mode */
+>  		__ftrace_event_enable_disable(edata->file, 0, 1);
+>  		trace_event_put_ref(edata->file->event_call);
+>  		kfree(edata);
+>  	}
+> -	return 0;
+>  }
+>  
+>  static void
+> @@ -4523,8 +4547,11 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+>  	else
+>  		ops = param ? &event_disable_count_probe_ops : &event_disable_probe_ops;
+>  
+> -	if (glob[0] == '!')
+> -		return unregister_ftrace_function_probe_func(glob+1, tr, ops);
+> +	if (glob[0] == '!') {
+> +		ret = unregister_ftrace_function_probe_func(glob + 1, tr, ops);
+> +		release_probe_data();
+> +		return ret;
+> +	}
+>  
+>  	if (param) {
+>  		number = strsep(&param, ":");
+> @@ -4567,6 +4594,9 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+>  	 * Consider no functions a failure too.
+>  	 */
+>  
+> +	/* Its error paths call event_enable_free() as well */
+> +	release_probe_data();
+> +
+>  	/* Just return zero, not the number of enabled functions */
+>  	if (ret > 0) {
+>  		data->ref--;
+> @@ -4608,6 +4638,7 @@ static __init int register_event_cmds(void)
+>  }
+>  #else
+>  static inline int register_event_cmds(void) { return 0; }
+> +static inline void release_probe_data(void) { }
+>  #endif /* CONFIG_DYNAMIC_FTRACE */
+>  
+>  /*
+> @@ -4843,6 +4874,9 @@ int event_trace_del_tracer(struct trace_array *tr)
+>  {
+>  	lockdep_assert_held(&event_mutex);
+>  
+> +	/* For the function probes that clear_ftrace_function_probes() removed */
+> +	release_probe_data();
+> +
+>  	/* Disable any event triggers and associated soft-disabled events */
+>  	clear_event_triggers(tr);
+>  
+> -- 
+> 2.53.0
+> 
+>
 
- kernel/trace/trace_boot.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/kernel/trace/trace_boot.c b/kernel/trace/trace_boot.c
-index 2517759e79..7a9654dfb3 100644
---- a/kernel/trace/trace_boot.c
-+++ b/kernel/trace/trace_boot.c
-@@ -586,16 +586,16 @@ trace_boot_init_one_event(struct trace_array *tr, struct xbc_node *gnode,
- 	}
- 
-+	xbc_node_for_each_array_value(enode, "actions", anode, p) {
-+		if (strscpy(buf, p, ARRAY_SIZE(buf)) < 0)
-+			pr_err("action string is too long: %s\n", p);
-+		else if (trigger_process_regex(file, buf) < 0)
-+			pr_err("Failed to apply an action: %s\n", p);
-+	}
-+
- 	if (IS_ENABLED(CONFIG_HIST_TRIGGERS)) {
--		xbc_node_for_each_array_value(enode, "actions", anode, p) {
--			if (strscpy(buf, p, ARRAY_SIZE(buf)) < 0)
--				pr_err("action string is too long: %s\n", p);
--			else if (trigger_process_regex(file, buf) < 0)
--				pr_err("Failed to apply an action: %s\n", p);
--		}
- 		anode = xbc_node_find_subkey(enode, "hist");
- 		if (anode)
- 			trace_boot_init_histograms(file, anode, buf, ARRAY_SIZE(buf));
--	} else if (xbc_node_find_value(enode, "actions", NULL))
--		pr_err("Failed to apply event actions because CONFIG_HIST_TRIGGERS is not set.\n");
-+	}
- 
- 	if (xbc_node_find_value(enode, "enable", NULL)) {
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
