@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720722;
-	b=XfDSR7NXqEseuiRxstcMGxcnEvBCKhy7dxy29e4sxV/yW1slDEa0Uw/mbn/bmXd4OrzG
-	 OPkiAYDFhnhjdKnC/eGvJhLKDbkarZ6w62KmtdNy52BIRF/nbA+9E4Gv8nDmMLQ8/Rd16
-	 0YkpBVfytHXEEB82XpzwDPLqSZMqjyj5usf8UdjLPmwH+wa1i6s4YIcHIt28Qi1PurkeX
-	 jQl4wCM5Kpi+La2dIVvfIWGSJWBcyDfqFhZsIgQK7KWmvT41mY2WljWJPdGKo4zuVve/B
-	 LujCPcDBNL0CbNxEeES9uZSCnb7aKNtaN1P4n7Wi9d0Y+ZWtGp8eC55LVq/HFyMeCnQ==
+	t=1798720730;
+	b=zeqnzsZcVUpj1P4YTiaBocSCox6VEO+BqXsV+wKRJQKTwWotRImubblaV9YN6yfxzwkN
+	 jCBGOeksvaYGIJeN4WU95jC0SEi7GT9qfCBykzkN7crJiCTc6EkPRM+vDvefDtDxPqmfT
+	 y+puYWrwP3/05AZAr2uOtjWk9xxOyQH20RACwUeKaOFgbZZE96nNWyKVmu7SnSYzjXKBf
+	 76wffYM251wmcYk6PQr3nRAzNi0PEDdSe+0vsNtCLp8jyC8T5AIjZrto/DboUCUy1/vtn
+	 Vt1sFmT6Vzb/59hJgQXwc+P61dEDLpaPaG5McrI4CNlv9rgBSY/+zvBWAXtiRaDHXyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720730;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Eka98At6L16Yry426wnPpB0UgpUfOegs7QI1/Kg2pc8=;
-	b=avnbMne7J6Gh23BWqwN+WHxGNJiT2r+1SM4ZFFqtzlg0EmX7iO3LgGmGxwmekjQsgKwf
-	 ZcAqkR0ibfSDrADupeoQCx1yNLAiExFMJ9Bgi1jl1vP3pYKkoI9QokV+G8IbGSaSRIwEr
-	 yp9qP0NOIceg/bch4zEOvyhYOygEGWHNQhAXBmEN/LKXvTPCIQ3KsDKWqZ/jzL3/6eOfr
-	 jPcwBaokTaEeYjJQZuZMcKpP/c/S8rOT8E6SQTsdAp/2wKFfpso9ptLl/Ne/W8OKp+cG0
-	 53S6nChsNUPtDXJuHYXFo8jiaVpapaaYYGdWP8nQJKdPc4nkHUbYrvS7eZychIBwp4Q==
+	bh=hnYazaODzXWrQl+yRCWMdOhANb4fdw/MXfx++7fOodQ=;
+	b=eAmS5XHapxS5h4zZYU6DCM5c2twZpQrojP2Am1GQ7CO66d8XwR6D03XWiF9pti+LXH0P
+	 IlQk/8ENH+QvieTo/MZyg+2aZf12riJtW/o0sP5K2CKw5tDv9Je4XeiR/MedQ8dGuYo4s
+	 CWN720disrELhPrQ/+KD9XyXLbWMyGvhSSb5c6Y3AQJ4wx8/d61pLuso/JBmPxH1HCss+
+	 KDL6GCRo+1hf5bkw0506Mjo6WwQowiidGaElXUPtm9gJNSHDFJEq6hdEHHdl6HaHWRIHv
+	 koDwjCmk8mp0fPBqmaa2ED1a+iXd3hGmBAa7/ZmkjbO/xbX4CYoHBJDXz7/lGwXo2Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7AG+VDV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBypvvLz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23222606A31F;
-	Thu, 31 Dec 2026 12:38:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBC0606A31F;
+	Thu, 31 Dec 2026 12:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7AG+VDV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59AA11F000E4;
-	Thu, 31 Dec 2026 12:38:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBypvvLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85441F000DA;
+	Thu, 31 Dec 2026 12:38:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720721;
-	bh=Eka98At6L16Yry426wnPpB0UgpUfOegs7QI1/Kg2pc8=;
+	s=k20260515; t=1798720730;
+	bh=hnYazaODzXWrQl+yRCWMdOhANb4fdw/MXfx++7fOodQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b7AG+VDVnBr3OVqoval5KnUCTkjQRW77dwFITqCmLozL3Zo8fG2qQJuvjDuKA1KOg
-	 ON9vxCzrVyK5eDivP0w6NlMWfyjsj9gLeO37Ku7LEuJ00ZicFBC9hL91nug28uWRa5
-	 zO1Sx4jrVoo21O9Yh0IlKRGvAr6qUYCVooz0pVE/RAUJtlKXfmvoeQ2VaM/n8uhsE0
-	 +112tttyVQG8Miotv/8GqMqbpjALM0iUnevRPjUXVrGKuuM8KJK6yosao62AJU6ERi
-	 8NmkNLsHjeoN9+mF2oxsn1LsI7aEM4xkBx4Pi6PV0KWkYh3LcvmVD7c+ifoSW80295
-	 l50TXmB8noGZQ==
+	b=oBypvvLztHqOsOPlrddXpWLwCrQMtIJcFaPpLo/2FXXG1AcQlbC/36C71gEmG0mVE
+	 Yfruu+br8kR15eE1HN02giEUkmfDnItk7kZvOo+oZK979U4glBNG92sc/t/Nxs7Rb3
+	 vVDhDljhXgJIgtYc0VYXK8VkU0OI+HbLSthJQ5ZmLKiRiNI8lsFLau1DdT7J5GfaOM
+	 EYJ430Fp0yI3TTnbDVRQ5PSpp7AoT777sOqaPqdLGPWWV8k56nXk2oaxsI8ccyVnr8
+	 jCDBq1UBVbMrycyfbHsAYVQvUM3550vA44e9b1SEZhFDX/ehMc7C+JeWTS9YqKn1n4
+	 VX8XSDA5oXraA==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v3 04/26] fprobe: Skip already-removed nodes in unregister_fprobe_nolock()
-Date: Thu, 31 Dec 2026 21:38:31 +0900
-Message-ID: <20261231121228.93954-5-mhiramat@kernel.org>
+Subject: [PATCH v3 05/26] fprobe: Skip exit handler when entry is skipped by kprobe_running()
+Date: Thu, 31 Dec 2026 21:38:44 +0900
+Message-ID: <20261231121228.93954-6-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261231121228.93954-1-mhiramat@kernel.org>
 References: <20261231121228.93954-1-mhiramat@kernel.org>
@@ -61,141 +61,44 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-ftrace_set_filter_ips(..., remove=1, reset=0) aborts the entire filter
-hash update with -EINVAL if any IP in the array no longer resolves via
-ftrace_location(). Previously, unregister_fprobe_nolock() added every IP
-in hlist_array to the removal array even if its node had already been
-removed during an earlier module unload, causing the stale module IP to
-abort filter removal for all remaining core-kernel IPs of that fprobe.
+When FPROBE_FL_KPROBE_SHARED is set and kprobe_running() is true at
+function entry, __fprobe_kprobe_handler() increments fp->nmissed and
+skips fp->entry_handler(), but previously returned 0. Unlike kretprobe,
+returning 0 in fprobe still pushes the shadow stack header and invokes
+fp->exit_handler() on return even though the entry handler was skipped.
 
-Have delete_fprobe_node() return whether the node was actually removed
-and skip already-removed nodes in unregister_fprobe_nolock() on normal
-unregistration, while still removing all IPs on partial registration
-error rollback.
+Return -EBUSY from __fprobe_kprobe_handler() when kprobe_running() is
+true so fprobe_fgraph_entry() skips scheduling the exit handler as well.
 
-Fixes: a3dc2983ca7b ("tracing: fprobe: Cleanup fprobe hash when module unloading")
+Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/trace/fprobe.c | 47 ++++++++++++++++++++++++++-----------------
- 1 file changed, 29 insertions(+), 18 deletions(-)
+ kernel/trace/fprobe.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index 3acd33e8f9e8..a499577e8a05 100644
+index a499577e8a05..e60b8cbb6644 100644
 --- a/kernel/trace/fprobe.c
 +++ b/kernel/trace/fprobe.c
-@@ -439,20 +439,22 @@ static int insert_fprobe_node(struct fprobe_hlist_node *node, struct fprobe *fp)
- 	return ret;
- }
- 
--static void delete_fprobe_node(struct fprobe_hlist_node *node)
-+static bool delete_fprobe_node(struct fprobe_hlist_node *node)
- {
- 	struct fprobe *fp;
- 
- 	lockdep_assert_held(&fprobe_mutex);
- 
- 	fp = READ_ONCE(node->fp);
--	if (fp) {
--		if (fprobe_is_ftrace(fp))
--			nr_ftrace_fprobes--;
--		else
--			nr_fgraph_fprobes--;
--	}
-+	if (!fp)
-+		return false;
-+
-+	if (fprobe_is_ftrace(fp))
-+		nr_ftrace_fprobes--;
-+	else
-+		nr_fgraph_fprobes--;
- 	__delete_fprobe_node(node);
-+	return true;
- }
- 
- static bool fprobe_exists_on_hash(unsigned long ip, bool ftrace)
-@@ -509,16 +511,19 @@ static int insert_fprobe_node(struct fprobe_hlist_node *node, struct fprobe *fp)
- 	return ret;
- }
- 
--static void delete_fprobe_node(struct fprobe_hlist_node *node)
-+static bool delete_fprobe_node(struct fprobe_hlist_node *node)
- {
- 	struct fprobe *fp;
- 
- 	lockdep_assert_held(&fprobe_mutex);
- 
- 	fp = READ_ONCE(node->fp);
--	if (fp)
--		nr_fgraph_fprobes--;
-+	if (!fp)
-+		return false;
-+
-+	nr_fgraph_fprobes--;
- 	__delete_fprobe_node(node);
-+	return true;
- }
- 
- static bool fprobe_exists_on_hash(unsigned long ip, bool ftrace __maybe_unused)
-@@ -1018,7 +1023,7 @@ int register_fprobe(struct fprobe *fp, const char *filter, const char *notfilter
- }
- EXPORT_SYMBOL_GPL(register_fprobe);
- 
--static int unregister_fprobe_nolock(struct fprobe *fp);
-+static int unregister_fprobe_nolock(struct fprobe *fp, bool remove_all);
- 
- /**
-  * register_fprobe_ips() - Register fprobe to ftrace by address.
-@@ -1066,7 +1071,7 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
- 		ret = insert_fprobe_node(&hlist_array->array[i], fp);
- 
- 	if (ret) {
--		unregister_fprobe_nolock(fp);
-+		unregister_fprobe_nolock(fp, true);
- 		/* In error case, wait for clean up safely. */
- 		synchronize_rcu();
+@@ -229,13 +229,13 @@ static inline int __fprobe_kprobe_handler(unsigned long ip, unsigned long parent
+ 	int ret;
+ 	/*
+ 	 * This user handler is shared with other kprobes and is not expected to be
+-	 * called recursively. So if any other kprobe handler is running, this will
+-	 * exit as kprobe does. See the section 'Share the callbacks with kprobes'
+-	 * in Documentation/trace/fprobe.rst for more information.
++	 * called recursively. Unlike kretprobe, skipping the entry handler does not
++	 * automatically skip the exit handler, so return non-zero to cancel it too.
++	 * See 'Share the callbacks with kprobes' in Documentation/trace/fprobe.rst.
+ 	 */
+ 	if (unlikely(kprobe_running())) {
+ 		fp->nmissed++;
+-		return 0;
++		return -EBUSY;
  	}
-@@ -1113,7 +1118,7 @@ bool fprobe_is_registered(struct fprobe *fp)
- 	return true;
- }
  
--static int unregister_fprobe_nolock(struct fprobe *fp)
-+static int unregister_fprobe_nolock(struct fprobe *fp, bool remove_all)
- {
- 	struct fprobe_hlist *hlist_array = fp->hlist_array;
- 	unsigned long *addrs = NULL;
-@@ -1129,12 +1134,18 @@ static int unregister_fprobe_nolock(struct fprobe *fp)
- 	if (!addrs)
- 		pr_warn("Failed to allocate working array. ftrace_ops may not sync.\n");
- 
--	/* Remove non-synonim ips from table and hash */
-+	/* Remove non-synonym ips from table and hash */
- 	count = 0;
- 	for (i = 0; i < hlist_array->size; i++) {
--		delete_fprobe_node(&hlist_array->array[i]);
--		if (addrs && !fprobe_exists_on_hash(hlist_array->array[i].addr,
--						    fprobe_is_ftrace(fp)))
-+		bool deleted = delete_fprobe_node(&hlist_array->array[i]);
-+
-+		/*
-+		 * Skip nodes already removed on module unload so stale IPs do
-+		 * not abort ftrace_set_filter_ips() for live kernel IPs.
-+		 */
-+		if ((deleted || remove_all) && addrs &&
-+		    !fprobe_exists_on_hash(hlist_array->array[i].addr,
-+					   fprobe_is_ftrace(fp)))
- 			addrs[count++] = hlist_array->array[i].addr;
- 	}
- 	del_fprobe_hash(fp);
-@@ -1166,7 +1177,7 @@ int unregister_fprobe_async(struct fprobe *fp)
- 	if (!fp || !fprobe_registered(fp))
- 		return -EINVAL;
- 
--	return unregister_fprobe_nolock(fp);
-+	return unregister_fprobe_nolock(fp, false);
- }
- 
- /**
+ 	kprobe_busy_begin();
 -- 
 2.53.0
 
