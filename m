@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720914;
-	b=rsxYdigeTf+2r5fqWVOBEa3/c2UUNxCpkbZMqTJqb+nkhT2tAcwA42x11Cncm0O1qzNl
-	 irTJdPKL+YJlU5WaBLQAlduOGu+z4ZjvfcYoz3GpmHmpuhunL+uPttdOlRjliRFWVUzEi
-	 SgSKh0y5ND56/1idErLa3cmOplg7kLmV0C/DsKA3oKabPeQHlBLroAG6a0VeJiJ/cDsHn
-	 Ja4jYWxfZwyOTDtx3r2SRtFycG3L6NjAf2Rk76SQOPqD/OSA56hP/JgBbtqZjwj7c89hJ
-	 hd7PtxhDwB2OG1/f2WhiYUmGXNPnDoA5HFyPHB+y75TGO3D5cXcHKbmKrsEIle79pAg==
+	t=1798720926;
+	b=BRxhnycriM+1PcI7O3NIW6c5KzqYdQ29EVZQ9Wj2RlJV36oiI2lkZ8UxNkHYa38zzbVx
+	 zSHrPWsdMJp2eqkgoPzNXOH7edeZX6grNuDyWOS4PG7eJIrG26XIMaX9tc1N8NRTxkSvq
+	 EOkjacoxc29lAW7B/z4cuGIQrkcHV5eQsU3F1M/aVxD8lzENWhMfyRh9pcUnbvCEAvCzB
+	 JHdsklh3tyB/nNWxLDnXchcXuRGEqsX2gKcg1OfAGrTBpoHFRkc/h8vZe9xGADWmOAiwp
+	 ld8gmyZ3mrI32Rh4vo4suBitQtdDBZJ6yOQTgSeO/zfywRgp/e4cFAVYj+GzDHIiU5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720926;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QYVhmGL7OIitIQcgSp6EAaMZ5kNZ8ZeH8WzdcetyBgg=;
-	b=370qfdrpiIX8UZ7e12BC/mteoCuW0QVxG7MFpT3iNZ+V28KXobg2gVnb6q9mFLp9oZXZ
-	 fw9v+7J2kVZT2hYaXeFPJwjvz/zAregGTHzeTrZROQzBQChhlEQNoBheInUryaeca0dLX
-	 +DYxfLuXTxuJTlJwB456fPmcvuyr+hp80Tg8/AGBlw57iNlxH1NFOGuX8feakAJ8PzOQn
-	 GmkcN6IjhSNyzhC1ENrRViB2lcGmem/OJPB6I7aWv7jisObRzgyh6wQarc1S15fP6zg8s
-	 YAQ2sX3+pAPkghuc7fA/qujMR/yAIzjYzmmzhACrk05TUXYIoFWXIKXwxdh/x5k/keQ==
+	bh=AuHlbjuY3nVdC210IIsqgHMqil/U+X+krkIaBEZ7JbU=;
+	b=VXQfMiDnvguTJBzj2HY+bu5491DdtX1UL6nDhkcwSqAn+WAdYVIDWKHReJf+JyVlrLxU
+	 /ZVUL5xhTmqxwDwf+/pboo+0IgxJ4YZsy2bGZM/lgOv4zRxOrrYoFoOPUCfzdRr9b66BI
+	 ZHcHJRdXOeamFshxOXtD2pGk3EJ4Tuh57V7me8IodXKmXAwoQucfGaMLaXOaNWtBVAsx+
+	 IqT6LAd31LAXPZEIcuuZcrI4ylneZ2nB6hnOTs/NXQg1BG/ycv/pCJUACFqh+Xq7zZnIw
+	 DEr8SXn9BkPj0VJPVHyWP6Az9nCxNHEoGWsu5+EiJyjXT+ogYE7K3uQGPR4bUSskE9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k78hqH66;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOx5c4nc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D4F7606A31F;
-	Thu, 31 Dec 2026 12:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C1A606A688;
+	Thu, 31 Dec 2026 12:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k78hqH66
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926241F000DB;
-	Thu, 31 Dec 2026 12:41:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOx5c4nc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F031F000DB;
+	Thu, 31 Dec 2026 12:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720913;
-	bh=QYVhmGL7OIitIQcgSp6EAaMZ5kNZ8ZeH8WzdcetyBgg=;
+	s=k20260515; t=1798720925;
+	bh=AuHlbjuY3nVdC210IIsqgHMqil/U+X+krkIaBEZ7JbU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k78hqH66WwWpkKgqz0VWMShePTsIO6TvMkM4/H2jOJKFuAq73SJkJdiqaxtRqKPOh
-	 NahSeLIz9o1GQHXaWwLC4HHFkol5E3HI+QWz619bkXnkX1TrfgVNRTpHIvx/uVMVvB
-	 5xj2llgpf5QkMDnRI49m0lAeVdVFLUlBL4SjzIJWxkfDG/yugNPiBE8PZHqiX7ljmA
-	 +T997F97A8gPkfO3bciPSZF/h8d7y/qey2ZO4ogsLCSu8Yw0fdS/CMm/OCGkW/F0uZ
-	 xQAm3iLME5GaKIryf/5iaObtleG146FFGihkhiG6xgvLvKqnvaB4iK77SHOHUfEkk0
-	 YGT0TKiNes6pg==
+	b=hOx5c4ncremWs9e/sHg0KTustJZoaX/FZLXqBWFNBb57Zz6Gege2shELIrwsq18w7
+	 Dv3e1Ao6xY4w9ufvJxC6Y5mb8LAbV9hSS+5BvrEVLVI8nW++lO4erWak55eslxpGHP
+	 kGuW0NnC2DXM+HYsNeHcSWl3zY7gv0QWMeOiWeYUd+4g4USlU5GDjGNuZmHdI+VLzy
+	 P4AJfXG5Z8k3RtBuugWsyRjeqtY5nyPia+f80lVexV2JHX/9zt1FE87+thwhwFzyRC
+	 +i6PQtwUJbJO2UIJ3FzYFkQGHwjdCQ3oTywSEimvJH0INstwvijCu9UJfyNFCo1EXg
+	 WzUc5aIWH3MSQ==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v3 22/26] tracing/fprobe: Clean up unused macro, stale comment, and arg access ifdef
-Date: Thu, 31 Dec 2026 21:41:46 +0900
-Message-ID: <20261231121228.93954-23-mhiramat@kernel.org>
+Subject: [PATCH v3 23/26] fprobe: Document in-place sorting of @syms in register_fprobe_syms()
+Date: Thu, 31 Dec 2026 21:41:57 +0900
+Message-ID: <20261231121228.93954-24-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261231121228.93954-1-mhiramat@kernel.org>
 References: <20261231121228.93954-1-mhiramat@kernel.org>
@@ -61,50 +61,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Clean up three minor inconsistencies in trace_fprobe.c: remove the
-unused RETHOOK_MAXACTIVE_MAX macro, drop the stale f[N] syntax from the
-trace_fprobe_create_internal() comment, and guard FETCH_OP_ARG in
-store_fprobe_entry_data() with CONFIG_HAVE_FUNCTION_ARG_ACCESS_API to
-match process_fetch_insn().
+get_ftrace_locations() sorts @syms in place because
+ftrace_lookup_symbols() expects a sorted symbol array, but the
+register_fprobe_syms() kerneldoc did not mention this behavior.
+
+Document in the register_fprobe_syms() kerneldoc that @syms is sorted in
+place and callers must pass a writable array without relying on its
+original element order.
 
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/trace/trace_fprobe.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Changes in v2:
+ - Replace "Note:" with "Note that" and use "Return:" so kernel-doc
+   does not pull the return description into a Note section.
 
-diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
-index c91096edccf0..4048ef6af1a9 100644
---- a/kernel/trace/trace_fprobe.c
-+++ b/kernel/trace/trace_fprobe.c
-@@ -23,7 +23,6 @@
- 
- #define FPROBE_EVENT_SYSTEM "fprobes"
- #define TRACEPOINT_EVENT_SYSTEM "tracepoints"
--#define RETHOOK_MAXACTIVE_MAX 4096
- 
- static int trace_fprobe_create(const char *raw_command);
- static int trace_fprobe_show(struct seq_file *m, struct dyn_event *ev);
-@@ -420,9 +419,11 @@ void store_fprobe_entry_data(void *edata, struct trace_probe *tp, struct ftrace_
- 		struct fetch_insn *code = &earg->code[i];
- 
- 		switch (code->op) {
-+#ifdef CONFIG_HAVE_FUNCTION_ARG_ACCESS_API
- 		case FETCH_OP_ARG:
- 			val = ftrace_regs_get_argument(fregs, code->param);
- 			break;
-+#endif
- 		case FETCH_OP_ST_EDATA:
- 			*(unsigned long *)((unsigned long)edata + code->offset) = val;
- 			break;
-@@ -1347,7 +1348,7 @@ static int trace_fprobe_create_internal(int argc, const char *argv[],
- 	 *  - Add fentry probe:
- 	 *      f[:[GRP/][EVENT]] [MOD:]KSYM [FETCHARGS]
- 	 *  - Add fexit probe:
--	 *      f[N][:[GRP/][EVENT]] [MOD:]KSYM%return [FETCHARGS]
-+	 *      f[:[GRP/][EVENT]] [MOD:]KSYM%return [FETCHARGS]
- 	 *  - Add tracepoint probe:
- 	 *      t[:[GRP/][EVENT]] TRACEPOINT [FETCHARGS]
- 	 *
+ kernel/trace/fprobe.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+index 5b7d8cab4723..0eaf132145dc 100644
+--- a/kernel/trace/fprobe.c
++++ b/kernel/trace/fprobe.c
+@@ -1176,13 +1176,17 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
+ /**
+  * register_fprobe_syms() - Register fprobe to ftrace by symbols.
+  * @fp: A fprobe data structure to be registered.
+- * @syms: An array of target symbols.
++ * @syms: An array of target symbols. Note that this array is sorted in place.
+  * @num: The number of entries of @syms.
+  *
+  * Register @fp to the symbols given by @syms array. This will be useful if
+  * you are sure the symbols exist in the kernel.
+  *
+- * Return 0 if @fp is registered successfully, -errno if not.
++ * Note that @syms is sorted in place before symbol lookup, so callers must
++ * pass a writable array and must not rely on its element order being
++ * preserved.
++ *
++ * Return: 0 if @fp is registered successfully, -errno if not.
+  */
+ int register_fprobe_syms(struct fprobe *fp, const char **syms, int num)
+ {
 -- 
 2.53.0
 
