@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798641;
-	b=JynSUwWaV0Kjqz74bssZNO5h4p0qVOegUUUHkMnRyfjog3J1axT5vSFAs8Ce0KkIf9hv
-	 wI6HjtJDrEPwxrO8BkLqT1bnzPPVEqeErwIdrFN5wpnN6C2HZ3C8a9vfknVybUU6LWL8i
-	 asutIpVrsVCdquhmkqeG/L0g5vEUgT6KNyRCfhoEWxECXao5yYe+b8/OX39BkWUsY0S0U
-	 UJvebdVxGpLBJRepgsgpU9BpFPBRa1llJg4+u6LknnOk0NgPTYjDfiLSSPWaA/abs80ga
-	 ywmSEAn4sq1CC8S7ESI0gpdb65AIFDV+jrzX6URXrhMVQBKJ0J7MARHGAOrkB7W33Kw==
+	t=1798805875;
+	b=NFbVZkoVNJWjVHal3+0GdGFenKbL+29CNTFElfDR/pu/Z1wdHG3GXu5+PaTVo66wpkJN
+	 LIZsl6eO/tb/viAhtJwZ7NK2Ba7kSaCbkPLqXZqIhBxcIF2fqmiAb1P+DcThlVjw/bzk6
+	 JDWY3B1o9gsbGQU9PaC9g09dfKhDlAmzHDeJyR991+/h2rMflhsR9HarL1xLMOKK985Oh
+	 zWdIpXKt4bYnbyTc6nLPkx7D7qmaIjgvVUQBfkDouYf4CxzfcSrCCDlwxKkp+Yvb9G8DU
+	 YpV9qwwRAjllY6LkhcW8os0b7A2OlFteUiM9SaMkp7Bv0+LXTfqsHI1VXWa6GMDgQYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798641;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zlRk4ptwyDWC2Y76UzZly6SxSKw01KhUcg7cPPkKJ/M=;
-	b=t8tFS+yivEwVsQnsrsk7tMEvHFfk8O2UJ/pCrUIwQYz6k9AsJPvJB3QYBfHU2QNc7q7O
-	 Rs8oOuq5SzsjVPqCKAQmzUFAbGeFR4M7eFMnwEW7YUg185D28a149U8PV2ZuOIv4+irBB
-	 sqfb1NUHuu6E0o605CsN1mu3wzwf9LwKkdpHO0uiWbvaVpwLKGja3t4fOgQl/O3FbOnnM
-	 KQWe0zcQbXYIwsaS+QAtOi7FzT5VOCN4YqjcwOQ04fun0/KCGIcX8QVQunCXcGSAaDOqB
-	 YAnLLD9pccG+a8Dn2+j83cKj8CQAXZKitZjLjOoVNIkq1p0bT4zRbNgMGAoZtNJs0RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805875;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1sTq0rZNvFKOHDRCMSYKNaONrm9D4JYJbnsayPWKtKU=;
+	b=mDR1qqOQuhLwWZRgXwp8T3sV+5AEtFTZuFOAR+w5l1gmZC55AbQ5/Q9rjvbrYwZXOyi4
+	 hbywm6GbWQDyUd931AH0JaFEyfDKKJXPQOp2ame7Vgcw2TUJCCdJaU1NbtMv7w20R0JyN
+	 FRPfeGn2UZ9vtDW4+rWSns95PUSwySRF/IVtLZMd2UhfCZDj6E/KTf1MZO/NXChoBGoTZ
+	 6ooPIERQx5AicD2KPWVEx9HK7Pwh3wYNb+p27+2FdqwzFvkZKPp7CgLzBMrWNvVHyqvu1
+	 ny1tyoUlbxRTVHHg9J04ffgEXcorEXVK/KwdOzF2gJX7ap7WjVpU00WbmwOJrJ2JtNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgprF67c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNxWwu1P;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9264606A31F
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:17:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B02606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B02606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgprF67c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0AC91F000C4;
-	Fri,  1 Jan 2027 10:17:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798798641;
-	bh=zlRk4ptwyDWC2Y76UzZly6SxSKw01KhUcg7cPPkKJ/M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WgprF67csSgf3SJKbhAWoTraIkiu/InkK4ZuPMfusII7pi3vuO2/XPTf6tbr9VYKT
-	 Ucx8bD5JzdfzDHmQMJbUSwZzGLQPqFHWg5xGEK/UPxI0YAZP+l6AleMaUPG+4roNyJ
-	 MnmaX2IKbS9qe6Jga7mOJb0ZhiAo80NEZUTYsCjqmjdf1anWc9qAvwFNz2zA4WKMId
-	 4fdLo3Mt+LWHXAzUesFNAYNJxUantlG4NAkBM3r8P4ClGQdlQVQdNoh9zhIIWYqFRZ
-	 fR597pkPtvnvZU1xYpBKInqkKJZ3jIa5X5DuIYZ1D6fvYJVATgmu64NVtbBlQOdh2f
-	 pjq4s9L61U9Dw==
-Message-ID: <sashiko-outbox-294655@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/5] fprobe: Support comma-separated filters in
- register_fprobe()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20270101093422.1854878-2-congnt264@gmail.com>
-References: <20270101093422.1854878-1-congnt264@gmail.com>
- <20270101093422.1854878-2-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNxWwu1P
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so3624360a12.0
+        for <linux-trace-kernel@vger.kernel.org>; Fri, 01 Jan 2027 04:17:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798805874; x=1799410674; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1sTq0rZNvFKOHDRCMSYKNaONrm9D4JYJbnsayPWKtKU=;
+        b=TNxWwu1PSfTd1m1YMs3W7EiSi636LJKbycnI297O8WgerVynW6b6jpIwvuz6ji5XgY
+         eAa1ipmo3Wt+v6BINnW7IfO7jX4ELCn7jhmh4znpxstNthcP0z9uHnLB8DVB5ezlACGu
+         b6blyoDzveCo7LMrNsCChIw61r9KIs4GEY79O2exjWpKDkdw7Kdfu+JI+BRK+cGfAyVe
+         ZYCYEUEVs4sn+ITtw+3XWGS2eUZ64rCVl/1Ba2BYtrfNomlBe2osr34RaBqI/+KyOmKE
+         PvjZYGM9qKYfEjis9sQzFyQJrRIo057LMAaDS9pYKZldU1V3+VJQ4xsL2C4VFYRnmfd9
+         9xqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798805874; x=1799410674;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1sTq0rZNvFKOHDRCMSYKNaONrm9D4JYJbnsayPWKtKU=;
+        b=oxSyZSVJFhU6p6+99AzDuCXZ0iOHLRCzkqu4RbgGFTRjiaQqa2CXLz/nDbWtFJxE0J
+         nL5ZOodQ6MtmlphzwevY6yLjU0zucXwp7QTsESygw5Vo+e9t0xSNzf0KX+fc5UiZ/C0c
+         un6DmoMBO+VRUKOs132DO6tIHybxpKgERxr8/JboQscASmQgaan3ckkMOCT9HN9OHBXw
+         110qiiwydT5xPGUc5nQKqVsDe+72LFy1qFacFjcAFQB2sDKugcg/nK0DXRXKOiIv+yG8
+         5A1sFvbNlRJNLgdPY7PPtDFjT4ccm5F63DpMWmTHRnRJazHFyCPUI0k77lHIChwOIJO4
+         crYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoF3j3kFAxZOjwXSx6Q/ZZxyZuXvGdHastndrM4axFWLnW0COpfQKFG4vIEhUGRY2yLjZPGvX/hn0uEOXK4gQqKqA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfC3Mkjh4JE4Tob2b8aj2XhKIpUhbRJXKK98/Rx9ouQ/Ugq7Wn
+	NsjtbUkYifku2Cwe+dSd0tbNVDpylZI3zlQXMTDFRuWxBzz3M+CxPi+T
+X-Gm-Gg: AZFdTZdfijkkcxozqs9Snuxd03jtY6Md6wwxn+9LF4l6qO+tcA9Ba3o7HXDTRcytvQz
+	qIJH8XNg33MSbyuhzkGEmGJJLiP6eMTEtyJVMsXj+/bMU5GrCsDBzZjIJ3qi1xfQ3cdcbGPQ2Nv
+	BIUkFg2WhxlzbYRzQyk/3Zw024nbh8e34PjXORF9PlbziRFgRHCf6XAaTjnYZ8TVCXbn2h3KyqV
+	8IIsj+7Lonk0x56Iea4xrar1ENBPCyBKggzF+dJd7po53AwMudQHFViwTE4ms0CeYZezif63aZ5
+	BslfmriGcKXw8yP+2dzSCY0fKljFFGRdMNMXyOIwJYbrQADWmVzI5Z6YnnDAcGFS4rxsTD8Sxj8
+	obxbNa4RIP1EvYgi78CVl8VtD/CjxMRI4Ecp8NUdeM2Qdx/a0uT59fK8SpdTlzpaYegq3xhYlB4
+	PlDYvX/yKubzHYT9aH4cqFwiokjpcIhBK8vRB5bDGlKsVx+4U8dynCPjQOgclxZ10kiIb3M5bSs
+	yXO2IH3AIL2RTpyjw7iNBms0Wxn2B8XcDImUW19BFkJ84Z5okJ/0Xe7EHXx1VKFYhySFT3D0SJI
+	CpnDqjsbEpvPRuDcrP4rYn9h50hScmOzONS0hhxBAKCnWFZb+mp/
+X-Received: by 2002:a17:90b:1c09:b0:3b9:744d:1f5a with SMTP id 98e67ed59e1d1-3bbbb8dde74mr23956188a91.50.1798805873904;
+        Fri, 01 Jan 2027 04:17:53 -0800 (PST)
+Received: from [172.25.0.2] ([112.10.199.210])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bc6a3879ecsm31893113a91.4.2027.01.01.04.17.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 04:17:53 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing/boot: Leave tracing unchanged on invalid tracing_on input
+Date: Fri, 01 Jan 2027 12:17:52 +0000
+Message-ID: <179880587203.954938.9208053365269342550@gmail.com>
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -61,141 +96,57 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 10:17:21 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] fprobe: glob_match_comma_list() defeats single-pattern fast
-  path per symbol
-- [Medium] fprobe: glob_match_comma_list() breaks glob character classes
-  and escapes
-- [Medium] fprobe: glob_match_comma_list() silently skips patterns >=3D
-  KSYM_NAME_LEN
-- [Medium] fprobe: per-symbol list re-parsing extends module_mutex and
-  event_mutex hold
-- [Low] fprobe: 512-byte stack buffer in glob_match_comma_list() risks
-  frame overflow
---
+A malformed tracing_on value can turn off boot-time tracing. For
+example, the following bootconfig enables the event but records no
+initcalls:
 
-commit e5e12d6a178697a288a1daff0f4740579bb25467
-Author: Seokwoo Chung (Ryan) <seokwoo.chung130@gmail.com>
+  ftrace.tracing_on = 1x
+  ftrace.event.initcall.initcall_start.enable
 
-fprobe: Support comma-separated filters in register_fprobe()
+kstrtoul() leaves its output untouched on error. After reporting the
+error, trace_boot_set_instance_options() still tests the initial value
+of zero and calls tracer_tracing_off().
 
-This commit adds glob_match_comma_list() and calls it from
-filter_match_callback() so that register_fprobe() can match
-comma-separated filter and notfilter glob lists.
+Only change the tracing state if the conversion succeeds. This also
+makes the initializer unnecessary, as the buffer_size option assigns
+its own value before using it.
 
-> Add glob_match_comma_list() that splits the filter on commas and
-> checks each entry individually with glob_match(). The existing
-> single-pattern fast path is preserved (no commas means the loop
-> executes exactly once).
+Made with an AI coding assistant, reviewed by the submitter.
 
-[Severity: Medium]
-Is the existing single-pattern fast path actually preserved here?
+Fixes: 8490db06f914 ("tracing/boot: Add per-instance tracing_on option support")
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+Tested on x86-64 QEMU with lockdep. With initcall_start enabled, the
+example above recorded 226 events instead of none. Separate instances
+with a non-numeric value and an overflowing value behaved like the
+control instance after the fix. All three diagnostics were preserved.
+Also checked 0, 1 and 2 and ran the 06-instance boot-time selftest.
 
-Previously, filter_match_callback() called glob_match() directly and
-rejected non-matching symbols on the first differing byte.  Now, even
-when a filter has no commas, glob_match_comma_list() runs strchr(),
-strlen(), and memcpy() into a 512-byte stack buffer for every vmlinux
-and module symbol, across two full symbol walks in register_fprobe().
+ kernel/trace/trace_boot.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Checking for commas once in get_ips_from_filter() and calling
-glob_match() directly when none are present would keep the fast path.
-
-> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 7b34a0fc8e6c1..b2c039ef8b7e6 100644
-> --- a/kernel/trace/fprobe.c
-> +++ b/kernel/trace/fprobe.c
-> @@ -816,12 +816,38 @@ struct filter_match_data {
->  	struct module **mods;
->  };
-> =20
-> +/*
-> + * Check if @name matches any comma-separated glob pattern in @list.
-> + * If @list contains no commas, this is equivalent to glob_match().
-> + */
-> +static bool glob_match_comma_list(const char *list, const char *name)
-> +{
-> +	const char *cur =3D list;
-> +
-> +	while (*cur) {
-> +		const char *sep =3D strchr(cur, ',');
-> +		size_t len =3D sep ? (size_t)(sep - cur) : strlen(cur);
-
-[Severity: Medium]
-Can splitting unconditionally on ',' break valid glob_match() patterns
-that use commas inside character classes or backslash escapes?
-
-A pattern such as "foo*[,-.]*" or "vfs_[r,w]*" splits into fragments
-with an unclosed '[', which glob_match() falls back to matching
-literally.  On filter this causes a regression returning -ENOENT, and
-on notfilter it fails open and probes symbols the caller excluded.
-
-Also, register_fprobe() kernel-doc and Documentation/trace/fprobe.rst
-still describe filter and notfilter as single wildcard patterns rather
-than comma-separated lists.
-
-> +		char pat[KSYM_NAME_LEN];
-
-[Severity: Low]
-Does allocating char pat[KSYM_NAME_LEN] (512 bytes) on the stack here
-risk exceeding the frame size warning limit?
-
-kallsyms_on_each_symbol() already holds a 512-byte namebuf[KSYM_NAME_LEN]
-on the stack when it calls filter_match_callback().  Because
-glob_match_comma_list() is static and called twice in
-filter_match_callback(), inlining both calls under CONFIG_KASAN_STACK
-can exceed CONFIG_FRAME_WARN (1280 bytes on 32-bit architectures).
-
-Splitting the filter lists once on the heap in get_ips_from_filter(),
-which already runs in sleepable context, would avoid the stack buffer.
-
-> +
-> +		if (len > 0 && len < KSYM_NAME_LEN) {
-> +			memcpy(pat, cur, len);
-> +			pat[len] =3D '\0';
-> +			if (glob_match(pat, name))
-> +				return true;
-> +		}
-
-[Severity: Medium]
-What happens if a caller passes a single glob pattern of length
-KSYM_NAME_LEN (512 bytes) or longer?
-
-The length check silently skips the entry and returns false with no
-error, even when the list contains no commas.  In-tree callers such as
-samples/fprobe/fprobe_example.c pass module parameters up to 4096 bytes
-directly to register_fprobe(), so an oversized notfilter pattern fails
-open and probes symbols the caller explicitly excluded.
-
-[ ... ]
-
->  static int filter_match_callback(void *data, const char *name, unsigned =
-long addr)
->  {
->  	struct filter_match_data *match =3D data;
-> =20
-> -	if (!glob_match(match->filter, name) ||
-> -	    (match->notfilter && glob_match(match->notfilter, name)))
-> +	if (!glob_match_comma_list(match->filter, name) ||
-> +	    (match->notfilter && glob_match_comma_list(match->notfilter, name)))
->  		return 0;
-
-[Severity: Medium]
-Will re-parsing comma-separated filter and notfilter lists on every
-symbol extend global module_mutex and event_mutex hold times?
-
-module_kallsyms_on_each_symbol() holds module_mutex across every symbol
-of every loaded module without calling cond_resched(), and
-register_fprobe() walks all symbols twice while trace_fprobe callers
-also hold event_mutex.  With a long comma-separated list, re-scanning
-and copying the list on each symbol can cause prolonged lock contention
-and softlockup warnings on non-preemptible kernels.
-
-Pre-splitting the filter lists once in get_ips_from_filter() before
-starting the symbol walks would avoid per-symbol re-parsing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101093422.1854=
-878-1-congnt264@gmail.com?part=3D1
+diff --git a/kernel/trace/trace_boot.c b/kernel/trace/trace_boot.c
+index 2517759e79..a1a97c2b35 100644
+--- a/kernel/trace/trace_boot.c
++++ b/kernel/trace/trace_boot.c
+@@ -28,7 +28,7 @@ trace_boot_set_instance_options(struct trace_array *tr, struct xbc_node *node)
+ 	struct xbc_node *anode;
+ 	const char *p;
+ 	char buf[MAX_BUF_LEN];
+-	unsigned long v = 0;
++	unsigned long v;
+ 
+ 	/* Common ftrace options */
+ 	xbc_node_for_each_array_value(node, "options", anode, p) {
+@@ -45,7 +45,7 @@ trace_boot_set_instance_options(struct trace_array *tr, struct xbc_node *node)
+ 	if (p && *p != '\0') {
+ 		if (kstrtoul(p, 10, &v))
+ 			pr_err("Failed to set tracing on: %s\n", p);
+-		if (v)
++		else if (v)
+ 			tracer_tracing_on(tr);
+ 		else
+ 			tracer_tracing_off(tr);
