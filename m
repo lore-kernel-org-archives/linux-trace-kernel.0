@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798796090;
-	b=lMD+MtFPUbwWqWBkbklWHcmyYOFw/WwMORTC+3mPNRbMUZQvulYO6rchAQspQ5dciHkV
-	 XeMksE4KUja4RXVX6i9pJ1R4FIcf7DPjJd5OB4ndKZzfnqCCvlqQ3pDKpfb8hMfAImCPE
-	 1cd0h5ihHfkwjb1kumzXZJQzGQETCdyD+mHuXV87qXdjrzaU8RvMmffUUb/g2EaBG04xY
-	 T8/v2zBTHi+zIr+7rEluJOCjvFVauAkMDjnyU7SmQLfKjGOA0rAbcmWhydzZNokFImhAC
-	 +ZzemBPbqj8WQ+N93g1yIItYiKdCsqvQHxDexbdAr5K2xEAyg76LvMC+nKsG1n0mzOQ==
+	t=1798798502;
+	b=v8uVaX+VdyETacY7+LVg21d4BdI+KKApbNWaDArgAMJnmAQwrhDQzvVwwRZWgm0ubUTb
+	 +hHI7G7zRMafAMCB/pjb0951rf+JXL80ltnBDeNpQcte/ymGpPM8jwEqpXWGUIqHwvSbu
+	 5Zddu7jPrvNsmJDtgtfFAgD+/TJEqQ+SVgW6CtzSC+IGK+ny+WDn+6yLlPNTalsXfrSm2
+	 4qHKZeExthGsoRclXvxPzujahebHFRZVJtxKf+Ao4TywDKTUpbu53IvkR9vIP4xlJiu9k
+	 B854J7QMsmZ3MM6W/CrpRe1DxNrVZIm1F++k6uosYvYYCI6jAF3pfPUWoK7LPIczAGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798796090;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=haYHVqOdSJWLOSTMuRpxM3MMIFqpBTz7Ye3lqe1lBwc=;
-	b=lV7wXlbYKIA3L0UV7eJEIGDGT+Z4H0byoz56hNmZhPx7Mfj8umAbffM8cLrjsr0czLk1
-	 ldgJut3cAFv8t8Vl5+HMNlkTZpgAAQq/F5GPPzrLOQO294L04ecLimzbc9f0KEIuZ55wZ
-	 RBhANbEs1CEr+V6nGDWD+brqbvjgFrEZM2QlgYA8AizrT5XV/fJE2h0mNHdEJgMwWk71q
-	 36l4tjNTUL6mvslPVOAT1BhjK2sX7BwVDqSL67o5T8UWhdXfVwcN6sjkIxs6Rsv3Mz++o
-	 pJYPUnQ9nLGPp50KmJ9k5ysnR/dlaFy6s7BpbfcYUTwiERgKfiFbCBFB1aiwPKywUiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798502;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HXB/B5h3WwvWip/E6JkbDdpPxH9jfHohQDYo1nVLg64=;
+	b=c+aGE7Y6u9xrCl2x6EKus5utvsZPToohZutiIskr1EV2EuYbxpgRbXwGwJldTwLkDFjH
+	 +AGMbyTmzIj0PGeM8bTWRF4u9cRk31nKMhgfC/2yNW6gampiJ95Po9qwm238tvLET9l3E
+	 CHCD/Oy0hvWejlWZDUDvhWaaPaQKfA8Tov21xQQfe47M3SIQS94sFdpKQFdXCWsRGUF7A
+	 5ykTbB5hKLttXdZa1s0060fR20z+SdpzZXKFuLUUyuP9dQlDf2qcoIQ6WcYPE7RzJ6C2P
+	 fdM59ttMGLxFv4uFdtXoGzZxaVjyUA5KgG34JhaInqSQm2EvJmkjbh+l/ZmLG2/CfUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPUNAavQ;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmBhPkxi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8642606A688
-	for <linux-trace-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8642606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B0E606A31F
+	for <linux-trace-kernel@vger.kernel.org>; Fri,  1 Jan 2027 10:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPUNAavQ
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a3a7cb097so16198372eec.0
-        for <linux-trace-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798796089; x=1799400889; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=haYHVqOdSJWLOSTMuRpxM3MMIFqpBTz7Ye3lqe1lBwc=;
-        b=lPUNAavQV4GqPFIoLisVgoSoFZKys6Lg6DF+qdw6q9VusDHlMbyXPaUl+8w5goAMP0
-         dWh5DPWvYmAoEU+VWHaoNPB5NmNu9MPSAhkkOy5IbLcRgLfx82k3uitHe+g63BtmvG2N
-         OQg7xPz6ESYs7Gx8TG+bwLwoElO//yM8sdqeF6noeXb1jZC2zcn6SeM+JFPYMPQzQDg0
-         w7deL/tCy0QU8Va7HHp2rMmayFQlh0mhPf0/qt1Ti/qqWK0C+mHy231FNMTW6CXaQV4N
-         oTSPQOVZzDXUySbsp6h2BgdjeYSyV0SaXYU8maKoTFf0r4tyd3wVA3WUdJG4Rkegn3th
-         3I2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798796089; x=1799400889;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=haYHVqOdSJWLOSTMuRpxM3MMIFqpBTz7Ye3lqe1lBwc=;
-        b=2zbUyaKtZQrjofQ9RqKvNcK8bcLz1nPoZaNHX4+mEN9sA7zqPeas+O22y+OHQyCdBI
-         nBQfgIRn5q29bNeEvuCKqnts3wsiKKP2QuNCH9mY5DNpMApeCIewV0If+yNRLcKEqlL/
-         ibV+pkgnNLZGlyAV74oKzOcy2KJxwcfRSwaLzjqZdrvKahXHqLDEH3CHlbb3dCdm0nPL
-         IjJNArJw2thh2/HmmFJBYzDzjtGnhGgfpO4cC2icb+t4z2g1mtJkXopOK/Ee4lwYNGGd
-         lgMS2pOC1Tu7tnZtXoa22rpqwlEImh4SwXfbJ5lzdnzyVESpW6wboEUPJLRwX9IO4P3a
-         yGvg==
-X-Forwarded-Encrypted: i=1; AL+hErEpnU0GRvUAB76vqQvLlHvm1JqxELQr8Apnv0qLPorFaE+/gOIrVQPqpxyte0q97sWKSh50khF+Kh/imOR//pkCHBM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIMzlWzDb/c+ze2UjzF6yUWGfZOuUG4iXQf7R6zyWSh5MS4IXb
-	JzAC3izWNG4ANlFuOxMjKT/Nku1S88sUftG/orEtXFoWVOuE+tSZgle6
-X-Gm-Gg: AZFdTZfcX4/5boBGqyxMMpsAtqbTT8RP4/V8JRFDsrXBwvxD13vaKKanzP36AuBWWzq
-	r1ewKpuePAUxKEbHYl8uu7IIZDTTwR8ahWPdlvEnM+xW0mY4Dc89QLltHkMygUTINyg/yxgci6t
-	oBO927Ran6It9rwsUn30hdMngSkV1oFhExFGPP72OaVYxPczB85aOx8CzT5d7o2wULWokY41XoH
-	7xrKxQ7KEc041rRfEMaxVFko85Og3vGaj7KmacDWxBiaRtWYIAh+j/mg/9M1JHgkGrlVWD2FI57
-	xkyUpzNJSX2Dg+ViibtxveK4Y5MfDokiMQBaXVvIFs9HG2psrN/kTQzmWXS/ocZlKfZcRspOb/r
-	Y2Ll7JB8tPDUEAa+aFmSfwLdcEkmdEZ5JLeImlLH21gzXDYN0cNa9ZuTSB4voFbdFAlTYmoWlmj
-	/5lOs2YA6+6mhg1dtUEXtnFRU4eVTwKTyb8a5FKUmZZbfrxbhLfRtJQrBwXoJH7c0e3S3G2qwkC
-	vVTlCzQqSIMtq0as4uiBc7nxs5aYSqZdqBgVEU50G8Ems3smEL1J5nWOwYG3tOMKn3fgQF+Gs8O
-	SY1GxkpGVDQniAt798zJdKZPaqOAVKwQMlxoSpxaQIlYpw==
-X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id 5a478bee46e88-38b278b2660mr44712464eec.14.1798796088737;
-        Fri, 01 Jan 2027 01:34:48 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 01:34:48 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Seokwoo Chung <seokwoo.chung130@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 5/5] selftests/ftrace: Add accept cases for fprobe list syntax
-Date: Fri,  1 Jan 2027 16:34:22 +0700
-Message-Id: <20270101093422.1854878-6-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20270101093422.1854878-1-congnt264@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmBhPkxi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E18C1F000C4;
+	Fri,  1 Jan 2027 10:15:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798798502;
+	bh=HXB/B5h3WwvWip/E6JkbDdpPxH9jfHohQDYo1nVLg64=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LmBhPkxiWu1nepUMwYHGAQ36fIOY/sRNneW+Wu78YRpClZtGFz7e6u611dlAG7KCm
+	 ZxJBQgs7YtpufYzk/Xq8GI95qT50S70Hg3To1svh/Z2UICfhpHc4yuM1/LdSEEdjxr
+	 GRfocMbgcybw6ex/955av1GPChtTaAFZ3dQ2WJGGA6bJcd0s7T+uWT8Qf6D6K72Pxy
+	 5GWwuLevgsehWwAD48+G+RNqQTx0W3k63X3ng7aJI0ewI8y5NW+XQ/xvNfqI6ohjXM
+	 AO+PPPV2euGv6L8KVM8Q5XzwTAs8GnvDRHppd1FnFhI6aMOcxpHFQN2ZQeXXdGOrgU
+	 z4UV/73RIXMRA==
+Message-ID: <sashiko-outbox-294652@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 4/5] docs: tracing/fprobe: Document list filters and
+ :entry/:exit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cong Nguyen" <congnt264@gmail.com>
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20270101093422.1854878-5-congnt264@gmail.com>
 References: <20270101093422.1854878-1-congnt264@gmail.com>
+ <20270101093422.1854878-5-congnt264@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-trace-kernel@vger.kernel.org
 List-Id: <linux-trace-kernel.vger.kernel.org>
 List-Post: <mailto:linux-trace-kernel@vger.kernel.org>
@@ -104,151 +61,171 @@ List-Unsubscribe: <mailto:linux-trace-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 10:15:01 +0000
 
-From: "Seokwoo Chung (Ryan)" <seokwoo.chung130@gmail.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] tracing/fprobe: trace_fprobe_verify_target() ignores filter
+  and nofilter
+- [Medium] tracing/fprobe: parse_fprobe_spec() overrides :entry to :exit
+  on $retval
+- [Low] docs: tracing/fprobe: synopsis and SYM rules contradict fprobe
+  parser
+- [Low] docs: tracing/fprobe: orphaned MAXACTIVE entry left after
+  synopsis edit
+- [Low] docs: tracing/fprobe: stale vfs_read%return output in usage
+  example
+- [Low] docs: tracing/fprobe: omit BTF argument restriction for lists
+  and wildcards
+--
 
-Add fprobe_list.tc to test the comma-separated symbol list syntax
-with :entry/:exit suffixes and wildcard patterns. Four scenarios are
-covered:
+commit b217fba864aae01882149fd9c9d818bbe26eaa4b
+Author: Seokwoo Chung (Ryan) <seokwoo.chung130@gmail.com>
 
-  1. List with default (entry) behavior and ! exclusion
-  2. List with explicit :entry suffix
-  3. List with :exit suffix for return probes
-  4. Wildcard pattern with ! exclusion
+docs: tracing/fprobe: Document list filters and :entry/:exit
 
-Each test verifies that the correct functions appear in
-enabled_functions and that excluded (!) symbols are absent.
+This commit updates Documentation/trace/fprobetrace.rst to document
+comma-separated symbol lists, wildcard patterns, exclusions, and explicit
+:entry/:exit suffixes for fprobe events.
 
-Signed-off-by: Seokwoo Chung (Ryan) <seokwoo.chung130@gmail.com>
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- .../ftrace/test.d/dynevent/fprobe_list.tc     | 116 ++++++++++++++++++
- 1 file changed, 116 insertions(+)
- create mode 100644 tools/testing/selftests/ftrace/test.d/dynevent/fprobe_list.tc
+> diff --git a/Documentation/trace/fprobetrace.rst b/Documentation/trace/fp=
+robetrace.rst
+> index 3439bc9bd351e..96e62eaec53fc 100644
+> --- a/Documentation/trace/fprobetrace.rst
+> +++ b/Documentation/trace/fprobetrace.rst
+> @@ -25,14 +25,17 @@ Synopsis of fprobe-events
+>  -------------------------
+>  ::
+> =20
+> -  f[:[GRP1/][EVENT1]] SYM [FETCHARGS]                       : Probe on f=
+unction entry
+> -  f[MAXACTIVE][:[GRP1/][EVENT1]] SYM%return [FETCHARGS]     : Probe on f=
+unction exit
+> +  f[:[GRP1/][EVENT1]] (SYM|PATTERN)[%return] [FETCHARGS]    : Single tar=
+get
+> +  f:[GRP1/]EVENT1 SYM[,[!]SYM[,...]][:entry|:exit] [FETCHARGS] : Multipl=
+e function
+>    t[:[GRP2/][EVENT2]] TRACEPOINT [FETCHARGS]                : Probe on t=
+racepoint
+> =20
+>   GRP1           : Group name for fprobe. If omitted, use "fprobes" for i=
+t.
+>   GRP2           : Group name for tprobe. If omitted, use "tracepoints" f=
+or it.
+> - EVENT1         : Event name for fprobe. If omitted, the event name is
+> -                  "SYM__entry" or "SYM__exit".
+> + EVENT1         : Event name for fprobe.
+> +                  - For a single literal symbol, if omitted, the event n=
+ame is
+> +                    "SYM__entry" or "SYM__exit".
+> +                  - For a list or any wildcard, an explicit EVENT1 is re=
+quired
+> +                    (group name can be omitted); otherwise the parser re=
+jects it.
 
-diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_list.tc b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_list.tc
-new file mode 100644
-index 000000000000..ba0fb9de0656
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_list.tc
-@@ -0,0 +1,116 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: Fprobe event list syntax and :entry/:exit suffixes
-+# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>[:entry|:exit] [<args>]":README
-+
-+# Setup symbols to test. These are common kernel functions.
-+PLACE=vfs_read
-+PLACE2=vfs_write
-+PLACE3=vfs_open
-+
-+echo 0 > events/enable
-+echo > dynamic_events
-+
-+# Get baseline count of enabled functions (should be 0 if clean, but be safe)
-+if [ -f enabled_functions ]; then
-+	ocnt=`cat enabled_functions | wc -l`
-+else
-+	ocnt=0
-+fi
-+
-+# Test 1: List default (entry) with exclusion
-+# Target: Trace vfs_read and vfs_open, but EXCLUDE vfs_write
-+echo "f:test/list_entry $PLACE,!$PLACE2,$PLACE3" >> dynamic_events
-+grep -q "test/list_entry" dynamic_events
-+test -d events/test/list_entry
-+
-+echo 1 > events/test/list_entry/enable
-+
-+grep -q "$PLACE" enabled_functions
-+grep -q "$PLACE3" enabled_functions
-+! grep -q "$PLACE2" enabled_functions
-+
-+# Check count (Baseline + 2 new functions)
-+cnt=`cat enabled_functions | wc -l`
-+if [ $cnt -ne $((ocnt + 2)) ]; then
-+	exit_fail
-+fi
-+
-+# Cleanup Test 1
-+echo 0 > events/test/list_entry/enable
-+echo "-:test/list_entry" >> dynamic_events
-+! grep -q "test/list_entry" dynamic_events
-+
-+# Count should return to baseline
-+cnt=`cat enabled_functions | wc -l`
-+if [ $cnt -ne $ocnt ]; then
-+	exit_fail
-+fi
-+
-+# Test 2: List with explicit :entry suffix
-+# (Should behave exactly like Test 1)
-+echo "f:test/list_entry_exp $PLACE,!$PLACE2,$PLACE3:entry" >> dynamic_events
-+grep -q "test/list_entry_exp" dynamic_events
-+test -d events/test/list_entry_exp
-+
-+echo 1 > events/test/list_entry_exp/enable
-+
-+grep -q "$PLACE" enabled_functions
-+grep -q "$PLACE3" enabled_functions
-+! grep -q "$PLACE2" enabled_functions
-+
-+cnt=`cat enabled_functions | wc -l`
-+if [ $cnt -ne $((ocnt + 2)) ]; then
-+	exit_fail
-+fi
-+
-+# Cleanup Test 2
-+echo 0 > events/test/list_entry_exp/enable
-+echo "-:test/list_entry_exp" >> dynamic_events
-+
-+# Test 3: List with :exit suffix
-+echo "f:test/list_exit $PLACE,!$PLACE2,$PLACE3:exit" >> dynamic_events
-+grep -q "test/list_exit" dynamic_events
-+test -d events/test/list_exit
-+
-+echo 1 > events/test/list_exit/enable
-+
-+# Even for return probes, enabled_functions lists the attached symbols
-+grep -q "$PLACE" enabled_functions
-+grep -q "$PLACE3" enabled_functions
-+! grep -q "$PLACE2" enabled_functions
-+
-+cnt=`cat enabled_functions | wc -l`
-+if [ $cnt -ne $((ocnt + 2)) ]; then
-+	exit_fail
-+fi
-+
-+# Cleanup Test 3
-+echo 0 > events/test/list_exit/enable
-+echo "-:test/list_exit" >> dynamic_events
-+
-+# Test 4: Wildcard pattern with exclusion
-+echo "f:test/list_wild vfs_read*,!$PLACE" >> dynamic_events
-+grep -q "test/list_wild" dynamic_events
-+test -d events/test/list_wild
-+
-+echo 1 > events/test/list_wild/enable
-+
-+grep -q "vfs_read" enabled_functions
-+! grep -q "^${PLACE}\b" enabled_functions
-+
-+cnt=`cat enabled_functions | wc -l`
-+if [ $cnt -le $ocnt ]; then
-+	exit_fail
-+fi
-+
-+# Cleanup Test 4
-+echo 0 > events/test/list_wild/enable
-+echo "-:test/list_wild" >> dynamic_events
-+
-+cnt=`cat enabled_functions | wc -l`
-+if [ $cnt -ne $ocnt ]; then
-+	exit_fail
-+fi
-+
-+clear_trace
--- 
-2.25.1
+[ ... ]
 
+> @@ -40,6 +43,12 @@ Synopsis of fprobe-events
+>                    can be probed simultaneously, or 0 for the default val=
+ue
+>                    as defined in Documentation/trace/fprobe.rst
+
+[Severity: Low]
+Should the MAXACTIVE glossary entry be removed along with [MAXACTIVE] from
+the synopsis?
+
+trace_fprobe_create_internal() rejects any character after 'f' other than
+':' or NUL with -EINVAL, and Documentation/trace/fprobe.rst no longer
+defines a MAXACTIVE default.
+
+> =20
+> + SYM            : Function name (or entry in a comma-separated list).
+> +                  - Entries prefixed with "!" are exclusions.
+
+[Severity: Medium]
+Does trace_fprobe_verify_target() in kernel/trace/trace_fprobe.c still
+ignore tf->filter and tf->nofilter?
+
+Commit "tracing/fprobe: Support comma-separated symbols and :entry/:exit"
+updated __register_trace_fprobe() to pass tf->filter and tf->nofilter to
+register_fprobe(), but trace_fprobe_verify_target() still calls
+fprobe_count_ips_from_filter(tf->symbol, NULL).
+
+When an event's !-exclusions eliminate all matched symbols (for example,
+vfs_read,!vfs_read), verification passes because filter_match_callback()
+only applies exclusions via match->notfilter.  The broken event is
+registered in dynamic_events and then fails with -ENOENT when enabled.
+
+> +                  - ":entry" suffix probes entry of given symbols (defau=
+lt).
+
+[Severity: Medium]
+Can an explicit :entry suffix combined with $retval silently register an
+:exit probe instead of returning -EINVAL?
+
+In kernel/trace/trace_fprobe.c, parse_fprobe_spec() from commit
+"tracing/fprobe: Support comma-separated symbols and :entry/:exit" strips
+":entry" without recording that entry probing was explicitly requested.
+
+The subsequent $retval scan then sees !*is_return and flips *is_return to
+true, so a specification such as "f:ev vfs_read:entry $retval" silently
+becomes an :exit probe instead of reporting RETVAL_ON_PROBE.
+
+> +                  - ":exit" suffix probes exit of given symbols.
+> +                  - "%return" suffix probes exit of a single symbol.
+> + PATTERN        : Function name pattern with wildcards (You can use "*" =
+or "?").
+
+[Severity: Low]
+Do the updated synopsis and SYM rules match what parse_fprobe_spec() and
+trace_fprobe_create_internal() actually accept?
+
+The single-target synopsis omits [:entry|:exit], even though
+parse_fprobe_spec() accepts both on single targets, trace_fprobe_show()
+prints :exit, and tracefs/README lists :entry|:exit as the primary syntax.
+
+The same line pairs optional [:[GRP1/][EVENT1]] with (SYM|PATTERN),
+implying EVENT1 is optional for wildcards, which contradicts the EVENT1
+note below and trace_fprobe_create_internal() rejecting has_wildcard()
+without an event name.
+
+The multiple-function line omits PATTERN even though
+glob_match_comma_list() matches every include and !-exclude entry with
+glob_match().  The SYM description also says %return is only for a single
+symbol, whereas parse_fprobe_spec() accepts it on a single wildcard
+pattern and only rejects commas.
+
+Finally, the !-exclusion note does not mention that exclusions are only
+parsed in comma-separated lists and require at least one positive
+non-excluded entry.
+
+>   FETCHARGS      : Arguments. Each probe can have up to 128 args.
+>    ARG           : Fetch "ARG" function argument using BTF (only for func=
+tion
+>                    entry or tracepoint.) (\*1)
+
+[Severity: Low]
+Should the ARG description and BTF arguments section note that BTF
+arguments are rejected for list and wildcard fprobes?
+
+Commit "tracing/fprobe: Support comma-separated symbols and :entry/:exit"
+leaves ctx->funcname NULL in trace_fprobe_create_internal() whenever a
+filter, nofilter, or wildcard is present.  query_btf_context() and
+parse_btf_arg() then reject named BTF arguments and $arg* with -EINVAL.
+
+[Severity: Low]
+Does the Usage examples section further down in
+Documentation/trace/fprobetrace.rst still show stale dynamic_events
+output?
+
+Commit "tracing/fprobe: Support comma-separated symbols and :entry/:exit"
+changed trace_fprobe_show() to always print :exit for return fprobes, but
+the example still shows:
+
+  f:fprobes/vfs_read__exit vfs_read%return arg1=3D$retval
+
+instead of vfs_read:exit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101093422.1854=
+878-1-congnt264@gmail.com?part=3D4
